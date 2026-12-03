@@ -18,4 +18,4 @@ data merge block 13 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"taczty
 setblock 15 120 0 tacztycoon:arms_fabricator
 data merge block 15 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"minecraft:book",Count:1b},{Slot:1,id:"minecraft:gunpowder",Count:8b},{Slot:2,id:"tacztycoon:gun_steel_sheet",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
 setblock 15 121 0 tacztycoon:arms_fabricator
-data merge block 15 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:optic_lens",Count:1b},{Slot:1,id:"tacztycoon:gun_steel_sheet",Count:1b},{Slot:2,id:"minecraft:redstone",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}],Selected:"tacztycoon:machines/arms_fabricator/attachments/sight_rmr_dot"}}
+data merge block 15 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:optic_lens",Count:1b},{Slot:1,id:"tacztycoon:gun_steel_sheet",Count:1b},{Slot:2,id:"minecraft:redstone",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]},Selected:"tacztycoon:machines/arms_fabricator/attachments/sight_rmr_dot"}
