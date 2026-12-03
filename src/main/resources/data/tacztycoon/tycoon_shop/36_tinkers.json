@@ -88,6 +88,18 @@
       "requires": "tconstruct",
       "price": 250,
       "rank": 1
+    },
+    {
+      "item": "tacztycoon:receiver_cast",
+      "requires": "tconstruct",
+      "price": 250,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:trigger_cast",
+      "requires": "tconstruct",
+      "price": 250,
+      "rank": 1
     }
   ]
 }

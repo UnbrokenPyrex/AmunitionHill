@@ -12,7 +12,16 @@ import com.tacztycoon.registry.ModCreativeTabs;
 import com.tacztycoon.registry.ModEntities;
 import com.tacztycoon.registry.ModItems;
 import com.tacztycoon.registry.ModMenus;
+import com.tacztycoon.entity.GrenadeEntity;
+import com.tacztycoon.item.GrenadeItem;
+import net.minecraft.core.Position;
+import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -44,11 +53,33 @@ public class TaczTycoon {
         GunEnchantments.ENCHANTMENTS.register(modBus);
         CraftingHelper.register(TaczVersionCondition.Serializer.INSTANCE);
         modBus.addListener(ModEntities::registerAttributes);
+        modBus.addListener(this::commonSetup);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TycoonConfig.COMMON_SPEC);
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, TycoonConfig.CLIENT_SPEC);
 
         TycoonNetwork.register();
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        // dispensers throw grenades
+        event.enqueueWork(() -> ModItems.ITEMS.getEntries().forEach(entry -> {
+            if (entry.get() instanceof GrenadeItem) {
+                DispenserBlock.registerBehavior(entry.get(), new AbstractProjectileDispenseBehavior() {
+                    @Override
+                    protected Projectile getProjectile(Level level, Position pos, ItemStack stack) {
+                        GrenadeEntity grenade = new GrenadeEntity(level, pos.x(), pos.y(), pos.z());
+                        grenade.setItem(stack.copyWithCount(1));
+                        return grenade;
+                    }
+
+                    @Override
+                    protected float getPower() {
+                        return 0.8F;
+                    }
+                });
+            }
+        }));
     }
 
     public static ResourceLocation id(String path) {

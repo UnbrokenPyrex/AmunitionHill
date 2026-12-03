@@ -3,10 +3,13 @@ package com.tacztycoon.client;
 import com.tacztycoon.TaczTycoon;
 import com.tacztycoon.config.TycoonConfig;
 import com.tacztycoon.economy.Money;
+import com.tacztycoon.gunmod.GunParts;
 import com.tacztycoon.machine.MachineBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.Map;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -24,6 +27,33 @@ public final class ClientForgeEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRecipesUpdated(RecipesUpdatedEvent event) {
         MachineBlockEntity.clearCaches();
+    }
+
+    private static final String[] ROMAN = {"", "I", "II", "III"};
+
+    /** Lists the Tinkers' parts fitted to a gun and what their traits do. */
+    @SubscribeEvent
+    public static void onGunTooltip(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (!GunParts.hasParts(stack)) {
+            return;
+        }
+        event.getToolTip().add(Component.translatable("tooltip.tacztycoon.tinkered_header").withStyle(ChatFormatting.GOLD));
+        for (String slot : GunParts.SLOTS) {
+            String mat = GunParts.installed(stack, slot);
+            if (mat != null) {
+                event.getToolTip().add(Component.literal("  ").append(Component.translatable("tooltip.tacztycoon.tinkered_line",
+                        Component.translatable("tooltip.tacztycoon.slot." + slot), Component.translatable("material.tacztycoon." + mat)))
+                        .withStyle(ChatFormatting.GRAY));
+            }
+        }
+        for (Map.Entry<String, Integer> e : GunParts.levels(stack).entrySet()) {
+            event.getToolTip().add(Component.literal("  ")
+                    .append(Component.translatable("trait.tacztycoon." + e.getKey()))
+                    .append(Component.literal(" " + ROMAN[Math.min(3, e.getValue())] + ": "))
+                    .append(Component.translatable("trait.tacztycoon." + e.getKey() + ".desc"))
+                    .withStyle(ChatFormatting.YELLOW));
+        }
     }
 
     @SubscribeEvent

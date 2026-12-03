@@ -90,6 +90,8 @@ Pour 90 mB of molten gold over a part to make its cast (the part is used up); ca
 | Heavy Casing Cast | Heavy Casings | 45 mB brass | Heavy Casings |
 | Shotgun Hull Cast | Shotgun Hulls | 20 mB brass | Shotgun Hulls |
 | Barrel Cast | Scrap Barrel | 90 mB steel | Standard Barrel |
+| Receiver Cast | Scrap Receiver | 360 mB iron | Scrap Receiver |
+| Trigger Cast | Scrap Trigger Group | 110 mB iron | Scrap Trigger Group |
 | Barrel Cast | | 180 mB iron | Scrap Barrel |
 
 Melting gives the metal back: gun steel items -> molten steel, scrap parts and springs -> molten iron, casings -> molten brass.
@@ -277,6 +279,57 @@ Gun enchantments go on TaCZ guns with an **anvil** and an enchanted book. Books 
 | **Thunderstrike** | 2 | Treasure. Each hit has a 6% chance per level to call down lightning. | 4x lightning rod, 1x heart of the sea | $12,000 (rank 4) |
 
 Incendiary, Frostbite and Toxic exclude each other, as do Long Shot and Point Blank.
+
+## Tinkers' gun parts
+
+With Tinkers' Construct installed, cast gun parts from Tinkers metals and fit them to any TaCZ gun in an **anvil** (4 levels). A gun has three part slots (barrel, receiver, trigger) and each part gives its metal's trait. Two or three parts of the same metal raise the trait to level II or III. Fitting a new part to a slot replaces the old one.
+
+- **Casting table**: pour the metal into a gold Barrel Cast (180 mB), Receiver Cast (270 mB) or Trigger Cast (90 mB). Make the casts by pouring 90 mB of gold over a Scrap Barrel, Scrap Receiver or Scrap Trigger Group.
+- **Arms Fabricator**: a Standard Barrel + 2 ingots, Standard Receiver + 3 ingots, or Standard Trigger Group + 1 ingot.
+- Parts melt back into their metal in the smeltery.
+
+| Metal | Trait | Effect |
+|---|---|---|
+| Cobalt | **Lightweight** | +5% damage per level, and hits give you Speed. |
+| Manyullyn | **Insatiable** | Hitting the same target again and again adds +4% damage per level per hit (up to 5 hits). |
+| Hepatizon | **Withering** | Hits inflict Wither (stronger at higher levels). |
+| Queen's Slime | **Overgrowth** | Kills heal you 2 HP per level and give Regeneration. |
+| Slimesteel | **Bouncy** | Hits knock targets back hard. |
+| Pig Iron | **Tasty** | Kills feed you (2 hunger per level). |
+| Rose Gold | **Midas** | Hostile kills pay $1 per level. |
+| Amethyst Bronze | **Crystalline** | +8% damage per level against armoured targets. |
+| Netherite | **Infernal** | Targets burn for 2 seconds per level, and you get Fire Resistance. |
+
+## Tactical armour
+
+Each piece cuts damage from TaCZ bullets (and explosions) by a share, on top of its normal armour value. The total cut is capped at 60%.
+
+- **Tactical**: crafting table, Tactical Polymer and Gun Steel Sheets. Between iron and diamond, toughness 1.
+- **Heavy Tactical**: Arms Fabricator (Tactical piece + Tactical Alloy Sheets + 2 polymer; the helmet also takes 2 optic lenses) or Mechanical Crafters (Tactical piece in a ring of 8 alloy sheets). Better than diamond, toughness 2.5, 10% knockback resistance. The heavy helmet gives night vision.
+
+| Piece | Material cost | Bullet resistance | Blast resistance |
+|---|---|---|---|
+| Tactical Helmet | $34.00 | 6% | 3% |
+| Tactical Vest | $58.00 | 6% | 3% |
+| Tactical Leggings | $44.00 | 6% | 3% |
+| Tactical Boots | $38.00 | 6% | 3% |
+| Heavy Tactical Helmet (night vision) | $276 | 10% | 6% |
+| Heavy Tactical Vest | $443 | 10% | 6% |
+| Heavy Tactical Leggings | $354 | 10% | 6% |
+| Heavy Tactical Boots | $198 | 10% | 6% |
+
+## Hand grenades
+
+Right-click to throw (sneak to lob it short). Grenades bounce off walls and go off when the fuse runs out. Dispensers throw them too. Frag grenades do not break blocks unless `grenadesBreakBlocks` is on; incendiaries leave fire unless `incendiaryPlacesFire` is off.
+
+| Grenade | Effect | Crafting (2) cost each | Cartridge Loader (4) cost each |
+|---|---|---|---|
+| **Frag Grenade** | Bounces, then blows up after 2.5 seconds. Does not break blocks (configurable). | $23.35 | $5.67 |
+| **Incendiary Grenade** | Bursts into flames: sets everything nearby on fire and leaves fire on the ground. | $25.35 | $7.67 |
+| **Smoke Grenade** | Lays a thick smoke screen for 12 seconds. Mobs inside lose track of you. | $22.35 | $4.67 |
+| **Flashbang** | Blinds and stuns everything that can see the flash. | $22.85 | $5.17 |
+
+Recipe: iron nugget (the pin) on top, gun steel sheets around the filler: gunpowder (frag), blaze powder (incendiary), coal or charcoal (smoke), glowstone dust (flashbang). The Cartridge Loader takes a sheet, 2 filler and a nugget for 4 grenades.
 
 ## Ammunition
 

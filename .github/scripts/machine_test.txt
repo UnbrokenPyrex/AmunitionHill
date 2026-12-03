@@ -19,3 +19,11 @@ setblock 15 120 0 tacztycoon:arms_fabricator
 data merge block 15 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"minecraft:book",Count:1b},{Slot:1,id:"minecraft:gunpowder",Count:8b},{Slot:2,id:"tacztycoon:gun_steel_sheet",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
 setblock 15 121 0 tacztycoon:arms_fabricator
 data merge block 15 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:optic_lens",Count:1b},{Slot:1,id:"tacztycoon:gun_steel_sheet",Count:1b},{Slot:2,id:"minecraft:redstone",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]},Selected:"tacztycoon:machines/arms_fabricator/attachments/sight_rmr_dot"}
+setblock 11 121 0 tacztycoon:arms_fabricator
+data merge block 11 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:tactical_helmet",Count:1b},{Slot:1,id:"tacztycoon:tactical_alloy_sheet",Count:3b},{Slot:2,id:"tacztycoon:polymer_sheet",Count:2b},{Slot:3,id:"tacztycoon:optic_lens",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 13 121 0 tacztycoon:arms_fabricator
+data merge block 13 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"tconstruct:cobalt_ingot",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 3 119 8 minecraft:stone
+setblock 4 119 8 minecraft:stone
+summon minecraft:armor_stand 3 120 8 {Tags:["grenadetest"],NoGravity:1b}
+summon tacztycoon:grenade 4 120.3 8 {Item:{id:"tacztycoon:frag_grenade",Count:1b}}

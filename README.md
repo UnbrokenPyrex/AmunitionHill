@@ -4,7 +4,7 @@ A tycoon add-on for **Timeless and Classics Zero (TaCZ)** on **Minecraft 1.20.1 
 Every gun, round and attachment comes out of **your own factory**: **Create** production lines, faster **Mekanism**,
 **Immersive Engineering** and **Tinkers' Construct** routes, and four Tycoon machines. Sell to an **Arms Dealer** NPC,
 climb five business ranks, and spend your money at a **Shopkeeper** NPC on machines, materials, blueprints,
-gun enchantments and supplies.
+gun enchantments and supplies. Kit yourself out with Tinkers'-forged gun parts, tactical armour and hand grenades.
 
 ## Requirements
 
@@ -20,7 +20,7 @@ gun enchantments and supplies.
 
 ## Install
 
-1. Download `tacztycoon-3.0.0.jar` (see *Download* below).
+1. Download `tacztycoon-3.1.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -157,6 +157,50 @@ Eleven enchantments for TaCZ guns. Put the book on a gun with an **anvil**; comb
 
 Incendiary, Frostbite and Toxic exclude each other, and so do Long Shot and Point Blank.
 
+## Tinkers' gun parts
+
+With **Tinkers' Construct** installed, forge gun parts from Tinkers metals and fit them to any TaCZ gun, the same way Tinkers' tools get traits from their materials. Every gun has three part slots (**barrel, receiver, trigger**). Each part gives its metal's trait; two or three parts of the same metal raise the trait to level II or III, or mix three metals for three traits.
+
+* **Cast them:** pour 90 mB of molten gold over a Scrap Barrel, Scrap Receiver or Scrap Trigger Group to make a cast, then pour the metal in (barrel 180 mB, receiver 270 mB, trigger 90 mB).
+* **Or fabricate them:** Arms Fabricator with a Standard Barrel + 2 ingots, Standard Receiver + 3 ingots, or Standard Trigger Group + 1 ingot.
+* **Fit them:** gun on the left of an **anvil**, part on the right (4 levels). A new part replaces the one in that slot. The gun's tooltip lists its parts and traits.
+
+| Metal | Trait | Effect |
+|---|---|---|
+| Cobalt | **Lightweight** | +5% damage per level, and hits give you Speed. |
+| Manyullyn | **Insatiable** | Hitting the same target again and again adds +4% damage per level per hit (up to 5 hits). |
+| Hepatizon | **Withering** | Hits inflict Wither (stronger at higher levels). |
+| Queen's Slime | **Overgrowth** | Kills heal you 2 HP per level and give Regeneration. |
+| Slimesteel | **Bouncy** | Hits knock targets back hard. |
+| Pig Iron | **Tasty** | Kills feed you (2 hunger per level). |
+| Rose Gold | **Midas** | Hostile kills pay $1 per level. |
+| Amethyst Bronze | **Crystalline** | +8% damage per level against armoured targets. |
+| Netherite | **Infernal** | Targets burn for 2 seconds per level, and you get Fire Resistance. |
+
+## Tactical armour
+
+Two armour sets with **ballistic inserts**: each piece cuts damage from TaCZ bullets (and explosions) on top of its normal armour, up to 60% in total.
+
+| Set | How to make it | Armour | Bullet resistance (full set) | Blast resistance (full set) | Extra |
+|---|---|---|---|---|---|
+| **Tactical** | Crafting table: Tactical Polymer + Gun Steel Sheets | Between iron and diamond, toughness 1 | 24% | 12% | Light and cheap |
+| **Heavy Tactical** | Arms Fabricator: Tactical piece + Tactical Alloy Sheets + polymer (or Mechanical Crafters) | Better than diamond, toughness 2.5, knockback resistance | 40% | 24% | Helmet gives night vision |
+
+Both sets are also sold by the Shopkeeper (Gear tab) and can be sold to the Arms Dealer.
+
+## Hand grenades
+
+Right-click to throw, sneak to lob it short. Grenades bounce off walls and go off when the fuse runs out, and dispensers can throw them.
+
+| Grenade | What it does |
+|---|---|
+| **Frag Grenade** | Explodes after 2.5 s. Hurts everything nearby but doesn't break blocks (turn `grenadesBreakBlocks` on if you want it to). |
+| **Incendiary Grenade** | Bursts into flames, sets everything nearby on fire and leaves fire on the ground. |
+| **Smoke Grenade** | 12 seconds of thick smoke. Anything inside is blinded and mobs lose track of you. |
+| **Flashbang** | Blinds and stuns everything that can see the flash; mobs forget their target. |
+
+Craft 2 at a crafting table (iron nugget on top, gun steel sheets around gunpowder, blaze powder, coal or glowstone dust), or 4 at a time in the **Cartridge Loader**. The Shopkeeper sells them too.
+
 ## Ranks
 
 Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all sell prices and unlocks more shop stock.
@@ -192,7 +236,7 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 `config/tacztycoon-common.toml` (server side):
 `startingBalance`, `sellMultiplier`, `rankBonusPerRank`, `shippingCrateRate`, `rankThresholdMultiplier`,
 `removeGunSmithTableRecipes`, `convertOtherTableRecipes`, `lockGunSmithTables`, `creativeBypassLock`, `lockedBlocks`,
-`bountyPerKill`, `onlyOwnerCanPackUp`.
+`bountyPerKill`, `grenadesBreakBlocks`, `incendiaryPlacesFire`, `onlyOwnerCanPackUp`.
 
 `config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`.
 
@@ -220,8 +264,8 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-3.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
-Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments and enchanted books. Only then is the jar published.
+Grab `tacztycoon-3.1.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Building from source
 

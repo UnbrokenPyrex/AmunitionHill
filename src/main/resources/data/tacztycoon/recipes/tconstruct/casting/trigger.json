@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "tacztycoon:trigger_cast"
+  },
+  "cooling_time": 55,
+  "fluid": {
+    "amount": 110,
+    "tag": "forge:molten_iron"
+  },
+  "result": "tacztycoon:scrap_trigger_group"
+}

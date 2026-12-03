@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "AAA",
+    "ATA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    },
+    "T": {
+      "item": "tacztycoon:tactical_leggings"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:heavy_tactical_leggings"
+  }
+}

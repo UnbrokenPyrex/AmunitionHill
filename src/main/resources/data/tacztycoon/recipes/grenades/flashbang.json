@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "N": {
+      "tag": "forge:nuggets/iron"
+    },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "X": {
+      "tag": "forge:dusts/glowstone"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:flashbang",
+    "count": 2
+  }
+}

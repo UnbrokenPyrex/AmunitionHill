@@ -73,8 +73,8 @@ ITEMS = OrderedDict()
 LANG = OrderedDict()
 
 
-def item(iid, name, tier=0, rarity='COMMON', desc=None, tex=None, stack=64):
-    ITEMS[iid] = dict(name=name, tier=tier, rarity=rarity, desc=desc, tex=tex, stack=stack)
+def item(iid, name, tier=0, rarity='COMMON', desc=None, tex=None, stack=64, java=None):
+    ITEMS[iid] = dict(name=name, tier=tier, rarity=rarity, desc=desc, tex=tex, stack=stack, java=java)
 
 
 P = TX.TIER_PALETTES
@@ -1415,6 +1415,10 @@ CASTS = [
      lambda: TX.shotgun_hulls().render(GOLD_CAST)),
     ('barrel_cast', 'Barrel Cast', m('scrap_barrel'), m('standard_barrel'), 'forge:molten_steel', 90,
      lambda: TX.barrel().render(GOLD_CAST)),
+    ('receiver_cast', 'Receiver Cast', m('scrap_receiver'), m('scrap_receiver'), 'forge:molten_iron', 360,
+     lambda: TX.receiver().render(GOLD_CAST)),
+    ('trigger_cast', 'Trigger Cast', m('scrap_trigger_group'), m('scrap_trigger_group'), 'forge:molten_iron', 110,
+     lambda: TX.trigger_group().render(GOLD_CAST)),
 ]
 for cid, cname, src, prod, fluid, mb, tex in CASTS:
     item(cid, cname, rarity='UNCOMMON', desc="Tinkers' Construct casting-table cast. Never used up.", tex=tex, stack=16)
@@ -1443,6 +1447,141 @@ for it, fl, amt, temp in MELTING:
         ('temperature', temp), ('time', max(20, amt * 2 // 3))]))
 
 # =====================================================================
+# 10e. TINKERS' GUN PARTS: cast from Tinkers metals, fitted to a gun in an anvil, each metal gives a trait
+# =====================================================================
+TPAL = lambda o, d, mm, l, h: TX.pal(o, d, mm, l, h, a=d, A=mm, B=l, w=d, W=mm, X=l)
+TINKER_METALS = OrderedDict([
+    # id: (name, trait, trait description, palette, melting temperature, cost per ingot)
+    ('cobalt', ('Cobalt', 'Lightweight', '+5% damage per level, and hits give you Speed.',
+                TPAL('#06102a', '#1a3a8a', '#2a5ad0', '#4a82f0', '#9ac0ff'), 950, 20)),
+    ('manyullyn', ('Manyullyn', 'Insatiable', 'Hitting the same target again and again adds +4% damage per level per hit (up to 5 hits).',
+                   TPAL('#14061f', '#4a1a6a', '#7a32a8', '#a35ad0', '#d0a0f0'), 1200, 60)),
+    ('hepatizon', ('Hepatizon', 'Withering', 'Hits inflict Wither (stronger at higher levels).',
+                   TPAL('#0a0a14', '#2a2440', '#433a66', '#5e5590', '#8c86c0'), 1400, 50)),
+    ('queens_slime', ("Queen's Slime", 'Overgrowth', 'Kills heal you 2 HP per level and give Regeneration.',
+                      TPAL('#142006', '#3a5a10', '#6a8a20', '#a0c040', '#e0f080'), 1150, 70)),
+    ('slimesteel', ('Slimesteel', 'Bouncy', 'Hits knock targets back hard.',
+                    TPAL('#042020', '#0e5a5a', '#1a8a8a', '#3ac0c0', '#9af0f0'), 900, 25)),
+    ('pig_iron', ('Pig Iron', 'Tasty', 'Kills feed you (2 hunger per level).',
+                  TPAL('#2a1212', '#7a3a3a', '#b05a5a', '#d88a88', '#f8c0b8'), 811, 15)),
+    ('rose_gold', ('Rose Gold', 'Midas', 'Hostile kills pay $1 per level.',
+                   TPAL('#2a1208', '#7a4030', '#c07050', '#e8a080', '#ffd8c0'), 550, 18)),
+    ('amethyst_bronze', ('Amethyst Bronze', 'Crystalline', '+8% damage per level against armoured targets.',
+                         TPAL('#200a26', '#5a2a5a', '#9a5a8a', '#c88ab0', '#f0c0e0'), 820, 15)),
+    ('netherite', ('Netherite', 'Infernal', 'Targets burn for 2 seconds per level, and you get Fire Resistance.',
+                   TPAL('#0a0808', '#2a2526', '#433b3c', '#5f5556', '#8a7e80'), 1250, 2500)),
+])
+PART_SLOTS = OrderedDict([
+    # slot: (label, cast, mB (90 = one ingot), standard part for the Fabricator route, sprite)
+    ('barrel', ('Barrel', 'barrel_cast', 180, 'standard_barrel', TX.barrel)),
+    ('receiver', ('Receiver', 'receiver_cast', 270, 'standard_receiver', TX.receiver)),
+    ('trigger', ('Trigger', 'trigger_cast', 90, 'standard_trigger_group', TX.trigger_group)),
+])
+GUIDE_TRAITS = []
+for mat, (mname, trait, tdesc, tpal, temp, icost) in TINKER_METALS.items():
+    LANG[f'material.{MODID}.{mat}'] = mname
+    LANG[f'trait.{MODID}.{mat}'] = trait
+    LANG[f'trait.{MODID}.{mat}.desc'] = tdesc
+    GUIDE_TRAITS.append((mname, trait, tdesc))
+    for slot, (slabel, cast, mb, std, sprite) in PART_SLOTS.items():
+        pid = f'{mat}_gun_{slot}'
+        item(pid, f'{mname} Gun {slabel}', rarity='EPIC' if mat == 'netherite' else 'RARE', stack=16,
+             tex=(lambda f=sprite, p=tpal: f().render(p)),
+             java=f'new TinkeredPartItem(PROPS, "{mat}", "{slot}")')
+        add_recipe(f'tconstruct/casting/parts/{pid}', OrderedDict([
+            ('type', f'{TIC}:casting_table'), ('cast', I(m(cast))), ('cooling_time', 40 + mb // 3),
+            ('fluid', OrderedDict([('amount', mb), ('tag', f'{TIC}:molten_{mat}')])), ('result', m(pid))]))
+        add_recipe(f'tconstruct/melting/parts/{pid}', OrderedDict([
+            ('type', f'{TIC}:melting'), ('ingredient', I(m(pid))),
+            ('result', OrderedDict([('amount', mb), ('tag', f'{TIC}:molten_{mat}')])),
+            ('temperature', temp), ('time', 40 + mb // 3)]))
+        machine(f'tinkered_parts/{pid}', FAB, [(I(m(std)), 1), (T(f'forge:ingots/{mat}'), mb // 90)], result(m(pid)), 200, 60,
+                extra_conditions=[{'type': 'forge:mod_loaded', 'modid': TIC}, tag_present(f'forge:ingots/{mat}')])
+
+# =====================================================================
+# 10f. TACTICAL ARMOUR
+# =====================================================================
+ARMOR_SETS = OrderedDict([
+    # set id: (name, material enum, rarity, palette, bullet resistance per piece, blast resistance per piece)
+    ('tactical', ('Tactical', 'TACTICAL', 'UNCOMMON',
+                  TX.pal('#101410', '#2a3324', '#3f4a35', '#5a6a4a', '#7d8f68', a='#1c1c1c', A='#3a3a3a', B='#7fc8ff'), 0.06, 0.03)),
+    ('heavy_tactical', ('Heavy Tactical', 'HEAVY_TACTICAL', 'EPIC',
+                        TX.pal('#0b0a10', '#221f2c', '#353046', '#4f4867', '#7a7299', a='#8a6a1e', A='#c49a32', B='#ff5050'), 0.10, 0.06)),
+])
+ARMOR_PIECES = OrderedDict([
+    # piece: (label, ArmorItem.Type, icon)
+    ('helmet', ('Helmet', 'HELMET', 'helmet')), ('vest', ('Vest', 'CHESTPLATE', 'vest')),
+    ('leggings', ('Leggings', 'LEGGINGS', 'leggings')), ('boots', ('Boots', 'BOOTS', 'boots')),
+])
+TACTICAL_PATTERNS = {'helmet': ['PSP', 'P P'], 'vest': ['P P', 'PSP', 'PSP'], 'leggings': ['PSP', 'P P', 'P P'], 'boots': ['P P', 'S S']}
+HEAVY_SHEETS = {'helmet': 3, 'vest': 5, 'leggings': 4, 'boots': 2}
+ARMOR_LAYERS = {}
+GUIDE_ARMOR = []
+ARMOR_PRICE = {}
+for sid, (sname, enum, rarity, apal, bullet, blast) in ARMOR_SETS.items():
+    ARMOR_LAYERS[sid] = (apal, sid == 'heavy_tactical')
+    for piece, (plabel, ptype, icon) in ARMOR_PIECES.items():
+        aid = f'{sid}_{piece}'
+        nv = sid == 'heavy_tactical' and piece == 'helmet'
+        item(aid, f'{sname} {plabel}', rarity=rarity, tex=(lambda k=icon, p=apal: TX.armor_icon(k).render(p)),
+             java=f'new TacticalArmorItem(TycoonArmorMaterials.{enum}, ArmorItem.Type.{ptype}, PROPS, {bullet}F, {blast}F, {str(nv).lower()})')
+        if sid == 'tactical':
+            pattern = TACTICAL_PATTERNS[piece]
+            shaped(f'armor/{aid}', pattern, {'P': PS, 'S': GS}, result(m(aid)))
+            letters = ''.join(pattern)
+            cost = letters.count('P') * c(m('polymer_sheet')) + letters.count('S') * c(m('gun_steel_sheet'))
+        else:
+            base = m(f'tactical_{piece}')
+            ins = [(I(base), 1), (AS, HEAVY_SHEETS[piece]), (PS, 2)] + ([(LENS, 2)] if nv else [])
+            machine(f'armor/{aid}', FAB, ins, result(m(aid)), 300, 80)
+            shaped(f'armor/{aid}_mechanical', ['AAA', 'ATA', 'AAA'], {'A': AS, 'T': I(base)}, result(m(aid)), mechanical=True)
+            cost = c(base) + HEAVY_SHEETS[piece] * c(m('tactical_alloy_sheet')) + 2 * c(m('polymer_sheet')) + (2 * c(m('optic_lens')) if nv else 0)
+        setcost(m(aid), cost)
+        ARMOR_PRICE[aid] = round(cost * 1.15, 2)
+        GUIDE_ARMOR.append((f'{sname} {plabel}', cost, bullet, blast, nv))
+
+# =====================================================================
+# 10g. HAND GRENADES
+# =====================================================================
+GRENADES = OrderedDict([
+    # item id: (name, kind, filler key item, filler ingredient, filler cost, palette, description)
+    ('frag_grenade', ('Frag Grenade', 'FRAG', T('forge:gunpowder'), 4.0,
+                      TX.pal('#141a0e', '#2f3d1f', '#4b5e32', '#6b8048', '#93a96a', a='#5a5f66', A='#9aa1aa', B='#d0d6dc'),
+                      'Bounces, then blows up after 2.5 seconds. Does not break blocks (configurable).')),
+    ('incendiary_grenade', ('Incendiary Grenade', 'INCENDIARY', I('minecraft:blaze_powder'), 8.0,
+                            TX.pal('#1a0a05', '#4a1a0a', '#7a2a12', '#a8401c', '#d8692e', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#ffb020'}),
+                            'Bursts into flames: sets everything nearby on fire and leaves fire on the ground.')),
+    ('smoke_grenade', ('Smoke Grenade', 'SMOKE', T('minecraft:coals'), 2.0,
+                       TX.pal('#151515', '#3a3a3a', '#585858', '#7a7a7a', '#a0a0a0', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#d8d8d8'}),
+                       'Lays a thick smoke screen for 12 seconds. Mobs inside lose track of you.')),
+    ('flashbang', ('Flashbang', 'FLASHBANG', T('forge:dusts/glowstone'), 3.0,
+                   TX.pal('#111418', '#2a3038', '#3e4650', '#5a6470', '#808a96', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#101010'}),
+                   'Blinds and stuns everything that can see the flash.')),
+])
+GRENADE_PRICE = {}
+GUIDE_GRENADES = []
+for gid_, (gname, kind, filler, fcost, gpal, gdesc) in GRENADES.items():
+    sprite = {'FRAG': 'frag', 'FLASHBANG': 'flashbang'}.get(kind, 'can')
+    item(gid_, gname, rarity='UNCOMMON', desc=gdesc, stack=16, tex=(lambda k=sprite, p=gpal: TX.grenade(k).render(p)),
+         java=f'new GrenadeItem(PROPS, GrenadeItem.Kind.{kind})')
+    shaped(f'grenades/{gid_}', [' N ', 'SXS', ' S '], {'N': T('forge:nuggets/iron'), 'S': GS, 'X': filler}, result(m(gid_), 2))
+    machine(f'{gid_}', LOADER, [(GS, 1), (filler, 2), (T('forge:nuggets/iron'), 1)], result(m(gid_), 4), 60)
+    cost = (3 * c(m('gun_steel_sheet')) + fcost + c('forge:nuggets/iron')) / 2
+    setcost(m(gid_), cost)
+    GRENADE_PRICE[gid_] = round(cost * 1.25, 2)
+    GUIDE_GRENADES.append((gname, gdesc, cost, (c(m('gun_steel_sheet')) + 2 * fcost + c('forge:nuggets/iron')) / 4))
+LANG[f'entity.{MODID}.grenade'] = 'Grenade'
+LANG.update({
+    'tooltip.tacztycoon.part_slot': 'Gun part: %s', 'tooltip.tacztycoon.slot.barrel': 'Barrel',
+    'tooltip.tacztycoon.slot.receiver': 'Receiver', 'tooltip.tacztycoon.slot.trigger': 'Trigger',
+    'tooltip.tacztycoon.part_apply': 'Fit it to a TaCZ gun in an anvil. One part per slot; same metal stacks the trait.',
+    'tooltip.tacztycoon.tinkered_header': 'Tinkered parts:', 'tooltip.tacztycoon.tinkered_line': '%s: %s',
+    'tooltip.tacztycoon.bullet_resistance': 'Bullet resistance: %s%%', 'tooltip.tacztycoon.blast_resistance': 'Blast resistance: %s%%',
+    'tooltip.tacztycoon.night_vision': 'Night vision while worn',
+    'tooltip.tacztycoon.grenade_throw': 'Right-click to throw, sneak to lob. Fuse: %s s',
+})
+
+# =====================================================================
 # 11. PRICES
 # =====================================================================
 price_entries = []
@@ -1453,6 +1592,8 @@ for aid, price in AMMO_PRICE.items():
     price_entries.append(OrderedDict([('item', 'tacz:ammo'), ('nbt', ammo_nbt(aid)), ('price', price)]))
 for aid, price in ATTACH_PRICE.items():
     price_entries.append(OrderedDict([('item', 'tacz:attachment'), ('nbt', '{AttachmentId:"tacz:%s"}' % aid), ('price', price)]))
+for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()):
+    price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
 price_entries.append(OrderedDict([('item', 'tacz:modern_kinetic_gun'), ('price', 50)]))
 price_entries.append(OrderedDict([('item', 'tacz:ammo'), ('price', 0.25)]))
 SELL_MARKUP = {'part': 1.15, 'material': 1.1}
@@ -1555,6 +1696,12 @@ SHOP['40_gear'] = ('gear', [
     attach('scope_elcan_4x', 1200, 3), attach('scope_lpvo_1_6', 1500, 3), attach('muzzle_silencer_vulture', 1500, 3),
     attach('sniper_extended_mag_2', 900, 3), attach('ammo_mod_hp', 900, 3), attach('ammo_mod_i', 1200, 3), attach('extended_mag_3', 1500, 3),
     attach('scope_standard_8x', 3000, 4), attach('ammo_mod_he', 4000, 4), attach('stock_militech_b5', 2000, 4),
+    offer(m('frag_grenade'), 4, 140, 1), offer(m('smoke_grenade'), 4, 100, 1), offer(m('flashbang'), 4, 140, 2),
+    offer(m('incendiary_grenade'), 4, 160, 2),
+    offer(m('tactical_helmet'), 1, 150, 1), offer(m('tactical_vest'), 1, 250, 1), offer(m('tactical_leggings'), 1, 220, 1),
+    offer(m('tactical_boots'), 1, 130, 1),
+    offer(m('heavy_tactical_helmet'), 1, 1800, 3), offer(m('heavy_tactical_vest'), 1, 2600, 3),
+    offer(m('heavy_tactical_leggings'), 1, 2200, 3), offer(m('heavy_tactical_boots'), 1, 1400, 3),
 ])
 SHOP['35_immersive'] = ('immersive', [offer(f'{IE}:{i}', n, p_, r) for i, n, p_, r in [
     ('hammer', 1, 25, 0), ('coal_coke', 16, 48, 0), ('treated_wood_horizontal', 32, 48, 0), ('stick_treated', 16, 8, 0),
@@ -1662,7 +1809,7 @@ def clean(path):
 def main():
     for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags']:
         clean(os.path.join(DATA, sub))
-    for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'display', 'blockstates']:
+    for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'textures/models', 'display', 'blockstates']:
         clean(os.path.join(ASSETS, sub))
 
     tex_dir = os.path.join(ASSETS, 'textures/item')
@@ -1725,6 +1872,12 @@ def main():
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/pickaxe.json'),
                {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES]})
 
+    adir = os.path.join(ASSETS, 'textures/models/armor')
+    os.makedirs(adir, exist_ok=True)
+    for sid, (apal, heavy) in ARMOR_LAYERS.items():
+        TX.armor_layer(1, apal, heavy).save(os.path.join(adir, f'{sid}_layer_1.png'))
+        TX.armor_layer(2, apal, heavy).save(os.path.join(adir, f'{sid}_layer_2.png'))
+
     edir = os.path.join(ASSETS, 'textures/entity')
     os.makedirs(edir, exist_ok=True)
     TX.arms_dealer_skin().save(os.path.join(edir, 'arms_dealer.png'))
@@ -1746,7 +1899,10 @@ def main():
         write_json(os.path.join(DATA, f'tycoon_shop/{fname}.json'), {'category': cat, 'offers': offers})
 
     lines = ['package com.tacztycoon.registry;', '', '// AUTO-GENERATED by tools/datagen.py. Edit the generator, not this file.', '',
-             'import com.tacztycoon.item.TycoonItem;', 'import net.minecraft.world.item.Item;', 'import net.minecraft.world.item.Rarity;',
+             'import com.tacztycoon.item.GrenadeItem;', 'import com.tacztycoon.item.TacticalArmorItem;',
+             'import com.tacztycoon.item.TinkeredPartItem;', 'import com.tacztycoon.item.TycoonArmorMaterials;',
+             'import com.tacztycoon.item.TycoonItem;', 'import net.minecraft.world.item.ArmorItem;',
+             'import net.minecraft.world.item.Item;', 'import net.minecraft.world.item.Rarity;',
              'import net.minecraftforge.registries.DeferredRegister;', '', 'public final class GeneratedItems {',
              '    /** Gun id and tier for every blueprint shown in the creative tab. */',
              '    public static final String[][] BLUEPRINTS = {']
@@ -1757,7 +1913,10 @@ def main():
         props = f'new Item.Properties().rarity(Rarity.{d["rarity"]})'
         if d['stack'] != 64:
             props += f'.stacksTo({d["stack"]})'
-        lines.append(f'        items.register("{iid}", () -> new TycoonItem({props}, {d["tier"]}, {str(bool(d["desc"])).lower()}));')
+        if d.get('java'):
+            lines.append(f'        items.register("{iid}", () -> {d["java"].replace("PROPS", props)});')
+        else:
+            lines.append(f'        items.register("{iid}", () -> new TycoonItem({props}, {d["tier"]}, {str(bool(d["desc"])).lower()}));')
     lines += ['    }', '}', '']
     with open(JAVA_GEN, 'w') as f:
         f.write('\n'.join(lines))
@@ -1878,6 +2037,37 @@ def write_guide():
         ins = ', '.join(f"{n}x {(i.get('tag') or i.get('item')).split(':')[-1].split('/')[-1].replace('_', ' ')}" for i, n in eins)
         out.append(f'| **{ename}** | {emax} | {edesc} | {ins} | ${eprice:,} (rank {erank}) |')
     out.append('\nIncendiary, Frostbite and Toxic exclude each other, as do Long Shot and Point Blank.\n')
+
+    out += ["## Tinkers' gun parts\n",
+            "With Tinkers' Construct installed, cast gun parts from Tinkers metals and fit them to any TaCZ gun in an **anvil** (4 levels). "
+            'A gun has three part slots (barrel, receiver, trigger) and each part gives its metal\'s trait. Two or three parts of the same metal '
+            'raise the trait to level II or III. Fitting a new part to a slot replaces the old one.\n',
+            '- **Casting table**: pour the metal into a gold Barrel Cast (180 mB), Receiver Cast (270 mB) or Trigger Cast (90 mB). '
+            'Make the casts by pouring 90 mB of gold over a Scrap Barrel, Scrap Receiver or Scrap Trigger Group.',
+            '- **Arms Fabricator**: a Standard Barrel + 2 ingots, Standard Receiver + 3 ingots, or Standard Trigger Group + 1 ingot.',
+            '- Parts melt back into their metal in the smeltery.\n',
+            '| Metal | Trait | Effect |', '|---|---|---|']
+    for mname, trait, tdesc in GUIDE_TRAITS:
+        out.append(f'| {mname} | **{trait}** | {tdesc} |')
+
+    out += ['\n## Tactical armour\n',
+            'Each piece cuts damage from TaCZ bullets (and explosions) by a share, on top of its normal armour value. The total cut is capped at 60%.\n',
+            '- **Tactical**: crafting table, Tactical Polymer and Gun Steel Sheets. Between iron and diamond, toughness 1.',
+            '- **Heavy Tactical**: Arms Fabricator (Tactical piece + Tactical Alloy Sheets + 2 polymer; the helmet also takes 2 optic lenses) '
+            'or Mechanical Crafters (Tactical piece in a ring of 8 alloy sheets). Better than diamond, toughness 2.5, 10% knockback resistance. '
+            'The heavy helmet gives night vision.\n',
+            '| Piece | Material cost | Bullet resistance | Blast resistance |', '|---|---|---|---|']
+    for name, cost, bullet, blast, nv in GUIDE_ARMOR:
+        out.append(f"| {name}{' (night vision)' if nv else ''} | {money(cost)} | {bullet:.0%} | {blast:.0%} |")
+
+    out += ['\n## Hand grenades\n',
+            'Right-click to throw (sneak to lob it short). Grenades bounce off walls and go off when the fuse runs out. Dispensers throw them too. '
+            'Frag grenades do not break blocks unless `grenadesBreakBlocks` is on; incendiaries leave fire unless `incendiaryPlacesFire` is off.\n',
+            '| Grenade | Effect | Crafting (2) cost each | Cartridge Loader (4) cost each |', '|---|---|---|---|']
+    for gname, gdesc, cost, best in GUIDE_GRENADES:
+        out.append(f'| **{gname}** | {gdesc} | {money(cost)} | {money(best)} |')
+    out.append('\nRecipe: iron nugget (the pin) on top, gun steel sheets around the filler: gunpowder (frag), blaze powder (incendiary), '
+               'coal or charcoal (smoke), glowstone dust (flashbang). The Cartridge Loader takes a sheet, 2 filler and a nugget for 4 grenades.\n')
 
     out += ['## Ammunition\n',
             'Rounds per batch (one casing batch + one bullet-head batch + one powder) by route. "Old table" is what the TaCZ Gun Smith Table used to charge per round, for comparison.\n',

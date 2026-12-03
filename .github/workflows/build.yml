@@ -117,6 +117,9 @@ jobs:
           check 'GunId: "tacztycoon:marshal"' "Arms Fabricator did not build the Marshal (Tycoon Arms)"
           check 'tacztycoon:firepower' "Arms Fabricator did not make a Firepower book"
           check 'AttachmentId: "tacz:sight_rmr_dot"' "Arms Fabricator did not make the picked red dot sight"
+          check 'tacztycoon:heavy_tactical_helmet' "Arms Fabricator did not upgrade the tactical helmet"
+          check 'tacztycoon:cobalt_gun_barrel' "Arms Fabricator did not make a cobalt gun barrel from Tinkers cobalt"
+          grep -q "Test passed" logs/latest.log || { echo "::error::the frag grenade did not go off (armor stand still there)"; grep -i "Test failed" logs/latest.log; exit 1; }
           echo "Server started cleanly with TaCZ Tycoon and all machine tests passed."
       - uses: actions/upload-artifact@v4
         if: always()

@@ -33,6 +33,8 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue removeGunSmithTableRecipes;
         public final ForgeConfigSpec.BooleanValue convertOtherTableRecipes;
         public final ForgeConfigSpec.DoubleValue bountyPerKill;
+        public final ForgeConfigSpec.BooleanValue grenadesBreakBlocks;
+        public final ForgeConfigSpec.BooleanValue incendiaryPlacesFire;
         public final ForgeConfigSpec.BooleanValue creativeBypassLock;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> lockedBlocks;
         public final ForgeConfigSpec.BooleanValue onlyOwnerCanPackUp;
@@ -72,6 +74,13 @@ public final class TycoonConfig {
             b.comment("Gun enchantments").push("enchantments");
             bountyPerKill = b.comment("Dollars per hostile mob killed, per level of Bounty Hunter (bosses pay 20x).")
                     .defineInRange("bountyPerKill", 2.0D, 0.0D, 1.0E6D);
+            b.pop();
+
+            b.comment("Hand grenades").push("grenades");
+            grenadesBreakBlocks = b.comment("Frag grenades break blocks like TNT. Off by default: they still hurt everything nearby.")
+                    .define("grenadesBreakBlocks", false);
+            incendiaryPlacesFire = b.comment("Incendiary grenades leave fire on the ground.")
+                    .define("incendiaryPlacesFire", true);
             b.pop();
 
             b.push("npc");

@@ -1216,6 +1216,54 @@
       "price": 39.5
     },
     {
+      "item": "tacztycoon:tactical_helmet",
+      "price": 39.1
+    },
+    {
+      "item": "tacztycoon:tactical_vest",
+      "price": 66.7
+    },
+    {
+      "item": "tacztycoon:tactical_leggings",
+      "price": 50.6
+    },
+    {
+      "item": "tacztycoon:tactical_boots",
+      "price": 43.7
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_helmet",
+      "price": 317.4
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_vest",
+      "price": 509.45
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_leggings",
+      "price": 407.1
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_boots",
+      "price": 227.7
+    },
+    {
+      "item": "tacztycoon:frag_grenade",
+      "price": 29.19
+    },
+    {
+      "item": "tacztycoon:incendiary_grenade",
+      "price": 31.69
+    },
+    {
+      "item": "tacztycoon:smoke_grenade",
+      "price": 27.94
+    },
+    {
+      "item": "tacztycoon:flashbang",
+      "price": 28.56
+    },
+    {
       "item": "tacz:modern_kinetic_gun",
       "price": 50
     },

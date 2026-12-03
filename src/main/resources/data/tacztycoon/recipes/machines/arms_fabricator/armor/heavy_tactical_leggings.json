@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_leggings"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_alloy_sheet"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:polymer_sheet"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:heavy_tactical_leggings"
+  },
+  "time": 300,
+  "energy_per_tick": 80
+}

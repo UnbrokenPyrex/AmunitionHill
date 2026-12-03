@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tacztycoon:item/rose_gold_gun_receiver"
+  }
+}

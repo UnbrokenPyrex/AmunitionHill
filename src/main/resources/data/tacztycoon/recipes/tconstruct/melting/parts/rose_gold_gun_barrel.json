@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:rose_gold_gun_barrel"
+  },
+  "result": {
+    "amount": 180,
+    "tag": "tconstruct:molten_rose_gold"
+  },
+  "temperature": 550,
+  "time": 100
+}

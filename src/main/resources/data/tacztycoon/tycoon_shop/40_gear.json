@@ -171,6 +171,70 @@
       "nbt": "{AttachmentId:\"tacz:stock_militech_b5\"}",
       "price": 2000,
       "rank": 4
+    },
+    {
+      "item": "tacztycoon:frag_grenade",
+      "count": 4,
+      "price": 140,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:smoke_grenade",
+      "count": 4,
+      "price": 100,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:flashbang",
+      "count": 4,
+      "price": 140,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:incendiary_grenade",
+      "count": 4,
+      "price": 160,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:tactical_helmet",
+      "price": 150,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:tactical_vest",
+      "price": 250,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:tactical_leggings",
+      "price": 220,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:tactical_boots",
+      "price": 130,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_helmet",
+      "price": 1800,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_vest",
+      "price": 2600,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_leggings",
+      "price": 2200,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_boots",
+      "price": 1400,
+      "rank": 3
     }
   ]
 }

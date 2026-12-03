@@ -1,0 +1,231 @@
+package com.tacztycoon.entity;
+
+import com.tacztycoon.config.TycoonConfig;
+import com.tacztycoon.item.GrenadeItem;
+import com.tacztycoon.registry.ModEntities;
+import com.tacztycoon.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/** A thrown hand grenade: bounces off blocks and goes off when its fuse runs out. */
+public class GrenadeEntity extends ThrowableItemProjectile {
+    private static final int SMOKE_TICKS = 240;
+
+    private int age;
+    private int smokeLeft = -1;
+
+    public GrenadeEntity(EntityType<? extends GrenadeEntity> type, Level level) {
+        super(type, level);
+    }
+
+    public GrenadeEntity(Level level, LivingEntity thrower) {
+        super(ModEntities.GRENADE.get(), thrower, level);
+    }
+
+    public GrenadeEntity(Level level, double x, double y, double z) {
+        super(ModEntities.GRENADE.get(), x, y, z, level);
+    }
+
+    @Override
+    protected Item getDefaultItem() {
+        return ModItems.byName("frag_grenade");
+    }
+
+    public GrenadeItem.Kind kind() {
+        return getItem().getItem() instanceof GrenadeItem g ? g.kind() : GrenadeItem.Kind.FRAG;
+    }
+
+    @Override
+    protected float getGravity() {
+        return 0.05F;
+    }
+
+    @Override
+    protected void onHitBlock(BlockHitResult hit) {
+        super.onHitBlock(hit);
+        Vec3 v = getDeltaMovement();
+        Direction d = hit.getDirection();
+        double x = v.x;
+        double y = v.y;
+        double z = v.z;
+        switch (d.getAxis()) {
+            case X -> {
+                x = -x * 0.35;
+                y *= 0.7;
+                z *= 0.7;
+            }
+            case Y -> {
+                y = -y * 0.3;
+                x *= 0.6;
+                z *= 0.6;
+            }
+            case Z -> {
+                z = -z * 0.35;
+                y *= 0.7;
+                x *= 0.7;
+            }
+        }
+        if (d == Direction.UP && Math.abs(y) < 0.08) {
+            y = 0;
+        }
+        if (v.lengthSqr() > 0.04 && !level().isClientSide) {
+            level().playSound(null, getX(), getY(), getZ(), SoundEvents.CHAIN_HIT, SoundSource.NEUTRAL, 0.5F, 1.4F);
+        }
+        setDeltaMovement(x, y, z);
+        Vec3 at = hit.getLocation();
+        setPos(at.x + d.getStepX() * 0.06, at.y + d.getStepY() * 0.06, at.z + d.getStepZ() * 0.06);
+    }
+
+    @Override
+    protected void onHitEntity(EntityHitResult hit) {
+        setDeltaMovement(getDeltaMovement().scale(-0.15));
+    }
+
+    @Override
+    protected void onHit(HitResult result) {
+        super.onHit(result); // never discard on impact (unlike a snowball)
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            if (smokeLeft < 0 && tickCount % 3 == 0) {
+                level().addParticle(ParticleTypes.SMOKE, getX(), getY() + 0.1, getZ(), 0, 0.01, 0);
+            }
+            return;
+        }
+        if (smokeLeft >= 0) {
+            smoke();
+            return;
+        }
+        age++;
+        if (age >= kind().fuse) {
+            detonate(kind());
+        }
+    }
+
+    private Level.ExplosionInteraction blockInteraction() {
+        return TycoonConfig.COMMON.grenadesBreakBlocks.get() ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE;
+    }
+
+    private void detonate(GrenadeItem.Kind kind) {
+        ServerLevel level = (ServerLevel) level();
+        switch (kind) {
+            case FRAG -> {
+                level.explode(this, damageSources().explosion(this, getOwner()), null, getX(), getY(0.1), getZ(), 3.2F, false, blockInteraction());
+                discard();
+            }
+            case INCENDIARY -> {
+                level.explode(this, damageSources().explosion(this, getOwner()), null, getX(), getY(0.1), getZ(), 1.2F, false, Level.ExplosionInteraction.NONE);
+                level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 0.3, getZ(), 80, 1.6, 0.4, 1.6, 0.05);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.NEUTRAL, 1.0F, 0.8F);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(4.0))) {
+                    if (e.distanceToSqr(this) <= 16.0) {
+                        e.setSecondsOnFire(8);
+                    }
+                }
+                if (TycoonConfig.COMMON.incendiaryPlacesFire.get()) {
+                    BlockPos center = blockPosition();
+                    for (BlockPos pos : BlockPos.betweenClosed(center.offset(-2, -1, -2), center.offset(2, 1, 2))) {
+                        if (pos.distSqr(center) <= 6.5 && level.isEmptyBlock(pos) && level.random.nextFloat() < 0.7F
+                                && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) {
+                            level.setBlockAndUpdate(pos, BaseFireBlock.getState(level, pos));
+                        }
+                    }
+                }
+                discard();
+            }
+            case FLASHBANG -> {
+                level.sendParticles(ParticleTypes.FLASH, getX(), getY() + 0.2, getZ(), 1, 0, 0, 0, 0);
+                level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.2, getZ(), 30, 0.3, 0.3, 0.3, 0.25);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, SoundSource.NEUTRAL, 3.0F, 1.6F);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, 1.0F, 1.8F);
+                Vec3 at = position().add(0, 0.2, 0);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(16.0))) {
+                    double dist = e.distanceTo(this);
+                    if (dist > 16.0) {
+                        continue;
+                    }
+                    HitResult sight = level.clip(new ClipContext(e.getEyePosition(), at, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, e));
+                    if (sight.getType() != HitResult.Type.MISS) {
+                        continue;
+                    }
+                    float f = (float) (1.0 - dist / 16.0);
+                    int ticks = 40 + (int) (120 * f);
+                    e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, ticks, 0), getOwner());
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, e instanceof Player ? 0 : 3), getOwner());
+                    if (e instanceof Player) {
+                        e.addEffect(new MobEffectInstance(MobEffects.CONFUSION, ticks + 40, 0), getOwner());
+                    } else {
+                        e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 1), getOwner());
+                        if (e instanceof Mob mob) {
+                            mob.setTarget(null);
+                            mob.getNavigation().stop();
+                        }
+                    }
+                }
+                discard();
+            }
+            case SMOKE -> {
+                smokeLeft = SMOKE_TICKS;
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.0F, 0.6F);
+            }
+        }
+    }
+
+    private void smoke() {
+        ServerLevel level = (ServerLevel) level();
+        smokeLeft--;
+        if (smokeLeft % 2 == 0) {
+            level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + 0.3, getZ(), 4, 1.4, 0.6, 1.4, 0.012);
+        }
+        if (smokeLeft % 20 == 0) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5.0))) {
+                if (e.distanceToSqr(this) <= 25.0) {
+                    e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, true, false));
+                    if (e instanceof Mob mob) {
+                        mob.setTarget(null);
+                    }
+                }
+            }
+        }
+        if (smokeLeft <= 0) {
+            discard();
+        }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putInt("Age", age);
+        tag.putInt("Smoke", smokeLeft);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        age = tag.getInt("Age");
+        smokeLeft = tag.contains("Smoke") ? tag.getInt("Smoke") : -1;
+    }
+}

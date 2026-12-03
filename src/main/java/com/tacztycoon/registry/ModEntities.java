@@ -2,6 +2,7 @@ package com.tacztycoon.registry;
 
 import com.tacztycoon.TaczTycoon;
 import com.tacztycoon.entity.ArmsDealerEntity;
+import com.tacztycoon.entity.GrenadeEntity;
 import com.tacztycoon.entity.ShopkeeperEntity;
 import com.tacztycoon.entity.TycoonNpc;
 import net.minecraft.world.entity.EntityType;
@@ -26,6 +27,13 @@ public final class ModEntities {
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(10)
                     .build(TaczTycoon.id("shopkeeper").toString()));
+
+    public static final RegistryObject<EntityType<GrenadeEntity>> GRENADE = ENTITY_TYPES.register("grenade",
+            () -> EntityType.Builder.<GrenadeEntity>of(GrenadeEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(6)
+                    .updateInterval(5)
+                    .build(TaczTycoon.id("grenade").toString()));
 
     private ModEntities() {
     }

@@ -5,6 +5,8 @@ import com.tacztycoon.compat.TaczCompat;
 import com.tacztycoon.config.TycoonConfig;
 import com.tacztycoon.economy.EconomyService;
 import com.tacztycoon.economy.Money;
+import com.tacztycoon.gunmod.GunParts;
+import com.tacztycoon.item.TinkeredPartItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -43,11 +45,14 @@ public final class GunEnchantEvents {
     private static final ResourceLocation BULLET = new ResourceLocation("tacz", "bullet");
     /** TaCZ hurts twice per hit (armour-piercing part + the rest); proc-style effects run once per target per tick. */
     private static final Map<Entity, Long> LAST_PROC = new WeakHashMap<>();
+    private static final Map<Entity, Long> PART_PROC = new WeakHashMap<>();
+    /** Manyullyn "Insatiable": shooter -> {target id, stacks, last hit tick}. */
+    private static final Map<Entity, long[]> INSATIABLE = new WeakHashMap<>();
 
     private GunEnchantEvents() {
     }
 
-    private static boolean isBullet(DamageSource source) {
+    public static boolean isBullet(DamageSource source) {
         Entity direct = source.getDirectEntity();
         if (direct != null && BULLET.equals(ForgeRegistries.ENTITY_TYPES.getKey(direct.getType()))) {
             return true;
@@ -62,7 +67,17 @@ public final class GunEnchantEvents {
             return null;
         }
         ItemStack gun = shooter.getMainHandItem();
-        return TaczCompat.isGun(gun) && gun.isEnchanted() ? gun : null;
+        return TaczCompat.isGun(gun) && (gun.isEnchanted() || GunParts.hasParts(gun)) ? gun : null;
+    }
+
+    /** True the first time this is called for the target in a game tick. */
+    private static boolean once(Map<Entity, Long> map, Entity target, long now) {
+        Long last = map.get(target);
+        if (last != null && last == now) {
+            return false;
+        }
+        map.put(target, now);
+        return true;
     }
 
     private static int level(ItemStack gun, Enchantment ench) {
@@ -96,8 +111,48 @@ public final class GunEnchantEvents {
         if (pointBlank > 0 && distance <= 8.0F) {
             mult += 0.12F * pointBlank;
         }
+        // Tinkers' part traits
+        Map<String, Integer> parts = GunParts.levels(gun);
+        long now = target.level().getGameTime();
+        boolean firstPartThisTick = !parts.isEmpty() && once(PART_PROC, target, now);
+        int cobalt = GunParts.level(parts, "cobalt");
+        if (cobalt > 0) {
+            mult += 0.05F * cobalt;
+            shooter.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, cobalt - 1, true, false));
+        }
+        int manyullyn = GunParts.level(parts, "manyullyn");
+        if (manyullyn > 0) {
+            long[] state = INSATIABLE.get(shooter);
+            int stacks = 0;
+            if (state != null && state[0] == target.getId() && now - state[2] <= 60) {
+                stacks = (int) state[1];
+                if (firstPartThisTick) {
+                    stacks = Math.min(5, stacks + 1);
+                }
+            }
+            INSATIABLE.put(shooter, new long[]{target.getId(), stacks, now});
+            mult += 0.04F * manyullyn * stacks;
+        }
+        int bronze = GunParts.level(parts, "amethyst_bronze");
+        if (bronze > 0 && target.getArmorValue() > 0) {
+            mult += 0.08F * bronze;
+        }
         float amount = event.getAmount() * mult;
         event.setAmount(amount);
+
+        int hepatizon = GunParts.level(parts, "hepatizon");
+        if (hepatizon > 0) {
+            target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, hepatizon - 1), shooter);
+        }
+        int slimesteel = GunParts.level(parts, "slimesteel");
+        if (slimesteel > 0 && firstPartThisTick) {
+            target.knockback(0.4F * slimesteel, shooter.getX() - target.getX(), shooter.getZ() - target.getZ());
+        }
+        int netherite = GunParts.level(parts, "netherite");
+        if (netherite > 0) {
+            target.setSecondsOnFire(2 * netherite);
+            shooter.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 80, 0, true, false));
+        }
 
         int incendiary = level(gun, GunEnchantments.INCENDIARY.get());
         if (incendiary > 0) {
@@ -140,8 +195,28 @@ public final class GunEnchantEvents {
             return;
         }
         ItemStack gun = firedGun(event.getSource());
-        if (gun == null || !(event.getSource().getEntity() instanceof ServerPlayer player)) {
+        if (gun == null || !(event.getSource().getEntity() instanceof LivingEntity shooter)) {
             return;
+        }
+        Map<String, Integer> parts = GunParts.levels(gun);
+        int queens = GunParts.level(parts, "queens_slime");
+        if (queens > 0) {
+            shooter.heal(2.0F * queens);
+            shooter.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, false));
+        }
+        int pigIron = GunParts.level(parts, "pig_iron");
+        if (pigIron > 0 && shooter instanceof Player p) {
+            p.getFoodData().eat(2 * pigIron, 0.5F);
+        }
+        if (!(shooter instanceof ServerPlayer player)) {
+            return;
+        }
+        int roseGold = GunParts.level(parts, "rose_gold");
+        if (roseGold > 0 && target instanceof Enemy) {
+            long paid = EconomyService.payForGoods(player.server, player.getUUID(), Money.toCents(1.0D * roseGold), 1.0D);
+            if (paid > 0) {
+                EconomyService.sync(player);
+            }
         }
         int scavenger = level(gun, GunEnchantments.SCAVENGER.get());
         if (scavenger > 0 && player.getRandom().nextFloat() < Math.min(0.75F, 0.25F * scavenger)) {
@@ -176,6 +251,22 @@ public final class GunEnchantEvents {
     public static void onAnvil(AnvilUpdateEvent event) {
         ItemStack left = event.getLeft();
         ItemStack right = event.getRight();
+        if (TaczCompat.isGun(left) && right.getItem() instanceof TinkeredPartItem part) {
+            if (part.material().equals(GunParts.installed(left, part.slot()))) {
+                return;
+            }
+            ItemStack out = GunParts.install(left, part.slot(), part.material());
+            int cost = 4;
+            String name = event.getName();
+            if (name != null && !name.isBlank() && !name.equals(left.getHoverName().getString())) {
+                out.setHoverName(Component.literal(name));
+                cost++;
+            }
+            event.setOutput(out);
+            event.setCost(cost);
+            event.setMaterialCost(1);
+            return;
+        }
         if (!TaczCompat.isGun(left) || !right.is(Items.ENCHANTED_BOOK)) {
             return;
         }

@@ -4,6 +4,7 @@ import com.tacztycoon.TaczTycoon;
 import com.tacztycoon.compat.TaczCompat;
 import com.tacztycoon.enchant.GunEnchantments;
 import com.tacztycoon.item.BlueprintItem;
+import com.tacztycoon.item.TinkeredPartItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -28,8 +29,8 @@ public final class ModCreativeTabs {
                     if (path.startsWith("incomplete_") || path.equals("blueprint")) {
                         return;
                     }
-                    if (path.endsWith("_cast") && !ModList.get().isLoaded("tconstruct")) {
-                        return; // Tinkers' Construct casts
+                    if ((path.endsWith("_cast") || entry.get() instanceof TinkeredPartItem) && !ModList.get().isLoaded("tconstruct")) {
+                        return; // Tinkers' Construct casts and parts
                     }
                     output.accept(entry.get());
                 });

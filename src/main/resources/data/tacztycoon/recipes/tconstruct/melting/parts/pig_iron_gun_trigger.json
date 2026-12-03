@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:pig_iron_gun_trigger"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "tconstruct:molten_pig_iron"
+  },
+  "temperature": 811,
+  "time": 70
+}

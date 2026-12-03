@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "P P",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "tacztycoon:polymer_sheet"
+    },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:tactical_leggings"
+  }
+}

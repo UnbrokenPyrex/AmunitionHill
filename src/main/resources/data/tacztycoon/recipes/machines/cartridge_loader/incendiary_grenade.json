@@ -1,0 +1,27 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "cartridge_loader",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blaze_powder"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/iron"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:incendiary_grenade",
+    "count": 4
+  },
+  "time": 60
+}

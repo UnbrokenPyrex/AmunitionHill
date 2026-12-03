@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tacztycoon:item/amethyst_bronze_gun_barrel"
+  }
+}

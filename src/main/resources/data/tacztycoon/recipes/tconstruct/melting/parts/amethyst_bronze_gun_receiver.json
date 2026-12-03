@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:amethyst_bronze_gun_receiver"
+  },
+  "result": {
+    "amount": 270,
+    "tag": "tconstruct:molten_amethyst_bronze"
+  },
+  "temperature": 820,
+  "time": 130
+}

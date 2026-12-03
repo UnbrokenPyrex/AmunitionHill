@@ -802,3 +802,194 @@ def gradient_map(img, stops, keep=0.18):
             px[x, y] = (int(nr * (1 - keep) + r * keep), int(ng * (1 - keep) + g * keep),
                         int(nb * (1 - keep) + b * keep), a)
     return out
+
+
+# ---------------------------------------------------------------- tactical armour & grenades
+HELMET_ROWS = [
+    '................',
+    '................',
+    '.....oooooo.....',
+    '...oohhllmmoo...',
+    '..ohllmmmmmmdo..',
+    '..olmmmmmmmmdo..',
+    '.olmmmmmmmmmmdo.',
+    '.ommaaaaaaaammo.',
+    '.omaABBBBBBAamo.',
+    '.omdaaaaaaaadmo.',
+    '.oddo......oddo.',
+    '..oo........oo..',
+]
+VEST_ROWS = [
+    '...ooo....ooo...',
+    '...olmo..omdo...',
+    '..olmmmoommmdo..',
+    '.olmmmmmmmmmmdo.',
+    '.olmmmmddmmmmdo.',
+    '.olmmmmddmmmmdo.',
+    '.olmmmmddmmmmdo.',
+    '.oaaaaaaaaaaaao.',
+    '.oaAAaaAAaaAAao.',
+    '.oaaaaaaaaaaaao.',
+    '.oddddddddddddo.',
+    '..oooooooooooo..',
+]
+LEGGINGS_ROWS = [
+    '..oooooooooooo..',
+    '..oaAAAAAAAAao..',
+    '..ohmmmmmmmmdo..',
+    '..olmmmoommmdo..',
+    '..olmmo..olmdo..',
+    '..olmmo..olmdo..',
+    '..oaAao..oaAao..',
+    '..olmmo..olmdo..',
+    '..olmmo..olmdo..',
+    '..olmdo..olmdo..',
+    '..odddo..odddo..',
+    '..ooooo..ooooo..',
+]
+BOOTS_ROWS = [
+    '................',
+    '...oooo..oooo...',
+    '...olmo..olmo...',
+    '...olmo..olmo...',
+    '...oaAo..oaAo...',
+    '...olmo..olmo...',
+    '..olmmo..olmmo..',
+    '.olmmmo..olmmmo.',
+    '.oddddo..oddddo.',
+    '.oooooo..oooooo.',
+]
+
+
+def armor_icon(kind):
+    rows = {'helmet': HELMET_ROWS, 'vest': VEST_ROWS, 'leggings': LEGGINGS_ROWS, 'boots': BOOTS_ROWS}[kind]
+    cv = Canvas()
+    cv.ascii(rows, 0, 2 if kind != 'leggings' else 2)
+    return cv
+
+
+FRAG_ROWS = [
+    '.......oo.......',
+    '......oAAo......',
+    '.....oABao......',
+    '.....ooAoo......',
+    '....odmlmdo.....',
+    '...odhmlmhdo....',
+    '..odmlmlmlmdo...',
+    '..olmhmlmhmlo...',
+    '..odmlmlmlmdo...',
+    '..olmhmlmhmlo...',
+    '...odmlmlmdo....',
+    '....odddddo.....',
+    '.....ooooo......',
+]
+CAN_ROWS = [
+    '.......oo.......',
+    '......oAAo......',
+    '.....oABBo......',
+    '....ooooooo.....',
+    '....ohllmdo.....',
+    '....olmmmdo.....',
+    '....oxxxxxo.....',
+    '....olmmmdo.....',
+    '....olmmmdo.....',
+    '....oxxxxxo.....',
+    '....olmmmdo.....',
+    '....odddddo.....',
+    '.....ooooo......',
+]
+FLASH_ROWS = [
+    '.......oo.......',
+    '......oAAo......',
+    '.....oABBo......',
+    '....ooooooo.....',
+    '....ohllmdo.....',
+    '....oxmxmxo.....',
+    '....olmmmdo.....',
+    '....oxmxmxo.....',
+    '....olmmmdo.....',
+    '....oxmxmxo.....',
+    '....olmmmdo.....',
+    '....odddddo.....',
+    '.....ooooo......',
+]
+
+
+def grenade(kind):
+    cv = Canvas()
+    cv.ascii({'frag': FRAG_ROWS, 'flashbang': FLASH_ROWS}.get(kind, CAN_ROWS), 1, 2)
+    return cv
+
+
+def armor_layer(layer, palette, heavy=False, seed=7):
+    """64x32 humanoid armour texture. Layer 1: helmet, vest and arms, boots. Layer 2: leggings."""
+    import random
+    rnd = random.Random(seed + layer)
+    img = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
+    c = palette
+
+    def fill(x0, y0, x1, y1, base='m', edge=True, camo=True):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                col = c[base]
+                if camo:
+                    r = rnd.random()
+                    col = c['d'] if r < 0.16 else c['l'] if r > 0.88 else col
+                if edge and (x in (x0, x1 - 1) or y in (y0, y1 - 1)):
+                    col = c['o']
+                img.putpixel((x, y), col)
+
+    def band(x0, y, x1, key='a'):
+        for x in range(x0, x1):
+            img.putpixel((x, y), c[key])
+
+    if layer == 1:
+        # head: top, bottom, sides, front, back
+        fill(8, 0, 16, 8)
+        fill(16, 0, 24, 8, edge=False)
+        fill(0, 8, 8, 14)               # right side
+        fill(16, 8, 24, 14)             # left side
+        fill(24, 8, 32, 15)             # back
+        fill(8, 8, 16, 11)              # front: brim only, the face stays open
+        for x in range(8, 16):          # goggles / visor
+            img.putpixel((x, 11), c['a'])
+        for x in (9, 10, 13, 14):
+            img.putpixel((x, 11), c['B'] if heavy else c['A'])
+        if heavy:                       # heavy helmet: armoured jaw guard
+            for y in (13, 14):
+                for x in range(8, 16):
+                    img.putpixel((x, y), c['d'] if x in (8, 15) or y == 14 else c['m'])
+        for x0 in (0, 16, 24):
+            band(x0, 11, x0 + 8, 'a')
+        # body (vest)
+        fill(20, 16, 28, 20)
+        fill(28, 16, 36, 20, edge=False)
+        for x0, w in ((16, 4), (20, 8), (28, 4), (32, 8)):
+            fill(x0, 20, x0 + w, 32)
+        for x0, x1 in ((21, 23), (25, 27)):  # pouches
+            for y in range(26, 30):
+                for x in range(x0, x1):
+                    img.putpixel((x, y), c['a'])
+        band(20, 24, 28, 'A')
+        band(32, 24, 40, 'A')
+        # arms: shoulder pads
+        fill(44, 16, 48, 20)
+        for x0 in (40, 44, 48, 52):
+            fill(x0, 20, x0 + 4, 25 if not heavy else 27)
+        # boots: lower legs
+        for x0 in (0, 4, 8, 12):
+            fill(x0, 27, x0 + 4, 32)
+            band(x0, 27, x0 + 4, 'a')
+        fill(8, 16, 12, 20, edge=False)
+    else:
+        # leggings: waist (body box) and legs
+        for x0, w in ((16, 4), (20, 8), (28, 4), (32, 8)):
+            fill(x0, 26, x0 + w, 32)
+            band(x0, 26, x0 + w, 'a')
+        fill(4, 16, 8, 20)
+        for x0 in (0, 4, 8, 12):
+            fill(x0, 20, x0 + 4, 31)
+            band(x0, 24, x0 + 4, 'A')       # knee pads
+            if heavy:
+                band(x0, 25, x0 + 4, 'A')
+    return img
