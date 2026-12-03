@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,7 +21,107 @@ jobs:
           gradle-version: '8.8'
       - name: Build
         run: gradle build --no-daemon --stacktrace
+      - name: Show jar contents
+        run: |
+          ls -la build/libs
+          unzip -l build/libs/*.jar | tail -n 1
+          echo "classes: $(unzip -l build/libs/*.jar | grep -c '\.class$')"
       - uses: actions/upload-artifact@v4
         with:
           name: tacztycoon-jar
           path: build/libs/*.jar
+
+  # Boots a real Forge 1.20.1 server with TaCZ + Create + Mekanism and the freshly built jar,
+  # then fails if the mod (or any of its recipes, prices or shop files) logged an error.
+  server-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/download-artifact@v4
+        with:
+          name: tacztycoon-jar
+          path: jar
+      - name: Install Forge server
+        run: |
+          mkdir -p server/mods
+          cd server
+          curl -sSLfo installer.jar https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-installer.jar
+          java -jar installer.jar --installServer > install.log 2>&1 || (tail -n 50 install.log; exit 1)
+          echo "eula=true" > eula.txt
+          printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nmax-tick-time=-1\n' > server.properties
+          cp ../jar/*.jar mods/
+      - name: Download TaCZ, Create and Mekanism from Modrinth
+        run: python3 .github/scripts/fetch_mods.py server/mods
+      - name: Run server
+        run: |
+          cd server
+          mkfifo console_in
+          (
+            for i in $(seq 1 120); do
+              if grep -q "Done (" logs/latest.log 2>/dev/null; then break; fi
+              sleep 5
+            done
+            echo "tycoon top"; sleep 3
+            echo "reload"; sleep 25
+            echo "stop"
+          ) > console_in &
+          timeout 900 ./run.sh nogui < console_in > console.log 2>&1 || true
+      - name: Check log
+        run: |
+          cd server
+          echo "===== tycoon lines ====="
+          grep -iE "tacztycoon|tycoon" logs/latest.log | head -n 80 || true
+          echo "===== loaded mods ====="
+          grep -E "Found mod file|mod file" logs/latest.log | grep -iE "tacz|create|mekanism" | head -n 20 || true
+          echo "===== problems mentioning this mod ====="
+          if grep -iE "ERROR|Exception|Parsing error|Couldn't parse|Failed to" logs/latest.log | grep -iE "tacztycoon|tycoon"; then
+            echo "::error::tacztycoon logged errors"; exit 1
+          fi
+          grep -q "Done (" logs/latest.log || { echo "::error::server did not finish starting"; tail -n 120 logs/latest.log; exit 1; }
+          grep -q "Loaded [1-9][0-9]* tycoon sell prices" logs/latest.log || { echo "::error::prices not loaded"; exit 1; }
+          grep -q "Loaded [1-9][0-9]* tycoon shop offers" logs/latest.log || { echo "::error::shop not loaded"; exit 1; }
+          echo "Server started cleanly with TaCZ Tycoon."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: server-logs
+          path: |
+            server/logs/
+            server/console.log
+            server/crash-reports/
+
+  release:
+    needs: [build, server-test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tacztycoon-jar
+          path: jar
+      - name: Publish "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest jar/*.jar \
+            --title "TaCZ Tycoon Edition (latest build)" \
+            --notes "Built from ${GITHUB_SHA::7}. Drop the jar into your mods folder next to Timeless and Classics Zero and Create (Mekanism optional). Minecraft 1.20.1 Forge."
+      - name: Copy jar to the builds branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/out && cp jar/*.jar /tmp/out/
+          git checkout --orphan builds
+          git rm -rf . > /dev/null
+          cp /tmp/out/*.jar .
+          git add *.jar
+          git commit -m "Build ${GITHUB_SHA::7}"
+          git push -f origin builds

@@ -113,11 +113,16 @@ Prices and shop stock are plain JSON, so a datapack can change them without touc
 
 Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallback unless you give them a price.
 
+## Download
+
+Grab `tacztycoon-1.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Every push to `main` rebuilds it. GitHub Actions compiles the jar, boots a real Forge 1.20.1 server with TaCZ, Create and Mekanism to check that it loads without errors, and only then publishes it.
+
 ## Building from source
 
 The jar has to be compiled with Gradle, which downloads Minecraft and Forge.
 
-**Easiest (no setup):** push this folder to a GitHub repository. The included workflow (`.github/workflows/build.yml`) builds the jar automatically. Download it from the run's *Artifacts* (`tacztycoon-jar`).
+**Easiest (no setup):** push to GitHub. The included workflow (`.github/workflows/build.yml`) builds, tests and releases the jar automatically.
 
 **On your PC:** install Java 17 (Temurin), then in this folder run:
 ```
