@@ -26,8 +26,8 @@ import java.util.Map;
  * Files load in id order; a later entry for the same item + nbt overrides an earlier one, price 0 removes it.
  */
 public final class PriceRegistry extends SimpleJsonResourceReloadListener {
-    public static final PriceRegistry INSTANCE = new PriceRegistry();
     private static final Gson GSON = new GsonBuilder().create();
+    public static final PriceRegistry INSTANCE = new PriceRegistry();
 
     private volatile PriceTable table = PriceTable.EMPTY;
 

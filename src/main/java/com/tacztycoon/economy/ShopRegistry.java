@@ -27,8 +27,8 @@ import java.util.Map;
  * Offers for items from mods that are not installed are skipped.
  */
 public final class ShopRegistry extends SimpleJsonResourceReloadListener {
-    public static final ShopRegistry INSTANCE = new ShopRegistry();
     private static final Gson GSON = new GsonBuilder().create();
+    public static final ShopRegistry INSTANCE = new ShopRegistry();
 
     private volatile List<ShopOffer> offers = List.of();
 
