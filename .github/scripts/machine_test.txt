@@ -1,0 +1,13 @@
+forceload add 0 0 15 15
+setblock 0 120 0 tacztycoon:arms_foundry
+data merge block 0 120 0 {Energy:150000,Items:{Size:6,Items:[{Slot:0,id:"minecraft:iron_ingot",Count:3b},{Slot:1,id:"minecraft:coal",Count:3b}]}}
+setblock 2 120 0 tacztycoon:cartridge_loader
+data merge block 2 120 0 {Energy:150000,Items:{Size:6,Items:[{Slot:0,id:"tacztycoon:pistol_casings",Count:2b},{Slot:1,id:"tacztycoon:bullet_9mm",Count:2b},{Slot:2,id:"tacztycoon:nitro_propellant",Count:2b}]}}
+setblock 4 120 0 tacztycoon:arms_fabricator
+data merge block 4 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacz:ak47",Tier:2}},{Slot:1,id:"tacztycoon:standard_receiver",Count:1b},{Slot:2,id:"tacztycoon:standard_barrel",Count:1b},{Slot:3,id:"tacztycoon:standard_trigger_group",Count:1b},{Slot:4,id:"tacztycoon:standard_stock",Count:1b}]}}
+setblock 6 120 0 tacztycoon:combustion_generator
+setblock 7 120 0 tacztycoon:rifling_lathe
+data merge block 6 120 0 {Items:{Size:1,Items:[{Slot:0,id:"minecraft:coal",Count:8b}]}}
+data merge block 7 120 0 {Selected:"tacztycoon:machines/rifling_lathe/standard_barrel",Items:{Size:5,Items:[{Slot:0,id:"tacztycoon:gun_steel_ingot",Count:2b}]}}
+setblock 9 120 0 tacztycoon:arms_fabricator
+data merge block 9 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:sunforge",Tier:5}},{Slot:1,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:deagle",GunFireMode:"SEMI",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}},{Slot:2,id:"tacztycoon:legendary_core",Count:1b},{Slot:3,id:"minecraft:gold_block",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}

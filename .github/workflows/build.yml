@@ -67,6 +67,10 @@ jobs:
               if grep -q "Done (" logs/latest.log 2>/dev/null; then break; fi
               sleep 5
             done
+            cat ../.github/scripts/machine_test.txt
+            sleep 25
+            cat ../.github/scripts/machine_check.txt
+            sleep 3
             echo "tycoon top"; sleep 3
             echo "reload"; sleep 25
             echo "stop"
@@ -88,7 +92,15 @@ jobs:
           grep -q "Loaded [1-9][0-9]* tycoon shop offers" logs/latest.log || { echo "::error::shop not loaded"; exit 1; }
           grep "TaCZ Tycoon content check" logs/latest.log || true
           grep -q "all TaCZ ids present" logs/latest.log || { echo "::error::some recipe or shop output points at a missing TaCZ gun/ammo/attachment"; exit 1; }
-          echo "Server started cleanly with TaCZ Tycoon."
+          echo "===== machine test ====="
+          grep "has the following block data" logs/latest.log | cut -c1-400 || true
+          check() { grep "has the following block data" logs/latest.log | grep -q "$1" || { echo "::error::machine test failed: $2"; exit 1; }; }
+          check 'tacztycoon:gun_steel_ingot' "Arms Foundry did not make gun steel"
+          check 'AmmoId: "tacz:9mm"' "Cartridge Loader did not load 9mm"
+          check 'GunId: "tacz:ak47"' "Arms Fabricator did not build the AKM"
+          check 'tacztycoon:standard_barrel' "Rifling Lathe (powered by the Combustion Generator, recipe picked) did not make a barrel"
+          check 'GunId: "tacztycoon:sunforge"' "Arms Fabricator did not build the Sunforge legendary"
+          echo "Server started cleanly with TaCZ Tycoon and all machine tests passed."
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,6 @@
+data get block 0 120 0 Items
+data get block 2 120 0 Items
+data get block 4 120 0 Items
+data get block 7 120 0 Items
+data get block 9 120 0 Items
+data get block 6 120 0 Energy
