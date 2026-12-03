@@ -388,8 +388,10 @@ def nether_forge():
     for x in range(2, 11):
         for z in (2, 4, 8, 10):
             t.set(x, 0, z, 'polished_basalt[axis=x]')
-        t.set(x, 0, 3, 'lava[level=0]')
-        t.set(x, 0, 9, 'lava[level=0]')
+        # a walkway runs down the middle (x = 5..7) from the door to the hearth
+        lava = 'polished_blackstone_bricks' if 5 <= x <= 7 else 'lava[level=0]'
+        t.set(x, 0, 3, lava)
+        t.set(x, 0, 9, lava)
     # the great hearth at the back, with an Arms Foundry built in
     t.fill(4, 1, 11, 8, 4, 11, 'nether_bricks')
     t.set(6, 1, 11, f'{MODID}:arms_foundry[facing=south,lit=false]')
