@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.ember.name",
+  "display": "tacztycoon:ember_display",
+  "data": "tacztycoon:ember_data",
+  "tooltip": "tacztycoon.gun.ember.desc",
+  "type": "pistol",
+  "sort": 812
+}

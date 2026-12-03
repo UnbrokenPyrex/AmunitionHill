@@ -240,6 +240,8 @@ public final class RecipePruner {
         MachineBlockEntity.clearCaches();
         ShopRegistry.INSTANCE.invalidateAvailability();
 
+        long drafts = kept.stream().filter(r -> r instanceof com.tacztycoon.recipe.DraftingRecipe).count();
+        TaczTycoon.LOGGER.info("TaCZ Tycoon drafting: {} blueprints can be drawn at the Drafting Table", drafts);
         TaczTycoon.LOGGER.info("TaCZ Tycoon recipes: removed {} Gun Smith Table recipes, converted {} to the Arms Fabricator, "
                 + "kept {} that could not be converted; skipped {} Tycoon recipes for content this TaCZ version does not have {}",
                 removed, converted, leftovers, pruned, prunedIds.isEmpty() ? "" : prunedIds);

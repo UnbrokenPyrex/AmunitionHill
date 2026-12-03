@@ -1,0 +1,22 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:blaze_gun_barrel"
+  },
+  "time": 240,
+  "energy_per_tick": 80
+}

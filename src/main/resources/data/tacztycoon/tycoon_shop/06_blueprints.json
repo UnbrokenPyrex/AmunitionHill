@@ -528,6 +528,59 @@
       "nbt": "{Gun:\"tacztycoon:goliath\"}",
       "price": 16000,
       "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:ember\"}",
+      "price": 300
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:hellhound\"}",
+      "price": 1200,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:blaze_thrower\"}",
+      "price": 16000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:magma_mortar\"}",
+      "price": 16000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:glacier\"}",
+      "price": 5000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:avalanche\"}",
+      "price": 16000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:stormcaller\"}",
+      "price": 5000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:soulreaver\"}",
+      "price": 5000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:voidpiercer\"}",
+      "price": 16000,
+      "rank": 3
     }
   ]
 }

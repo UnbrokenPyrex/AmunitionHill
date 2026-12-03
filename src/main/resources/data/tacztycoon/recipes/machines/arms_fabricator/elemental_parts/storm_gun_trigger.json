@@ -1,0 +1,27 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_trigger_group"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:lightning_rod"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:storm_gun_trigger"
+  },
+  "time": 240,
+  "energy_per_tick": 80
+}

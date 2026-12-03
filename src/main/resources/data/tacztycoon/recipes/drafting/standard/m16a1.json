@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:drafting",
+  "category": "standard",
+  "sort": 1019,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dyes/blue"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_ingot"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:blueprint",
+    "nbt": "{Gun:\"tacz:m16a1\"}"
+  }
+}

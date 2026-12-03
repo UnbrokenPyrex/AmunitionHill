@@ -20,7 +20,7 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 
 ## Install
 
-1. Download `tacztycoon-4.0.0.jar` (see *Download* below).
+1. Download `tacztycoon-4.1.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -42,7 +42,7 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 
 6. **Build a factory.** The four **Tycoon machines** are the cheapest way to make everything (see below). Feed finished goods into a **Shipping Crate** with hoppers, funnels or belts and get paid automatically, even while you're offline.
 
-![Generator, foundry, rifling lathe, arms fabricator, cartridge loader, gunsmith bench and shipping crate, in game](https://raw.githubusercontent.com/UnbrokenPyrex/AmunitionHill/screens/3_closeup_left.png)
+![Generator, foundry, rifling lathe, arms fabricator, cartridge loader, gunsmith bench and shipping crate, in game](https://raw.githubusercontent.com/UnbrokenPyrex/AmunitionHill/screens/03_closeup_left.png)
 
 *Screenshot taken automatically by CI on every build: a real client joins a real server and photographs every machine running.*
 
@@ -56,6 +56,67 @@ Every gun has **one blueprint**, and the parts you build it from decide how good
 * **Traits:** every Tinkers' metal or Chlorophyte barrel, receiver or trigger adds its metal's trait to the gun.
 * **Upgrade later at the Gunsmith Bench:** put the gun and a new part in, take the upgraded gun out, and the old part comes back to you. The bench shows the gun lying on it, plus its parts, quality, value and traits.
 * The gun's tooltip lists its quality, parts and traits.
+
+## Drafting Table: craft any blueprint
+
+The **Drafting Table** (crafting table + paper + 2 blue dye + planks, or $250 from the Shopkeeper) draws blueprints without needing the gun. Open it, pick a tab (Scrap, Standard, Military-Grade, Elite, Tycoon Arms, Elemental Arms, Legendary) or type in the search box, and click a gun. The cost comes out of your inventory; red icons are the materials you are missing.
+
+| Blueprint | Cost |
+|---|---|
+| Scrap gun | 4 paper, 1 blue dye, 2 iron ingots |
+| Standard gun | 6 paper, 1 blue dye, 2 gun steel ingots |
+| Military-Grade gun | 8 paper, 2 blue dye, 2 tactical polymer, 1 gold ingot |
+| Elite gun | 8 paper, 2 blue dye, 2 tactical alloy sheets, 1 diamond |
+| Tycoon Arms / Elemental Arms | its tier's cost + 1 of its signature item |
+| Legendary | 8 paper, 2 blue dye, a Legendary Core + its signature items |
+
+JEI shows every drafting recipe.
+
+## Elemental weapons and parts
+
+Five elements, each with its own **trait**. You get them two ways, and they stack (up to level IV):
+
+* **Elemental parts**: a barrel, receiver and trigger for each element, made in the Arms Fabricator from a Standard part plus the element's materials (barrel 2 units, receiver 3, trigger 1). They count as Military-Grade for quality and mix with any other parts.
+* **Elemental Arms**: guns with the element built in.
+
+| Element | Materials per unit | Trait | What it does |
+|---|---|---|---|
+| Blaze | 1 blaze rod | **Blazing** | Sets targets on fire, +6% damage per level to burning targets. At III every hit bursts into a ring of fire. |
+| Cryo | 2 packed ice + 4 snowballs | **Deep Freeze** | Freezes targets like powder snow (slower, then frozen solid); frozen-solid targets shatter for +15% per level. |
+| Storm | 1 lightning rod + 2 redstone | **Chain Lightning** | Each hit arcs to more hostile mobs nearby; wet targets take extra damage. |
+| Soul | 2 soul sand + 1 ghast tear | **Soul Harvest** | Withers targets and heals you; kills give stacking absorption hearts; extra damage to undead. |
+| Ender | 1 ender pearl + 1 chorus fruit | **Warp** | A chance to fling the target away and mark it (it glows); marked targets take extra damage. |
+
+| Elemental Arms | Tier | Element | Built on |
+|---|---|---|---|
+| **Ember** | Scrap | Blaze I | M1911 pistol |
+| **Hellhound** | Standard | Blaze II | sawn-off shotgun (dragon's breath) |
+| **Blaze Thrower** | Elite | Blaze III | a flamethrower: short range, a spray of fire |
+| **Magma Mortar** | Elite | Blaze III | grenade launcher with fire shells |
+| **Glacier** | Military-Grade | Cryo II | bolt-action rifle |
+| **Avalanche** | Elite | Cryo III | battle rifle |
+| **Stormcaller** | Military-Grade | Storm II | SMG |
+| **Soulreaver** | Military-Grade | Soul II | hand cannon |
+| **Voidpiercer** | Elite | Ender III | anti-materiel rifle |
+
+New grenades: **Cryo Grenade** (freezes everything within 5 blocks) and **Shock Grenade** (chain lightning to everything within 5 blocks and a short stun). Area effects never hit you, your pets or allies, and only hit other players if `elementsHitPlayers` is on.
+
+## Structures
+
+Abandoned arms-trade sites generate in new chunks, with loot chests full of **blueprints** (random guns of the site's tier), parts, ammo, grenades and **cash** (right-click a *Bundle of Cash* ($100) or a *Brick of Cash* ($1,000) to bank it).
+
+| Structure | Where | Best loot |
+|---|---|---|
+| **Abandoned Gun Shop** | Plains, forests, savanna, taiga, meadows | Scrap and Standard blueprints, parts, ammo, cash |
+| **Military Bunker** | Deserts, badlands, savanna, plains, snowy plains, taiga | Military blueprints, tactical armour, grenades, **Vault Maps** |
+| **Smuggler Camp** | Jungles | Military and Tycoon Arms blueprints, Chlorophyte, cash |
+| **Blaze Forge** | The Nether | Elemental Arms blueprints, Blaze parts, an Arms Foundry (guarded by blazes) |
+| **Frozen Outpost** | Snowy biomes | Cryo parts, Glacier and Avalanche blueprints, cryo grenades |
+| **Lost Arms Vault** | Deep underground (follow a Vault Map) | Elite and **Legendary** blueprints, Legendary Cores, bricks of cash (guarded) |
+
+Find one with `/locate structure tacztycoon:gun_shop` (and so on).
+
+![Every structure, placed side by side by the CI test](https://raw.githubusercontent.com/UnbrokenPyrex/AmunitionHill/screens/21_structure_300.png)
 
 ## Tycoon machines
 
@@ -73,7 +134,7 @@ All four run on **Forge Energy**: use the *Combustion Generator* (burns any furn
 
 * **Upgrades:** *Overclock Chip* (+50% speed each) and *Efficiency Chip* (−15% power each), up to 4 per slot in 2 slots.
 * **Automation:** insert from any side, pull from the output slot (hoppers, Create funnels, Mekanism transporters).
-* **Blueprints** are never used up. Buy them from the Shopkeeper, or reverse-engineer a gun you own: Fabricator + the gun + 8 paper + blue dye (you keep the gun).
+* **Blueprints** are never used up. Draw any of them at the **Drafting Table** (below), buy them from the Shopkeeper, find them in structures, or reverse-engineer a gun you own: Fabricator + the gun + 8 paper + blue dye (you keep the gun).
 * **Picking an output:** attachments of the same family and tier share materials. Load them and click the one you want in the panel on the right; the machine remembers it.
 * **JEI** shows every machine recipe when it's installed.
 
@@ -291,7 +352,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-4.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-4.1.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Building from source

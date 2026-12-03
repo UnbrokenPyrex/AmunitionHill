@@ -1,0 +1,34 @@
+{
+  "type": "tacztycoon:drafting",
+  "category": "elite",
+  "sort": 3059,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dyes/blue"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_alloy_sheet"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gems/diamond"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:blueprint",
+    "nbt": "{Gun:\"tacz:aa12\"}"
+  }
+}

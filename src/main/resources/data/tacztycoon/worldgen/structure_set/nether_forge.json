@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "tacztycoon:nether_forge",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 87120354,
+    "spacing": 24,
+    "separation": 8
+  }
+}

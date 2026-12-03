@@ -1,5 +1,6 @@
 package com.tacztycoon.compat.jei;
 
+import com.tacztycoon.client.screen.GuiDraw;
 import com.tacztycoon.machine.MachineType;
 import com.tacztycoon.recipe.MachineRecipe;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -21,7 +22,7 @@ import java.util.List;
 import java.util.Locale;
 
 public class MachineRecipeCategory implements IRecipeCategory<MachineRecipe> {
-    private static final int WIDTH = 150;
+    private static final int WIDTH = 168;
 
     private final MachineType machine;
     private final RecipeType<MachineRecipe> type;
@@ -90,10 +91,12 @@ public class MachineRecipeCategory implements IRecipeCategory<MachineRecipe> {
         g.fill(84, ay, 86, ay + 10, 0xFF8B8B8B);
         g.fill(86, ay + 2, 88, ay + 8, 0xFF8B8B8B);
         String time = String.format(Locale.ROOT, "%.1fs", recipe.time() / 20.0F);
-        String fe = String.format(Locale.ROOT, "%,d FE", (long) recipe.time() * recipe.energyPerTick());
+        String fe = GuiDraw.fe((long) recipe.time() * recipe.energyPerTick());
         var font = Minecraft.getInstance().font;
-        g.drawString(font, time, WIDTH - font.width(time), ay - 1, 0x606060, false);
-        g.drawString(font, fe, WIDTH - font.width(fe), ay + 9, 0x606060, false);
+        // right of the output slot (which ends at x = 114)
+        int textW = WIDTH - 118;
+        GuiDraw.fitRight(g, font, time, WIDTH, ay - 1, textW, 0x606060, false);
+        GuiDraw.fitRight(g, font, fe, WIDTH, ay + 9, textW, 0x606060, false);
         // gold corner on inputs that are not used up (blueprints, the gun being reverse-engineered)
         List<MachineRecipe.Input> inputs = recipe.inputs();
         for (int i = 0; i < inputs.size(); i++) {

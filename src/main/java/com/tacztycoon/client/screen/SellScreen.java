@@ -65,22 +65,20 @@ public class SellScreen extends AbstractContainerScreen<SellMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
         String balance = Money.format(ClientData.balance());
-        g.drawString(this.font, balance, this.imageWidth - 8 - this.font.width(balance), this.titleLabelY, 0x1E6B2A, false);
+        int balanceW = this.font.width(balance);
+        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - balanceW - 6, 0x404040, false);
+        g.drawString(this.font, balance, this.imageWidth - 8 - balanceW, this.titleLabelY, 0x1E6B2A, false);
         g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
 
         Component offer = Component.translatable("gui.tacztycoon.offer", Money.format(this.offerCents));
-        g.drawString(this.font, offer, 11, INFO_Y + 2, this.offerCents > 0 ? 0x7CF07C : 0x8FA08F, true);
+        int infoW = this.imageWidth - 14 - 66 - 8;
+        GuiDraw.fit(g, this.font, offer, 11, INFO_Y + 2, infoW, this.offerCents > 0 ? 0x7CF07C : 0x8FA08F, true);
         int bonus = (int) Math.round((ClientData.saleMultiplier() - 1.0D) * 100.0D);
         Component sub = bonus != 0
                 ? Component.translatable("gui.tacztycoon.bonus", bonus)
                 : Component.translatable("gui.tacztycoon.sell_hint");
-        g.pose().pushPose();
-        g.pose().translate(11, INFO_Y + 12, 0);
-        g.pose().scale(0.75F, 0.75F, 1.0F);
-        g.drawString(this.font, sub, 0, 0, 0xB8C8B8, false);
-        g.pose().popPose();
+        GuiDraw.fit(g, this.font, sub.getString(), 11, INFO_Y + 12, infoW, 0xB8C8B8, false, 0.75F);
     }
 
     @Override

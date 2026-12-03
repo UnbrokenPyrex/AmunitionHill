@@ -15,6 +15,10 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.event.TickEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -40,6 +44,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.List;
 import java.util.WeakHashMap;
 
 /** Applies gun enchantments when a TaCZ bullet hits or kills, and lets anvils put gun enchantment books on guns. */
@@ -50,6 +55,9 @@ public final class GunEnchantEvents {
     private static final Map<Entity, Long> LAST_PROC = new WeakHashMap<>();
     private static final Map<Entity, Long> PART_PROC = new WeakHashMap<>();
     private static final Map<Entity, Long> SPORES = new WeakHashMap<>();
+    /** Ender "Void Mark": target -> game time the mark runs out. */
+    private static final Map<Entity, Long> VOID_MARK = new WeakHashMap<>();
+    private static final Map<Entity, Long> FIRE_BURST = new WeakHashMap<>();
     /** Manyullyn "Insatiable": shooter -> {target id, stacks, last hit tick}. */
     private static final Map<Entity, long[]> INSATIABLE = new WeakHashMap<>();
 
@@ -71,7 +79,7 @@ public final class GunEnchantEvents {
             return null;
         }
         ItemStack gun = shooter.getMainHandItem();
-        return TaczCompat.isGun(gun) && (gun.isEnchanted() || GunParts.hasParts(gun)) ? gun : null;
+        return TaczCompat.isGun(gun) && (gun.isEnchanted() || GunParts.hasTraits(gun)) ? gun : null;
     }
 
     /** True the first time this is called for the target in a game tick. */
@@ -145,6 +153,28 @@ public final class GunEnchantEvents {
         if (bronze > 0 && target.getArmorValue() > 0) {
             mult += 0.08F * bronze;
         }
+        // elements: conditional bonus damage
+        int blaze = GunParts.level(parts, "blaze");
+        if (blaze > 0 && target.isOnFire()) {
+            mult += 0.06F * blaze; // Blazing: burning targets take more
+        }
+        int cryo = GunParts.level(parts, "cryo");
+        if (cryo > 0 && target.isFullyFrozen()) {
+            mult += 0.15F * cryo; // Deep Freeze: frozen solid targets shatter
+        }
+        int storm = GunParts.level(parts, "storm");
+        if (storm > 0 && target.isInWaterRainOrBubble()) {
+            mult += 0.10F * storm; // Chain Lightning: wet targets conduct
+        }
+        int soul = GunParts.level(parts, "soul");
+        if (soul > 0 && target.isInvertedHealAndHarm()) {
+            mult += 0.08F * soul; // Soul Harvest: the undead fear it
+        }
+        int ender = GunParts.level(parts, "ender");
+        Long mark = VOID_MARK.get(target);
+        if (ender > 0 && mark != null && mark > now) {
+            mult += 0.10F * ender; // Void Mark
+        }
         // part quality: scrap x0.9 ... elite x1.2
         mult *= GunParts.damageMultiplier(gun);
         float amount = event.getAmount() * mult;
@@ -181,6 +211,10 @@ public final class GunEnchantEvents {
             shooter.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 80, 0, true, false));
         }
 
+        if (target.level() instanceof ServerLevel sl) {
+            elements(sl, shooter, target, amount, now, firstPartThisTick, blaze, cryo, storm, soul, ender);
+        }
+
         int incendiary = level(gun, GunEnchantments.INCENDIARY.get());
         if (incendiary > 0) {
             target.setSecondsOnFire(3 * incendiary);
@@ -214,6 +248,110 @@ public final class GunEnchantEvents {
         }
     }
 
+    private static boolean friendly(LivingEntity shooter, LivingEntity e) {
+        return e == shooter || e.isAlliedTo(shooter)
+                || (e instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(shooter))
+                || (shooter instanceof Player && e instanceof Player && !TycoonConfig.COMMON.elementsHitPlayers.get());
+    }
+
+    /** Elemental part / Elemental Arms effects after the damage is set. */
+    private static void elements(ServerLevel sl, LivingEntity shooter, LivingEntity target, float amount, long now, boolean first,
+                                 int blaze, int cryo, int storm, int soul, int ender) {
+        double x = target.getX();
+        double y = target.getY(0.6);
+        double z = target.getZ();
+        if (blaze > 0) {
+            if (!target.fireImmune()) {
+                target.setSecondsOnFire(2 + 2 * blaze);
+            }
+            sl.sendParticles(ParticleTypes.FLAME, x, y, z, 6 + 4 * blaze, 0.25, 0.4, 0.25, 0.02);
+            if (blaze >= 3 && once(FIRE_BURST, target, now / 20)) {
+                // Blazing III: the hit bursts into a ring of fire
+                double r = 2.0 + 0.5 * (blaze - 3);
+                sl.sendParticles(ParticleTypes.LAVA, x, y, z, 8, 0.4, 0.3, 0.4, 0.0);
+                sl.sendParticles(ParticleTypes.FLAME, x, target.getY() + 0.2, z, 40, r * 0.5, 0.1, r * 0.5, 0.06);
+                sl.playSound(null, x, y, z, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.6F, 1.2F);
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(r))) {
+                    if (e != target && !friendly(shooter, e) && !e.fireImmune()) {
+                        e.setSecondsOnFire(3);
+                    }
+                }
+            }
+        }
+        if (cryo > 0) {
+            if (target.canFreeze()) {
+                int need = target.getTicksRequiredToFreeze();
+                target.setTicksFrozen(Math.min(need + 60, target.getTicksFrozen() + 45 * cryo));
+            }
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30 + 20 * cryo, cryo - 1), shooter);
+            sl.sendParticles(ParticleTypes.SNOWFLAKE, x, y, z, 8 + 4 * cryo, 0.3, 0.4, 0.3, 0.02);
+            if (target.isFullyFrozen()) {
+                sl.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,
+                        net.minecraft.world.level.block.Blocks.PACKED_ICE.defaultBlockState()), x, y, z, 10, 0.25, 0.3, 0.25, 0.1);
+            }
+        }
+        if (storm > 0 && first) {
+            // Chain Lightning: arcs to nearby hostile mobs
+            double r = 3.0 + 1.5 * storm;
+            int arcs = 1 + storm;
+            float arcDamage = amount * (0.2F + 0.1F * storm);
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 10, 0.3, 0.4, 0.3, 0.2);
+            List<LivingEntity> near = sl.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(r),
+                    e -> e != target && e.isAlive() && e instanceof Enemy && !friendly(shooter, e));
+            near.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(target)));
+            for (int i = 0; i < Math.min(arcs, near.size()); i++) {
+                LivingEntity e = near.get(i);
+                arc(sl, target.position().add(0, target.getBbHeight() * 0.6, 0), e.position().add(0, e.getBbHeight() * 0.6, 0));
+                e.hurt(sl.damageSources().indirectMagic(shooter, shooter), arcDamage);
+                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 3), shooter);
+            }
+            if (!near.isEmpty()) {
+                sl.playSound(null, x, y, z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35F, 1.9F);
+            }
+        }
+        if (soul > 0) {
+            if (!target.isInvertedHealAndHarm()) {
+                target.addEffect(new MobEffectInstance(MobEffects.WITHER, 40 + 20 * soul, soul >= 3 ? 1 : 0), shooter);
+            }
+            if (shooter.isAlive()) {
+                shooter.heal(amount * 0.05F * soul);
+            }
+            sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, 4 + 3 * soul, 0.25, 0.4, 0.25, 0.02);
+            sl.sendParticles(ParticleTypes.SOUL, x, y, z, 1 + soul, 0.2, 0.3, 0.2, 0.03);
+        }
+        if (ender > 0 && first) {
+            sl.sendParticles(ParticleTypes.PORTAL, x, y, z, 12 + 6 * ender, 0.3, 0.5, 0.3, 0.4);
+            boolean boss = target.getType().is(Tags.EntityTypes.BOSSES);
+            if (!boss && sl.random.nextFloat() < 0.08F * ender) {
+                // Warp: the target is flung somewhere nearby and marked
+                for (int i = 0; i < 16; i++) {
+                    double tx = target.getX() + (sl.random.nextDouble() - 0.5) * 16.0;
+                    double ty = Mth.clamp(target.getY() + (sl.random.nextInt(16) - 8), sl.getMinBuildHeight(), sl.getMaxBuildHeight() - 1);
+                    double tz = target.getZ() + (sl.random.nextDouble() - 0.5) * 16.0;
+                    if (target.randomTeleport(tx, ty, tz, true)) {
+                        sl.playSound(null, x, y, z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8F, 1.0F);
+                        sl.sendParticles(ParticleTypes.REVERSE_PORTAL, target.getX(), target.getY(0.5), target.getZ(), 30, 0.3, 0.6, 0.3, 0.05);
+                        break;
+                    }
+                }
+                VOID_MARK.put(target, now + 80);
+                target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0), shooter);
+            }
+        }
+    }
+
+    /** A crackling line of sparks between two points. */
+    private static void arc(ServerLevel sl, Vec3 from, Vec3 to) {
+        Vec3 d = to.subtract(from);
+        int steps = Math.max(3, (int) (d.length() * 3));
+        for (int i = 0; i <= steps; i++) {
+            Vec3 p = from.add(d.scale(i / (double) steps));
+            double j = i == 0 || i == steps ? 0 : 0.15;
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x + (sl.random.nextDouble() - 0.5) * j, p.y + (sl.random.nextDouble() - 0.5) * j,
+                    p.z + (sl.random.nextDouble() - 0.5) * j, 1, 0, 0, 0, 0);
+        }
+    }
+
     /** Chlorophyte "Photosynthesis": holding a chlorophyte-part gun in open daylight slowly heals you. */
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -244,6 +382,16 @@ public final class GunEnchantEvents {
             return;
         }
         Map<String, Integer> parts = GunParts.levels(gun);
+        int soulKill = GunParts.level(parts, "soul");
+        if (soulKill > 0 && shooter.isAlive()) {
+            // Soul Harvest: kills give a shield of absorption hearts
+            MobEffectInstance cur = shooter.getEffect(MobEffects.ABSORPTION);
+            int amp = Math.min(soulKill - 1, cur == null ? 0 : cur.getAmplifier() + 1);
+            shooter.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, amp, false, true));
+            if (target.level() instanceof ServerLevel sl) {
+                sl.sendParticles(ParticleTypes.SOUL, target.getX(), target.getY(0.5), target.getZ(), 6 + 2 * soulKill, 0.3, 0.4, 0.3, 0.05);
+            }
+        }
         int queens = GunParts.level(parts, "queens_slime");
         if (queens > 0) {
             shooter.heal(2.0F * queens);

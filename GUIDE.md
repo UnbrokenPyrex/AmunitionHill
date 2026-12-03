@@ -62,6 +62,7 @@ When several recipes fit the inputs (a Rifling Lathe with copper ingots, or an A
 | Recoil Spring (Rifling Lathe) | Iron Ingot | 6 (crafting: 1 from 3 nuggets) |
 | Guns (Arms Fabricator) | Blueprint + any receiver + barrel(s) + trigger group (+ stock) | Parts decide quality and value; long guns need fewer barrels |
 | Ammo (Cartridge Loader) | Casings + bullet heads + gunpowder / smokeless / nitro | 1.3x / 1.6x / 2x the Create line yield |
+| Blueprints (Drafting Table) | Paper + blue dye + a few tier materials, picked from a list | Any gun, no gun needed |
 | Blueprints (Arms Fabricator) | Any gun + 8 paper + blue dye | Reverse-engineers the gun; the gun is returned |
 
 ## Materials
@@ -251,7 +252,7 @@ Original weapons built on top of an existing TaCZ gun, with recoloured skins and
 | **Sunforge** (`tacztycoon:sunforge`) | Deagle 50 | 50ae | 2x gold block | x2.4 damage, incendiary, x1.15 fire rate, 9-round mag, 60% armour pierce, x2.5 headshots | $18,700 |
 | **Nightfall** (`tacztycoon:nightfall`) | Vector SMG | 45acp | 4x crying obsidian | x1.7 damage, pierce 3, x1.15 fire rate, x0.5 recoil, x0.6 spread | $19,400 |
 | **Tempest** (`tacztycoon:tempest`) | HK-416A5 | 556x45 | 4x lightning rod | x1.8 damage, x1.4 velocity, x1.1 fire rate, x0.5 recoil, 50% armour pierce | $19,000 |
-| **Dragonbreath** (`tacztycoon:dragonbreath`) | AA12 Shotgun | 12g | 8x blaze rod | x1.6 damage, incendiary, 12-round mag | $21,800 |
+| **Dragonbreath** (`tacztycoon:dragonbreath`) | AA12 Shotgun | 12g | 8x blaze rod | x1.6 damage, incendiary, 14 pellets, 12-round mag | $21,800 |
 | **Thunderclap** (`tacztycoon:thunderclap`) | M95 .50 Cal Antimaterial | 50bmg | 6x tnt | x1.5 damage, pierce 6, explosive rounds | $22,300 |
 | **Ironwall** (`tacztycoon:ironwall`) | M249 Machine Gun | 556x45 | 2x netherite scrap | x1.6 damage, 200-round mag, x0.6 recoil, x0.7 spread | $24,200 |
 | **Starfall** (`tacztycoon:starfall`) | SCAR-H Battle Rifle | 308 | 8x glowstone | x2.0 damage, pierce 5, x2.5 velocity, 80% armour pierce | $21,200 |
@@ -265,6 +266,76 @@ Original weapons built on top of an existing TaCZ gun, with recoloured skins and
 - *Ironwall*: A bronze-plated fortress of a machine gun with a bottomless box.
 - *Starfall*: Its rounds fly dead straight at extreme speed and pierce armour.
 - *Worldbreaker*: Launcher of last resort. A wider, deadlier blast.
+
+## Drafting Table: craft any blueprint
+
+The **Drafting Table** (crafting table + paper + 2 blue dye + planks, or $250 from the Shopkeeper) draws blueprints without needing the gun. Open it, pick a tab (Scrap, Standard, Military-Grade, Elite, Tycoon Arms, Elemental Arms, Legendary) or search by name, and click a gun: the materials come out of your inventory. Red cost icons are the ones you are missing.
+
+| Blueprint | Cost |
+|---|---|
+| Scrap gun | 4 paper, 1 blue dye, 2 iron ingots |
+| Standard gun | 6 paper, 1 blue dye, 2 gun steel ingots |
+| Military-Grade gun | 8 paper, 2 blue dye, 2 tactical polymer, 1 gold ingot |
+| Elite gun | 8 paper, 2 blue dye, 2 tactical alloy sheets, 1 diamond |
+| Tycoon Arms / Elemental Arms | the cost of its tier + 1 of its signature item |
+| Legendary | 8 paper, 2 blue dye, a Legendary Core + its signature items |
+
+Other ways to get blueprints: the Shopkeeper (Blueprints tab), reverse-engineering a gun you own in the Arms Fabricator, and loot chests in the world (see Structures).
+
+
+## Elemental parts
+
+Five element sets of barrel, receiver and trigger, made in the Arms Fabricator from a Standard part plus the element's materials (barrel x2, receiver x3, trigger x1). They work like the metal parts: each one adds a level of its trait, and they count as Military-Grade for quality. Mix them with other parts freely.
+
+| Element | Materials per unit | Trait | Effect |
+|---|---|---|---|
+| Blaze | 1x blaze rod | **Blazing** | Sets targets on fire (2 s + 2 s per level). Burning targets take +6% damage per level. At level III every hit bursts into a ring of fire that ignites mobs nearby. |
+| Cryo | 2x packed ice, 4x snowball | **Deep Freeze** | Freezes targets (like powder snow: slower, then frozen solid) and slows them. Frozen-solid targets shatter for +15% damage per level. |
+| Storm | 1x lightning rod, 2x redstone | **Chain Lightning** | Each hit arcs to 1 more hostile mob per level nearby (3 + 1.5 blocks per level) for 20% + 10% per level of the damage. Wet targets take +10% per level. |
+| Soul | 2x soul sand, 1x ghast tear | **Soul Harvest** | Hits wither the living and heal you 5% of the damage per level. +8% damage per level to undead. Kills give absorption hearts that stack up with the level. |
+| Ender | 1x ender pearl, 1x chorus fruit | **Warp** | Each hit has an 8% per level chance to fling the target up to 8 blocks away and mark it (it glows): marked targets take +10% damage per level for 4 seconds. Bosses are never warped. |
+
+Area effects (fire bursts, chain lightning) never hit you, your pets or your allies, and only hit other players if `elementsHitPlayers` is on in the config.
+
+
+## Elemental Arms
+
+Guns with an element built in, on top of whatever parts you build them with (so an elemental part of the same element pushes the trait higher, up to IV). Build them like Tycoon Arms: blueprint + tier parts + the signature item in the Arms Fabricator, or crafting table / Mechanical Crafters.
+
+| Gun | Tier | Built on | Ammo | Element | Signature | Perks | Factory cost | Sells for |
+|---|---|---|---|---|---|---|---|---|
+| **Ember** (`tacztycoon:ember`) | Scrap | M1911 | 45acp | Blazing I | 4x blaze powder | x1.1 damage, incendiary | $69.20 | $175 |
+| **Hellhound** (`tacztycoon:hellhound`) | Standard | DB-2 Durin | 12g | Blazing II | 2x blaze rod | x1.15 damage, incendiary, x1.2 spread | $74.62 | $465 |
+| **Blaze Thrower** (`tacztycoon:blaze_thrower`) | Elite | M249 Machine Gun | 556x45 | Blazing III | 8x magma cream | x0.4 damage, incendiary, short range, 3 pellets, x0.25 velocity, 150-round mag, x2.2 spread | $608 | $4,260 |
+| **Magma Mortar** (`tacztycoon:magma_mortar`) | Elite | M320 Grenade Launcher | 40mm | Blazing III | 4x magma block | incendiary, bigger blast | $584 | $3,380 |
+| **Glacier** (`tacztycoon:glacier`) | Military-Grade | M700 Sniper Rifle | 30_06 | Deep Freeze II | 2x blue ice | x1.2 damage, x1.2 velocity | $251 | $1,350 |
+| **Avalanche** (`tacztycoon:avalanche`) | Elite | SCAR-H Battle Rifle | 308 | Deep Freeze III | 4x blue ice | x1.15 damage, x1.1 fire rate, x0.85 recoil | $640 | $3,710 |
+| **Stormcaller** (`tacztycoon:stormcaller`) | Military-Grade | Vector SMG | 45acp | Chain Lightning II | 2x lightning rod | x1.1 damage, x1.05 fire rate | $205 | $1,540 |
+| **Soulreaver** (`tacztycoon:soulreaver`) | Military-Grade | Deagle 50 | 50ae | Soul Harvest II | 2x ghast tear | x1.25 damage | $246 | $1,215 |
+| **Voidpiercer** (`tacztycoon:voidpiercer`) | Elite | M95 .50 Cal Antimaterial | 50bmg | Warp III | 4x ender eye | x1.2 damage, pierce 3, x1.3 velocity | $715 | $4,760 |
+
+- *Ember*: A pocket pistol loaded with phosphorus-tipped rounds. Every hit starts a fire.
+- *Hellhound*: Sawn-off that spits dragon's breath shells: a cone of burning pellets.
+- *Blaze Thrower*: A flamethrower. Short range, a torrent of fire, and a ring of flame wherever it lands.
+- *Magma Mortar*: Lobs molten shells that burst into fire. Bigger blast, everything nearby burns.
+- *Glacier*: A bolt-action whose rounds are chilled to -200 degrees. Freezes its targets solid.
+- *Avalanche*: Battle rifle with a cryo-cooled barrel. Sustained fire freezes anything in front of it.
+- *Stormcaller*: Coil-wrapped SMG. Every hit jumps to the mobs around it as chain lightning.
+- *Soulreaver*: A hand cannon that drinks the life of what it kills.
+- *Voidpiercer*: Anti-materiel rifle with an ender-pearl core: its rounds tear holes in space and fling targets away.
+
+## Structures
+
+Abandoned arms-trade sites generate in new chunks. Their chests hold blueprints (random guns of the site's tier), gun parts, ammo, grenades and **cash** (right-click a Bundle or Brick of Cash to bank it). Find them with `/locate structure tacztycoon:<id>`.
+
+| Structure | Where | Best loot |
+|---|---|---|
+| **Abandoned Gun Shop** (`tacztycoon:gun_shop`) | Plains, forests, savanna, taiga, meadows | Scrap and Standard blueprints, parts, ammo, cash |
+| **Military Bunker** (`tacztycoon:military_bunker`) | Deserts, badlands, savanna, plains, snowy plains, taiga, windswept hills | Standard and Military-Grade blueprints, military parts, tactical armour, grenades, Vault Maps |
+| **Smuggler Camp** (`tacztycoon:smuggler_camp`) | Jungles | Military-Grade and Tycoon Arms blueprints, Chlorophyte, cash |
+| **Blaze Forge** (`tacztycoon:nether_forge`) | The Nether | Elemental Arms blueprints, Blaze parts, incendiary grenades, an Arms Foundry |
+| **Frozen Outpost** (`tacztycoon:frozen_outpost`) | Snowy plains, snowy taiga, ice spikes, groves, snowy slopes | Cryo parts, Glacier and Avalanche blueprints, cryo grenades |
+| **Lost Arms Vault** (`tacztycoon:arms_vault`) | Underground, anywhere in the Overworld (follow a Vault Map from a bunker) | Elite and Legendary blueprints, Legendary Cores, elite parts, heavy tactical armour, bricks of cash |
 
 ## Gun enchantments
 
@@ -288,7 +359,7 @@ Incendiary, Frostbite and Toxic exclude each other, as do Long Shot and Point Bl
 
 ## Tinkers' gun parts
 
-With Tinkers' Construct installed, cast gun parts from Tinkers metals and fit them to any TaCZ gun in an **anvil** (4 levels). A gun has three part slots (barrel, receiver, trigger) and each part gives its metal's trait. Two or three parts of the same metal raise the trait to level II or III. Fitting a new part to a slot replaces the old one.
+With Tinkers' Construct installed, cast gun parts from Tinkers metals. Build them into a gun in the **Arms Fabricator**, or fit them to a finished gun at a **Gunsmith Bench**. A gun has three part slots (barrel, receiver, trigger) and each part gives its metal's trait. Two or three parts of the same metal raise the trait to level II or III. Fitting a new part to a slot replaces the old one.
 
 - **Casting table**: pour the metal into a gold Barrel Cast (180 mB), Receiver Cast (270 mB) or Trigger Cast (90 mB). Make the casts by pouring 90 mB of gold over a Scrap Barrel, Scrap Receiver or Scrap Trigger Group.
 - **Arms Fabricator**: a Standard Barrel + 2 ingots, Standard Receiver + 3 ingots, or Standard Trigger Group + 1 ingot.
@@ -306,6 +377,11 @@ With Tinkers' Construct installed, cast gun parts from Tinkers metals and fit th
 | Amethyst Bronze | **Crystalline** | +8% damage per level against armoured targets. |
 | Netherite | **Infernal** | Targets burn for 2 seconds per level, and you get Fire Resistance. |
 | Chlorophyte | **Jungle's Wrath** | Hits burst into poison spores (up to 2.5 blocks wide) and jungle vines slow the target. +10% damage per level inside jungle biomes, and holding the gun in open daylight heals you 1 HP every 4 seconds per level (Photosynthesis). |
+| Blaze | **Blazing** | Sets targets on fire (2 s + 2 s per level). Burning targets take +6% damage per level. At level III every hit bursts into a ring of fire that ignites mobs nearby. |
+| Cryo | **Deep Freeze** | Freezes targets (like powder snow: slower, then frozen solid) and slows them. Frozen-solid targets shatter for +15% damage per level. |
+| Storm | **Chain Lightning** | Each hit arcs to 1 more hostile mob per level nearby (3 + 1.5 blocks per level) for 20% + 10% per level of the damage. Wet targets take +10% per level. |
+| Soul | **Soul Harvest** | Hits wither the living and heal you 5% of the damage per level. +8% damage per level to undead. Kills give absorption hearts that stack up with the level. |
+| Ender | **Warp** | Each hit has an 8% per level chance to fling the target up to 8 blocks away and mark it (it glows): marked targets take +10% damage per level for 4 seconds. Bosses are never warped. |
 
 ## Chlorophyte
 
@@ -313,7 +389,7 @@ A living jungle metal. **Chlorophyte Ore** (and its deepslate form) generates be
 
 - **Ore to ingots:** furnace or blast furnace (1 ingot), Arms Foundry (2 ingots per raw piece), Create crushing wheels, Mekanism Enrichment Chamber or IE Crusher (2 raw per ore), or the Tinkers smeltery.
 - **Molten Chlorophyte** is a real fluid with its own bucket. In the Tinkers smeltery it casts into ingots, nuggets, blocks and gun parts.
-- **Chlorophyte gun parts** work like the other Tinkers parts but do not need Tinkers: the Arms Fabricator makes them from a Standard part plus Chlorophyte Ingots (barrel 2, receiver 3, trigger 1). Fit them in an anvil.
+- **Chlorophyte gun parts** work like the other Tinkers parts but do not need Tinkers: the Arms Fabricator makes them from a Standard part plus Chlorophyte Ingots (barrel 2, receiver 3, trigger 1). Build them into a gun or fit them at a Gunsmith Bench.
 - **Jungle's Wrath** (the Chlorophyte trait): Hits burst into poison spores (up to 2.5 blocks wide) and jungle vines slow the target. +10% damage per level inside jungle biomes, and holding the gun in open daylight heals you 1 HP every 4 seconds per level (Photosynthesis).
 - Raw Chlorophyte is sold by the Shopkeeper at rank 3, and the Arms Dealer buys raw, ingots, nuggets and blocks.
 
@@ -346,6 +422,8 @@ Right-click to throw (sneak to lob it short). Grenades bounce off walls and go o
 | **Incendiary Grenade** | Bursts into flames: sets everything nearby on fire and leaves fire on the ground. | $25.35 | $7.67 |
 | **Smoke Grenade** | Lays a thick smoke screen for 12 seconds. Mobs inside lose track of you. | $22.35 | $4.67 |
 | **Flashbang** | Blinds and stuns everything that can see the flash. | $22.85 | $5.17 |
+| **Cryo Grenade** | Flash-freezes everything within 5 blocks: frozen solid, slowed and weakened for 6 seconds. | $23.85 | $6.17 |
+| **Shock Grenade** | An electric burst: chain lightning to everything within 5 blocks (more if wet) and a 3-second stun. | $23.60 | $5.92 |
 
 Recipe: iron nugget (the pin) on top, gun steel sheets around the filler: gunpowder (frag), blaze powder (incendiary), coal or charcoal (smoke), glowstone dust (flashbang). The Cartridge Loader takes a sheet, 2 filler and a nugget for 4 grenades.
 

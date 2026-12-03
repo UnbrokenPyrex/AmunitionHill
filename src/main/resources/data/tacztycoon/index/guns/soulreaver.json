@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.soulreaver.name",
+  "display": "tacztycoon:soulreaver_display",
+  "data": "tacztycoon:soulreaver_data",
+  "tooltip": "tacztycoon.gun.soulreaver.desc",
+  "type": "pistol",
+  "sort": 819
+}

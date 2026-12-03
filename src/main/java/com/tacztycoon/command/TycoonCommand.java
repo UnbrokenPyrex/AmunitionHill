@@ -13,6 +13,15 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +37,8 @@ import java.util.UUID;
  * /tycoon pay &lt;player&gt; &lt;amount&gt;  send money
  * /tycoon top                   lifetime earnings leaderboard
  * /tycoon admin give|take|set|setlifetime &lt;player&gt; &lt;amount&gt; | reset &lt;player&gt;   (op level 2)
+ * /tycoon admin open &lt;player&gt; &lt;pos&gt;          use a block for a player (opens its screen; for testing)
+ * /tycoon admin interact &lt;player&gt; &lt;entity&gt;   talk to an NPC for a player (opens its screen; for testing)
  */
 public final class TycoonCommand {
     private TycoonCommand() {
@@ -55,7 +66,17 @@ public final class TycoonCommand {
                         .then(adminOp("setlifetime"))
                         .then(Commands.literal("reset")
                                 .then(Commands.argument("player", EntityArgument.player())
-                                        .executes(ctx -> reset(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))));
+                                        .executes(ctx -> reset(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
+                        .then(Commands.literal("open")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                                .executes(ctx -> open(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                                        BlockPosArgument.getLoadedBlockPos(ctx, "pos"))))))
+                        .then(Commands.literal("interact")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("target", EntityArgument.entity())
+                                                .executes(ctx -> interact(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                                        EntityArgument.getEntity(ctx, "target"))))))));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> adminOp(String op) {
@@ -131,6 +152,23 @@ public final class TycoonCommand {
                 Money.format(after.balance), Money.format(after.lifetime)), true);
         EconomyService.sync(target);
         return 1;
+    }
+
+    private static int open(CommandSourceStack source, ServerPlayer player, BlockPos pos) {
+        player.closeContainer();
+        BlockState state = player.serverLevel().getBlockState(pos);
+        InteractionResult r = state.use(player.serverLevel(), player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        source.sendSuccess(() -> Component.literal("Used " + state.getBlock().getName().getString() + " for "
+                + player.getGameProfile().getName() + ": " + r), false);
+        return r.consumesAction() ? 1 : 0;
+    }
+
+    private static int interact(CommandSourceStack source, ServerPlayer player, Entity target) {
+        player.closeContainer();
+        InteractionResult r = player.interactOn(target, InteractionHand.MAIN_HAND);
+        source.sendSuccess(() -> Component.literal("Interacted with " + target.getName().getString() + ": " + r), false);
+        return r.consumesAction() ? 1 : 0;
     }
 
     private static int reset(CommandSourceStack source, ServerPlayer target) {

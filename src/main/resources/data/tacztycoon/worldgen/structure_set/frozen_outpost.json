@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "tacztycoon:frozen_outpost",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 87120355,
+    "spacing": 32,
+    "separation": 11
+  }
+}

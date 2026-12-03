@@ -1,0 +1,39 @@
+{
+  "type": "tacztycoon:drafting",
+  "category": "arms",
+  "sort": 4481,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dyes/blue"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_alloy_sheet"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gems/diamond"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:anvil"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:blueprint",
+    "nbt": "{Gun:\"tacztycoon:goliath\"}"
+  }
+}

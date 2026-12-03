@@ -35,6 +35,7 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.DoubleValue bountyPerKill;
         public final ForgeConfigSpec.BooleanValue grenadesBreakBlocks;
         public final ForgeConfigSpec.BooleanValue incendiaryPlacesFire;
+        public final ForgeConfigSpec.BooleanValue elementsHitPlayers;
         public final ForgeConfigSpec.BooleanValue creativeBypassLock;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> lockedBlocks;
         public final ForgeConfigSpec.BooleanValue onlyOwnerCanPackUp;
@@ -81,6 +82,9 @@ public final class TycoonConfig {
                     .define("grenadesBreakBlocks", false);
             incendiaryPlacesFire = b.comment("Incendiary grenades leave fire on the ground.")
                     .define("incendiaryPlacesFire", true);
+            elementsHitPlayers = b.comment("Area effects of elemental guns and grenades (fire bursts, chain lightning, cryo",
+                            "and shock grenades) also hit other players. The player you shoot is always affected.")
+                    .define("elementsHitPlayers", false);
             b.pop();
 
             b.push("npc");

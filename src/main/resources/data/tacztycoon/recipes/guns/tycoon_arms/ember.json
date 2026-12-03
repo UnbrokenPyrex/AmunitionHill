@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RB",
+    "TX"
+  ],
+  "key": {
+    "B": {
+      "item": "tacztycoon:scrap_barrel"
+    },
+    "R": {
+      "item": "tacztycoon:scrap_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:scrap_trigger_group"
+    },
+    "X": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:ember\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b,TycoonParts:{receiver:\"tacztycoon:scrap_receiver\",barrel:\"tacztycoon:scrap_barrel\",barrels:1,trigger:\"tacztycoon:scrap_trigger_group\"}}"
+  }
+}

@@ -21,7 +21,7 @@ import java.util.Locale;
 /** A hand grenade. Right-click to throw; it bounces and goes off when the fuse runs out. */
 public class GrenadeItem extends Item {
     public enum Kind {
-        FRAG(50), INCENDIARY(45), SMOKE(30), FLASHBANG(35);
+        FRAG(50), INCENDIARY(45), SMOKE(30), FLASHBANG(35), CRYO(45), SHOCK(40);
 
         public final int fuse;
 

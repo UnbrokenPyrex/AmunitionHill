@@ -123,6 +123,15 @@ jobs:
           check 'barrel: "tacztycoon:chlorophyte_gun_barrel"' "a gun assembled from mixed parts did not record its chlorophyte barrel"
           check 'receiver: "tacztycoon:elite_receiver"' "a gun assembled from mixed parts did not record its elite receiver"
           check 'Slot: 3, id: "tacztycoon:chlorophyte_ingot", Count: 2b' "Arms Foundry did not turn raw chlorophyte into 2 ingots"
+          check 'tacztycoon:blaze_gun_barrel' "Arms Fabricator did not make a blaze gun barrel"
+          check 'GunId: "tacztycoon:ember"' "Arms Fabricator did not build the Ember (Elemental Arms)"
+          check 'barrel: "tacztycoon:cryo_gun_barrel"' "the Ember did not record its cryo barrel"
+          check 'id: "tacztycoon:blueprint", Count: 1b, tag: {Gun: "' "a structure loot table did not roll a blueprint"
+          grep "drafting:" logs/latest.log || true
+          grep -q "drafting: [1-9][0-9]* blueprints" logs/latest.log || { echo "::error::no Drafting Table recipes loaded"; exit 1; }
+          n=$(grep -c "Generated structure" logs/latest.log || true)
+          echo "structures placed: $n"
+          [ "$n" -ge 6 ] || { echo "::error::only $n of 6 structures could be placed"; grep -iE "place|structure" logs/latest.log | tail -n 20; exit 1; }
           grep -q "Test passed" logs/latest.log || { echo "::error::the frag grenade did not go off (armor stand still there)"; grep -i "Test failed" logs/latest.log; exit 1; }
           echo "Server started cleanly with TaCZ Tycoon and all machine tests passed."
       - uses: actions/upload-artifact@v4
@@ -154,7 +163,7 @@ jobs:
       - name: Install a virtual display, screenshot tool and the portablemc launcher
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-utils imagemagick > /dev/null
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-utils imagemagick xdotool > /dev/null
           pip install --user -q portablemc
       - name: Install Forge server and mods
         env:
@@ -165,12 +174,12 @@ jobs:
           curl -sSLfo installer.jar https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-installer.jar
           java -jar installer.jar --installServer > install.log 2>&1 || (tail -n 50 install.log; exit 1)
           echo "eula=true" > eula.txt
-          printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=4\nsimulation-distance=4\n' > server.properties
+          printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=5\nsimulation-distance=4\nlevel-type=minecraft\\:flat\ngenerate-structures=false\n' > server.properties
           cp ../jar/*.jar mods/
           cd ..
           python3 .github/scripts/fetch_mods.py server/mods
           cp server/mods/*.jar client/mods/
-          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:2\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:3\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
       - name: Start server, start client, build the showcase, take screenshots
         run: |
           set +e
@@ -193,20 +202,48 @@ jobs:
           else
             echo "client joined"
             mkdir -p shots
+            shot() { sleep "${2:-0}"; import -window root "shots/$1.png"; }
+            away() { xdotool mousemove 1275 715; sleep 0.6; }
             cmd < .github/scripts/showcase_setup.txt
             sleep 45
-            import -window root shots/0_idle.png
+            shot 00_idle
             cmd < .github/scripts/showcase_run.txt
-            sleep 2
-            import -window root shots/1_running.png
-            sleep 0.7
-            import -window root shots/2_running.png
+            shot 01_running 2
+            shot 02_running 0.7
             echo "tp TycoonCI 104.2 102.2 113.6 210 30" | cmd
-            sleep 12
-            import -window root shots/3_closeup_left.png
-            echo "tp TycoonCI 111.8 102.2 113.6 150 30" | cmd
-            sleep 12
-            import -window root shots/4_closeup_right.png
+            shot 03_closeup_left 12
+            echo "tp TycoonCI 113.8 102.2 113.6 150 30" | cmd
+            shot 04_closeup_right 8
+            # every screen
+            cmd < .github/scripts/showcase_gui.txt
+            sleep 4
+            gui() { echo "tycoon admin $2" | cmd; sleep 3; away; shot "$1"; }
+            gui 10_gui_drafting "open TycoonCI 114 100 110"
+            xdotool mousemove 450 160; sleep 1; shot 11_gui_drafting_hover
+            xdotool mousemove 850 45; sleep 0.3; xdotool click 1; sleep 0.5; xdotool type --delay 80 "storm"; sleep 1.5; away; shot 12_gui_drafting_search
+            gui 13_gui_bench "open TycoonCI 112 100 110"
+            gui 14_gui_fabricator "open TycoonCI 108 100 110"
+            gui 15_gui_lathe "open TycoonCI 106 100 110"
+            gui 16_gui_generator "open TycoonCI 102 100 110"
+            gui 17_gui_shop "interact TycoonCI @e[tag=showshop,limit=1]"
+            gui 18_gui_sell "interact TycoonCI @e[tag=showdealer,limit=1]"
+            xdotool key Escape; sleep 1
+            # every structure, placed side by side on the flat world
+            echo "gamemode spectator TycoonCI" | cmd
+            echo "tp TycoonCI 385 -40 270 0 30" | cmd
+            sleep 15
+            cmd < .github/scripts/showcase_structures.txt
+            sleep 8
+            n=0
+            for x in 300 330 360 390 420 450; do
+              n=$((n+1))
+              echo "tp TycoonCI $((x - 6)).5 -48 $((300 - 9)).5 -30 32" | cmd
+              shot "2${n}_structure_$x" 6
+            done
+            echo "tp TycoonCI 302.5 -58.6 302.5 -30 15" | cmd
+            shot 27_gun_shop_inside 5
+            echo "tp TycoonCI 336.5 -60.4 310.5 160 10" | cmd
+            shot 28_bunker_inside 5
             ls -la shots
           fi
           echo "stop" | cmd

@@ -309,6 +309,40 @@ def paint_glass_powder(img, x0, y0, w, h, rng):
             _px(img, x0 + x, y0 + y, c)
 
 
+def paint_blueprint(img, x0, y0, w, h, rng):
+    base, line, hi = hexc('#1d4f8f'), hexc('#cfe3ff'), hexc('#7fb2ee')
+    for y in range(h):
+        for x in range(w):
+            grid = (x % 4 == 0 or y % 4 == 0)
+            _px(img, x0 + x, y0 + y, hexc('#2a5ea4') if grid else base)
+    # a gun drawn on it: receiver, barrel, grip
+    if w >= 10 and h >= 6:
+        cy = y0 + h // 2 - 1
+        for x in range(x0 + 2, x0 + w - 2):
+            _px(img, x, cy, line)
+        for x in range(x0 + 3, x0 + w // 2 + 1):
+            _px(img, x, cy + 1, line)
+            _px(img, x, cy - 1, hi)
+        for y in range(cy + 1, min(y0 + h - 1, cy + 4)):
+            _px(img, x0 + w // 2 - 2, y, line)
+        _px(img, x0 + 2, cy + 1, line)
+        _px(img, x0 + 2, cy + 2, line)
+    for x in range(w):
+        _px(img, x0 + x, y0, hexc('#f2f2e8'))
+        _px(img, x0 + x, y0 + h - 1, hexc('#f2f2e8'))
+
+
+def paint_blueprint_roll(img, x0, y0, w, h, rng):
+    for y in range(h):
+        for x in range(w):
+            c = hexc('#2a64b0') if (x + y) % 3 else hexc('#1b4a8a')
+            if y == 0:
+                c = hexc('#5a98e6')
+            _px(img, x0 + x, y0 + y, c)
+    for x in range(0, w, 3):
+        _px(img, x0 + x, y0 + h // 2, hexc('#e8f1ff'))
+
+
 def paint(img, mat, rect, face, rng, lit, frame):
     x0, y0, w, h = rect
     side = face not in ('up', 'down')
@@ -350,6 +384,10 @@ def paint(img, mat, rect, face, rng, lit, frame):
         paint_flywheel(img, x0, y0, w, h, rng)
     elif mat == 'glass_powder':
         paint_glass_powder(img, x0, y0, w, h, rng)
+    elif mat == 'blueprint':
+        paint_blueprint(img, x0, y0, w, h, rng)
+    elif mat == 'blueprint_roll':
+        paint_blueprint_roll(img, x0, y0, w, h, rng)
     else:
         raise ValueError(mat)
 
@@ -565,6 +603,27 @@ BENCH = legs(1, 15, 1, 15, 10, 'gunmetal') + [
     B((11, 12.5, 14), (11.8, 15, 14.5), 'wood'), B((10, 15, 13.8), (13, 15.8, 14.5), 'dark'),
     B((6, 12.5, 14), (7, 13.5, 14.5), 'red'), B((6.3, 13.5, 14.1), (6.7, 15.5, 14.4), 'chrome'),
     B((12, 12, 10), (15, 13.5, 13), 'gunmetal', faces={'up': 'brass_pile'}),
+]
+
+
+# Drafting Table: a tilted drawing board on a wooden stand, with a blueprint pinned on it, a desk lamp and rulers.
+DRAFTING = legs(1, 15, 2, 14, 8, 'wood') + [
+    B((1, 3, 3), (15, 4, 13), 'wood'),
+    B((0, 8, 1), (16, 9.5, 15), 'wood'),
+    # the board, tilted towards the user (front at z = 0)
+    B((1, 9.5, 2), (15, 10.5, 14), 'wood', faces={'up': 'blueprint'}, rot=(22.5, 'x', (8, 9.5, 8))),
+    B((1, 9.2, 1), (15, 10.2, 2), 'chrome', rot=(22.5, 'x', (8, 9.5, 8))),
+    # rolled blueprints in a rack under the board
+    B((3, 4, 9), (13, 6, 11), 'blueprint_roll'),
+    B((4, 6, 9.5), (12, 7.5, 10.5), 'blueprint_roll'),
+    # desk lamp on the back corner
+    B((12.5, 10.5, 12.5), (14.5, 11, 14.5), 'dark'),
+    B((13.3, 11, 13.3), (13.7, 15, 13.7), 'chrome'),
+    B((11.5, 14.5, 12.5), (14, 15.5, 14), 'dark'),
+    B((12, 13.8, 12.8), (13.5, 14.5, 13.7), 'lamp_amber'),
+    # T-square and pencil
+    B((2, 10.6, 3), (3, 11, 12), 'brass', rot=(22.5, 'x', (8, 9.5, 8))),
+    B((9, 10.6, 5), (13, 10.9, 5.5), 'red', rot=(22.5, 'x', (8, 9.5, 8))),
 ]
 
 

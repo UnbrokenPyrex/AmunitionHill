@@ -1,0 +1,33 @@
+{
+  "type": "tacztycoon:drafting",
+  "category": "arms",
+  "sort": 4273,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dyes/blue"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:blueprint",
+    "nbt": "{Gun:\"tacztycoon:bulldog\"}"
+  }
+}

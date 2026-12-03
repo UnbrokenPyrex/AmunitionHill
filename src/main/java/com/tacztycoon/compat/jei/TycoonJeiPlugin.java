@@ -1,6 +1,7 @@
 package com.tacztycoon.compat.jei;
 
 import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.drafting.DraftingTableMenu;
 import com.tacztycoon.machine.MachineBlockEntity;
 import com.tacztycoon.machine.MachineType;
 import com.tacztycoon.recipe.MachineRecipe;
@@ -52,6 +53,7 @@ public class TycoonJeiPlugin implements IModPlugin {
         for (MachineType type : MachineType.values()) {
             registration.addRecipeCategories(new MachineRecipeCategory(gui, type, TYPES.get(type), machineStack(type)));
         }
+        registration.addRecipeCategories(new DraftingRecipeCategory(gui, new ItemStack(ModItems.DRAFTING_TABLE.get())));
     }
 
     @Override
@@ -64,6 +66,7 @@ public class TycoonJeiPlugin implements IModPlugin {
             MachineBlockEntity.clearCaches(); // the client recipe list may have just been replaced
             registration.addRecipes(TYPES.get(type), MachineBlockEntity.recipesFor(level.getRecipeManager(), type));
         }
+        registration.addRecipes(DraftingRecipeCategory.TYPE, DraftingTableMenu.recipes(level));
     }
 
     @Override
@@ -80,5 +83,6 @@ public class TycoonJeiPlugin implements IModPlugin {
         for (MachineType type : MachineType.values()) {
             registration.addRecipeCatalyst(machineStack(type), TYPES.get(type));
         }
+        registration.addRecipeCatalyst(new ItemStack(ModItems.DRAFTING_TABLE.get()), DraftingRecipeCategory.TYPE);
     }
 }

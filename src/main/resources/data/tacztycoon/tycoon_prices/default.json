@@ -451,6 +451,51 @@
       "price": 5145
     },
     {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:ember\"}",
+      "price": 175
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:hellhound\"}",
+      "price": 465
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:blaze_thrower\"}",
+      "price": 4260
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:magma_mortar\"}",
+      "price": 3380
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:glacier\"}",
+      "price": 1350
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:avalanche\"}",
+      "price": 3710
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:stormcaller\"}",
+      "price": 1540
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:soulreaver\"}",
+      "price": 1215
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:voidpiercer\"}",
+      "price": 4760
+    },
+    {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:9mm\"}",
       "price": 0.99
@@ -1278,6 +1323,14 @@
     {
       "item": "tacztycoon:flashbang",
       "price": 28.56
+    },
+    {
+      "item": "tacztycoon:cryo_grenade",
+      "price": 29.81
+    },
+    {
+      "item": "tacztycoon:shock_grenade",
+      "price": 29.5
     },
     {
       "item": "tacz:modern_kinetic_gun",

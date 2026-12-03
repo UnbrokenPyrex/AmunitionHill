@@ -18,6 +18,11 @@ public final class ModRecipes {
     public static final RegistryObject<RecipeSerializer<MachineRecipe>> MACHINE_SERIALIZER =
             SERIALIZERS.register("machining", MachineRecipe.Serializer::new);
 
+    public static final RegistryObject<RecipeType<DraftingRecipe>> DRAFTING_TYPE =
+            TYPES.register("drafting", () -> RecipeType.simple(TaczTycoon.id("drafting")));
+    public static final RegistryObject<RecipeSerializer<DraftingRecipe>> DRAFTING_SERIALIZER =
+            SERIALIZERS.register("drafting", DraftingRecipe.Serializer::new);
+
     private ModRecipes() {
     }
 }

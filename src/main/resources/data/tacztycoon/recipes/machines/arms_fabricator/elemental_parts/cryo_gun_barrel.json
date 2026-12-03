@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:packed_ice"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:snowball"
+      },
+      "count": 8
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:cryo_gun_barrel"
+  },
+  "time": 240,
+  "energy_per_tick": 80
+}

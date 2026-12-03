@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.voidpiercer.name",
+  "display": "tacztycoon:voidpiercer_display",
+  "data": "tacztycoon:voidpiercer_data",
+  "tooltip": "tacztycoon.gun.voidpiercer.desc",
+  "type": "sniper",
+  "sort": 820
+}
