@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacztycoon:blueprint",
+        "nbt": {
+          "Gun": "tacz:deagle_golden"
+        }
+      },
+      "consume": false
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_trigger_group"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:deagle_golden\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  },
+  "time": 200,
+  "energy_per_tick": 60
+}

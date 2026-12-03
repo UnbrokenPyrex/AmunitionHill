@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_trigger_group"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "create:precision_mechanism"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:military_trigger_group"
+  },
+  "time": 120
+}

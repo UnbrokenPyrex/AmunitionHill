@@ -1,0 +1,21 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:polymer_sheet"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:military_stock"
+  },
+  "time": 80
+}

@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "rifling_lathe",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/copper"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:bullet_308",
+    "count": 2
+  },
+  "time": 40
+}

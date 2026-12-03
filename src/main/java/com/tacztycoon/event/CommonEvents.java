@@ -2,6 +2,7 @@ package com.tacztycoon.event;
 
 import com.tacztycoon.TaczTycoon;
 import com.tacztycoon.command.TycoonCommand;
+import com.tacztycoon.compat.TaczCompat;
 import com.tacztycoon.config.TycoonConfig;
 import com.tacztycoon.economy.EconomyService;
 import com.tacztycoon.economy.PriceRegistry;
@@ -20,6 +21,7 @@ import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -60,6 +62,11 @@ public final class CommonEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             EconomyService.sync(player);
         }
+    }
+
+    @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent event) {
+        TaczCompat.checkContent(event.getServer());
     }
 
     @SubscribeEvent

@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.dragonbreath.name",
+  "display": "tacztycoon:dragonbreath_display",
+  "data": "tacztycoon:dragonbreath_data",
+  "tooltip": "tacztycoon.gun.dragonbreath.desc",
+  "type": "shotgun",
+  "sort": 903
+}

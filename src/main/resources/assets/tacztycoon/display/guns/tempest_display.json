@@ -1,0 +1,113 @@
+{
+  "ads_preset": "tacz:renew",
+  "model": "tacz:gun/hk416a5_geo",
+  "texture": "tacztycoon:gun/uv/tempest",
+  "lod": {
+    "model": "tacz:gun/lod/hk416a5",
+    "texture": "tacztycoon:gun/lod/tempest"
+  },
+  "hud": "tacztycoon:gun/hud/tempest",
+  "slot": "tacztycoon:gun/slot/tempest",
+  "animation": "tacz:hk416a5",
+  "state_machine": "tacz:hk416d_state_machine",
+  "use_default_animation": "rifle",
+  "third_person_animation": "default",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "ground": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "fixed": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "texture": "tacz:flash/common_muzzle_flash",
+    "scale": 0.75,
+    "smoke_scale": 1.45,
+    "initial_speed_scale": 1.5
+  },
+  "iron_zoom": 1.33,
+  "model_fov": 60,
+  "zoom_model_fov": 38,
+  "shell": {
+    "initial_velocity": [
+      5,
+      2,
+      1
+    ],
+    "random_velocity": [
+      1,
+      1,
+      0.25
+    ],
+    "acceleration": [
+      0.0,
+      -10,
+      0.0
+    ],
+    "angular_velocity": [
+      360,
+      -1200,
+      90
+    ],
+    "living_time": 1.0
+  },
+  "sounds": {
+    "shoot": "tacz:hk416d/hk416d_shoot",
+    "shoot_3p": "tacz:hk416d/hk416d_shoot_3p",
+    "draw": "tacz:hk416d/hk416d_draw",
+    "put_away": "tacz:hk416d/hk416d_put_away",
+    "silence": "tacz:hk416d/hk416d_silence",
+    "silence_3p": "tacz:hk416d/hk416d_silence_3p",
+    "melee_push": "tacz:melee_stock/melee_stock_01",
+    "melee_stock": "tacz:melee_stock/melee_stock_02"
+  },
+  "offhand_show": {
+    "pos": [
+      3,
+      20,
+      3.5
+    ],
+    "rotate": [
+      0,
+      0,
+      60
+    ],
+    "scale": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "hotbar_show": {
+    "0": {
+      "pos": [
+        -3,
+        20,
+        3
+      ],
+      "rotate": [
+        -180,
+        0,
+        120
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

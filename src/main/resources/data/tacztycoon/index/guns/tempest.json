@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.tempest.name",
+  "display": "tacztycoon:tempest_display",
+  "data": "tacztycoon:tempest_data",
+  "tooltip": "tacztycoon.gun.tempest.desc",
+  "type": "rifle",
+  "sort": 902
+}

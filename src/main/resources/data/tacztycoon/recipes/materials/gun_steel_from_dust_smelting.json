@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "tacztycoon:gun_steel_dust"
+  },
+  "result": "tacztycoon:gun_steel_ingot",
+  "experience": 0.2,
+  "cookingtime": 200
+}

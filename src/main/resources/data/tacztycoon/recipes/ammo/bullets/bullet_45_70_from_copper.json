@@ -1,0 +1,14 @@
+{
+  "conditions": [
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.5"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "forge:ingots/copper"
+  },
+  "result": "tacztycoon:bullet_45_70",
+  "count": 1
+}

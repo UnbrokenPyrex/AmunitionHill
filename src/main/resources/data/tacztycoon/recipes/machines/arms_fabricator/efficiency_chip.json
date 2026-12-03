@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:redstone_block"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "create:electron_tube"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:efficiency_chip"
+  },
+  "time": 200
+}

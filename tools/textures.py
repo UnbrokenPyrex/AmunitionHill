@@ -585,3 +585,220 @@ def preview(sprites, path, scale=6, cols=8):
         sheet.alpha_composite(big, (x, y))
         d.text((x, y + SIZE * scale + 1), name[:18], fill=(0, 0, 0, 255))
     sheet.save(path)
+
+
+# ================================================================ expansion sprites
+MACHINE_PALETTE = pal('#15171b', '#2b2f36', '#3d434c', '#555d68', '#77808c', k='#0a0b0d',
+                      a='#8a6a1e', A='#c49a32', B='#f0cf6a',
+                      extra={'r': '#7a1f12', 'R': '#d8541e', 'Y': '#ffd24a', 'c': '#1d4f6b', 'C': '#3fb6e0',
+                             'g': '#1f5a2a', 'G': '#55d16a', 'w': '#4a3520', 'W': '#7a5a34', 'x': '#d9dde3'})
+
+
+def machine_casing(top=False):
+    cv = Canvas()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            cv.set(x, y, 'm' if (x + y) % 7 else 'l')
+    for i in range(SIZE):
+        cv.set(i, 0, 'o'); cv.set(i, 15, 'o'); cv.set(0, i, 'o'); cv.set(15, i, 'o')
+        cv.set(i, 1, 'h'); cv.set(1, i, 'h'); cv.set(i, 14, 'd'); cv.set(14, i, 'd')
+    for (x, y) in [(2, 2), (13, 2), (2, 13), (13, 13)]:
+        cv.set(x, y, 'B')
+    if top:
+        cv.rect(4, 4, 11, 11, fill='d', hi='o', lo='l')
+        for x in range(5, 11, 2):
+            cv.set(x, 7, 'k'); cv.set(x, 8, 'k')
+    else:
+        for x in range(3, 13):              # hazard stripe
+            cv.set(x, 12, 'A' if (x // 2) % 2 else 'k')
+    return cv
+
+
+def machine_front(kind, on):
+    cv = machine_casing()
+    if kind == 'arms_foundry':
+        cv.rect(4, 4, 11, 11, fill='k', hi='o', lo='l')
+        for y in range(6, 11):
+            for x in range(5, 11):
+                if on:
+                    cv.set(x, y, 'Y' if y >= 9 else 'R' if y >= 7 else 'r')
+                elif y >= 9:
+                    cv.set(x, y, 'd')
+        for x in range(5, 11):
+            cv.set(x, 5, 'd')
+    elif kind == 'rifling_lathe':
+        cv.rect(3, 6, 12, 9, fill='l', hi='h', lo='d')       # bed
+        for x in range(4, 12):
+            cv.set(x, 7, 'k' if x % 2 else 'x')               # rifled bore
+        cv.rect(3, 3, 6, 11, fill='d', hi='l', lo='o')       # chuck
+        cv.set(4, 7, 'C' if on else 'c'); cv.set(5, 8, 'C' if on else 'c')
+    elif kind == 'cartridge_loader':
+        cv.rect(3, 9, 12, 11, fill='d', hi='l', lo='o')      # belt
+        for x in range(4, 12, 2):
+            cv.set(x, 7, 'B'); cv.set(x, 8, 'A')            # cartridges
+            cv.set(x, 6, 'R' if on else 'W')
+        cv.rect(3, 3, 12, 4, fill='l', hi='h', lo='d')       # press head
+        cv.set(7, 5, 'k'); cv.set(8, 5, 'k')
+    elif kind == 'arms_fabricator':
+        cv.rect(3, 3, 12, 9, fill='c' if not on else 'C', hi='o', lo='l')   # screen
+        for (x, y) in [(5, 5), (6, 5), (7, 6), (9, 5), (10, 7), (6, 7)]:
+            cv.set(x, y, 'x' if on else 'k')
+        for x in range(4, 12, 2):
+            cv.set(x, 10, 'G' if on else 'g')                # status leds
+    elif kind == 'combustion_generator':
+        cv.rect(4, 4, 11, 11, fill='k', hi='o', lo='l')
+        for y in range(5, 11, 2):                           # grille
+            for x in range(5, 11):
+                cv.set(x, y, 'd')
+        if on:
+            for x in range(5, 11):
+                cv.set(x, 10, 'Y'); cv.set(x, 9, 'R' if x % 2 else 'r'); cv.set(x, 8, 'r' if x % 3 == 0 else 'k')
+    return cv
+
+
+def dust(pal_):
+    return from_rows(POWDER_ROWS, auto_outline=True).render(pal_)
+
+
+def optic_lens():
+    cv = Canvas()
+    rows = [
+        "................",
+        "................",
+        "................",
+        ".....hhhhhh.....",
+        "....hllllllm....",
+        "...hlhhllllmd...",
+        "...hlhlllllmd...",
+        "...hllllllmmd...",
+        "...hllllllmmd...",
+        "...hlllllmmmd...",
+        "...mlllllmmmd...",
+        "....mmmmmmdd....",
+        ".....dddddd.....",
+        "................",
+        "................",
+        "................",
+    ]
+    cv.ascii(rows)
+    cv.outline()
+    return cv
+
+
+def recoil_spring():
+    cv = Canvas()
+    for i in range(6):
+        y = 3 + i * 2
+        for x in range(4, 12):
+            cv.set(x, y, 'l' if x < 8 else 'm')
+        cv.set(3 + (i % 2) * 9, y + 1, 'd')
+    cv.outline()
+    return cv
+
+
+def legendary_core():
+    cv = Canvas()
+    rows = [
+        "................",
+        "......BBBB......",
+        "....BBAhhABB....",
+        "...BAhhhhhhAB...",
+        "..BAhhhxxhhhAB..",
+        "..BhhhxxxxhhhB..",
+        ".BAhhxxxxxxhhAB.",
+        ".BAhhxxxxxxhhAB.",
+        ".BAhhhxxxxhhhAB.",
+        ".BAAhhhxxhhhAAB.",
+        "..BAAhhhhhhAAB..",
+        "..BBAAhhhhAABB..",
+        "...BBAAAAAABB...",
+        ".....BBBBBB.....",
+        "................",
+        "................",
+    ]
+    cv.ascii(rows)
+    cv.outline()
+    return cv
+
+
+def chip(symbol):
+    cv = Canvas()
+    cv.rect(2, 4, 13, 11, fill='g', hi='G', lo='o')
+    for x in range(3, 13, 2):
+        cv.set(x, 3, 'B'); cv.set(x, 12, 'B')
+    cv.rect(5, 6, 10, 9, fill='k', bevel=False)
+    if symbol == 'overclock':
+        for (x, y) in [(7, 6), (6, 7), (7, 7), (8, 7), (7, 8), (7, 9)]:
+            cv.set(x, y, 'R')
+    else:
+        for (x, y) in [(6, 8), (7, 7), (8, 7), (9, 6), (7, 8)]:
+            cv.set(x, y, 'Y')
+    cv.outline()
+    return cv
+
+
+def machine_frame():
+    cv = Canvas()
+    for i in range(2, 14):
+        for (x, y) in [(i, 2), (i, 13), (2, i), (13, i), (i, 3), (3, i), (i, 12), (12, i)]:
+            cv.set(x, y, 'l')
+    for i in range(4, 12):
+        cv.set(i, i, 'd'); cv.set(15 - i, i, 'd')
+    for (x, y) in [(2, 2), (13, 2), (2, 13), (13, 13)]:
+        cv.set(x, y, 'B')
+    cv.outline()
+    return cv
+
+
+BLUEPRINT_ROWS = [
+    "................",
+    ".oooooooooooooo.",
+    ".ohhhhhhhhhhhho.",
+    ".ohlllllllllldo.",
+    ".ohlxxxxxxxlldo.",
+    ".ohlllllllllldo.",
+    ".ohlxxxlxxxxldo.",
+    ".ohlllxlllllldo.",
+    ".ohlxxxxxlllldo.",
+    ".ohlllllllllldo.",
+    ".ohlxlxlxxxxldo.",
+    ".ohlllllllllldo.",
+    ".ohllllllllxldo.",
+    ".odddddddddddoo.",
+    ".oooooooooooooo.",
+    "................",
+]
+
+
+def blueprint():
+    cv = Canvas()
+    cv.ascii(BLUEPRINT_ROWS)
+    return cv
+
+
+BLUEPRINT_PALETTE = pal('#0d2240', '#1b4a8a', '#2a64b0', '#3a7bd0', '#5a98e6', extra={'x': '#e8f1ff'})
+
+
+# ================================================================ legendary recolour
+def gradient_map(img, stops, keep=0.18):
+    """Recolour by luminance through a list of hex stops, keeping a little of the original colour."""
+    import colorsys
+    cols = [hexc(s) for s in stops]
+    out = img.copy().convert('RGBA')
+    px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0
+            t = lum * (len(cols) - 1)
+            i = min(int(t), len(cols) - 2)
+            f = t - i
+            c0, c1 = cols[i], cols[i + 1]
+            nr = c0[0] + (c1[0] - c0[0]) * f
+            ng = c0[1] + (c1[1] - c0[1]) * f
+            nb = c0[2] + (c1[2] - c0[2]) * f
+            px[x, y] = (int(nr * (1 - keep) + r * keep), int(ng * (1 - keep) + g * keep),
+                        int(nb * (1 - keep) + b * keep), a)
+    return out

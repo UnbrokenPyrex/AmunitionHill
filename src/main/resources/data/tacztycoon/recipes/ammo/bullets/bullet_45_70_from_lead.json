@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/lead"
+      }
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.5"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "forge:ingots/lead"
+  },
+  "result": "tacztycoon:bullet_45_70",
+  "count": 3
+}

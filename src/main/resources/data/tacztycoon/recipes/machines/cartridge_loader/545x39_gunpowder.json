@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.7"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "cartridge_loader",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:rifle_casings"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:bullet_545x39"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:ammo",
+    "count": 30,
+    "nbt": "{AmmoId:\"tacz:545x39\"}"
+  },
+  "time": 40
+}

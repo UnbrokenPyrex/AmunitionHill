@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.ironwall.name",
+  "display": "tacztycoon:ironwall_display",
+  "data": "tacztycoon:ironwall_data",
+  "tooltip": "tacztycoon.gun.ironwall.desc",
+  "type": "mg",
+  "sort": 905
+}

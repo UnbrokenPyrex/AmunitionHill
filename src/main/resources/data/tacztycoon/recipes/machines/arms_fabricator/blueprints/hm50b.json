@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.2.0"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacz:modern_kinetic_gun",
+        "nbt": {
+          "GunId": "tacz:hm50b"
+        }
+      },
+      "consume": false
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dyes/blue"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:blueprint",
+    "nbt": "{Gun:\"tacz:hm50b\",Tier:4}"
+  },
+  "time": 400,
+  "energy_per_tick": 40
+}

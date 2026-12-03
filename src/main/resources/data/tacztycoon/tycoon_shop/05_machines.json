@@ -1,0 +1,50 @@
+{
+  "category": "machines",
+  "offers": [
+    {
+      "item": "tacztycoon:machine_frame",
+      "price": 250,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:combustion_generator",
+      "price": 450,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:arms_foundry",
+      "price": 1500,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:rifling_lathe",
+      "price": 1800,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:cartridge_loader",
+      "price": 1800,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:arms_fabricator",
+      "price": 4500,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:efficiency_chip",
+      "price": 900,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:overclock_chip",
+      "price": 1200,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:legendary_core",
+      "price": 12000,
+      "rank": 4
+    }
+  ]
+}

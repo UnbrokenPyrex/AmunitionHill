@@ -1,0 +1,47 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.2.0"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacztycoon:blueprint",
+        "nbt": {
+          "Gun": "tacz:tec_9"
+        }
+      },
+      "consume": false
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:scrap_receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:scrap_barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:scrap_trigger_group"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:tec_9\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  },
+  "time": 200,
+  "energy_per_tick": 60
+}

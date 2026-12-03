@@ -1,0 +1,21 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:standard_trigger_group",
+    "count": 2
+  },
+  "time": 80
+}

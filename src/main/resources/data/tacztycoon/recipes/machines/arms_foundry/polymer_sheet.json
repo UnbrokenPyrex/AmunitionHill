@@ -1,0 +1,22 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:dried_kelp"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:slimeballs"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:polymer_sheet",
+    "count": 3
+  },
+  "time": 120
+}

@@ -1,0 +1,52 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.2.0"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacztycoon:blueprint",
+        "nbt": {
+          "Gun": "tacz:ak74m"
+        }
+      },
+      "consume": false
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_trigger_group"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_stock"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:ak74m\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  },
+  "time": 200,
+  "energy_per_tick": 60
+}

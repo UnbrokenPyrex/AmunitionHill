@@ -29,6 +29,9 @@ public final class TycoonNetwork {
         CHANNEL.messageBuilder(BuyPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(BuyPacket::encode).decoder(BuyPacket::decode)
                 .consumerMainThread(BuyPacket::handle).add();
+        CHANNEL.messageBuilder(SelectRecipePacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SelectRecipePacket::encode).decoder(SelectRecipePacket::decode)
+                .consumerMainThread(SelectRecipePacket::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object message) {

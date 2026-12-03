@@ -1,0 +1,23 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gems/diamond"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:tactical_alloy_ingot",
+    "count": 3
+  },
+  "time": 200,
+  "energy_per_tick": 80
+}

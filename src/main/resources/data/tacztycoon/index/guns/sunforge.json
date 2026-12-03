@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.sunforge.name",
+  "display": "tacztycoon:sunforge_display",
+  "data": "tacztycoon:sunforge_data",
+  "tooltip": "tacztycoon.gun.sunforge.desc",
+  "type": "pistol",
+  "sort": 900
+}

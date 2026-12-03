@@ -17,7 +17,7 @@
   "results": [
     {
       "item": "tacz:ammo",
-      "count": 8,
+      "count": 13,
       "nbt": "{AmmoId:\"tacz:30_06\"}"
     }
   ],
@@ -50,6 +50,9 @@
           },
           {
             "item": "tacztycoon:smokeless_powder"
+          },
+          {
+            "item": "tacztycoon:nitro_propellant"
           }
         ]
       ],

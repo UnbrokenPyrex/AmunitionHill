@@ -1,0 +1,22 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "minecraft:planks"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:rods/wooden"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:scrap_stock",
+    "count": 2
+  },
+  "time": 40
+}

@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.8"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "rifling_lathe",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/copper"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:bullet_500mag",
+    "count": 3
+  },
+  "time": 40
+}

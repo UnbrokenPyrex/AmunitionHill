@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.8"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RB",
+    "TL"
+  ],
+  "key": {
+    "B": {
+      "item": "tacztycoon:scrap_barrel"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "R": {
+      "item": "tacztycoon:scrap_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:scrap_trigger_group"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:taurus943\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  }
+}

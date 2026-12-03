@@ -3,6 +3,8 @@ package com.tacztycoon;
 import com.mojang.logging.LogUtils;
 import com.tacztycoon.config.TycoonConfig;
 import com.tacztycoon.network.TycoonNetwork;
+import com.tacztycoon.recipe.ModRecipes;
+import com.tacztycoon.recipe.TaczVersionCondition;
 import com.tacztycoon.registry.ModBlockEntities;
 import com.tacztycoon.registry.ModBlocks;
 import com.tacztycoon.registry.ModCreativeTabs;
@@ -10,6 +12,7 @@ import com.tacztycoon.registry.ModEntities;
 import com.tacztycoon.registry.ModItems;
 import com.tacztycoon.registry.ModMenus;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -35,6 +38,9 @@ public class TaczTycoon {
         ModEntities.ENTITY_TYPES.register(modBus);
         ModMenus.MENUS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
+        ModRecipes.SERIALIZERS.register(modBus);
+        ModRecipes.TYPES.register(modBus);
+        CraftingHelper.register(TaczVersionCondition.Serializer.INSTANCE);
         modBus.addListener(ModEntities::registerAttributes);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TycoonConfig.COMMON_SPEC);

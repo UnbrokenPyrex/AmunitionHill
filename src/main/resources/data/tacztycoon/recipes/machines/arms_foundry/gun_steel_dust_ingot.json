@@ -1,0 +1,15 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_dust"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:gun_steel_ingot"
+  },
+  "time": 60
+}

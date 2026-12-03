@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "tacztycoon:block/machine_top",
+    "front": "tacztycoon:block/arms_fabricator_front_on",
+    "side": "tacztycoon:block/machine_side"
+  }
+}

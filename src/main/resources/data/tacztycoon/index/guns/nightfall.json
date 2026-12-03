@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.nightfall.name",
+  "display": "tacztycoon:nightfall_display",
+  "data": "tacztycoon:nightfall_data",
+  "tooltip": "tacztycoon.gun.nightfall.desc",
+  "type": "smg",
+  "sort": 901
+}

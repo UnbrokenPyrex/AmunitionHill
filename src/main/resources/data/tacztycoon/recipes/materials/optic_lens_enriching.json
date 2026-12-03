@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "mekanism:enriching",
+  "input": {
+    "ingredient": {
+      "item": "minecraft:glass"
+    }
+  },
+  "output": {
+    "item": "tacztycoon:optic_lens",
+    "count": 2
+  }
+}

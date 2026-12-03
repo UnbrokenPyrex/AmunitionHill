@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "CFC",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "D": {
+      "tag": "forge:gems/diamond"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "F": {
+      "item": "tacztycoon:machine_frame"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:rifling_lathe"
+  }
+}

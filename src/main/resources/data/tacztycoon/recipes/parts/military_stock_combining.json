@@ -1,0 +1,23 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "mekanism:combining",
+  "extraInput": {
+    "ingredient": {
+      "item": "tacztycoon:gun_steel_sheet"
+    }
+  },
+  "mainInput": {
+    "amount": 4,
+    "ingredient": {
+      "item": "tacztycoon:polymer_sheet"
+    }
+  },
+  "output": {
+    "item": "tacztycoon:military_stock"
+  }
+}

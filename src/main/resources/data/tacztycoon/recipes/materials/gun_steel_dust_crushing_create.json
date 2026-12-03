@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "tacztycoon:gun_steel_ingot"
+    }
+  ],
+  "processingTime": 200,
+  "results": [
+    {
+      "item": "tacztycoon:gun_steel_dust"
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "chance": 0.25
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "HFH",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "P": {
+      "item": "create:mechanical_press"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "F": {
+      "item": "tacztycoon:machine_frame"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:cartridge_loader"
+  }
+}

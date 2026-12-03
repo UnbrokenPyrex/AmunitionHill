@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IFI",
+    "IKI"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "F": {
+      "item": "tacztycoon:machine_frame"
+    },
+    "K": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:combustion_generator"
+  }
+}

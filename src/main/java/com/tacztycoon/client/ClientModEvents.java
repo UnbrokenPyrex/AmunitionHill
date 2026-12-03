@@ -2,6 +2,8 @@ package com.tacztycoon.client;
 
 import com.tacztycoon.TaczTycoon;
 import com.tacztycoon.client.render.TycoonNpcRenderer;
+import com.tacztycoon.client.screen.GeneratorScreen;
+import com.tacztycoon.client.screen.MachineScreen;
 import com.tacztycoon.client.screen.SellScreen;
 import com.tacztycoon.client.screen.ShopScreen;
 import com.tacztycoon.entity.ArmsDealerEntity;
@@ -26,6 +28,8 @@ public final class ClientModEvents {
         event.enqueueWork(() -> {
             MenuScreens.register(ModMenus.SELL.get(), SellScreen::new);
             MenuScreens.register(ModMenus.SHOP.get(), ShopScreen::new);
+            MenuScreens.register(ModMenus.MACHINE.get(), MachineScreen::new);
+            MenuScreens.register(ModMenus.GENERATOR.get(), GeneratorScreen::new);
         });
     }
 

@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_alloy_sheet"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "tag": "forge:circuits/advanced"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:elite_receiver"
+  },
+  "time": 240,
+  "energy_per_tick": 80
+}

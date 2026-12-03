@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "cartridge_loader",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:rifle_casings"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:bullet_762x39"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:nitro_propellant"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:ammo",
+    "count": 36,
+    "nbt": "{AmmoId:\"tacz:762x39\"}"
+  },
+  "time": 40
+}

@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.7"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tacztycoon:rifle_casings"
+    },
+    {
+      "item": "tacztycoon:bullet_545x39"
+    },
+    [
+      {
+        "tag": "forge:gunpowder"
+      },
+      {
+        "item": "tacztycoon:smokeless_powder"
+      },
+      {
+        "item": "tacztycoon:nitro_propellant"
+      }
+    ]
+  ],
+  "result": {
+    "item": "tacz:ammo",
+    "count": 9,
+    "nbt": "{AmmoId:\"tacz:545x39\"}"
+  }
+}

@@ -62,6 +62,16 @@
       "price": 32
     },
     {
+      "item": "minecraft:glass",
+      "count": 32,
+      "price": 32
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 16,
+      "price": 48
+    },
+    {
       "item": "create:brass_ingot",
       "count": 16,
       "price": 128,

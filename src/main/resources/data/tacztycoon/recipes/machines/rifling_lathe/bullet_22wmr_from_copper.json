@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.8"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "rifling_lathe",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/copper"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:bullet_22wmr",
+    "count": 4
+  },
+  "time": 40
+}

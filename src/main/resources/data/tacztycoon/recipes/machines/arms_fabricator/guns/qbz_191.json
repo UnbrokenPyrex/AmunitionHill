@@ -1,0 +1,52 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.7"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacztycoon:blueprint",
+        "nbt": {
+          "Gun": "tacz:qbz_191"
+        }
+      },
+      "consume": false
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_trigger_group"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_stock"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:qbz_191\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  },
+  "time": 200,
+  "energy_per_tick": 60
+}

@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.worldbreaker.name",
+  "display": "tacztycoon:worldbreaker_display",
+  "data": "tacztycoon:worldbreaker_data",
+  "tooltip": "tacztycoon.gun.worldbreaker.desc",
+  "type": "rpg",
+  "sort": 907
+}

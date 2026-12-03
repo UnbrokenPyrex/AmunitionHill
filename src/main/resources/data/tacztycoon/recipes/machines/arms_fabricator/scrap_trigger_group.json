@@ -1,0 +1,20 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/iron"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/iron"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:scrap_trigger_group"
+  },
+  "time": 60
+}

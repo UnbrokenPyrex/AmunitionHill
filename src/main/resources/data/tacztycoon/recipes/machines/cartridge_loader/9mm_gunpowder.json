@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "cartridge_loader",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:pistol_casings"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:bullet_9mm"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:ammo",
+    "count": 37,
+    "nbt": "{AmmoId:\"tacz:9mm\"}"
+  },
+  "time": 40
+}

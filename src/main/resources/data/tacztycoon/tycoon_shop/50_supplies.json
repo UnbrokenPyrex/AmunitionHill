@@ -32,11 +32,6 @@
       "price": 16
     },
     {
-      "item": "minecraft:glass",
-      "count": 32,
-      "price": 32
-    },
-    {
       "item": "minecraft:ladder",
       "count": 16,
       "price": 8
@@ -57,6 +52,11 @@
     {
       "item": "minecraft:iron_pickaxe",
       "price": 40
+    },
+    {
+      "item": "minecraft:coal_block",
+      "count": 8,
+      "price": 150
     },
     {
       "item": "minecraft:ender_pearl",

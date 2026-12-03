@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.2.0"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RB",
+    "TN"
+  ],
+  "key": {
+    "B": {
+      "item": "tacztycoon:scrap_barrel"
+    },
+    "N": {
+      "tag": "forge:plates/iron"
+    },
+    "R": {
+      "item": "tacztycoon:scrap_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:scrap_trigger_group"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:tec_9\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  }
+}

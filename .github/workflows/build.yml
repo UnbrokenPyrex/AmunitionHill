@@ -86,6 +86,8 @@ jobs:
           grep -q "Done (" logs/latest.log || { echo "::error::server did not finish starting"; tail -n 120 logs/latest.log; exit 1; }
           grep -q "Loaded [1-9][0-9]* tycoon sell prices" logs/latest.log || { echo "::error::prices not loaded"; exit 1; }
           grep -q "Loaded [1-9][0-9]* tycoon shop offers" logs/latest.log || { echo "::error::shop not loaded"; exit 1; }
+          grep "TaCZ Tycoon content check" logs/latest.log || true
+          grep -q "all TaCZ ids present" logs/latest.log || { echo "::error::some recipe or shop output points at a missing TaCZ gun/ammo/attachment"; exit 1; }
           echo "Server started cleanly with TaCZ Tycoon."
       - uses: actions/upload-artifact@v4
         if: always()

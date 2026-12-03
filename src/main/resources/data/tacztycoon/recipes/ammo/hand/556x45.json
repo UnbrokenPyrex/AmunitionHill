@@ -20,12 +20,15 @@
       },
       {
         "item": "tacztycoon:smokeless_powder"
+      },
+      {
+        "item": "tacztycoon:nitro_propellant"
       }
     ]
   ],
   "result": {
     "item": "tacz:ammo",
-    "count": 4,
+    "count": 8,
     "nbt": "{AmmoId:\"tacz:556x45\"}"
   }
 }

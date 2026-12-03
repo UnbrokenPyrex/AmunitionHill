@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:smokeless_powder",
+    "count": 2
+  },
+  "time": 60
+}

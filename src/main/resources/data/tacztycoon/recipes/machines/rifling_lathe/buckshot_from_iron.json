@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "rifling_lathe",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:buckshot",
+    "count": 3
+  },
+  "time": 40
+}

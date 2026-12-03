@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:redstone_block"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/gold"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "create:electron_tube"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:overclock_chip"
+  },
+  "time": 200
+}

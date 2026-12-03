@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "mekanism:hdpe_sheet"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:polymer_sheet",
+    "count": 4
+  },
+  "time": 80
+}

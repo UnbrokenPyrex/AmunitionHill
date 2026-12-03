@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.starfall.name",
+  "display": "tacztycoon:starfall_display",
+  "data": "tacztycoon:starfall_data",
+  "tooltip": "tacztycoon.gun.starfall.desc",
+  "type": "rifle",
+  "sort": 906
+}

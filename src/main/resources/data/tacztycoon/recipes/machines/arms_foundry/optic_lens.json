@@ -1,0 +1,21 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:glass"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gems/quartz"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:optic_lens",
+    "count": 3
+  },
+  "time": 60
+}

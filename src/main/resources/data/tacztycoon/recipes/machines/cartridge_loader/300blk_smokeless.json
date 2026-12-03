@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.2.0"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "cartridge_loader",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:rifle_casings"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:bullet_300blk"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:smokeless_powder"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:ammo",
+    "count": 32,
+    "nbt": "{AmmoId:\"tacz:300blk\"}"
+  },
+  "time": 40
+}

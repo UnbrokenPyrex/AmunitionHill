@@ -1,0 +1,52 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.2.0"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacztycoon:blueprint",
+        "nbt": {
+          "Gun": "tacztycoon:worldbreaker"
+        }
+      },
+      "consume": false
+    },
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacz:modern_kinetic_gun",
+        "nbt": {
+          "GunId": "tacz:rpg7"
+        }
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:legendary_core"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:magma_block"
+      },
+      "count": 8
+    }
+  ],
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:worldbreaker\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  },
+  "time": 600,
+  "energy_per_tick": 120
+}

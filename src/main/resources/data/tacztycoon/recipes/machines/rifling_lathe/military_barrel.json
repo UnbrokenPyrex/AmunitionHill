@@ -1,0 +1,20 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "rifling_lathe",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:military_barrel"
+  },
+  "time": 140
+}

@@ -2,6 +2,8 @@ package com.tacztycoon.registry;
 
 import com.tacztycoon.TaczTycoon;
 import com.tacztycoon.block.ShippingCrateBlockEntity;
+import com.tacztycoon.machine.GeneratorBlockEntity;
+import com.tacztycoon.machine.MachineBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -15,6 +17,18 @@ public final class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<ShippingCrateBlockEntity>> SHIPPING_CRATE =
             BLOCK_ENTITIES.register("shipping_crate",
                     () -> BlockEntityType.Builder.of(ShippingCrateBlockEntity::new, ModBlocks.SHIPPING_CRATE.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<MachineBlockEntity>> MACHINE =
+            BLOCK_ENTITIES.register("machine",
+                    () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
+                            ModBlocks.ARMS_FOUNDRY.get(), ModBlocks.RIFLING_LATHE.get(),
+                            ModBlocks.CARTRIDGE_LOADER.get(), ModBlocks.ARMS_FABRICATOR.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<GeneratorBlockEntity>> GENERATOR =
+            BLOCK_ENTITIES.register("combustion_generator",
+                    () -> BlockEntityType.Builder.of(GeneratorBlockEntity::new, ModBlocks.COMBUSTION_GENERATOR.get()).build(null));
 
     private ModBlockEntities() {
     }

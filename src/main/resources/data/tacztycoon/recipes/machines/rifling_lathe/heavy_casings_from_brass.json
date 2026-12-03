@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "rifling_lathe",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/brass"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:heavy_casings",
+    "count": 2
+  },
+  "time": 40
+}

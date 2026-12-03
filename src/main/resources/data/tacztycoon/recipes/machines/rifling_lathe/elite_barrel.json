@@ -1,0 +1,22 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "rifling_lathe",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_alloy_sheet"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:elite_barrel"
+  },
+  "time": 200,
+  "energy_per_tick": 50
+}

@@ -1,0 +1,40 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.5"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "BBBRB",
+    " TAA "
+  ],
+  "key": {
+    "A": {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    },
+    "B": {
+      "item": "tacztycoon:elite_barrel"
+    },
+    "R": {
+      "item": "tacztycoon:elite_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:elite_trigger_group"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:minigun\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  }
+}

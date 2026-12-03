@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "tacztycoon:arms_foundry",
+    "tacztycoon:rifling_lathe",
+    "tacztycoon:cartridge_loader",
+    "tacztycoon:arms_fabricator",
+    "tacztycoon:combustion_generator"
+  ]
+}

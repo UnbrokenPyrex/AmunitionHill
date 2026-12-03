@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BKB",
+    "BFB",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "K": {
+      "item": "minecraft:blast_furnace"
+    },
+    "F": {
+      "item": "tacztycoon:machine_frame"
+    },
+    "C": {
+      "tag": "forge:storage_blocks/copper"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:arms_foundry"
+  }
+}

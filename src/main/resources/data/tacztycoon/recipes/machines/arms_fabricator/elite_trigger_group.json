@@ -1,0 +1,21 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_trigger_group"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_alloy_sheet"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:elite_trigger_group"
+  },
+  "time": 160,
+  "energy_per_tick": 80
+}

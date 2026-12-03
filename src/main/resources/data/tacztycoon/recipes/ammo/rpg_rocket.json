@@ -12,18 +12,18 @@
   "type": "create:mechanical_crafting",
   "acceptMirrored": false,
   "pattern": [
-    " A ",
-    "ATA",
-    " S "
+    " S ",
+    "STS",
+    " P "
   ],
   "key": {
-    "A": {
-      "item": "tacztycoon:tactical_alloy_sheet"
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
     },
     "T": {
       "item": "minecraft:tnt"
     },
-    "S": {
+    "P": {
       "item": "tacztycoon:smokeless_powder"
     }
   },

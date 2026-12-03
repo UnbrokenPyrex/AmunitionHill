@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_ingot"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "mekanism:enriched_diamond"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:tactical_alloy_ingot",
+    "count": 2
+  },
+  "time": 160,
+  "energy_per_tick": 80
+}

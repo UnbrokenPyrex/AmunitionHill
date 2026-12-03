@@ -65,13 +65,23 @@
       "rank": 1
     },
     {
+      "item": "mekanism:precision_sawmill",
+      "price": 400,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:combiner",
+      "price": 500,
+      "rank": 2
+    },
+    {
       "item": "mekanism:pressurized_reaction_chamber",
       "price": 1200,
       "rank": 2
     },
     {
-      "item": "mekanism:combiner",
-      "price": 500,
+      "item": "mekanism:chemical_oxidizer",
+      "price": 600,
       "rank": 2
     },
     {
@@ -98,6 +108,12 @@
       "rank": 2
     },
     {
+      "item": "mekanism:enriched_diamond",
+      "count": 4,
+      "price": 220,
+      "rank": 3
+    },
+    {
       "item": "mekanism:elite_control_circuit",
       "count": 4,
       "price": 400,
@@ -108,6 +124,12 @@
       "count": 8,
       "price": 400,
       "rank": 3
+    },
+    {
+      "item": "mekanism:alloy_atomic",
+      "count": 4,
+      "price": 1600,
+      "rank": 4
     },
     {
       "item": "mekanism:upgrade_speed",

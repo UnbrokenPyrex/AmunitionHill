@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.thunderclap.name",
+  "display": "tacztycoon:thunderclap_display",
+  "data": "tacztycoon:thunderclap_data",
+  "tooltip": "tacztycoon.gun.thunderclap.desc",
+  "type": "sniper",
+  "sort": 904
+}

@@ -1,0 +1,86 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.8"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "tacztycoon:pistol_casings"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "tacz:ammo",
+      "count": 5,
+      "nbt": "{AmmoId:\"tacz:500mag\"}"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        },
+        {
+          "item": "tacztycoon:bullet_500mag"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        },
+        [
+          {
+            "tag": "forge:gunpowder"
+          },
+          {
+            "item": "tacztycoon:smokeless_powder"
+          },
+          {
+            "item": "tacztycoon:nitro_propellant"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        }
+      ]
+    }
+  ],
+  "transitionalItem": {
+    "item": "tacztycoon:incomplete_cartridge"
+  }
+}

@@ -1,0 +1,2606 @@
+{
+ "guns": {
+  "aa12": {
+   "type": "shotgun",
+   "ammo": "12g",
+   "fire": "SEMI",
+   "name": "AA12 Shotgun",
+   "damage": 30,
+   "rpm": 350
+  },
+  "ai_awp": {
+   "type": "sniper",
+   "ammo": "338",
+   "fire": "SEMI",
+   "name": "Accuracy International AWM",
+   "damage": 50,
+   "rpm": 171
+  },
+  "ak12": {
+   "type": "rifle",
+   "ammo": "545x39",
+   "fire": "AUTO",
+   "name": "AK-12 Assault Rifle",
+   "damage": 7.5,
+   "rpm": 660
+  },
+  "ak47": {
+   "type": "rifle",
+   "ammo": "762x39",
+   "fire": "AUTO",
+   "name": "AKM",
+   "damage": 9,
+   "rpm": 600
+  },
+  "ak74m": {
+   "type": "rifle",
+   "ammo": "545x39",
+   "fire": "AUTO",
+   "name": "AK-74M",
+   "damage": 8,
+   "rpm": 650
+  },
+  "aug": {
+   "type": "rifle",
+   "ammo": "556x45",
+   "fire": "AUTO",
+   "name": "AUG",
+   "damage": 7,
+   "rpm": 750
+  },
+  "b93r": {
+   "type": "pistol",
+   "ammo": "9mm",
+   "fire": "BURST",
+   "name": "B93R",
+   "damage": 7.5,
+   "rpm": 900
+  },
+  "cz75": {
+   "type": "pistol",
+   "ammo": "9mm",
+   "fire": "AUTO",
+   "name": "CZ 75",
+   "damage": 5,
+   "rpm": 900
+  },
+  "db_long": {
+   "type": "shotgun",
+   "ammo": "12g",
+   "fire": "SEMI",
+   "name": "DB-4 Ursus",
+   "damage": 36,
+   "rpm": 200
+  },
+  "db_short": {
+   "type": "shotgun",
+   "ammo": "12g",
+   "fire": "BURST",
+   "name": "DB-2 Durin",
+   "damage": 32,
+   "rpm": 150
+  },
+  "deagle": {
+   "type": "pistol",
+   "ammo": "50ae",
+   "fire": "SEMI",
+   "name": "Deagle 50",
+   "damage": 16,
+   "rpm": 300
+  },
+  "deagle_golden": {
+   "type": "pistol",
+   "ammo": "357mag",
+   "fire": "SEMI",
+   "name": "Golden Deagle 357",
+   "damage": 12,
+   "rpm": 350
+  },
+  "fn_evolys": {
+   "type": "mg",
+   "ammo": "308",
+   "fire": "AUTO",
+   "name": "FN EVOLYS Machine Gun",
+   "damage": 12,
+   "rpm": 750
+  },
+  "fn_fal": {
+   "type": "rifle",
+   "ammo": "308",
+   "fire": "SEMI",
+   "name": "FN FAL Battle Rifle",
+   "damage": 13,
+   "rpm": 350
+  },
+  "g36k": {
+   "type": "rifle",
+   "ammo": "556x45",
+   "fire": "AUTO",
+   "name": "G36K",
+   "damage": 7,
+   "rpm": 780
+  },
+  "glock_17": {
+   "type": "pistol",
+   "ammo": "9mm",
+   "fire": "SEMI",
+   "name": "Glock 17",
+   "damage": 6,
+   "rpm": 400
+  },
+  "hcar": {
+   "type": "rifle",
+   "ammo": "30_06",
+   "fire": "AUTO",
+   "name": "H.C.A.R \"Heavy Counter-Assault Rifle\"",
+   "damage": 18,
+   "rpm": 350
+  },
+  "hk416d": {
+   "type": "rifle",
+   "ammo": "556x45",
+   "fire": "AUTO",
+   "name": "HK-416A5",
+   "damage": 7,
+   "rpm": 943
+  },
+  "hk_g3": {
+   "type": "rifle",
+   "ammo": "308",
+   "fire": "SEMI",
+   "name": "HK G3 Battle rifle",
+   "damage": 12,
+   "rpm": 350
+  },
+  "hk_mk23": {
+   "type": "pistol",
+   "ammo": "45acp",
+   "fire": "SEMI",
+   "name": "MK23 Offensive Pistol",
+   "damage": 12,
+   "rpm": 50
+  },
+  "hk_mp5a5": {
+   "type": "smg",
+   "ammo": "9mm",
+   "fire": "AUTO",
+   "name": "HK-MP5A5",
+   "damage": 7,
+   "rpm": 820
+  },
+  "hk_mp7a1": {
+   "type": "smg",
+   "ammo": "46x30",
+   "fire": "AUTO",
+   "name": "MP7A1 PDW",
+   "damage": 6,
+   "rpm": 950
+  },
+  "hm50b": {
+   "type": "sniper",
+   "ammo": "50bmg",
+   "fire": "SEMI",
+   "name": "HM50B .50 Cal Antimaterial",
+   "damage": 70,
+   "rpm": 180
+  },
+  "kar98": {
+   "type": "sniper",
+   "ammo": "792x57",
+   "fire": "SEMI",
+   "name": "Mauser Kar98k Rifle",
+   "damage": 26,
+   "rpm": 250
+  },
+  "lonetrail": {
+   "type": "pistol",
+   "ammo": "30_06",
+   "fire": "SEMI",
+   "name": ".30-06 Lonetrail Hand Cannon",
+   "damage": 21.5,
+   "rpm": 90
+  },
+  "m1014": {
+   "type": "shotgun",
+   "ammo": "12g",
+   "fire": "SEMI",
+   "name": "M1014 Battle Shotgun",
+   "damage": 40,
+   "rpm": 200
+  },
+  "m107": {
+   "type": "sniper",
+   "ammo": "50bmg",
+   "fire": "SEMI",
+   "name": "M107 Sniper Rifle",
+   "damage": 55,
+   "rpm": 250
+  },
+  "m16a1": {
+   "type": "rifle",
+   "ammo": "556x45",
+   "fire": "AUTO",
+   "name": "M16A1 Service Rifle",
+   "damage": 8,
+   "rpm": 700
+  },
+  "m16a4": {
+   "type": "rifle",
+   "ammo": "556x45",
+   "fire": "BURST",
+   "name": "M16A4 Service Rifle",
+   "damage": 8,
+   "rpm": 400
+  },
+  "m1866": {
+   "type": "dmr",
+   "ammo": "45acp",
+   "fire": "AUTO",
+   "name": "Winchester 1866 Rifle",
+   "damage": 12,
+   "rpm": 350
+  },
+  "m1897": {
+   "type": "shotgun",
+   "ammo": "12g",
+   "fire": "AUTO",
+   "name": "M1897 \u201cTrench Gun\u201d",
+   "damage": 32,
+   "rpm": 400
+  },
+  "m1911": {
+   "type": "pistol",
+   "ammo": "45acp",
+   "fire": "SEMI",
+   "name": "M1911",
+   "damage": 11,
+   "rpm": 350
+  },
+  "m249": {
+   "type": "mg",
+   "ammo": "556x45",
+   "fire": "AUTO",
+   "name": "M249 Machine Gun",
+   "damage": 7.5,
+   "rpm": 750
+  },
+  "m320": {
+   "type": "rpg",
+   "ammo": "40mm",
+   "fire": "SEMI",
+   "name": "M320 Grenade Launcher",
+   "damage": 10,
+   "rpm": 150
+  },
+  "m4a1": {
+   "type": "rifle",
+   "ammo": "556x45",
+   "fire": "AUTO",
+   "name": "M4A1 Carbine",
+   "damage": 7,
+   "rpm": 800
+  },
+  "m700": {
+   "type": "sniper",
+   "ammo": "30_06",
+   "fire": "SEMI",
+   "name": "M700 Sniper Rifle",
+   "damage": 24,
+   "rpm": 180
+  },
+  "m870": {
+   "type": "shotgun",
+   "ammo": "12g",
+   "fire": "SEMI",
+   "name": "M870",
+   "damage": 36,
+   "rpm": 180
+  },
+  "m95": {
+   "type": "sniper",
+   "ammo": "50bmg",
+   "fire": "SEMI",
+   "name": "M95 .50 Cal Antimaterial",
+   "damage": 75,
+   "rpm": 151
+  },
+  "m9a4": {
+   "type": "pistol",
+   "ammo": "9mm",
+   "fire": "SEMI",
+   "name": "M9A4",
+   "damage": 7,
+   "rpm": 450
+  },
+  "mcx_spear_lt": {
+   "type": "rifle",
+   "ammo": "300blk",
+   "fire": "AUTO",
+   "name": "MCX Spear LT",
+   "damage": 8,
+   "rpm": 1000
+  },
+  "minigun": {
+   "type": "mg",
+   "ammo": "308",
+   "fire": "AUTO",
+   "name": "M134 Minigun",
+   "damage": 8,
+   "rpm": 1200
+  },
+  "mk14": {
+   "type": "dmr",
+   "ammo": "308",
+   "fire": "SEMI",
+   "name": "MK14 EBR",
+   "damage": 16,
+   "rpm": 300
+  },
+  "mk18": {
+   "type": "rifle",
+   "ammo": "556x45",
+   "fire": "AUTO",
+   "name": "MK18 MOD 1",
+   "damage": 7.5,
+   "rpm": 750
+  },
+  "mrad": {
+   "type": "sniper",
+   "ammo": "338",
+   "fire": "SEMI",
+   "name": "MRAD Sniper Rifle",
+   "damage": 45,
+   "rpm": 151
+  },
+  "p320": {
+   "type": "pistol",
+   "ammo": "45acp",
+   "fire": "SEMI",
+   "name": "P320",
+   "damage": 10,
+   "rpm": 450
+  },
+  "p90": {
+   "type": "smg",
+   "ammo": "57x28",
+   "fire": "AUTO",
+   "name": "P90 PDW",
+   "damage": 6,
+   "rpm": 850
+  },
+  "pkm": {
+   "type": "mg",
+   "ammo": "762x54",
+   "fire": "AUTO",
+   "name": "PKM GPMG",
+   "damage": 13,
+   "rpm": 650
+  },
+  "qbz_191": {
+   "type": "rifle",
+   "ammo": "58x42",
+   "fire": "AUTO",
+   "name": "QBZ-191 Assault Rifle",
+   "damage": 7.5,
+   "rpm": 750
+  },
+  "qbz_95": {
+   "type": "rifle",
+   "ammo": "58x42",
+   "fire": "AUTO",
+   "name": "QBZ-95 \"Longbow\"",
+   "damage": 7.5,
+   "rpm": 660
+  },
+  "qr_24": {
+   "type": "rifle",
+   "ammo": "545x39",
+   "fire": "AUTO",
+   "name": "QR-24 \"Prototype\" Assault Rifle",
+   "damage": 7,
+   "rpm": 880
+  },
+  "rhino357": {
+   "type": "pistol",
+   "ammo": "357mag",
+   "fire": "SEMI",
+   "name": ".357 Rhino Revolver",
+   "damage": 15,
+   "rpm": 200
+  },
+  "rpg7": {
+   "type": "rpg",
+   "ammo": "rpg_rocket",
+   "fire": "SEMI",
+   "name": "RPG-7",
+   "damage": 20,
+   "rpm": 150
+  },
+  "rpk": {
+   "type": "mg",
+   "ammo": "762x39",
+   "fire": "AUTO",
+   "name": "RPK",
+   "damage": 10,
+   "rpm": 600
+  },
+  "scar_h": {
+   "type": "rifle",
+   "ammo": "308",
+   "fire": "SEMI",
+   "name": "SCAR-H Battle Rifle",
+   "damage": 14,
+   "rpm": 570
+  },
+  "scar_l": {
+   "type": "rifle",
+   "ammo": "556x45",
+   "fire": "AUTO",
+   "name": "SCAR-L Assault Rifle",
+   "damage": 7.5,
+   "rpm": 625
+  },
+  "scar_mk20": {
+   "type": "dmr",
+   "ammo": "308",
+   "fire": "SEMI",
+   "name": "SCAR-MK20 DMR",
+   "damage": 18,
+   "rpm": 275
+  },
+  "sks_tactical": {
+   "type": "dmr",
+   "ammo": "762x39",
+   "fire": "SEMI",
+   "name": "Sks Tactical Rifle",
+   "damage": 12,
+   "rpm": 510
+  },
+  "spas_12": {
+   "type": "shotgun",
+   "ammo": "12g",
+   "fire": "SEMI",
+   "name": "SPAS-12 Multi-purpose Shotgun",
+   "damage": 48,
+   "rpm": 200
+  },
+  "spr15hb": {
+   "type": "dmr",
+   "ammo": "556x45",
+   "fire": "SEMI",
+   "name": "SPR-15 HB \"Sagittarius\"",
+   "damage": 10,
+   "rpm": 700
+  },
+  "springfield1873": {
+   "type": "sniper",
+   "ammo": "45_70",
+   "fire": "SEMI",
+   "name": "Springfield 1873 Trapdoor Rifle",
+   "damage": 35,
+   "rpm": 90
+  },
+  "svd": {
+   "type": "sniper",
+   "ammo": "762x54",
+   "fire": "SEMI",
+   "name": "SVD",
+   "damage": 19,
+   "rpm": 180
+  },
+  "taurus500": {
+   "type": "pistol",
+   "ammo": "500mag",
+   "fire": "SEMI",
+   "name": "Taurus \"Raging Hunter\" Hand Cannon",
+   "damage": 40,
+   "rpm": 120
+  },
+  "taurus943": {
+   "type": "pistol",
+   "ammo": "22wmr",
+   "fire": "SEMI",
+   "name": ".22 Modle 943 Revolver",
+   "damage": 8,
+   "rpm": 200
+  },
+  "tec_9": {
+   "type": "pistol",
+   "ammo": "9mm",
+   "fire": "AUTO",
+   "name": "TEC-9",
+   "damage": 6,
+   "rpm": 1200
+  },
+  "timeless50": {
+   "type": "pistol",
+   "ammo": "50ae",
+   "fire": "SEMI",
+   "name": "Timeless .50 Z-Type",
+   "damage": 15,
+   "rpm": 300
+  },
+  "type_81": {
+   "type": "rifle",
+   "ammo": "762x39",
+   "fire": "AUTO",
+   "name": "Type 81-1 Service Rifle",
+   "damage": 9,
+   "rpm": 650
+  },
+  "ump45": {
+   "type": "smg",
+   "ammo": "45acp",
+   "fire": "AUTO",
+   "name": "UMP45 SMG",
+   "damage": 10,
+   "rpm": 660
+  },
+  "urgi": {
+   "type": "rifle",
+   "ammo": "556x45",
+   "fire": "AUTO",
+   "name": "URGI Assault Rifle",
+   "damage": 7.5,
+   "rpm": 750
+  },
+  "uzi": {
+   "type": "smg",
+   "ammo": "9mm",
+   "fire": "AUTO",
+   "name": "UZI",
+   "damage": 8.5,
+   "rpm": 600
+  },
+  "vector45": {
+   "type": "smg",
+   "ammo": "45acp",
+   "fire": "AUTO",
+   "name": "Vector SMG",
+   "damage": 8,
+   "rpm": 1200
+  }
+ },
+ "ammo_recipes": {
+  "12g": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 15
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 6
+    },
+    {
+     "item": {
+      "tag": "forge:nuggets/iron"
+     },
+     "count": 18
+    }
+   ],
+   "count": 18,
+   "id": "tacz:12g"
+  },
+  "22wmr": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 10
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 2
+    }
+   ],
+   "count": 100,
+   "id": "tacz:22wmr"
+  },
+  "300blk": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 15
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 3
+    }
+   ],
+   "count": 45,
+   "id": "tacz:300blk"
+  },
+  "308": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 30
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 10
+    },
+    {
+     "item": {
+      "tag": "forge:gems/lapis"
+     }
+    }
+   ],
+   "count": 60,
+   "id": "tacz:308"
+  },
+  "30_06": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 20
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 6
+    }
+   ],
+   "count": 32,
+   "id": "tacz:30_06"
+  },
+  "338": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 25
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 8
+    },
+    {
+     "item": {
+      "tag": "forge:gems/lapis"
+     },
+     "count": 4
+    }
+   ],
+   "count": 18,
+   "id": "tacz:338"
+  },
+  "357mag": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 25
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 6
+    }
+   ],
+   "count": 48,
+   "id": "tacz:357mag"
+  },
+  "40mm": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/iron"
+     },
+     "count": 3
+    },
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 9
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 9
+    }
+   ],
+   "count": 6,
+   "id": "tacz:40mm"
+  },
+  "45_70": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 30
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 7
+    },
+    {
+     "item": {
+      "tag": "forge:gems/lapis"
+     },
+     "count": 5
+    }
+   ],
+   "count": 36,
+   "id": "tacz:45_70"
+  },
+  "45acp": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 10
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 2
+    }
+   ],
+   "count": 30,
+   "id": "tacz:45acp"
+  },
+  "46x30": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 12
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 2
+    }
+   ],
+   "count": 48,
+   "id": "tacz:46x30"
+  },
+  "500mag": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 40
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 10
+    },
+    {
+     "item": {
+      "tag": "forge:gems/lapis"
+     },
+     "count": 5
+    }
+   ],
+   "count": 32,
+   "id": "tacz:500mag"
+  },
+  "50ae": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 30
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 7
+    },
+    {
+     "item": {
+      "tag": "forge:gems/lapis"
+     },
+     "count": 5
+    }
+   ],
+   "count": 36,
+   "id": "tacz:50ae"
+  },
+  "50bmg": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 110
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 20
+    },
+    {
+     "item": {
+      "tag": "forge:gems/lapis"
+     },
+     "count": 12
+    },
+    {
+     "item": {
+      "tag": "forge:rods/blaze"
+     }
+    }
+   ],
+   "count": 24,
+   "id": "tacz:50bmg"
+  },
+  "545x39": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 13
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 3
+    }
+   ],
+   "count": 45,
+   "id": "tacz:545x39"
+  },
+  "556x45": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 15
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 3
+    }
+   ],
+   "count": 45,
+   "id": "tacz:556x45"
+  },
+  "57x28": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 15
+    },
+    {
+     "item": {
+      "tag": "forge:gems/lapis"
+     },
+     "count": 5
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 2
+    }
+   ],
+   "count": 48,
+   "id": "tacz:57x28"
+  },
+  "58x42": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 15
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 3
+    }
+   ],
+   "count": 40,
+   "id": "tacz:58x42"
+  },
+  "68x51fury": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 15
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 5
+    }
+   ],
+   "count": 40,
+   "id": "tacz:68x51fury"
+  },
+  "762x25": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 10
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 2
+    }
+   ],
+   "count": 45,
+   "id": "tacz:762x25"
+  },
+  "762x39": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 15
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 3
+    }
+   ],
+   "count": 35,
+   "id": "tacz:762x39"
+  },
+  "762x54": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 25
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 8
+    }
+   ],
+   "count": 60,
+   "id": "tacz:762x54"
+  },
+  "792x57": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 20
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 6
+    }
+   ],
+   "count": 48,
+   "id": "tacz:792x57"
+  },
+  "9mm": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 10
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 2
+    }
+   ],
+   "count": 50,
+   "id": "tacz:9mm"
+  },
+  "rpg_rocket": {
+   "materials": [
+    {
+     "item": {
+      "tag": "forge:ingots/iron"
+     },
+     "count": 3
+    },
+    {
+     "item": {
+      "tag": "forge:ingots/copper"
+     },
+     "count": 30
+    },
+    {
+     "item": {
+      "tag": "forge:gunpowder"
+     },
+     "count": 12
+    }
+   ],
+   "count": 3,
+   "id": "tacz:rpg_rocket"
+  }
+ },
+ "gun_recipes": {
+  "aa12": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 16
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 80
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 2
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 4
+   }
+  ],
+  "ai_awp": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 10
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 50
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 200
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 5
+   }
+  ],
+  "ak12": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 56
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 12
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 8
+   }
+  ],
+  "ak47": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 38
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 10
+   }
+  ],
+  "ak74m": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 28
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 4
+   }
+  ],
+  "aug": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 39
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "forge:gems/amethyst"
+    },
+    "count": 1
+   }
+  ],
+  "b93r": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 21
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 5
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 2
+   }
+  ],
+  "cz75": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 17
+   }
+  ],
+  "db_long": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 14
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 10
+   }
+  ],
+  "db_short": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 6
+   }
+  ],
+  "deagle": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 2
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 42
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    }
+   }
+  ],
+  "deagle_golden": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 1
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 32
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 16
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    }
+   }
+  ],
+  "fn_evolys": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 30
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 145
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 5
+   }
+  ],
+  "fn_fal": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 64
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 20
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 30
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 10
+   }
+  ],
+  "g36k": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 16
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 64
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 8
+   }
+  ],
+  "glock_17": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 16
+   }
+  ],
+  "hcar": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 130
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 18
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 4
+   }
+  ],
+  "hk416d": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 16
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 64
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 8
+   }
+  ],
+  "hk_g3": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 9
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 72
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 5
+   }
+  ],
+  "hk_mk23": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 36
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 2
+   }
+  ],
+  "hk_mp5a5": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 36
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 4
+   }
+  ],
+  "hk_mp7a1": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 44
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 6
+   }
+  ],
+  "hm50b": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 350
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 60
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 16
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/netherite"
+    },
+    "count": 3
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 5
+   }
+  ],
+  "kar98": [
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 40
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 28
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 12
+   }
+  ],
+  "lonetrail": [
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 20
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 40
+   }
+  ],
+  "m1014": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 64
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 12
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 1
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 8
+   }
+  ],
+  "m107": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 18
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 64
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/netherite"
+    },
+    "count": 3
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 320
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 5
+   }
+  ],
+  "m16a1": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 32
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 6
+   }
+  ],
+  "m16a4": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 36
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 6
+   }
+  ],
+  "m1866": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 24
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/copper"
+    },
+    "count": 10
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 8
+   }
+  ],
+  "m1897": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 28
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 12
+   }
+  ],
+  "m1911": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 16
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 5
+   }
+  ],
+  "m249": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 16
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 110
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 2
+   }
+  ],
+  "m320": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 15
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 50
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 6
+   }
+  ],
+  "m4a1": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 38
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 8
+   }
+  ],
+  "m700": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 1
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 45
+   }
+  ],
+  "m870": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 25
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 12
+   }
+  ],
+  "m95": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 15
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 60
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/netherite"
+    },
+    "count": 3
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 300
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 5
+   }
+  ],
+  "m9a4": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 16
+   }
+  ],
+  "mcx_spear_lt": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 48
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 2
+   }
+  ],
+  "minigun": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 40
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 80
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/netherite"
+    },
+    "count": 10
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 320
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 10
+   }
+  ],
+  "mk14": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 20
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 84
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 2
+   }
+  ],
+  "mk18": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 48
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 10
+   }
+  ],
+  "mrad": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 210
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 55
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 10
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 6
+   }
+  ],
+  "p320": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 28
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 2
+   }
+  ],
+  "p90": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 72
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 3
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 2
+   }
+  ],
+  "pkm": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 155
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 32
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 5
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 7
+   }
+  ],
+  "qbz_191": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 64
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 16
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 8
+   }
+  ],
+  "qbz_95": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 40
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 3
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 6
+   }
+  ],
+  "qr_24": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 48
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 14
+   }
+  ],
+  "rhino357": [
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 32
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 5
+   }
+  ],
+  "rpg7": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 70
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 10
+   }
+  ],
+  "rpk": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 56
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 12
+   }
+  ],
+  "scar_h": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 16
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 96
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 2
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 4
+   }
+  ],
+  "scar_l": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 48
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 3
+   }
+  ],
+  "scar_mk20": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 96
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 18
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 3
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 5
+   }
+  ],
+  "sks_tactical": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 40
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 12
+   }
+  ],
+  "spas_12": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 110
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 20
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 2
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 5
+   }
+  ],
+  "spr15hb": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 72
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 2
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 5
+   }
+  ],
+  "springfield1873": [
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 10
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 3
+   }
+  ],
+  "svd": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 98
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 18
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 3
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 5
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 2
+   }
+  ],
+  "taurus500": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 65
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 85
+   },
+   {
+    "item": {
+     "tag": "forge:rods/blaze"
+    },
+    "count": 4
+   }
+  ],
+  "taurus943": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 9
+   },
+   {
+    "item": {
+     "tag": "minecraft:planks"
+    },
+    "count": 4
+   },
+   {
+    "item": {
+     "tag": "forge:rods/wooden"
+    },
+    "count": 3
+   }
+  ],
+  "tec_9": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 20
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 2
+   }
+  ],
+  "timeless50": [
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 1
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 6
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 48
+   }
+  ],
+  "type_81": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 28
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 10
+   }
+  ],
+  "ump45": [
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 5
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 62
+   },
+   {
+    "item": {
+     "tag": "forge:gems/quartz"
+    },
+    "count": 3
+   }
+  ],
+  "urgi": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 56
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 10
+   },
+   {
+    "item": {
+     "tag": "minecraft:logs"
+    },
+    "count": 12
+   }
+  ],
+  "uzi": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 32
+   }
+  ],
+  "vector45": [
+   {
+    "item": {
+     "tag": "forge:ingots/iron"
+    },
+    "count": 60
+   },
+   {
+    "item": {
+     "tag": "forge:gems/lapis"
+    },
+    "count": 8
+   },
+   {
+    "item": {
+     "tag": "forge:ingots/gold"
+    },
+    "count": 12
+   },
+   {
+    "item": {
+     "tag": "forge:gems/diamond"
+    },
+    "count": 10
+   }
+  ]
+ }
+}

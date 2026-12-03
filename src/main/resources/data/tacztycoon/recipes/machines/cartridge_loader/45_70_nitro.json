@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    },
+    {
+      "type": "tacztycoon:tacz_version",
+      "min": "1.1.5"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "cartridge_loader",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:rifle_casings"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:bullet_45_70"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:nitro_propellant"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:ammo",
+    "count": 20,
+    "nbt": "{AmmoId:\"tacz:45_70\"}"
+  },
+  "time": 40
+}

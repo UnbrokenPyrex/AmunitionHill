@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.recipe.TaczVersionCondition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -57,6 +58,9 @@ public final class ShopRegistry extends SimpleJsonResourceReloadListener {
                     ResourceLocation itemId = new ResourceLocation(GsonHelper.getAsString(o, "item"));
                     if (!ForgeRegistries.ITEMS.containsKey(itemId)) {
                         continue;
+                    }
+                    if (o.has("tacz_min") && !TaczVersionCondition.isAtLeast(GsonHelper.getAsString(o, "tacz_min"))) {
+                        continue; // gun or item only exists in a newer TaCZ
                     }
                     Item item = ForgeRegistries.ITEMS.getValue(itemId);
                     ItemStack stack = new ItemStack(item, 1);

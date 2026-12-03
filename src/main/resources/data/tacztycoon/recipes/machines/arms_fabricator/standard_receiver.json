@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "create:cogwheel"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:standard_receiver"
+  },
+  "time": 100
+}

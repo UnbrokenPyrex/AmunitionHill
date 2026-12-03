@@ -8,16 +8,106 @@ import net.minecraft.world.item.Rarity;
 import net.minecraftforge.registries.DeferredRegister;
 
 public final class GeneratedItems {
+    /** Gun id and tier for every blueprint shown in the creative tab. */
+    public static final String[][] BLUEPRINTS = {
+            {"tacz:glock_17", "1"},
+            {"tacz:cz75", "1"},
+            {"tacz:m1911", "1"},
+            {"tacz:uzi", "1"},
+            {"tacz:db_short", "1"},
+            {"tacz:tec_9", "1"},
+            {"tacz:taurus943", "1"},
+            {"tacz:m1897", "1"},
+            {"tacz:springfield1873", "1"},
+            {"tacz:m1866", "1"},
+            {"tacz:p320", "2"},
+            {"tacz:deagle", "2"},
+            {"tacz:hk_mp5a5", "2"},
+            {"tacz:ump45", "2"},
+            {"tacz:m870", "2"},
+            {"tacz:db_long", "2"},
+            {"tacz:sks_tactical", "2"},
+            {"tacz:ak47", "2"},
+            {"tacz:type_81", "2"},
+            {"tacz:m16a1", "2"},
+            {"tacz:b93r", "2"},
+            {"tacz:m9a4", "2"},
+            {"tacz:hk_mk23", "2"},
+            {"tacz:rhino357", "2"},
+            {"tacz:kar98", "2"},
+            {"tacz:spas_12", "2"},
+            {"tacz:m1014", "2"},
+            {"tacz:ak74m", "2"},
+            {"tacz:svd", "2"},
+            {"tacz:g36k", "2"},
+            {"tacz:vector45", "3"},
+            {"tacz:p90", "3"},
+            {"tacz:deagle_golden", "3"},
+            {"tacz:m4a1", "3"},
+            {"tacz:hk416d", "3"},
+            {"tacz:m16a4", "3"},
+            {"tacz:scar_l", "3"},
+            {"tacz:aug", "3"},
+            {"tacz:qbz_95", "3"},
+            {"tacz:rpk", "3"},
+            {"tacz:mk14", "3"},
+            {"tacz:hk_g3", "3"},
+            {"tacz:m700", "3"},
+            {"tacz:taurus500", "3"},
+            {"tacz:timeless50", "3"},
+            {"tacz:hk_mp7a1", "3"},
+            {"tacz:ak12", "3"},
+            {"tacz:mk18", "3"},
+            {"tacz:urgi", "3"},
+            {"tacz:qr_24", "3"},
+            {"tacz:qbz_191", "3"},
+            {"tacz:spr15hb", "3"},
+            {"tacz:fn_fal", "3"},
+            {"tacz:scar_mk20", "3"},
+            {"tacz:lonetrail", "3"},
+            {"tacz:pkm", "3"},
+            {"tacz:rpg7", "3"},
+            {"tacz:m320", "3"},
+            {"tacz:scar_h", "4"},
+            {"tacz:aa12", "4"},
+            {"tacz:m249", "4"},
+            {"tacz:ai_awp", "4"},
+            {"tacz:m95", "4"},
+            {"tacz:m107", "4"},
+            {"tacz:minigun", "4"},
+            {"tacz:fn_evolys", "4"},
+            {"tacz:hcar", "4"},
+            {"tacz:mcx_spear_lt", "4"},
+            {"tacz:mrad", "4"},
+            {"tacz:hm50b", "4"},
+            {"tacztycoon:sunforge", "5"},
+            {"tacztycoon:nightfall", "5"},
+            {"tacztycoon:tempest", "5"},
+            {"tacztycoon:dragonbreath", "5"},
+            {"tacztycoon:thunderclap", "5"},
+            {"tacztycoon:ironwall", "5"},
+            {"tacztycoon:starfall", "5"},
+            {"tacztycoon:worldbreaker", "5"},
+    };
+
     private GeneratedItems() {
     }
 
     public static void register(DeferredRegister<Item> items) {
         items.register("gun_steel_ingot", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("gun_steel_sheet", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("gun_steel_dust", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("polymer_sheet", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON), 0, true));
         items.register("tactical_alloy_ingot", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, true));
         items.register("tactical_alloy_sheet", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, true));
         items.register("smokeless_powder", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("nitro_propellant", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON), 0, true));
+        items.register("optic_lens", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("recoil_spring", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("machine_frame", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON), 0, true));
+        items.register("overclock_chip", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(4), 0, true));
+        items.register("efficiency_chip", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(4), 0, true));
+        items.register("legendary_core", () -> new TycoonItem(new Item.Properties().rarity(Rarity.EPIC), 0, true));
         items.register("scrap_barrel", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 1, false));
         items.register("scrap_receiver", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 1, false));
         items.register("scrap_trigger_group", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 1, false));
@@ -47,14 +137,22 @@ public final class GeneratedItems {
         items.register("incomplete_cartridge", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON).stacksTo(1), 0, false));
         items.register("bullet_9mm", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_45acp", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_22wmr", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_45_70", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_50ae", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_762x39", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_556x45", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_545x39", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_762x54", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_792x57", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_57x28", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_46x30", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_357mag", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_500mag", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_58x42", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_308", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_30_06", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_300blk", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_338", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_50bmg", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("buckshot", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));

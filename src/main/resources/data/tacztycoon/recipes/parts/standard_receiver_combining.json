@@ -1,0 +1,23 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "mekanism:combining",
+  "extraInput": {
+    "ingredient": {
+      "tag": "mekanism:alloys/infused"
+    }
+  },
+  "mainInput": {
+    "amount": 3,
+    "ingredient": {
+      "item": "tacztycoon:gun_steel_sheet"
+    }
+  },
+  "output": {
+    "item": "tacztycoon:standard_receiver"
+  }
+}
