@@ -106,7 +106,7 @@ jobs:
           grep "TaCZ Tycoon coverage" logs/latest.log || true
           grep -q "everything is craftable" logs/latest.log || { echo "::error::some TaCZ gun, ammo or attachment has no recipe"; exit 1; }
           echo "===== machine test ====="
-          grep "has the following block data" logs/latest.log | cut -c1-400 || true
+          grep "has the following block data" logs/latest.log | cut -c1-700 || true
           check() { grep "has the following block data" logs/latest.log | grep -q "$1" || { echo "::error::machine test failed: $2"; exit 1; }; }
           check 'tacztycoon:gun_steel_ingot' "Arms Foundry did not make gun steel"
           check 'AmmoId: "tacz:9mm"' "Cartridge Loader did not load 9mm"
