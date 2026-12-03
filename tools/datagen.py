@@ -20,6 +20,11 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textures as TX  # noqa: E402
 import models3d as M3
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gunforge'))
+import ads_preview as GFA  # noqa: E402
+import check_sights as GFC  # noqa: E402
+import designs as GF  # noqa: E402
+import forge as GFF  # noqa: E402
 import structures as ST  # noqa: E402
 
 MODID = 'tacztycoon'
@@ -58,7 +63,10 @@ def NBT(item, nbt):
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
-        json.dump(obj, f, indent=2, ensure_ascii=False)
+        if '/geo_models/' in path.replace(os.sep, '/'):
+            json.dump(obj, f, separators=(',', ':'), ensure_ascii=False)  # big generated models: compact
+        else:
+            json.dump(obj, f, indent=2, ensure_ascii=False)
         f.write('\n')
 
 
@@ -570,7 +578,7 @@ for aid, cal in CALIBERS.items():
                 result('tacz:ammo', n, ammo_nbt(aid)), 40, extra_conditions=vc or None)
     hand_cost = batch_gp / hand
     best_cost = (c(m(casing)) + c(m(bullet)) + c(m('nitro_propellant'))) / loads[2]
-    price = max(round((t_round or hand_cost) * 1.3, 2), round(hand_cost * 1.15, 2))
+    price = max(round((t_round or hand_cost) * 1.1, 2), round(hand_cost * 1.05, 2))
     AMMO_PRICE[aid] = price
     GUIDE_AMMO.append(dict(label=cal['label'], aid=aid, tier=TIERS[cal['tier'] - 1], casing=casing, bullet=bullet,
                            hand=hand, create=create, loads=loads, table=t_round, table_count=ref['count'] if ref else None,
@@ -590,7 +598,7 @@ for aid, cost_each in [('rpg_rocket', (4 * c(m('gun_steel_sheet')) + c('minecraf
                        ('40mm', (2 * c('forge:plates/iron') + c('minecraft:tnt') + c(m('smokeless_powder'))) / 6)]:
     ref = REF['ammo_recipes'].get(aid)
     t_round = table_cost(ref['materials']) / ref['count'] if ref else None
-    AMMO_PRICE[aid] = round(max(cost_each * 1.25, (t_round or 0) * 1.3), 2)
+    AMMO_PRICE[aid] = round(max(cost_each * 1.15, (t_round or 0) * 1.1), 2)
     GUIDE_AMMO.append(dict(label={'rpg_rocket': 'RPG-7 Rocket', '40mm': '40mm Grenade'}[aid], aid=aid, tier='elite',
                            casing='-', bullet='-', hand=None, create=2 if aid == 'rpg_rocket' else 6,
                            loads=[4 if aid == 'rpg_rocket' else 6] * 3, table=t_round, table_count=ref['count'] if ref else None,
@@ -787,8 +795,9 @@ GUNS = [
 ]
 ROLE = {'pistol': 'Pistol', 'smg': 'SMG', 'rifle': 'Rifle', 'shotgun': 'Shotgun', 'sniper': 'Sniper', 'mg': 'LMG',
         'rpg': 'Launcher', 'dmr': 'DMR'}
-GUN_MARKUP = {'scrap': (2.2, 20), 'standard': (2.0, 75), 'military': (1.9, 200), 'elite': (1.8, 500)}
-BLUEPRINT_PRICE = {'scrap': (150, 0), 'standard': (600, 1), 'military': (2500, 2), 'elite': (8000, 3)}
+# sell price = material cost x mult + flat (v5 rebalance: was 2.2/20, 2.0/75, 1.9/200, 1.8/500)
+GUN_MARKUP = {'scrap': (1.6, 10), 'standard': (1.55, 35), 'military': (1.5, 100), 'elite': (1.45, 250)}
+BLUEPRINT_PRICE = {'scrap': (250, 0), 'standard': (1000, 1), 'military': (4000, 2), 'elite': (12000, 3)}
 GUN_PRICE, GUN_COST, GUIDE_GUNS, BLUEPRINTS = {}, {}, [], []
 assert len({g[0] for g in GUNS}) == len(GUNS) == len(REF['guns']), (len(GUNS), len(REF['guns']))
 
@@ -1231,8 +1240,9 @@ def stat_line(mods):
 GUIDE_LEGEND = []
 GUIDE_ARMS = []
 CUSTOM_FILES = {}       # relative resource path -> json object
-CUSTOM_TEXTURES = {}    # relative resource path -> (source png, theme)
-LEGEND_FILES, LEGEND_TEXTURES = CUSTOM_FILES, CUSTOM_TEXTURES
+CUSTOM_IMAGES = {}      # relative resource path -> PIL image
+LEGEND_FILES = CUSTOM_FILES
+SKELETONS = json.load(open(os.path.join(TOOLS, 'data', 'tacz_skeletons.json')))
 
 
 def build_custom_gun(gdef, sort):
@@ -1247,22 +1257,28 @@ def build_custom_gun(gdef, sort):
         # sounds that some TaCZ versions lack are dropped, so the gun is silent there instead of erroring
         disp['sounds'] = OrderedDict((k, v) for k, v in disp['sounds'].items() if v not in port['drop_sounds'])
 
-    def retex(value, kind):
-        # "tacz:gun/uv/deagle" -> recoloured copy at "tacztycoon:gun/uv/<custom id>"
-        if not isinstance(value, str) or not value.startswith(f'tacz:gun/{kind}/'):
-            return value
-        src = f"assets/tacz/textures/{value.split(':', 1)[1]}.png"
-        if not os.path.exists(os.path.join(BASE, src)):
-            raise SystemExit(f'missing base texture {src} for {gid}')
-        CUSTOM_TEXTURES[f'assets/{CUSTOM_NS}/textures/gun/{kind}/{gid}.png'] = (src, gdef['theme'])
-        return f'{CUSTOM_NS}:gun/{kind}/{gid}'
-
-    disp['texture'] = retex(disp.get('texture'), 'uv')
-    for kind in ('hud', 'slot'):
-        if kind in disp:
-            disp[kind] = retex(disp[kind], kind)
-    if isinstance(disp.get('lod'), dict):
-        disp['lod']['texture'] = retex(disp['lod'].get('texture'), 'lod')
+    # an original model and texture (tools/gunforge), on the base gun's skeleton so TaCZ's animations, hands, cameras
+    # and sounds for that gun still line up
+    spec = dict(GF.SPECS[gid])
+    spec['theme'] = gdef['theme']
+    sk = dict(SKELETONS[base])
+    sk['_base'] = base
+    geo, tex = GF.build(gid, spec, sk)
+    # aiming down the sights must show the sight on the crosshair with nothing above it
+    bones = geo['minecraft:geometry'][0]['bones']
+    aim = GFA.aim_check(bones)
+    if aim is None or aim[0] > 0.02 or not GFC.has_post(bones):
+        raise SystemExit(f'{gid}: bad aim view (blocked={aim and round(aim[0], 3)}, post={GFC.has_post(bones)})')
+    CUSTOM_FILES[f'assets/{CUSTOM_NS}/geo_models/gun/{gid}_geo.json'] = geo
+    CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/uv/{gid}.png'] = tex
+    CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/slot/{gid}.png'] = GFF.slot_icon(geo, tex)
+    CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/hud/{gid}.png'] = GFF.hud_icon(geo, tex)
+    model, texture = f'{CUSTOM_NS}:gun/{gid}_geo', f'{CUSTOM_NS}:gun/uv/{gid}'
+    disp['model'] = model
+    disp['texture'] = texture
+    disp['lod'] = OrderedDict([('model', model), ('texture', texture)])
+    disp['slot'] = f'{CUSTOM_NS}:gun/slot/{gid}'
+    disp['hud'] = f'{CUSTOM_NS}:gun/hud/{gid}'
     new_idx = OrderedDict([('name', f'{CUSTOM_NS}.gun.{gid}.name'), ('display', f'{CUSTOM_NS}:{gid}_display'),
                            ('data', f'{CUSTOM_NS}:{gid}_data'), ('tooltip', f'{CUSTOM_NS}.gun.{gid}.desc'),
                            ('type', idx.get('type', 'rifle')), ('sort', sort)])
@@ -1298,7 +1314,7 @@ def build_legendary():
                {'X': I(extra_item), 'A': AS, 'C': I(m('legendary_core')), 'G': base_gun, 'P': PM}, out, mechanical=True)
         extra_cost = LEGEND_EXTRA_COST[extra_item] * extra_n
         cost = GUN_COST[base] + c(m('legendary_core')) + extra_cost
-        price = int(round((cost * 2 + 10000) / 100) * 100)
+        price = int(round((cost * 1.6 + 6000) / 100) * 100)
         GUN_PRICE[gun_id] = price
         BLUEPRINTS.append((gun_id, 5, 'legendary', None))
         GUIDE_LEGEND.append(dict(name=L_['name'], id=gun_id, base=base_info['name'], ammo=base_info['ammo'],
@@ -2014,6 +2030,103 @@ loot('arms_vault_armory',
              + [lt_empty(2)]))
 
 # =====================================================================
+# 10m. ARMED UNDEAD AND ZOMBIE WAVES (entities in entity/enemy, waves in wave/WaveManager)
+# =====================================================================
+ENEMIES = OrderedDict([
+    # id: (name, egg colours, what it carries, where it spawns, bounty)
+    ('gunner_zombie', ('Gunner Zombie', 'Pistols, SMGs and shotguns (Scrap and Standard)', 'Overworld at night', 15)),
+    ('soldier_zombie', ('Zombie Soldier', 'Assault rifles in tactical armour; better aim', 'Overworld at night from day 3', 25)),
+    ('juggernaut', ('Juggernaut', 'LMGs and auto shotguns, heavy armour, 90 health, shrugs off knockback', 'Overworld at night from day 8', 60)),
+    ('blaze_trooper', ('Blaze Trooper', 'Blaze Elemental Arms; fireproof, sets you alight', 'The Nether', 35)),
+    ('frost_raider', ('Frost Raider', 'Glacier, Avalanche and marksman rifles; chills and slows you', 'Snowy biomes from day 3', 35)),
+    ('warlord', ('Warlord', 'Minigun or a Legendary; 320 health, boss bar, calls reinforcements', 'Last wave of a horde', 500)),
+])
+for eid, (ename, *_r) in ENEMIES.items():
+    LANG[f'entity.tacztycoon.{eid}'] = ename
+    LANG[f'item.tacztycoon.{eid}_spawn_egg'] = f'{ename} Spawn Egg'
+
+item('war_horn', 'War Horn', rarity='RARE', stack=16, java='new WarHornItem(PROPS)',
+     desc='Blow it to call %s waves of armed undead down on you and anyone nearby. The last wave brings a Warlord. Survive for cash and loot.',
+     tex=lambda: TX.war_horn().render(TX.WAR_HORN_PALETTE))
+LANG.update({
+    'message.tacztycoon.horde_warning': 'Tonight is a horde night. The dead are armed. Dig in.',
+    'message.tacztycoon.horde_night': 'Horde night! %s waves of armed undead are coming.',
+    'message.tacztycoon.wave_begin': 'The War Horn sounds: %s waves of armed undead are coming.',
+    'message.tacztycoon.wave_title': 'Wave %s/%s',
+    'message.tacztycoon.wave_bar': 'Horde: wave %s/%s (%s left)',
+    'message.tacztycoon.wave_break': 'Wave %s/%s is coming...',
+    'message.tacztycoon.wave_cleared': 'Wave %s/%s cleared! +%s',
+    'message.tacztycoon.wave_victory': 'Victory! You held off all %s waves.',
+    'message.tacztycoon.wave_failed': 'The horde overran you at wave %s/%s.',
+    'message.tacztycoon.wave_stopped': 'The horde has been called off.',
+    'message.tacztycoon.warlord_arrives': 'A Warlord has joined the fight!',
+    'message.tacztycoon.enemy_bounty': '%s bounty: %s',
+    'message.tacztycoon.no_sleep_horde': "You can't sleep on a horde night.",
+    'message.tacztycoon.war_horn_survival': 'The horde only answers players in Survival or Adventure.',
+    'message.tacztycoon.war_horn_busy': "You're already fighting a horde.",
+    'command.tacztycoon.wave_started': 'Called a %s-wave horde on %s',
+    'command.tacztycoon.wave_busy': '%s is already fighting a horde',
+    'command.tacztycoon.wave_stopped': 'Stopped %s horde(s)',
+    'command.tacztycoon.wave_status': '%s horde(s) active',
+    'command.tacztycoon.wave_status_line': ' - wave %s/%s, %s enemies left',
+})
+
+
+def lt_entity(eid, *pools):
+    LOOT_TABLES[f'entities/{eid}'] = OrderedDict([('type', 'minecraft:entity'), ('pools', list(pools))])
+
+
+def looting(n=(0, 1)):
+    return OrderedDict([('function', 'minecraft:looting_enchant'), ('count', _count(n))])
+
+
+def chance(p, per_looting=0.01):
+    return [OrderedDict([('condition', 'minecraft:killed_by_player')]),
+            OrderedDict([('condition', 'minecraft:random_chance_with_looting'), ('chance', p), ('looting_multiplier', per_looting)])]
+
+
+def lt_pool_if(entries, conds, rolls=1):
+    p_ = lt_pool(rolls, entries)
+    p_['conditions'] = conds
+    return p_
+
+
+FLESH = lt_pool(1, [lt_item('minecraft:rotten_flesh', 3, (0, 2), fns=[looting()]), lt_item('minecraft:gunpowder', 2, (1, 2), fns=[looting()]),
+                    lt_item('minecraft:iron_nugget', 1, (1, 4))])
+lt_entity('gunner_zombie', FLESH,
+          lt_pool_if([lt_item(m('scrap_receiver'), 1), lt_item(m('scrap_barrel'), 1), lt_item(m('recoil_spring'), 2)], chance(0.06)),
+          lt_pool_if([lt_bp(TIER_GUNS['scrap'] + TIER_GUNS['standard'], 1)], chance(0.01)))
+lt_entity('soldier_zombie', FLESH,
+          lt_pool_if(parts('standard', 2, 1) + parts('military', 1, 1) + [lt_item(m('frag_grenade'), 2)], chance(0.08)),
+          lt_pool_if([lt_bp(TIER_GUNS['military'] + ARMS_GUNS['military'], 1)], chance(0.02)))
+lt_entity('juggernaut', FLESH,
+          lt_pool_if(parts('military', 2, 1) + parts('elite', 1, 1) + [lt_item(m('tactical_alloy_ingot'), 2, (1, 2))], chance(0.3)),
+          lt_pool_if([lt_bp(TIER_GUNS['elite'] + ARMS_GUNS['elite'], 1)], chance(0.05)),
+          lt_pool_if([lt_item(CASH_BUNDLE, 1, (1, 3))], chance(0.5)))
+lt_entity('blaze_trooper', FLESH,
+          lt_pool(1, [lt_item('minecraft:blaze_powder', 1, (0, 2), fns=[looting()])]),
+          lt_pool_if(elem_parts('blaze'), chance(0.06)),
+          lt_pool_if([lt_bp(ELEM_GUNS['blaze'], 1)], chance(0.02)))
+lt_entity('frost_raider', FLESH,
+          lt_pool(1, [lt_item('minecraft:packed_ice', 1, (0, 2), fns=[looting()]), lt_item('minecraft:snowball', 1, (1, 4))]),
+          lt_pool_if(elem_parts('cryo'), chance(0.06)),
+          lt_pool_if([lt_bp(ELEM_GUNS['cryo'], 1)], chance(0.02)))
+lt_entity('warlord',
+          lt_pool(1, [lt_bp(LEGEND_GUNS, 1, True), lt_bp(TIER_GUNS['elite'] + ARMS_GUNS['elite'], 3)]),
+          lt_pool((1, 2), [lt_item(m(f'heavy_tactical_{p_}'), 1) for p_ in ('helmet', 'vest', 'leggings', 'boots')]
+                  + [lt_item(m('legendary_core'), 1), lt_item(m('overclock_chip'), 2, (1, 2))]),
+          lt_pool(1, [lt_item(CASH_BRICK, 1, (1, 3))]))
+# what every player gets for seeing a whole horde through (rolled once per two waves)
+LOOT_TABLES['gameplay/horde_reward'] = OrderedDict([('type', 'minecraft:gift'), ('pools', [
+    lt_pool(1, [lt_bp(TIER_GUNS['military'], 4), lt_bp(TIER_GUNS['elite'], 2), lt_bp(ARMS_GUNS['military'] + ARMS_GUNS['elite'], 2),
+                lt_bp(sum(ELEM_GUNS.values(), []), 2), lt_bp(LEGEND_GUNS, 1, True)]),
+    lt_pool((1, 2), [lt_ammo('556x45', 3, (30, 60)), lt_ammo('762x39', 2, (30, 60)), lt_ammo('9mm', 2, (30, 60)), lt_ammo('12g', 2, (12, 24)),
+                     lt_item(m('frag_grenade'), 2, (2, 4)), lt_item(m('shock_grenade'), 1, (1, 3))]),
+    lt_pool(1, [lt_item(CASH_BUNDLE, 4, (2, 5)), lt_item(CASH_BRICK, 1)]),
+    lt_pool(1, [lt_item(m('war_horn'), 1), lt_item(m('legendary_core'), 1), lt_empty(8)]),
+])])
+
+# =====================================================================
 # 11. PRICES
 # =====================================================================
 price_entries = []
@@ -2030,7 +2143,7 @@ for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()) + list(E
     price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
 price_entries.append(OrderedDict([('item', 'tacz:modern_kinetic_gun'), ('price', 50)]))
 price_entries.append(OrderedDict([('item', 'tacz:ammo'), ('price', 0.25)]))
-SELL_MARKUP = {'part': 1.15, 'material': 1.1}
+SELL_MARKUP = {'part': 1.1, 'material': 1.05}
 NOT_SOLD = {'overclock_chip', 'efficiency_chip', 'machine_frame'}
 for iid in ITEM_ORDER:
     if iid.startswith('incomplete_') or iid in NOT_SOLD or m(iid) not in COST:
@@ -2063,15 +2176,15 @@ def attach(aid, price, rank):
 
 SHOP = OrderedDict()
 SHOP['00_business'] = ('business', [
-    offer(m('arms_dealer_contract'), 1, 150), offer(m('shopkeeper_contract'), 1, 150), offer(m('shipping_crate'), 1, 1500, 1),
+    offer(m('arms_dealer_contract'), 1, 150), offer(m('shopkeeper_contract'), 1, 150), offer(m('shipping_crate'), 1, 3000, 1),
 ])
 SHOP['05_machines'] = ('machines', [
-    offer(m('machine_frame'), 1, 250, 1), offer(m('combustion_generator'), 1, 450, 1), offer(m('arms_foundry'), 1, 1500, 1),
-    offer(m('rifling_lathe'), 1, 1800, 1), offer(m('cartridge_loader'), 1, 1800, 1), offer(m('arms_fabricator'), 1, 4500, 2),
-    offer(m('efficiency_chip'), 1, 900, 2), offer(m('overclock_chip'), 1, 1200, 2), offer(m('legendary_core'), 1, 12000, 4),
+    offer(m('machine_frame'), 1, 350, 1), offer(m('combustion_generator'), 1, 650, 1), offer(m('arms_foundry'), 1, 2200, 1),
+    offer(m('rifling_lathe'), 1, 2700, 1), offer(m('cartridge_loader'), 1, 2700, 1), offer(m('arms_fabricator'), 1, 6500, 2),
+    offer(m('efficiency_chip'), 1, 1500, 2), offer(m('overclock_chip'), 1, 2000, 2), offer(m('legendary_core'), 1, 20000, 4),
 ])
 SHOP['06_blueprints'] = ('blueprints', [
-    offer(m('blueprint'), 1, (BLUEPRINT_PRICE[t][0] * (1 if g.startswith('tacz:') else 2)) if t != 'legendary' else 40000,
+    offer(m('blueprint'), 1, (BLUEPRINT_PRICE[t][0] * (1 if g.startswith('tacz:') else 2)) if t != 'legendary' else 75000,
           BLUEPRINT_PRICE[t][1] if t != 'legendary' else 4, blueprint_nbt(g, n))
     for g, n, t, v in BLUEPRINTS
 ])
@@ -2133,6 +2246,7 @@ SHOP['40_gear'] = ('gear', [
     offer(m('gunsmith_bench'), 1, 400, 1), offer(m('frag_grenade'), 4, 140, 1), offer(m('smoke_grenade'), 4, 100, 1), offer(m('flashbang'), 4, 140, 2),
     offer(m('incendiary_grenade'), 4, 160, 2), offer(m('cryo_grenade'), 4, 200, 2), offer(m('shock_grenade'), 4, 220, 2),
     offer(m('drafting_table'), 1, 250),
+    offer(m('war_horn'), 1, 600, 1),
     offer(m('tactical_helmet'), 1, 150, 1), offer(m('tactical_vest'), 1, 250, 1), offer(m('tactical_leggings'), 1, 220, 1),
     offer(m('tactical_boots'), 1, 130, 1),
     offer(m('heavy_tactical_helmet'), 1, 1800, 3), offer(m('heavy_tactical_vest'), 1, 2600, 3),
@@ -2241,11 +2355,36 @@ def clean(path):
         shutil.rmtree(path)
 
 
+
+def guard_shop_prices():
+    """No buying from the Shopkeeper and selling to the Arms Dealer at a profit, even at the top rank (+20%): every shop
+    price is at least 1.6x what the dealer pays for the same item."""
+    dealer = {}
+    for e in price_entries:
+        dealer[(e['item'], e.get('nbt'))] = e['price']
+    raised = 0
+    for _key, (_cat, offers) in SHOP.items():
+        for o in offers:
+            pay = dealer.get((o['item'], o.get('nbt')))
+            if pay is None and o.get('nbt') is None:
+                pay = dealer.get((o['item'], None))
+            if pay is None:
+                continue
+            floor = math.ceil(pay * 1.6 * o.get('count', 1) / 5) * 5
+            if o['price'] < floor:
+                o['price'] = floor
+                raised += 1
+    return raised
+
+
+GUARDED = guard_shop_prices()
+
 def main():
     for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags', 'worldgen', 'forge',
                 'structures', 'tags/worldgen']:
         clean(os.path.join(DATA, sub))
-    for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'textures/models', 'display', 'blockstates']:
+    for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'textures/models', 'display', 'blockstates',
+                'geo_models']:
         clean(os.path.join(ASSETS, sub))
 
     tex_dir = os.path.join(ASSETS, 'textures/item')
@@ -2361,6 +2500,22 @@ def main():
             {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:trapezoid', 'min_inclusive': {'absolute': -64},
                                                           'max_inclusive': {'absolute': 24}}},
             {'type': 'minecraft:biome'}]})
+    # armed undead: natural spawns (TycoonEnemy.checkSpawn also checks the config and the in-game day)
+    overworld = {'type': 'forge:and', 'values': ['#minecraft:is_overworld', {'type': 'forge:not', 'value': '#forge:is_mushroom'}]}
+    spawner = lambda eid, w, lo, hi: OrderedDict([('type', f'{MODID}:{eid}'), ('weight', w), ('minCount', lo), ('maxCount', hi)])  # noqa: E731
+    write_json(os.path.join(DATA, 'forge/biome_modifier/armed_undead.json'), {
+        'type': 'forge:add_spawns', 'biomes': overworld,
+        'spawners': [spawner('gunner_zombie', 28, 1, 3), spawner('soldier_zombie', 12, 1, 3), spawner('juggernaut', 2, 1, 1)]})
+    write_json(os.path.join(DATA, 'forge/biome_modifier/frost_raiders.json'), {
+        'type': 'forge:add_spawns', 'biomes': '#forge:is_snowy', 'spawners': [spawner('frost_raider', 18, 1, 3)]})
+    write_json(os.path.join(DATA, 'forge/biome_modifier/blaze_troopers.json'), {
+        'type': 'forge:add_spawns', 'biomes': '#minecraft:is_nether', 'spawners': [spawner('blaze_trooper', 6, 1, 2)]})
+    write_json(os.path.join(RES, 'data/forge/tags/entity_types/bosses.json'), {'replace': False, 'values': [f'{MODID}:warlord']})
+    for eid in ENEMIES:
+        write_json(os.path.join(ASSETS, f'models/item/{eid}_spawn_egg.json'), {'parent': 'minecraft:item/template_spawn_egg'})
+    os.makedirs(os.path.join(ASSETS, 'textures/entity/enemy'), exist_ok=True)
+    for eid in ENEMIES:
+        TX.enemy_skin(eid).save(os.path.join(ASSETS, f'textures/entity/enemy/{eid}.png'))
     write_json(os.path.join(DATA, 'forge/biome_modifier/chlorophyte_ore.json'), {
         'type': 'forge:add_features', 'biomes': '#minecraft:is_jungle', 'features': f'{MODID}:chlorophyte_ore', 'step': 'underground_ores'})
     tag = lambda rel, values: write_json(os.path.join(RES, 'data', rel + '.json'), {'replace': False, 'values': values})
@@ -2400,10 +2555,10 @@ def main():
     # legendary guns: TaCZ data/display + recoloured textures
     for rel, obj in LEGEND_FILES.items():
         write_json(os.path.join(RES, rel), obj)
-    for rel, (src, theme) in LEGEND_TEXTURES.items():
+    for rel, img in CUSTOM_IMAGES.items():
         out = os.path.join(RES, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        TX.gradient_map(Image.open(os.path.join(BASE, src)), theme).save(out)
+        img.save(out, optimize=True)
 
     # structures: templates + worldgen (tools/structures.py) and their loot tables
     ST.write(RES, write_json)
@@ -2418,7 +2573,7 @@ def main():
         write_json(os.path.join(DATA, f'tycoon_shop/{fname}.json'), {'category': cat, 'offers': offers})
 
     lines = ['package com.tacztycoon.registry;', '', '// AUTO-GENERATED by tools/datagen.py. Edit the generator, not this file.', '',
-             'import com.tacztycoon.item.CashItem;', 'import com.tacztycoon.item.GrenadeItem;', 'import com.tacztycoon.item.TacticalArmorItem;',
+             'import com.tacztycoon.item.CashItem;', 'import com.tacztycoon.item.WarHornItem;', 'import com.tacztycoon.item.GrenadeItem;', 'import com.tacztycoon.item.TacticalArmorItem;',
              'import com.tacztycoon.item.TinkeredPartItem;', 'import com.tacztycoon.item.TycoonArmorMaterials;',
              'import com.tacztycoon.item.TycoonItem;', 'import net.minecraft.world.item.ArmorItem;',
              'import net.minecraft.world.item.BucketItem;', 'import net.minecraft.world.item.Items;',
@@ -2524,7 +2679,7 @@ def write_guide():
             "Tinkers' metal and Chlorophyte parts all fit, and you can mix them. The gun remembers its parts:\n",
             '- **Quality** = the weighted grade of its parts (receiver and barrel count most): Scrap x0.90 damage, Standard x1.00, '
             'Military-Grade x1.10, Elite x1.20. Tinkers metal parts count as Standard to Elite depending on the metal; Chlorophyte counts as Elite.',
-            '- **Value**: the Arms Dealer pays 1.8x the sell value of its parts + $50 + 15% of the gun model\'s list price.',
+            '- **Value**: the Arms Dealer pays 1.5x the sell value of its parts + $30 + 8% of the gun model\'s list price.',
             '- **Traits**: every Tinkers or Chlorophyte barrel / receiver / trigger adds its metal\'s trait.',
             '- **Gunsmith Bench**: swap a part on a finished gun (gun + new part in, upgraded gun out, old part back to you). '
             'Barrels are swapped in matching pairs on guns built with two.\n',
@@ -2539,7 +2694,7 @@ def write_guide():
                    f"{money(g['fab_cost'])} | {money(g['table'])} | {saving} | ${g['price']:,} | {g['min'] or '1.1.4'} |")
 
     out += ['\n## Tycoon Arms\n',
-            'Original factory-line guns, each one a tuned and recoloured take on a TaCZ gun. Build them in the Arms Fabricator with their blueprint '
+            'Original factory-line guns, each with its own 3D model in TaCZ\'s style and tuned stats (sounds and animations from the base gun). Build them in the Arms Fabricator with their blueprint '
             '(Shopkeeper, or reverse-engineer one you own) plus the tier parts and a signature item, or on Mechanical Crafters (crafting table for Scrap). '
             'They work on every TaCZ version from 1.1.4.\n',
             '| Gun | Tier | Built on | Ammo | Signature | Perks | Factory cost | Sells for |', '|---|---|---|---|---|---|---|---|']
@@ -2549,7 +2704,7 @@ def write_guide():
     out += ['', *[f"- *{a['name']}*: {a['lore']}" for a in GUIDE_ARMS]]
 
     out += ['\n## Legendary guns\n',
-            'Original weapons built on top of an existing TaCZ gun, with recoloured skins and boosted stats. They work on every TaCZ version from 1.1.4. Two ways to build one:\n',
+            'Original weapons built on top of an existing TaCZ gun, with their own 3D models, glowing details and boosted stats. They work on every TaCZ version from 1.1.4. Two ways to build one:\n',
             '- **Arms Fabricator**: the Legendary Blueprint (not used up) + the base gun + a **Legendary Core** + the signature item.',
             '- **Create Mechanical Crafters** (no blueprint): base gun + Legendary Core + Precision Mechanism + 8 Tactical Alloy Sheets + 4 signature items.\n',
             '- **Legendary Core**: Arms Fabricator: 4 Tactical Alloy Ingots + Diamond Block + Netherite Ingot (or 4 Mekanism Atomic Alloy) + 2 Precision Mechanisms; or Mechanical Crafters with the netherite recipe.',
@@ -2600,6 +2755,26 @@ def write_guide():
             '| Structure | Where | Best loot |', '|---|---|---|']
     for sid, (sname, where, loot, *_rest) in STRUCTURES.items():
         out.append(f'| **{sname}** (`tacztycoon:{sid}`) | {where} | {loot} |')
+
+    out += ['\n## Armed undead and horde nights\n',
+            'The dead have found the gun racks. These zombies carry real TaCZ guns (including this mod\'s own) and use them: they keep their '
+            'distance, strafe, fire in bursts, reload, and club you if you get close. They wear tactical armour, don\'t burn in daylight and '
+            'don\'t shoot each other. Every kill pays a cash bounty, and they drop rounds for their gun, now and then the gun itself, parts '
+            'and blueprints.\n',
+            '| Enemy | Carries | Spawns | Bounty |', '|---|---|---|---|']
+    for eid, (ename, carries, where, bounty) in ENEMIES.items():
+        out.append(f'| **{ename}** | {carries} | {where} | ${bounty} |')
+    out += ['',
+            '**Horde nights.** Every 7th night (config `hordeNightInterval`), at dusk, waves of armed undead come for every player in the '
+            'Overworld: 5 waves (config `hordeWaves`), each bigger and tougher than the last, with Juggernauts from wave 3, elemental '
+            'troopers from wave 4 and a **Warlord** boss in the last wave. A boss bar counts what is left. Each wave cleared pays $100 x the '
+            'wave number to everyone in the fight, and seeing the whole horde through gives each player a roll on the horde reward table '
+            '(blueprints up to Legendary, ammo, grenades, cash, sometimes a War Horn). You can\'t sleep through a horde night. If everyone '
+            'dies or runs more than 160 blocks away for 30 seconds, the horde wins and the rest of it crumbles to dust.\n',
+            '**War Horn** ($600 at the Shopkeeper, rank 1, or from horde rewards): blow it to start a horde on yourself (and anyone within '
+            '48 blocks) whenever you like.\n',
+            'Admins: `/tycoon wave start [player] [waves]`, `/tycoon wave stop`, `/tycoon wave status`. Enemy bullet damage is scaled by '
+            '`gunDamage` (0.4 by default; TaCZ guns are tuned for players); natural spawns can be turned off with `naturalSpawns`.\n']
 
     out += ['\n## Gun enchantments\n',
             'Gun enchantments go on TaCZ guns with an **anvil** and an enchanted book. Books come from the enchanting table, librarian villagers, the '

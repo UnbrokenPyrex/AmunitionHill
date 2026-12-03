@@ -133,6 +133,11 @@ jobs:
           echo "structures placed: $n"
           [ "$n" -ge 6 ] || { echo "::error::only $n of 6 structures could be placed"; grep -iE "place|structure" logs/latest.log | tail -n 20; exit 1; }
           grep -q "Test passed" logs/latest.log || { echo "::error::the frag grenade did not go off (armor stand still there)"; grep -i "Test failed" logs/latest.log; exit 1; }
+          echo "===== armed undead ====="
+          grep -E "wave test|Armed undead:" logs/latest.log | cut -c1-600 || true
+          grep "has the following entity data" logs/latest.log | tail -n 1 | cut -c1-200 || true
+          grep -q "wave test: spawned [1-9]" logs/latest.log || { echo "::error::the wave test spawned no enemies"; exit 1; }
+          grep -qE "Armed undead: [1-9][0-9]* loaded, [1-9][0-9]* armed, [1-9][0-9]* shots" logs/latest.log || { echo "::error::the armed undead did not draw and fire their guns"; exit 1; }
           echo "Server started cleanly with TaCZ Tycoon and all machine tests passed."
       - uses: actions/upload-artifact@v4
         if: always()
@@ -229,6 +234,22 @@ jobs:
             gui 17_gui_shop "interact TycoonCI @e[tag=showshop,limit=1]" 107.5
             gui 18_gui_sell "interact TycoonCI @e[tag=showdealer,limit=1]" 111.5
             xdotool key Escape; sleep 1
+            # custom guns in first person: hip and aiming down the sights (checks hands, cameras and sight lines)
+            echo "gamemode creative TycoonCI" | cmd
+            echo "tp TycoonCI 109.5 100 121.5 180 0" | cmd
+            sleep 2
+            for g in vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller; do
+              echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacztycoon:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:5,HasBulletInBarrel:1b}" | cmd
+              sleep 3; away; shot "40_fp_$g"
+              xdotool mousedown 3; sleep 1.6; shot "41_ads_$g"; xdotool mouseup 3; sleep 0.5
+            done
+            echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
+            # the gun icons in the Drafting Table (Tycoon Arms, Elemental, Legendary tabs)
+            gui 45_icons_arms "open TycoonCI 114 100 110" 114.5
+            xdotool mousemove 735 93; sleep 0.3; xdotool click 1; sleep 1; away; shot 45_icons_arms
+            xdotool mousemove 834 93; sleep 0.3; xdotool click 1; sleep 1; away; shot 46_icons_elemental
+            xdotool mousemove 933 93; sleep 0.3; xdotool click 1; sleep 1; away; shot 47_icons_legendary
+            xdotool key Escape; sleep 1
             # every structure, placed side by side on the flat world
             echo "gamemode spectator TycoonCI" | cmd
             echo "tp TycoonCI 385 -40 270 0 30" | cmd
@@ -249,6 +270,34 @@ jobs:
             shot 29_forge_inside 5
             echo "tp TycoonCI 452.5 -60 302.5 -45 8" | cmd
             shot 30_vault_inside 5
+            # the armed undead: a lineup, then a real horde (the player can't die: resistance V)
+            echo "gamemode creative TycoonCI" | cmd
+            cmd < .github/scripts/showcase_enemies.txt
+            echo "tp TycoonCI 206.9 -60 207.5 180 6" | cmd
+            shot 50_enemies 8
+            echo "tp TycoonCI 206.9 -60 204.5 180 10" | cmd
+            shot 51_enemies_close 3
+            echo "kill @e[tag=lineup]" | cmd
+            echo "tp TycoonCI 206.5 -60 232.5 180 0" | cmd
+            echo "gamemode survival TycoonCI" | cmd
+            echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
+            echo "effect give TycoonCI minecraft:saturation 1000 1 true" | cmd
+            sleep 2
+            echo "tycoon wave start TycoonCI 3" | cmd
+            shot 52_wave_start 5
+            sleep 10
+            echo "tp TycoonCI 206.5 -57 232.5 180 18" | cmd
+            shot 53_wave_north 2
+            echo "tp TycoonCI 206.5 -57 232.5 0 18" | cmd
+            shot 54_wave_south 2
+            echo "tp TycoonCI 206.5 -57 232.5 90 18" | cmd
+            shot 55_wave_west 2
+            sleep 6
+            echo "tp TycoonCI 206.5 -60 232.5 -90 4" | cmd
+            shot 56_wave_east 2
+            echo "tycoon wave shots" | cmd
+            sleep 1
+            echo "tycoon wave stop" | cmd
             ls -la shots
           fi
           echo "stop" | cmd

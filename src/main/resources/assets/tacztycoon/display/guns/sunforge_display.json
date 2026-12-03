@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/deagle_geo",
+  "model": "tacztycoon:gun/sunforge_geo",
   "texture": "tacztycoon:gun/uv/sunforge",
   "lod": {
-    "model": "tacz:gun/lod/deagle",
-    "texture": "tacztycoon:gun/lod/sunforge"
+    "model": "tacztycoon:gun/sunforge_geo",
+    "texture": "tacztycoon:gun/uv/sunforge"
   },
   "hud": "tacztycoon:gun/hud/sunforge",
   "slot": "tacztycoon:gun/slot/sunforge",

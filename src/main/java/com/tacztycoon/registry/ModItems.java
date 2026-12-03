@@ -43,6 +43,12 @@ public final class ModItems {
             () -> new net.minecraft.world.item.BlockItem(ModBlocks.CHLOROPHYTE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> BLUEPRINT = ITEMS.register("blueprint",
             () -> new BlueprintItem(new Item.Properties().stacksTo(1)));
+    static {
+        for (com.tacztycoon.entity.enemy.EnemyKind kind : com.tacztycoon.entity.enemy.EnemyKind.values()) {
+            ITEMS.register(kind.id + "_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.ENEMIES.get(kind), kind.eggBase, kind.eggSpots,
+                    new Item.Properties()));
+        }
+    }
 
     private static RegistryObject<Item> blockItem(String name, RegistryObject<net.minecraft.world.level.block.Block> block) {
         return ITEMS.register(name, () -> new net.minecraft.world.item.BlockItem(block.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));

@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/vector45_geo",
+  "model": "tacztycoon:gun/stormcaller_geo",
   "texture": "tacztycoon:gun/uv/stormcaller",
   "lod": {
-    "model": "tacz:gun/lod/vector45",
-    "texture": "tacztycoon:gun/lod/stormcaller"
+    "model": "tacztycoon:gun/stormcaller_geo",
+    "texture": "tacztycoon:gun/uv/stormcaller"
   },
   "hud": "tacztycoon:gun/hud/stormcaller",
   "slot": "tacztycoon:gun/slot/stormcaller",

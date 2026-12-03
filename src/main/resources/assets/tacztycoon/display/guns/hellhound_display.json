@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/db_short_geo",
+  "model": "tacztycoon:gun/hellhound_geo",
   "texture": "tacztycoon:gun/uv/hellhound",
   "lod": {
-    "model": "tacz:gun/lod/db_short",
-    "texture": "tacztycoon:gun/lod/hellhound"
+    "model": "tacztycoon:gun/hellhound_geo",
+    "texture": "tacztycoon:gun/uv/hellhound"
   },
   "hud": "tacztycoon:gun/hud/hellhound",
   "slot": "tacztycoon:gun/slot/hellhound",

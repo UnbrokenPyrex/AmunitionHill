@@ -1,0 +1,302 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacz:vector45",
+                "tacz:p90",
+                "tacz:deagle_golden",
+                "tacz:m4a1",
+                "tacz:hk416d",
+                "tacz:m16a4",
+                "tacz:scar_l",
+                "tacz:aug",
+                "tacz:qbz_95",
+                "tacz:rpk",
+                "tacz:mk14",
+                "tacz:hk_g3",
+                "tacz:m700",
+                "tacz:taurus500",
+                "tacz:timeless50",
+                "tacz:hk_mp7a1",
+                "tacz:ak12",
+                "tacz:mk18",
+                "tacz:urgi",
+                "tacz:qr_24",
+                "tacz:qbz_191",
+                "tacz:spr15hb",
+                "tacz:fn_fal",
+                "tacz:scar_mk20",
+                "tacz:lonetrail",
+                "tacz:pkm",
+                "tacz:rpg7",
+                "tacz:m320"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacz:scar_h",
+                "tacz:aa12",
+                "tacz:m249",
+                "tacz:ai_awp",
+                "tacz:m95",
+                "tacz:m107",
+                "tacz:minigun",
+                "tacz:fn_evolys",
+                "tacz:hcar",
+                "tacz:mcx_spear_lt",
+                "tacz:mrad",
+                "tacz:hm50b"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacztycoon:vanguard",
+                "tacztycoon:viper",
+                "tacztycoon:longbow",
+                "tacztycoon:thumper",
+                "tacztycoon:warden",
+                "tacztycoon:reaper",
+                "tacztycoon:goliath"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacztycoon:ember",
+                "tacztycoon:hellhound",
+                "tacztycoon:blaze_thrower",
+                "tacztycoon:magma_mortar",
+                "tacztycoon:glacier",
+                "tacztycoon:avalanche",
+                "tacztycoon:stormcaller",
+                "tacztycoon:soulreaver",
+                "tacztycoon:voidpiercer"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacztycoon:sunforge",
+                "tacztycoon:nightfall",
+                "tacztycoon:tempest",
+                "tacztycoon:dragonbreath",
+                "tacztycoon:thunderclap",
+                "tacztycoon:ironwall",
+                "tacztycoon:starfall",
+                "tacztycoon:worldbreaker"
+              ],
+              "legendary": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 30,
+                "max": 60
+              }
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AmmoId:\"tacz:556x45\"}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 30,
+                "max": 60
+              }
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AmmoId:\"tacz:762x39\"}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 30,
+                "max": 60
+              }
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AmmoId:\"tacz:9mm\"}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 12,
+                "max": 24
+              }
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AmmoId:\"tacz:12g\"}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:frag_grenade",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:shock_grenade",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:cash_bundle",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:cash_brick",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:war_horn",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:legendary_core",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/hk416d_geo",
+  "model": "tacztycoon:gun/tempest_geo",
   "texture": "tacztycoon:gun/uv/tempest",
   "lod": {
-    "model": "tacz:gun/lod/hk416d",
-    "texture": "tacztycoon:gun/lod/tempest"
+    "model": "tacztycoon:gun/tempest_geo",
+    "texture": "tacztycoon:gun/uv/tempest"
   },
   "hud": "tacztycoon:gun/hud/tempest",
   "slot": "tacztycoon:gun/slot/tempest",

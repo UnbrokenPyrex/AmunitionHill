@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/m95_geo",
+  "model": "tacztycoon:gun/thunderclap_geo",
   "texture": "tacztycoon:gun/uv/thunderclap",
   "lod": {
-    "model": "tacz:gun/lod/m95",
-    "texture": "tacztycoon:gun/lod/thunderclap"
+    "model": "tacztycoon:gun/thunderclap_geo",
+    "texture": "tacztycoon:gun/uv/thunderclap"
   },
   "hud": "tacztycoon:gun/hud/thunderclap",
   "slot": "tacztycoon:gun/slot/thunderclap",

@@ -1,10 +1,10 @@
 {
-  "model": "tacz:gun/ump45_geo",
+  "model": "tacztycoon:gun/bulldog_geo",
   "texture": "tacztycoon:gun/uv/bulldog",
   "hud": "tacztycoon:gun/hud/bulldog",
   "lod": {
-    "model": "tacz:gun/lod/ump45",
-    "texture": "tacztycoon:gun/lod/bulldog"
+    "model": "tacztycoon:gun/bulldog_geo",
+    "texture": "tacztycoon:gun/uv/bulldog"
   },
   "slot": "tacztycoon:gun/slot/bulldog",
   "animation": "tacz:ump45",

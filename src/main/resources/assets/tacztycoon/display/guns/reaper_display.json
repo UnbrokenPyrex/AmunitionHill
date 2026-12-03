@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/mk14_geo",
+  "model": "tacztycoon:gun/reaper_geo",
   "texture": "tacztycoon:gun/uv/reaper",
   "lod": {
-    "model": "tacz:gun/lod/mk14",
-    "texture": "tacztycoon:gun/lod/reaper"
+    "model": "tacztycoon:gun/reaper_geo",
+    "texture": "tacztycoon:gun/uv/reaper"
   },
   "hud": "tacztycoon:gun/hud/reaper",
   "slot": "tacztycoon:gun/slot/reaper",

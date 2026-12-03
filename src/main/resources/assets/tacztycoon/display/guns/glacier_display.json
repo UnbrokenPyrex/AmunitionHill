@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/m700_geo",
+  "model": "tacztycoon:gun/glacier_geo",
   "texture": "tacztycoon:gun/uv/glacier",
   "lod": {
-    "model": "tacz:gun/lod/m700",
-    "texture": "tacztycoon:gun/lod/glacier"
+    "model": "tacztycoon:gun/glacier_geo",
+    "texture": "tacztycoon:gun/uv/glacier"
   },
   "hud": "tacztycoon:gun/hud/glacier",
   "slot": "tacztycoon:gun/slot/glacier",

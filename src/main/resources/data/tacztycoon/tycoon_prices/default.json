@@ -3,622 +3,622 @@
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:glock_17\"}",
-      "price": 170
+      "price": 115
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:cz75\"}",
-      "price": 175
+      "price": 125
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m1911\"}",
-      "price": 185
+      "price": 130
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:uzi\"}",
-      "price": 275
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:db_short\"}",
-      "price": 185
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:tec_9\"}",
       "price": 195
     },
     {
       "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:db_short\"}",
+      "price": 130
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:tec_9\"}",
+      "price": 135
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:taurus943\"}",
-      "price": 145
+      "price": 100
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m1897\"}",
-      "price": 210
+      "price": 145
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:springfield1873\"}",
-      "price": 190
+      "price": 135
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m1866\"}",
-      "price": 265
+      "price": 185
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:p320\"}",
-      "price": 370
+      "price": 255
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:deagle\"}",
-      "price": 510
+      "price": 365
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:hk_mp5a5\"}",
-      "price": 475
+      "price": 340
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:ump45\"}",
-      "price": 620
+      "price": 450
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m870\"}",
-      "price": 405
+      "price": 290
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:db_long\"}",
-      "price": 485
+      "price": 350
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:sks_tactical\"}",
-      "price": 480
+      "price": 340
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:ak47\"}",
-      "price": 445
+      "price": 320
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:type_81\"}",
-      "price": 420
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:m16a1\"}",
-      "price": 430
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:b93r\"}",
-      "price": 335
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:m9a4\"}",
       "price": 300
     },
     {
       "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m16a1\"}",
+      "price": 310
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:b93r\"}",
+      "price": 235
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m9a4\"}",
+      "price": 210
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:hk_mk23\"}",
-      "price": 400
+      "price": 280
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:rhino357\"}",
-      "price": 455
+      "price": 325
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:kar98\"}",
-      "price": 515
+      "price": 370
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:spas_12\"}",
-      "price": 565
+      "price": 405
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m1014\"}",
-      "price": 605
+      "price": 435
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:ak74m\"}",
-      "price": 400
+      "price": 285
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:svd\"}",
-      "price": 650
+      "price": 470
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:g36k\"}",
-      "price": 570
+      "price": 410
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:vector45\"}",
-      "price": 1875
+      "price": 1400
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:p90\"}",
-      "price": 1475
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:deagle_golden\"}",
-      "price": 1175
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:m4a1\"}",
-      "price": 1015
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:hk416d\"}",
-      "price": 1155
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:m16a4\"}",
-      "price": 1110
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:scar_l\"}",
-      "price": 1015
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:aug\"}",
-      "price": 1060
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:qbz_95\"}",
-      "price": 1015
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:rpk\"}",
-      "price": 1135
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:mk14\"}",
-      "price": 1600
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:hk_g3\"}",
-      "price": 1185
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:m700\"}",
-      "price": 1140
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:taurus500\"}",
-      "price": 1480
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:timeless50\"}",
-      "price": 1070
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:hk_mp7a1\"}",
-      "price": 1350
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:ak12\"}",
-      "price": 1090
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:mk18\"}",
-      "price": 1020
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:urgi\"}",
-      "price": 1040
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:qr_24\"}",
-      "price": 1020
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:qbz_191\"}",
       "price": 1100
     },
     {
       "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:deagle_golden\"}",
+      "price": 865
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m4a1\"}",
+      "price": 740
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hk416d\"}",
+      "price": 850
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m16a4\"}",
+      "price": 815
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:scar_l\"}",
+      "price": 740
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:aug\"}",
+      "price": 780
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:qbz_95\"}",
+      "price": 740
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:rpk\"}",
+      "price": 840
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:mk14\"}",
+      "price": 1180
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hk_g3\"}",
+      "price": 875
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m700\"}",
+      "price": 840
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:taurus500\"}",
+      "price": 1085
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:timeless50\"}",
+      "price": 785
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hk_mp7a1\"}",
+      "price": 1005
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:ak12\"}",
+      "price": 800
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:mk18\"}",
+      "price": 750
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:urgi\"}",
+      "price": 765
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:qr_24\"}",
+      "price": 750
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:qbz_191\"}",
+      "price": 805
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:spr15hb\"}",
-      "price": 1380
+      "price": 1020
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:fn_fal\"}",
-      "price": 1230
+      "price": 905
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:scar_mk20\"}",
-      "price": 1595
+      "price": 1180
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:lonetrail\"}",
-      "price": 1090
+      "price": 805
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:pkm\"}",
-      "price": 1625
+      "price": 1200
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:rpg7\"}",
-      "price": 1175
+      "price": 865
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m320\"}",
-      "price": 1050
+      "price": 765
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:scar_h\"}",
-      "price": 3200
+      "price": 2425
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:aa12\"}",
-      "price": 3695
+      "price": 2820
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m249\"}",
-      "price": 3965
+      "price": 3040
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:ai_awp\"}",
-      "price": 4420
+      "price": 3370
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m95\"}",
-      "price": 5760
+      "price": 4430
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m107\"}",
-      "price": 5950
+      "price": 4580
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:minigun\"}",
-      "price": 6330
+      "price": 4885
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:fn_evolys\"}",
-      "price": 3955
+      "price": 3030
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:hcar\"}",
-      "price": 3330
+      "price": 2530
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:mcx_spear_lt\"}",
-      "price": 3200
+      "price": 2425
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:mrad\"}",
-      "price": 4585
+      "price": 3505
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:hm50b\"}",
-      "price": 5775
+      "price": 4440
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:sunforge\"}",
-      "price": 18700
+      "price": 13000
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:nightfall\"}",
-      "price": 19400
+      "price": 13500
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:tempest\"}",
-      "price": 19000
+      "price": 13200
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:dragonbreath\"}",
-      "price": 21800
+      "price": 15400
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:thunderclap\"}",
-      "price": 22300
+      "price": 15900
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:ironwall\"}",
-      "price": 24200
+      "price": 17400
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:starfall\"}",
-      "price": 21200
+      "price": 15000
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:worldbreaker\"}",
-      "price": 19100
+      "price": 13300
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:rustbucket\"}",
-      "price": 215
+      "price": 150
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:hornet\"}",
-      "price": 230
+      "price": 160
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:marshal\"}",
-      "price": 330
+      "price": 230
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:bulldog\"}",
-      "price": 515
+      "price": 375
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:homesteader\"}",
-      "price": 455
+      "price": 325
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:vanguard\"}",
-      "price": 1260
+      "price": 930
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:viper\"}",
-      "price": 1160
+      "price": 850
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:longbow\"}",
-      "price": 1315
+      "price": 975
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:thumper\"}",
-      "price": 1190
+      "price": 870
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:warden\"}",
-      "price": 1285
+      "price": 950
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:reaper\"}",
-      "price": 4175
+      "price": 3185
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:goliath\"}",
-      "price": 5145
+      "price": 3970
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:ember\"}",
-      "price": 175
+      "price": 125
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:hellhound\"}",
-      "price": 465
+      "price": 335
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:blaze_thrower\"}",
-      "price": 4260
+      "price": 3255
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:magma_mortar\"}",
-      "price": 3380
+      "price": 2545
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:glacier\"}",
-      "price": 1350
+      "price": 1000
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:avalanche\"}",
-      "price": 3710
+      "price": 2810
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:stormcaller\"}",
-      "price": 1540
+      "price": 1150
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:soulreaver\"}",
-      "price": 1215
+      "price": 890
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:voidpiercer\"}",
-      "price": 4760
+      "price": 3655
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:9mm\"}",
-      "price": 0.99
+      "price": 0.84
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:45acp\"}",
-      "price": 1.65
+      "price": 1.39
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:12g\"}",
-      "price": 5.89
+      "price": 4.99
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:22wmr\"}",
-      "price": 0.49
+      "price": 0.42
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:45_70\"}",
-      "price": 4.62
+      "price": 3.91
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:50ae\"}",
-      "price": 4.62
+      "price": 3.91
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:762x39\"}",
-      "price": 2.12
+      "price": 1.79
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:556x45\"}",
-      "price": 1.65
+      "price": 1.39
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:545x39\"}",
-      "price": 1.47
+      "price": 1.25
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:762x54\"}",
-      "price": 2.32
+      "price": 1.96
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:792x57\"}",
-      "price": 2.27
+      "price": 1.93
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:57x28\"}",
-      "price": 1.71
+      "price": 1.44
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:46x30\"}",
-      "price": 1.19
+      "price": 1.01
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:357mag\"}",
-      "price": 2.68
+      "price": 2.27
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:500mag\"}",
-      "price": 6.91
+      "price": 5.84
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:58x42\"}",
-      "price": 1.85
+      "price": 1.57
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:308\"}",
-      "price": 2.86
+      "price": 2.42
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:30_06\"}",
-      "price": 3.41
+      "price": 2.89
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:300blk\"}",
-      "price": 1.65
+      "price": 1.39
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:338\"}",
-      "price": 8.31
+      "price": 7.03
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:50bmg\"}",
-      "price": 24.32
+      "price": 20.58
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:762x25\"}",
-      "price": 1.1
+      "price": 0.93
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:68x51fury\"}",
-      "price": 2.11
+      "price": 1.79
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:rpg_rocket\"}",
-      "price": 67.6
+      "price": 57.2
     },
     {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:40mm\"}",
-      "price": 17.55
+      "price": 14.85
     },
     {
       "item": "tacz:attachment",
@@ -1402,219 +1402,219 @@
     },
     {
       "item": "tacztycoon:gun_steel_ingot",
-      "price": 15.4
+      "price": 14.7
     },
     {
       "item": "tacztycoon:gun_steel_sheet",
-      "price": 15.4
+      "price": 14.7
     },
     {
       "item": "tacztycoon:gun_steel_dust",
-      "price": 15.4
+      "price": 14.7
     },
     {
       "item": "tacztycoon:polymer_sheet",
-      "price": 5.5
+      "price": 5.25
     },
     {
       "item": "tacztycoon:tactical_alloy_ingot",
-      "price": 82.5
+      "price": 78.75
     },
     {
       "item": "tacztycoon:tactical_alloy_sheet",
-      "price": 82.5
+      "price": 78.75
     },
     {
       "item": "tacztycoon:smokeless_powder",
-      "price": 3.67
+      "price": 3.5
     },
     {
       "item": "tacztycoon:nitro_propellant",
-      "price": 2.02
+      "price": 1.92
     },
     {
       "item": "tacztycoon:optic_lens",
-      "price": 3.85
+      "price": 3.68
     },
     {
       "item": "tacztycoon:recoil_spring",
-      "price": 2.31
+      "price": 2.21
     },
     {
       "item": "tacztycoon:legendary_core",
-      "price": 4400.0
+      "price": 4200.0
     },
     {
       "item": "tacztycoon:scrap_barrel",
-      "price": 22.42
+      "price": 21.45
     },
     {
       "item": "tacztycoon:scrap_receiver",
-      "price": 29.32
+      "price": 28.05
     },
     {
       "item": "tacztycoon:scrap_trigger_group",
-      "price": 9.08
+      "price": 8.69
     },
     {
       "item": "tacztycoon:scrap_stock",
-      "price": 3.05
+      "price": 2.92
     },
     {
       "item": "tacztycoon:standard_barrel",
-      "price": 31.05
+      "price": 29.7
     },
     {
       "item": "tacztycoon:standard_receiver",
-      "price": 72.45
+      "price": 69.3
     },
     {
       "item": "tacztycoon:standard_trigger_group",
-      "price": 18.05
+      "price": 17.27
     },
     {
       "item": "tacztycoon:standard_stock",
-      "price": 20.41
+      "price": 19.53
     },
     {
       "item": "tacztycoon:military_barrel",
-      "price": 63.25
+      "price": 60.5
     },
     {
       "item": "tacztycoon:military_receiver",
-      "price": 258.75
+      "price": 247.5
     },
     {
       "item": "tacztycoon:military_trigger_group",
-      "price": 103.16
+      "price": 98.67
     },
     {
       "item": "tacztycoon:military_stock",
-      "price": 44.85
+      "price": 42.9
     },
     {
       "item": "tacztycoon:elite_barrel",
-      "price": 322.0
+      "price": 308.0
     },
     {
       "item": "tacztycoon:elite_receiver",
-      "price": 901.6
+      "price": 862.4
     },
     {
       "item": "tacztycoon:elite_trigger_group",
-      "price": 206.65
+      "price": 197.67
     },
     {
       "item": "tacztycoon:elite_stock",
-      "price": 115.0
+      "price": 110.0
     },
     {
       "item": "tacztycoon:pistol_casings",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:rifle_casings",
-      "price": 3.3
+      "price": 3.15
     },
     {
       "item": "tacztycoon:heavy_casings",
-      "price": 8.8
+      "price": 8.4
     },
     {
       "item": "tacztycoon:shotgun_hulls",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:bullet_9mm",
-      "price": 1.1
+      "price": 1.05
     },
     {
       "item": "tacztycoon:bullet_45acp",
-      "price": 1.1
+      "price": 1.05
     },
     {
       "item": "tacztycoon:bullet_22wmr",
-      "price": 1.1
+      "price": 1.05
     },
     {
       "item": "tacztycoon:bullet_45_70",
-      "price": 3.3
+      "price": 3.15
     },
     {
       "item": "tacztycoon:bullet_50ae",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:bullet_762x39",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:bullet_556x45",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:bullet_545x39",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:bullet_762x54",
-      "price": 3.3
+      "price": 3.15
     },
     {
       "item": "tacztycoon:bullet_792x57",
-      "price": 3.3
+      "price": 3.15
     },
     {
       "item": "tacztycoon:bullet_57x28",
-      "price": 1.1
+      "price": 1.05
     },
     {
       "item": "tacztycoon:bullet_46x30",
-      "price": 1.1
+      "price": 1.05
     },
     {
       "item": "tacztycoon:bullet_357mag",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:bullet_500mag",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:bullet_58x42",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:bullet_308",
-      "price": 3.3
+      "price": 3.15
     },
     {
       "item": "tacztycoon:bullet_30_06",
-      "price": 3.3
+      "price": 3.15
     },
     {
       "item": "tacztycoon:bullet_300blk",
-      "price": 1.65
+      "price": 1.58
     },
     {
       "item": "tacztycoon:bullet_338",
-      "price": 4.95
+      "price": 4.73
     },
     {
       "item": "tacztycoon:bullet_50bmg",
-      "price": 4.95
+      "price": 4.73
     },
     {
       "item": "tacztycoon:bullet_762x25",
-      "price": 1.1
+      "price": 1.05
     },
     {
       "item": "tacztycoon:bullet_68x51fury",
-      "price": 3.3
+      "price": 3.15
     },
     {
       "item": "tacztycoon:buckshot",
-      "price": 3.3
+      "price": 3.15
     }
   ]
 }

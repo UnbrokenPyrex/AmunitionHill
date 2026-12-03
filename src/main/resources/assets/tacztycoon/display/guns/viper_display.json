@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/qbz_95_geo",
+  "model": "tacztycoon:gun/viper_geo",
   "texture": "tacztycoon:gun/uv/viper",
   "lod": {
-    "model": "tacz:gun/lod/qbz_95",
-    "texture": "tacztycoon:gun/lod/viper"
+    "model": "tacztycoon:gun/viper_geo",
+    "texture": "tacztycoon:gun/uv/viper"
   },
   "hud": "tacztycoon:gun/hud/viper",
   "slot": "tacztycoon:gun/slot/viper",

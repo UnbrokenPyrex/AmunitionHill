@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/m95_geo",
+  "model": "tacztycoon:gun/voidpiercer_geo",
   "texture": "tacztycoon:gun/uv/voidpiercer",
   "lod": {
-    "model": "tacz:gun/lod/m95",
-    "texture": "tacztycoon:gun/lod/voidpiercer"
+    "model": "tacztycoon:gun/voidpiercer_geo",
+    "texture": "tacztycoon:gun/uv/voidpiercer"
   },
   "hud": "tacztycoon:gun/hud/voidpiercer",
   "slot": "tacztycoon:gun/slot/voidpiercer",

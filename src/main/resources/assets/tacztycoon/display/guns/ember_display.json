@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/m1911_geo",
+  "model": "tacztycoon:gun/ember_geo",
   "texture": "tacztycoon:gun/uv/ember",
   "lod": {
-    "model": "tacz:gun/lod/m1911",
-    "texture": "tacztycoon:gun/lod/ember"
+    "model": "tacztycoon:gun/ember_geo",
+    "texture": "tacztycoon:gun/uv/ember"
   },
   "hud": "tacztycoon:gun/hud/ember",
   "slot": "tacztycoon:gun/slot/ember",

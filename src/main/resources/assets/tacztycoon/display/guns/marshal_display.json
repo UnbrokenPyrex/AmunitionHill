@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/m1911_geo",
+  "model": "tacztycoon:gun/marshal_geo",
   "texture": "tacztycoon:gun/uv/marshal",
   "lod": {
-    "model": "tacz:gun/lod/m1911",
-    "texture": "tacztycoon:gun/lod/marshal"
+    "model": "tacztycoon:gun/marshal_geo",
+    "texture": "tacztycoon:gun/uv/marshal"
   },
   "hud": "tacztycoon:gun/hud/marshal",
   "slot": "tacztycoon:gun/slot/marshal",

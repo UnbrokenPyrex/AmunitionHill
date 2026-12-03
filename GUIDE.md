@@ -102,22 +102,22 @@ Melting gives the metal back: gun steel items -> molten steel, scrap parts and s
 
 | Part | Machine | Inputs | Material cost | Sells for |
 |---|---|---|---|---|
-| Scrap Barrel | Crafting Table | 3 Iron Sheets | $19.50 | $22.42 |
-| Scrap Receiver | Crafting Table | 3 Iron Sheets, Iron Ingot | $25.50 | $29.32 |
-| Scrap Trigger Group | Crafting Table | Iron Sheet, 2 Iron Nuggets | $7.90 | $9.08 |
-| Scrap Stock | Crafting Table | 3 Planks, Stick | $2.65 | $3.05 |
-| Standard Barrel | Sequenced Assembly (Saw > Deployer > Press, x2) | Gun Steel Ingot, 2 Iron Sheets | $27.00 | $31.05 |
-| Standard Receiver | Mechanical Crafting | 4 Gun Steel Sheets, Andesite Alloy, Cogwheel | $63.00 | $72.45 |
-| Standard Trigger Group | Sequenced Assembly (Deployer x2 > Press) | Gun Steel Sheet, Shaft, Iron Nugget | $15.70 | $18.05 |
-| Standard Stock | Mechanical Crafting | 5 Planks, Gun Steel Sheet | $17.75 | $20.41 |
-| Military-Grade Barrel | Sequenced Assembly (Deployer > Saw > Press, x2) | Standard Barrel, 2 Gun Steel Sheets | $55.00 | $63.25 |
-| Military-Grade Receiver | Mechanical Crafting | Standard Receiver, 5 Gun Steel Sheets, 4 Polymer, Precision Mechanism, Electron Tube | $225 | $259 |
-| Military-Grade Trigger Group | Sequenced Assembly (Deployer x2 > Press) | Standard Trigger Group, Precision Mechanism, Gun Steel Sheet | $89.70 | $103 |
-| Military-Grade Stock | Mechanical Crafting | 5 Polymer, Gun Steel Sheet | $39.00 | $44.85 |
-| Elite Barrel | Sequenced Assembly (Deployer > Saw > Press, x3) | Military Barrel, 3 Tactical Alloy Sheets | $280 | $322 |
-| Elite Receiver | Mechanical Crafting | Military Receiver, 5 Tactical Alloy Sheets, 2 Precision Mechanisms, 2 Electron Tubes, Advanced Control Circuit* | $784 | $902 |
-| Elite Trigger Group | Sequenced Assembly (Deployer x2 > Press) | Military Trigger Group, Basic Control Circuit*, Tactical Alloy Sheet | $180 | $207 |
-| Elite Stock | Mechanical Crafting | 5 Polymer, Tactical Alloy Sheet | $100 | $115 |
+| Scrap Barrel | Crafting Table | 3 Iron Sheets | $19.50 | $21.45 |
+| Scrap Receiver | Crafting Table | 3 Iron Sheets, Iron Ingot | $25.50 | $28.05 |
+| Scrap Trigger Group | Crafting Table | Iron Sheet, 2 Iron Nuggets | $7.90 | $8.69 |
+| Scrap Stock | Crafting Table | 3 Planks, Stick | $2.65 | $2.92 |
+| Standard Barrel | Sequenced Assembly (Saw > Deployer > Press, x2) | Gun Steel Ingot, 2 Iron Sheets | $27.00 | $29.70 |
+| Standard Receiver | Mechanical Crafting | 4 Gun Steel Sheets, Andesite Alloy, Cogwheel | $63.00 | $69.30 |
+| Standard Trigger Group | Sequenced Assembly (Deployer x2 > Press) | Gun Steel Sheet, Shaft, Iron Nugget | $15.70 | $17.27 |
+| Standard Stock | Mechanical Crafting | 5 Planks, Gun Steel Sheet | $17.75 | $19.53 |
+| Military-Grade Barrel | Sequenced Assembly (Deployer > Saw > Press, x2) | Standard Barrel, 2 Gun Steel Sheets | $55.00 | $60.50 |
+| Military-Grade Receiver | Mechanical Crafting | Standard Receiver, 5 Gun Steel Sheets, 4 Polymer, Precision Mechanism, Electron Tube | $225 | $248 |
+| Military-Grade Trigger Group | Sequenced Assembly (Deployer x2 > Press) | Standard Trigger Group, Precision Mechanism, Gun Steel Sheet | $89.70 | $98.67 |
+| Military-Grade Stock | Mechanical Crafting | 5 Polymer, Gun Steel Sheet | $39.00 | $42.90 |
+| Elite Barrel | Sequenced Assembly (Deployer > Saw > Press, x3) | Military Barrel, 3 Tactical Alloy Sheets | $280 | $308 |
+| Elite Receiver | Mechanical Crafting | Military Receiver, 5 Tactical Alloy Sheets, 2 Precision Mechanisms, 2 Electron Tubes, Advanced Control Circuit* | $784 | $862 |
+| Elite Trigger Group | Sequenced Assembly (Deployer x2 > Press) | Military Trigger Group, Basic Control Circuit*, Tactical Alloy Sheet | $180 | $198 |
+| Elite Stock | Mechanical Crafting | 5 Polymer, Tactical Alloy Sheet | $100 | $110 |
 
 \* With Mekanism installed. Without it, a Precision Mechanism / Electron Tube is used instead.
 
@@ -126,7 +126,7 @@ Melting gives the metal back: gun steel items -> molten steel, scrap parts and s
 Every gun has **one blueprint**. In the **Arms Fabricator**, put the blueprint (never used up) next to **any** receiver, barrel (two matching barrels for long guns), trigger group and, for guns with a stock, any stock. Scrap, Standard, Military-Grade, Elite, Tinkers' metal and Chlorophyte parts all fit, and you can mix them. The gun remembers its parts:
 
 - **Quality** = the weighted grade of its parts (receiver and barrel count most): Scrap x0.90 damage, Standard x1.00, Military-Grade x1.10, Elite x1.20. Tinkers metal parts count as Standard to Elite depending on the metal; Chlorophyte counts as Elite.
-- **Value**: the Arms Dealer pays 1.8x the sell value of its parts + $50 + 15% of the gun model's list price.
+- **Value**: the Arms Dealer pays 1.5x the sell value of its parts + $30 + 8% of the gun model's list price.
 - **Traits**: every Tinkers or Chlorophyte barrel / receiver / trigger adds its metal's trait.
 - **Gunsmith Bench**: swap a part on a finished gun (gun + new part in, upgraded gun out, old part back to you). Barrels are swapped in matching pairs on guns built with two.
 
@@ -134,95 +134,95 @@ Scrap guns also fit in a crafting table and every other gun on Create Mechanical
 
 | Gun | Usual tier | Type | Ammo | Create (mech. crafting) | Factory | Old table cost | Saving | List price | Added in |
 |---|---|---|---|---|---|---|---|---|---|
-| Glock 17 (`tacz:glock_17`) | Scrap | Pistol | 9mm | $52.90 | $39.20 | $96.00 | 59% | $170 | 1.1.4 |
-| CZ 75 (`tacz:cz75`) | Scrap | Pistol | 9mm | $55.90 | $39.20 | $102 | 62% | $175 | 1.1.4 |
-| M1911 (`tacz:m1911`) | Scrap | Pistol | 45acp | $58.90 | $39.20 | $111 | 65% | $185 | 1.1.4 |
-| UZI (`tacz:uzi`) | Scrap | SMG | 9mm | $84.90 | $39.20 | $192 | 80% | $275 | 1.1.4 |
-| DB-2 Durin (`tacz:db_short`) | Scrap | Shotgun | 12g | $75.05 | $40.15 | $66.00 | 39% | $185 | 1.1.4 |
-| TEC-9 (`tacz:tec_9`) | Scrap | Pistol | 9mm | $59.40 | $39.20 | $124 | 68% | $195 | 1.2.0 |
-| .22 Modle 943 Revolver (`tacz:taurus943`) | Scrap | Pistol | 22wmr | $55.90 | $39.20 | $58.20 | 33% | $145 | 1.1.8 |
-| M1897 “Trench Gun” (`tacz:m1897`) | Scrap | Shotgun | 12g | $58.55 | $40.15 | $204 | 80% | $210 | 1.2.0 |
-| Springfield 1873 Trapdoor Rifle (`tacz:springfield1873`) | Scrap | Sniper | 45_70 | $78.05 | $40.15 | $48.00 | 16% | $190 | 1.1.5 |
-| Winchester 1866 Rifle (`tacz:m1866`) | Scrap | DMR | 45acp | $78.05 | $40.15 | $198 | 80% | $265 | 1.2.0 |
-| P320 (`tacz:p320`) | Standard | Pistol | 45acp | $106 | $39.50 | $220 | 82% | $370 | 1.1.4 |
-| Deagle 50 (`tacz:deagle`) | Standard | Pistol | 50ae | $145 | $39.50 | $579 | 93% | $510 | 1.1.4 |
-| HK-MP5A5 (`tacz:hk_mp5a5`) | Standard | SMG | 9mm | $183 | $39.50 | $224 | 82% | $475 | 1.1.4 |
-| UMP45 SMG (`tacz:ump45`) | Standard | SMG | 45acp | $197 | $39.50 | $441 | 91% | $620 | 1.1.4 |
-| M870 (`tacz:m870`) | Standard | Shotgun | 12g | $150 | $44.62 | $186 | 76% | $405 | 1.1.4 |
-| DB-4 Ursus (`tacz:db_long`) | Standard | Shotgun | 12g | $204 | $52.62 | $114 | 54% | $485 | 1.1.4 |
-| Sks Tactical Rifle (`tacz:sks_tactical`) | Standard | DMR | 762x39 | $153 | $44.62 | $292 | 85% | $480 | 1.1.4 |
-| AKM (`tacz:ak47`) | Standard | Rifle | 762x39 | $140 | $44.62 | $270 | 83% | $445 | 1.1.4 |
-| Type 81-1 Service Rifle (`tacz:type_81`) | Standard | Rifle | 762x39 | $154 | $44.62 | $198 | 77% | $420 | 1.1.4 |
-| M16A1 Service Rifle (`tacz:m16a1`) | Standard | Rifle | 556x45 | $151 | $44.62 | $222 | 80% | $430 | 1.1.4 |
-| B93R (`tacz:b93r`) | Standard | Pistol | 9mm | $120 | $39.50 | $145 | 73% | $335 | 1.1.5 |
-| M9A4 (`tacz:m9a4`) | Standard | Pistol | 9mm | $112 | $39.50 | $96.00 | 59% | $300 | 1.1.8 |
-| MK23 Offensive Pistol (`tacz:hk_mk23`) | Standard | Pistol | 45acp | $109 | $39.50 | $268 | 85% | $400 | 1.1.8 |
-| .357 Rhino Revolver (`tacz:rhino357`) | Standard | Pistol | 357mag | $147 | $39.50 | $271 | 85% | $455 | 1.1.8 |
-| Mauser Kar98k Rifle (`tacz:kar98`) | Standard | Sniper | 792x57 | $153 | $44.62 | $360 | 88% | $515 | 1.1.8 |
-| SPAS-12 Multi-purpose Shotgun (`tacz:spas_12`) | Standard | Shotgun | 12g | $164 | $44.62 | $1,150 | 96% | $565 | 1.1.7 |
-| M1014 Battle Shotgun (`tacz:m1014`) | Standard | Shotgun | 12g | $178 | $44.62 | $664 | 93% | $605 | 1.1.7 |
-| AK-74M (`tacz:ak74m`) | Standard | Rifle | 545x39 | $143 | $44.62 | $188 | 76% | $400 | 1.2.0 |
-| SVD (`tacz:svd`) | Standard | Sniper | 762x54 | $194 | $44.62 | $1,243 | 96% | $650 | 1.2.0 |
-| G36K (`tacz:g36k`) | Standard | Rifle | 556x45 | $165 | $44.62 | $600 | 93% | $570 | 1.1.5 |
-| Vector SMG (`tacz:vector45`) | Military-Grade | SMG | 45acp | $600 | $196 | $1,720 | 89% | $1,875 | 1.1.4 |
-| P90 PDW (`tacz:p90`) | Military-Grade | SMG | 57x28 | $605 | $196 | $777 | 75% | $1,475 | 1.1.4 |
-| Golden Deagle 357 (`tacz:deagle_golden`) | Military-Grade | Pistol | 357mag | $449 | $196 | $615 | 68% | $1,175 | 1.1.4 |
-| M4A1 Carbine (`tacz:m4a1`) | Military-Grade | Rifle | 556x45 | $428 | $211 | $264 | 20% | $1,015 | 1.1.4 |
-| HK-416A5 (`tacz:hk416d`) | Military-Grade | Rifle | 556x45 | $442 | $211 | $600 | 65% | $1,155 | 1.1.4 |
-| M16A4 Service Rifle (`tacz:m16a4`) | Military-Grade | Rifle | 556x45 | $478 | $211 | $250 | 16% | $1,110 | 1.1.4 |
-| SCAR-L Assault Rifle (`tacz:scar_l`) | Military-Grade | Rifle | 556x45 | $428 | $211 | $369 | 43% | $1,015 | 1.1.4 |
-| AUG (`tacz:aug`) | Military-Grade | Rifle | 556x45 | $453 | $211 | $272 | 22% | $1,060 | 1.1.4 |
-| QBZ-95 "Longbow" (`tacz:qbz_95`) | Military-Grade | Rifle | 58x42 | $428 | $211 | $310 | 32% | $1,015 | 1.1.4 |
-| RPK (`tacz:rpk`) | Military-Grade | LMG | 762x39 | $492 | $211 | $492 | 57% | $1,135 | 1.1.4 |
-| MK14 EBR (`tacz:mk14`) | Military-Grade | DMR | 308 | $508 | $211 | $1,254 | 83% | $1,600 | 1.1.4 |
-| HK G3 Battle rifle (`tacz:hk_g3`) | Military-Grade | Rifle | 308 | $492 | $211 | $555 | 62% | $1,185 | 1.1.4 |
-| M700 Sniper Rifle (`tacz:m700`) | Military-Grade | Sniper | 30_06 | $494 | $211 | $438 | 52% | $1,140 | 1.1.4 |
-| Taurus "Raging Hunter" Hand Cannon (`tacz:taurus500`) | Military-Grade | Pistol | 500mag | $451 | $196 | $2,310 | 92% | $1,480 | 1.1.8 |
-| Timeless .50 Z-Type (`tacz:timeless50`) | Military-Grade | Pistol | 50ae | $442 | $196 | $480 | 59% | $1,070 | 1.1.6 |
-| MP7A1 PDW (`tacz:hk_mp7a1`) | Military-Grade | SMG | 46x30 | $605 | $196 | $330 | 41% | $1,350 | 1.2.0 |
-| AK-12 Assault Rifle (`tacz:ak12`) | Military-Grade | Rifle | 545x39 | $442 | $211 | $504 | 58% | $1,090 | 1.2.0 |
-| MK18 MOD 1 (`tacz:mk18`) | Military-Grade | Rifle | 556x45 | $433 | $211 | $334 | 37% | $1,020 | 1.2.0 |
-| URGI Assault Rifle (`tacz:urgi`) | Military-Grade | Rifle | 556x45 | $442 | $211 | $392 | 46% | $1,040 | 1.2.0 |
-| QR-24 "Prototype" Assault Rifle (`tacz:qr_24`) | Military-Grade | Rifle | 545x39 | $433 | $211 | $388 | 46% | $1,020 | 1.2.0 |
-| QBZ-191 Assault Rifle (`tacz:qbz_191`) | Military-Grade | Rifle | 58x42 | $433 | $211 | $536 | 61% | $1,100 | 1.1.7 |
-| SPR-15 HB "Sagittarius" (`tacz:spr15hb`) | Military-Grade | DMR | 556x45 | $499 | $211 | $843 | 75% | $1,380 | 1.1.5 |
-| FN FAL Battle Rifle (`tacz:fn_fal`) | Military-Grade | Rifle | 308 | $483 | $211 | $634 | 67% | $1,230 | 1.1.7 |
-| SCAR-MK20 DMR (`tacz:scar_mk20`) | Military-Grade | DMR | 308 | $513 | $211 | $1,227 | 83% | $1,595 | 1.2.0 |
-| .30-06 Lonetrail Hand Cannon (`tacz:lonetrail`) | Military-Grade | Pistol | 30_06 | $469 | $196 | $328 | 40% | $1,090 | 1.1.8 |
-| PKM GPMG (`tacz:pkm`) | Military-Grade | LMG | 762x54 | $506 | $211 | $2,019 | 90% | $1,625 | 1.2.0 |
-| RPG-7 (`tacz:rpg7`) | Military-Grade | Launcher | rpg_rocket | $485 | $212 | $554 | 62% | $1,175 | 1.1.4 |
-| M320 Grenade Launcher (`tacz:m320`) | Military-Grade | Launcher | 40mm | $414 | $211 | $492 | 57% | $1,050 | 1.1.4 |
-| SCAR-H Battle Rifle (`tacz:scar_h`) | Elite | Rifle | 308 | $1,499 | $560 | $1,068 | 48% | $3,200 | 1.1.4 |
-| AA12 Shotgun (`tacz:aa12`) | Elite | Shotgun | 12g | $1,774 | $560 | $972 | 42% | $3,695 | 1.1.4 |
-| M249 Machine Gun (`tacz:m249`) | Elite | LMG | 556x45 | $1,924 | $560 | $1,362 | 59% | $3,965 | 1.1.4 |
-| Accuracy International AWM (`tacz:ai_awp`) | Elite | Sniper | 338 | $1,729 | $560 | $3,075 | 82% | $4,420 | 1.1.4 |
-| M95 .50 Cal Antimaterial (`tacz:m95`) | Elite | Sniper | 50bmg | $2,009 | $667 | $11,895 | 94% | $5,760 | 1.1.4 |
-| M107 Sniper Rifle (`tacz:m107`) | Elite | Sniper | 50bmg | $2,084 | $667 | $12,423 | 95% | $5,950 | 1.1.4 |
-| M134 Minigun (`tacz:minigun`) | Elite | LMG | 308 | $2,234 | $615 | $32,830 | 98% | $6,330 | 1.1.5 |
-| FN EVOLYS Machine Gun (`tacz:fn_evolys`) | Elite | LMG | 308 | $1,854 | $560 | $2,025 | 72% | $3,955 | 1.1.7 |
-| H.C.A.R "Heavy Counter-Assault Rifle" (`tacz:hcar`) | Elite | Rifle | 30_06 | $1,569 | $560 | $1,578 | 64% | $3,330 | 1.2.0 |
-| MCX Spear LT (`tacz:mcx_spear_lt`) | Elite | Rifle | 300blk | $1,499 | $560 | $642 | 13% | $3,200 | 1.2.0 |
-| MRAD Sniper Rifle (`tacz:mrad`) | Elite | Sniper | 338 | $1,804 | $560 | $3,210 | 83% | $4,585 | 1.2.0 |
-| HM50B .50 Cal Antimaterial (`tacz:hm50b`) | Elite | Sniper | 50bmg | $2,014 | $667 | $12,315 | 95% | $5,775 | 1.2.0 |
+| Glock 17 (`tacz:glock_17`) | Scrap | Pistol | 9mm | $52.90 | $39.20 | $96.00 | 59% | $115 | 1.1.4 |
+| CZ 75 (`tacz:cz75`) | Scrap | Pistol | 9mm | $55.90 | $39.20 | $102 | 62% | $125 | 1.1.4 |
+| M1911 (`tacz:m1911`) | Scrap | Pistol | 45acp | $58.90 | $39.20 | $111 | 65% | $130 | 1.1.4 |
+| UZI (`tacz:uzi`) | Scrap | SMG | 9mm | $84.90 | $39.20 | $192 | 80% | $195 | 1.1.4 |
+| DB-2 Durin (`tacz:db_short`) | Scrap | Shotgun | 12g | $75.05 | $40.15 | $66.00 | 39% | $130 | 1.1.4 |
+| TEC-9 (`tacz:tec_9`) | Scrap | Pistol | 9mm | $59.40 | $39.20 | $124 | 68% | $135 | 1.2.0 |
+| .22 Modle 943 Revolver (`tacz:taurus943`) | Scrap | Pistol | 22wmr | $55.90 | $39.20 | $58.20 | 33% | $100 | 1.1.8 |
+| M1897 “Trench Gun” (`tacz:m1897`) | Scrap | Shotgun | 12g | $58.55 | $40.15 | $204 | 80% | $145 | 1.2.0 |
+| Springfield 1873 Trapdoor Rifle (`tacz:springfield1873`) | Scrap | Sniper | 45_70 | $78.05 | $40.15 | $48.00 | 16% | $135 | 1.1.5 |
+| Winchester 1866 Rifle (`tacz:m1866`) | Scrap | DMR | 45acp | $78.05 | $40.15 | $198 | 80% | $185 | 1.2.0 |
+| P320 (`tacz:p320`) | Standard | Pistol | 45acp | $106 | $39.50 | $220 | 82% | $255 | 1.1.4 |
+| Deagle 50 (`tacz:deagle`) | Standard | Pistol | 50ae | $145 | $39.50 | $579 | 93% | $365 | 1.1.4 |
+| HK-MP5A5 (`tacz:hk_mp5a5`) | Standard | SMG | 9mm | $183 | $39.50 | $224 | 82% | $340 | 1.1.4 |
+| UMP45 SMG (`tacz:ump45`) | Standard | SMG | 45acp | $197 | $39.50 | $441 | 91% | $450 | 1.1.4 |
+| M870 (`tacz:m870`) | Standard | Shotgun | 12g | $150 | $44.62 | $186 | 76% | $290 | 1.1.4 |
+| DB-4 Ursus (`tacz:db_long`) | Standard | Shotgun | 12g | $204 | $52.62 | $114 | 54% | $350 | 1.1.4 |
+| Sks Tactical Rifle (`tacz:sks_tactical`) | Standard | DMR | 762x39 | $153 | $44.62 | $292 | 85% | $340 | 1.1.4 |
+| AKM (`tacz:ak47`) | Standard | Rifle | 762x39 | $140 | $44.62 | $270 | 83% | $320 | 1.1.4 |
+| Type 81-1 Service Rifle (`tacz:type_81`) | Standard | Rifle | 762x39 | $154 | $44.62 | $198 | 77% | $300 | 1.1.4 |
+| M16A1 Service Rifle (`tacz:m16a1`) | Standard | Rifle | 556x45 | $151 | $44.62 | $222 | 80% | $310 | 1.1.4 |
+| B93R (`tacz:b93r`) | Standard | Pistol | 9mm | $120 | $39.50 | $145 | 73% | $235 | 1.1.5 |
+| M9A4 (`tacz:m9a4`) | Standard | Pistol | 9mm | $112 | $39.50 | $96.00 | 59% | $210 | 1.1.8 |
+| MK23 Offensive Pistol (`tacz:hk_mk23`) | Standard | Pistol | 45acp | $109 | $39.50 | $268 | 85% | $280 | 1.1.8 |
+| .357 Rhino Revolver (`tacz:rhino357`) | Standard | Pistol | 357mag | $147 | $39.50 | $271 | 85% | $325 | 1.1.8 |
+| Mauser Kar98k Rifle (`tacz:kar98`) | Standard | Sniper | 792x57 | $153 | $44.62 | $360 | 88% | $370 | 1.1.8 |
+| SPAS-12 Multi-purpose Shotgun (`tacz:spas_12`) | Standard | Shotgun | 12g | $164 | $44.62 | $1,150 | 96% | $405 | 1.1.7 |
+| M1014 Battle Shotgun (`tacz:m1014`) | Standard | Shotgun | 12g | $178 | $44.62 | $664 | 93% | $435 | 1.1.7 |
+| AK-74M (`tacz:ak74m`) | Standard | Rifle | 545x39 | $143 | $44.62 | $188 | 76% | $285 | 1.2.0 |
+| SVD (`tacz:svd`) | Standard | Sniper | 762x54 | $194 | $44.62 | $1,243 | 96% | $470 | 1.2.0 |
+| G36K (`tacz:g36k`) | Standard | Rifle | 556x45 | $165 | $44.62 | $600 | 93% | $410 | 1.1.5 |
+| Vector SMG (`tacz:vector45`) | Military-Grade | SMG | 45acp | $600 | $196 | $1,720 | 89% | $1,400 | 1.1.4 |
+| P90 PDW (`tacz:p90`) | Military-Grade | SMG | 57x28 | $605 | $196 | $777 | 75% | $1,100 | 1.1.4 |
+| Golden Deagle 357 (`tacz:deagle_golden`) | Military-Grade | Pistol | 357mag | $449 | $196 | $615 | 68% | $865 | 1.1.4 |
+| M4A1 Carbine (`tacz:m4a1`) | Military-Grade | Rifle | 556x45 | $428 | $211 | $264 | 20% | $740 | 1.1.4 |
+| HK-416A5 (`tacz:hk416d`) | Military-Grade | Rifle | 556x45 | $442 | $211 | $600 | 65% | $850 | 1.1.4 |
+| M16A4 Service Rifle (`tacz:m16a4`) | Military-Grade | Rifle | 556x45 | $478 | $211 | $250 | 16% | $815 | 1.1.4 |
+| SCAR-L Assault Rifle (`tacz:scar_l`) | Military-Grade | Rifle | 556x45 | $428 | $211 | $369 | 43% | $740 | 1.1.4 |
+| AUG (`tacz:aug`) | Military-Grade | Rifle | 556x45 | $453 | $211 | $272 | 22% | $780 | 1.1.4 |
+| QBZ-95 "Longbow" (`tacz:qbz_95`) | Military-Grade | Rifle | 58x42 | $428 | $211 | $310 | 32% | $740 | 1.1.4 |
+| RPK (`tacz:rpk`) | Military-Grade | LMG | 762x39 | $492 | $211 | $492 | 57% | $840 | 1.1.4 |
+| MK14 EBR (`tacz:mk14`) | Military-Grade | DMR | 308 | $508 | $211 | $1,254 | 83% | $1,180 | 1.1.4 |
+| HK G3 Battle rifle (`tacz:hk_g3`) | Military-Grade | Rifle | 308 | $492 | $211 | $555 | 62% | $875 | 1.1.4 |
+| M700 Sniper Rifle (`tacz:m700`) | Military-Grade | Sniper | 30_06 | $494 | $211 | $438 | 52% | $840 | 1.1.4 |
+| Taurus "Raging Hunter" Hand Cannon (`tacz:taurus500`) | Military-Grade | Pistol | 500mag | $451 | $196 | $2,310 | 92% | $1,085 | 1.1.8 |
+| Timeless .50 Z-Type (`tacz:timeless50`) | Military-Grade | Pistol | 50ae | $442 | $196 | $480 | 59% | $785 | 1.1.6 |
+| MP7A1 PDW (`tacz:hk_mp7a1`) | Military-Grade | SMG | 46x30 | $605 | $196 | $330 | 41% | $1,005 | 1.2.0 |
+| AK-12 Assault Rifle (`tacz:ak12`) | Military-Grade | Rifle | 545x39 | $442 | $211 | $504 | 58% | $800 | 1.2.0 |
+| MK18 MOD 1 (`tacz:mk18`) | Military-Grade | Rifle | 556x45 | $433 | $211 | $334 | 37% | $750 | 1.2.0 |
+| URGI Assault Rifle (`tacz:urgi`) | Military-Grade | Rifle | 556x45 | $442 | $211 | $392 | 46% | $765 | 1.2.0 |
+| QR-24 "Prototype" Assault Rifle (`tacz:qr_24`) | Military-Grade | Rifle | 545x39 | $433 | $211 | $388 | 46% | $750 | 1.2.0 |
+| QBZ-191 Assault Rifle (`tacz:qbz_191`) | Military-Grade | Rifle | 58x42 | $433 | $211 | $536 | 61% | $805 | 1.1.7 |
+| SPR-15 HB "Sagittarius" (`tacz:spr15hb`) | Military-Grade | DMR | 556x45 | $499 | $211 | $843 | 75% | $1,020 | 1.1.5 |
+| FN FAL Battle Rifle (`tacz:fn_fal`) | Military-Grade | Rifle | 308 | $483 | $211 | $634 | 67% | $905 | 1.1.7 |
+| SCAR-MK20 DMR (`tacz:scar_mk20`) | Military-Grade | DMR | 308 | $513 | $211 | $1,227 | 83% | $1,180 | 1.2.0 |
+| .30-06 Lonetrail Hand Cannon (`tacz:lonetrail`) | Military-Grade | Pistol | 30_06 | $469 | $196 | $328 | 40% | $805 | 1.1.8 |
+| PKM GPMG (`tacz:pkm`) | Military-Grade | LMG | 762x54 | $506 | $211 | $2,019 | 90% | $1,200 | 1.2.0 |
+| RPG-7 (`tacz:rpg7`) | Military-Grade | Launcher | rpg_rocket | $485 | $212 | $554 | 62% | $865 | 1.1.4 |
+| M320 Grenade Launcher (`tacz:m320`) | Military-Grade | Launcher | 40mm | $414 | $211 | $492 | 57% | $765 | 1.1.4 |
+| SCAR-H Battle Rifle (`tacz:scar_h`) | Elite | Rifle | 308 | $1,499 | $560 | $1,068 | 48% | $2,425 | 1.1.4 |
+| AA12 Shotgun (`tacz:aa12`) | Elite | Shotgun | 12g | $1,774 | $560 | $972 | 42% | $2,820 | 1.1.4 |
+| M249 Machine Gun (`tacz:m249`) | Elite | LMG | 556x45 | $1,924 | $560 | $1,362 | 59% | $3,040 | 1.1.4 |
+| Accuracy International AWM (`tacz:ai_awp`) | Elite | Sniper | 338 | $1,729 | $560 | $3,075 | 82% | $3,370 | 1.1.4 |
+| M95 .50 Cal Antimaterial (`tacz:m95`) | Elite | Sniper | 50bmg | $2,009 | $667 | $11,895 | 94% | $4,430 | 1.1.4 |
+| M107 Sniper Rifle (`tacz:m107`) | Elite | Sniper | 50bmg | $2,084 | $667 | $12,423 | 95% | $4,580 | 1.1.4 |
+| M134 Minigun (`tacz:minigun`) | Elite | LMG | 308 | $2,234 | $615 | $32,830 | 98% | $4,885 | 1.1.5 |
+| FN EVOLYS Machine Gun (`tacz:fn_evolys`) | Elite | LMG | 308 | $1,854 | $560 | $2,025 | 72% | $3,030 | 1.1.7 |
+| H.C.A.R "Heavy Counter-Assault Rifle" (`tacz:hcar`) | Elite | Rifle | 30_06 | $1,569 | $560 | $1,578 | 64% | $2,530 | 1.2.0 |
+| MCX Spear LT (`tacz:mcx_spear_lt`) | Elite | Rifle | 300blk | $1,499 | $560 | $642 | 13% | $2,425 | 1.2.0 |
+| MRAD Sniper Rifle (`tacz:mrad`) | Elite | Sniper | 338 | $1,804 | $560 | $3,210 | 83% | $3,505 | 1.2.0 |
+| HM50B .50 Cal Antimaterial (`tacz:hm50b`) | Elite | Sniper | 50bmg | $2,014 | $667 | $12,315 | 95% | $4,440 | 1.2.0 |
 
 ## Tycoon Arms
 
-Original factory-line guns, each one a tuned and recoloured take on a TaCZ gun. Build them in the Arms Fabricator with their blueprint (Shopkeeper, or reverse-engineer one you own) plus the tier parts and a signature item, or on Mechanical Crafters (crafting table for Scrap). They work on every TaCZ version from 1.1.4.
+Original factory-line guns, each with its own 3D model in TaCZ's style and tuned stats (sounds and animations from the base gun). Build them in the Arms Fabricator with their blueprint (Shopkeeper, or reverse-engineer one you own) plus the tier parts and a signature item, or on Mechanical Crafters (crafting table for Scrap). They work on every TaCZ version from 1.1.4.
 
 | Gun | Tier | Built on | Ammo | Signature | Perks | Factory cost | Sells for |
 |---|---|---|---|---|---|---|---|
-| **Rustbucket** (`tacztycoon:rustbucket`) | Scrap | DB-2 Durin | 12g | 4x iron nugget | x1.25 damage, x1.15 spread | $42.95 | $215 |
-| **Hornet** (`tacztycoon:hornet`) | Scrap | UZI | 9mm | 2x honeycomb | x1.05 damage, x1.25 fire rate, 40-round mag | $45.20 | $230 |
-| **Marshal** (`tacztycoon:marshal`) | Standard | M1911 | 45acp | 4x gold nugget | x1.3 damage, 10-round mag, x2.2 headshots | $44.70 | $330 |
-| **Bulldog** (`tacztycoon:bulldog`) | Standard | UMP45 SMG | 45acp | 2x leather | x1.35 damage, x0.9 fire rate, x0.85 recoil | $47.50 | $515 |
-| **Homesteader** (`tacztycoon:homesteader`) | Standard | Sks Tactical Rifle | 762x39 | 1x hay block | x1.25 damage, x1.2 velocity | $53.62 | $455 |
-| **Vanguard** (`tacztycoon:vanguard`) | Military-Grade | M16A4 Service Rifle | 556x45 | 1x shield | x1.2 damage, x0.7 recoil, x0.8 spread | $219 | $1,260 |
-| **Viper** (`tacztycoon:viper`) | Military-Grade | QBZ-95 "Longbow" | 58x42 | 2x spider eye | x1.15 damage, x1.1 fire rate | $215 | $1,160 |
-| **Longbow** (`tacztycoon:longbow`) | Military-Grade | M700 Sniper Rifle | 30_06 | 1x bow | x1.3 damage, pierce 2, x1.4 velocity | $215 | $1,315 |
-| **Thumper** (`tacztycoon:thumper`) | Military-Grade | M320 Grenade Launcher | 40mm | 2x tnt | bigger blast | $261 | $1,190 |
-| **Warden** (`tacztycoon:warden`) | Military-Grade | RPK | 762x39 | 4x chain | x1.15 damage, 75-round mag, x0.85 recoil | $235 | $1,285 |
-| **Reaper** (`tacztycoon:reaper`) | Elite | MK14 EBR | 308 | 2x phantom membrane | x1.35 damage, pierce 2, 40% armour pierce | $580 | $4,175 |
-| **Goliath** (`tacztycoon:goliath`) | Elite | M107 Sniper Rifle | 50bmg | 1x anvil | x1.3 damage, pierce 4, 50% armour pierce | $867 | $5,145 |
+| **Rustbucket** (`tacztycoon:rustbucket`) | Scrap | DB-2 Durin | 12g | 4x iron nugget | x1.25 damage, x1.15 spread | $42.95 | $150 |
+| **Hornet** (`tacztycoon:hornet`) | Scrap | UZI | 9mm | 2x honeycomb | x1.05 damage, x1.25 fire rate, 40-round mag | $45.20 | $160 |
+| **Marshal** (`tacztycoon:marshal`) | Standard | M1911 | 45acp | 4x gold nugget | x1.3 damage, 10-round mag, x2.2 headshots | $44.70 | $230 |
+| **Bulldog** (`tacztycoon:bulldog`) | Standard | UMP45 SMG | 45acp | 2x leather | x1.35 damage, x0.9 fire rate, x0.85 recoil | $47.50 | $375 |
+| **Homesteader** (`tacztycoon:homesteader`) | Standard | Sks Tactical Rifle | 762x39 | 1x hay block | x1.25 damage, x1.2 velocity | $53.62 | $325 |
+| **Vanguard** (`tacztycoon:vanguard`) | Military-Grade | M16A4 Service Rifle | 556x45 | 1x shield | x1.2 damage, x0.7 recoil, x0.8 spread | $219 | $930 |
+| **Viper** (`tacztycoon:viper`) | Military-Grade | QBZ-95 "Longbow" | 58x42 | 2x spider eye | x1.15 damage, x1.1 fire rate | $215 | $850 |
+| **Longbow** (`tacztycoon:longbow`) | Military-Grade | M700 Sniper Rifle | 30_06 | 1x bow | x1.3 damage, pierce 2, x1.4 velocity | $215 | $975 |
+| **Thumper** (`tacztycoon:thumper`) | Military-Grade | M320 Grenade Launcher | 40mm | 2x tnt | bigger blast | $261 | $870 |
+| **Warden** (`tacztycoon:warden`) | Military-Grade | RPK | 762x39 | 4x chain | x1.15 damage, 75-round mag, x0.85 recoil | $235 | $950 |
+| **Reaper** (`tacztycoon:reaper`) | Elite | MK14 EBR | 308 | 2x phantom membrane | x1.35 damage, pierce 2, 40% armour pierce | $580 | $3,185 |
+| **Goliath** (`tacztycoon:goliath`) | Elite | M107 Sniper Rifle | 50bmg | 1x anvil | x1.3 damage, pierce 4, 50% armour pierce | $867 | $3,970 |
 
 - *Rustbucket*: A sawn-off held together with wire and optimism. Hits harder than it looks.
 - *Hornet*: Buzzing machine pistol with a longer magazine and a faster sting.
@@ -239,7 +239,7 @@ Original factory-line guns, each one a tuned and recoloured take on a TaCZ gun. 
 
 ## Legendary guns
 
-Original weapons built on top of an existing TaCZ gun, with recoloured skins and boosted stats. They work on every TaCZ version from 1.1.4. Two ways to build one:
+Original weapons built on top of an existing TaCZ gun, with their own 3D models, glowing details and boosted stats. They work on every TaCZ version from 1.1.4. Two ways to build one:
 
 - **Arms Fabricator**: the Legendary Blueprint (not used up) + the base gun + a **Legendary Core** + the signature item.
 - **Create Mechanical Crafters** (no blueprint): base gun + Legendary Core + Precision Mechanism + 8 Tactical Alloy Sheets + 4 signature items.
@@ -249,14 +249,14 @@ Original weapons built on top of an existing TaCZ gun, with recoloured skins and
 
 | Legendary | Built from | Ammo | Signature item | Perks | Sells for |
 |---|---|---|---|---|---|
-| **Sunforge** (`tacztycoon:sunforge`) | Deagle 50 | 50ae | 2x gold block | x2.4 damage, incendiary, x1.15 fire rate, 9-round mag, 60% armour pierce, x2.5 headshots | $18,700 |
-| **Nightfall** (`tacztycoon:nightfall`) | Vector SMG | 45acp | 4x crying obsidian | x1.7 damage, pierce 3, x1.15 fire rate, x0.5 recoil, x0.6 spread | $19,400 |
-| **Tempest** (`tacztycoon:tempest`) | HK-416A5 | 556x45 | 4x lightning rod | x1.8 damage, x1.4 velocity, x1.1 fire rate, x0.5 recoil, 50% armour pierce | $19,000 |
-| **Dragonbreath** (`tacztycoon:dragonbreath`) | AA12 Shotgun | 12g | 8x blaze rod | x1.6 damage, incendiary, 14 pellets, 12-round mag | $21,800 |
-| **Thunderclap** (`tacztycoon:thunderclap`) | M95 .50 Cal Antimaterial | 50bmg | 6x tnt | x1.5 damage, pierce 6, explosive rounds | $22,300 |
-| **Ironwall** (`tacztycoon:ironwall`) | M249 Machine Gun | 556x45 | 2x netherite scrap | x1.6 damage, 200-round mag, x0.6 recoil, x0.7 spread | $24,200 |
-| **Starfall** (`tacztycoon:starfall`) | SCAR-H Battle Rifle | 308 | 8x glowstone | x2.0 damage, pierce 5, x2.5 velocity, 80% armour pierce | $21,200 |
-| **Worldbreaker** (`tacztycoon:worldbreaker`) | RPG-7 | rpg_rocket | 8x magma block | bigger blast, x1.5 velocity | $19,100 |
+| **Sunforge** (`tacztycoon:sunforge`) | Deagle 50 | 50ae | 2x gold block | x2.4 damage, incendiary, x1.15 fire rate, 9-round mag, 60% armour pierce, x2.5 headshots | $13,000 |
+| **Nightfall** (`tacztycoon:nightfall`) | Vector SMG | 45acp | 4x crying obsidian | x1.7 damage, pierce 3, x1.15 fire rate, x0.5 recoil, x0.6 spread | $13,500 |
+| **Tempest** (`tacztycoon:tempest`) | HK-416A5 | 556x45 | 4x lightning rod | x1.8 damage, x1.4 velocity, x1.1 fire rate, x0.5 recoil, 50% armour pierce | $13,200 |
+| **Dragonbreath** (`tacztycoon:dragonbreath`) | AA12 Shotgun | 12g | 8x blaze rod | x1.6 damage, incendiary, 14 pellets, 12-round mag | $15,400 |
+| **Thunderclap** (`tacztycoon:thunderclap`) | M95 .50 Cal Antimaterial | 50bmg | 6x tnt | x1.5 damage, pierce 6, explosive rounds | $15,900 |
+| **Ironwall** (`tacztycoon:ironwall`) | M249 Machine Gun | 556x45 | 2x netherite scrap | x1.6 damage, 200-round mag, x0.6 recoil, x0.7 spread | $17,400 |
+| **Starfall** (`tacztycoon:starfall`) | SCAR-H Battle Rifle | 308 | 8x glowstone | x2.0 damage, pierce 5, x2.5 velocity, 80% armour pierce | $15,000 |
+| **Worldbreaker** (`tacztycoon:worldbreaker`) | RPG-7 | rpg_rocket | 8x magma block | bigger blast, x1.5 velocity | $13,300 |
 
 - *Sunforge*: A hand cannon tempered in a dying star. Every round sets its target ablaze.
 - *Nightfall*: Whisper-quiet and vicious. Rounds punch through several targets.
@@ -304,15 +304,15 @@ Guns with an element built in, on top of whatever parts you build them with (so 
 
 | Gun | Tier | Built on | Ammo | Element | Signature | Perks | Factory cost | Sells for |
 |---|---|---|---|---|---|---|---|---|
-| **Ember** (`tacztycoon:ember`) | Scrap | M1911 | 45acp | Blazing I | 4x blaze powder | x1.1 damage, incendiary | $69.20 | $175 |
-| **Hellhound** (`tacztycoon:hellhound`) | Standard | DB-2 Durin | 12g | Blazing II | 2x blaze rod | x1.15 damage, incendiary, x1.2 spread | $74.62 | $465 |
-| **Blaze Thrower** (`tacztycoon:blaze_thrower`) | Elite | M249 Machine Gun | 556x45 | Blazing III | 8x magma cream | x0.4 damage, incendiary, short range, 3 pellets, x0.25 velocity, 150-round mag, x2.2 spread | $608 | $4,260 |
-| **Magma Mortar** (`tacztycoon:magma_mortar`) | Elite | M320 Grenade Launcher | 40mm | Blazing III | 4x magma block | incendiary, bigger blast | $584 | $3,380 |
-| **Glacier** (`tacztycoon:glacier`) | Military-Grade | M700 Sniper Rifle | 30_06 | Deep Freeze II | 2x blue ice | x1.2 damage, x1.2 velocity | $251 | $1,350 |
-| **Avalanche** (`tacztycoon:avalanche`) | Elite | SCAR-H Battle Rifle | 308 | Deep Freeze III | 4x blue ice | x1.15 damage, x1.1 fire rate, x0.85 recoil | $640 | $3,710 |
-| **Stormcaller** (`tacztycoon:stormcaller`) | Military-Grade | Vector SMG | 45acp | Chain Lightning II | 2x lightning rod | x1.1 damage, x1.05 fire rate | $205 | $1,540 |
-| **Soulreaver** (`tacztycoon:soulreaver`) | Military-Grade | Deagle 50 | 50ae | Soul Harvest II | 2x ghast tear | x1.25 damage | $246 | $1,215 |
-| **Voidpiercer** (`tacztycoon:voidpiercer`) | Elite | M95 .50 Cal Antimaterial | 50bmg | Warp III | 4x ender eye | x1.2 damage, pierce 3, x1.3 velocity | $715 | $4,760 |
+| **Ember** (`tacztycoon:ember`) | Scrap | M1911 | 45acp | Blazing I | 4x blaze powder | x1.1 damage, incendiary | $69.20 | $125 |
+| **Hellhound** (`tacztycoon:hellhound`) | Standard | DB-2 Durin | 12g | Blazing II | 2x blaze rod | x1.15 damage, incendiary, x1.2 spread | $74.62 | $335 |
+| **Blaze Thrower** (`tacztycoon:blaze_thrower`) | Elite | M249 Machine Gun | 556x45 | Blazing III | 8x magma cream | x0.4 damage, incendiary, short range, 3 pellets, x0.25 velocity, 150-round mag, x2.2 spread | $608 | $3,255 |
+| **Magma Mortar** (`tacztycoon:magma_mortar`) | Elite | M320 Grenade Launcher | 40mm | Blazing III | 4x magma block | incendiary, bigger blast | $584 | $2,545 |
+| **Glacier** (`tacztycoon:glacier`) | Military-Grade | M700 Sniper Rifle | 30_06 | Deep Freeze II | 2x blue ice | x1.2 damage, x1.2 velocity | $251 | $1,000 |
+| **Avalanche** (`tacztycoon:avalanche`) | Elite | SCAR-H Battle Rifle | 308 | Deep Freeze III | 4x blue ice | x1.15 damage, x1.1 fire rate, x0.85 recoil | $640 | $2,810 |
+| **Stormcaller** (`tacztycoon:stormcaller`) | Military-Grade | Vector SMG | 45acp | Chain Lightning II | 2x lightning rod | x1.1 damage, x1.05 fire rate | $205 | $1,150 |
+| **Soulreaver** (`tacztycoon:soulreaver`) | Military-Grade | Deagle 50 | 50ae | Soul Harvest II | 2x ghast tear | x1.25 damage | $246 | $890 |
+| **Voidpiercer** (`tacztycoon:voidpiercer`) | Elite | M95 .50 Cal Antimaterial | 50bmg | Warp III | 4x ender eye | x1.2 damage, pierce 3, x1.3 velocity | $715 | $3,655 |
 
 - *Ember*: A pocket pistol loaded with phosphorus-tipped rounds. Every hit starts a fire.
 - *Hellhound*: Sawn-off that spits dragon's breath shells: a cone of burning pellets.
@@ -336,6 +336,26 @@ Abandoned arms-trade sites generate in new chunks. Their chests hold blueprints 
 | **Blaze Forge** (`tacztycoon:nether_forge`) | The Nether | Elemental Arms blueprints, Blaze parts, incendiary grenades, an Arms Foundry |
 | **Frozen Outpost** (`tacztycoon:frozen_outpost`) | Snowy plains, snowy taiga, ice spikes, groves, snowy slopes | Cryo parts, Glacier and Avalanche blueprints, cryo grenades |
 | **Lost Arms Vault** (`tacztycoon:arms_vault`) | Underground, anywhere in the Overworld (follow a Vault Map from a bunker) | Elite and Legendary blueprints, Legendary Cores, elite parts, heavy tactical armour, bricks of cash |
+
+## Armed undead and horde nights
+
+The dead have found the gun racks. These zombies carry real TaCZ guns (including this mod's own) and use them: they keep their distance, strafe, fire in bursts, reload, and club you if you get close. They wear tactical armour, don't burn in daylight and don't shoot each other. Every kill pays a cash bounty, and they drop rounds for their gun, now and then the gun itself, parts and blueprints.
+
+| Enemy | Carries | Spawns | Bounty |
+|---|---|---|---|
+| **Gunner Zombie** | Pistols, SMGs and shotguns (Scrap and Standard) | Overworld at night | $15 |
+| **Zombie Soldier** | Assault rifles in tactical armour; better aim | Overworld at night from day 3 | $25 |
+| **Juggernaut** | LMGs and auto shotguns, heavy armour, 90 health, shrugs off knockback | Overworld at night from day 8 | $60 |
+| **Blaze Trooper** | Blaze Elemental Arms; fireproof, sets you alight | The Nether | $35 |
+| **Frost Raider** | Glacier, Avalanche and marksman rifles; chills and slows you | Snowy biomes from day 3 | $35 |
+| **Warlord** | Minigun or a Legendary; 320 health, boss bar, calls reinforcements | Last wave of a horde | $500 |
+
+**Horde nights.** Every 7th night (config `hordeNightInterval`), at dusk, waves of armed undead come for every player in the Overworld: 5 waves (config `hordeWaves`), each bigger and tougher than the last, with Juggernauts from wave 3, elemental troopers from wave 4 and a **Warlord** boss in the last wave. A boss bar counts what is left. Each wave cleared pays $100 x the wave number to everyone in the fight, and seeing the whole horde through gives each player a roll on the horde reward table (blueprints up to Legendary, ammo, grenades, cash, sometimes a War Horn). You can't sleep through a horde night. If everyone dies or runs more than 160 blocks away for 30 seconds, the horde wins and the rest of it crumbles to dust.
+
+**War Horn** ($600 at the Shopkeeper, rank 1, or from horde rewards): blow it to start a horde on yourself (and anyone within 48 blocks) whenever you like.
+
+Admins: `/tycoon wave start [player] [waves]`, `/tycoon wave stop`, `/tycoon wave status`. Enemy bullet damage is scaled by `gunDamage` (0.4 by default; TaCZ guns are tuned for players); natural spawns can be turned off with `naturalSpawns`.
+
 
 ## Gun enchantments
 
@@ -433,31 +453,31 @@ Rounds per batch (one casing batch + one bullet-head batch + one powder) by rout
 
 | Ammo | Tier | By hand | Create line | Loader (gunpowder / smokeless / nitro) | Old table cost/round | Hand cost/round | Best cost/round | Sells for | Added in |
 |---|---|---|---|---|---|---|---|---|---|
-| 9mm (`tacz:9mm`) | Scrap | 11 | 28 | 37 / 45 / 56 | $0.76 | $0.59 | $0.08 | $0.99 | 1.1.4 |
-| .45 ACP (`tacz:45acp`) | Scrap | 7 | 18 | 24 / 29 / 36 | $1.27 | $0.93 | $0.12 | $1.65 | 1.1.4 |
-| 12 Gauge (`tacz:12g`) | Scrap | 4 | 10 | 13 / 16 / 20 | $4.53 | $2.12 | $0.32 | $5.89 | 1.1.4 |
-| .22 WMR (`tacz:22wmr`) | Scrap | 21 | 53 | 64 / 64 / 64 | $0.38 | $0.31 | $0.07 | $0.49 | 1.1.8 |
-| .45-70 Govt (`tacz:45_70`) | Scrap | 4 | 10 | 13 / 16 / 20 | $3.56 | $2.50 | $0.39 | $4.62 | 1.1.5 |
-| .50 AE (`tacz:50ae`) | Standard | 3 | 8 | 11 / 13 / 16 | $3.56 | $2.33 | $0.30 | $4.62 | 1.1.4 |
-| 7.62x39mm (`tacz:762x39`) | Standard | 7 | 18 | 24 / 29 / 36 | $1.63 | $1.21 | $0.18 | $2.12 | 1.1.4 |
-| 5.56x45mm (`tacz:556x45`) | Standard | 8 | 20 | 26 / 32 / 40 | $1.27 | $1.06 | $0.16 | $1.65 | 1.1.4 |
-| 5.45x39mm (`tacz:545x39`) | Standard | 9 | 23 | 30 / 37 / 46 | $1.13 | $0.94 | $0.14 | $1.47 | 1.1.7 |
-| 7.62x54mmR (`tacz:762x54`) | Standard | 7 | 18 | 24 / 29 / 36 | $1.78 | $1.43 | $0.22 | $2.32 | 1.1.4 |
-| 7.92x57mm Mauser (`tacz:792x57`) | Standard | 7 | 18 | 24 / 29 / 36 | $1.75 | $1.43 | $0.22 | $2.27 | 1.1.8 |
-| 5.7x28mm (`tacz:57x28`) | Military-Grade | 6 | 15 | 20 / 24 / 30 | $1.31 | $1.08 | $0.14 | $1.71 | 1.1.4 |
-| 4.6x30mm (`tacz:46x30`) | Military-Grade | 9 | 23 | 30 / 37 / 46 | $0.92 | $0.72 | $0.09 | $1.19 | 1.1.4 |
-| .357 Magnum (`tacz:357mag`) | Military-Grade | 4 | 10 | 13 / 16 / 20 | $2.06 | $1.75 | $0.24 | $2.68 | 1.1.4 |
-| .500 S&W Magnum (`tacz:500mag`) | Military-Grade | 2 | 5 | 7 / 8 / 10 | $5.31 | $3.50 | $0.48 | $6.91 | 1.1.8 |
-| 5.8x42mm (`tacz:58x42`) | Military-Grade | 8 | 20 | 26 / 32 / 40 | $1.43 | $1.06 | $0.16 | $1.85 | 1.1.4 |
-| .308 Winchester (`tacz:308`) | Military-Grade | 6 | 15 | 20 / 24 / 30 | $2.20 | $1.67 | $0.26 | $2.86 | 1.1.4 |
-| .30-06 Springfield (`tacz:30_06`) | Military-Grade | 5 | 13 | 17 / 21 / 26 | $2.62 | $2.00 | $0.30 | $3.41 | 1.1.4 |
-| .300 Blackout (`tacz:300blk`) | Elite | 8 | 20 | 26 / 32 / 40 | $1.27 | $1.06 | $0.16 | $1.65 | 1.2.0 |
-| .338 Lapua (`tacz:338`) | Elite | 4 | 10 | 13 / 16 / 20 | $6.39 | $4.12 | $0.72 | $8.31 | 1.1.4 |
-| .50 BMG (`tacz:50bmg`) | Elite | 2 | 5 | 7 / 8 / 10 | $18.71 | $8.25 | $1.43 | $24.32 | 1.1.4 |
-| 7.62x25mm Tokarev (`tacz:762x25`) | Scrap | 10 | 25 | 33 / 40 / 50 | $0.84 | $0.65 | $0.09 | $1.10 | 1.2.0 |
-| 6.8x51mm Fury (`tacz:68x51fury`) | Elite | 8 | 20 | 26 / 32 / 40 | $1.62 | $1.25 | $0.20 | $2.11 | 1.2.0 |
-| RPG-7 Rocket (`tacz:rpg_rocket`) | Elite | - | 2 | 4 / 4 / 4 | $52.00 | $42.17 | $21.08 | $67.60 | 1.1.4 |
-| 40mm Grenade (`tacz:40mm`) | Elite | - | 6 | 6 / 6 / 6 | $13.50 | $6.89 | $5.51 | $17.55 | 1.1.4 |
+| 9mm (`tacz:9mm`) | Scrap | 11 | 28 | 37 / 45 / 56 | $0.76 | $0.59 | $0.08 | $0.84 | 1.1.4 |
+| .45 ACP (`tacz:45acp`) | Scrap | 7 | 18 | 24 / 29 / 36 | $1.27 | $0.93 | $0.12 | $1.39 | 1.1.4 |
+| 12 Gauge (`tacz:12g`) | Scrap | 4 | 10 | 13 / 16 / 20 | $4.53 | $2.12 | $0.32 | $4.99 | 1.1.4 |
+| .22 WMR (`tacz:22wmr`) | Scrap | 21 | 53 | 64 / 64 / 64 | $0.38 | $0.31 | $0.07 | $0.42 | 1.1.8 |
+| .45-70 Govt (`tacz:45_70`) | Scrap | 4 | 10 | 13 / 16 / 20 | $3.56 | $2.50 | $0.39 | $3.91 | 1.1.5 |
+| .50 AE (`tacz:50ae`) | Standard | 3 | 8 | 11 / 13 / 16 | $3.56 | $2.33 | $0.30 | $3.91 | 1.1.4 |
+| 7.62x39mm (`tacz:762x39`) | Standard | 7 | 18 | 24 / 29 / 36 | $1.63 | $1.21 | $0.18 | $1.79 | 1.1.4 |
+| 5.56x45mm (`tacz:556x45`) | Standard | 8 | 20 | 26 / 32 / 40 | $1.27 | $1.06 | $0.16 | $1.39 | 1.1.4 |
+| 5.45x39mm (`tacz:545x39`) | Standard | 9 | 23 | 30 / 37 / 46 | $1.13 | $0.94 | $0.14 | $1.25 | 1.1.7 |
+| 7.62x54mmR (`tacz:762x54`) | Standard | 7 | 18 | 24 / 29 / 36 | $1.78 | $1.43 | $0.22 | $1.96 | 1.1.4 |
+| 7.92x57mm Mauser (`tacz:792x57`) | Standard | 7 | 18 | 24 / 29 / 36 | $1.75 | $1.43 | $0.22 | $1.93 | 1.1.8 |
+| 5.7x28mm (`tacz:57x28`) | Military-Grade | 6 | 15 | 20 / 24 / 30 | $1.31 | $1.08 | $0.14 | $1.44 | 1.1.4 |
+| 4.6x30mm (`tacz:46x30`) | Military-Grade | 9 | 23 | 30 / 37 / 46 | $0.92 | $0.72 | $0.09 | $1.01 | 1.1.4 |
+| .357 Magnum (`tacz:357mag`) | Military-Grade | 4 | 10 | 13 / 16 / 20 | $2.06 | $1.75 | $0.24 | $2.27 | 1.1.4 |
+| .500 S&W Magnum (`tacz:500mag`) | Military-Grade | 2 | 5 | 7 / 8 / 10 | $5.31 | $3.50 | $0.48 | $5.84 | 1.1.8 |
+| 5.8x42mm (`tacz:58x42`) | Military-Grade | 8 | 20 | 26 / 32 / 40 | $1.43 | $1.06 | $0.16 | $1.57 | 1.1.4 |
+| .308 Winchester (`tacz:308`) | Military-Grade | 6 | 15 | 20 / 24 / 30 | $2.20 | $1.67 | $0.26 | $2.42 | 1.1.4 |
+| .30-06 Springfield (`tacz:30_06`) | Military-Grade | 5 | 13 | 17 / 21 / 26 | $2.62 | $2.00 | $0.30 | $2.89 | 1.1.4 |
+| .300 Blackout (`tacz:300blk`) | Elite | 8 | 20 | 26 / 32 / 40 | $1.27 | $1.06 | $0.16 | $1.39 | 1.2.0 |
+| .338 Lapua (`tacz:338`) | Elite | 4 | 10 | 13 / 16 / 20 | $6.39 | $4.12 | $0.72 | $7.03 | 1.1.4 |
+| .50 BMG (`tacz:50bmg`) | Elite | 2 | 5 | 7 / 8 / 10 | $18.71 | $8.25 | $1.43 | $20.58 | 1.1.4 |
+| 7.62x25mm Tokarev (`tacz:762x25`) | Scrap | 10 | 25 | 33 / 40 / 50 | $0.84 | $0.65 | $0.09 | $0.93 | 1.2.0 |
+| 6.8x51mm Fury (`tacz:68x51fury`) | Elite | 8 | 20 | 26 / 32 / 40 | $1.62 | $1.25 | $0.20 | $1.79 | 1.2.0 |
+| RPG-7 Rocket (`tacz:rpg_rocket`) | Elite | - | 2 | 4 / 4 / 4 | $52.00 | $42.17 | $21.08 | $57.20 | 1.1.4 |
+| 40mm Grenade (`tacz:40mm`) | Elite | - | 6 | 6 / 6 / 6 | $13.50 | $6.89 | $5.51 | $14.85 | 1.1.4 |
 
 ## Attachments (Arms Fabricator)
 

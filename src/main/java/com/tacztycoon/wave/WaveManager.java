@@ -1,0 +1,523 @@
+package com.tacztycoon.wave;
+
+import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.config.TycoonConfig;
+import com.tacztycoon.economy.EconomyService;
+import com.tacztycoon.economy.Money;
+import com.tacztycoon.entity.enemy.EnemyKind;
+import com.tacztycoon.entity.enemy.TycoonEnemy;
+import com.tacztycoon.registry.ModEntities;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Zombie waves: a horde of armed undead in rising waves around a group of players, with a boss bar, a Warlord at the
+ * end and cash plus loot for every player who sees it through. Started by a War Horn, by command, or on its own every
+ * few nights (horde nights).
+ */
+@Mod.EventBusSubscriber(modid = TaczTycoon.MODID)
+public final class WaveManager {
+    private static final Map<UUID, Wave> WAVES = new LinkedHashMap<>();
+    public static final ResourceLocation REWARD_LOOT = TaczTycoon.id("gameplay/horde_reward");
+
+    private WaveManager() {
+    }
+
+    public static Collection<Wave> active() {
+        return WAVES.values();
+    }
+
+    @Nullable
+    public static Wave waveOf(ServerPlayer player) {
+        for (Wave w : WAVES.values()) {
+            if (w.players.contains(player.getUUID())) {
+                return w;
+            }
+        }
+        return null;
+    }
+
+    /** Starts waves around a player (and everyone within 48 blocks who isn't in a wave already). */
+    @Nullable
+    public static Wave start(ServerPlayer leader, int waves, boolean hordeNight) {
+        if (waveOf(leader) != null) {
+            return null;
+        }
+        Wave w = new Wave(UUID.randomUUID(), leader.serverLevel(), leader.blockPosition(), Math.max(1, waves), hordeNight);
+        for (ServerPlayer p : leader.serverLevel().players()) {
+            if (p == leader || (p.distanceToSqr(leader) < 48 * 48 && waveOf(p) == null && fighting(p))) {
+                w.join(p);
+            }
+        }
+        WAVES.put(w.id, w);
+        w.begin();
+        return w;
+    }
+
+    /** Spawns one wave's worth of enemies at a spot, for testing (no players needed). */
+    public static int test(ServerLevel level, BlockPos pos, int wave) {
+        Wave w = new Wave(UUID.randomUUID(), level, pos, wave, false);
+        w.wave = wave;
+        List<EnemyKind> plan = Wave.plan(wave, 1, level.getRandom());
+        int n = 0;
+        for (EnemyKind k : plan) {
+            if (w.spawnOne(k, pos) != null) {
+                n++;
+            }
+        }
+        TaczTycoon.LOGGER.info("TaCZ Tycoon wave test: spawned {} of {} enemies for wave {} ({})", n, plan.size(), wave, plan);
+        return n;
+    }
+
+    public static boolean stop(ServerPlayer player) {
+        Wave w = waveOf(player);
+        if (w == null) {
+            return false;
+        }
+        w.end(false, Component.translatable("message.tacztycoon.wave_stopped"));
+        return true;
+    }
+
+    public static int stopAll() {
+        int n = WAVES.size();
+        for (Wave w : new ArrayList<>(WAVES.values())) {
+            w.end(false, Component.translatable("message.tacztycoon.wave_stopped"));
+        }
+        return n;
+    }
+
+    /** A mob summoned into an existing wave (the Warlord's reinforcements). */
+    public static void adopt(TycoonEnemy mob) {
+        Wave w = mob.wave() == null ? null : WAVES.get(mob.wave());
+        if (w != null) {
+            w.alive.add(mob.getUUID());
+            w.total++;
+        }
+    }
+
+    static boolean fighting(ServerPlayer p) {
+        GameType mode = p.gameMode.getGameModeForPlayer();
+        return mode == GameType.SURVIVAL || mode == GameType.ADVENTURE;
+    }
+
+    // ------------------------------------------------------------------------------------------------ events
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        MinecraftServer server = event.getServer();
+        for (Wave w : new ArrayList<>(WAVES.values())) {
+            w.tick();
+            if (w.finished) {
+                WAVES.remove(w.id);
+            }
+        }
+        hordeNights(server);
+    }
+
+    private static void hordeNights(MinecraftServer server) {
+        int every = TycoonConfig.COMMON.hordeNightInterval.get();
+        ServerLevel level = server.overworld();
+        if (every <= 0 || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT)) {
+            return;
+        }
+        long time = level.getDayTime();
+        long day = time / 24000L;
+        long tod = time % 24000L;
+        if (day < 1 || (day + 1) % every != 0) {
+            return;
+        }
+        if (tod == 1000L) {
+            for (ServerPlayer p : level.players()) {
+                p.sendSystemMessage(Component.translatable("message.tacztycoon.horde_warning").withStyle(ChatFormatting.RED));
+            }
+        } else if (tod == 13000L) {
+            for (ServerPlayer p : level.players()) {
+                if (fighting(p) && waveOf(p) == null) {
+                    start(p, TycoonConfig.COMMON.hordeWaves.get(), true);
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof TycoonEnemy mob && mob.wave() != null) {
+            Wave w = WAVES.get(mob.wave());
+            if (w != null && w.alive.remove(mob.getUUID())) {
+                w.killed++;
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStopping(ServerStoppingEvent event) {
+        for (Wave w : WAVES.values()) {
+            w.bar.removeAllPlayers();
+        }
+        WAVES.clear();
+    }
+
+    // ------------------------------------------------------------------------------------------------ a wave
+    public static final class Wave {
+        final UUID id;
+        final ServerLevel level;
+        final BlockPos center;
+        final int maxWaves;
+        final boolean hordeNight;
+        final Set<UUID> players = new HashSet<>();
+        final Set<UUID> alive = new HashSet<>();
+        final ServerBossEvent bar;
+        int wave;
+        int total;
+        int killed;
+        final List<EnemyKind> queue = new ArrayList<>();
+        int spawnDelay;
+        int breakTicks;
+        int lonelyTicks;
+        int checkTicks;
+        boolean finished;
+
+        Wave(UUID id, ServerLevel level, BlockPos center, int maxWaves, boolean hordeNight) {
+            this.id = id;
+            this.level = level;
+            this.center = center;
+            this.maxWaves = maxWaves;
+            this.hordeNight = hordeNight;
+            this.bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
+        }
+
+        public int wave() {
+            return wave;
+        }
+
+        public int maxWaves() {
+            return maxWaves;
+        }
+
+        public int remaining() {
+            return alive.size() + queue.size();
+        }
+
+        void join(ServerPlayer p) {
+            players.add(p.getUUID());
+            bar.addPlayer(p);
+        }
+
+        List<ServerPlayer> online() {
+            List<ServerPlayer> out = new ArrayList<>();
+            for (UUID u : players) {
+                ServerPlayer p = level.getServer().getPlayerList().getPlayer(u);
+                if (p != null) {
+                    out.add(p);
+                }
+            }
+            return out;
+        }
+
+        void begin() {
+            say(Component.translatable(hordeNight ? "message.tacztycoon.horde_night" : "message.tacztycoon.wave_begin", maxWaves)
+                    .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            next();
+        }
+
+        void next() {
+            wave++;
+            queue.clear();
+            queue.addAll(plan(wave, Math.max(1, players.size()), level.getRandom()));
+            if (wave == maxWaves && maxWaves >= 3) {
+                queue.add(EnemyKind.WARLORD);
+            }
+            total = queue.size();
+            killed = 0;
+            spawnDelay = 20;
+            level.playSeededSound(null, center.getX(), center.getY(), center.getZ(), SoundEvents.RAID_HORN, SoundSource.HOSTILE,
+                    64.0F, 1.0F, level.getRandom().nextLong());
+            for (ServerPlayer p : online()) {
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(
+                        Component.translatable("message.tacztycoon.wave_title", wave, maxWaves).withStyle(ChatFormatting.DARK_RED)));
+            }
+            updateBar();
+        }
+
+        /** What a wave is made of: more and tougher enemies as it goes on, and with more players. */
+        static List<EnemyKind> plan(int wave, int players, RandomSource random) {
+            double size = TycoonConfig.COMMON.waveSizeMultiplier.get() * (1.0D + 0.5D * (players - 1));
+            int count = (int) Math.round((4 + wave * 2.5D) * size);
+            List<EnemyKind> out = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                float r = random.nextFloat();
+                EnemyKind k;
+                if (wave >= 3 && r < 0.06F * (wave - 2)) {
+                    k = EnemyKind.JUGGERNAUT;
+                } else if (wave >= 4 && r < 0.06F * (wave - 2) + 0.12F) {
+                    k = random.nextBoolean() ? EnemyKind.BLAZE_TROOPER : EnemyKind.FROST_RAIDER;
+                } else if (wave >= 2 && r < 0.65F) {
+                    k = random.nextFloat() < 0.25F * wave ? EnemyKind.SOLDIER : EnemyKind.GUNNER;
+                } else {
+                    k = EnemyKind.GUNNER;
+                }
+                out.add(k);
+            }
+            return out;
+        }
+
+        void tick() {
+            List<ServerPlayer> online = online();
+            // everyone gone, dead for long, or far away: the horde wins
+            boolean anyone = false;
+            for (ServerPlayer p : online) {
+                if (p.isAlive() && p.level() == level && p.blockPosition().distSqr(center) < 160 * 160) {
+                    anyone = true;
+                }
+            }
+            lonelyTicks = anyone ? 0 : lonelyTicks + 1;
+            if (lonelyTicks > 20 * 30) {
+                end(false, Component.translatable("message.tacztycoon.wave_failed", wave, maxWaves));
+                return;
+            }
+            // mobs that were unloaded or removed some other way stop counting after a while
+            if (++checkTicks >= 100) {
+                checkTicks = 0;
+                alive.removeIf(u -> {
+                    Entity e = level.getEntity(u);
+                    return e == null || !e.isAlive();
+                });
+                retarget(online);
+            }
+            if (breakTicks > 0) {
+                if (--breakTicks == 0) {
+                    next();
+                }
+                return;
+            }
+            if (!queue.isEmpty() && --spawnDelay <= 0) {
+                spawnDelay = 12 + level.getRandom().nextInt(10);
+                ServerPlayer near = online.isEmpty() ? null : online.get(level.getRandom().nextInt(online.size()));
+                BlockPos around = near != null && near.level() == level ? near.blockPosition() : center;
+                for (int i = 0; i < 2 && !queue.isEmpty(); i++) {
+                    EnemyKind k = queue.get(0);
+                    if (spawnOne(k, around) != null) {
+                        queue.remove(0);
+                    } else if (level.getRandom().nextInt(8) == 0) {
+                        queue.remove(0); // nowhere to stand: drop it rather than stall the wave
+                        total--;
+                    }
+                }
+            }
+            updateBar();
+            if (queue.isEmpty() && alive.isEmpty()) {
+                cleared(online);
+            }
+        }
+
+        void retarget(List<ServerPlayer> online) {
+            for (UUID u : alive) {
+                if (level.getEntity(u) instanceof TycoonEnemy mob && (mob.getTarget() == null || !mob.getTarget().isAlive())) {
+                    ServerPlayer best = null;
+                    for (ServerPlayer p : online) {
+                        if (p.isAlive() && p.level() == level && fighting(p)
+                                && (best == null || p.distanceToSqr(mob) < best.distanceToSqr(mob))) {
+                            best = p;
+                        }
+                    }
+                    if (best != null && best.distanceToSqr(mob) < 64 * 64) {
+                        mob.setTarget(best);
+                    } else if (best != null) {
+                        mob.getNavigation().moveTo(best, 1.0D);
+                    }
+                }
+            }
+        }
+
+        void cleared(List<ServerPlayer> online) {
+            double perWave = TycoonConfig.COMMON.waveRewardCash.get();
+            long cents = Money.toCents(perWave * wave);
+            for (ServerPlayer p : online) {
+                long paid = EconomyService.payForGoods(p.server, p.getUUID(), cents, 1.0D);
+                p.sendSystemMessage(Component.translatable("message.tacztycoon.wave_cleared", wave, maxWaves, Money.format(paid))
+                        .withStyle(ChatFormatting.GOLD));
+                EconomyService.sync(p);
+            }
+            if (wave >= maxWaves) {
+                for (ServerPlayer p : online) {
+                    reward(p);
+                }
+                end(true, Component.translatable("message.tacztycoon.wave_victory", maxWaves));
+                return;
+            }
+            breakTicks = 20 * 12;
+            bar.setName(Component.translatable("message.tacztycoon.wave_break", wave + 1, maxWaves));
+            bar.setProgress(0.0F);
+        }
+
+        void reward(ServerPlayer p) {
+            LootTable table = level.getServer().getLootData().getLootTable(REWARD_LOOT);
+            LootParams params = new LootParams.Builder(level)
+                    .withParameter(LootContextParams.ORIGIN, p.position())
+                    .withParameter(LootContextParams.THIS_ENTITY, p)
+                    .withLuck(p.getLuck() + maxWaves)
+                    .create(LootContextParamSets.GIFT);
+            for (int roll = 0; roll < Math.max(1, maxWaves / 2); roll++) {
+                for (ItemStack stack : table.getRandomItems(params)) {
+                    if (!p.getInventory().add(stack)) {
+                        p.drop(stack, false);
+                    }
+                }
+            }
+            level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.8, 0.5, 0.3);
+            level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 1.0F);
+        }
+
+        void end(boolean won, Component message) {
+            say(message.copy().withStyle(won ? ChatFormatting.GOLD : ChatFormatting.RED));
+            if (!won) {
+                // the leftover horde crumbles to dust instead of roaming the world forever
+                for (UUID u : alive) {
+                    Entity e = level.getEntity(u);
+                    if (e != null) {
+                        level.sendParticles(ParticleTypes.LARGE_SMOKE, e.getX(), e.getY() + 1, e.getZ(), 10, 0.3, 0.5, 0.3, 0.02);
+                        e.discard();
+                    }
+                }
+            }
+            bar.removeAllPlayers();
+            finished = true;
+            WAVES.remove(id);
+        }
+
+        void say(Component c) {
+            for (ServerPlayer p : online()) {
+                p.sendSystemMessage(c);
+            }
+        }
+
+        void updateBar() {
+            if (breakTicks > 0) {
+                return;
+            }
+            int left = remaining();
+            bar.setName(Component.translatable("message.tacztycoon.wave_bar", wave, maxWaves, left));
+            bar.setProgress(total <= 0 ? 0.0F : Math.max(0.0F, Math.min(1.0F, left / (float) total)));
+        }
+
+        @Nullable
+        TycoonEnemy spawnOne(EnemyKind kind, BlockPos around) {
+            BlockPos pos = findSpot(level, around, level.getRandom(), kind == EnemyKind.WARLORD ? 14 : 16, 30);
+            if (pos == null) {
+                return null;
+            }
+            EntityType<? extends TycoonEnemy> type = ModEntities.enemy(kind);
+            TycoonEnemy mob = type.create(level);
+            if (mob == null) {
+                return null;
+            }
+            mob.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, level.getRandom().nextFloat() * 360.0F, 0.0F);
+            if (!level.noCollision(mob)) {
+                return null;
+            }
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
+            mob.setWave(id);
+            mob.setPersistenceRequired();
+            // later waves hit harder
+            double boost = 0.12D * Math.max(0, wave - 1) + 0.25D * Math.max(0, players.size() - 1);
+            if (boost > 0 && mob.getAttribute(Attributes.MAX_HEALTH) != null) {
+                mob.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(UUID.fromString(
+                        "8d3b8c2e-6f0b-4a8e-9a55-3c1f7b0e2a11"), "Horde wave", boost, AttributeModifier.Operation.MULTIPLY_BASE));
+                mob.setHealth(mob.getMaxHealth());
+            }
+            ServerPlayer target = null;
+            for (ServerPlayer p : online()) {
+                if (p.isAlive() && p.level() == level && fighting(p) && (target == null || p.distanceToSqr(mob) < target.distanceToSqr(mob))) {
+                    target = p;
+                }
+            }
+            if (target != null) {
+                mob.setTarget(target);
+            }
+            if (!level.tryAddFreshEntityWithPassengers(mob)) {
+                return null;
+            }
+            alive.add(mob.getUUID());
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, mob.getX(), mob.getY() + 1, mob.getZ(), 16, 0.3, 0.6, 0.3, 0.02);
+            if (kind.isBoss()) {
+                level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2.0F, 0.8F);
+                say(Component.translatable("message.tacztycoon.warlord_arrives").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+            }
+            return mob;
+        }
+    }
+
+    /** Somewhere to stand 16-30 blocks away: on the surface if the player is up there, else in the same cave layer. */
+    @Nullable
+    static BlockPos findSpot(ServerLevel level, BlockPos around, RandomSource random, int rMin, int rMax) {
+        for (int attempt = 0; attempt < 24; attempt++) {
+            double a = random.nextDouble() * Math.PI * 2;
+            double r = rMin + random.nextDouble() * (rMax - rMin);
+            int x = around.getX() + (int) Math.round(Math.cos(a) * r);
+            int z = around.getZ() + (int) Math.round(Math.sin(a) * r);
+            if (!level.hasChunkAt(new BlockPos(x, around.getY(), z))) {
+                continue;
+            }
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (Math.abs(top - around.getY()) <= 10 && standable(level, new BlockPos(x, top, z))) {
+                return new BlockPos(x, top, z);
+            }
+            for (int dy = 6; dy >= -8; dy--) {
+                BlockPos p = new BlockPos(x, around.getY() + dy, z);
+                if (standable(level, p)) {
+                    return p;
+                }
+            }
+        }
+        return null;
+    }
+
+    static boolean standable(Level level, BlockPos feet) {
+        return level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), net.minecraft.core.Direction.UP)
+                && level.getBlockState(feet).getCollisionShape(level, feet).isEmpty()
+                && level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty()
+                && level.getFluidState(feet).isEmpty()
+                && !level.getBlockState(feet.below()).is(net.minecraft.world.level.block.Blocks.BEDROCK);
+    }
+}

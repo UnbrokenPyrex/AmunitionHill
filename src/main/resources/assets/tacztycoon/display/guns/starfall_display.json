@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/scar_h_geo",
+  "model": "tacztycoon:gun/starfall_geo",
   "texture": "tacztycoon:gun/uv/starfall",
   "lod": {
-    "model": "tacz:gun/lod/scar_h",
-    "texture": "tacztycoon:gun/lod/starfall"
+    "model": "tacztycoon:gun/starfall_geo",
+    "texture": "tacztycoon:gun/uv/starfall"
   },
   "hud": "tacztycoon:gun/hud/starfall",
   "slot": "tacztycoon:gun/slot/starfall",

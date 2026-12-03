@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/rpk_geo",
+  "model": "tacztycoon:gun/warden_geo",
   "texture": "tacztycoon:gun/uv/warden",
   "lod": {
-    "model": "tacz:gun/lod/rpk",
-    "texture": "tacztycoon:gun/lod/warden"
+    "model": "tacztycoon:gun/warden_geo",
+    "texture": "tacztycoon:gun/uv/warden"
   },
   "hud": "tacztycoon:gun/hud/warden",
   "slot": "tacztycoon:gun/slot/warden",

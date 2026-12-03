@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/scar_h_geo",
+  "model": "tacztycoon:gun/avalanche_geo",
   "texture": "tacztycoon:gun/uv/avalanche",
   "lod": {
-    "model": "tacz:gun/lod/scar_h",
-    "texture": "tacztycoon:gun/lod/avalanche"
+    "model": "tacztycoon:gun/avalanche_geo",
+    "texture": "tacztycoon:gun/uv/avalanche"
   },
   "hud": "tacztycoon:gun/hud/avalanche",
   "slot": "tacztycoon:gun/slot/avalanche",

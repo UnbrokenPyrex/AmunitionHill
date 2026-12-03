@@ -52,6 +52,10 @@ public final class ClientModEvents {
                 ctx -> new TycoonNpcRenderer<ArmsDealerEntity>(ctx, TaczTycoon.id("textures/entity/arms_dealer.png")));
         event.registerEntityRenderer(ModEntities.SHOPKEEPER.get(),
                 ctx -> new TycoonNpcRenderer<ShopkeeperEntity>(ctx, TaczTycoon.id("textures/entity/shopkeeper.png")));
+        for (com.tacztycoon.entity.enemy.EnemyKind kind : com.tacztycoon.entity.enemy.EnemyKind.values()) {
+            event.<net.minecraft.world.entity.monster.Zombie>registerEntityRenderer(ModEntities.enemy(kind),
+                    ctx -> new com.tacztycoon.client.render.EnemyRenderer(ctx, kind));
+        }
     }
 
     @SubscribeEvent

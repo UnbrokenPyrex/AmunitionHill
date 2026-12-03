@@ -1,5 +1,5 @@
 {
-  "model": "tacz:gun/m320_geo",
+  "model": "tacztycoon:gun/magma_mortar_geo",
   "texture": "tacztycoon:gun/uv/magma_mortar",
   "hud": "tacztycoon:gun/hud/magma_mortar",
   "slot": "tacztycoon:gun/slot/magma_mortar",
@@ -7,8 +7,8 @@
   "use_default_animation": "rifle",
   "player_animator_3rd": "tacz:rifle_default.player_animation",
   "lod": {
-    "model": "tacz:gun/lod/m320",
-    "texture": "tacztycoon:gun/lod/magma_mortar"
+    "model": "tacztycoon:gun/magma_mortar_geo",
+    "texture": "tacztycoon:gun/uv/magma_mortar"
   },
   "transform": {
     "scale": {

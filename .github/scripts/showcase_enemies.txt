@@ -1,0 +1,8 @@
+forceload add 176 176 240 256
+kill @e[type=item]
+summon tacztycoon:gunner_zombie 200.5 -60 200.5 {NoAI:1b,Rotation:[0f,0f],Tags:["lineup"]}
+summon tacztycoon:soldier_zombie 203.0 -60 200.5 {NoAI:1b,Rotation:[0f,0f],Tags:["lineup"]}
+summon tacztycoon:juggernaut 205.6 -60 200.5 {NoAI:1b,Rotation:[0f,0f],Tags:["lineup"]}
+summon tacztycoon:warlord 208.4 -60 200.5 {NoAI:1b,Rotation:[0f,0f],Tags:["lineup"]}
+summon tacztycoon:blaze_trooper 211.0 -60 200.5 {NoAI:1b,Rotation:[0f,0f],Tags:["lineup"]}
+summon tacztycoon:frost_raider 213.5 -60 200.5 {NoAI:1b,Rotation:[0f,0f],Tags:["lineup"]}

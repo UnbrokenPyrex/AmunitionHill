@@ -20,7 +20,7 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 
 ## Install
 
-1. Download `tacztycoon-4.1.0.jar` (see *Download* below).
+1. Download `tacztycoon-5.0.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -52,7 +52,7 @@ Every gun has **one blueprint**, and the parts you build it from decide how good
 
 * **Build:** in the **Arms Fabricator**, put the blueprint (never used up) next to **any** receiver, barrel, trigger group and, if the gun has one, stock. Mix and match: Scrap, Standard, Military-Grade, Elite, Tinkers' metal or Chlorophyte parts. Long guns take two matching barrels.
 * **Quality:** the gun's quality comes from its parts (receiver and barrel count most). Scrap x0.90 damage, Standard x1.00, Military-Grade x1.10, Elite x1.20.
-* **Value:** the Arms Dealer pays for what went into it: 1.8x the parts' value + $50 + a bit for the gun model. An AK built from elite parts sells for far more than one built from scrap.
+* **Value:** the Arms Dealer pays for what went into it: 1.5x the parts' value + $30 + a bit for the gun model. An AK built from elite parts sells for far more than one built from scrap.
 * **Traits:** every Tinkers' metal or Chlorophyte barrel, receiver or trigger adds its metal's trait to the gun.
 * **Upgrade later at the Gunsmith Bench:** put the gun and a new part in, take the upgraded gun out, and the old part comes back to you. The bench shows the gun lying on it, plus its parts, quality, value and traits.
 * The gun's tooltip lists its quality, parts and traits.
@@ -118,6 +118,14 @@ Find one with `/locate structure tacztycoon:gun_shop` (and so on).
 
 ![Every structure, placed side by side by the CI test](https://raw.githubusercontent.com/UnbrokenPyrex/AmunitionHill/screens/21_structure_300.png)
 
+## Armed undead and horde nights
+
+The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers** and **Frost Raiders** carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
+
+**Horde nights:** every 7th night, at dusk, five waves come for every player in the Overworld, each bigger than the last, ending with a **Warlord** boss (320 health, a minigun or a Legendary, and reinforcements). Clearing waves pays everyone in the fight, and surviving the whole horde rolls the reward table (blueprints up to Legendary, ammo, grenades, cash). Want one now? Blow a **War Horn** ($600 at the Shopkeeper).
+
+Enemy bullets do 40% of player damage by default (`gunDamage`); natural spawns, horde frequency, wave count and size are all in the config. Full table in [GUIDE.md](GUIDE.md#armed-undead-and-horde-nights).
+
 ## Tycoon machines
 
 Every machine is a proper 3D model in TaCZ's pixel style, and their parts move while they work: the **Rifling Lathe**'s chuck spins the barrel blank, the **Arms Fabricator** (a CNC mill) slides its head and spins its cutter, the **Cartridge Loader**'s press ram stamps and its shell plate indexes round, the **Arms Foundry**'s fire and crucible glow, and the **Combustion Generator**'s flywheel turns. Screens and warning lamps light up when a machine is running.
@@ -176,7 +184,7 @@ Turn this off with `removeGunSmithTableRecipes = false` (and `lockGunSmithTables
 
 ## Tycoon Arms
 
-Twelve **original** factory-line guns, each a tuned and recoloured take on a TaCZ gun. They work on every TaCZ version from 1.1.4. Build them in the Arms Fabricator with their blueprint, any parts and a signature item, or on Mechanical Crafters (a crafting table for Scrap ones). Blueprints are in the Shopkeeper's *Blueprints* tab.
+Twelve **original** factory-line guns, each with its own 3D model and texture in TaCZ's style and tuned stats (they keep the base gun's sounds and animations). They work on every TaCZ version from 1.1.4. Build them in the Arms Fabricator with their blueprint, any parts and a signature item, or on Mechanical Crafters (a crafting table for Scrap ones). Blueprints are in the Shopkeeper's *Blueprints* tab.
 
 | Gun | Tier | Built on | Signature | Perks |
 |---|---|---|---|---|
@@ -195,7 +203,7 @@ Twelve **original** factory-line guns, each a tuned and recoloured take on a TaC
 
 ## Legendary guns
 
-Eight **original** legendary weapons, each built on a TaCZ gun with its own recoloured skin, lore and much stronger stats. They work on every TaCZ version from 1.1.4.
+Eight **original** legendary weapons, each with its own 3D model and glowing details, lore and much stronger stats (sounds and animations come from the TaCZ gun they are built on). They work on every TaCZ version from 1.1.4.
 
 | Legendary | Based on | Perks |
 |---|---|---|
@@ -318,13 +326,17 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 | `/tycoon top` | Lifetime-earnings leaderboard |
 | `/tycoon admin give\|take\|set\|setlifetime <player> <amount>` | Admin money tools (op) |
 | `/tycoon admin reset <player>` | Reset an account (op) |
+| `/tycoon wave start [player] [waves]` | Call a horde of armed undead on a player (op) |
+| `/tycoon wave stop` / `status` | End every horde / list them (op) |
 
 ## Config
 
 `config/tacztycoon-common.toml` (server side):
 `startingBalance`, `sellMultiplier`, `rankBonusPerRank`, `shippingCrateRate`, `rankThresholdMultiplier`,
 `removeGunSmithTableRecipes`, `convertOtherTableRecipes`, `lockGunSmithTables`, `creativeBypassLock`, `lockedBlocks`,
-`bountyPerKill`, `grenadesBreakBlocks`, `incendiaryPlacesFire`, `onlyOwnerCanPackUp`.
+`bountyPerKill`, `grenadesBreakBlocks`, `incendiaryPlacesFire`, `onlyOwnerCanPackUp`,
+`enemies.naturalSpawns`, `enemies.gunDamage`, `enemies.gunDropChance`, `enemies.bountyMultiplier`, `enemies.hordeNightInterval`,
+`enemies.hordeWaves`, `enemies.waveSizeMultiplier`, `enemies.waveRewardCash`.
 
 `config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`.
 
@@ -352,7 +364,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-4.1.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-5.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Building from source
@@ -378,4 +390,4 @@ All recipes, prices, shop stock, item textures and `GUIDE.md` are generated by `
 ## License & credits
 
 TaCZ Tycoon is licensed under **GPL-3.0-or-later** (see `LICENSE`).
-The legendary and Tycoon Arms guns reuse models, animations and sounds from **Timeless and Classics Zero** by reference. Their stats and recoloured textures are derived from TaCZ's GPL-3.0 default gun pack (source files are in `tools/data/tacz_base/`).
+The legendary, Tycoon Arms and Elemental Arms guns have original models and textures generated by `tools/gunforge` (TaCZ's own gun art is CC BY-NC-ND, so none of it is copied). They reuse TaCZ's animations and sounds by reference, and their models follow the bone layout of the TaCZ gun they are built on so those animations, hands and sights line up. Their stats derive from TaCZ's GPL-3.0 default gun pack (source files are in `tools/data/tacz_base/`).
