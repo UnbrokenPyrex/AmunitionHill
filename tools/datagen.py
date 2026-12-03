@@ -804,7 +804,9 @@ for gid, tier, pattern in GUNS:
             result(m('blueprint'), 1, blueprint_nbt(f'tacz:{gid}', TIER_NUM[tier])), 400, 40, extra_conditions=vc or None)
     mult, flat = GUN_MARKUP[tier]
     t_cost = table_cost(REF['gun_recipes'][gid]) if gid in REF['gun_recipes'] else 0
-    price = round(max(cost * mult + flat, t_cost * 1.25) / 5) * 5
+    # tier ladder first; guns TaCZ itself makes expensive get up to a 40% premium
+    premium = min(1.4, max(1.0, (t_cost / cost) ** 0.35)) if t_cost else 1.0
+    price = round((cost * mult + flat) * premium / 5) * 5
     GUN_PRICE[gid] = price
     GUN_COST[gid] = cost
     BLUEPRINTS.append((f'tacz:{gid}', TIER_NUM[tier], tier, GUN_MIN.get(gid)))

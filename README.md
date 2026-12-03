@@ -31,11 +31,11 @@ sell them to an **Arms Dealer** NPC, climb five business ranks, and spend your m
 
 | Tier | Machines | Key material | Example guns | Sells for |
 |---|---|---|---|---|
-| Scrap | Crafting table + press | Iron sheets | Glock 17, UZI, TEC-9, M1897 | ~$130–$230 |
-| Standard | Create lines or Tycoon machines | Gun Steel | AKM, M16A1, MP5, SVD, Kar98k | ~$280–$560 |
-| Military-Grade | + precision mechanisms | Tactical Polymer | M4A1, HK-416, AK-12, P90, RPG-7 | ~$950–$1,500 |
-| Elite | Superheated mixer, Mekanism or the Foundry | Tactical Alloy | SCAR-H, M249, AWM, M107, Minigun | ~$3,000–$4,500 |
-| **Legendary** | Arms Fabricator + Legendary Core | Everything | Sunforge, Tempest, Thunderclap... | ~$18,000–$22,000 |
+| Scrap | Crafting table + press | Iron sheets | Glock 17, UZI, TEC-9, M1897 | $145–$275 |
+| Standard | Create lines or Tycoon machines | Gun Steel | AKM, M16A1, MP5, SVD, Kar98k | $300–$650 |
+| Military-Grade | + precision mechanisms | Tactical Polymer | M4A1, HK-416, AK-12, P90, RPG-7 | $1,015–$1,875 |
+| Elite | Superheated mixer, Mekanism or the Foundry | Tactical Alloy | SCAR-H, M249, AWM, M107, Minigun | $3,200–$6,330 |
+| **Legendary** | Arms Fabricator + Legendary Core | Everything | Sunforge, Tempest, Thunderclap... | $18,700–$24,200 |
 
 6. **Build a factory.** The four **Tycoon machines** are the cheapest way to make everything (see below). Feed finished goods into a **Shipping Crate** with hoppers, funnels or belts and get paid automatically, even while you're offline.
 
