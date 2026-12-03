@@ -1,5 +1,5 @@
 {
-  "model": "tacz:gun/m249_geo",
+  "model": "tacztycoon:gun/ironwall_geo",
   "texture": "tacztycoon:gun/uv/ironwall",
   "hud": "tacztycoon:gun/hud/ironwall",
   "slot": "tacztycoon:gun/slot/ironwall",
@@ -8,8 +8,8 @@
   "third_person_animation": "default",
   "state_machine": "tacz:m249_state_machine",
   "lod": {
-    "model": "tacz:gun/lod/m249",
-    "texture": "tacztycoon:gun/lod/ironwall"
+    "model": "tacztycoon:gun/ironwall_geo",
+    "texture": "tacztycoon:gun/uv/ironwall"
   },
   "transform": {
     "scale": {

@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/sks_tactical_geo",
+  "model": "tacztycoon:gun/homesteader_geo",
   "texture": "tacztycoon:gun/uv/homesteader",
   "lod": {
-    "model": "tacz:gun/lod/sks_tactical",
-    "texture": "tacztycoon:gun/lod/homesteader"
+    "model": "tacztycoon:gun/homesteader_geo",
+    "texture": "tacztycoon:gun/uv/homesteader"
   },
   "hud": "tacztycoon:gun/hud/homesteader",
   "slot": "tacztycoon:gun/slot/homesteader",

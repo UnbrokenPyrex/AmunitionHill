@@ -20,6 +20,9 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textures as TX  # noqa: E402
 import models3d as M3
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gunforge'))
+import designs as GF  # noqa: E402
+import forge as GFF  # noqa: E402
 import structures as ST  # noqa: E402
 
 MODID = 'tacztycoon'
@@ -58,7 +61,10 @@ def NBT(item, nbt):
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
-        json.dump(obj, f, indent=2, ensure_ascii=False)
+        if '/geo_models/' in path.replace(os.sep, '/'):
+            json.dump(obj, f, separators=(',', ':'), ensure_ascii=False)  # big generated models: compact
+        else:
+            json.dump(obj, f, indent=2, ensure_ascii=False)
         f.write('\n')
 
 
@@ -1231,8 +1237,9 @@ def stat_line(mods):
 GUIDE_LEGEND = []
 GUIDE_ARMS = []
 CUSTOM_FILES = {}       # relative resource path -> json object
-CUSTOM_TEXTURES = {}    # relative resource path -> (source png, theme)
-LEGEND_FILES, LEGEND_TEXTURES = CUSTOM_FILES, CUSTOM_TEXTURES
+CUSTOM_IMAGES = {}      # relative resource path -> PIL image
+LEGEND_FILES = CUSTOM_FILES
+SKELETONS = json.load(open(os.path.join(TOOLS, 'data', 'tacz_skeletons.json')))
 
 
 def build_custom_gun(gdef, sort):
@@ -1247,22 +1254,23 @@ def build_custom_gun(gdef, sort):
         # sounds that some TaCZ versions lack are dropped, so the gun is silent there instead of erroring
         disp['sounds'] = OrderedDict((k, v) for k, v in disp['sounds'].items() if v not in port['drop_sounds'])
 
-    def retex(value, kind):
-        # "tacz:gun/uv/deagle" -> recoloured copy at "tacztycoon:gun/uv/<custom id>"
-        if not isinstance(value, str) or not value.startswith(f'tacz:gun/{kind}/'):
-            return value
-        src = f"assets/tacz/textures/{value.split(':', 1)[1]}.png"
-        if not os.path.exists(os.path.join(BASE, src)):
-            raise SystemExit(f'missing base texture {src} for {gid}')
-        CUSTOM_TEXTURES[f'assets/{CUSTOM_NS}/textures/gun/{kind}/{gid}.png'] = (src, gdef['theme'])
-        return f'{CUSTOM_NS}:gun/{kind}/{gid}'
-
-    disp['texture'] = retex(disp.get('texture'), 'uv')
-    for kind in ('hud', 'slot'):
-        if kind in disp:
-            disp[kind] = retex(disp[kind], kind)
-    if isinstance(disp.get('lod'), dict):
-        disp['lod']['texture'] = retex(disp['lod'].get('texture'), 'lod')
+    # an original model and texture (tools/gunforge), on the base gun's skeleton so TaCZ's animations, hands, cameras
+    # and sounds for that gun still line up
+    spec = dict(GF.SPECS[gid])
+    spec['theme'] = gdef['theme']
+    sk = dict(SKELETONS[base])
+    sk['_base'] = base
+    geo, tex = GF.build(gid, spec, sk)
+    CUSTOM_FILES[f'assets/{CUSTOM_NS}/geo_models/gun/{gid}_geo.json'] = geo
+    CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/uv/{gid}.png'] = tex
+    CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/slot/{gid}.png'] = GFF.slot_icon(geo, tex)
+    CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/hud/{gid}.png'] = GFF.hud_icon(geo, tex)
+    model, texture = f'{CUSTOM_NS}:gun/{gid}_geo', f'{CUSTOM_NS}:gun/uv/{gid}'
+    disp['model'] = model
+    disp['texture'] = texture
+    disp['lod'] = OrderedDict([('model', model), ('texture', texture)])
+    disp['slot'] = f'{CUSTOM_NS}:gun/slot/{gid}'
+    disp['hud'] = f'{CUSTOM_NS}:gun/hud/{gid}'
     new_idx = OrderedDict([('name', f'{CUSTOM_NS}.gun.{gid}.name'), ('display', f'{CUSTOM_NS}:{gid}_display'),
                            ('data', f'{CUSTOM_NS}:{gid}_data'), ('tooltip', f'{CUSTOM_NS}.gun.{gid}.desc'),
                            ('type', idx.get('type', 'rifle')), ('sort', sort)])
@@ -2245,7 +2253,8 @@ def main():
     for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags', 'worldgen', 'forge',
                 'structures', 'tags/worldgen']:
         clean(os.path.join(DATA, sub))
-    for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'textures/models', 'display', 'blockstates']:
+    for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'textures/models', 'display', 'blockstates',
+                'geo_models']:
         clean(os.path.join(ASSETS, sub))
 
     tex_dir = os.path.join(ASSETS, 'textures/item')
@@ -2400,10 +2409,10 @@ def main():
     # legendary guns: TaCZ data/display + recoloured textures
     for rel, obj in LEGEND_FILES.items():
         write_json(os.path.join(RES, rel), obj)
-    for rel, (src, theme) in LEGEND_TEXTURES.items():
+    for rel, img in CUSTOM_IMAGES.items():
         out = os.path.join(RES, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        TX.gradient_map(Image.open(os.path.join(BASE, src)), theme).save(out)
+        img.save(out, optimize=True)
 
     # structures: templates + worldgen (tools/structures.py) and their loot tables
     ST.write(RES, write_json)

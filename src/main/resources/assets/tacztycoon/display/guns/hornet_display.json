@@ -1,10 +1,10 @@
 {
-  "model": "tacz:gun/uzi_geo",
+  "model": "tacztycoon:gun/hornet_geo",
   "texture": "tacztycoon:gun/uv/hornet",
   "hud": "tacztycoon:gun/hud/hornet",
   "lod": {
-    "model": "tacz:gun/lod/uzi",
-    "texture": "tacztycoon:gun/lod/hornet"
+    "model": "tacztycoon:gun/hornet_geo",
+    "texture": "tacztycoon:gun/uv/hornet"
   },
   "slot": "tacztycoon:gun/slot/hornet",
   "animation": "tacz:uzi",

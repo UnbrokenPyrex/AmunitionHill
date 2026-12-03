@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/vector45_geo",
+  "model": "tacztycoon:gun/nightfall_geo",
   "texture": "tacztycoon:gun/uv/nightfall",
   "lod": {
-    "model": "tacz:gun/lod/vector45",
-    "texture": "tacztycoon:gun/lod/nightfall"
+    "model": "tacztycoon:gun/nightfall_geo",
+    "texture": "tacztycoon:gun/uv/nightfall"
   },
   "hud": "tacztycoon:gun/hud/nightfall",
   "slot": "tacztycoon:gun/slot/nightfall",

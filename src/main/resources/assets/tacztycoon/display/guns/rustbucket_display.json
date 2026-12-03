@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/db_short_geo",
+  "model": "tacztycoon:gun/rustbucket_geo",
   "texture": "tacztycoon:gun/uv/rustbucket",
   "lod": {
-    "model": "tacz:gun/lod/db_short",
-    "texture": "tacztycoon:gun/lod/rustbucket"
+    "model": "tacztycoon:gun/rustbucket_geo",
+    "texture": "tacztycoon:gun/uv/rustbucket"
   },
   "hud": "tacztycoon:gun/hud/rustbucket",
   "slot": "tacztycoon:gun/slot/rustbucket",

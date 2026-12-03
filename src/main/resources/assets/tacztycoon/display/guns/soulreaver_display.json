@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/deagle_geo",
+  "model": "tacztycoon:gun/soulreaver_geo",
   "texture": "tacztycoon:gun/uv/soulreaver",
   "lod": {
-    "model": "tacz:gun/lod/deagle",
-    "texture": "tacztycoon:gun/lod/soulreaver"
+    "model": "tacztycoon:gun/soulreaver_geo",
+    "texture": "tacztycoon:gun/uv/soulreaver"
   },
   "hud": "tacztycoon:gun/hud/soulreaver",
   "slot": "tacztycoon:gun/slot/soulreaver",

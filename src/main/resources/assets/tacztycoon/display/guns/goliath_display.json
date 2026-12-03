@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/m107_geo",
+  "model": "tacztycoon:gun/goliath_geo",
   "texture": "tacztycoon:gun/uv/goliath",
   "lod": {
-    "model": "tacz:gun/lod/m107",
-    "texture": "tacztycoon:gun/lod/goliath"
+    "model": "tacztycoon:gun/goliath_geo",
+    "texture": "tacztycoon:gun/uv/goliath"
   },
   "hud": "tacztycoon:gun/hud/goliath",
   "slot": "tacztycoon:gun/slot/goliath",

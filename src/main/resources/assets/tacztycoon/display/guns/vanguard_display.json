@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/m16a4_geo",
+  "model": "tacztycoon:gun/vanguard_geo",
   "texture": "tacztycoon:gun/uv/vanguard",
   "lod": {
-    "model": "tacz:gun/lod/m16a4",
-    "texture": "tacztycoon:gun/lod/vanguard"
+    "model": "tacztycoon:gun/vanguard_geo",
+    "texture": "tacztycoon:gun/uv/vanguard"
   },
   "hud": "tacztycoon:gun/hud/vanguard",
   "slot": "tacztycoon:gun/slot/vanguard",

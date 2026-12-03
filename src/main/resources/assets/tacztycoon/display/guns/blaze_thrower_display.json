@@ -1,5 +1,5 @@
 {
-  "model": "tacz:gun/m249_geo",
+  "model": "tacztycoon:gun/blaze_thrower_geo",
   "texture": "tacztycoon:gun/uv/blaze_thrower",
   "hud": "tacztycoon:gun/hud/blaze_thrower",
   "slot": "tacztycoon:gun/slot/blaze_thrower",
@@ -8,8 +8,8 @@
   "third_person_animation": "default",
   "state_machine": "tacz:m249_state_machine",
   "lod": {
-    "model": "tacz:gun/lod/m249",
-    "texture": "tacztycoon:gun/lod/blaze_thrower"
+    "model": "tacztycoon:gun/blaze_thrower_geo",
+    "texture": "tacztycoon:gun/uv/blaze_thrower"
   },
   "transform": {
     "scale": {

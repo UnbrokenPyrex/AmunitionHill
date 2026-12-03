@@ -1,13 +1,13 @@
 {
-  "model": "tacz:gun/rpg7_geo",
+  "model": "tacztycoon:gun/worldbreaker_geo",
   "texture": "tacztycoon:gun/uv/worldbreaker",
   "hud": "tacztycoon:gun/hud/worldbreaker",
   "slot": "tacztycoon:gun/slot/worldbreaker",
   "animation": "tacz:rpg7",
   "use_default_animation": "rifle",
   "lod": {
-    "model": "tacz:gun/lod/rpg7",
-    "texture": "tacztycoon:gun/lod/worldbreaker"
+    "model": "tacztycoon:gun/worldbreaker_geo",
+    "texture": "tacztycoon:gun/uv/worldbreaker"
   },
   "transform": {
     "scale": {

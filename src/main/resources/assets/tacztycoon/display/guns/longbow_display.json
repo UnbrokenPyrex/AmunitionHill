@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/m700_geo",
+  "model": "tacztycoon:gun/longbow_geo",
   "texture": "tacztycoon:gun/uv/longbow",
   "lod": {
-    "model": "tacz:gun/lod/m700",
-    "texture": "tacztycoon:gun/lod/longbow"
+    "model": "tacztycoon:gun/longbow_geo",
+    "texture": "tacztycoon:gun/uv/longbow"
   },
   "hud": "tacztycoon:gun/hud/longbow",
   "slot": "tacztycoon:gun/slot/longbow",

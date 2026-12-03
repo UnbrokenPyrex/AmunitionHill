@@ -229,6 +229,22 @@ jobs:
             gui 17_gui_shop "interact TycoonCI @e[tag=showshop,limit=1]" 107.5
             gui 18_gui_sell "interact TycoonCI @e[tag=showdealer,limit=1]" 111.5
             xdotool key Escape; sleep 1
+            # custom guns in first person: hip and aiming down the sights (checks hands, cameras and sight lines)
+            echo "gamemode creative TycoonCI" | cmd
+            echo "tp TycoonCI 109.5 100 121.5 180 0" | cmd
+            sleep 2
+            for g in vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller; do
+              echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacztycoon:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:5,HasBulletInBarrel:1b}" | cmd
+              sleep 3; away; shot "40_fp_$g"
+              xdotool mousedown 3; sleep 1.6; shot "41_ads_$g"; xdotool mouseup 3; sleep 0.5
+            done
+            echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
+            # the gun icons in the Drafting Table (Tycoon Arms, Elemental, Legendary tabs)
+            gui 45_icons_arms "open TycoonCI 114 100 110" 114.5
+            xdotool mousemove 735 93; sleep 0.3; xdotool click 1; sleep 1; away; shot 45_icons_arms
+            xdotool mousemove 834 93; sleep 0.3; xdotool click 1; sleep 1; away; shot 46_icons_elemental
+            xdotool mousemove 933 93; sleep 0.3; xdotool click 1; sleep 1; away; shot 47_icons_legendary
+            xdotool key Escape; sleep 1
             # every structure, placed side by side on the flat world
             echo "gamemode spectator TycoonCI" | cmd
             echo "tp TycoonCI 385 -40 270 0 30" | cmd

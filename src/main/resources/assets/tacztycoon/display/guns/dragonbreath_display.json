@@ -1,9 +1,9 @@
 {
-  "model": "tacz:gun/aa12_geo",
+  "model": "tacztycoon:gun/dragonbreath_geo",
   "texture": "tacztycoon:gun/uv/dragonbreath",
   "lod": {
-    "model": "tacz:gun/lod/aa12",
-    "texture": "tacztycoon:gun/lod/dragonbreath"
+    "model": "tacztycoon:gun/dragonbreath_geo",
+    "texture": "tacztycoon:gun/uv/dragonbreath"
   },
   "hud": "tacztycoon:gun/hud/dragonbreath",
   "slot": "tacztycoon:gun/slot/dragonbreath",

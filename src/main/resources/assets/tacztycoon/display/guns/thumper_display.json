@@ -1,5 +1,5 @@
 {
-  "model": "tacz:gun/m320_geo",
+  "model": "tacztycoon:gun/thumper_geo",
   "texture": "tacztycoon:gun/uv/thumper",
   "hud": "tacztycoon:gun/hud/thumper",
   "slot": "tacztycoon:gun/slot/thumper",
@@ -7,8 +7,8 @@
   "use_default_animation": "rifle",
   "player_animator_3rd": "tacz:rifle_default.player_animation",
   "lod": {
-    "model": "tacz:gun/lod/m320",
-    "texture": "tacztycoon:gun/lod/thumper"
+    "model": "tacztycoon:gun/thumper_geo",
+    "texture": "tacztycoon:gun/uv/thumper"
   },
   "transform": {
     "scale": {
