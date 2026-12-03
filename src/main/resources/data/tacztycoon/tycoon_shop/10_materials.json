@@ -1,0 +1,122 @@
+{
+  "category": "materials",
+  "offers": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 16,
+      "price": 96
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 16,
+      "price": 48
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 16,
+      "price": 32
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 16,
+      "price": 64
+    },
+    {
+      "item": "minecraft:oak_log",
+      "count": 16,
+      "price": 48
+    },
+    {
+      "item": "minecraft:string",
+      "count": 8,
+      "price": 8
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 16,
+      "price": 48
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 8,
+      "price": 96
+    },
+    {
+      "item": "create:zinc_ingot",
+      "count": 16,
+      "price": 80
+    },
+    {
+      "item": "minecraft:dried_kelp",
+      "count": 32,
+      "price": 16
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "count": 8,
+      "price": 48
+    },
+    {
+      "item": "minecraft:andesite",
+      "count": 64,
+      "price": 32
+    },
+    {
+      "item": "create:brass_ingot",
+      "count": 16,
+      "price": 128,
+      "rank": 1
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 8,
+      "price": 64,
+      "rank": 1
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 4,
+      "price": 60,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:ingot_lead",
+      "count": 16,
+      "price": 64,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:ingot_osmium",
+      "count": 16,
+      "price": 96,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:ingot_steel",
+      "count": 16,
+      "price": 192,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "price": 120,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:tnt",
+      "count": 4,
+      "price": 100,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:spyglass",
+      "price": 30,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "price": 900,
+      "rank": 4
+    }
+  ]
+}

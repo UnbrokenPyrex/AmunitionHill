@@ -1,0 +1,99 @@
+{
+  "category": "supplies",
+  "offers": [
+    {
+      "item": "minecraft:bread",
+      "count": 16,
+      "price": 16
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "count": 16,
+      "price": 40
+    },
+    {
+      "item": "minecraft:torch",
+      "count": 32,
+      "price": 8
+    },
+    {
+      "item": "minecraft:chest",
+      "count": 4,
+      "price": 8
+    },
+    {
+      "item": "minecraft:oak_planks",
+      "count": 64,
+      "price": 32
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "count": 64,
+      "price": 16
+    },
+    {
+      "item": "minecraft:glass",
+      "count": 32,
+      "price": 32
+    },
+    {
+      "item": "minecraft:ladder",
+      "count": 16,
+      "price": 8
+    },
+    {
+      "item": "minecraft:hopper",
+      "price": 40
+    },
+    {
+      "item": "minecraft:lantern",
+      "count": 8,
+      "price": 24
+    },
+    {
+      "item": "minecraft:white_bed",
+      "price": 20
+    },
+    {
+      "item": "minecraft:iron_pickaxe",
+      "price": 40
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 4,
+      "price": 80,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "price": 200,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:diamond_pickaxe",
+      "price": 500,
+      "rank": 3
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 16,
+      "price": 400,
+      "rank": 3
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "price": 5000,
+      "rank": 4
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "price": 8000,
+      "rank": 4
+    },
+    {
+      "item": "minecraft:elytra",
+      "price": 25000,
+      "rank": 4
+    }
+  ]
+}

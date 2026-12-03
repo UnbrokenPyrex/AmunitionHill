@@ -1,0 +1,79 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "tacztycoon:shotgun_hulls"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "tacz:ammo",
+      "count": 10,
+      "nbt": "{AmmoId:\"tacz:12g\"}"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        },
+        {
+          "item": "tacztycoon:buckshot"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        },
+        [
+          {
+            "tag": "forge:gunpowder"
+          },
+          {
+            "item": "tacztycoon:smokeless_powder"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_cartridge"
+        }
+      ]
+    }
+  ],
+  "transitionalItem": {
+    "item": "tacztycoon:incomplete_cartridge"
+  }
+}

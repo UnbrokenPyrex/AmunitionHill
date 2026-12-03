@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "PSSP",
+    "MRES",
+    "PSSP"
+  ],
+  "key": {
+    "P": {
+      "item": "tacztycoon:polymer_sheet"
+    },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "R": {
+      "item": "tacztycoon:standard_receiver"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:military_receiver"
+  }
+}

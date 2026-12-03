@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "PPPS",
+    "PP  "
+  ],
+  "key": {
+    "P": {
+      "item": "tacztycoon:polymer_sheet"
+    },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:military_stock"
+  }
+}

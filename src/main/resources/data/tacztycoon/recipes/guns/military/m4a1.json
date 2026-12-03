@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "KRBS",
+    " TP "
+  ],
+  "key": {
+    "B": {
+      "item": "tacztycoon:military_barrel"
+    },
+    "K": {
+      "item": "tacztycoon:military_stock"
+    },
+    "P": {
+      "item": "tacztycoon:polymer_sheet"
+    },
+    "R": {
+      "item": "tacztycoon:military_receiver"
+    },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "T": {
+      "item": "tacztycoon:military_trigger_group"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:m4a1\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  }
+}

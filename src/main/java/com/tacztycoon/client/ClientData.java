@@ -1,0 +1,71 @@
+package com.tacztycoon.client;
+
+import com.tacztycoon.economy.PriceTable;
+
+/**
+ * Client-side copy of the player's account and the price table.
+ * Deliberately has no client-only imports so packets can reference it safely on any side.
+ */
+public final class ClientData {
+    private static volatile PriceTable prices = PriceTable.EMPTY;
+    private static long balance;
+    private static long lifetime;
+    private static int rank;
+    private static long nextThreshold = -1L;
+    private static double saleMultiplier = 1.0D;
+    private static boolean hasAccount;
+
+    private ClientData() {
+    }
+
+    public static void setAccount(long balance, long lifetime, int rank, long nextThreshold, double saleMultiplier) {
+        ClientData.balance = balance;
+        ClientData.lifetime = lifetime;
+        ClientData.rank = rank;
+        ClientData.nextThreshold = nextThreshold;
+        ClientData.saleMultiplier = saleMultiplier;
+        ClientData.hasAccount = true;
+    }
+
+    public static void setPrices(PriceTable table) {
+        prices = table;
+    }
+
+    public static void reset() {
+        prices = PriceTable.EMPTY;
+        balance = 0L;
+        lifetime = 0L;
+        rank = 0;
+        nextThreshold = -1L;
+        saleMultiplier = 1.0D;
+        hasAccount = false;
+    }
+
+    public static PriceTable prices() {
+        return prices;
+    }
+
+    public static long balance() {
+        return balance;
+    }
+
+    public static long lifetime() {
+        return lifetime;
+    }
+
+    public static int rank() {
+        return rank;
+    }
+
+    public static long nextThreshold() {
+        return nextThreshold;
+    }
+
+    public static double saleMultiplier() {
+        return saleMultiplier;
+    }
+
+    public static boolean hasAccount() {
+        return hasAccount;
+    }
+}

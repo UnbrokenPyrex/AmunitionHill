@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    " A ",
+    "ATA",
+    " S "
+  ],
+  "key": {
+    "A": {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "S": {
+      "item": "tacztycoon:smokeless_powder"
+    }
+  },
+  "result": {
+    "item": "tacz:ammo",
+    "count": 2,
+    "nbt": "{AmmoId:\"tacz:rpg_rocket\"}"
+  }
+}

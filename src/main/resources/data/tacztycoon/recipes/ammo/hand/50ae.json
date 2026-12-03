@@ -1,0 +1,31 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tacztycoon:pistol_casings"
+    },
+    {
+      "item": "tacztycoon:bullet_50ae"
+    },
+    [
+      {
+        "tag": "forge:gunpowder"
+      },
+      {
+        "item": "tacztycoon:smokeless_powder"
+      }
+    ]
+  ],
+  "result": {
+    "item": "tacz:ammo",
+    "count": 3,
+    "nbt": "{AmmoId:\"tacz:50ae\"}"
+  }
+}

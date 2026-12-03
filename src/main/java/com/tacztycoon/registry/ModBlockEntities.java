@@ -1,0 +1,21 @@
+package com.tacztycoon.registry;
+
+import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.block.ShippingCrateBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModBlockEntities {
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, TaczTycoon.MODID);
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<ShippingCrateBlockEntity>> SHIPPING_CRATE =
+            BLOCK_ENTITIES.register("shipping_crate",
+                    () -> BlockEntityType.Builder.of(ShippingCrateBlockEntity::new, ModBlocks.SHIPPING_CRATE.get()).build(null));
+
+    private ModBlockEntities() {
+    }
+}

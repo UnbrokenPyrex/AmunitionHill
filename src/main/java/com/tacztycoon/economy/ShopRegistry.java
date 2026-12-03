@@ -1,0 +1,83 @@
+package com.tacztycoon.economy;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.tacztycoon.TaczTycoon;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.util.Mth;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Loads data/&lt;namespace&gt;/tycoon_shop/*.json:
+ * <pre>{ "category": "create", "replace": false,
+ *   "offers": [ { "item": "create:mechanical_press", "count": 1, "price": 60, "rank": 0, "nbt": "{...}" } ] }</pre>
+ * Offers for items from mods that are not installed are skipped.
+ */
+public final class ShopRegistry extends SimpleJsonResourceReloadListener {
+    public static final ShopRegistry INSTANCE = new ShopRegistry();
+    private static final Gson GSON = new GsonBuilder().create();
+
+    private volatile List<ShopOffer> offers = List.of();
+
+    private ShopRegistry() {
+        super(GSON, "tycoon_shop");
+    }
+
+    public List<ShopOffer> offers() {
+        return offers;
+    }
+
+    @Override
+    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager resourceManager, ProfilerFiller profiler) {
+        List<ShopOffer> loaded = new ArrayList<>();
+        List<ResourceLocation> ids = new ArrayList<>(files.keySet());
+        ids.sort(Comparator.comparing(ResourceLocation::toString));
+        for (ResourceLocation fileId : ids) {
+            try {
+                JsonObject root = GsonHelper.convertToJsonObject(files.get(fileId), "tycoon shop");
+                if (GsonHelper.getAsBoolean(root, "replace", false)) {
+                    loaded.clear();
+                }
+                String fileCategory = GsonHelper.getAsString(root, "category", "misc");
+                for (JsonElement element : GsonHelper.getAsJsonArray(root, "offers")) {
+                    JsonObject o = GsonHelper.convertToJsonObject(element, "shop offer");
+                    ResourceLocation itemId = new ResourceLocation(GsonHelper.getAsString(o, "item"));
+                    if (!ForgeRegistries.ITEMS.containsKey(itemId)) {
+                        continue;
+                    }
+                    Item item = ForgeRegistries.ITEMS.getValue(itemId);
+                    ItemStack stack = new ItemStack(item, 1);
+                    int count = Mth.clamp(GsonHelper.getAsInt(o, "count", 1), 1, Math.max(1, stack.getMaxStackSize()));
+                    stack.setCount(count);
+                    if (o.has("nbt")) {
+                        stack.setTag(JsonNbt.parse(o.get("nbt")));
+                    }
+                    long price = Money.toCents(GsonHelper.getAsDouble(o, "price"));
+                    if (price <= 0) {
+                        continue;
+                    }
+                    int rank = Mth.clamp(GsonHelper.getAsInt(o, "rank", 0), 0, Ranks.count() - 1);
+                    String category = GsonHelper.getAsString(o, "category", fileCategory);
+                    loaded.add(new ShopOffer(stack, price, rank, category));
+                }
+            } catch (Exception e) {
+                TaczTycoon.LOGGER.error("Could not read tycoon shop from {}", fileId, e);
+            }
+        }
+        offers = List.copyOf(loaded);
+        TaczTycoon.LOGGER.info("Loaded {} tycoon shop offers", loaded.size());
+    }
+}

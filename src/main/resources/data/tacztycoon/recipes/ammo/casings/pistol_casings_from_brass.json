@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "forge:ingots/brass"
+  },
+  "result": "tacztycoon:pistol_casings",
+  "count": 5
+}

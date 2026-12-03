@@ -1,0 +1,75 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "mekanism"
+      }
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "tacztycoon:military_trigger_group"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "tacztycoon:elite_trigger_group"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_elite_trigger_group"
+        },
+        {
+          "item": "create:electron_tube"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_elite_trigger_group"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_elite_trigger_group"
+        },
+        {
+          "item": "tacztycoon:tactical_alloy_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_elite_trigger_group"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_elite_trigger_group"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_elite_trigger_group"
+        }
+      ]
+    }
+  ],
+  "transitionalItem": {
+    "item": "tacztycoon:incomplete_elite_trigger_group"
+  }
+}

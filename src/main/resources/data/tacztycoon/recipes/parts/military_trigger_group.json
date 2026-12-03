@@ -1,0 +1,68 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "tacztycoon:standard_trigger_group"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "tacztycoon:military_trigger_group"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_military_trigger_group"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_military_trigger_group"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_military_trigger_group"
+        },
+        {
+          "item": "tacztycoon:gun_steel_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_military_trigger_group"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_military_trigger_group"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_military_trigger_group"
+        }
+      ]
+    }
+  ],
+  "transitionalItem": {
+    "item": "tacztycoon:incomplete_military_trigger_group"
+  }
+}

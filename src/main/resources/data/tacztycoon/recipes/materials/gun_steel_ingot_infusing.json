@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "mekanism:metallurgic_infusing",
+  "chemicalInput": {
+    "amount": 10,
+    "tag": "mekanism:carbon"
+  },
+  "itemInput": {
+    "ingredient": {
+      "tag": "forge:ingots/steel"
+    }
+  },
+  "output": {
+    "item": "tacztycoon:gun_steel_ingot",
+    "count": 2
+  }
+}

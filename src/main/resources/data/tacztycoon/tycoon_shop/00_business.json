@@ -1,0 +1,18 @@
+{
+  "category": "business",
+  "offers": [
+    {
+      "item": "tacztycoon:arms_dealer_contract",
+      "price": 150
+    },
+    {
+      "item": "tacztycoon:shopkeeper_contract",
+      "price": 150
+    },
+    {
+      "item": "tacztycoon:shipping_crate",
+      "price": 1500,
+      "rank": 1
+    }
+  ]
+}

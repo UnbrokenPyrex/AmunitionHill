@@ -1,0 +1,281 @@
+package com.tacztycoon.client.screen;
+
+import com.tacztycoon.client.ClientData;
+import com.tacztycoon.economy.Money;
+import com.tacztycoon.economy.Ranks;
+import com.tacztycoon.economy.ShopOffer;
+import com.tacztycoon.menu.ShopMenu;
+import com.tacztycoon.network.BuyPacket;
+import com.tacztycoon.network.TycoonNetwork;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Shopkeeper: category tabs, a scrolling list of offers, click to buy. */
+public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
+    private static final int ROW_H = 20;
+    private static final int VISIBLE_ROWS = 8;
+    private static final int LIST_X = 8;
+    private static final int LIST_Y = 46;
+    private static final int TAB_Y = 29;
+    private static final int TAB_H = 13;
+    private static final int SCROLL_W = 6;
+
+    private final List<String> categories = new ArrayList<>();
+    private final List<Integer> visible = new ArrayList<>();
+    private String selected = "all";
+    private int scroll;
+    private boolean dragging;
+
+    public ShopScreen(ShopMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
+        this.imageWidth = 240;
+        this.imageHeight = LIST_Y + VISIBLE_ROWS * ROW_H + 10;
+        this.categories.add("all");
+        for (ShopOffer offer : menu.offers()) {
+            if (!this.categories.contains(offer.category())) {
+                this.categories.add(offer.category());
+            }
+        }
+        refilter();
+    }
+
+    private void refilter() {
+        this.visible.clear();
+        List<ShopOffer> offers = this.menu.offers();
+        for (int i = 0; i < offers.size(); i++) {
+            if ("all".equals(this.selected) || offers.get(i).category().equals(this.selected)) {
+                this.visible.add(i);
+            }
+        }
+        this.scroll = Mth.clamp(this.scroll, 0, maxScroll());
+    }
+
+    private int listWidth() {
+        return this.imageWidth - LIST_X * 2 - SCROLL_W - 2;
+    }
+
+    private int maxScroll() {
+        return Math.max(0, this.visible.size() - VISIBLE_ROWS);
+    }
+
+    private int tabWidth() {
+        return (this.imageWidth - 16) / this.categories.size();
+    }
+
+    private static Component categoryName(String id) {
+        String key = "shop.tacztycoon.category." + id;
+        if (I18n.exists(key)) {
+            return Component.translatable(key);
+        }
+        return Component.literal(id.isEmpty() ? "?" : Character.toUpperCase(id.charAt(0)) + id.substring(1));
+    }
+
+    private int rowAt(double mouseX, double mouseY) {
+        int x0 = this.leftPos + LIST_X;
+        int y0 = this.topPos + LIST_Y;
+        if (mouseX < x0 || mouseX >= x0 + listWidth() || mouseY < y0 || mouseY >= y0 + VISIBLE_ROWS * ROW_H) {
+            return -1;
+        }
+        int row = (int) ((mouseY - y0) / ROW_H) + this.scroll;
+        return row < this.visible.size() ? row : -1;
+    }
+
+    private int tabAt(double mouseX, double mouseY) {
+        int y0 = this.topPos + TAB_Y;
+        if (mouseY < y0 || mouseY >= y0 + TAB_H) {
+            return -1;
+        }
+        int x0 = this.leftPos + 8;
+        int i = (int) ((mouseX - x0) / tabWidth());
+        return mouseX >= x0 && i >= 0 && i < this.categories.size() ? i : -1;
+    }
+
+    // ------------------------------------------------------------------ drawing
+
+    @Override
+    protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
+        int x = this.leftPos;
+        int y = this.topPos;
+        GuiDraw.panel(g, x, y, this.imageWidth, this.imageHeight);
+
+        // tabs
+        int tw = tabWidth();
+        int hoveredTab = tabAt(mouseX, mouseY);
+        for (int i = 0; i < this.categories.size(); i++) {
+            int tx = x + 8 + i * tw;
+            boolean active = this.categories.get(i).equals(this.selected);
+            int color = active ? 0xFF4C7A52 : (i == hoveredTab ? 0xFF6E6E6E : 0xFF5A5A5A);
+            g.fill(tx, y + TAB_Y, tx + tw - 2, y + TAB_Y + TAB_H, 0xFF202020);
+            g.fill(tx + 1, y + TAB_Y + 1, tx + tw - 3, y + TAB_Y + TAB_H - 1, color);
+            String label = this.font.plainSubstrByWidth(categoryName(this.categories.get(i)).getString(), tw - 6);
+            g.drawString(this.font, label, tx + (tw - 2 - this.font.width(label)) / 2, y + TAB_Y + 3, active ? 0xFFFFFF : 0xD0D0D0, false);
+        }
+
+        // list background
+        int lx = x + LIST_X;
+        int ly = y + LIST_Y;
+        GuiDraw.inset(g, lx - 1, ly - 1, listWidth() + 2, VISIBLE_ROWS * ROW_H + 2, 0xFF1E1E1E);
+
+        int hovered = rowAt(mouseX, mouseY);
+        int rank = ClientData.rank();
+        long balance = ClientData.balance();
+        List<ShopOffer> offers = this.menu.offers();
+        for (int r = 0; r < VISIBLE_ROWS; r++) {
+            int idx = this.scroll + r;
+            if (idx >= this.visible.size()) {
+                break;
+            }
+            ShopOffer offer = offers.get(this.visible.get(idx));
+            boolean locked = rank < offer.minRank();
+            int ry = ly + r * ROW_H;
+            int bg = idx == hovered ? (locked ? 0xFF3A2C2C : 0xFF2F4532) : (r % 2 == 0 ? 0xFF2A2A2A : 0xFF303030);
+            g.fill(lx, ry, lx + listWidth(), ry + ROW_H, bg);
+
+            ItemStack stack = offer.stack();
+            g.renderItem(stack, lx + 2, ry + 2);
+            g.renderItemDecorations(this.font, stack, lx + 2, ry + 2);
+
+            String price = Money.format(offer.priceCents());
+            int priceW = this.font.width(price);
+            int nameMax = listWidth() - 24 - priceW - 16;
+            String name = this.font.plainSubstrByWidth(stack.getHoverName().getString(), nameMax);
+            g.drawString(this.font, name, lx + 22, ry + 6, locked ? 0x808080 : 0xFFFFFF, false);
+
+            int priceColor = locked ? 0x707070 : (balance >= offer.priceCents() ? 0x7CF07C : 0xF07C7C);
+            int px = lx + listWidth() - 4 - priceW;
+            g.drawString(this.font, price, px, ry + 6, priceColor, false);
+            if (locked) {
+                GuiDraw.padlock(g, px - 11, ry + 6, 0xFFB0A060);
+            }
+        }
+
+        // scrollbar
+        int sx = lx + listWidth() + 2;
+        int trackH = VISIBLE_ROWS * ROW_H;
+        g.fill(sx, ly, sx + SCROLL_W, ly + trackH, 0xFF1E1E1E);
+        int max = maxScroll();
+        int thumbH = max == 0 ? trackH : Math.max(12, trackH * VISIBLE_ROWS / Math.max(1, this.visible.size()));
+        int thumbY = max == 0 ? ly : ly + (trackH - thumbH) * this.scroll / max;
+        g.fill(sx, thumbY, sx + SCROLL_W, thumbY + thumbH, this.dragging ? 0xFFDDDDDD : 0xFFA0A0A0);
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        g.drawString(this.font, this.title, 8, 6, 0x404040, false);
+        String balance = Money.format(ClientData.balance());
+        g.drawString(this.font, balance, this.imageWidth - 8 - this.font.width(balance), 6, 0x1E6B2A, false);
+
+        Component rank = Component.translatable("gui.tacztycoon.rank", Ranks.name(ClientData.rank()));
+        long next = ClientData.nextThreshold();
+        Component progress = next < 0
+                ? Component.translatable("gui.tacztycoon.max_rank")
+                : Component.translatable("gui.tacztycoon.next_rank", Money.format(next));
+        g.pose().pushPose();
+        g.pose().translate(8, 17, 0);
+        g.pose().scale(0.8F, 0.8F, 1.0F);
+        g.drawString(this.font, rank, 0, 0, 0x404040, false);
+        int pw = this.font.width(progress);
+        g.drawString(this.font, progress, (int) ((this.imageWidth - 16) / 0.8F) - pw, 0, 0x606060, false);
+        g.pose().popPose();
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        this.renderBackground(g);
+        super.render(g, mouseX, mouseY, partialTick);
+        int row = rowAt(mouseX, mouseY);
+        if (row >= 0) {
+            ShopOffer offer = this.menu.offers().get(this.visible.get(row));
+            List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(this.minecraft, offer.stack()));
+            lines.add(Component.empty());
+            lines.add(Component.translatable("gui.tacztycoon.price", Money.format(offer.priceCents())).withStyle(ChatFormatting.GREEN));
+            if (ClientData.rank() < offer.minRank()) {
+                lines.add(Component.translatable("gui.tacztycoon.requires_rank", Ranks.name(offer.minRank())).withStyle(ChatFormatting.RED));
+            } else {
+                lines.add(Component.translatable("gui.tacztycoon.shop_hint").withStyle(ChatFormatting.GRAY));
+            }
+            g.renderComponentTooltip(this.font, lines, mouseX, mouseY);
+        } else {
+            this.renderTooltip(g, mouseX, mouseY);
+        }
+    }
+
+    // ------------------------------------------------------------------ input
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0) {
+            int tab = tabAt(mouseX, mouseY);
+            if (tab >= 0) {
+                this.selected = this.categories.get(tab);
+                this.scroll = 0;
+                refilter();
+                playClick();
+                return true;
+            }
+            int sx = this.leftPos + LIST_X + listWidth() + 2;
+            int ly = this.topPos + LIST_Y;
+            if (mouseX >= sx && mouseX < sx + SCROLL_W && mouseY >= ly && mouseY < ly + VISIBLE_ROWS * ROW_H) {
+                this.dragging = true;
+                scrollTo(mouseY);
+                return true;
+            }
+            int row = rowAt(mouseX, mouseY);
+            if (row >= 0) {
+                int offerIndex = this.visible.get(row);
+                TycoonNetwork.sendToServer(new BuyPacket(this.menu.containerId, offerIndex, hasShiftDown() ? 10 : 1));
+                playClick();
+                return true;
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (this.dragging) {
+            scrollTo(mouseY);
+            return true;
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        this.dragging = false;
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+        if (maxScroll() > 0) {
+            this.scroll = Mth.clamp(this.scroll - (int) Math.signum(delta), 0, maxScroll());
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, delta);
+    }
+
+    private void scrollTo(double mouseY) {
+        int ly = this.topPos + LIST_Y;
+        float t = (float) ((mouseY - ly) / (VISIBLE_ROWS * ROW_H));
+        this.scroll = Mth.clamp(Math.round(t * maxScroll()), 0, maxScroll());
+    }
+
+    private void playClick() {
+        if (this.minecraft != null) {
+            this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        }
+    }
+}

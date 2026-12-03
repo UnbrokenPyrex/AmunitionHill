@@ -1,0 +1,86 @@
+package com.tacztycoon.config;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+import org.apache.commons.lang3.tuple.Pair;
+
+import java.util.List;
+
+public final class TycoonConfig {
+    public static final Common COMMON;
+    public static final ForgeConfigSpec COMMON_SPEC;
+    public static final Client CLIENT;
+    public static final ForgeConfigSpec CLIENT_SPEC;
+
+    static {
+        Pair<Common, ForgeConfigSpec> common = new ForgeConfigSpec.Builder().configure(Common::new);
+        COMMON = common.getLeft();
+        COMMON_SPEC = common.getRight();
+        Pair<Client, ForgeConfigSpec> client = new ForgeConfigSpec.Builder().configure(Client::new);
+        CLIENT = client.getLeft();
+        CLIENT_SPEC = client.getRight();
+    }
+
+    private TycoonConfig() {
+    }
+
+    public static final class Common {
+        public final ForgeConfigSpec.DoubleValue startingBalance;
+        public final ForgeConfigSpec.DoubleValue sellMultiplier;
+        public final ForgeConfigSpec.DoubleValue rankBonusPerRank;
+        public final ForgeConfigSpec.DoubleValue shippingCrateRate;
+        public final ForgeConfigSpec.DoubleValue rankThresholdMultiplier;
+        public final ForgeConfigSpec.BooleanValue lockGunSmithTables;
+        public final ForgeConfigSpec.BooleanValue creativeBypassLock;
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> lockedBlocks;
+        public final ForgeConfigSpec.BooleanValue onlyOwnerCanPackUp;
+
+        Common(ForgeConfigSpec.Builder b) {
+            b.comment("Money, ranks and payouts").push("economy");
+            startingBalance = b.comment("Money every player starts with (dollars).")
+                    .defineInRange("startingBalance", 250.0D, 0.0D, 1.0E9D);
+            sellMultiplier = b.comment("Global multiplier on every sell price. 2.0 = everything sells for double.")
+                    .defineInRange("sellMultiplier", 1.0D, 0.0D, 1000.0D);
+            rankBonusPerRank = b.comment("Extra sell bonus per rank. 0.05 = +5% at rank 1, +10% at rank 2, ...")
+                    .defineInRange("rankBonusPerRank", 0.05D, 0.0D, 10.0D);
+            shippingCrateRate = b.comment("Share of the price paid for items fed into a Shipping Crate (automation tax).")
+                    .defineInRange("shippingCrateRate", 0.85D, 0.0D, 10.0D);
+            rankThresholdMultiplier = b.comment("Multiplier on the lifetime earnings needed for each rank (5k / 40k / 200k / 1M).")
+                    .defineInRange("rankThresholdMultiplier", 1.0D, 0.0D, 1000.0D);
+            b.pop();
+
+            b.comment("Timeless and Classics Zero integration").push("tacz");
+            lockGunSmithTables = b.comment("Stop players from using TaCZ gun smith tables so guns and ammo must come from your factory.")
+                    .define("lockGunSmithTables", true);
+            creativeBypassLock = b.comment("Creative-mode players can still open locked gun smith tables.")
+                    .define("creativeBypassLock", true);
+            lockedBlocks = b.comment("Block ids that count as gun smith tables.")
+                    .defineList("lockedBlocks",
+                            List.of("tacz:gun_smith_table", "tacz:workbench_a", "tacz:workbench_b", "tacz:workbench_c"),
+                            o -> o instanceof String);
+            b.pop();
+
+            b.push("npc");
+            onlyOwnerCanPackUp = b.comment("Only the player who hired an NPC (or a creative player) can pack it back into a contract.")
+                    .define("onlyOwnerCanPackUp", true);
+            b.pop();
+        }
+    }
+
+    public static final class Client {
+        public final ForgeConfigSpec.BooleanValue showBalanceHud;
+        public final ForgeConfigSpec.EnumValue<HudCorner> hudCorner;
+        public final ForgeConfigSpec.BooleanValue showPriceTooltips;
+
+        Client(ForgeConfigSpec.Builder b) {
+            b.push("hud");
+            showBalanceHud = b.comment("Show your balance on screen.").define("showBalanceHud", true);
+            hudCorner = b.comment("Where to draw the balance.").defineEnum("hudCorner", HudCorner.TOP_LEFT);
+            showPriceTooltips = b.comment("Show 'Sells for $X' in item tooltips.").define("showPriceTooltips", true);
+            b.pop();
+        }
+    }
+
+    public enum HudCorner {
+        TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+    }
+}

@@ -1,0 +1,587 @@
+"""Procedural pixel-art textures for TaCZ Tycoon.
+
+Every sprite is built on a 16x16 character canvas. Letters are shade slots
+(o=outline, d=dark, m=mid, l=light, h=highlight, k=deep interior, a/A/B accent
+dark/mid/light, w/W/X stock dark/mid/light, r/R red, g/G green, p/P/q paper).
+A palette turns letters into RGBA colours, so one shape can be reused for all
+four production tiers.
+"""
+from PIL import Image
+
+SIZE = 16
+
+
+def hexc(h, a=255):
+    h = h.lstrip('#')
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
+
+
+# ---------------------------------------------------------------- palettes
+def pal(o, d, m, l, h, k=None, a=None, A=None, B=None, w=None, W=None, X=None, extra=None):
+    p = {'o': o, 'd': d, 'm': m, 'l': l, 'h': h, 'k': k or o}
+    if a: p.update({'a': a, 'A': A or a, 'B': B or A or a})
+    if w: p.update({'w': w, 'W': W or w, 'X': X or W or w})
+    if extra:
+        p.update(extra)
+    return {key: hexc(v) for key, v in p.items()}
+
+
+TIER_PALETTES = {
+    'scrap': pal('#2b1d16', '#5a4031', '#866650', '#ab8a6c', '#cfb091', k='#1a110c',
+                 a='#6e2f12', A='#9c4a1f', B='#c2703a',
+                 w='#4f3218', W='#77512d', X='#9c7045'),
+    'standard': pal('#1b1f25', '#454e59', '#6d7885', '#9aa6b3', '#cdd6df', k='#0f1216',
+                    a='#2d333b', A='#4a525c', B='#6c7682',
+                    w='#3f2614', W='#664026', X='#8d5d38'),
+    'military': pal('#0e0f11', '#26292d', '#3a3e44', '#545961', '#7a8089', k='#060708',
+                    a='#5e5236', A='#8f7d5a', B='#b8a57c',
+                    w='#5a4f33', W='#857652', X='#ab9c76'),
+    'elite': pal('#0b0a10', '#221f2c', '#353046', '#4f4867', '#7a7299', k='#050408',
+                 a='#8a6a1e', A='#c49a32', B='#f0cf6a',
+                 w='#1b1922', W='#2c2838', X='#46405a'),
+}
+
+MATERIAL_PALETTES = {
+    'gun_steel': pal('#161b22', '#38424f', '#596877', '#8394a5', '#b8c7d6'),
+    'polymer': pal('#29231a', '#5a5037', '#7b6f50', '#9d9071', '#c3b692'),
+    'tactical_alloy': pal('#110e19', '#2d2440', '#493c66', '#6e5e97', '#a593cc',
+                          a='#8a6a1e', A='#c49a32', B='#f0cf6a'),
+    'powder': pal('#1c2219', '#3b4737', '#5a6a53', '#7f9078', '#a8b9a0'),
+    'brass': pal('#3a2a0c', '#7a5a18', '#ad8526', '#d4ab45', '#f2d982', k='#21170a'),
+    'copper': pal('#3b1d10', '#7c3e1f', '#b0602f', '#d8864b', '#f2b282'),
+    'lead': pal('#1b1d22', '#3d424b', '#5d636e', '#868d99', '#b4bbc6'),
+    'steel_case': pal('#1d2024', '#3f454c', '#626a73', '#8b939c', '#b9c0c8'),
+    'shell_red': pal('#2a0a0a', '#6b1414', '#9c2121', '#c43a32', '#e0705f'),
+    'paper': pal('#3d3424', '#a8997a', '#d8cba8', '#efe4c6', '#fbf5e2',
+                 extra={'r': '#8f1d1d', 'R': '#c83a2c', 'g': '#1f6b2a', 'G': '#3fa34d',
+                        'k': '#4a4035', 'q': '#6e6250'}),
+    'wood_crate': pal('#2e1f10', '#5c3d1f', '#7f5631', '#a0703f', '#c08d55',
+                      a='#1f1f22', A='#3b3b40', B='#5c5c63', extra={'g': '#2f7d32', 'G': '#56b35a'}),
+}
+
+
+# ---------------------------------------------------------------- canvas
+class Canvas:
+    def __init__(self):
+        self.px = [['.'] * SIZE for _ in range(SIZE)]
+
+    def set(self, x, y, c):
+        if 0 <= x < SIZE and 0 <= y < SIZE:
+            self.px[y][x] = c
+
+    def get(self, x, y):
+        if 0 <= x < SIZE and 0 <= y < SIZE:
+            return self.px[y][x]
+        return '.'
+
+    def rect(self, x0, y0, x1, y1, fill='m', bevel=True, hi='h', lo='d'):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                c = fill
+                if bevel:
+                    if y == y0 or x == x0:
+                        c = hi
+                    if y == y1 or x == x1:
+                        c = lo
+                self.set(x, y, c)
+
+    def ascii(self, rows, ox=0, oy=0, transparent='.'):
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row):
+                if c != transparent:
+                    self.set(ox + x, oy + y, c)
+
+    def outline(self, c='o', diagonal=False):
+        filled = [[self.px[y][x] != '.' for x in range(SIZE)] for y in range(SIZE)]
+        nbrs = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+        if diagonal:
+            nbrs += [(-1, -1), (1, -1), (-1, 1), (1, 1)]
+        for y in range(SIZE):
+            for x in range(SIZE):
+                if filled[y][x]:
+                    continue
+                for dx, dy in nbrs:
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < SIZE and 0 <= ny < SIZE and filled[ny][nx]:
+                        self.px[y][x] = c
+                        break
+
+    def render(self, palette):
+        img = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+        for y in range(SIZE):
+            for x in range(SIZE):
+                c = self.px[y][x]
+                if c == '.':
+                    continue
+                img.putpixel((x, y), palette.get(c, palette['m']))
+        return img
+
+
+# ---------------------------------------------------------------- gun parts
+def barrel(long=True):
+    cv = Canvas()
+    start, end = (-10, 10) if long else (-8, 8)
+    shade = {13: 'h', 14: 'l', 15: 'm', 16: 'd'}
+    for y in range(SIZE):
+        for x in range(SIZE):
+            s = x - y          # position along the tube (bottom-left -> top-right)
+            p = x + y          # offset across the tube
+            if not (start <= s <= end):
+                continue
+            c = shade.get(p)
+            # chamber block at the rear
+            if s <= start + 3 and 12 <= p <= 17:
+                c = {12: 'B', 13: 'B', 14: 'A', 15: 'A', 16: 'a', 17: 'a'}[p]
+            # front sight post + muzzle crown
+            if s == end - 3 and p == 12:
+                c = 'l'
+            if s >= end - 1 and 12 <= p <= 17:
+                c = {12: 'h', 13: 'l', 14: 'l', 15: 'm', 16: 'd', 17: 'd'}[p]
+            if c:
+                cv.set(x, y, c)
+    cv.outline()
+    return cv
+
+
+def receiver():
+    cv = Canvas()
+    cv.rect(1, 4, 14, 9, fill='m')
+    for x in range(2, 14):
+        cv.set(x, 3, 'l' if x % 2 == 0 else 'd')       # picatinny rail
+    cv.rect(8, 5, 11, 6, fill='k', bevel=False)       # ejection port
+    cv.set(12, 6, 'h')                                 # charging handle
+    cv.set(13, 6, 'l')
+    cv.rect(3, 10, 6, 12, fill='d', hi='m', lo='a')    # magwell
+    cv.rect(10, 10, 12, 13, fill='A', hi='B', lo='a')  # grip
+    cv.set(11, 14, 'a')
+    cv.outline()
+    return cv
+
+
+TRIGGER_ROWS = [
+    "................",
+    "................",
+    "................",
+    "...ll...........",
+    "..lmd...........",
+    "..hhhhhhhhhhhh..",
+    "..hlllllllllld..",
+    "..hlmmBmmmmBld..",
+    "..hmmmmmmmmmmd..",
+    "..ddddddAddddd..",
+    "........AA......",
+    "....d...aA..d...",
+    "....d....a..d...",
+    "....dddddddddd..",
+    "................",
+    "................",
+]
+
+
+def trigger_group():
+    cv = Canvas()
+    cv.ascii(TRIGGER_ROWS)
+    cv.outline()
+    return cv
+
+
+STOCK_ROWS = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "..X.............",
+    "..XWW...........",
+    "..XWWWW.........",
+    "..XWWWWWW.......",
+    "..XXWWWWWWWWWWW.",
+    "..aWWWWWWWWWWWw.",
+    "..aWWWWWWWwwwww.",
+    "..aWWWWww.......",
+    "..awww..........",
+    "................",
+    "................",
+    "................",
+]
+
+
+def stock():
+    cv = Canvas()
+    cv.ascii(STOCK_ROWS)
+    cv.set(12, 9, 'd'); cv.set(13, 9, 'd'); cv.set(13, 8, 'm')   # metal attachment tang
+    cv.outline()
+    return cv
+
+
+# ---------------------------------------------------------------- materials
+INGOT_ROWS = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "......ooooooooo.",
+    ".....ohhhhhhhho.",
+    "....ohllllllldo.",
+    "...ohllllllllddo",
+    "..ohmmmmmmmmddo.",
+    ".ommmmmmmmmddo..",
+    ".oddddddddddo...",
+    "..oooooooooo....",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+SHEET_ROWS = [
+    "................",
+    "................",
+    "...oooooooooo...",
+    "..ohhhhhhhhhlo..",
+    "..ohlllllllldo..",
+    "..ohlllllllldo..",
+    "..ohllmmmmlldo..",
+    "..ohlmmmmmmldo..",
+    "..ohlmmmmmmldo..",
+    "..ohllmmmmlldo..",
+    "..ohlllllllldo..",
+    "..ohlllllllldo..",
+    "..oldddddddddo..",
+    "...oooooooooo...",
+    "................",
+    "................",
+]
+
+POWDER_ROWS = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "......hh........",
+    ".....hllm.......",
+    "....hllmmm......",
+    "...hlllmmmd.....",
+    "...llmmmmddd....",
+    "..hlmmmmmddd.l..",
+    "..lmmmmmdddd....",
+    "...ddddddd......",
+    "................",
+    "................",
+]
+
+
+def from_rows(rows, auto_outline=False, gem=False):
+    cv = Canvas()
+    cv.ascii(rows)
+    if auto_outline:
+        cv.outline()
+    if gem:  # gold glint for tactical alloy
+        cv.set(7, 6, 'B'); cv.set(8, 6, 'A'); cv.set(6, 7, 'A')
+    return cv
+
+
+# ---------------------------------------------------------------- ammo bits
+def cylinder(cv, x, top, w, h, open_top=False, tip=0, tip_char=None, band=None, base=None):
+    """Upright round, shaded left->right. tip = pointed head rows above `top`."""
+    shades = ['h', 'l', 'm', 'd'] if w >= 4 else ['h', 'm', 'd'] if w == 3 else ['l', 'd']
+    for yy in range(top, top + h):
+        for i in range(w):
+            c = shades[min(i, len(shades) - 1)]
+            if yy == top + h - 1:
+                c = 'd' if i else 'm'
+            cv.set(x + i, yy, c)
+    if open_top:
+        for i in range(1, w - 1):
+            cv.set(x + i, top, 'k')
+    if base is not None:
+        for i in range(w):
+            cv.set(x + i, top + h - 1, base)
+            cv.set(x + i, top + h - 2, base if i else 'B')
+    if tip:
+        for t in range(tip):
+            row = top - 1 - t
+            inset = (t + 1) * w // (2 * tip + 1)
+            for i in range(inset, w - inset):
+                cv.set(x + i, row, tip_char or ('l' if i == inset else 'm'))
+            if band and t == tip - 1:
+                for i in range(inset, w - inset):
+                    cv.set(x + i, row, band)
+    return cv
+
+
+def casings(kind):
+    cv = Canvas()
+    if kind == 'pistol':
+        for (x, top) in [(2, 7), (6, 5), (10, 8)]:
+            cylinder(cv, x, top, 3, 5, open_top=True)
+    elif kind == 'rifle':
+        for (x, top) in [(2, 5), (6, 3), (10, 6)]:
+            cylinder(cv, x, top, 3, 8, open_top=True)
+    elif kind == 'heavy':
+        for (x, top) in [(2, 3), (9, 2)]:
+            cylinder(cv, x, top, 4, 11, open_top=True)
+    cv.outline()
+    return cv
+
+
+def shotgun_hulls():
+    cv = Canvas()
+    for (x, top) in [(2, 5), (6, 3), (10, 6)]:
+        cylinder(cv, x, top, 3, 8, open_top=True)
+        for yy in range(top + 6, top + 8):        # brass base
+            for i in range(3):
+                cv.set(x + i, yy, 'B' if i == 0 else 'A' if i == 1 else 'a')
+    cv.outline()
+    return cv
+
+
+BULLET_SHAPES = {
+    # name: (w, body_h, tip_rows, positions)
+    'small': (3, 3, 2, [(2, 9), (6, 7), (10, 10)]),
+    'magnum': (4, 3, 2, [(2, 9), (9, 7)]),
+    'rifle': (3, 4, 3, [(2, 9), (6, 7), (10, 10)]),
+    'full': (3, 5, 3, [(2, 8), (6, 6), (10, 9)]),
+    'heavy': (4, 5, 4, [(2, 9), (9, 7)]),
+}
+
+
+def bullets(shape, band=None):
+    cv = Canvas()
+    w, h, tip, positions = BULLET_SHAPES[shape]
+    for (x, top) in positions:
+        cylinder(cv, x, top, w, h, tip=tip, band=band)
+    cv.outline()
+    return cv
+
+
+def buckshot():
+    cv = Canvas()
+    balls = [(3, 9), (7, 8), (11, 9), (5, 11), (9, 11), (5, 6), (9, 5)]
+    for (x, y) in balls:
+        cv.set(x, y, 'h'); cv.set(x + 1, y, 'm')
+        cv.set(x, y + 1, 'm'); cv.set(x + 1, y + 1, 'd')
+    cv.outline()
+    return cv
+
+
+def incomplete_cartridge():
+    cv = Canvas()
+    cylinder(cv, 6, 6, 4, 8, open_top=True)
+    cv.outline()
+    return cv
+
+
+def unfinished(cv):
+    """Turn a finished sprite into an 'incomplete' one: right part is only a wireframe."""
+    out = Canvas()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            c = cv.get(x, y)
+            if c == '.':
+                continue
+            if x - y > 1 and c not in ('o',):
+                c = 'k' if (x + y) % 2 == 0 else '.'
+            out.set(x, y, c)
+    return out
+
+
+# ---------------------------------------------------------------- business items
+CONTRACT_ROWS = [
+    "................",
+    "..oooooooooooo..",
+    ".ohhhhhhhhhhhmo.",
+    ".ohlllllllllldo.",
+    "..olkkkkkkqlo...",
+    "..ollllllllldo..",
+    "..olqkkkkkkldo..",
+    "..ollllllllldo..",
+    "..olkkkkkqllldo.",
+    "..ollllllllldo..",
+    "..olqqkk..llldo.",
+    "..ollll.SS.lldo.",
+    ".ohhhhh.SSS.hmo.",
+    ".olllll.SS.lldo.",
+    "..oooooooooooo..",
+    "................",
+]
+
+
+def contract(seal):
+    cv = Canvas()
+    rows = [r.replace('S', seal) for r in CONTRACT_ROWS]
+    cv.ascii(rows)
+    # seal shading
+    return cv
+
+
+def crate_side():
+    cv = Canvas()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            plank = (y // 4) % 2
+            c = 'l' if plank else 'm'
+            if y % 4 == 3:
+                c = 'd'
+            if (x * 7 + y * 3) % 11 == 0:
+                c = 'h' if plank else 'l'
+            cv.set(x, y, c)
+    # metal frame
+    for i in range(SIZE):
+        for c_ in [(i, 0), (i, 15), (0, i), (15, i)]:
+            cv.set(*c_, 'a')
+        cv.set(i, 1, 'A'); cv.set(1, i, 'A')
+        cv.set(i, 14, 'a'); cv.set(14, i, 'a')
+    for c_ in [(1, 1), (14, 1), (1, 14), (14, 14)]:
+        cv.set(*c_, 'B')
+    # green "$" stencil
+    dollar = [
+        "..g..",
+        ".GGG.",
+        "G.g..",
+        ".GGG.",
+        "..g.G",
+        ".GGG.",
+        "..g..",
+    ]
+    cv.ascii(dollar, ox=5, oy=4)
+    return cv
+
+
+def crate_top():
+    cv = Canvas()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            c = 'l' if (x // 4) % 2 else 'm'
+            if x % 4 == 3:
+                c = 'd'
+            cv.set(x, y, c)
+    for i in range(SIZE):
+        for c_ in [(i, 0), (i, 15), (0, i), (15, i)]:
+            cv.set(*c_, 'a')
+        cv.set(i, 1, 'A'); cv.set(1, i, 'A')
+        cv.set(i, 14, 'a'); cv.set(14, i, 'a')
+    cv.rect(4, 4, 11, 11, fill='k', bevel=True, hi='a', lo='B')   # intake slot
+    for x in range(5, 11):
+        cv.set(x, 7, 'A')
+    return cv
+
+
+def crate_bottom():
+    cv = crate_top()
+    cv.rect(4, 4, 11, 11, fill='m', bevel=True, hi='l', lo='d')
+    return cv
+
+
+# ---------------------------------------------------------------- NPC skins (64x64)
+def skin(colors, features):
+    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    C = {k: hexc(v) for k, v in colors.items()}
+
+    def fill(x, y, w, h, col):
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                img.putpixel((xx, yy), col)
+
+    def shade(col, f):
+        return tuple(max(0, min(255, int(v * f))) for v in col[:3]) + (255,)
+
+    # ---- head (base layer)
+    for (fx, fy) in [(0, 8), (8, 8), (16, 8), (24, 8)]:          # sides
+        fill(fx, fy, 8, 8, C['skin'])
+    fill(8, 0, 8, 8, C['hair'])                                   # top
+    fill(16, 0, 8, 8, C['skin'])                                  # bottom
+    fill(24, 8, 8, 8, C['hair'])                                  # back of head
+    fill(0, 8, 8, 3, C['hair']); fill(16, 8, 8, 3, C['hair'])     # side hair
+    fill(8, 8, 8, 2, C['hair'])                                   # fringe
+    # face (front = 8..15, 8..15)
+    fx, fy = 8, 8
+    img.putpixel((fx + 1, fy + 2), C['hair']); img.putpixel((fx + 6, fy + 2), C['hair'])
+    eyes = features.get('eyes', 'normal')
+    if eyes == 'shades':
+        fill(fx + 1, fy + 3, 6, 2, C['shades'])
+        img.putpixel((fx + 2, fy + 3), shade(C['shades'], 2.4))
+        img.putpixel((fx + 5, fy + 3), shade(C['shades'], 2.4))
+    else:
+        img.putpixel((fx + 2, fy + 4), (255, 255, 255, 255)); img.putpixel((fx + 3, fy + 4), C['eye'])
+        img.putpixel((fx + 5, fy + 4), (255, 255, 255, 255)); img.putpixel((fx + 4, fy + 4), C['eye'])
+    img.putpixel((fx + 3, fy + 5), shade(C['skin'], 0.82)); img.putpixel((fx + 4, fy + 5), shade(C['skin'], 0.82))
+    if features.get('mustache'):
+        fill(fx + 2, fy + 6, 4, 1, C['hair'])
+        img.putpixel((fx + 1, fy + 7), C['hair']); img.putpixel((fx + 6, fy + 7), C['hair'])
+    else:
+        fill(fx + 3, fy + 6, 2, 1, shade(C['skin'], 0.7))
+    if features.get('stubble'):
+        for xx in range(fx + 1, fx + 7):
+            if xx % 2:
+                img.putpixel((xx, fy + 7), shade(C['skin'], 0.78))
+
+    # ---- body (16,16): top 20,16 8x4 | bottom 28,16 | right 16,20 4x12 | front 20,20 8x12 | left 28,20 | back 32,20 8x12
+    fill(20, 16, 8, 4, C['top']); fill(28, 16, 8, 4, C['top'])
+    fill(16, 20, 4, 12, C['top']); fill(28, 20, 4, 12, C['top']); fill(32, 20, 8, 12, C['top'])
+    fill(20, 20, 8, 12, C['top'])
+    body = features.get('body', 'suit')
+    if body == 'suit':
+        fill(22, 20, 4, 6, C['shirt'])                 # shirt V
+        fill(23, 20, 2, 7, C['tie'])                   # tie
+        img.putpixel((23, 27), shade(C['tie'], 0.7)); img.putpixel((24, 27), shade(C['tie'], 0.7))
+        fill(20, 30, 8, 2, C['belt'])
+        img.putpixel((27, 22), C['pocket'])
+    elif body == 'apron':
+        fill(20, 20, 8, 12, C['shirt'])
+        fill(21, 22, 6, 10, C['apron'])
+        fill(21, 21, 1, 1, C['apron']); fill(26, 21, 1, 1, C['apron'])
+        fill(22, 26, 4, 2, shade(C['apron'], 0.8))      # apron pocket
+        fill(32, 28, 8, 1, C['apron'])                  # apron strings on back
+        fill(16, 28, 4, 1, C['apron']); fill(28, 28, 4, 1, C['apron'])
+    # ---- arms (right 40,16 / left 32,48)
+    for (ax, ay) in [(40, 16), (32, 48)]:
+        fill(ax + 4, ay, 4, 4, C['sleeve'])          # top
+        fill(ax + 8, ay, 4, 4, C['skin'])            # bottom (hand)
+        for i in range(4):                           # 4 faces of 4 px
+            fill(ax + i * 4, ay + 4, 4, 9, C['sleeve'])
+            fill(ax + i * 4, ay + 13, 4, 3, C['skin'])
+        if features.get('cuffs'):
+            for i in range(4):
+                fill(ax + i * 4, ay + 12, 4, 1, C['shirt'])
+    # ---- legs (right 0,16 / left 16,48)
+    for (lx, ly) in [(0, 16), (16, 48)]:
+        fill(lx + 4, ly, 4, 4, C['pants'])
+        fill(lx + 8, ly, 4, 4, C['shoes'])
+        for i in range(4):
+            fill(lx + i * 4, ly + 4, 4, 9, C['pants'])
+            fill(lx + i * 4, ly + 13, 4, 3, C['shoes'])
+    return img
+
+
+def arms_dealer_skin():
+    return skin({
+        'skin': '#c68e64', 'hair': '#1d1a19', 'eye': '#3a2a1a', 'shades': '#121216',
+        'top': '#1c1d22', 'shirt': '#e9e6df', 'tie': '#a3201c', 'belt': '#0e0e10', 'pocket': '#c9a640',
+        'sleeve': '#1c1d22', 'pants': '#18191d', 'shoes': '#0b0b0c', 'apron': '#000000',
+    }, {'eyes': 'shades', 'body': 'suit', 'stubble': True, 'cuffs': True})
+
+
+def shopkeeper_skin():
+    return skin({
+        'skin': '#e8b48c', 'hair': '#6b4426', 'eye': '#2f5f8a', 'shades': '#000000',
+        'top': '#d9cfb8', 'shirt': '#d9cfb8', 'tie': '#000000', 'belt': '#3c2a1a', 'pocket': '#000000',
+        'sleeve': '#d9cfb8', 'pants': '#4a4338', 'shoes': '#2b1d12', 'apron': '#2f7d3a',
+    }, {'eyes': 'normal', 'body': 'apron', 'mustache': True})
+
+
+def preview(sprites, path, scale=6, cols=8):
+    from PIL import ImageDraw
+    n = len(sprites)
+    rows = (n + cols - 1) // cols
+    cell = SIZE * scale + 16
+    sheet = Image.new('RGBA', (cols * cell, rows * (cell + 12)), (140, 140, 140, 255))
+    d = ImageDraw.Draw(sheet)
+    for i, (name, img) in enumerate(sprites):
+        r, c = divmod(i, cols)
+        x, y = c * cell + 8, r * (cell + 12) + 4
+        big = img.resize((img.width * scale, img.height * scale), Image.NEAREST) if img.width == SIZE else img.resize((SIZE * scale, SIZE * scale), Image.NEAREST)
+        sheet.alpha_composite(big, (x, y))
+        d.text((x, y + SIZE * scale + 1), name[:18], fill=(0, 0, 0, 255))
+    sheet.save(path)

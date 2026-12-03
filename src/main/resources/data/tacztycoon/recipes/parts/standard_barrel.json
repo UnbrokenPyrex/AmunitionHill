@@ -1,0 +1,66 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "tacztycoon:gun_steel_ingot"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "item": "tacztycoon:standard_barrel"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_standard_barrel"
+        }
+      ],
+      "processingTime": 50,
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_standard_barrel"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_standard_barrel"
+        },
+        {
+          "tag": "forge:plates/iron"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_standard_barrel"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_standard_barrel"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_standard_barrel"
+        }
+      ]
+    }
+  ],
+  "transitionalItem": {
+    "item": "tacztycoon:incomplete_standard_barrel"
+  }
+}

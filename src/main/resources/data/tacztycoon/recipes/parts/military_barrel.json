@@ -1,0 +1,66 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "tacztycoon:standard_barrel"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "item": "tacztycoon:military_barrel"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_military_barrel"
+        },
+        {
+          "item": "tacztycoon:gun_steel_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_military_barrel"
+        }
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_military_barrel"
+        }
+      ],
+      "processingTime": 50,
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_military_barrel"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_military_barrel"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_military_barrel"
+        }
+      ]
+    }
+  ],
+  "transitionalItem": {
+    "item": "tacztycoon:incomplete_military_barrel"
+  }
+}

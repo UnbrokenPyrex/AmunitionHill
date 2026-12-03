@@ -1,0 +1,215 @@
+{
+  "category": "create",
+  "offers": [
+    {
+      "item": "create:andesite_alloy",
+      "count": 16,
+      "price": 64
+    },
+    {
+      "item": "create:shaft",
+      "count": 16,
+      "price": 16
+    },
+    {
+      "item": "create:cogwheel",
+      "count": 16,
+      "price": 48
+    },
+    {
+      "item": "create:large_cogwheel",
+      "count": 8,
+      "price": 40
+    },
+    {
+      "item": "create:water_wheel",
+      "price": 20
+    },
+    {
+      "item": "create:hand_crank",
+      "price": 5
+    },
+    {
+      "item": "create:mechanical_press",
+      "price": 60
+    },
+    {
+      "item": "create:depot",
+      "price": 10
+    },
+    {
+      "item": "create:basin",
+      "price": 12
+    },
+    {
+      "item": "create:belt_connector",
+      "count": 8,
+      "price": 24
+    },
+    {
+      "item": "create:andesite_funnel",
+      "count": 4,
+      "price": 16
+    },
+    {
+      "item": "create:andesite_casing",
+      "count": 8,
+      "price": 32
+    },
+    {
+      "item": "create:gearbox",
+      "price": 12
+    },
+    {
+      "item": "create:encased_fan",
+      "price": 30
+    },
+    {
+      "item": "create:millstone",
+      "price": 30
+    },
+    {
+      "item": "create:wrench",
+      "price": 10
+    },
+    {
+      "item": "create:goggles",
+      "price": 15
+    },
+    {
+      "item": "create:mechanical_mixer",
+      "price": 80,
+      "rank": 1
+    },
+    {
+      "item": "create:mechanical_saw",
+      "price": 55,
+      "rank": 1
+    },
+    {
+      "item": "create:deployer",
+      "price": 90,
+      "rank": 1
+    },
+    {
+      "item": "create:blaze_burner",
+      "price": 150,
+      "rank": 1
+    },
+    {
+      "item": "create:mechanical_crafter",
+      "count": 4,
+      "price": 160,
+      "rank": 1
+    },
+    {
+      "item": "create:brass_casing",
+      "count": 8,
+      "price": 96,
+      "rank": 1
+    },
+    {
+      "item": "create:brass_funnel",
+      "count": 4,
+      "price": 40,
+      "rank": 1
+    },
+    {
+      "item": "create:electron_tube",
+      "count": 4,
+      "price": 48,
+      "rank": 1
+    },
+    {
+      "item": "create:large_water_wheel",
+      "price": 60,
+      "rank": 1
+    },
+    {
+      "item": "create:windmill_bearing",
+      "price": 40,
+      "rank": 1
+    },
+    {
+      "item": "create:white_sail",
+      "count": 8,
+      "price": 16,
+      "rank": 1
+    },
+    {
+      "item": "create:crushing_wheel",
+      "count": 2,
+      "price": 120,
+      "rank": 1
+    },
+    {
+      "item": "create:spout",
+      "price": 70,
+      "rank": 1
+    },
+    {
+      "item": "create:item_drain",
+      "price": 30,
+      "rank": 1
+    },
+    {
+      "item": "create:fluid_tank",
+      "price": 30,
+      "rank": 1
+    },
+    {
+      "item": "create:mechanical_pump",
+      "price": 25,
+      "rank": 1
+    },
+    {
+      "item": "create:fluid_pipe",
+      "count": 16,
+      "price": 32,
+      "rank": 1
+    },
+    {
+      "item": "create:chute",
+      "count": 8,
+      "price": 24,
+      "rank": 1
+    },
+    {
+      "item": "create:smart_chute",
+      "price": 40,
+      "rank": 1
+    },
+    {
+      "item": "create:precision_mechanism",
+      "price": 60,
+      "rank": 2
+    },
+    {
+      "item": "create:mechanical_arm",
+      "price": 150,
+      "rank": 2
+    },
+    {
+      "item": "create:rotation_speed_controller",
+      "price": 120,
+      "rank": 2
+    },
+    {
+      "item": "create:blaze_cake",
+      "count": 4,
+      "price": 80,
+      "rank": 2
+    },
+    {
+      "item": "create:item_vault",
+      "count": 4,
+      "price": 80,
+      "rank": 2
+    },
+    {
+      "item": "create:steam_engine",
+      "price": 120,
+      "rank": 2
+    }
+  ]
+}

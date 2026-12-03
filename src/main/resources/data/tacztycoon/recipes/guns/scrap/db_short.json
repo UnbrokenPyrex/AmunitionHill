@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KRB",
+    " TB"
+  ],
+  "key": {
+    "B": {
+      "item": "tacztycoon:scrap_barrel"
+    },
+    "K": {
+      "item": "tacztycoon:scrap_stock"
+    },
+    "R": {
+      "item": "tacztycoon:scrap_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:scrap_trigger_group"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:db_short\",GunFireMode:\"BURST\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  }
+}

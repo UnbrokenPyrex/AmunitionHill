@@ -1,0 +1,123 @@
+{
+  "category": "mekanism",
+  "offers": [
+    {
+      "item": "mekanism:metallurgic_infuser",
+      "price": 250,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:enrichment_chamber",
+      "price": 250,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:crusher",
+      "price": 250,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:energized_smelter",
+      "price": 250,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:steel_casing",
+      "price": 150,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:basic_universal_cable",
+      "count": 16,
+      "price": 64,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:basic_energy_cube",
+      "price": 200,
+      "rank": 1
+    },
+    {
+      "item": "mekanismgenerators:heat_generator",
+      "price": 200,
+      "rank": 1
+    },
+    {
+      "item": "mekanismgenerators:solar_generator",
+      "price": 300,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:configurator",
+      "price": 50,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:basic_control_circuit",
+      "count": 4,
+      "price": 60,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:enriched_carbon",
+      "count": 16,
+      "price": 40,
+      "rank": 1
+    },
+    {
+      "item": "mekanism:pressurized_reaction_chamber",
+      "price": 1200,
+      "rank": 2
+    },
+    {
+      "item": "mekanism:combiner",
+      "price": 500,
+      "rank": 2
+    },
+    {
+      "item": "mekanismgenerators:wind_generator",
+      "price": 600,
+      "rank": 2
+    },
+    {
+      "item": "mekanism:advanced_control_circuit",
+      "count": 4,
+      "price": 160,
+      "rank": 2
+    },
+    {
+      "item": "mekanism:hdpe_sheet",
+      "count": 8,
+      "price": 80,
+      "rank": 2
+    },
+    {
+      "item": "mekanism:alloy_infused",
+      "count": 8,
+      "price": 120,
+      "rank": 2
+    },
+    {
+      "item": "mekanism:elite_control_circuit",
+      "count": 4,
+      "price": 400,
+      "rank": 3
+    },
+    {
+      "item": "mekanism:alloy_reinforced",
+      "count": 8,
+      "price": 400,
+      "rank": 3
+    },
+    {
+      "item": "mekanism:upgrade_speed",
+      "price": 250,
+      "rank": 3
+    },
+    {
+      "item": "mekanism:upgrade_energy",
+      "price": 250,
+      "rank": 3
+    }
+  ]
+}

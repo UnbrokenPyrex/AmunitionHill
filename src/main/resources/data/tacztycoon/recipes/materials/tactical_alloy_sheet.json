@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "tacztycoon:tactical_alloy_ingot"
+    }
+  ],
+  "results": [
+    {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    }
+  ]
+}

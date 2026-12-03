@@ -1,0 +1,176 @@
+{
+  "category": "gear",
+  "offers": [
+    {
+      "item": "tacz:target",
+      "price": 20
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_rmr_dot\"}",
+      "price": 120,
+      "rank": 1
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_t1\"}",
+      "price": 150,
+      "rank": 1
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_vertical_military\"}",
+      "price": 100,
+      "rank": 1
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_brake_pioneer\"}",
+      "price": 90,
+      "rank": 1
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:light_extended_mag_1\"}",
+      "price": 120,
+      "rank": 1
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:extended_mag_1\"}",
+      "price": 140,
+      "rank": 1
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_stock_light\"}",
+      "price": 80,
+      "rank": 1
+    },
+    {
+      "item": "tacz:ammo_box",
+      "price": 150,
+      "rank": 1
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_acog_ta31\"}",
+      "price": 500,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_retro_2x\"}",
+      "price": 350,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_exp3\"}",
+      "price": 400,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_ursus\"}",
+      "price": 600,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_compensator_trident\"}",
+      "price": 400,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_vertical_ranger\"}",
+      "price": 350,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:light_extended_mag_2\"}",
+      "price": 450,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:extended_mag_2\"}",
+      "price": 500,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_tactical_ar\"}",
+      "price": 300,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_fmj\"}",
+      "price": 400,
+      "rank": 2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_elcan_4x\"}",
+      "price": 1200,
+      "rank": 3
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_lpvo_1_6\"}",
+      "price": 1500,
+      "rank": 3
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_vulture\"}",
+      "price": 1500,
+      "rank": 3
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sniper_extended_mag_2\"}",
+      "price": 900,
+      "rank": 3
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_hp\"}",
+      "price": 900,
+      "rank": 3
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_i\"}",
+      "price": 1200,
+      "rank": 3
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:extended_mag_3\"}",
+      "price": 1500,
+      "rank": 3
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_standard_8x\"}",
+      "price": 3000,
+      "rank": 4
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_he\"}",
+      "price": 4000,
+      "rank": 4
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_militech_b5\"}",
+      "price": 2000,
+      "rank": 4
+    }
+  ]
+}

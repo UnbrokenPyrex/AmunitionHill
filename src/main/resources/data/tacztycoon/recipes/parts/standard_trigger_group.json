@@ -1,0 +1,68 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "tacztycoon:gun_steel_sheet"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "tacztycoon:standard_trigger_group"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_standard_trigger_group"
+        },
+        {
+          "item": "create:shaft"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_standard_trigger_group"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_standard_trigger_group"
+        },
+        {
+          "tag": "forge:nuggets/iron"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_standard_trigger_group"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "tacztycoon:incomplete_standard_trigger_group"
+        }
+      ],
+      "results": [
+        {
+          "item": "tacztycoon:incomplete_standard_trigger_group"
+        }
+      ]
+    }
+  ],
+  "transitionalItem": {
+    "item": "tacztycoon:incomplete_standard_trigger_group"
+  }
+}

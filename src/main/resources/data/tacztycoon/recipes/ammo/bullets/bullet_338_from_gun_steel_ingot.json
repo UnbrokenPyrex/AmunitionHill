@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "tacztycoon:gun_steel_ingot"
+  },
+  "result": "tacztycoon:bullet_338",
+  "count": 2
+}

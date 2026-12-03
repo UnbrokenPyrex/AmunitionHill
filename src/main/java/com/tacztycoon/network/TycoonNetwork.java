@@ -1,0 +1,41 @@
+package com.tacztycoon.network;
+
+import com.tacztycoon.TaczTycoon;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+public final class TycoonNetwork {
+    private static final String PROTOCOL = "1";
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            TaczTycoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+
+    private TycoonNetwork() {
+    }
+
+    public static void register() {
+        int id = 0;
+        CHANNEL.messageBuilder(BalanceSyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(BalanceSyncPacket::encode).decoder(BalanceSyncPacket::decode)
+                .consumerMainThread(BalanceSyncPacket::handle).add();
+        CHANNEL.messageBuilder(PriceSyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(PriceSyncPacket::encode).decoder(PriceSyncPacket::decode)
+                .consumerMainThread(PriceSyncPacket::handle).add();
+        CHANNEL.messageBuilder(SellPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SellPacket::encode).decoder(SellPacket::decode)
+                .consumerMainThread(SellPacket::handle).add();
+        CHANNEL.messageBuilder(BuyPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(BuyPacket::encode).decoder(BuyPacket::decode)
+                .consumerMainThread(BuyPacket::handle).add();
+    }
+
+    public static void sendTo(ServerPlayer player, Object message) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+    }
+
+    public static void sendToServer(Object message) {
+        CHANNEL.sendToServer(message);
+    }
+}

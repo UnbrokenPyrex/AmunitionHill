@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "forge:ingots/iron"
+  },
+  "result": "tacztycoon:buckshot",
+  "count": 2
+}
