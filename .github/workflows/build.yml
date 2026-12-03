@@ -173,17 +173,15 @@ jobs:
           printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:2\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
       - name: Start server, start client, build the showcase, take screenshots
         run: |
+          set +e
           Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
           export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
-          cd server
-          mkfifo console_in
-          ( sleep infinity > console_in ) &
-          java -Xmx3G -jar forge-1.20.1-47.3.0-server.jar nogui < console_in > console.log 2>&1 &
-          SERVER=$!
-          exec 3> console_in
-          for i in $(seq 1 120); do grep -q "Done (" logs/latest.log 2>/dev/null && break; sleep 5; done
+          cmd() { cat >> server/cmds.txt; }
+          touch server/cmds.txt
+          ( cd server && tail -n +1 -f cmds.txt | timeout 2400 ./run.sh nogui > console.log 2>&1 ) &
+          for i in $(seq 1 120); do grep -q "Done (" server/logs/latest.log 2>/dev/null && break; sleep 5; done
+          grep -q "Done (" server/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 server/console.log; }
           echo "server up"
-          cd ..
           ~/.local/bin/portablemc --main-dir "$PWD/client" start forge::1.20.1-47.3.0 -u TycoonCI --resolution 1280x720 \
               --join-server 127.0.0.1 > client/console.log 2>&1 &
           for i in $(seq 1 150); do
@@ -191,32 +189,32 @@ jobs:
             sleep 5
           done
           if ! grep -q "TycoonCI joined the game" server/logs/latest.log; then
-            echo "::warning::client never joined"; tail -n 60 client/console.log || true; tail -n 40 client/logs/latest.log || true
+            echo "::warning::client never joined"; tail -n 60 client/console.log; tail -n 40 client/logs/latest.log
           else
             echo "client joined"
             mkdir -p shots
-            cat .github/scripts/showcase_setup.txt >&3
+            cmd < .github/scripts/showcase_setup.txt
             sleep 45
-            import -window root shots/0_idle.png || true
-            cat .github/scripts/showcase_run.txt >&3
+            import -window root shots/0_idle.png
+            cmd < .github/scripts/showcase_run.txt
             sleep 2
-            import -window root shots/1_running.png || true
+            import -window root shots/1_running.png
             sleep 0.7
-            import -window root shots/2_running.png || true
-            echo "tp TycoonCI 104.2 102.2 113.6 210 30" >&3
+            import -window root shots/2_running.png
+            echo "tp TycoonCI 104.2 102.2 113.6 210 30" | cmd
             sleep 12
-            import -window root shots/3_closeup_left.png || true
-            echo "tp TycoonCI 111.8 102.2 113.6 150 30" >&3
+            import -window root shots/3_closeup_left.png
+            echo "tp TycoonCI 111.8 102.2 113.6 150 30" | cmd
             sleep 12
-            import -window root shots/4_closeup_right.png || true
+            import -window root shots/4_closeup_right.png
             ls -la shots
           fi
-          echo "stop" >&3
+          echo "stop" | cmd
           sleep 15
-          pkill -f portablemc || true
-          pkill -f "net.minecraft.client" || true
-          pkill -f java || true
+          pkill -f portablemc
+          pkill -f java
           sleep 3
+          exit 0
       - name: Check client log
         run: |
           LOG=client/logs/latest.log
