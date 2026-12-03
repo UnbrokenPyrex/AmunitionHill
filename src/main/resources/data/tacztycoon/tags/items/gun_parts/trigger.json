@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "tacztycoon:scrap_trigger_group",
+    "tacztycoon:standard_trigger_group",
+    "tacztycoon:military_trigger_group",
+    "tacztycoon:elite_trigger_group",
+    "tacztycoon:cobalt_gun_trigger",
+    "tacztycoon:manyullyn_gun_trigger",
+    "tacztycoon:hepatizon_gun_trigger",
+    "tacztycoon:queens_slime_gun_trigger",
+    "tacztycoon:slimesteel_gun_trigger",
+    "tacztycoon:pig_iron_gun_trigger",
+    "tacztycoon:rose_gold_gun_trigger",
+    "tacztycoon:amethyst_bronze_gun_trigger",
+    "tacztycoon:netherite_gun_trigger",
+    "tacztycoon:chlorophyte_gun_trigger"
+  ]
+}

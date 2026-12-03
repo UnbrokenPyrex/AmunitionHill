@@ -20,7 +20,7 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 
 ## Install
 
-1. Download `tacztycoon-3.2.0.jar` (see *Download* below).
+1. Download `tacztycoon-4.0.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -30,9 +30,9 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 2. **Make Scrap guns.** Press iron into sheets with a Create Mechanical Press. Craft Scrap parts at a crafting table, then a Glock, CZ 75, M1911, UZI, TEC-9, DB-2 shotgun and more.
 3. **Sell.** Right-click the dealer, drop guns, ammo, parts or attachments into his grid, and press **Sell All**. Tooltips show *"Sells for $X"*.
 4. **Hire a Shopkeeper** (same recipe with green dye). Buy machines, blueprints, materials, Mekanism gear, attachments and supplies. More stock unlocks as you rank up.
-5. **Climb the tiers.** Each tier needs more machines and better materials, and pays far more:
+5. **Climb the tiers.** Parts come in four tiers, and each needs more machines and better materials. A gun is as good as the parts you build it from (see *Guns: one blueprint, any parts*). The table shows each gun's usual tier and list price, which the crafting-table and Mechanical Crafter recipes use:
 
-| Tier | Machines | Key material | Example guns | Sells for |
+| Tier | Machines | Key material | Example guns | List price |
 |---|---|---|---|---|
 | Scrap | Crafting table + press | Iron sheets | Glock 17, UZI, TEC-9, M1897 | $145–$275 |
 | Standard | Create lines or Tycoon machines | Gun Steel | AKM, M16A1, MP5, SVD, Kar98k | $300–$650 |
@@ -42,7 +42,20 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 
 6. **Build a factory.** The four **Tycoon machines** are the cheapest way to make everything (see below). Feed finished goods into a **Shipping Crate** with hoppers, funnels or belts and get paid automatically, even while you're offline.
 
+## Guns: one blueprint, any parts
+
+Every gun has **one blueprint**, and the parts you build it from decide how good it is.
+
+* **Build:** in the **Arms Fabricator**, put the blueprint (never used up) next to **any** receiver, barrel, trigger group and, if the gun has one, stock. Mix and match: Scrap, Standard, Military-Grade, Elite, Tinkers' metal or Chlorophyte parts. Long guns take two matching barrels.
+* **Quality:** the gun's quality comes from its parts (receiver and barrel count most). Scrap x0.90 damage, Standard x1.00, Military-Grade x1.10, Elite x1.20.
+* **Value:** the Arms Dealer pays for what went into it: 1.8x the parts' value + $50 + a bit for the gun model. An AK built from elite parts sells for far more than one built from scrap.
+* **Traits:** every Tinkers' metal or Chlorophyte barrel, receiver or trigger adds its metal's trait to the gun.
+* **Upgrade later at the Gunsmith Bench:** put the gun and a new part in, take the upgraded gun out, and the old part comes back to you. The bench shows the gun lying on it, plus its parts, quality, value and traits.
+* The gun's tooltip lists its quality, parts and traits.
+
 ## Tycoon machines
+
+Every machine is a proper 3D model in TaCZ's pixel style, and their parts move while they work: the **Rifling Lathe**'s chuck spins the barrel blank, the **Arms Fabricator** (a CNC mill) slides its head and spins its cutter, the **Cartridge Loader**'s press ram stamps and its shell plate indexes round, the **Arms Foundry**'s fire and crucible glow, and the **Combustion Generator**'s flywheel turns. Screens and warning lamps light up when a machine is running.
 
 All four run on **Forge Energy**: use the *Combustion Generator* (burns any furnace fuel, 60 FE/t), Mekanism generators and cables, or any FE mod.
 
@@ -51,7 +64,7 @@ All four run on **Forge Energy**: use the *Combustion Generator* (burns any furn
 | **Arms Foundry** | Gun steel from 1 iron + coal (Create needs 2), polymer, tactical alloy (no blaze cake or obsidian), smokeless powder, brass (3 per copper + zinc), optic lenses. |
 | **Rifling Lathe** | Barrels straight from gun steel, barrel upgrades with fewer sheets, casings, bullet heads (more than the stonecutter), recoil springs. When several outputs fit, pick one in the side panel and it's remembered. |
 | **Cartridge Loader** | Casings + bullet heads + powder give **1.3x / 1.6x / 2x** the Create line yield with gunpowder / smokeless powder / nitro propellant. Also rockets and 40 mm grenades. |
-| **Arms Fabricator** | Builds any gun from a **blueprint** plus its parts, with no extra materials and fewer barrels. Also **every TaCZ attachment** (all 128: scopes, sights, suppressors, brakes, grips, lasers, stocks, mags, ammo mods, bayonets), cheaper parts, upgrade chips, Legendary Cores, legendary and Tycoon Arms guns, and gun enchantment books. |
+| **Arms Fabricator** | Builds any gun from its **blueprint** plus any receiver, barrel(s), trigger group and stock: the parts set its quality and value. Also **every TaCZ attachment** (all 128: scopes, sights, suppressors, brakes, grips, lasers, stocks, mags, ammo mods, bayonets), cheaper parts, upgrade chips, Legendary Cores, legendary and Tycoon Arms guns, and gun enchantment books. |
 | **Combustion Generator** | Burns fuel into FE and pushes it into adjacent machines. |
 
 * **Upgrades:** *Overclock Chip* (+50% speed each) and *Efficiency Chip* (−15% power each), up to 4 per slot in 2 slots.
@@ -98,7 +111,7 @@ Turn this off with `removeGunSmithTableRecipes = false` (and `lockGunSmithTables
 
 ## Tycoon Arms
 
-Twelve **original** factory-line guns, each a tuned and recoloured take on a TaCZ gun. They work on every TaCZ version from 1.1.4. Build them in the Arms Fabricator with their blueprint, the tier's parts and a signature item, or on Mechanical Crafters (a crafting table for Scrap ones). Blueprints are in the Shopkeeper's *Blueprints* tab.
+Twelve **original** factory-line guns, each a tuned and recoloured take on a TaCZ gun. They work on every TaCZ version from 1.1.4. Build them in the Arms Fabricator with their blueprint, any parts and a signature item, or on Mechanical Crafters (a crafting table for Scrap ones). Blueprints are in the Shopkeeper's *Blueprints* tab.
 
 | Gun | Tier | Built on | Signature | Perks |
 |---|---|---|---|---|
@@ -163,7 +176,7 @@ With **Tinkers' Construct** installed, forge gun parts from Tinkers metals and f
 
 * **Cast them:** pour 90 mB of molten gold over a Scrap Barrel, Scrap Receiver or Scrap Trigger Group to make a cast, then pour the metal in (barrel 180 mB, receiver 270 mB, trigger 90 mB).
 * **Or fabricate them:** Arms Fabricator with a Standard Barrel + 2 ingots, Standard Receiver + 3 ingots, or Standard Trigger Group + 1 ingot.
-* **Fit them:** gun on the left of an **anvil**, part on the right (4 levels). A new part replaces the one in that slot. The gun's tooltip lists its parts and traits.
+* **Use them:** build them straight into a gun in the Arms Fabricator, or fit them to a finished gun at the **Gunsmith Bench** (the old part comes back to you). The gun's tooltip lists its parts and traits.
 
 | Metal | Trait | Effect |
 |---|---|---|
@@ -183,7 +196,7 @@ A living green metal from deep under the jungle, with gun parts of its own.
 
 * **Finding it:** Chlorophyte Ore generates below y=24 under jungle biomes (diamond pickaxe needed). Below y=32 it slowly **grows** into touching mud and moss blocks, up to 6 ore blocks per cluster, so you can build a farm.
 * **Processing:** smelt it (1 ingot), use the Arms Foundry (2 ingots per raw piece), or double the ore with Create crushing wheels, Mekanism's Enrichment Chamber or the IE Crusher. With Tinkers it melts into **Molten Chlorophyte**, a real fluid with its own bucket, and casts into ingots, blocks and gun parts.
-* **Gun parts:** Chlorophyte Gun Barrel, Receiver and Trigger. The Arms Fabricator makes them from a Standard part plus Chlorophyte Ingots (barrel 2, receiver 3, trigger 1), so you don't need Tinkers for these. Fit them in an anvil like the other parts.
+* **Gun parts:** Chlorophyte Gun Barrel, Receiver and Trigger. The Arms Fabricator makes them from a Standard part plus Chlorophyte Ingots (barrel 2, receiver 3, trigger 1), so you don't need Tinkers for these. Build them into a gun in the Arms Fabricator or fit them at the Gunsmith Bench, like the other parts.
 * **Jungle's Wrath:** hits burst into poison spores and jungle vines slow the target. Each level adds +10% damage inside jungle biomes, and **Photosynthesis** heals you 1 HP every 4 seconds per level while you hold the gun in open daylight.
 * The Shopkeeper sells Raw Chlorophyte at rank 3, and the Arms Dealer buys raw, ingots, nuggets and blocks.
 
@@ -274,7 +287,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-3.2.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-4.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Building from source

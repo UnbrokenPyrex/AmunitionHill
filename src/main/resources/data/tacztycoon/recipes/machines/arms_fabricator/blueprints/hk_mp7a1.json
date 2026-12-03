@@ -32,7 +32,7 @@
   ],
   "result": {
     "item": "tacztycoon:blueprint",
-    "nbt": "{Gun:\"tacz:hk_mp7a1\",Tier:3}"
+    "nbt": "{Gun:\"tacz:hk_mp7a1\"}"
   },
   "time": 400,
   "energy_per_tick": 40

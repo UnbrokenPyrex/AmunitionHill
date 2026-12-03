@@ -30,6 +30,6 @@
   },
   "result": {
     "item": "tacz:modern_kinetic_gun",
-    "nbt": "{GunId:\"tacz:springfield1873\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+    "nbt": "{GunId:\"tacz:springfield1873\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b,TycoonParts:{receiver:\"tacztycoon:scrap_receiver\",barrel:\"tacztycoon:scrap_barrel\",barrels:1,trigger:\"tacztycoon:scrap_trigger_group\",stock:\"tacztycoon:scrap_stock\"}}"
   }
 }

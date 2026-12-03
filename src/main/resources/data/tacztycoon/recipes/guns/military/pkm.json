@@ -34,6 +34,6 @@
   },
   "result": {
     "item": "tacz:modern_kinetic_gun",
-    "nbt": "{GunId:\"tacz:pkm\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+    "nbt": "{GunId:\"tacz:pkm\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b,TycoonParts:{receiver:\"tacztycoon:military_receiver\",barrel:\"tacztycoon:military_barrel\",barrels:1,trigger:\"tacztycoon:military_trigger_group\",stock:\"tacztycoon:military_stock\"}}"
   }
 }

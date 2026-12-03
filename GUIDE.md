@@ -60,7 +60,7 @@ When several recipes fit the inputs (a Rifling Lathe with copper ingots, or an A
 | Military-Grade Barrel (Rifling Lathe) | Standard Barrel + Gun Steel Sheet | 1 sheet instead of 2 |
 | Elite Barrel (Rifling Lathe) | Military Barrel + 2 Tactical Alloy Sheets | 2 sheets instead of 3 |
 | Recoil Spring (Rifling Lathe) | Iron Ingot | 6 (crafting: 1 from 3 nuggets) |
-| Guns (Arms Fabricator) | Blueprint + receiver + barrel(s) + trigger group (+ stock) | No extra materials; long guns need fewer barrels |
+| Guns (Arms Fabricator) | Blueprint + any receiver + barrel(s) + trigger group (+ stock) | Parts decide quality and value; long guns need fewer barrels |
 | Ammo (Cartridge Loader) | Casings + bullet heads + gunpowder / smokeless / nitro | 1.3x / 1.6x / 2x the Create line yield |
 | Blueprints (Arms Fabricator) | Any gun + 8 paper + blue dye | Reverse-engineers the gun; the gun is returned |
 
@@ -120,13 +120,18 @@ Melting gives the metal back: gun steel items -> molten steel, scrap parts and s
 
 \* With Mekanism installed. Without it, a Precision Mechanism / Electron Tube is used instead.
 
-## Guns
+## Guns: one blueprint, any parts
 
-Scrap guns fit in a crafting table; every other tier is built with Create Mechanical Crafters, or in the Arms Fabricator with a blueprint (cheaper). "Added in" is the TaCZ version that introduced the gun; on older TaCZ versions it simply does not appear.
+Every gun has **one blueprint**. In the **Arms Fabricator**, put the blueprint (never used up) next to **any** receiver, barrel (two matching barrels for long guns), trigger group and, for guns with a stock, any stock. Scrap, Standard, Military-Grade, Elite, Tinkers' metal and Chlorophyte parts all fit, and you can mix them. The gun remembers its parts:
 
-"Factory" is the Arms Fabricator with parts and materials from the other Tycoon machines. "Saving" compares it with the old Gun Smith Table recipe.
+- **Quality** = the weighted grade of its parts (receiver and barrel count most): Scrap x0.90 damage, Standard x1.00, Military-Grade x1.10, Elite x1.20. Tinkers metal parts count as Standard to Elite depending on the metal; Chlorophyte counts as Elite.
+- **Value**: the Arms Dealer pays 1.8x the sell value of its parts + $50 + 15% of the gun model's list price.
+- **Traits**: every Tinkers or Chlorophyte barrel / receiver / trigger adds its metal's trait.
+- **Gunsmith Bench**: swap a part on a finished gun (gun + new part in, upgraded gun out, old part back to you). Barrels are swapped in matching pairs on guns built with two.
 
-| Gun | Tier | Type | Ammo | Create (mech. crafting) | Factory | Old table cost | Saving | Sells for | Added in |
+Scrap guns also fit in a crafting table and every other gun on Create Mechanical Crafters; those routes always use the gun's usual tier of parts. "Added in" is the TaCZ version that introduced the gun; on older TaCZ versions it simply does not appear. The columns below use the usual tier's parts: "Factory" is the Arms Fabricator with machine-made parts, "Saving" compares it with the old Gun Smith Table recipe.
+
+| Gun | Usual tier | Type | Ammo | Create (mech. crafting) | Factory | Old table cost | Saving | List price | Added in |
 |---|---|---|---|---|---|---|---|---|---|
 | Glock 17 (`tacz:glock_17`) | Scrap | Pistol | 9mm | $52.90 | $39.20 | $96.00 | 59% | $170 | 1.1.4 |
 | CZ 75 (`tacz:cz75`) | Scrap | Pistol | 9mm | $55.90 | $39.20 | $102 | 62% | $175 | 1.1.4 |

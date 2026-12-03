@@ -28,6 +28,6 @@
   },
   "result": {
     "item": "tacz:modern_kinetic_gun",
-    "nbt": "{GunId:\"tacz:p320\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+    "nbt": "{GunId:\"tacz:p320\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b,TycoonParts:{receiver:\"tacztycoon:standard_receiver\",barrel:\"tacztycoon:standard_barrel\",barrels:1,trigger:\"tacztycoon:standard_trigger_group\"}}"
   }
 }

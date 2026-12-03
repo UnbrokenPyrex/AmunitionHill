@@ -35,11 +35,23 @@ public class MachineRecipe implements Recipe<Container> {
     private final ItemStack result;
     private final int time;
     private final int energyPerTick;
+    /** For gun assembly: which gun part slot each input fills ("receiver", "barrel", ...), "" for none. */
+    private final List<String> roles;
 
     public MachineRecipe(ResourceLocation id, MachineType machine, List<Input> inputs, ItemStack result, int time, int energyPerTick) {
+        this(id, machine, inputs, result, time, energyPerTick, List.of());
+    }
+
+    public MachineRecipe(ResourceLocation id, MachineType machine, List<Input> inputs, ItemStack result, int time, int energyPerTick,
+                         List<String> roles) {
         this.id = id;
         this.machine = machine;
         this.inputs = List.copyOf(inputs);
+        List<String> r = new ArrayList<>(roles);
+        while (r.size() < inputs.size()) {
+            r.add("");
+        }
+        this.roles = List.copyOf(r);
         this.result = result;
         this.time = Math.max(1, time);
         this.energyPerTick = Math.max(0, energyPerTick);
@@ -69,6 +81,35 @@ public class MachineRecipe implements Recipe<Container> {
 
     public ItemStack result() {
         return result;
+    }
+
+    public List<String> roles() {
+        return roles;
+    }
+
+    public boolean isAssembly() {
+        return roles.stream().anyMatch(r -> !r.isEmpty());
+    }
+
+    /** The real output for these inputs: for gun assembly the gun records which parts went in. */
+    public ItemStack assemble(List<ItemStack> stacks) {
+        ItemStack out = result.copy();
+        if (!isAssembly()) {
+            return out;
+        }
+        Group[] groups = assign(stacks);
+        if (groups == null) {
+            return out;
+        }
+        java.util.Map<String, ItemStack> bySlot = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < groups.length; i++) {
+            String role = roles.get(i);
+            if (!role.isEmpty()) {
+                bySlot.put(role, groups[i].proto.copyWithCount(inputs.get(i).count()));
+            }
+        }
+        out.getOrCreateTag().put(com.tacztycoon.gunmod.GunParts.TAG, com.tacztycoon.gunmod.GunParts.record(bySlot));
+        return out;
     }
 
     public int time() {
@@ -204,7 +245,13 @@ public class MachineRecipe implements Recipe<Container> {
             ItemStack result = CraftingHelper.getItemStack(GsonHelper.getAsJsonObject(json, "result"), true, true);
             int time = GsonHelper.getAsInt(json, "time", 100);
             int energy = GsonHelper.getAsInt(json, "energy_per_tick", machine.defaultEnergyPerTick());
-            return new MachineRecipe(id, machine, inputs, result, time, energy);
+            List<String> roles = new ArrayList<>();
+            if (json.has("roles")) {
+                for (JsonElement r : GsonHelper.getAsJsonArray(json, "roles")) {
+                    roles.add(r.getAsString());
+                }
+            }
+            return new MachineRecipe(id, machine, inputs, result, time, energy, roles);
         }
 
         @Override
@@ -216,7 +263,13 @@ public class MachineRecipe implements Recipe<Container> {
                 inputs.add(new Input(Ingredient.fromNetwork(buf), buf.readVarInt(), buf.readBoolean()));
             }
             ItemStack result = buf.readItem();
-            return new MachineRecipe(id, machine, inputs, result, buf.readVarInt(), buf.readVarInt());
+            int time = buf.readVarInt();
+            int energy = buf.readVarInt();
+            List<String> roles = new ArrayList<>(n);
+            for (int i = 0; i < n; i++) {
+                roles.add(buf.readUtf());
+            }
+            return new MachineRecipe(id, machine, inputs, result, time, energy, roles);
         }
 
         @Override
@@ -231,6 +284,9 @@ public class MachineRecipe implements Recipe<Container> {
             buf.writeItem(recipe.result);
             buf.writeVarInt(recipe.time);
             buf.writeVarInt(recipe.energyPerTick);
+            for (String role : recipe.roles) {
+                buf.writeUtf(role);
+            }
         }
     }
 }

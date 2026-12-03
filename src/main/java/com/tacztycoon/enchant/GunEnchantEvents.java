@@ -6,7 +6,6 @@ import com.tacztycoon.config.TycoonConfig;
 import com.tacztycoon.economy.EconomyService;
 import com.tacztycoon.economy.Money;
 import com.tacztycoon.gunmod.GunParts;
-import com.tacztycoon.item.TinkeredPartItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -146,6 +145,8 @@ public final class GunEnchantEvents {
         if (bronze > 0 && target.getArmorValue() > 0) {
             mult += 0.08F * bronze;
         }
+        // part quality: scrap x0.9 ... elite x1.2
+        mult *= GunParts.damageMultiplier(gun);
         float amount = event.getAmount() * mult;
         event.setAmount(amount);
 
@@ -295,22 +296,6 @@ public final class GunEnchantEvents {
     public static void onAnvil(AnvilUpdateEvent event) {
         ItemStack left = event.getLeft();
         ItemStack right = event.getRight();
-        if (TaczCompat.isGun(left) && right.getItem() instanceof TinkeredPartItem part) {
-            if (part.material().equals(GunParts.installed(left, part.slot()))) {
-                return;
-            }
-            ItemStack out = GunParts.install(left, part.slot(), part.material());
-            int cost = 4;
-            String name = event.getName();
-            if (name != null && !name.isBlank() && !name.equals(left.getHoverName().getString())) {
-                out.setHoverName(Component.literal(name));
-                cost++;
-            }
-            event.setOutput(out);
-            event.setCost(cost);
-            event.setMaterialCost(1);
-            return;
-        }
         if (!TaczCompat.isGun(left) || !right.is(Items.ENCHANTED_BOOK)) {
             return;
         }

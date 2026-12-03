@@ -31,3 +31,5 @@ setblock 9 121 0 tacztycoon:arms_fabricator
 data merge block 9 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"tacztycoon:chlorophyte_ingot",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
 setblock 7 121 0 tacztycoon:arms_foundry
 data merge block 7 121 0 {Energy:150000,Items:{Size:6,Items:[{Slot:0,id:"tacztycoon:raw_chlorophyte",Count:1b}]}}
+setblock 2 122 0 tacztycoon:arms_fabricator
+data merge block 2 122 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacz:glock_17"}},{Slot:1,id:"tacztycoon:elite_receiver",Count:1b},{Slot:2,id:"tacztycoon:chlorophyte_gun_barrel",Count:1b},{Slot:3,id:"tacztycoon:scrap_trigger_group",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}

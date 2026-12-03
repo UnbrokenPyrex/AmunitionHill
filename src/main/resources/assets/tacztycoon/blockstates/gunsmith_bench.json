@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "tacztycoon:block/gunsmith_bench"
+    },
+    "facing=east": {
+      "model": "tacztycoon:block/gunsmith_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tacztycoon:block/gunsmith_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tacztycoon:block/gunsmith_bench",
+      "y": 270
+    }
+  }
+}

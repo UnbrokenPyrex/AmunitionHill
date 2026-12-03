@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "tacztycoon:shipping_crate"
+    "tacztycoon:shipping_crate",
+    "tacztycoon:gunsmith_bench"
   ]
 }

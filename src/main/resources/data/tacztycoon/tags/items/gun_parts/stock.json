@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "tacztycoon:scrap_stock",
+    "tacztycoon:standard_stock",
+    "tacztycoon:military_stock",
+    "tacztycoon:elite_stock"
+  ]
+}

@@ -337,6 +337,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         if (groups == null) {
             return;
         }
+        ItemStack made = recipe.assemble(inputStacks());
         for (int i = 0; i < groups.length; i++) {
             MachineRecipe.Input in = recipe.inputs().get(i);
             if (!in.consume()) {
@@ -359,10 +360,10 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         }
         ItemStack out = items.getStackInSlot(outputSlot());
         if (out.isEmpty()) {
-            items.setStackInSlot(outputSlot(), recipe.result().copy());
+            items.setStackInSlot(outputSlot(), made);
         } else {
             ItemStack grown = out.copy();
-            grown.grow(recipe.result().getCount());
+            grown.grow(made.getCount());
             items.setStackInSlot(outputSlot(), grown);
         }
         inputsChanged = true;

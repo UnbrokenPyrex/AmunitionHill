@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "tacztycoon:scrap_receiver",
+    "tacztycoon:standard_receiver",
+    "tacztycoon:military_receiver",
+    "tacztycoon:elite_receiver",
+    "tacztycoon:cobalt_gun_receiver",
+    "tacztycoon:manyullyn_gun_receiver",
+    "tacztycoon:hepatizon_gun_receiver",
+    "tacztycoon:queens_slime_gun_receiver",
+    "tacztycoon:slimesteel_gun_receiver",
+    "tacztycoon:pig_iron_gun_receiver",
+    "tacztycoon:rose_gold_gun_receiver",
+    "tacztycoon:amethyst_bronze_gun_receiver",
+    "tacztycoon:netherite_gun_receiver",
+    "tacztycoon:chlorophyte_gun_receiver"
+  ]
+}

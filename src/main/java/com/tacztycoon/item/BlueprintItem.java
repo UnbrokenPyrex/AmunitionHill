@@ -32,7 +32,9 @@ public class BlueprintItem extends Item {
         ItemStack stack = new ItemStack(ModItems.BLUEPRINT.get());
         CompoundTag tag = stack.getOrCreateTag();
         tag.putString(GUN, gunId);
-        tag.putInt(TIER, tier);
+        if (tier >= 5) {
+            tag.putInt(TIER, tier); // legendary; other blueprints work with any parts
+        }
         return stack;
     }
 
@@ -60,12 +62,7 @@ public class BlueprintItem extends Item {
 
     @Override
     public Rarity getRarity(ItemStack stack) {
-        return switch (tier(stack)) {
-            case 2 -> Rarity.UNCOMMON;
-            case 3 -> Rarity.RARE;
-            case 4, 5 -> Rarity.EPIC;
-            default -> Rarity.COMMON;
-        };
+        return tier(stack) >= 5 ? Rarity.EPIC : Rarity.UNCOMMON;
     }
 
     @Override
@@ -75,11 +72,12 @@ public class BlueprintItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        int tier = tier(stack);
-        if (tier > 0 && tier < TIER_NAMES.length) {
-            tooltip.add(Component.translatable("tooltip.tacztycoon.blueprint_tier." + TIER_NAMES[tier]).withStyle(ChatFormatting.GOLD));
+        if (tier(stack) >= 5) {
+            tooltip.add(Component.translatable("tooltip.tacztycoon.blueprint_tier.legendary").withStyle(ChatFormatting.GOLD));
+            tooltip.add(Component.translatable("item.tacztycoon.blueprint.legendary_desc").withStyle(ChatFormatting.GRAY));
+        } else {
+            tooltip.add(Component.translatable("item.tacztycoon.blueprint.desc").withStyle(ChatFormatting.GRAY));
         }
-        tooltip.add(Component.translatable("item.tacztycoon.blueprint.desc").withStyle(ChatFormatting.GRAY));
         super.appendHoverText(stack, level, tooltip, flag);
     }
 }

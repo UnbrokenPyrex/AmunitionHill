@@ -1,0 +1,576 @@
+"""
+Blockbench-style 3D block models for the Tycoon machines, generated as Java block-model JSON plus one pixel-art
+texture atlas per machine (1 texel = 1 model pixel, like the TaCZ gun models).
+
+Each model is a list of boxes. Every face of every box gets its own region of the atlas, painted procedurally from
+its material (painted steel panels with rivets, chrome, brass, wood, firebrick, glowing screens, fire...). Parts
+marked with `part=` are written as separate models; the mod's block-entity renderer animates them (the lathe chuck
+spins, the mill head travels, the loader ram presses, the generator flywheel turns).
+
+Machines face north (front at z = 0); the blockstate rotates them.
+"""
+import math
+import random
+import zlib
+from collections import OrderedDict
+
+from PIL import Image
+
+FRAMES = 8
+
+
+def hexc(s):
+    s = s.lstrip('#')
+    return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16), 255)
+
+
+def shades(*cols):
+    return [hexc(c) for c in cols]
+
+
+PAL = {
+    'gunmetal': shades('#121417', '#22262b', '#33383f', '#4a5059', '#6b737d'),
+    'dark': shades('#08090b', '#121417', '#1c1f23', '#282c31', '#3a3f45'),
+    'olive': shades('#161a0e', '#2a311c', '#3e4729', '#56613a', '#727f4d'),
+    'tan': shades('#2e2416', '#4e3e26', '#6f5b3a', '#927a52', '#b39b70'),
+    'red': shades('#240606', '#470d0d', '#6e1717', '#962626', '#bf3c3c'),
+    'brass': shades('#3d2a08', '#6e4e12', '#a8801f', '#d4aa3c', '#f2d67a'),
+    'copper': shades('#3a1a0c', '#6e3417', '#a8552a', '#d47a45', '#f0a878'),
+    'chrome': shades('#2c3036', '#555c65', '#848c96', '#b4bcc6', '#e8edf2'),
+    'wood': shades('#2a1a0c', '#452c15', '#5f3f21', '#7a522d', '#966a3c'),
+    'rubber': shades('#060606', '#101010', '#191919', '#222222', '#2e2e2e'),
+    'brick': shades('#24100a', '#45190f', '#682616', '#8a3820', '#a8492b'),
+    'ceramic': shades('#2a2622', '#45403a', '#625a51', '#7f766b', '#a39889'),
+    'green': shades('#0b1f10', '#14381c', '#1f532b', '#2d7038', '#3f8f4a'),
+}
+
+
+class Box:
+    def __init__(self, frm, to, mat, part=None, faces=None, skip=(), rot=None):
+        self.frm, self.to, self.mat, self.part = frm, to, mat, part
+        self.faces = faces or {}
+        self.skip = set(skip)
+        self.rot = rot
+
+
+DIRS = ['north', 'south', 'east', 'west', 'up', 'down']
+
+
+def face_size(box, d):
+    (x1, y1, z1), (x2, y2, z2) = box.frm, box.to
+    w = {'north': x2 - x1, 'south': x2 - x1, 'east': z2 - z1, 'west': z2 - z1, 'up': x2 - x1, 'down': x2 - x1}[d]
+    h = {'north': y2 - y1, 'south': y2 - y1, 'east': y2 - y1, 'west': y2 - y1, 'up': z2 - z1, 'down': z2 - z1}[d]
+    return w, h
+
+
+# ------------------------------------------------------------------------------------------------- painters
+def _px(img, x, y, c):
+    if 0 <= x < img.width and 0 <= y < img.height:
+        img.putpixel((x, y), c)
+
+
+def paint_panel(img, x0, y0, w, h, pal, rng, rivets=True, seams=False, side=True):
+    o, d, m, l, hi = pal
+    for y in range(h):
+        for x in range(w):
+            r = rng.random()
+            c = d if r < 0.07 else l if r > 0.95 else m
+            _px(img, x0 + x, y0 + y, c)
+    if w >= 3 and h >= 3:
+        for x in range(w):
+            _px(img, x0 + x, y0, l if side else m)
+            _px(img, x0 + x, y0 + h - 1, d)
+        for y in range(h):
+            _px(img, x0, y0 + y, l if y < h - 1 else d)
+            _px(img, x0 + w - 1, y0 + y, d)
+        _px(img, x0, y0, hi)
+    if seams and w >= 12:
+        for sx in range(8, w - 2, 8):
+            for y in range(1, h - 1):
+                _px(img, x0 + sx, y0 + y, d)
+                _px(img, x0 + sx + 1, y0 + y, l)
+    if rivets and w >= 6 and h >= 6:
+        for rx, ry in ((1, 1), (w - 3, 1), (1, h - 3), (w - 3, h - 3)):
+            _px(img, x0 + rx + 1, y0 + ry + 1, hi)
+            _px(img, x0 + rx + 1, y0 + ry + 2, o)
+
+
+def paint_metal(img, x0, y0, w, h, pal, rng, horizontal=True):
+    """Polished round stock: a bright stripe along the long axis."""
+    o, d, m, l, hi = pal
+    across = h if horizontal else w
+    for y in range(h):
+        for x in range(w):
+            t = (y if horizontal else x) / max(1, across - 1)
+            band = abs(t - 0.35)
+            c = hi if band < 0.12 else l if band < 0.3 else m if band < 0.55 else d
+            if rng.random() < 0.04:
+                c = l
+            _px(img, x0 + x, y0 + y, c)
+
+
+def paint_wood(img, x0, y0, w, h, pal, rng):
+    o, d, m, l, hi = pal
+    for y in range(h):
+        offset = rng.randint(0, 5)
+        for x in range(w):
+            c = m
+            if (x + offset) % 7 == 0:
+                c = d
+            elif rng.random() < 0.12:
+                c = l
+            if y % 4 == 3:
+                c = o if x % 9 else d
+            _px(img, x0 + x, y0 + y, c)
+
+
+def paint_brick(img, x0, y0, w, h, pal, rng):
+    o, d, m, l, hi = pal
+    mortar = hexc('#3a3530')
+    for y in range(h):
+        for x in range(w):
+            row = y // 3
+            if y % 3 == 2 or (x + (2 if row % 2 else 0)) % 6 == 5:
+                c = mortar
+            else:
+                r = rng.random()
+                c = d if r < 0.2 else l if r > 0.85 else m
+            _px(img, x0 + x, y0 + y, c)
+
+
+def paint_noise(img, x0, y0, w, h, pal, rng):
+    o, d, m, l, hi = pal
+    for y in range(h):
+        for x in range(w):
+            r = rng.random()
+            _px(img, x0 + x, y0 + y, d if r < 0.3 else l if r > 0.9 else m)
+
+
+def paint_hazard_band(img, x0, y0, w, h, rng, base='olive'):
+    paint_panel(img, x0, y0, w, h, PAL[base], rng, rivets=False, seams=True)
+    yellow, black = hexc('#e0b020'), hexc('#161616')
+    for y in range(max(0, h - 2), h):
+        for x in range(w):
+            _px(img, x0 + x, y0 + y, yellow if ((x + y) // 2) % 2 == 0 else black)
+
+
+def paint_vent(img, x0, y0, w, h, rng):
+    paint_panel(img, x0, y0, w, h, PAL['gunmetal'], rng, rivets=False)
+    if w >= 3 and h >= 3:
+        for y in range(1, h - 1):
+            for x in range(1, w - 1):
+                _px(img, x0 + x, y0 + y, PAL['dark'][0] if y % 2 else PAL['gunmetal'][3])
+
+
+def paint_screen(img, x0, y0, w, h, rng, lit, frame):
+    frame_c = PAL['dark'][1]
+    for y in range(h):
+        for x in range(w):
+            _px(img, x0 + x, y0 + y, frame_c)
+    if w < 3 or h < 3:
+        return
+    bg = hexc('#0b3036') if lit else hexc('#0a1216')
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            _px(img, x0 + x, y0 + y, bg)
+    if not lit:
+        _px(img, x0 + 1, y0 + 1, hexc('#1c2a30'))
+        return
+    glow, bright = hexc('#36d8f0'), hexc('#bff8ff')
+    lrng = random.Random(w * 31 + h)
+    lines = [lrng.randint(1, max(1, w - 3)) for _ in range(32)]
+    for y in range(1, h - 1):
+        n = lines[(y + frame) % len(lines)]
+        for x in range(1, min(w - 1, 1 + n)):
+            _px(img, x0 + x, y0 + y, glow if (y + frame) % 3 else bright)
+    _px(img, x0 + w - 2, y0 + 1, bright if frame % 2 else glow)
+
+
+def _fire_color(v):
+    stops = [hexc('#2a0802'), hexc('#7a1a04'), hexc('#d24a0a'), hexc('#ff9a1e'), hexc('#ffe27a'), hexc('#fff8d8')]
+    return stops[max(0, min(len(stops) - 1, int(v * (len(stops) - 1) + 0.5)))]
+
+
+def paint_fire(img, x0, y0, w, h, rng, lit, frame, molten=False):
+    if not lit:
+        for y in range(h):
+            for x in range(w):
+                r = rng.random()
+                c = hexc('#1a1410') if r > 0.1 else hexc('#3a1408')
+                if molten and r < 0.05:
+                    c = hexc('#6a1c08')
+                _px(img, x0 + x, y0 + y, c)
+        return
+    t = frame / FRAMES * 2 * math.pi
+    for y in range(h):
+        for x in range(w):
+            if molten:
+                v = 0.55 + 0.25 * math.sin(x * 1.3 + t) * math.cos(y * 1.1 - t) + 0.15 * math.sin((x + y) * 0.7 + 2 * t)
+            else:
+                v = (y + 1) / h * 0.9 + 0.25 * math.sin(x * 1.7 + t * 2) * math.sin(y * 0.9 - t) - 0.1
+            _px(img, x0 + x, y0 + y, _fire_color(v))
+
+
+def paint_fire_door(img, x0, y0, w, h, rng, lit, frame):
+    paint_panel(img, x0, y0, w, h, PAL['gunmetal'], rng, rivets=True)
+    if w >= 6 and h >= 5:
+        paint_fire(img, x0 + 2, y0 + 2, w - 4, h - 4, rng, lit, frame)
+        for x in range(2, w - 2):
+            _px(img, x0 + x, y0 + 1, PAL['dark'][0])
+        # grille bars
+        for x in range(3, w - 2, 2):
+            for y in range(2, h - 2):
+                _px(img, x0 + x, y0 + y, PAL['dark'][1])
+
+
+def paint_gauge(img, x0, y0, w, h, rng, lit, frame):
+    paint_panel(img, x0, y0, w, h, PAL['dark'], rng, rivets=False)
+    cx, cy = (w - 1) / 2, (h - 1) / 2
+    r = min(w, h) / 2 - 0.6
+    for y in range(h):
+        for x in range(w):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
+                _px(img, x0 + x, y0 + y, hexc('#e8e2cf'))
+    angle = (-0.8 + 1.6 * ((frame % FRAMES) / FRAMES)) if lit else -0.8
+    for i in range(int(r) + 1):
+        _px(img, x0 + int(round(cx + math.sin(angle) * i)), y0 + int(round(cy - math.cos(angle) * i)), hexc('#c02020'))
+
+
+def paint_lamp(img, x0, y0, w, h, color, lit, frame):
+    base = hexc(color)
+    dim = tuple(int(c * 0.35) for c in base[:3]) + (255,)
+    on = lit and frame % 4 != 3
+    for y in range(h):
+        for x in range(w):
+            _px(img, x0 + x, y0 + y, base if on else dim)
+    if on and w * h >= 4:
+        _px(img, x0 + w // 2, y0 + h // 2, hexc('#ffffff'))
+
+
+def paint_stripes(img, x0, y0, w, h, pal, step=2):
+    o, d, m, l, hi = pal
+    for y in range(h):
+        for x in range(w):
+            _px(img, x0 + x, y0 + y, l if (y // step) % 2 == 0 else d)
+
+
+def paint_tslot(img, x0, y0, w, h, rng):
+    paint_panel(img, x0, y0, w, h, PAL['gunmetal'], rng, rivets=False)
+    for y in range(2, h - 1, 3):
+        for x in range(1, w - 1):
+            _px(img, x0 + x, y0 + y, PAL['dark'][0])
+
+
+def paint_brass_pile(img, x0, y0, w, h, rng):
+    paint_noise(img, x0, y0, w, h, PAL['dark'], rng)
+    for y in range(0, h - 1, 2):
+        for x in range((y // 2) % 2, w - 1, 2):
+            _px(img, x0 + x, y0 + y, PAL['brass'][3])
+            _px(img, x0 + x + 1, y0 + y, PAL['brass'][2])
+            _px(img, x0 + x, y0 + y + 1, PAL['brass'][1])
+
+
+def paint_mat(img, x0, y0, w, h, rng):
+    paint_noise(img, x0, y0, w, h, PAL['green'], rng)
+    for y in range(h):
+        for x in range(w):
+            if x % 4 == 0 or y % 4 == 0:
+                _px(img, x0 + x, y0 + y, PAL['green'][3])
+
+
+def paint_pegboard(img, x0, y0, w, h, rng):
+    paint_noise(img, x0, y0, w, h, PAL['tan'], rng)
+    for y in range(1, h, 2):
+        for x in range(1, w, 2):
+            _px(img, x0 + x, y0 + y, PAL['tan'][0])
+
+
+def paint_flywheel(img, x0, y0, w, h, rng):
+    paint_noise(img, x0, y0, w, h, PAL['dark'], rng)
+    cx, cy = (w - 1) / 2, (h - 1) / 2
+    for y in range(h):
+        for x in range(w):
+            dx, dy = x - cx, y - cy
+            rr = math.hypot(dx, dy)
+            if rr > min(w, h) / 2 - 1.2:
+                _px(img, x0 + x, y0 + y, PAL['gunmetal'][3])
+            elif abs(dx) < 0.8 or abs(dy) < 0.8:
+                _px(img, x0 + x, y0 + y, PAL['chrome'][2])
+            elif rr < 1.6:
+                _px(img, x0 + x, y0 + y, PAL['chrome'][4])
+
+
+def paint_glass_powder(img, x0, y0, w, h, rng):
+    for y in range(h):
+        for x in range(w):
+            c = hexc('#5a6b78') if y < h * 0.4 else (hexc('#3b3f44') if rng.random() < 0.5 else hexc('#2c2f33'))
+            if x == 0:
+                c = hexc('#a8c4d4')
+            _px(img, x0 + x, y0 + y, c)
+
+
+def paint(img, mat, rect, face, rng, lit, frame):
+    x0, y0, w, h = rect
+    side = face not in ('up', 'down')
+    if mat in ('gunmetal', 'olive', 'tan', 'red', 'dark'):
+        paint_panel(img, x0, y0, w, h, PAL[mat], rng, rivets=mat != 'dark', seams=mat == 'olive', side=side)
+    elif mat in ('chrome', 'brass', 'copper'):
+        paint_metal(img, x0, y0, w, h, PAL[mat], rng, horizontal=w >= h)
+    elif mat == 'wood':
+        paint_wood(img, x0, y0, w, h, PAL['wood'], rng)
+    elif mat == 'brick':
+        paint_brick(img, x0, y0, w, h, PAL['brick'], rng)
+    elif mat in ('rubber', 'ceramic'):
+        paint_noise(img, x0, y0, w, h, PAL[mat], rng)
+    elif mat == 'hazard_band':
+        paint_hazard_band(img, x0, y0, w, h, rng)
+    elif mat == 'vent':
+        paint_vent(img, x0, y0, w, h, rng)
+    elif mat == 'screen':
+        paint_screen(img, x0, y0, w, h, rng, lit, frame)
+    elif mat == 'fire_door':
+        paint_fire_door(img, x0, y0, w, h, rng, lit, frame)
+    elif mat == 'molten':
+        paint_fire(img, x0, y0, w, h, rng, lit, frame, molten=True)
+    elif mat == 'gauge':
+        paint_gauge(img, x0, y0, w, h, rng, lit, frame)
+    elif mat.startswith('lamp_'):
+        paint_lamp(img, x0, y0, w, h, {'lamp_red': '#ff3a2a', 'lamp_green': '#52ff6a', 'lamp_amber': '#ffb020'}[mat], lit, frame)
+    elif mat == 'coil':
+        paint_stripes(img, x0, y0, w, h, PAL['copper'])
+    elif mat == 'tslot':
+        paint_tslot(img, x0, y0, w, h, rng)
+    elif mat == 'brass_pile':
+        paint_brass_pile(img, x0, y0, w, h, rng)
+    elif mat == 'mat':
+        paint_mat(img, x0, y0, w, h, rng)
+    elif mat == 'pegboard':
+        paint_pegboard(img, x0, y0, w, h, rng)
+    elif mat == 'flywheel':
+        paint_flywheel(img, x0, y0, w, h, rng)
+    elif mat == 'glass_powder':
+        paint_glass_powder(img, x0, y0, w, h, rng)
+    else:
+        raise ValueError(mat)
+
+
+GLOWING = {'screen', 'fire_door', 'molten', 'lamp_red', 'lamp_green', 'lamp_amber', 'gauge'}
+
+
+# ------------------------------------------------------------------------------------------------- building
+def _face_mat(box, d):
+    return box.faces.get(d, box.mat)
+
+
+def pack(boxes):
+    faces = []
+    for bi, b in enumerate(boxes):
+        for d in DIRS:
+            if d in b.skip:
+                continue
+            w, h = face_size(b, d)
+            if w <= 0 or h <= 0:
+                continue
+            faces.append((bi, d, max(1, math.ceil(w - 1e-6)), max(1, math.ceil(h - 1e-6))))
+    for size in (64, 128, 256):
+        rects = {}
+        x = y = row_h = 0
+        ok = True
+        for bi, d, w, h in sorted(faces, key=lambda f: (-f[3], -f[2])):
+            if x + w > size:
+                x, y, row_h = 0, y + row_h, 0
+            if y + h > size:
+                ok = False
+                break
+            rects[(bi, d)] = (x, y, w, h)
+            x += w
+            row_h = max(row_h, h)
+        if ok:
+            return size, rects
+    raise ValueError('model too big for a 256 atlas')
+
+
+def build(name, boxes, animated_glow=True):
+    """Returns dict with textures {'off': Image, 'on': Image (strip) or None} and models {key: json}."""
+    size, rects = pack(boxes)
+    has_glow = any(_face_mat(b, d) in GLOWING for b in boxes for d in DIRS)
+
+    def texture(lit, frame):
+        img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+        for (bi, d), rect in rects.items():
+            rng = random.Random(zlib.crc32(f'{name}/{bi}/{d}'.encode()))
+            paint(img, _face_mat(boxes[bi], d), rect, d, rng, lit, frame)
+        return img
+
+    off = texture(False, 0)
+    on = None
+    if has_glow:
+        strip = Image.new('RGBA', (size, size * FRAMES))
+        for f in range(FRAMES):
+            strip.paste(texture(True, f), (0, f * size))
+        on = strip
+
+    def element(bi, tex_key, glow):
+        b = boxes[bi]
+        el = OrderedDict([('from', [round(v, 3) for v in b.frm]), ('to', [round(v, 3) for v in b.to])])
+        if b.rot:
+            el['rotation'] = OrderedDict([('angle', b.rot[0]), ('axis', b.rot[1]), ('origin', b.rot[2])])
+        faces = OrderedDict()
+        for d in DIRS:
+            if (bi, d) not in rects:
+                continue
+            x, y, w, h = rects[(bi, d)]
+            fw, fh = face_size(b, d)
+            k = 16.0 / size
+            uv = [round(x * k, 4), round(y * k, 4), round((x + fw) * k, 4), round((y + fh) * k, 4)]
+            face = OrderedDict([('uv', uv), ('texture', '#' + tex_key)])
+            if glow and _face_mat(b, d) in GLOWING:
+                face['forge_data'] = OrderedDict([('block_light', 15), ('sky_light', 15), ('ambient_occlusion', False)])
+            faces[d] = face
+        el['faces'] = faces
+        return el
+
+    def model(part_filter, tex, glow=False, parent=None):
+        els = [element(i, 't', glow) for i, b in enumerate(boxes) if part_filter(b)]
+        m = OrderedDict()
+        if parent:
+            m['parent'] = parent
+        m['textures'] = OrderedDict([('t', tex), ('particle', tex)])
+        m['elements'] = els
+        return m
+
+    return dict(size=size, off=off, on=on, has_glow=has_glow, model=model,
+                parts=sorted({b.part for b in boxes if b.part}))
+
+
+# ------------------------------------------------------------------------------------------------- the machines
+def B(frm, to, mat, **kw):
+    return Box(frm, to, mat, **kw)
+
+
+def legs(x1, x2, z1, z2, top, mat='dark', t=2):
+    return [B((x, 0, z), (x + t, top, z + t), mat) for x in (x1, x2 - t) for z in (z1, z2 - t)]
+
+
+MACHINES = OrderedDict()
+
+MACHINES['rifling_lathe'] = legs(1, 15, 3, 13, 5) + [
+    B((0, 5, 3), (16, 8, 13), 'olive', faces={'north': 'hazard_band'}),
+    B((5, 8, 4), (16, 9, 6), 'chrome'), B((5, 8, 10), (16, 9, 12), 'chrome'),
+    B((0, 8, 3), (5, 15, 13), 'olive'),
+    B((0.5, 15, 4), (4.5, 16, 12), 'gunmetal'),
+    B((1, 10, 2), (4, 13, 3), 'dark', faces={'north': 'screen'}),
+    B((1, 8.5, 2.5), (2, 9.5, 3), 'lamp_green'), B((3, 8.5, 2.5), (4, 9.5, 3), 'lamp_red'),
+    B((0, 9, 13), (4, 14, 16), 'dark', faces={'east': 'vent', 'west': 'vent', 'south': 'vent'}),
+    # spinning chuck and the barrel blank being rifled
+    B((5, 9, 5.5), (7, 14, 10.5), 'chrome', part='spindle'),
+    B((7, 13.2, 7.5), (8, 14, 8.5), 'dark', part='spindle'), B((7, 9, 7.5), (8, 9.8, 8.5), 'dark', part='spindle'),
+    B((7, 11, 5.5), (8, 12, 6.3), 'dark', part='spindle'), B((7, 11, 9.7), (8, 12, 10.5), 'dark', part='spindle'),
+    B((8, 11, 7.5), (13, 12, 8.5), 'gunmetal', part='spindle'),
+    # carriage, cross slide, tool post
+    B((8, 9, 3.5), (11, 10, 12.5), 'gunmetal'),
+    B((8.5, 10, 3.5), (10.5, 10.8, 7), 'gunmetal'),
+    B((9, 10.8, 4), (10, 12.6, 6.5), 'dark'),
+    B((9.2, 11.2, 6.5), (9.8, 11.8, 7.5), 'chrome'),
+    # tailstock
+    B((13, 9, 5), (16, 13, 11), 'olive'),
+    B((12, 11, 7.5), (13, 12, 8.5), 'chrome'),
+    B((14, 13, 7.5), (15, 14.5, 8.5), 'chrome'),
+    # apron and handwheel
+    B((6, 5.5, 2), (12, 8, 3), 'gunmetal'),
+    B((7, 6, 1), (9, 8, 2), 'dark'), B((7.6, 6.6, 0.5), (8.4, 7.4, 1), 'chrome'),
+]
+
+MACHINES['arms_fabricator'] = [
+    B((1, 1, 1), (15, 4, 15), 'olive', faces={'north': 'hazard_band'}),
+    B((0, 0, 0), (2, 1, 2), 'dark'), B((14, 0, 0), (16, 1, 2), 'dark'), B((0, 0, 14), (2, 1, 16), 'dark'), B((14, 0, 14), (16, 1, 16), 'dark'),
+    B((2, 0, 2), (14, 1, 14), 'dark'),
+    B((4, 4, 11), (12, 16, 15), 'olive'),
+    B((5, 5, 10.5), (6, 15, 11), 'chrome'), B((10, 5, 10.5), (11, 15, 11), 'chrome'),
+    B((2, 4, 2), (14, 6, 11), 'gunmetal', faces={'up': 'tslot'}),
+    B((5, 6, 4), (11, 7, 8), 'dark'),
+    B((6.5, 7, 5), (9.5, 8, 7.5), 'chrome'),
+    # travelling head (slides left and right while machining)
+    B((5, 12, 4), (11, 15, 11), 'olive', part='head'),
+    B((6, 9, 5), (10, 12, 9), 'gunmetal', part='head'),
+    B((6, 15, 5), (10, 16, 9), 'dark', part='head', faces={'east': 'vent', 'west': 'vent', 'north': 'vent'}),
+    B((10, 9.5, 6), (11, 10.5, 8), 'copper', part='head'),
+    B((7.5, 7.2, 6.5), (8.5, 9, 7.5), 'chrome', part='bit'),
+    # control screen on an arm
+    B((13.5, 4, 1.5), (14.5, 8, 2.5), 'dark'),
+    B((12, 8, 1), (16, 13, 2.5), 'dark', faces={'north': 'screen'}),
+    B((13.5, 13, 1.5), (14.5, 14, 2.5), 'lamp_green'),
+]
+
+MACHINES['cartridge_loader'] = [
+    B((1, 0, 1), (15, 2, 15), 'dark'),
+    B((2, 2, 1.5), (8, 5, 6.5), 'gunmetal', faces={'up': 'brass_pile'}),
+    B((9, 2, 10), (13, 12, 14), 'tan'),
+    B((7, 12, 6), (13, 14, 14), 'tan'),
+    B((8, 14, 7), (11, 16, 10), 'glass_powder', faces={'up': 'dark'}),
+    B((11.5, 12, 11.5), (12.5, 16, 12.5), 'brass'),
+    B((9.5, 11.5, 7.5), (10.5, 12, 8.5), 'chrome'),
+    # shell plate (indexes round) with cases on it
+    B((7, 7, 5), (13, 8, 11), 'brass', part='plate'),
+    B((7.5, 8, 7.5), (8.5, 9.5, 8.5), 'brass', part='plate'), B((11.5, 8, 7.5), (12.5, 9.5, 8.5), 'brass', part='plate'),
+    B((9.5, 8, 5.5), (10.5, 9.5, 6.5), 'brass', part='plate'), B((9.5, 8, 9.5), (10.5, 9.5, 10.5), 'brass', part='plate'),
+    B((9.5, 2, 7.5), (10.5, 7, 8.5), 'chrome'),
+    # toolhead / ram (presses down)
+    B((8, 9.6, 5.5), (12, 11.5, 10.5), 'gunmetal', part='ram'),
+    B((8.6, 9.2, 7.6), (9.4, 9.6, 8.4), 'dark', part='ram'), B((10.6, 9.2, 5.9), (11.4, 9.6, 6.7), 'dark', part='ram'),
+    # operating handle
+    B((13, 11, 7.5), (15, 12, 8.5), 'dark'),
+    B((14, 5, 7.5), (15, 12, 8.5), 'dark'),
+    B((13.5, 3.8, 7), (15.5, 5.2, 9), 'rubber'),
+    B((13, 1, 0.5), (14, 2, 1), 'lamp_green'),
+]
+
+MACHINES['arms_foundry'] = [
+    B((1, 0, 2), (15, 11, 15), 'brick'),
+    B((2, 0.5, 1), (14, 10, 2), 'gunmetal', faces={'north': 'fire_door'}),
+    B((1.5, 11, 2.5), (14.5, 12, 14.5), 'gunmetal'),
+    B((5, 12, 6), (11, 14, 7), 'ceramic'), B((5, 12, 11), (11, 14, 12), 'ceramic'),
+    B((5, 12, 7), (6, 14, 11), 'ceramic'), B((10, 12, 7), (11, 14, 11), 'ceramic'),
+    B((6, 12, 7), (10, 13.4, 11), 'ceramic', faces={'up': 'molten'}),
+    B((11, 12, 12), (14, 16, 15), 'dark', faces={'up': 'vent'}),
+    B((12, 7, 0.5), (14, 9, 1), 'gauge'),
+    B((0, 3, 8), (1, 11, 10), 'copper'), B((0, 10.6, 8), (2, 11.6, 10), 'copper'),
+    B((2.5, 8.5, 0.5), (3.5, 9.5, 1), 'lamp_amber'),
+]
+
+MACHINES['combustion_generator'] = [
+    B((0, 0, 2), (16, 2, 14), 'dark'),
+    B((2, 2, 3), (11, 10, 13), 'olive', faces={'west': 'vent', 'south': 'vent'}),
+    B((3, 10, 4), (6, 13, 12), 'gunmetal', faces={'east': 'vent', 'west': 'vent'}),
+    B((7, 10, 4), (10, 13, 12), 'gunmetal', faces={'east': 'vent', 'west': 'vent'}),
+    B((4, 13, 9), (6, 16, 11), 'dark', faces={'up': 'vent'}),
+    B((4, 3, 2), (9, 8, 3), 'gunmetal', faces={'north': 'fire_door'}),
+    B((11.5, 2.5, 3), (12.5, 11.5, 13), 'dark', part='flywheel', faces={'east': 'flywheel', 'west': 'flywheel'}),
+    B((12.5, 6, 7), (13, 8, 9), 'chrome', part='flywheel'),
+    B((11, 6.5, 7.5), (11.5, 7.5, 8.5), 'chrome'),
+    B((13, 2, 5), (16, 9, 11), 'copper', faces={'north': 'coil', 'south': 'coil', 'east': 'coil'}),
+    B((14, 9, 6), (15, 10, 7), 'brass'), B((14, 9, 9), (15, 10, 10), 'brass'),
+    B((12, 2, 0.5), (16, 6, 2.5), 'gunmetal', faces={'north': 'gauge'}),
+    B((13, 6, 1), (14, 7, 2), 'lamp_red'),
+]
+
+BENCH = legs(1, 15, 1, 15, 10, 'gunmetal') + [
+    B((1, 3, 2), (15, 4, 14), 'wood'),
+    B((3, 4, 4), (8, 7, 9), 'red'), B((5, 7, 6), (6, 7.6, 7), 'dark'),
+    B((0, 10, 0), (16, 12, 16), 'wood'),
+    B((2, 12, 2), (14, 12.3, 12), 'mat'),
+    B((0.5, 12, 1), (4, 14, 4), 'dark'), B((1, 12.5, 0.5), (3.5, 14.5, 1), 'chrome'),
+    B((1, 12, 14.5), (15, 16, 15.5), 'pegboard'),
+    B((3, 12.5, 14), (4, 15.5, 14.5), 'chrome'),
+    B((11, 12.5, 14), (11.8, 15, 14.5), 'wood'), B((10, 15, 13.8), (13, 15.8, 14.5), 'dark'),
+    B((6, 12.5, 14), (7, 13.5, 14.5), 'red'), B((6.3, 13.5, 14.1), (6.7, 15.5, 14.4), 'chrome'),
+    B((12, 12, 10), (15, 13.5, 13), 'gunmetal', faces={'up': 'brass_pile'}),
+]
+
+
+def validate(boxes):
+    for b in boxes:
+        for v in list(b.frm) + list(b.to):
+            assert -16 <= v <= 32, (b.frm, b.to)
+        for i in range(3):
+            assert b.to[i] >= b.frm[i], (b.frm, b.to)

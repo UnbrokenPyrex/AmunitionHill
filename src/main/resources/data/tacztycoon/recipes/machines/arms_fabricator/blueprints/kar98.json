@@ -32,7 +32,7 @@
   ],
   "result": {
     "item": "tacztycoon:blueprint",
-    "nbt": "{Gun:\"tacz:kar98\",Tier:2}"
+    "nbt": "{Gun:\"tacz:kar98\"}"
   },
   "time": 400,
   "energy_per_tick": 40

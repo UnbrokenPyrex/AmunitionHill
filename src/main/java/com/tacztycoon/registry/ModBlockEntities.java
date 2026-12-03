@@ -1,6 +1,7 @@
 package com.tacztycoon.registry;
 
 import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.bench.GunsmithBenchBlockEntity;
 import com.tacztycoon.block.ShippingCrateBlockEntity;
 import com.tacztycoon.machine.GeneratorBlockEntity;
 import com.tacztycoon.machine.MachineBlockEntity;
@@ -29,6 +30,11 @@ public final class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<GeneratorBlockEntity>> GENERATOR =
             BLOCK_ENTITIES.register("combustion_generator",
                     () -> BlockEntityType.Builder.of(GeneratorBlockEntity::new, ModBlocks.COMBUSTION_GENERATOR.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<GunsmithBenchBlockEntity>> GUNSMITH_BENCH =
+            BLOCK_ENTITIES.register("gunsmith_bench",
+                    () -> BlockEntityType.Builder.of(GunsmithBenchBlockEntity::new, ModBlocks.GUNSMITH_BENCH.get()).build(null));
 
     private ModBlockEntities() {
     }

@@ -32,7 +32,7 @@
   ],
   "result": {
     "item": "tacztycoon:blueprint",
-    "nbt": "{Gun:\"tacztycoon:goliath\",Tier:4}"
+    "nbt": "{Gun:\"tacztycoon:goliath\"}"
   },
   "time": 400,
   "energy_per_tick": 40

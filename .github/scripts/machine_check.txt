@@ -14,3 +14,4 @@ data get block 13 121 0 Items
 execute unless entity @e[tag=grenadetest] unless entity @e[type=tacztycoon:grenade]
 data get block 9 121 0 Items
 data get block 7 121 0 Items
+data get block 2 122 0 Items
