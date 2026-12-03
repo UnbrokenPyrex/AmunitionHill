@@ -32,7 +32,7 @@
   ],
   "result": {
     "item": "tacztycoon:blueprint",
-    "nbt": "{Gun:\"tacz:b93r\",Tier:2}"
+    "nbt": "{Gun:\"tacz:b93r\"}"
   },
   "time": 400,
   "energy_per_tick": 40

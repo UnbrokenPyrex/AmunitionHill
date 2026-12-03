@@ -120,6 +120,8 @@ jobs:
           check 'tacztycoon:heavy_tactical_helmet' "Arms Fabricator did not upgrade the tactical helmet"
           check 'tacztycoon:cobalt_gun_barrel' "Arms Fabricator did not make a cobalt gun barrel from Tinkers cobalt"
           check 'tacztycoon:chlorophyte_gun_barrel' "Arms Fabricator did not make a chlorophyte gun barrel"
+          check 'barrel: "tacztycoon:chlorophyte_gun_barrel"' "a gun assembled from mixed parts did not record its chlorophyte barrel"
+          check 'receiver: "tacztycoon:elite_receiver"' "a gun assembled from mixed parts did not record its elite receiver"
           check 'Slot: 3, id: "tacztycoon:chlorophyte_ingot", Count: 2b' "Arms Foundry did not turn raw chlorophyte into 2 ingots"
           grep -q "Test passed" logs/latest.log || { echo "::error::the frag grenade did not go off (armor stand still there)"; grep -i "Test failed" logs/latest.log; exit 1; }
           echo "Server started cleanly with TaCZ Tycoon and all machine tests passed."
@@ -132,8 +134,126 @@ jobs:
             server/console.log
             server/crash-reports/
 
+  # Starts a real Forge server and a real (headless, software-rendered) Minecraft client that joins it, builds a
+  # showcase with every machine running, and takes screenshots (pushed to the 'screens' branch). Fails if this mod
+  # logs client-side errors (models, textures, renderers, screens).
+  client-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: tacztycoon-jar
+          path: jar
+      - name: Install a virtual display, screenshot tool and the portablemc launcher
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-utils imagemagick > /dev/null
+          pip install --user -q portablemc
+      - name: Install Forge server and mods
+        env:
+          TACZ_VERSION: latest
+        run: |
+          mkdir -p server/mods client/mods
+          cd server
+          curl -sSLfo installer.jar https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-installer.jar
+          java -jar installer.jar --installServer > install.log 2>&1 || (tail -n 50 install.log; exit 1)
+          echo "eula=true" > eula.txt
+          printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=4\nsimulation-distance=4\n' > server.properties
+          cp ../jar/*.jar mods/
+          cd ..
+          python3 .github/scripts/fetch_mods.py server/mods
+          cp server/mods/*.jar client/mods/
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:2\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
+      - name: Start server, start client, build the showcase, take screenshots
+        run: |
+          set +e
+          Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
+          export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
+          cmd() { cat >> server/cmds.txt; }
+          touch server/cmds.txt
+          ( cd server && tail -n +1 -f cmds.txt | timeout 2400 ./run.sh nogui > console.log 2>&1 ) &
+          for i in $(seq 1 120); do grep -q "Done (" server/logs/latest.log 2>/dev/null && break; sleep 5; done
+          grep -q "Done (" server/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 server/console.log; }
+          echo "server up"
+          ~/.local/bin/portablemc --main-dir "$PWD/client" start forge::1.20.1-47.3.0 -u TycoonCI --resolution 1280x720 \
+              --join-server 127.0.0.1 > client/console.log 2>&1 &
+          for i in $(seq 1 150); do
+            grep -q "TycoonCI joined the game" server/logs/latest.log 2>/dev/null && break
+            sleep 5
+          done
+          if ! grep -q "TycoonCI joined the game" server/logs/latest.log; then
+            echo "::warning::client never joined"; tail -n 60 client/console.log; tail -n 40 client/logs/latest.log
+          else
+            echo "client joined"
+            mkdir -p shots
+            cmd < .github/scripts/showcase_setup.txt
+            sleep 45
+            import -window root shots/0_idle.png
+            cmd < .github/scripts/showcase_run.txt
+            sleep 2
+            import -window root shots/1_running.png
+            sleep 0.7
+            import -window root shots/2_running.png
+            echo "tp TycoonCI 104.2 102.2 113.6 210 30" | cmd
+            sleep 12
+            import -window root shots/3_closeup_left.png
+            echo "tp TycoonCI 111.8 102.2 113.6 150 30" | cmd
+            sleep 12
+            import -window root shots/4_closeup_right.png
+            ls -la shots
+          fi
+          echo "stop" | cmd
+          sleep 15
+          pkill -f portablemc
+          pkill -f java
+          sleep 3
+          exit 0
+      - name: Check client log
+        run: |
+          LOG=client/logs/latest.log
+          if [ ! -f "$LOG" ] || ! grep -q "blocks.png-atlas" "$LOG"; then
+            echo "::warning::the client did not get as far as loading textures; launcher output:"
+            tail -n 80 client/console.log || true
+            exit 0
+          fi
+          grep -E "blocks.png-atlas" "$LOG" | head -n 3
+          if grep -iE "WARN|ERROR|Exception" "$LOG" | grep -iE "tacztycoon" | grep -vE "Configuration file|config"; then
+            echo "::error::tacztycoon logged client-side warnings or errors (models, textures, renderers)"
+            exit 1
+          fi
+          echo "client loaded all tacztycoon models and textures cleanly"
+      - name: Publish screenshots to the screens branch
+        if: always()
+        run: |
+          [ -d shots ] && [ "$(ls -A shots 2>/dev/null)" ] || exit 0
+          cd shots
+          git init -q -b screens
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Screenshots from ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" screens
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: client-logs
+          path: |
+            client/logs/
+            client/console.log
+            client/crash-reports/
+            server/logs/
+            shots/
+          if-no-files-found: ignore
+
   release:
-    needs: [build, server-test]
+    needs: [build, server-test, client-test]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

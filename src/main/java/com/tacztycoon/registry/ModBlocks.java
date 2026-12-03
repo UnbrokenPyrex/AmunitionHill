@@ -1,6 +1,7 @@
 package com.tacztycoon.registry;
 
 import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.bench.GunsmithBenchBlock;
 import com.tacztycoon.block.ChlorophyteOreBlock;
 import com.tacztycoon.block.ShippingCrateBlock;
 import com.tacztycoon.machine.MachineBlock;
@@ -32,6 +33,9 @@ public final class ModBlocks {
     public static final RegistryObject<Block> ARMS_FABRICATOR = machine("arms_fabricator", MachineType.ARMS_FABRICATOR);
     public static final RegistryObject<Block> COMBUSTION_GENERATOR = machine("combustion_generator", null);
 
+    public static final RegistryObject<Block> GUNSMITH_BENCH = BLOCKS.register("gunsmith_bench",
+            () -> new GunsmithBenchBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(2.5F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<Block> CHLOROPHYTE_ORE = BLOCKS.register("chlorophyte_ore",
             () -> new ChlorophyteOreBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
@@ -51,6 +55,7 @@ public final class ModBlocks {
                 .mapColor(MapColor.METAL)
                 .strength(3.5F, 6.0F)
                 .sound(SoundType.METAL)
+                .noOcclusion()
                 .requiresCorrectToolForDrops()
                 .lightLevel(state -> state.getValue(MachineBlock.LIT) ? 10 : 0), type));
     }

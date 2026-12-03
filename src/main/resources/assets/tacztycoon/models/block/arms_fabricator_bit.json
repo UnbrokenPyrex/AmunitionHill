@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "t": "tacztycoon:block/machines/arms_fabricator",
+    "particle": "tacztycoon:block/machines/arms_fabricator"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        7.2,
+        6.5
+      ],
+      "to": [
+        8.5,
+        9,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.0,
+            9.25,
+            14.25,
+            9.7
+          ],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [
+            14.25,
+            9.25,
+            14.5,
+            9.7
+          ],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            9.25,
+            14.75,
+            9.7
+          ],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [
+            14.75,
+            9.25,
+            15.0,
+            9.7
+          ],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            10.25,
+            2.75,
+            10.5
+          ],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [
+            2.75,
+            10.25,
+            3.0,
+            10.5
+          ],
+          "texture": "#t"
+        }
+      }
+    }
+  ]
+}

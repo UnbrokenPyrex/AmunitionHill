@@ -1,6 +1,7 @@
 package com.tacztycoon.registry;
 
 import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.bench.GunsmithBenchMenu;
 import com.tacztycoon.machine.GeneratorMenu;
 import com.tacztycoon.machine.MachineMenu;
 import com.tacztycoon.menu.SellMenu;
@@ -23,6 +24,9 @@ public final class ModMenus {
             () -> IForgeMenuType.create(MachineMenu::fromNetwork));
     public static final RegistryObject<MenuType<GeneratorMenu>> GENERATOR = MENUS.register("combustion_generator",
             () -> IForgeMenuType.create(GeneratorMenu::fromNetwork));
+
+    public static final RegistryObject<MenuType<GunsmithBenchMenu>> GUNSMITH_BENCH = MENUS.register("gunsmith_bench",
+            () -> IForgeMenuType.create(GunsmithBenchMenu::fromNetwork));
 
     private ModMenus() {
     }

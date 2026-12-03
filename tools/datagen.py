@@ -19,6 +19,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textures as TX  # noqa: E402
+import models3d as M3  # noqa: E402
 
 MODID = 'tacztycoon'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -360,7 +361,7 @@ def mek_infuse(path, item_in, infuse_tag, amount, out, count=1):
                            ('itemInput', {'ingredient': item_in}), ('output', result(out, count))]))
 
 
-def machine(path, mtype, inputs, res, time=100, ept=None, extra_conditions=None, guide=None):
+def machine(path, mtype, inputs, res, time=100, ept=None, extra_conditions=None, guide=None, roles=None):
     """inputs: list of (ingredient, count[, consume])."""
     norm = [(i[0], i[1], i[2] if len(i) > 2 else True) for i in inputs]
     sig = (mtype, frozenset(json.dumps(i[0], sort_keys=True) for i in norm),
@@ -390,6 +391,8 @@ def machine(path, mtype, inputs, res, time=100, ept=None, extra_conditions=None,
     obj['time'] = time
     if ept is not None:
         obj['energy_per_tick'] = ept
+    if roles:
+        obj['roles'] = roles
     add_recipe(f'machines/{mtype}/{path}', obj, extra_conditions)
     if guide:
         GUIDE_MACHINE.setdefault(mtype, []).append(guide)
@@ -793,10 +796,37 @@ def gun_nbt(gid, mode, ns='tacz'):
     return '{GunId:"%s:%s",GunFireMode:"%s",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}' % (ns, gid, mode)
 
 
-def blueprint_nbt(gun_id, tier):
-    return '{Gun:"%s",Tier:%d}' % (gun_id, tier)
+def blueprint_nbt(gun_id, tier=0):
+    # one blueprint per gun; only legendary blueprints carry a tier
+    return '{Gun:"%s",Tier:%d}' % (gun_id, tier) if tier >= 5 else '{Gun:"%s"}' % gun_id
 
 
+PART_SLOT_TAG = {s_: f'{MODID}:gun_parts/{s_}' for s_ in ('receiver', 'barrel', 'trigger', 'stock')}
+
+
+def assembly(path, gun_id, has_stock, nb, extra, out, time=200, ept=60):
+    """Arms Fabricator gun assembly: blueprint + any receiver / barrel(s) / trigger (/ stock) (+ extra items).
+    The finished gun records the parts used (quality, value, traits)."""
+    ins = [(NBT(m('blueprint'), {'Gun': gun_id}), 1, False), (T(PART_SLOT_TAG['receiver']), 1),
+           (T(PART_SLOT_TAG['barrel']), nb), (T(PART_SLOT_TAG['trigger']), 1)]
+    roles = ['', 'receiver', 'barrel', 'trigger']
+    if has_stock:
+        ins.append((T(PART_SLOT_TAG['stock']), 1))
+        roles.append('stock')
+    for item_ing, n in extra:
+        ins.append((item_ing, n))
+        roles.append('')
+    machine(path, FAB, ins, out, time, ept, roles=roles)
+
+
+def parts_nbt(tier, nb, has_stock):
+    p_ = 'receiver:"%s",barrel:"%s",barrels:%d,trigger:"%s"' % (m(f'{tier}_receiver'), m(f'{tier}_barrel'), nb, m(f'{tier}_trigger_group'))
+    if has_stock:
+        p_ += ',stock:"%s"' % m(f'{tier}_stock')
+    return 'TycoonParts:{%s}' % p_
+
+
+GUN_LAYOUT = {}  # gun id -> (barrels, has stock)
 for gid, tier, pattern in GUNS:
     info = REF['guns'][gid]
     vc = vcond(GUN_MIN.get(gid))
@@ -813,21 +843,21 @@ for gid, tier, pattern in GUNS:
             key[ch] = ing
             cost += letters.count(ch) * c(ck)
     nbt = gun_nbt(gid, info['fire'])
-    shaped(f'guns/{tier}/{gid}', pattern, key, result('tacz:modern_kinetic_gun', 1, nbt), mechanical=tier != 'scrap',
-           extra_conditions=vc or None)
-    # Arms Fabricator: blueprint + parts only, fewer barrels
     nb = 2 if letters.count('B') >= 3 else 1
-    fab = [(NBT(m('blueprint'), {'Gun': f'tacz:{gid}'}), 1, False), (I(m(f'{tier}_receiver')), 1),
-           (I(m(f'{tier}_barrel')), nb), (I(m(f'{tier}_trigger_group')), 1)]
+    # crafting table / mechanical crafter: a fixed set of parts of the gun's usual tier
+    crafted_nbt = nbt[:-1] + ',' + parts_nbt(tier, nb, 'K' in letters) + '}'
+    shaped(f'guns/{tier}/{gid}', pattern, key, result('tacz:modern_kinetic_gun', 1, crafted_nbt), mechanical=tier != 'scrap',
+           extra_conditions=vc or None)
+    # Arms Fabricator: one blueprint, any parts - the parts decide the gun's quality and value
     fab_cost = BEST[m(f'{tier}_receiver')] + nb * BEST[m(f'{tier}_barrel')] + BEST[m(f'{tier}_trigger_group')]
     if 'K' in letters:
-        fab.append((I(m(f'{tier}_stock')), 1))
         fab_cost += BEST[m(f'{tier}_stock')]
-    machine(f'guns/{gid}', FAB, fab, result('tacz:modern_kinetic_gun', 1, nbt), 200, 60, extra_conditions=vc or None)
+    assembly(f'assembly/{gid}', f'tacz:{gid}', 'K' in letters, nb, [], result('tacz:modern_kinetic_gun', 1, nbt))
+    GUN_LAYOUT[f'tacz:{gid}'] = (nb, 'K' in letters)
     # reverse engineer a gun into its blueprint (gun is not consumed)
     machine(f'blueprints/{gid}', FAB, [(NBT('tacz:modern_kinetic_gun', {'GunId': f'tacz:{gid}'}), 1, False),
                                        (I('minecraft:paper'), 8), (T('forge:dyes/blue'), 1)],
-            result(m('blueprint'), 1, blueprint_nbt(f'tacz:{gid}', TIER_NUM[tier])), 400, 40, extra_conditions=vc or None)
+            result(m('blueprint'), 1, blueprint_nbt(f'tacz:{gid}')), 400, 40, extra_conditions=vc or None)
     mult, flat = GUN_MARKUP[tier]
     t_cost = table_cost(REF['gun_recipes'][gid]) if gid in REF['gun_recipes'] else 0
     # tier ladder first; guns TaCZ itself makes expensive get up to a 40% premium
@@ -1233,20 +1263,18 @@ def build_tycoon_arms():
                 key[ch] = ing
                 cost += letters.count(ch) * c(ck)
         out = result('tacz:modern_kinetic_gun', 1, gun_nbt(aid, mode, CUSTOM_NS))
-        shaped(f'guns/tycoon_arms/{aid}', pattern, key, out, mechanical=tier != 'scrap')
         nb = 2 if letters.count('B') >= 3 else 1
-        fab = [(NBT(m('blueprint'), {'Gun': gun_id}), 1, False), (I(m(f'{tier}_receiver')), 1),
-               (I(m(f'{tier}_barrel')), nb), (I(m(f'{tier}_trigger_group')), 1)]
+        crafted = result('tacz:modern_kinetic_gun', 1, gun_nbt(aid, mode, CUSTOM_NS)[:-1] + ',' + parts_nbt(tier, nb, 'K' in letters) + '}')
+        shaped(f'guns/tycoon_arms/{aid}', pattern, key, crafted, mechanical=tier != 'scrap')
         fab_cost = BEST[m(f'{tier}_receiver')] + nb * BEST[m(f'{tier}_barrel')] + BEST[m(f'{tier}_trigger_group')]
         if 'K' in letters:
-            fab.append((I(m(f'{tier}_stock')), 1))
             fab_cost += BEST[m(f'{tier}_stock')]
-        fab.append((I(sig_item), sig_n))
         fab_cost += SIG_COST[sig_item] * sig_n
-        machine(f'guns/{aid}', FAB, fab, out, 220, 60)
+        assembly(f'assembly/{aid}', gun_id, 'K' in letters, nb, [(I(sig_item), sig_n)], out, 220, 60)
+        GUN_LAYOUT[gun_id] = (nb, 'K' in letters)
         machine(f'blueprints/{aid}', FAB, [(NBT('tacz:modern_kinetic_gun', {'GunId': gun_id}), 1, False),
                                            (I('minecraft:paper'), 8), (T('forge:dyes/blue'), 1)],
-                result(m('blueprint'), 1, blueprint_nbt(gun_id, TIER_NUM[tier])), 400, 40)
+                result(m('blueprint'), 1, blueprint_nbt(gun_id)), 400, 40)
         mult, flat = GUN_MARKUP[tier]
         price = round((cost * mult + flat) * 1.15 / 5) * 5
         GUN_PRICE[gun_id] = price
@@ -1663,6 +1691,30 @@ for slot, (slabel, cast, mb, std, sprite) in PART_SLOTS.items():
     machine(f'tinkered_parts/{pid}', FAB, [(I(m(std)), 1), (I(INGOT), mb // 90)], result(m(pid)), 200, 60)
 
 # =====================================================================
+# 10i. GUNSMITH BENCH: swap the parts of a finished gun
+# =====================================================================
+shaped('business/gunsmith_bench', ['GTG', 'WWW', 'I I'],
+       {'G': GS, 'T': I('minecraft:smithing_table'), 'W': T('minecraft:planks'), 'I': T('forge:ingots/iron')},
+       result(m('gunsmith_bench')))
+LANG.update({
+    'block.tacztycoon.gunsmith_bench': 'Gunsmith Bench',
+    'block.tacztycoon.gunsmith_bench.desc': 'Swap the parts of a finished gun: put the gun and a new part in, take the upgraded gun out. The old part comes back to you.',
+    'gui.tacztycoon.bench.gun': 'Gun', 'gui.tacztycoon.bench.part': 'Part',
+    'gui.tacztycoon.bench.hint': 'Fit a receiver, barrel, trigger or stock',
+    'gui.tacztycoon.bench.empty': 'Place a gun to see its parts',
+    'gui.tacztycoon.bench.quality': 'Quality: %s (%s dmg)', 'gui.tacztycoon.bench.value': 'Sells for %s',
+    'gui.tacztycoon.bench.preview': 'Preview of the upgraded gun',
+    'tooltip.tacztycoon.quality': 'Quality: %s (%s damage)',
+    'tooltip.tacztycoon.slot.stock': 'Stock',
+    'quality.tacztycoon.scrap': 'Scrap', 'quality.tacztycoon.standard': 'Standard',
+    'quality.tacztycoon.military': 'Military-Grade', 'quality.tacztycoon.elite': 'Elite',
+    'item.tacztycoon.blueprint.desc': 'One blueprint per gun, never used up. In an Arms Fabricator, add any receiver, barrel, '
+                                      'trigger group (and stock): the parts decide how good the gun is and what it sells for.',
+    'item.tacztycoon.blueprint.legendary_desc': 'Arms Fabricator: this blueprint + the base gun + a Legendary Core + the signature item.',
+    'tooltip.tacztycoon.part_apply': 'Build it into a gun in the Arms Fabricator, or fit it to a finished gun at a Gunsmith Bench.',
+})
+
+# =====================================================================
 # 11. PRICES
 # =====================================================================
 price_entries = []
@@ -1779,7 +1831,7 @@ SHOP['40_gear'] = ('gear', [
     attach('scope_elcan_4x', 1200, 3), attach('scope_lpvo_1_6', 1500, 3), attach('muzzle_silencer_vulture', 1500, 3),
     attach('sniper_extended_mag_2', 900, 3), attach('ammo_mod_hp', 900, 3), attach('ammo_mod_i', 1200, 3), attach('extended_mag_3', 1500, 3),
     attach('scope_standard_8x', 3000, 4), attach('ammo_mod_he', 4000, 4), attach('stock_militech_b5', 2000, 4),
-    offer(m('frag_grenade'), 4, 140, 1), offer(m('smoke_grenade'), 4, 100, 1), offer(m('flashbang'), 4, 140, 2),
+    offer(m('gunsmith_bench'), 1, 400, 1), offer(m('frag_grenade'), 4, 140, 1), offer(m('smoke_grenade'), 4, 100, 1), offer(m('flashbang'), 4, 140, 2),
     offer(m('incendiary_grenade'), 4, 160, 2),
     offer(m('tactical_helmet'), 1, 150, 1), offer(m('tactical_vest'), 1, 250, 1), offer(m('tactical_leggings'), 1, 220, 1),
     offer(m('tactical_boots'), 1, 130, 1),
@@ -1931,27 +1983,41 @@ def main():
                        'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 
     self_drop('shipping_crate')
-    TX.machine_casing().render(MACH).save(os.path.join(bdir, 'machine_side.png'))
-    TX.machine_casing(True).render(MACH).save(os.path.join(bdir, 'machine_top.png'))
-    for mid in MACHINES:
-        for on in (False, True):
-            suffix = '_on' if on else ''
-            TX.machine_front(mid, on).render(MACH).save(os.path.join(bdir, f'{mid}_front{suffix}.png'))
-            write_json(os.path.join(ASSETS, f'models/block/{mid}{suffix}.json'), {
-                'parent': 'minecraft:block/orientable',
-                'textures': {'top': f'{MODID}:block/machine_top', 'front': f'{MODID}:block/{mid}_front{suffix}',
-                             'side': f'{MODID}:block/machine_side'}})
+    # 3D machine models (Blockbench-style elements + a pixel texture atlas per machine; see tools/models3d.py)
+    mdir = os.path.join(bdir, 'machines')
+    os.makedirs(mdir, exist_ok=True)
+
+    def write_3d(mid, boxes, lit_variants):
+        M3.validate(boxes)
+        res = M3.build(mid, boxes)
+        tex_off = f'{MODID}:block/machines/{mid}'
+        res['off'].save(os.path.join(mdir, f'{mid}.png'))
+        write_json(os.path.join(ASSETS, f'models/block/{mid}.json'), res['model'](lambda b: not b.part, tex_off))
+        if lit_variants:
+            tex_on = tex_off
+            if res['on'] is not None:
+                tex_on = f'{MODID}:block/machines/{mid}_on'
+                res['on'].save(os.path.join(mdir, f'{mid}_on.png'))
+                write_json(os.path.join(mdir, f'{mid}_on.png.mcmeta'), {'animation': {'frametime': 3}})
+            write_json(os.path.join(ASSETS, f'models/block/{mid}_on.json'), res['model'](lambda b: not b.part, tex_on, glow=True))
+        for part in res['parts']:
+            write_json(os.path.join(ASSETS, f'models/block/{mid}_{part}.json'), res['model'](lambda b, p=part: b.part == p, tex_off))
+        write_json(os.path.join(ASSETS, f'models/item/{mid}.json'), res['model'](lambda b: True, tex_off, parent='minecraft:block/block'))
         variants = OrderedDict()
         for facing, y in [('north', 0), ('east', 90), ('south', 180), ('west', 270)]:
-            for lit in ('false', 'true'):
+            for lit in (('false', 'true') if lit_variants else (None,)):
                 v = OrderedDict([('model', f'{MODID}:block/{mid}' + ('_on' if lit == 'true' else ''))])
                 if y:
                     v['y'] = y
-                variants[f'facing={facing},lit={lit}'] = v
+                variants[f'facing={facing}' + (f',lit={lit}' if lit else '')] = v
         write_json(os.path.join(ASSETS, f'blockstates/{mid}.json'), {'variants': variants})
-        write_json(os.path.join(ASSETS, f'models/item/{mid}.json'), {'parent': f'{MODID}:block/{mid}'})
         self_drop(mid)
-    write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'), {'replace': False, 'values': [f'{MODID}:shipping_crate']})
+
+    for mid in MACHINES:
+        write_3d(mid, M3.MACHINES[mid], True)
+    write_3d('gunsmith_bench', M3.BENCH, False)
+    write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'),
+               {'replace': False, 'values': [f'{MODID}:shipping_crate', f'{MODID}:gunsmith_bench']})
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/pickaxe.json'),
                {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES]
                 + [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore', f'{MODID}:chlorophyte_block']})
@@ -2011,6 +2077,12 @@ def main():
     tag('forge/tags/fluids/molten_chlorophyte', [f'{MODID}:molten_chlorophyte', f'{MODID}:flowing_molten_chlorophyte'])
     tag('minecraft/tags/blocks/needs_diamond_tool', ore_ids)
     tag('minecraft/tags/blocks/needs_iron_tool', [f'{MODID}:chlorophyte_block'])
+    metals = list(TINKER_METALS) + ['chlorophyte']
+    for slot_, suffix in [('receiver', 'receiver'), ('barrel', 'barrel'), ('trigger', 'trigger_group'), ('stock', 'stock')]:
+        values = [m(f'{t}_{suffix}') for t in TIERS]
+        if slot_ != 'stock':
+            values += [m(f'{mt}_gun_{slot_}') for mt in metals]
+        write_json(os.path.join(DATA, f'tags/items/gun_parts/{slot_}.json'), {'replace': False, 'values': values})
 
     adir = os.path.join(ASSETS, 'textures/models/armor')
     os.makedirs(adir, exist_ok=True)
@@ -2108,7 +2180,7 @@ def write_guide():
     for mtype in ['arms_foundry', 'rifling_lathe']:
         for prod, inp, note in GUIDE_MACHINE.get(mtype, []):
             out.append(f'| {prod} ({MACHINE_INFO[mtype][0]}) | {inp} | {note} |')
-    out += ['| Guns (Arms Fabricator) | Blueprint + receiver + barrel(s) + trigger group (+ stock) | No extra materials; long guns need fewer barrels |',
+    out += ['| Guns (Arms Fabricator) | Blueprint + any receiver + barrel(s) + trigger group (+ stock) | Parts decide quality and value; long guns need fewer barrels |',
             '| Ammo (Cartridge Loader) | Casings + bullet heads + gunpowder / smokeless / nitro | 1.3x / 1.6x / 2x the Create line yield |',
             '| Blueprints (Arms Fabricator) | Any gun + 8 paper + blue dye | Reverse-engineers the gun; the gun is returned |\n']
 
@@ -2138,11 +2210,20 @@ def write_guide():
         out.append(f'| {name} | {mach} | {inputs} | {money(cost)} | {money(cost * SELL_MARKUP["part"])} |')
     out.append('\n\\* With Mekanism installed. Without it, a Precision Mechanism / Electron Tube is used instead.\n')
 
-    out += ['## Guns\n',
-            'Scrap guns fit in a crafting table; every other tier is built with Create Mechanical Crafters, or in the Arms Fabricator with a blueprint (cheaper). '
-            '"Added in" is the TaCZ version that introduced the gun; on older TaCZ versions it simply does not appear.\n',
-            '"Factory" is the Arms Fabricator with parts and materials from the other Tycoon machines. "Saving" compares it with the old Gun Smith Table recipe.\n',
-            '| Gun | Tier | Type | Ammo | Create (mech. crafting) | Factory | Old table cost | Saving | Sells for | Added in |',
+    out += ['## Guns: one blueprint, any parts\n',
+            'Every gun has **one blueprint**. In the **Arms Fabricator**, put the blueprint (never used up) next to **any** receiver, barrel '
+            '(two matching barrels for long guns), trigger group and, for guns with a stock, any stock. Scrap, Standard, Military-Grade, Elite, '
+            "Tinkers' metal and Chlorophyte parts all fit, and you can mix them. The gun remembers its parts:\n",
+            '- **Quality** = the weighted grade of its parts (receiver and barrel count most): Scrap x0.90 damage, Standard x1.00, '
+            'Military-Grade x1.10, Elite x1.20. Tinkers metal parts count as Standard to Elite depending on the metal; Chlorophyte counts as Elite.',
+            '- **Value**: the Arms Dealer pays 1.8x the sell value of its parts + $50 + 15% of the gun model\'s list price.',
+            '- **Traits**: every Tinkers or Chlorophyte barrel / receiver / trigger adds its metal\'s trait.',
+            '- **Gunsmith Bench**: swap a part on a finished gun (gun + new part in, upgraded gun out, old part back to you). '
+            'Barrels are swapped in matching pairs on guns built with two.\n',
+            'Scrap guns also fit in a crafting table and every other gun on Create Mechanical Crafters; those routes always use the gun\'s usual '
+            'tier of parts. "Added in" is the TaCZ version that introduced the gun; on older TaCZ versions it simply does not appear. '
+            'The columns below use the usual tier\'s parts: "Factory" is the Arms Fabricator with machine-made parts, "Saving" compares it with the old Gun Smith Table recipe.\n',
+            '| Gun | Usual tier | Type | Ammo | Create (mech. crafting) | Factory | Old table cost | Saving | List price | Added in |',
             '|---|---|---|---|---|---|---|---|---|---|']
     for g in GUIDE_GUNS:
         saving = f"{1 - g['fab_cost'] / g['table']:.0%}" if g['table'] else '-'

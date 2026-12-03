@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "tacztycoon:scrap_barrel",
+    "tacztycoon:standard_barrel",
+    "tacztycoon:military_barrel",
+    "tacztycoon:elite_barrel",
+    "tacztycoon:cobalt_gun_barrel",
+    "tacztycoon:manyullyn_gun_barrel",
+    "tacztycoon:hepatizon_gun_barrel",
+    "tacztycoon:queens_slime_gun_barrel",
+    "tacztycoon:slimesteel_gun_barrel",
+    "tacztycoon:pig_iron_gun_barrel",
+    "tacztycoon:rose_gold_gun_barrel",
+    "tacztycoon:amethyst_bronze_gun_barrel",
+    "tacztycoon:netherite_gun_barrel",
+    "tacztycoon:chlorophyte_gun_barrel"
+  ]
+}

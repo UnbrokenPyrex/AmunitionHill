@@ -132,4 +132,32 @@ public class MachineBlock extends BaseEntityBlock {
         tooltip.add(Component.translatable(this.getDescriptionId() + ".desc").withStyle(net.minecraft.ChatFormatting.GRAY));
         super.appendHoverText(stack, level, tooltip, flag);
     }
+
+    @Override
+    public void animateTick(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+                            net.minecraft.util.RandomSource random) {
+        if (!state.getValue(LIT)) {
+            return;
+        }
+        String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(this));
+        // positions in model pixels for a machine facing north, rotated to the real facing
+        double[] at = id.endsWith("arms_foundry") ? new double[]{12.5, 16.2, 13.5}
+                : id.endsWith("combustion_generator") ? new double[]{5, 16.2, 10} : null;
+        if (at == null || random.nextInt(3) != 0) {
+            return;
+        }
+        net.minecraft.core.Direction f = state.getValue(FACING);
+        double x = at[0] / 16.0 - 0.5;
+        double z = at[2] / 16.0 - 0.5;
+        double rx;
+        double rz;
+        switch (f) {
+            case EAST -> { rx = -z; rz = x; }
+            case SOUTH -> { rx = -x; rz = -z; }
+            case WEST -> { rx = z; rz = -x; }
+            default -> { rx = x; rz = z; }
+        }
+        level.addParticle(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5 + rx, pos.getY() + at[1] / 16.0,
+                pos.getZ() + 0.5 + rz, 0, 0.04, 0);
+    }
 }

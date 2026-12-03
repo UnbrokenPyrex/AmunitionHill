@@ -1,0 +1,55 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacztycoon:blueprint",
+        "nbt": {
+          "Gun": "tacz:rpk"
+        }
+      },
+      "consume": false
+    },
+    {
+      "ingredient": {
+        "tag": "tacztycoon:gun_parts/receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "tacztycoon:gun_parts/barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "tacztycoon:gun_parts/trigger"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "tacztycoon:gun_parts/stock"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacz:rpk\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  },
+  "time": 200,
+  "energy_per_tick": 60,
+  "roles": [
+    "",
+    "receiver",
+    "barrel",
+    "trigger",
+    "stock"
+  ]
+}

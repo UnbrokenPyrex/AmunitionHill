@@ -1,0 +1,5 @@
+data merge block 102 100 110 {Items:{Items:[{Slot:0,id:"minecraft:coal_block",Count:16b}]}}
+data merge block 104 100 110 {Energy:200000,Items:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b},{Slot:1,id:"minecraft:coal",Count:64b}]}}
+data merge block 106 100 110 {Energy:200000,Selected:"tacztycoon:machines/rifling_lathe/standard_barrel",Items:{Items:[{Slot:0,id:"tacztycoon:gun_steel_ingot",Count:64b}]}}
+data merge block 108 100 110 {Energy:200000,Items:{Items:[{Slot:0,id:"tacztycoon:gun_steel_sheet",Count:63b},{Slot:1,id:"create:cogwheel",Count:21b}]}}
+data merge block 110 100 110 {Energy:200000,Items:{Items:[{Slot:0,id:"tacztycoon:pistol_casings",Count:1b},{Slot:1,id:"tacztycoon:bullet_9mm",Count:1b},{Slot:2,id:"minecraft:gunpowder",Count:1b}]}}

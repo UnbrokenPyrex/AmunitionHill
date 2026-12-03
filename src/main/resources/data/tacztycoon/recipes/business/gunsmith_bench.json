@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GTG",
+    "WWW",
+    "I I"
+  ],
+  "key": {
+    "G": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "T": {
+      "item": "minecraft:smithing_table"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:gunsmith_bench"
+  }
+}

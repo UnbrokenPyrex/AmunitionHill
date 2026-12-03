@@ -1,7 +1,15 @@
 package com.tacztycoon.gunmod;
 
+import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.item.TinkeredPartItem;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
@@ -9,32 +17,93 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Tinkered gun parts: a gun has three part slots (barrel, receiver, trigger). Each installed part is made of a
- * Tinkers' Construct metal and gives that metal's trait; two or three parts of the same metal raise the trait level.
- * Stored on the gun as {@code TycoonParts: {barrel: "cobalt", receiver: "manyullyn", trigger: "cobalt"}}.
+ * The parts a gun was built from. Guns are assembled in the Arms Fabricator from one blueprint plus any receiver,
+ * barrel, trigger group (and stock) - scrap, standard, military, elite or a Tinkers' / Chlorophyte part - and the gun
+ * remembers them:
+ * <pre>TycoonParts: {receiver: "tacztycoon:elite_receiver", barrel: "tacztycoon:chlorophyte_gun_barrel", barrels: 2,
+ *               trigger: "tacztycoon:standard_trigger_group", stock: "tacztycoon:military_stock"}</pre>
+ * The parts decide the gun's quality (damage multiplier and sell value) and, for metal parts, its traits. Parts can be
+ * swapped later at a Gunsmith Bench. (Older guns stored just a material name per slot; that still works.)
  */
 public final class GunParts {
     public static final String TAG = "TycoonParts";
-    public static final List<String> SLOTS = List.of("barrel", "receiver", "trigger");
+    public static final List<String> SLOTS = List.of("receiver", "barrel", "trigger", "stock");
+    /** Slots whose metal part gives a trait. */
+    public static final List<String> TRAIT_SLOTS = List.of("barrel", "receiver", "trigger");
     public static final List<String> MATERIALS = List.of("cobalt", "manyullyn", "hepatizon", "queens_slime", "slimesteel",
             "pig_iron", "rose_gold", "amethyst_bronze", "netherite", "chlorophyte");
+    public static final String[] QUALITY = {"scrap", "standard", "military", "elite"};
+    private static final Map<String, Integer> MATERIAL_GRADE = Map.of("cobalt", 3, "manyullyn", 4, "hepatizon", 4,
+            "queens_slime", 4, "slimesteel", 3, "pig_iron", 2, "rose_gold", 2, "amethyst_bronze", 3, "netherite", 4,
+            "chlorophyte", 4);
+    private static final Map<String, Integer> WEIGHT = Map.of("receiver", 3, "barrel", 3, "trigger", 2, "stock", 1);
 
     private GunParts() {
     }
 
-    public static boolean hasParts(ItemStack gun) {
-        CompoundTag tag = gun.getTag();
-        return tag != null && tag.contains(TAG) && !tag.getCompound(TAG).isEmpty();
+    public static TagKey<Item> slotTag(String slot) {
+        return ItemTags.create(new ResourceLocation(TaczTycoon.MODID, "gun_parts/" + slot));
     }
 
     @Nullable
-    public static String installed(ItemStack gun, String slot) {
+    private static CompoundTag parts(ItemStack gun) {
         CompoundTag tag = gun.getTag();
-        if (tag == null || !tag.contains(TAG)) {
+        return tag != null && tag.contains(TAG) ? tag.getCompound(TAG) : null;
+    }
+
+    public static boolean hasParts(ItemStack gun) {
+        CompoundTag parts = parts(gun);
+        return parts != null && !parts.isEmpty();
+    }
+
+    /** Which slot a part item goes in, or null if it is not a gun part. */
+    @Nullable
+    public static String slotOf(ItemStack part) {
+        if (part.isEmpty()) {
             return null;
         }
-        String mat = tag.getCompound(TAG).getString(slot);
-        return MATERIALS.contains(mat) ? mat : null;
+        if (part.getItem() instanceof TinkeredPartItem t) {
+            return t.slot();
+        }
+        for (String slot : SLOTS) {
+            if (part.is(slotTag(slot))) {
+                return slot;
+            }
+        }
+        return null;
+    }
+
+    /** The part item in a slot (empty if none, or if the gun has an old material-only record). */
+    public static ItemStack partStack(ItemStack gun, String slot) {
+        CompoundTag parts = parts(gun);
+        if (parts == null || !parts.contains(slot)) {
+            return ItemStack.EMPTY;
+        }
+        ResourceLocation id = ResourceLocation.tryParse(parts.getString(slot));
+        if (id == null || !parts.getString(slot).contains(":")) {
+            return ItemStack.EMPTY;
+        }
+        Item item = ForgeRegistries.ITEMS.getValue(id);
+        if (item == null || item == Items.AIR) {
+            return ItemStack.EMPTY;
+        }
+        int count = "barrel".equals(slot) ? Math.max(1, parts.getInt("barrels")) : 1;
+        return new ItemStack(item, count);
+    }
+
+    /** The metal (Tinkers or Chlorophyte) in a slot, or null. */
+    @Nullable
+    public static String installed(ItemStack gun, String slot) {
+        CompoundTag parts = parts(gun);
+        if (parts == null) {
+            return null;
+        }
+        String value = parts.getString(slot);
+        if (MATERIALS.contains(value)) {
+            return value; // old format
+        }
+        ItemStack part = partStack(gun, slot);
+        return part.getItem() instanceof TinkeredPartItem t ? t.material() : null;
     }
 
     /** Trait levels by material, in slot order. */
@@ -43,7 +112,7 @@ public final class GunParts {
         if (!hasParts(gun)) {
             return out;
         }
-        for (String slot : SLOTS) {
+        for (String slot : TRAIT_SLOTS) {
             String mat = installed(gun, slot);
             if (mat != null) {
                 out.merge(mat, 1, Integer::sum);
@@ -56,10 +125,88 @@ public final class GunParts {
         return levels.getOrDefault(material, 0);
     }
 
-    /** A copy of the gun with the part fitted (replacing whatever was in that slot). */
-    public static ItemStack install(ItemStack gun, String slot, String material) {
+    /** 1 = scrap, 2 = standard, 3 = military, 4 = elite. */
+    public static int grade(ItemStack part) {
+        if (part.getItem() instanceof TinkeredPartItem t) {
+            return MATERIAL_GRADE.getOrDefault(t.material(), 3);
+        }
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(part.getItem());
+        if (id != null) {
+            for (int i = 0; i < QUALITY.length; i++) {
+                if (id.getPath().startsWith(QUALITY[i] + "_")) {
+                    return i + 1;
+                }
+            }
+        }
+        return 2;
+    }
+
+    /** Weighted part grade, 1.0 (all scrap) to 4.0 (all elite); -1 if the gun has no part record. */
+    public static double quality(ItemStack gun) {
+        CompoundTag parts = parts(gun);
+        if (parts == null) {
+            return -1;
+        }
+        double sum = 0;
+        int weight = 0;
+        for (String slot : SLOTS) {
+            String value = parts.getString(slot);
+            int grade;
+            if (MATERIALS.contains(value)) {
+                grade = MATERIAL_GRADE.get(value);
+            } else {
+                ItemStack part = partStack(gun, slot);
+                if (part.isEmpty()) {
+                    continue;
+                }
+                grade = grade(part);
+            }
+            sum += grade * WEIGHT.get(slot);
+            weight += WEIGHT.get(slot);
+        }
+        return weight == 0 ? -1 : sum / weight;
+    }
+
+    /** x0.90 for all-scrap parts, x1.00 standard, x1.10 military, x1.20 elite. Guns without a record: x1.00. */
+    public static float damageMultiplier(ItemStack gun) {
+        double q = quality(gun);
+        return q < 0 ? 1.0F : (float) (1.0 + 0.1 * (q - 2.0));
+    }
+
+    /** "scrap" / "standard" / "military" / "elite", or null. */
+    @Nullable
+    public static String qualityName(ItemStack gun) {
+        double q = quality(gun);
+        if (q < 0) {
+            return null;
+        }
+        return QUALITY[(int) Math.max(0, Math.min(3, Math.round(q) - 1))];
+    }
+
+    /** A copy of the gun with a different part in a slot. */
+    public static ItemStack install(ItemStack gun, String slot, ItemStack part) {
         ItemStack out = gun.copy();
-        out.getOrCreateTagElement(TAG).putString(slot, material);
+        CompoundTag parts = out.getOrCreateTagElement(TAG);
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(part.getItem());
+        parts.putString(slot, id == null ? "" : id.toString());
+        if ("barrel".equals(slot)) {
+            parts.putInt("barrels", Math.max(1, parts.getInt("barrels")));
+        }
         return out;
+    }
+
+    /** Record of the parts a gun is assembled from (used by the Arms Fabricator). */
+    public static CompoundTag record(Map<String, ItemStack> bySlot) {
+        CompoundTag parts = new CompoundTag();
+        for (Map.Entry<String, ItemStack> e : bySlot.entrySet()) {
+            ResourceLocation id = ForgeRegistries.ITEMS.getKey(e.getValue().getItem());
+            if (id != null) {
+                parts.putString(e.getKey(), id.toString());
+                if ("barrel".equals(e.getKey())) {
+                    parts.putInt("barrels", e.getValue().getCount());
+                }
+            }
+        }
+        return parts;
     }
 }

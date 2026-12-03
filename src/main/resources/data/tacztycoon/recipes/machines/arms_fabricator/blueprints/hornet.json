@@ -32,7 +32,7 @@
   ],
   "result": {
     "item": "tacztycoon:blueprint",
-    "nbt": "{Gun:\"tacztycoon:hornet\",Tier:1}"
+    "nbt": "{Gun:\"tacztycoon:hornet\"}"
   },
   "time": 400,
   "energy_per_tick": 40

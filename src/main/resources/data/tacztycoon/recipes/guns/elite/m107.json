@@ -37,6 +37,6 @@
   },
   "result": {
     "item": "tacz:modern_kinetic_gun",
-    "nbt": "{GunId:\"tacz:m107\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+    "nbt": "{GunId:\"tacz:m107\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b,TycoonParts:{receiver:\"tacztycoon:elite_receiver\",barrel:\"tacztycoon:elite_barrel\",barrels:2,trigger:\"tacztycoon:elite_trigger_group\",stock:\"tacztycoon:elite_stock\"}}"
   }
 }

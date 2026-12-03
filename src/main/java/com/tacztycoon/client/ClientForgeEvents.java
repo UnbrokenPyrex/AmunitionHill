@@ -31,24 +31,35 @@ public final class ClientForgeEvents {
 
     private static final String[] ROMAN = {"", "I", "II", "III"};
 
-    /** Lists the Tinkers' parts fitted to a gun and what their traits do. */
+    /** Lists what a gun was built from: quality, parts, and the traits of metal parts. */
     @SubscribeEvent
     public static void onGunTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         if (!GunParts.hasParts(stack)) {
             return;
         }
-        event.getToolTip().add(Component.translatable("tooltip.tacztycoon.tinkered_header").withStyle(ChatFormatting.GOLD));
+        var tip = event.getToolTip();
+        String q = GunParts.qualityName(stack);
+        if (q != null) {
+            tip.add(Component.translatable("tooltip.tacztycoon.quality", Component.translatable("quality.tacztycoon." + q),
+                    String.format(java.util.Locale.ROOT, "x%.2f", GunParts.damageMultiplier(stack))).withStyle(ChatFormatting.GOLD));
+        }
         for (String slot : GunParts.SLOTS) {
+            ItemStack part = GunParts.partStack(stack, slot);
             String mat = GunParts.installed(stack, slot);
-            if (mat != null) {
-                event.getToolTip().add(Component.literal("  ").append(Component.translatable("tooltip.tacztycoon.tinkered_line",
-                        Component.translatable("tooltip.tacztycoon.slot." + slot), Component.translatable("material.tacztycoon." + mat)))
-                        .withStyle(ChatFormatting.GRAY));
+            Component name;
+            if (!part.isEmpty()) {
+                name = part.getCount() > 1 ? part.getHoverName().copy().append(" x" + part.getCount()) : part.getHoverName();
+            } else if (mat != null) {
+                name = Component.translatable("material.tacztycoon." + mat);
+            } else {
+                continue;
             }
+            tip.add(Component.literal("  ").append(Component.translatable("tooltip.tacztycoon.tinkered_line",
+                    Component.translatable("tooltip.tacztycoon.slot." + slot), name)).withStyle(ChatFormatting.GRAY));
         }
         for (Map.Entry<String, Integer> e : GunParts.levels(stack).entrySet()) {
-            event.getToolTip().add(Component.literal("  ")
+            tip.add(Component.literal("  ")
                     .append(Component.translatable("trait.tacztycoon." + e.getKey()))
                     .append(Component.literal(" " + ROMAN[Math.min(3, e.getValue())] + ": "))
                     .append(Component.translatable("trait.tacztycoon." + e.getKey() + ".desc"))
