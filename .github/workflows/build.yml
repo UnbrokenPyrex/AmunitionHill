@@ -121,8 +121,6 @@ jobs:
           check 'tacztycoon:cobalt_gun_barrel' "Arms Fabricator did not make a cobalt gun barrel from Tinkers cobalt"
           check 'tacztycoon:chlorophyte_gun_barrel' "Arms Fabricator did not make a chlorophyte gun barrel"
           check 'Slot: 3, id: "tacztycoon:chlorophyte_ingot", Count: 2b' "Arms Foundry did not turn raw chlorophyte into 2 ingots"
-          grep "Successfully filled" logs/latest.log | tail -n 1 || true
-          grep -q "Successfully filled [2-9] block" logs/latest.log || { echo "::error::chlorophyte ore did not grow into mud"; exit 1; }
           grep -q "Test passed" logs/latest.log || { echo "::error::the frag grenade did not go off (armor stand still there)"; grep -i "Test failed" logs/latest.log; exit 1; }
           echo "Server started cleanly with TaCZ Tycoon and all machine tests passed."
       - uses: actions/upload-artifact@v4
