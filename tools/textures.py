@@ -993,3 +993,145 @@ def armor_layer(layer, palette, heavy=False, seed=7):
             if heavy:
                 band(x0, 25, x0 + 4, 'A')
     return img
+
+
+# ---------------------------------------------------------------- chlorophyte
+CHLORO_PALETTE = pal('#05210c', '#0f5a22', '#1f9a3a', '#4fd060', '#b8f5a0', a='#0f5a22', A='#1f9a3a', B='#4fd060',
+                     w='#0f5a22', W='#1f9a3a', X='#4fd060')
+
+
+def _noise_block(seed, stops, streaks=False):
+    import random
+    rnd = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    cols = [hexc(c) for c in stops]
+    for y in range(16):
+        band = (y // 3) % 2 if streaks else 0
+        for x in range(16):
+            r = rnd.random()
+            i = 2 + band if r < 0.55 else (1 if r < 0.75 else (3 if r < 0.93 else 0))
+            img.putpixel((x, y), cols[max(0, min(len(cols) - 1, i))])
+    return img
+
+
+def chlorophyte_ore(deepslate=False):
+    if deepslate:
+        img = _noise_block(41, ['#1c1c20', '#2c2c31', '#3a3a40', '#47474e', '#56565e'], streaks=True)
+    else:
+        img = _noise_block(17, ['#555555', '#666666', '#777777', '#868686', '#959595'])
+    # leafy crystal clusters
+    clusters = [(3, 3), (11, 4), (6, 9), (12, 12), (2, 13)]
+    shape = [(0, -1, 'l'), (-1, 0, 'm'), (0, 0, 'h'), (1, 0, 'm'), (0, 1, 'd'), (1, 1, 'd'), (-1, -1, 'm')]
+    p = CHLORO_PALETTE
+    for cx, cy in clusters:
+        for dx, dy, k in shape:
+            x, y = cx + dx, cy + dy
+            if 0 <= x < 16 and 0 <= y < 16:
+                img.putpixel((x, y), p[k])
+    return img
+
+
+def chlorophyte_block():
+    p = CHLORO_PALETTE
+    img = Image.new('RGBA', (16, 16), p['m'])
+    for i in range(16):
+        img.putpixel((i, 0), p['h'])
+        img.putpixel((0, i), p['l'])
+        img.putpixel((i, 15), p['o'])
+        img.putpixel((15, i), p['d'])
+    # leaf vein
+    for i in range(2, 14):
+        img.putpixel((i, i), p['l'])
+    for x, y in [(4, 7), (5, 6), (8, 11), (9, 10), (7, 3), (8, 4), (11, 7), (12, 8)]:
+        img.putpixel((x, y), p['h'])
+    for x, y in [(3, 12), (12, 3)]:
+        img.putpixel((x, y), p['d'])
+    return img
+
+
+RAW_ROWS = [
+    '................',
+    '................',
+    '.....oooo.......',
+    '....ohllmoo.....',
+    '...ohlmmmmdo....',
+    '..ohlmmdmmmdoo..',
+    '..olmmmmmlmmddo.',
+    '.olmmdmmmhlmmdo.',
+    '.olmmmmmmmmmdo..',
+    '..odmmmdmmmdo...',
+    '...oddmmmddo....',
+    '....oodddoo.....',
+    '......ooo.......',
+]
+NUGGET_ROWS = [
+    '................',
+    '................',
+    '................',
+    '................',
+    '.......oo.......',
+    '......ohlo......',
+    '.....ohlmdo.....',
+    '....ohlmmmdo....',
+    '....olmmmddo....',
+    '.....oddddo.....',
+    '......oooo......',
+]
+BUCKET_ROWS = [
+    '................',
+    '....oooooooo....',
+    '...ollllllllo...',
+    '..olGGgGGgGGlo..',
+    '..odGgGGgGgGdo..',
+    '..odllllllllddo.',
+    '..odmmmmmmmmdo..',
+    '...odmmmmmmdo...',
+    '...odmmmmmmdo...',
+    '....odmmmmdo....',
+    '....odmmmmdo....',
+    '.....oddddo.....',
+    '......oooo......',
+]
+
+
+def raw_chunk():
+    cv = Canvas()
+    cv.ascii(RAW_ROWS)
+    return cv
+
+
+def nugget():
+    cv = Canvas()
+    cv.ascii(NUGGET_ROWS, 0, 2)
+    return cv
+
+
+def bucket(fill_dark, fill_light):
+    cv = Canvas()
+    cv.ascii(BUCKET_ROWS)
+    p = pal('#202226', '#4a4f57', '#7a818b', '#a9b0ba', '#d9dee5', extra={'g': fill_dark, 'G': fill_light})
+    return cv.render(p)
+
+
+def molten_frames(size, frames, stops, seed=3):
+    """Animated molten-metal texture: a vertical strip of frames of drifting blobby noise."""
+    import math
+    import random
+    rnd = random.Random(seed)
+    cols = [hexc(c) for c in stops]
+    blobs = [(rnd.random() * size, rnd.random() * size, 2 + rnd.random() * size / 4, rnd.random() * 6.28) for _ in range(9)]
+    img = Image.new('RGBA', (size, size * frames))
+    for f in range(frames):
+        t = f / frames * 2 * math.pi
+        for y in range(size):
+            for x in range(size):
+                v = 0.0
+                for bx, by, br, ph in blobs:
+                    cx = (bx + size * 0.15 * math.sin(t + ph)) % size
+                    cy = (by + f * size / frames) % size
+                    dx = min(abs(x - cx), size - abs(x - cx))
+                    dy = min(abs(y - cy), size - abs(y - cy))
+                    v += math.exp(-(dx * dx + dy * dy) / (br * br))
+                i = min(len(cols) - 1, int(v * 1.6))
+                img.putpixel((x, y + f * size), cols[i])
+    return img

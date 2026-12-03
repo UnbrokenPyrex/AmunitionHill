@@ -10,6 +10,7 @@ import com.tacztycoon.registry.ModBlockEntities;
 import com.tacztycoon.registry.ModBlocks;
 import com.tacztycoon.registry.ModCreativeTabs;
 import com.tacztycoon.registry.ModEntities;
+import com.tacztycoon.registry.ModFluids;
 import com.tacztycoon.registry.ModItems;
 import com.tacztycoon.registry.ModMenus;
 import com.tacztycoon.entity.GrenadeEntity;
@@ -42,6 +43,8 @@ public class TaczTycoon {
 
     public TaczTycoon() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModFluids.FLUID_TYPES.register(modBus);
+        ModFluids.FLUIDS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);

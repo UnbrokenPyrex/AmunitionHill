@@ -31,6 +31,12 @@ public final class ModItems {
     public static final RegistryObject<Item> CARTRIDGE_LOADER = blockItem("cartridge_loader", ModBlocks.CARTRIDGE_LOADER);
     public static final RegistryObject<Item> ARMS_FABRICATOR = blockItem("arms_fabricator", ModBlocks.ARMS_FABRICATOR);
     public static final RegistryObject<Item> COMBUSTION_GENERATOR = blockItem("combustion_generator", ModBlocks.COMBUSTION_GENERATOR);
+    public static final RegistryObject<Item> CHLOROPHYTE_ORE = ITEMS.register("chlorophyte_ore",
+            () -> new DescribedBlockItem(ModBlocks.CHLOROPHYTE_ORE.get(), new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> DEEPSLATE_CHLOROPHYTE_ORE = ITEMS.register("deepslate_chlorophyte_ore",
+            () -> new DescribedBlockItem(ModBlocks.DEEPSLATE_CHLOROPHYTE_ORE.get(), new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> CHLOROPHYTE_BLOCK = ITEMS.register("chlorophyte_block",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.CHLOROPHYTE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> BLUEPRINT = ITEMS.register("blueprint",
             () -> new BlueprintItem(new Item.Properties().stacksTo(1)));
 

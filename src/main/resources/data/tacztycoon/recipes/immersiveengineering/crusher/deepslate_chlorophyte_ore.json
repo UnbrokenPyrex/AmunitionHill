@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "item": "tacztycoon:deepslate_chlorophyte_ore"
+  },
+  "result": {
+    "item": "tacztycoon:raw_chlorophyte",
+    "count": 2
+  },
+  "secondaries": []
+}

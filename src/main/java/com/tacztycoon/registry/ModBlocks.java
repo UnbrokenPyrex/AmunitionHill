@@ -1,10 +1,13 @@
 package com.tacztycoon.registry;
 
 import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.block.ChlorophyteOreBlock;
 import com.tacztycoon.block.ShippingCrateBlock;
 import com.tacztycoon.machine.MachineBlock;
 import com.tacztycoon.machine.MachineType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -28,6 +31,20 @@ public final class ModBlocks {
     public static final RegistryObject<Block> CARTRIDGE_LOADER = machine("cartridge_loader", MachineType.CARTRIDGE_LOADER);
     public static final RegistryObject<Block> ARMS_FABRICATOR = machine("arms_fabricator", MachineType.ARMS_FABRICATOR);
     public static final RegistryObject<Block> COMBUSTION_GENERATOR = machine("combustion_generator", null);
+
+    public static final RegistryObject<Block> CHLOROPHYTE_ORE = BLOCKS.register("chlorophyte_ore",
+            () -> new ChlorophyteOreBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops().strength(4.0F, 4.0F).lightLevel(s -> 3)));
+    public static final RegistryObject<Block> DEEPSLATE_CHLOROPHYTE_ORE = BLOCKS.register("deepslate_chlorophyte_ore",
+            () -> new ChlorophyteOreBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DEEPSLATE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops().strength(5.5F, 4.0F).sound(SoundType.DEEPSLATE).lightLevel(s -> 3)));
+    public static final RegistryObject<Block> CHLOROPHYTE_BLOCK = BLOCKS.register("chlorophyte_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.EMERALD).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL)));
+    public static final RegistryObject<LiquidBlock> MOLTEN_CHLOROPHYTE = BLOCKS.register("molten_chlorophyte",
+            () -> new LiquidBlock(ModFluids.MOLTEN_CHLOROPHYTE, BlockBehaviour.Properties.copy(Blocks.LAVA).noLootTable()));
 
     private static RegistryObject<Block> machine(String name, MachineType type) {
         return BLOCKS.register(name, () -> new MachineBlock(BlockBehaviour.Properties.of()

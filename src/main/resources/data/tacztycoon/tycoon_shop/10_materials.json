@@ -127,6 +127,12 @@
       "item": "minecraft:netherite_scrap",
       "price": 900,
       "rank": 4
+    },
+    {
+      "item": "tacztycoon:raw_chlorophyte",
+      "count": 4,
+      "price": 360,
+      "rank": 3
     }
   ]
 }

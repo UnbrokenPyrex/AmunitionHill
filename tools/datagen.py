@@ -1582,6 +1582,87 @@ LANG.update({
 })
 
 # =====================================================================
+# 10h. CHLOROPHYTE: a living jungle metal with its own ore, smeltery fluid and gun parts
+# =====================================================================
+CHLORO = TX.CHLORO_PALETTE
+CHLORO_FLUID = 'forge:molten_chlorophyte'
+item('raw_chlorophyte', 'Raw Chlorophyte', rarity='RARE',
+     desc='Living ore from deep under the jungle. Smelt it, or get 2 ingots per piece in an Arms Foundry.',
+     tex=lambda: TX.raw_chunk().render(CHLORO))
+item('chlorophyte_ingot', 'Chlorophyte Ingot', rarity='RARE', desc='A bar of living metal. Makes Chlorophyte gun parts.',
+     tex=lambda: TX.from_rows(TX.INGOT_ROWS, gem=True).render(CHLORO))
+item('chlorophyte_nugget', 'Chlorophyte Nugget', rarity='RARE', tex=lambda: TX.nugget().render(CHLORO))
+item('molten_chlorophyte_bucket', 'Molten Chlorophyte Bucket', rarity='RARE', stack=1, tex=lambda: TX.bucket('#0f5a22', '#4fd060'),
+     java='new BucketItem(ModFluids.MOLTEN_CHLOROPHYTE, PROPS.craftRemainder(Items.BUCKET))')
+LANG['block.tacztycoon.chlorophyte_ore'] = 'Chlorophyte Ore'
+LANG['block.tacztycoon.chlorophyte_ore.desc'] = 'Found deep under jungles. Below y=32 it slowly grows into nearby mud and moss blocks.'
+LANG['block.tacztycoon.deepslate_chlorophyte_ore'] = 'Deepslate Chlorophyte Ore'
+LANG['block.tacztycoon.deepslate_chlorophyte_ore.desc'] = LANG['block.tacztycoon.chlorophyte_ore.desc']
+LANG['block.tacztycoon.chlorophyte_block'] = 'Block of Chlorophyte'
+LANG['block.tacztycoon.molten_chlorophyte'] = 'Molten Chlorophyte'
+LANG['fluid.tacztycoon.molten_chlorophyte'] = 'Molten Chlorophyte'
+RAW, INGOT, NUGGET = m('raw_chlorophyte'), m('chlorophyte_ingot'), m('chlorophyte_nugget')
+ORES = [m('chlorophyte_ore'), m('deepslate_chlorophyte_ore')]
+setcost(RAW, 25.0)
+setcost(INGOT, 30.0)
+for src in [RAW] + ORES:
+    short = src.split(':')[1]
+    cooking(f'chlorophyte/{short}_smelting', 'smelting', I(src), INGOT, xp=1.0)
+    cooking(f'chlorophyte/{short}_blasting', 'blasting', I(src), INGOT, xp=1.0, time=100)
+shapeless('chlorophyte/ingot_from_nuggets', [I(NUGGET)] * 9, result(INGOT))
+shapeless('chlorophyte/nuggets_from_ingot', [I(INGOT)], result(NUGGET, 9))
+shapeless('chlorophyte/block_from_ingots', [I(INGOT)] * 9, result(m('chlorophyte_block')))
+shapeless('chlorophyte/ingots_from_block', [I(m('chlorophyte_block'))], result(INGOT, 9))
+machine('chlorophyte_ingot', F, [(I(RAW), 1)], result(INGOT, 2), 120,
+        guide=('Chlorophyte Ingot', 'Raw Chlorophyte', '2 (a furnace gives 1)'))
+for ore, rock in zip(ORES, ['minecraft:cobblestone', 'minecraft:cobbled_deepslate']):
+    short = ore.split(':')[1]
+    create_proc(f'chlorophyte/{short}_crushing', 'crushing', [I(ore)],
+                [result(RAW), OrderedDict([('item', RAW), ('chance', 0.75)]),
+                 OrderedDict([('item', 'create:experience_nugget'), ('chance', 0.75)]), OrderedDict([('item', rock), ('chance', 0.12)])],
+                time=250)
+    mek(f'chlorophyte/{short}_enriching', OrderedDict([('type', 'mekanism:enriching'), ('input', {'ingredient': I(ore)}),
+                                                     ('output', result(RAW, 2))]))
+    add_recipe(f'immersiveengineering/crusher/{short}', OrderedDict([
+        ('type', f'{IE}:crusher'), ('energy', 6000), ('input', I(ore)), ('result', result(RAW, 2)), ('secondaries', [])]))
+    add_recipe(f'tconstruct/melting/{short}', OrderedDict([
+        ('type', f'{TIC}:melting'), ('ingredient', I(ore)), ('result', OrderedDict([('amount', 180), ('tag', CHLORO_FLUID)])),
+        ('temperature', 1000), ('time', 120)]))
+for it, amt in [(RAW, 90), (INGOT, 90), (NUGGET, 10), (m('chlorophyte_block'), 810)]:
+    add_recipe(f'tconstruct/melting/{it.split(":")[1]}', OrderedDict([
+        ('type', f'{TIC}:melting'), ('ingredient', I(it)), ('result', OrderedDict([('amount', amt), ('tag', CHLORO_FLUID)])),
+        ('temperature', 1000), ('time', max(20, amt * 2 // 3))]))
+for shape, amt, res in [('ingot', 90, INGOT), ('nugget', 10, NUGGET)]:
+    for use in ('multi_use', 'single_use'):
+        obj = OrderedDict([('type', f'{TIC}:casting_table'), ('cast', T(f'{TIC}:casts/{use}/{shape}'))])
+        if use == 'single_use':
+            obj['cast_consumed'] = True
+        obj.update([('cooling_time', 60 if shape == 'ingot' else 20), ('fluid', OrderedDict([('amount', amt), ('tag', CHLORO_FLUID)])),
+                    ('result', res)])
+        add_recipe(f'tconstruct/casting/chlorophyte_{shape}_{use}', obj)
+add_recipe('tconstruct/casting/chlorophyte_block', OrderedDict([
+    ('type', f'{TIC}:casting_basin'), ('cooling_time', 180), ('fluid', OrderedDict([('amount', 810), ('tag', CHLORO_FLUID)])),
+    ('result', m('chlorophyte_block'))]))
+# Chlorophyte gun parts: smeltery casting (with Tinkers) or Arms Fabricator (always)
+LANG[f'material.{MODID}.chlorophyte'] = 'Chlorophyte'
+LANG[f'trait.{MODID}.chlorophyte'] = "Jungle's Wrath"
+CHLORO_TRAIT = ('Hits burst into poison spores (up to 2.5 blocks wide) and jungle vines slow the target. +10% damage per level '
+                'inside jungle biomes, and holding the gun in open daylight heals you 1 HP every 4 seconds per level (Photosynthesis).')
+LANG[f'trait.{MODID}.chlorophyte.desc'] = CHLORO_TRAIT
+GUIDE_TRAITS.append(('Chlorophyte', "Jungle's Wrath", CHLORO_TRAIT))
+for slot, (slabel, cast, mb, std, sprite) in PART_SLOTS.items():
+    pid = f'chlorophyte_gun_{slot}'
+    item(pid, f'Chlorophyte Gun {slabel}', rarity='EPIC', stack=16, tex=(lambda f=sprite: f().render(CHLORO)),
+         java=f'new TinkeredPartItem(PROPS, "chlorophyte", "{slot}")')
+    add_recipe(f'tconstruct/casting/parts/{pid}', OrderedDict([
+        ('type', f'{TIC}:casting_table'), ('cast', I(m(cast))), ('cooling_time', 40 + mb // 3),
+        ('fluid', OrderedDict([('amount', mb), ('tag', CHLORO_FLUID)])), ('result', m(pid))]))
+    add_recipe(f'tconstruct/melting/parts/{pid}', OrderedDict([
+        ('type', f'{TIC}:melting'), ('ingredient', I(m(pid))), ('result', OrderedDict([('amount', mb), ('tag', CHLORO_FLUID)])),
+        ('temperature', 1000), ('time', 40 + mb // 3)]))
+    machine(f'tinkered_parts/{pid}', FAB, [(I(m(std)), 1), (I(INGOT), mb // 90)], result(m(pid)), 200, 60)
+
+# =====================================================================
 # 11. PRICES
 # =====================================================================
 price_entries = []
@@ -1592,6 +1673,8 @@ for aid, price in AMMO_PRICE.items():
     price_entries.append(OrderedDict([('item', 'tacz:ammo'), ('nbt', ammo_nbt(aid)), ('price', price)]))
 for aid, price in ATTACH_PRICE.items():
     price_entries.append(OrderedDict([('item', 'tacz:attachment'), ('nbt', '{AttachmentId:"tacz:%s"}' % aid), ('price', price)]))
+for aid_, p_ in [('raw_chlorophyte', 25.0), ('chlorophyte_ingot', 35.0), ('chlorophyte_nugget', 3.5), ('chlorophyte_block', 315.0)]:
+    price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
 for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()):
     price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
 price_entries.append(OrderedDict([('item', 'tacz:modern_kinetic_gun'), ('price', 50)]))
@@ -1650,7 +1733,7 @@ SHOP['10_materials'] = ('materials', [
     offer('create:brass_ingot', 16, 128, 1), offer('minecraft:obsidian', 8, 64, 1), offer('minecraft:blaze_rod', 4, 60, 1),
     offer('mekanism:ingot_lead', 16, 64, 1), offer('mekanism:ingot_osmium', 16, 96, 1), offer('mekanism:ingot_steel', 16, 192, 2),
     offer('minecraft:diamond', 1, 120, 2), offer('minecraft:tnt', 4, 100, 2), offer('minecraft:spyglass', 1, 30, 2),
-    offer('minecraft:netherite_scrap', 1, 900, 4),
+    offer('minecraft:netherite_scrap', 1, 900, 4), offer(m('raw_chlorophyte'), 4, 360, 3),
 ])
 SHOP['20_create'] = ('create', [
     offer('create:andesite_alloy', 16, 64), offer('create:shaft', 16, 16), offer('create:cogwheel', 16, 48),
@@ -1807,7 +1890,7 @@ def clean(path):
 
 
 def main():
-    for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags']:
+    for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags', 'worldgen', 'forge']:
         clean(os.path.join(DATA, sub))
     for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'textures/models', 'display', 'blockstates']:
         clean(os.path.join(ASSETS, sub))
@@ -1870,7 +1953,64 @@ def main():
         self_drop(mid)
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'), {'replace': False, 'values': [f'{MODID}:shipping_crate']})
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/pickaxe.json'),
-               {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES]})
+               {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES]
+                + [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore', f'{MODID}:chlorophyte_block']})
+
+    # chlorophyte blocks, fluid, worldgen and tags
+    TX.chlorophyte_ore().save(os.path.join(bdir, 'chlorophyte_ore.png'))
+    TX.chlorophyte_ore(True).save(os.path.join(bdir, 'deepslate_chlorophyte_ore.png'))
+    TX.chlorophyte_block().save(os.path.join(bdir, 'chlorophyte_block.png'))
+    molten = ['#0a3a14', '#127a2a', '#1c9a36', '#30c050', '#7ae890']
+    TX.molten_frames(16, 16, molten).save(os.path.join(bdir, 'molten_chlorophyte_still.png'))
+    TX.molten_frames(32, 16, molten, seed=9).save(os.path.join(bdir, 'molten_chlorophyte_flow.png'))
+    for tex, ft in [('molten_chlorophyte_still', 3), ('molten_chlorophyte_flow', 2)]:
+        write_json(os.path.join(bdir, f'{tex}.png.mcmeta'), {'animation': {'frametime': ft, 'interpolate': True}})
+    for b in ['chlorophyte_ore', 'deepslate_chlorophyte_ore', 'chlorophyte_block']:
+        write_json(os.path.join(ASSETS, f'blockstates/{b}.json'), {'variants': {'': {'model': f'{MODID}:block/{b}'}}})
+        write_json(os.path.join(ASSETS, f'models/block/{b}.json'), {'parent': 'minecraft:block/cube_all',
+                                                                    'textures': {'all': f'{MODID}:block/{b}'}})
+        write_json(os.path.join(ASSETS, f'models/item/{b}.json'), {'parent': f'{MODID}:block/{b}'})
+    write_json(os.path.join(ASSETS, 'blockstates/molten_chlorophyte.json'), {'variants': {'': {'model': f'{MODID}:block/molten_chlorophyte'}}})
+    write_json(os.path.join(ASSETS, 'models/block/molten_chlorophyte.json'), {'textures': {'particle': f'{MODID}:block/molten_chlorophyte_still'}})
+    self_drop('chlorophyte_block')
+    for ore in ['chlorophyte_ore', 'deepslate_chlorophyte_ore']:
+        write_json(os.path.join(DATA, f'loot_tables/blocks/{ore}.json'), {
+            'type': 'minecraft:block',
+            'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:alternatives', 'children': [
+                {'type': 'minecraft:item', 'name': f'{MODID}:{ore}', 'conditions': [{'condition': 'minecraft:match_tool', 'predicate': {
+                    'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}]},
+                {'type': 'minecraft:item', 'name': RAW, 'functions': [
+                    {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:ore_drops'},
+                    {'function': 'minecraft:explosion_decay'}]}]}]}]})
+    write_json(os.path.join(DATA, 'worldgen/configured_feature/chlorophyte_ore.json'), {
+        'type': 'minecraft:ore', 'config': {'discard_chance_on_air_exposure': 0.0, 'size': 7, 'targets': [
+            {'state': {'Name': f'{MODID}:chlorophyte_ore'}, 'target': {'predicate_type': 'minecraft:tag_match', 'tag': 'minecraft:stone_ore_replaceables'}},
+            {'state': {'Name': f'{MODID}:deepslate_chlorophyte_ore'},
+             'target': {'predicate_type': 'minecraft:tag_match', 'tag': 'minecraft:deepslate_ore_replaceables'}}]}})
+    write_json(os.path.join(DATA, 'worldgen/placed_feature/chlorophyte_ore.json'), {
+        'feature': f'{MODID}:chlorophyte_ore', 'placement': [
+            {'type': 'minecraft:count', 'count': 9}, {'type': 'minecraft:in_square'},
+            {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:trapezoid', 'min_inclusive': {'absolute': -64},
+                                                          'max_inclusive': {'absolute': 24}}},
+            {'type': 'minecraft:biome'}]})
+    write_json(os.path.join(DATA, 'forge/biome_modifier/chlorophyte_ore.json'), {
+        'type': 'forge:add_features', 'biomes': '#minecraft:is_jungle', 'features': f'{MODID}:chlorophyte_ore', 'step': 'underground_ores'})
+    tag = lambda rel, values: write_json(os.path.join(RES, 'data', rel + '.json'), {'replace': False, 'values': values})
+    ore_ids = [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore']
+    for kind in ('blocks', 'items'):
+        tag(f'forge/tags/{kind}/ores/chlorophyte', ore_ids)
+        tag(f'forge/tags/{kind}/ores', [f'#forge:ores/chlorophyte'])
+        tag(f'forge/tags/{kind}/storage_blocks/chlorophyte', [f'{MODID}:chlorophyte_block'])
+        tag(f'forge/tags/{kind}/storage_blocks', [f'#forge:storage_blocks/chlorophyte'])
+    tag('forge/tags/items/ingots/chlorophyte', [INGOT])
+    tag('forge/tags/items/ingots', ['#forge:ingots/chlorophyte'])
+    tag('forge/tags/items/nuggets/chlorophyte', [NUGGET])
+    tag('forge/tags/items/nuggets', ['#forge:nuggets/chlorophyte'])
+    tag('forge/tags/items/raw_materials/chlorophyte', [RAW])
+    tag('forge/tags/items/raw_materials', ['#forge:raw_materials/chlorophyte'])
+    tag('forge/tags/fluids/molten_chlorophyte', [f'{MODID}:molten_chlorophyte', f'{MODID}:flowing_molten_chlorophyte'])
+    tag('minecraft/tags/blocks/needs_diamond_tool', ore_ids)
+    tag('minecraft/tags/blocks/needs_iron_tool', [f'{MODID}:chlorophyte_block'])
 
     adir = os.path.join(ASSETS, 'textures/models/armor')
     os.makedirs(adir, exist_ok=True)
@@ -1902,6 +2042,7 @@ def main():
              'import com.tacztycoon.item.GrenadeItem;', 'import com.tacztycoon.item.TacticalArmorItem;',
              'import com.tacztycoon.item.TinkeredPartItem;', 'import com.tacztycoon.item.TycoonArmorMaterials;',
              'import com.tacztycoon.item.TycoonItem;', 'import net.minecraft.world.item.ArmorItem;',
+             'import net.minecraft.world.item.BucketItem;', 'import net.minecraft.world.item.Items;',
              'import net.minecraft.world.item.Item;', 'import net.minecraft.world.item.Rarity;',
              'import net.minecraftforge.registries.DeferredRegister;', '', 'public final class GeneratedItems {',
              '    /** Gun id and tier for every blueprint shown in the creative tab. */',
@@ -2049,6 +2190,17 @@ def write_guide():
             '| Metal | Trait | Effect |', '|---|---|---|']
     for mname, trait, tdesc in GUIDE_TRAITS:
         out.append(f'| {mname} | **{trait}** | {tdesc} |')
+
+    out += ['\n## Chlorophyte\n',
+            'A living jungle metal. **Chlorophyte Ore** (and its deepslate form) generates below y=24 under jungle biomes and needs a diamond '
+            'pickaxe. Below y=32 the ore slowly **grows** into touching mud and moss blocks (up to 6 ore blocks in a cluster), so you can farm it.\n',
+            '- **Ore to ingots:** furnace or blast furnace (1 ingot), Arms Foundry (2 ingots per raw piece), Create crushing wheels, '
+            'Mekanism Enrichment Chamber or IE Crusher (2 raw per ore), or the Tinkers smeltery.',
+            "- **Molten Chlorophyte** is a real fluid with its own bucket. In the Tinkers smeltery it casts into ingots, nuggets, blocks and gun parts.",
+            '- **Chlorophyte gun parts** work like the other Tinkers parts but do not need Tinkers: the Arms Fabricator makes them from a Standard '
+            'part plus Chlorophyte Ingots (barrel 2, receiver 3, trigger 1). Fit them in an anvil.',
+            f"- **Jungle's Wrath** (the Chlorophyte trait): {CHLORO_TRAIT}",
+            '- Raw Chlorophyte is sold by the Shopkeeper at rank 3, and the Arms Dealer buys raw, ingots, nuggets and blocks.\n']
 
     out += ['\n## Tactical armour\n',
             'Each piece cuts damage from TaCZ bullets (and explosions) by a share, on top of its normal armour value. The total cut is capped at 60%.\n',

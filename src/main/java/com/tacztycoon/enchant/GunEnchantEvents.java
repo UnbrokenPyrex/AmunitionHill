@@ -12,7 +12,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.event.TickEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -46,6 +50,7 @@ public final class GunEnchantEvents {
     /** TaCZ hurts twice per hit (armour-piercing part + the rest); proc-style effects run once per target per tick. */
     private static final Map<Entity, Long> LAST_PROC = new WeakHashMap<>();
     private static final Map<Entity, Long> PART_PROC = new WeakHashMap<>();
+    private static final Map<Entity, Long> SPORES = new WeakHashMap<>();
     /** Manyullyn "Insatiable": shooter -> {target id, stacks, last hit tick}. */
     private static final Map<Entity, long[]> INSATIABLE = new WeakHashMap<>();
 
@@ -133,6 +138,10 @@ public final class GunEnchantEvents {
             INSATIABLE.put(shooter, new long[]{target.getId(), stacks, now});
             mult += 0.04F * manyullyn * stacks;
         }
+        int chlorophyte = GunParts.level(parts, "chlorophyte");
+        if (chlorophyte > 0 && shooter.level().getBiome(shooter.blockPosition()).is(BiomeTags.IS_JUNGLE)) {
+            mult += 0.10F * chlorophyte; // Jungle's Wrath: at home in the jungle
+        }
         int bronze = GunParts.level(parts, "amethyst_bronze");
         if (bronze > 0 && target.getArmorValue() > 0) {
             mult += 0.08F * bronze;
@@ -147,6 +156,23 @@ public final class GunEnchantEvents {
         int slimesteel = GunParts.level(parts, "slimesteel");
         if (slimesteel > 0 && firstPartThisTick) {
             target.knockback(0.4F * slimesteel, shooter.getX() - target.getX(), shooter.getZ() - target.getZ());
+        }
+        if (chlorophyte > 0) {
+            // vines snare the target...
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, chlorophyte), shooter);
+            // ...and the hit bursts into poison spores (at most once a second per target)
+            if (target.level() instanceof ServerLevel sl && once(SPORES, target, now / 20)) {
+                double r = 1.5 + 0.5 * chlorophyte;
+                sl.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, target.getX(), target.getY(0.6), target.getZ(), 25, r * 0.5, 0.5, r * 0.5, 0.01);
+                sl.sendParticles(ParticleTypes.COMPOSTER, target.getX(), target.getY(0.6), target.getZ(), 12, r * 0.4, 0.4, r * 0.4, 0.0);
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(r))) {
+                    if (e == shooter || e.isAlliedTo(shooter)
+                            || (e instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(shooter))) {
+                        continue;
+                    }
+                    e.addEffect(new MobEffectInstance(MobEffects.POISON, 40 + 20 * chlorophyte, chlorophyte - 1), shooter);
+                }
+            }
         }
         int netherite = GunParts.level(parts, "netherite");
         if (netherite > 0) {
@@ -184,6 +210,25 @@ public final class GunEnchantEvents {
                     level.addFreshEntity(bolt);
                 }
             }
+        }
+    }
+
+    /** Chlorophyte "Photosynthesis": holding a chlorophyte-part gun in open daylight slowly heals you. */
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        Player player = event.player;
+        if (event.phase != TickEvent.Phase.END || player.level().isClientSide || player.tickCount % 80 != 0) {
+            return;
+        }
+        ItemStack gun = player.getMainHandItem();
+        if (!TaczCompat.isGun(gun) || !GunParts.hasParts(gun)) {
+            return;
+        }
+        int chlorophyte = GunParts.level(GunParts.levels(gun), "chlorophyte");
+        Level level = player.level();
+        if (chlorophyte > 0 && level.isDay() && !level.isRainingAt(player.blockPosition())
+                && level.canSeeSky(player.blockPosition().above()) && player.getHealth() < player.getMaxHealth()) {
+            player.heal(chlorophyte);
         }
     }
 

@@ -8,6 +8,8 @@ import com.tacztycoon.item.TinkeredPartItem;
 import com.tacztycoon.item.TycoonArmorMaterials;
 import com.tacztycoon.item.TycoonItem;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraftforge.registries.DeferredRegister;
@@ -221,5 +223,12 @@ public final class GeneratedItems {
         items.register("incendiary_grenade", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.INCENDIARY));
         items.register("smoke_grenade", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.SMOKE));
         items.register("flashbang", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.FLASHBANG));
+        items.register("raw_chlorophyte", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, true));
+        items.register("chlorophyte_ingot", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, true));
+        items.register("chlorophyte_nugget", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, false));
+        items.register("molten_chlorophyte_bucket", () -> new BucketItem(ModFluids.MOLTEN_CHLOROPHYTE, new Item.Properties().rarity(Rarity.RARE).stacksTo(1).craftRemainder(Items.BUCKET)));
+        items.register("chlorophyte_gun_barrel", () -> new TinkeredPartItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16), "chlorophyte", "barrel"));
+        items.register("chlorophyte_gun_receiver", () -> new TinkeredPartItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16), "chlorophyte", "receiver"));
+        items.register("chlorophyte_gun_trigger", () -> new TinkeredPartItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16), "chlorophyte", "trigger"));
     }
 }

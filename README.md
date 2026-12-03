@@ -4,7 +4,7 @@ A tycoon add-on for **Timeless and Classics Zero (TaCZ)** on **Minecraft 1.20.1 
 Every gun, round and attachment comes out of **your own factory**: **Create** production lines, faster **Mekanism**,
 **Immersive Engineering** and **Tinkers' Construct** routes, and four Tycoon machines. Sell to an **Arms Dealer** NPC,
 climb five business ranks, and spend your money at a **Shopkeeper** NPC on machines, materials, blueprints,
-gun enchantments and supplies. Kit yourself out with Tinkers'-forged gun parts, tactical armour and hand grenades.
+gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorophyte gun parts, tactical armour and hand grenades.
 
 ## Requirements
 
@@ -20,7 +20,7 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged gun parts, 
 
 ## Install
 
-1. Download `tacztycoon-3.1.0.jar` (see *Download* below).
+1. Download `tacztycoon-3.2.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -177,6 +177,16 @@ With **Tinkers' Construct** installed, forge gun parts from Tinkers metals and f
 | Amethyst Bronze | **Crystalline** | +8% damage per level against armoured targets. |
 | Netherite | **Infernal** | Targets burn for 2 seconds per level, and you get Fire Resistance. |
 
+## Chlorophyte
+
+A living green metal from deep under the jungle, with gun parts of its own.
+
+* **Finding it:** Chlorophyte Ore generates below y=24 under jungle biomes (diamond pickaxe needed). Below y=32 it slowly **grows** into touching mud and moss blocks, up to 6 ore blocks per cluster, so you can build a farm.
+* **Processing:** smelt it (1 ingot), use the Arms Foundry (2 ingots per raw piece), or double the ore with Create crushing wheels, Mekanism's Enrichment Chamber or the IE Crusher. With Tinkers it melts into **Molten Chlorophyte**, a real fluid with its own bucket, and casts into ingots, blocks and gun parts.
+* **Gun parts:** Chlorophyte Gun Barrel, Receiver and Trigger. The Arms Fabricator makes them from a Standard part plus Chlorophyte Ingots (barrel 2, receiver 3, trigger 1), so you don't need Tinkers for these. Fit them in an anvil like the other parts.
+* **Jungle's Wrath:** hits burst into poison spores and jungle vines slow the target. Each level adds +10% damage inside jungle biomes, and **Photosynthesis** heals you 1 HP every 4 seconds per level while you hold the gun in open daylight.
+* The Shopkeeper sells Raw Chlorophyte at rank 3, and the Arms Dealer buys raw, ingots, nuggets and blocks.
+
 ## Tactical armour
 
 Two armour sets with **ballistic inserts**: each piece cuts damage from TaCZ bullets (and explosions) on top of its normal armour, up to 60% in total.
@@ -264,7 +274,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-3.1.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-3.2.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Building from source

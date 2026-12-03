@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:raw_chlorophyte"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_chlorophyte"
+  },
+  "temperature": 1000,
+  "time": 60
+}

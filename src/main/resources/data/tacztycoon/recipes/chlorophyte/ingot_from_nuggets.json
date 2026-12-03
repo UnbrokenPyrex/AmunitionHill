@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tacztycoon:chlorophyte_nugget"
+    },
+    {
+      "item": "tacztycoon:chlorophyte_nugget"
+    },
+    {
+      "item": "tacztycoon:chlorophyte_nugget"
+    },
+    {
+      "item": "tacztycoon:chlorophyte_nugget"
+    },
+    {
+      "item": "tacztycoon:chlorophyte_nugget"
+    },
+    {
+      "item": "tacztycoon:chlorophyte_nugget"
+    },
+    {
+      "item": "tacztycoon:chlorophyte_nugget"
+    },
+    {
+      "item": "tacztycoon:chlorophyte_nugget"
+    },
+    {
+      "item": "tacztycoon:chlorophyte_nugget"
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:chlorophyte_ingot"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "tacztycoon:raw_chlorophyte"
+  },
+  "result": "tacztycoon:chlorophyte_ingot",
+  "experience": 1.0,
+  "cookingtime": 100
+}

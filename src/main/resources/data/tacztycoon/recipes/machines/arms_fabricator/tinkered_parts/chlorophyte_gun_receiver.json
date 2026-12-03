@@ -1,0 +1,22 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:chlorophyte_ingot"
+      },
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:chlorophyte_gun_receiver"
+  },
+  "time": 200,
+  "energy_per_tick": 60
+}

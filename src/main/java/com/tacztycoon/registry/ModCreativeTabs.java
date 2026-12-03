@@ -29,7 +29,8 @@ public final class ModCreativeTabs {
                     if (path.startsWith("incomplete_") || path.equals("blueprint")) {
                         return;
                     }
-                    if ((path.endsWith("_cast") || entry.get() instanceof TinkeredPartItem) && !ModList.get().isLoaded("tconstruct")) {
+                    boolean tinkersOnly = path.endsWith("_cast") || (entry.get() instanceof TinkeredPartItem part && !"chlorophyte".equals(part.material()));
+                    if (tinkersOnly && !ModList.get().isLoaded("tconstruct")) {
                         return; // Tinkers' Construct casts and parts
                     }
                     output.accept(entry.get());

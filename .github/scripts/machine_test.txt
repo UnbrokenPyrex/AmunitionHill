@@ -27,3 +27,10 @@ setblock 3 119 8 minecraft:stone
 setblock 4 119 8 minecraft:stone
 summon minecraft:armor_stand 3 120 8 {Tags:["grenadetest"],NoGravity:1b}
 summon tacztycoon:grenade 4 120.3 8 {Item:{id:"tacztycoon:frag_grenade",Count:1b}}
+setblock 9 121 0 tacztycoon:arms_fabricator
+data merge block 9 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"tacztycoon:chlorophyte_ingot",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 7 121 0 tacztycoon:arms_foundry
+data merge block 7 121 0 {Energy:150000,Items:{Size:6,Items:[{Slot:0,id:"tacztycoon:raw_chlorophyte",Count:1b}]}}
+fill 5 19 7 7 21 9 minecraft:mud
+setblock 6 20 8 tacztycoon:chlorophyte_ore
+gamerule randomTickSpeed 400

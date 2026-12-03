@@ -55,6 +55,7 @@ When several recipes fit the inputs (a Rifling Lathe with copper ingots, or an A
 | Gun Steel Ingot (Arms Foundry) | Steel Ingot (Mekanism / IE) + Coal | 2 |
 | Gun Steel Ingot (Arms Foundry) | 2 Iron + Coal Coke (IE) | 3 |
 | Tactical Polymer (Arms Foundry) | Duroplast Sheet (IE) | 4 |
+| Chlorophyte Ingot (Arms Foundry) | Raw Chlorophyte | 2 (a furnace gives 1) |
 | Standard Barrel (Rifling Lathe) | Gun Steel Ingot | no iron sheets needed |
 | Military-Grade Barrel (Rifling Lathe) | Standard Barrel + Gun Steel Sheet | 1 sheet instead of 2 |
 | Elite Barrel (Rifling Lathe) | Military Barrel + 2 Tactical Alloy Sheets | 2 sheets instead of 3 |
@@ -299,6 +300,18 @@ With Tinkers' Construct installed, cast gun parts from Tinkers metals and fit th
 | Rose Gold | **Midas** | Hostile kills pay $1 per level. |
 | Amethyst Bronze | **Crystalline** | +8% damage per level against armoured targets. |
 | Netherite | **Infernal** | Targets burn for 2 seconds per level, and you get Fire Resistance. |
+| Chlorophyte | **Jungle's Wrath** | Hits burst into poison spores (up to 2.5 blocks wide) and jungle vines slow the target. +10% damage per level inside jungle biomes, and holding the gun in open daylight heals you 1 HP every 4 seconds per level (Photosynthesis). |
+
+## Chlorophyte
+
+A living jungle metal. **Chlorophyte Ore** (and its deepslate form) generates below y=24 under jungle biomes and needs a diamond pickaxe. Below y=32 the ore slowly **grows** into touching mud and moss blocks (up to 6 ore blocks in a cluster), so you can farm it.
+
+- **Ore to ingots:** furnace or blast furnace (1 ingot), Arms Foundry (2 ingots per raw piece), Create crushing wheels, Mekanism Enrichment Chamber or IE Crusher (2 raw per ore), or the Tinkers smeltery.
+- **Molten Chlorophyte** is a real fluid with its own bucket. In the Tinkers smeltery it casts into ingots, nuggets, blocks and gun parts.
+- **Chlorophyte gun parts** work like the other Tinkers parts but do not need Tinkers: the Arms Fabricator makes them from a Standard part plus Chlorophyte Ingots (barrel 2, receiver 3, trigger 1). Fit them in an anvil.
+- **Jungle's Wrath** (the Chlorophyte trait): Hits burst into poison spores (up to 2.5 blocks wide) and jungle vines slow the target. +10% damage per level inside jungle biomes, and holding the gun in open daylight heals you 1 HP every 4 seconds per level (Photosynthesis).
+- Raw Chlorophyte is sold by the Shopkeeper at rank 3, and the Arms Dealer buys raw, ingots, nuggets and blocks.
+
 
 ## Tactical armour
 

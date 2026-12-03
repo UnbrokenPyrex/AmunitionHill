@@ -1216,6 +1216,22 @@
       "price": 39.5
     },
     {
+      "item": "tacztycoon:raw_chlorophyte",
+      "price": 25.0
+    },
+    {
+      "item": "tacztycoon:chlorophyte_ingot",
+      "price": 35.0
+    },
+    {
+      "item": "tacztycoon:chlorophyte_nugget",
+      "price": 3.5
+    },
+    {
+      "item": "tacztycoon:chlorophyte_block",
+      "price": 315.0
+    },
+    {
       "item": "tacztycoon:tactical_helmet",
       "price": 39.1
     },

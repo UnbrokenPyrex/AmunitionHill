@@ -17,7 +17,7 @@ public final class GunParts {
     public static final String TAG = "TycoonParts";
     public static final List<String> SLOTS = List.of("barrel", "receiver", "trigger");
     public static final List<String> MATERIALS = List.of("cobalt", "manyullyn", "hepatizon", "queens_slime", "slimesteel",
-            "pig_iron", "rose_gold", "amethyst_bronze", "netherite");
+            "pig_iron", "rose_gold", "amethyst_bronze", "netherite", "chlorophyte");
 
     private GunParts() {
     }

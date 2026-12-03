@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "mekanism:enriching",
+  "input": {
+    "ingredient": {
+      "item": "tacztycoon:deepslate_chlorophyte_ore"
+    }
+  },
+  "output": {
+    "item": "tacztycoon:raw_chlorophyte",
+    "count": 2
+  }
+}

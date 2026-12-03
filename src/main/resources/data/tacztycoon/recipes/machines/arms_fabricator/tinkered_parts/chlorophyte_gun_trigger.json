@@ -1,0 +1,21 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_trigger_group"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:chlorophyte_ingot"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:chlorophyte_gun_trigger"
+  },
+  "time": 200,
+  "energy_per_tick": 60
+}
