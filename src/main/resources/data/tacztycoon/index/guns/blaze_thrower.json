@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.blaze_thrower.name",
+  "display": "tacztycoon:blaze_thrower_display",
+  "data": "tacztycoon:blaze_thrower_data",
+  "tooltip": "tacztycoon.gun.blaze_thrower.desc",
+  "type": "mg",
+  "sort": 814
+}

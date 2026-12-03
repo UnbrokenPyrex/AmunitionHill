@@ -1,0 +1,39 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "KRB",
+    "XTB"
+  ],
+  "key": {
+    "B": {
+      "item": "tacztycoon:standard_barrel"
+    },
+    "K": {
+      "item": "tacztycoon:standard_stock"
+    },
+    "R": {
+      "item": "tacztycoon:standard_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:standard_trigger_group"
+    },
+    "X": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:hellhound\",GunFireMode:\"BURST\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b,TycoonParts:{receiver:\"tacztycoon:standard_receiver\",barrel:\"tacztycoon:standard_barrel\",barrels:1,trigger:\"tacztycoon:standard_trigger_group\",stock:\"tacztycoon:standard_stock\"}}"
+  }
+}

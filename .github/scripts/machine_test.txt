@@ -33,3 +33,20 @@ setblock 7 121 0 tacztycoon:arms_foundry
 data merge block 7 121 0 {Energy:150000,Items:{Size:6,Items:[{Slot:0,id:"tacztycoon:raw_chlorophyte",Count:1b}]}}
 setblock 2 122 0 tacztycoon:arms_fabricator
 data merge block 2 122 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacz:glock_17"}},{Slot:1,id:"tacztycoon:elite_receiver",Count:1b},{Slot:2,id:"tacztycoon:chlorophyte_gun_barrel",Count:1b},{Slot:3,id:"tacztycoon:scrap_trigger_group",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 17 120 0 tacztycoon:arms_fabricator
+data merge block 17 120 0 {Energy:150000,Items:{Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"minecraft:blaze_rod",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 17 121 0 tacztycoon:arms_fabricator
+data merge block 17 121 0 {Energy:150000,Items:{Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:ember"}},{Slot:1,id:"tacztycoon:scrap_receiver",Count:1b},{Slot:2,id:"tacztycoon:cryo_gun_barrel",Count:1b},{Slot:3,id:"tacztycoon:scrap_trigger_group",Count:1b},{Slot:4,id:"minecraft:blaze_powder",Count:4b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 19 120 0 minecraft:chest
+loot insert 19 120 0 loot tacztycoon:chests/gun_shop
+setblock 19 121 0 minecraft:chest
+loot insert 19 121 0 loot tacztycoon:chests/arms_vault
+setblock 21 120 0 minecraft:chest
+loot insert 21 120 0 loot tacztycoon:chests/nether_forge
+forceload add 992 992 1180 1040
+place structure tacztycoon:gun_shop 1000 100 1000
+place structure tacztycoon:military_bunker 1032 100 1000
+place structure tacztycoon:smuggler_camp 1064 100 1000
+place structure tacztycoon:nether_forge 1096 100 1000
+place structure tacztycoon:frozen_outpost 1128 100 1000
+place structure tacztycoon:arms_vault 1160 100 1000

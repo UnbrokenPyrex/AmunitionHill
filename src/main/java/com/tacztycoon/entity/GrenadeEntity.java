@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -187,11 +188,74 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                 }
                 discard();
             }
+            case CRYO -> {
+                // flash-freezes everything nearby
+                level.sendParticles(ParticleTypes.SNOWFLAKE, getX(), getY() + 0.4, getZ(), 120, 2.0, 0.8, 2.0, 0.08);
+                level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,
+                        net.minecraft.world.level.block.Blocks.PACKED_ICE.defaultBlockState()), getX(), getY() + 0.3, getZ(), 40, 1.2, 0.4, 1.2, 0.2);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 1.2F, 0.6F);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.POWDER_SNOW_PLACE, SoundSource.NEUTRAL, 1.0F, 0.5F);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5.0))) {
+                    if (e.distanceToSqr(this) > 25.0 || spared(e)) {
+                        continue;
+                    }
+                    e.hurt(damageSources().freeze(), 4.0F);
+                    if (e.canFreeze()) {
+                        e.setTicksFrozen(Math.max(e.getTicksFrozen(), e.getTicksRequiredToFreeze() + 160));
+                    }
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 2), getOwner());
+                    e.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 120, 1), getOwner());
+                }
+                discard();
+            }
+            case SHOCK -> {
+                // an EMP-style burst: chain lightning to everything in range, stunning mobs
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + 0.4, getZ(), 120, 2.2, 1.0, 2.2, 0.6);
+                level.sendParticles(ParticleTypes.FLASH, getX(), getY() + 0.3, getZ(), 1, 0, 0, 0, 0);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.NEUTRAL, 1.0F, 1.6F);
+                Vec3 at = position().add(0, 0.3, 0);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5.0))) {
+                    if (e.distanceToSqr(this) > 25.0 || spared(e)) {
+                        continue;
+                    }
+                    Vec3 to = e.position().add(0, e.getBbHeight() * 0.6, 0);
+                    Vec3 d = to.subtract(at);
+                    int steps = Math.max(3, (int) (d.length() * 3));
+                    for (int i = 0; i <= steps; i++) {
+                        Vec3 p = at.add(d.scale(i / (double) steps));
+                        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0);
+                    }
+                    Entity owner = getOwner();
+                    e.hurt(owner == null ? damageSources().magic() : damageSources().indirectMagic(this, owner),
+                            e.isInWaterRainOrBubble() ? 9.0F : 6.0F);
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 4), owner);
+                    e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1), owner);
+                    if (e instanceof Mob mob) {
+                        mob.getNavigation().stop();
+                    }
+                }
+                discard();
+            }
             case SMOKE -> {
                 smokeLeft = SMOKE_TICKS;
                 level.playSound(null, getX(), getY(), getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.0F, 0.6F);
             }
         }
+    }
+
+    /** The thrower's own pets, allies and (unless the config says otherwise) other players are spared area effects. */
+    private boolean spared(LivingEntity e) {
+        Entity owner = getOwner();
+        if (owner == null) {
+            return false;
+        }
+        if (e == owner) {
+            return false; // a grenade at your feet still gets you
+        }
+        if (e.isAlliedTo(owner) || (e instanceof net.minecraft.world.entity.TamableAnimal pet && owner instanceof LivingEntity lo && pet.isOwnedBy(lo))) {
+            return true;
+        }
+        return e instanceof Player && !TycoonConfig.COMMON.elementsHitPlayers.get();
     }
 
     private void smoke() {

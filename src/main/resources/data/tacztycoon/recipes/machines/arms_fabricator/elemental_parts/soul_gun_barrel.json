@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:soul_sand"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:ghast_tear"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:soul_gun_barrel"
+  },
+  "time": 240,
+  "energy_per_tick": 80
+}

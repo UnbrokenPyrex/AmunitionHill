@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.avalanche.name",
+  "display": "tacztycoon:avalanche_display",
+  "data": "tacztycoon:avalanche_data",
+  "tooltip": "tacztycoon.gun.avalanche.desc",
+  "type": "rifle",
+  "sort": 817
+}

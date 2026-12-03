@@ -1,0 +1,34 @@
+{
+  "type": "tacztycoon:drafting",
+  "category": "military",
+  "sort": 2031,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dyes/blue"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:polymer_sheet"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/gold"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:blueprint",
+    "nbt": "{Gun:\"tacz:p90\"}"
+  }
+}

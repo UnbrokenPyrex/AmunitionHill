@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "RRB",
+    "TX "
+  ],
+  "key": {
+    "B": {
+      "item": "tacztycoon:military_barrel"
+    },
+    "R": {
+      "item": "tacztycoon:military_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:military_trigger_group"
+    },
+    "X": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:stormcaller\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b,TycoonParts:{receiver:\"tacztycoon:military_receiver\",barrel:\"tacztycoon:military_barrel\",barrels:1,trigger:\"tacztycoon:military_trigger_group\"}}"
+  }
+}

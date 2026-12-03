@@ -1,0 +1,199 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacztycoon:ember",
+                "tacztycoon:hellhound",
+                "tacztycoon:blaze_thrower",
+                "tacztycoon:magma_mortar"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacztycoon:soulreaver"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacztycoon:ember",
+                "tacztycoon:hellhound",
+                "tacztycoon:blaze_thrower",
+                "tacztycoon:magma_mortar",
+                "tacztycoon:glacier",
+                "tacztycoon:avalanche",
+                "tacztycoon:stormcaller",
+                "tacztycoon:soulreaver",
+                "tacztycoon:voidpiercer"
+              ],
+              "legendary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blaze_gun_barrel",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blaze_gun_receiver",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blaze_gun_trigger",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:soul_gun_barrel",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:soul_gun_receiver",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:soul_gun_trigger",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:incendiary_grenade",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:nitro_propellant",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:legendary_core",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:cash_brick",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 6
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:cash_bundle",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 9
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,12 @@
 package com.tacztycoon.client.screen;
 
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+
+import java.util.List;
+import java.util.Locale;
 
 /** Vanilla-style panels and slots drawn with plain fills (no texture files needed). */
 public final class GuiDraw {
@@ -40,6 +46,93 @@ public final class GuiDraw {
         g.fill(x, y, x + 1, y + h - 1, SLOT_DARK);
         g.fill(x + 1, y + h - 1, x + w, y + h, LIGHT);
         g.fill(x + w - 1, y + 1, x + w, y + h, LIGHT);
+    }
+
+    /**
+     * Draws text inside {@code maxW} pixels: shrinks it (down to 70%) if it is a little too long, then cuts it with
+     * "..." if it still does not fit. Returns the width actually used.
+     */
+    public static int fit(GuiGraphics g, Font font, Component text, int x, int y, int maxW, int color, boolean shadow) {
+        return fit(g, font, text.getString(), x, y, maxW, color, shadow, 1.0F);
+    }
+
+    public static int fit(GuiGraphics g, Font font, String text, int x, int y, int maxW, int color, boolean shadow) {
+        return fit(g, font, text, x, y, maxW, color, shadow, 1.0F);
+    }
+
+    /** As {@link #fit} but starting from a smaller base scale (for small print). */
+    public static int fit(GuiGraphics g, Font font, String text, int x, int y, int maxW, int color, boolean shadow, float baseScale) {
+        if (maxW <= 0 || text.isEmpty()) {
+            return 0;
+        }
+        int w = font.width(text);
+        float scale = baseScale;
+        if (w * scale > maxW) {
+            scale = Math.max(0.7F * baseScale, maxW / (float) w);
+        }
+        String s = text;
+        if (w * scale > maxW) {
+            int room = (int) (maxW / scale) - font.width("...");
+            s = font.plainSubstrByWidth(text, Math.max(0, room)) + "...";
+        }
+        if (scale == 1.0F) {
+            g.drawString(font, s, x, y, color, shadow);
+            return font.width(s);
+        }
+        g.pose().pushPose();
+        // keep the text vertically centred on the line it would have used at full size
+        g.pose().translate(x, y + (font.lineHeight - font.lineHeight * scale) / 2.0F, 0);
+        g.pose().scale(scale, scale, 1.0F);
+        g.drawString(font, s, 0, 0, color, shadow);
+        g.pose().popPose();
+        return Math.round(font.width(s) * scale);
+    }
+
+    /** Right-aligned variant of {@link #fit}: the text ends at {@code right}. */
+    public static void fitRight(GuiGraphics g, Font font, String text, int right, int y, int maxW, int color, boolean shadow) {
+        int w = font.width(text);
+        float scale = w > maxW ? Math.max(0.7F, maxW / (float) w) : 1.0F;
+        int used = Math.min(maxW, Math.round(w * scale));
+        fit(g, font, text, right - used, y, maxW, color, shadow);
+    }
+
+    /**
+     * Word-wraps text into {@code maxW} at {@code scale}, at most {@code maxLines} lines (the last one is cut with "...").
+     * Returns the height used.
+     */
+    public static int wrap(GuiGraphics g, Font font, Component text, int x, int y, int maxW, int color, float scale, int maxLines) {
+        List<FormattedCharSequence> lines = font.split(text, (int) (maxW / scale));
+        int lh = Math.round((font.lineHeight + 1) * scale);
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(scale, scale, 1.0F);
+        int n = Math.min(maxLines, lines.size());
+        for (int i = 0; i < n; i++) {
+            if (i == n - 1 && lines.size() > n) {
+                StringBuilder sb = new StringBuilder();
+                lines.get(i).accept((idx, style, cp) -> {
+                    sb.appendCodePoint(cp);
+                    return true;
+                });
+                String cut = font.plainSubstrByWidth(sb.toString(), (int) (maxW / scale) - font.width("...")) + "...";
+                g.drawString(font, cut, 0, i * (font.lineHeight + 1), color, false);
+            } else {
+                g.drawString(font, lines.get(i), 0, i * (font.lineHeight + 1), color, false);
+            }
+        }
+        g.pose().popPose();
+        return n * lh;
+    }
+
+    /** Compact energy: 950 FE, 12.4k FE, 1.2M FE. */
+    public static String fe(long fe) {
+        if (fe < 10_000L) {
+            return String.format(Locale.ROOT, "%,d FE", fe);
+        }
+        if (fe < 1_000_000L) {
+            return String.format(Locale.ROOT, "%.1fk FE", fe / 1000.0);
+        }
+        return String.format(Locale.ROOT, "%.2fM FE", fe / 1_000_000.0);
     }
 
     /** Tiny padlock icon, 7x8. */

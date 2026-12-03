@@ -1,0 +1,14 @@
+gamemode creative TycoonCI
+tp TycoonCI 109.5 100 114.5 180 30
+clear TycoonCI
+give TycoonCI minecraft:paper 64
+give TycoonCI minecraft:blue_dye 16
+give TycoonCI minecraft:iron_ingot 32
+give TycoonCI tacztycoon:gun_steel_ingot 16
+give TycoonCI tacztycoon:polymer_sheet 8
+give TycoonCI minecraft:gold_ingot 4
+give TycoonCI tacztycoon:blaze_gun_barrel 2
+data merge block 112 100 110 {Items:{Items:[{Slot:0,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:ak47",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,TycoonParts:{receiver:"tacztycoon:elite_receiver",barrel:"tacztycoon:chlorophyte_gun_barrel",barrels:1,trigger:"tacztycoon:cobalt_gun_trigger",stock:"tacztycoon:military_stock"}}},{Slot:1,id:"tacztycoon:blaze_gun_barrel",Count:1b}]}}
+data merge block 108 100 110 {Energy:200000,Items:{Items:[{Slot:0,id:"tacztycoon:optic_lens",Count:4b},{Slot:1,id:"tacztycoon:gun_steel_sheet",Count:4b},{Slot:2,id:"minecraft:redstone",Count:4b}]}}
+summon tacztycoon:shopkeeper 107.5 100 113.5 {NoAI:1b,Tags:["showshop"]}
+summon tacztycoon:arms_dealer 111.5 100 113.5 {NoAI:1b,Tags:["showdealer"]}

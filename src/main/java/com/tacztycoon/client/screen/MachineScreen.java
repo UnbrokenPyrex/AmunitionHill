@@ -142,7 +142,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16, 0x404040, false);
         g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
         String key = switch (this.menu.status()) {
             case MachineBlockEntity.STATUS_WORKING -> "gui.tacztycoon.machine.working";
@@ -157,13 +157,11 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if (this.menu.status() == MachineBlockEntity.STATUS_WORKING) {
             status = Component.translatable("gui.tacztycoon.machine.working_fe", this.menu.energyPerTick());
         }
-        g.pose().pushPose();
-        g.pose().translate(30, 61, 0);
-        g.pose().scale(0.8F, 0.8F, 1.0F);
-        g.drawString(this.font, status, 0, 0, color, false);
-        g.pose().popPose();
+        // between the upgrade slots and the energy bar
+        GuiDraw.fit(g, this.font, status.getString(), 28, 61, ENERGY_X - 4 - 28, color, false, 0.8F);
         if (showPicker()) {
-            g.drawString(this.font, Component.translatable("gui.tacztycoon.machine.pick"), this.imageWidth + 7, 5, 0x404040, false);
+            GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.machine.pick"), this.imageWidth + 7, 5,
+                    pickCols() * 18, 0x404040, false);
         }
     }
 
@@ -176,7 +174,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             ItemStack out = this.candidates.get(idx).result();
             List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(this.minecraft, out));
             lines.add(Component.translatable("gui.tacztycoon.machine.click_select").withStyle(ChatFormatting.GRAY));
-            g.renderComponentTooltip(this.font, lines, mouseX, mouseY);
+            g.renderComponentTooltip(this.font, lines, mouseX, mouseY, out);
             return;
         }
         int ex = this.leftPos + ENERGY_X;

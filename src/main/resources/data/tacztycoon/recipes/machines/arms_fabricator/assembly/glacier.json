@@ -1,0 +1,62 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacztycoon:blueprint",
+        "nbt": {
+          "Gun": "tacztycoon:glacier"
+        }
+      },
+      "consume": false
+    },
+    {
+      "ingredient": {
+        "tag": "tacztycoon:gun_parts/receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "tacztycoon:gun_parts/barrel"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "tacztycoon:gun_parts/trigger"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "tacztycoon:gun_parts/stock"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blue_ice"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:glacier\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  },
+  "time": 220,
+  "energy_per_tick": 60,
+  "roles": [
+    "",
+    "receiver",
+    "barrel",
+    "trigger",
+    "stock",
+    ""
+  ]
+}

@@ -30,12 +30,28 @@ public final class GunParts {
     public static final List<String> SLOTS = List.of("receiver", "barrel", "trigger", "stock");
     /** Slots whose metal part gives a trait. */
     public static final List<String> TRAIT_SLOTS = List.of("barrel", "receiver", "trigger");
+    /** Elemental part sets (Arms Fabricator, no other mod needed). */
+    public static final List<String> ELEMENTS = List.of("blaze", "cryo", "storm", "soul", "ender");
     public static final List<String> MATERIALS = List.of("cobalt", "manyullyn", "hepatizon", "queens_slime", "slimesteel",
-            "pig_iron", "rose_gold", "amethyst_bronze", "netherite", "chlorophyte");
+            "pig_iron", "rose_gold", "amethyst_bronze", "netherite", "chlorophyte", "blaze", "cryo", "storm", "soul", "ender");
     public static final String[] QUALITY = {"scrap", "standard", "military", "elite"};
-    private static final Map<String, Integer> MATERIAL_GRADE = Map.of("cobalt", 3, "manyullyn", 4, "hepatizon", 4,
-            "queens_slime", 4, "slimesteel", 3, "pig_iron", 2, "rose_gold", 2, "amethyst_bronze", 3, "netherite", 4,
-            "chlorophyte", 4);
+    /** Highest level a trait can reach (parts + a weapon's built-in element). */
+    public static final int MAX_LEVEL = 4;
+    private static final Map<String, Integer> MATERIAL_GRADE = Map.ofEntries(Map.entry("cobalt", 3), Map.entry("manyullyn", 4),
+            Map.entry("hepatizon", 4), Map.entry("queens_slime", 4), Map.entry("slimesteel", 3), Map.entry("pig_iron", 2),
+            Map.entry("rose_gold", 2), Map.entry("amethyst_bronze", 3), Map.entry("netherite", 4), Map.entry("chlorophyte", 4),
+            Map.entry("blaze", 3), Map.entry("cryo", 3), Map.entry("storm", 3), Map.entry("soul", 3), Map.entry("ender", 3));
+    /** Elemental Arms: guns with an element built in (gun id -> element, level), on top of whatever parts they have. */
+    private static final Map<String, Map.Entry<String, Integer>> INTRINSIC = Map.ofEntries(
+            Map.entry("tacztycoon:ember", Map.entry("blaze", 1)),
+            Map.entry("tacztycoon:hellhound", Map.entry("blaze", 2)),
+            Map.entry("tacztycoon:blaze_thrower", Map.entry("blaze", 3)),
+            Map.entry("tacztycoon:magma_mortar", Map.entry("blaze", 3)),
+            Map.entry("tacztycoon:glacier", Map.entry("cryo", 2)),
+            Map.entry("tacztycoon:avalanche", Map.entry("cryo", 3)),
+            Map.entry("tacztycoon:stormcaller", Map.entry("storm", 2)),
+            Map.entry("tacztycoon:soulreaver", Map.entry("soul", 2)),
+            Map.entry("tacztycoon:voidpiercer", Map.entry("ender", 3)));
     private static final Map<String, Integer> WEIGHT = Map.of("receiver", 3, "barrel", 3, "trigger", 2, "stock", 1);
 
     private GunParts() {
@@ -106,19 +122,61 @@ public final class GunParts {
         return part.getItem() instanceof TinkeredPartItem t ? t.material() : null;
     }
 
-    /** Trait levels by material, in slot order. */
+    /** The element a gun has built in (Elemental Arms), or null. */
+    @Nullable
+    public static Map.Entry<String, Integer> intrinsic(ItemStack gun) {
+        CompoundTag tag = gun.getTag();
+        if (tag == null || !tag.contains("GunId")) {
+            return null;
+        }
+        return INTRINSIC.get(tag.getString("GunId"));
+    }
+
+    /** Trait levels by material: built-in element first, then parts in slot order. Capped at {@link #MAX_LEVEL}. */
     public static Map<String, Integer> levels(ItemStack gun) {
         Map<String, Integer> out = new LinkedHashMap<>();
-        if (!hasParts(gun)) {
-            return out;
+        Map.Entry<String, Integer> built = intrinsic(gun);
+        if (built != null) {
+            out.put(built.getKey(), built.getValue());
         }
-        for (String slot : TRAIT_SLOTS) {
-            String mat = installed(gun, slot);
-            if (mat != null) {
-                out.merge(mat, 1, Integer::sum);
+        if (hasParts(gun)) {
+            for (String slot : TRAIT_SLOTS) {
+                String mat = installed(gun, slot);
+                if (mat != null) {
+                    out.merge(mat, 1, Integer::sum);
+                }
             }
         }
+        out.replaceAll((k, v) -> Math.min(MAX_LEVEL, v));
         return out;
+    }
+
+    /** True if hits from this gun can trigger part or element traits. */
+    public static boolean hasTraits(ItemStack gun) {
+        return hasParts(gun) || intrinsic(gun) != null;
+    }
+
+    public static String roman(int level) {
+        return switch (level) {
+            case 1 -> "I";
+            case 2 -> "II";
+            case 3 -> "III";
+            case 4 -> "IV";
+            default -> String.valueOf(level);
+        };
+    }
+
+    /** Text colour for a trait (elements get their own colour). */
+    public static int traitColor(String material) {
+        return switch (material) {
+            case "blaze" -> 0xFF8A3A;
+            case "cryo" -> 0x8FD8FF;
+            case "storm" -> 0xFFE45A;
+            case "soul" -> 0x4FE3E0;
+            case "ender" -> 0xC77DFF;
+            case "chlorophyte" -> 0x7CE08A;
+            default -> 0xF0C850;
+        };
     }
 
     public static int level(Map<String, Integer> levels, String material) {

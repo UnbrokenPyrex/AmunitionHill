@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.stormcaller.name",
+  "display": "tacztycoon:stormcaller_display",
+  "data": "tacztycoon:stormcaller_data",
+  "tooltip": "tacztycoon.gun.stormcaller.desc",
+  "type": "smg",
+  "sort": 818
+}

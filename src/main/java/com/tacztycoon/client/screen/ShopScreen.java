@@ -41,7 +41,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
 
     public ShopScreen(ShopMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        this.imageWidth = 240;
+        this.imageWidth = 300;
         this.categories.add("all");
         for (ShopOffer offer : menu.offers()) {
             if (!this.categories.contains(offer.category())) {
@@ -139,8 +139,9 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
             int color = active ? 0xFF4C7A52 : (i == hoveredTab ? 0xFF6E6E6E : 0xFF5A5A5A);
             g.fill(tx, ty, tx + tw - 2, ty + TAB_H, 0xFF202020);
             g.fill(tx + 1, ty + 1, tx + tw - 3, ty + TAB_H - 1, color);
-            String label = this.font.plainSubstrByWidth(categoryName(this.categories.get(i)).getString(), tw - 6);
-            g.drawString(this.font, label, tx + (tw - 2 - this.font.width(label)) / 2, ty + 3, active ? 0xFFFFFF : 0xD0D0D0, false);
+            String label = categoryName(this.categories.get(i)).getString();
+            int lw = Math.min(tw - 6, this.font.width(label));
+            GuiDraw.fit(g, this.font, label, tx + (tw - 2 - lw) / 2, ty + 3, tw - 6, active ? 0xFFFFFF : 0xD0D0D0, false);
         }
 
         // list background
@@ -170,8 +171,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
             String price = Money.format(offer.priceCents());
             int priceW = this.font.width(price);
             int nameMax = listWidth() - 24 - priceW - 16;
-            String name = this.font.plainSubstrByWidth(stack.getHoverName().getString(), nameMax);
-            g.drawString(this.font, name, lx + 22, ry + 6, locked ? 0x808080 : 0xFFFFFF, false);
+            GuiDraw.fit(g, this.font, stack.getHoverName().getString(), lx + 22, ry + 6, nameMax, locked ? 0x808080 : 0xFFFFFF, false);
 
             int priceColor = locked ? 0x707070 : (balance >= offer.priceCents() ? 0x7CF07C : 0xF07C7C);
             int px = lx + listWidth() - 4 - priceW;
@@ -193,22 +193,22 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, 8, 6, 0x404040, false);
         String balance = Money.format(ClientData.balance());
-        g.drawString(this.font, balance, this.imageWidth - 8 - this.font.width(balance), 6, 0x1E6B2A, false);
+        int balanceW = this.font.width(balance);
+        GuiDraw.fit(g, this.font, this.title, 8, 6, this.imageWidth - 16 - balanceW - 6, 0x404040, false);
+        g.drawString(this.font, balance, this.imageWidth - 8 - balanceW, 6, 0x1E6B2A, false);
 
         Component rank = Component.translatable("gui.tacztycoon.rank", Ranks.name(ClientData.rank()));
         long next = ClientData.nextThreshold();
         Component progress = next < 0
                 ? Component.translatable("gui.tacztycoon.max_rank")
                 : Component.translatable("gui.tacztycoon.next_rank", Money.format(next));
-        g.pose().pushPose();
-        g.pose().translate(8, 17, 0);
-        g.pose().scale(0.8F, 0.8F, 1.0F);
-        g.drawString(this.font, rank, 0, 0, 0x404040, false);
-        int pw = this.font.width(progress);
-        g.drawString(this.font, progress, (int) ((this.imageWidth - 16) / 0.8F) - pw, 0, 0x606060, false);
-        g.pose().popPose();
+        // rank on the left, progress on the right, each in its own half
+        int half = (this.imageWidth - 16) / 2 - 3;
+        GuiDraw.fit(g, this.font, rank.getString(), 8, 17, half, 0x404040, false, 0.8F);
+        String prog = progress.getString();
+        int pw = Math.min(half, Math.round(this.font.width(prog) * 0.8F));
+        GuiDraw.fit(g, this.font, prog, this.imageWidth - 8 - pw, 17, half, 0x606060, false, 0.8F);
     }
 
     @Override
@@ -226,7 +226,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
             } else {
                 lines.add(Component.translatable("gui.tacztycoon.shop_hint").withStyle(ChatFormatting.GRAY));
             }
-            g.renderComponentTooltip(this.font, lines, mouseX, mouseY);
+            g.renderComponentTooltip(this.font, lines, mouseX, mouseY, offer.stack());
         } else {
             this.renderTooltip(g, mouseX, mouseY);
         }

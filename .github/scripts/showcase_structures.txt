@@ -1,0 +1,7 @@
+forceload add 290 280 480 330
+place template tacztycoon:gun_shop 300 -61 300
+place template tacztycoon:military_bunker 330 -63 300
+place template tacztycoon:smuggler_camp 360 -61 300
+place template tacztycoon:nether_forge 390 -61 300
+place template tacztycoon:frozen_outpost 420 -61 300
+place template tacztycoon:arms_vault 450 -61 300

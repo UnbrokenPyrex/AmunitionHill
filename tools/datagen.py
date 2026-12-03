@@ -19,7 +19,8 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textures as TX  # noqa: E402
-import models3d as M3  # noqa: E402
+import models3d as M3
+import structures as ST  # noqa: E402
 
 MODID = 'tacztycoon'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -1088,9 +1089,75 @@ TYCOON_ARMS = [
          lore='The heaviest rifle the factory makes. Punches through walls of enemies.',
          mods=dict(damage=1.3, pierce=4, armor_ignore=0.5)),
 ]
+# Elemental Arms: guns with an element built in (see GunParts.INTRINSIC in Java - keep the two in step).
+ELEMENTS = OrderedDict([
+    # element: (material name, trait name, trait description, part palette, name colour, catalyst (item, per part unit), extra input)
+    ('blaze', ('Blaze', 'Blazing',
+               'Sets targets on fire (2 s + 2 s per level). Burning targets take +6% damage per level. At level III every hit '
+               'bursts into a ring of fire that ignites mobs nearby.',
+               ['#2a0a02', '#8a2a06', '#d4600c', '#ff9a1a', '#ffe070'], '§c', ('minecraft:blaze_rod', 1), None)),
+    ('cryo', ('Cryo', 'Deep Freeze',
+              'Freezes targets (like powder snow: slower, then frozen solid) and slows them. Frozen-solid targets shatter '
+              'for +15% damage per level.',
+              ['#0a1a2a', '#2a5a8a', '#4a90c8', '#8ad0f0', '#e0f8ff'], '§b', ('minecraft:packed_ice', 2), ('minecraft:snowball', 4))),
+    ('storm', ('Storm', 'Chain Lightning',
+               'Each hit arcs to 1 more hostile mob per level nearby (3 + 1.5 blocks per level) for 20% + 10% per level of '
+               'the damage. Wet targets take +10% per level.',
+               ['#0a0e1e', '#22306a', '#3a5ab0', '#f0d840', '#fffbd0'], '§e', ('minecraft:lightning_rod', 1), ('minecraft:redstone', 2))),
+    ('soul', ('Soul', 'Soul Harvest',
+              'Hits wither the living and heal you 5% of the damage per level. +8% damage per level to undead. Kills give '
+              'absorption hearts that stack up with the level.',
+              ['#06141a', '#0e3a40', '#1a6a6e', '#3ac0c0', '#b0fff8'], '§3', ('minecraft:soul_sand', 2), ('minecraft:ghast_tear', 1))),
+    ('ender', ('Ender', 'Warp',
+               'Each hit has an 8% per level chance to fling the target up to 8 blocks away and mark it (it glows): '
+               'marked targets take +10% damage per level for 4 seconds. Bosses are never warped.',
+               ['#08060e', '#22163a', '#3e2a6a', '#7a4ab0', '#c890f0'], '§5', ('minecraft:ender_pearl', 1), ('minecraft:chorus_fruit', 1))),
+])
+ELEMENTAL_ARMS = [
+    dict(id='ember', base='m1911', tier='scrap', element=('blaze', 1), name='Ember', sig=('minecraft:blaze_powder', 4),
+         pattern=['RB', 'TX'], theme=['#1a0602', '#5a1606', '#a83a0c', '#f07a1a', '#ffd27a'],
+         lore='A pocket pistol loaded with phosphorus-tipped rounds. Every hit starts a fire.',
+         mods=dict(damage=1.1, ignite=True)),
+    dict(id='hellhound', base='db_short', tier='standard', element=('blaze', 2), name='Hellhound', sig=('minecraft:blaze_rod', 2),
+         pattern=['KRB', 'XTB'], theme=['#140202', '#4a0a04', '#9a1e0a', '#e8521a', '#ffc070'],
+         lore="Sawn-off that spits dragon's breath shells: a cone of burning pellets.",
+         mods=dict(damage=1.15, ignite=True, inaccuracy=1.2)),
+    dict(id='blaze_thrower', base='m249', tier='elite', element=('blaze', 3), name='Blaze Thrower', sig=('minecraft:magma_cream', 8),
+         pattern=['KRBBA', ' TAX '], theme=['#120400', '#4a1404', '#b4400a', '#ff9a1a', '#fff0a0'],
+         lore='A flamethrower. Short range, a torrent of fire, and a ring of flame wherever it lands.',
+         mods=dict(damage=0.4, bullet_amount=3, speed=0.25, life=0.22, gravity=0.02, ignite=True, inaccuracy=2.2, ammo_amount=150)),
+    dict(id='magma_mortar', base='m320', tier='elite', element=('blaze', 3), name='Magma Mortar', sig=('minecraft:magma_block', 4),
+         pattern=['PRB', 'TKX'], theme=['#100302', '#3a0a04', '#8a2006', '#e85a10', '#ffd060'],
+         lore='Lobs molten shells that burst into fire. Bigger blast, everything nearby burns.',
+         mods=dict(ignite=True, explosion_scale=dict(damage=1.25, radius=1.2))),
+    dict(id='glacier', base='m700', tier='military', element=('cryo', 2), name='Glacier', sig=('minecraft:blue_ice', 2),
+         pattern=['KRBBY', ' TX  '], theme=['#04101c', '#123a5a', '#3a7ab0', '#8ad0f0', '#f0fcff'],
+         lore='A bolt-action whose rounds are chilled to -200 degrees. Freezes its targets solid.',
+         mods=dict(damage=1.2, speed=1.2)),
+    dict(id='avalanche', base='scar_h', tier='elite', element=('cryo', 3), name='Avalanche', sig=('minecraft:blue_ice', 4),
+         pattern=['KRBA', ' TAX'], theme=['#040c16', '#1a3e5e', '#4a8ac0', '#a8e0f8', '#ffffff'],
+         lore='Battle rifle with a cryo-cooled barrel. Sustained fire freezes anything in front of it.',
+         mods=dict(damage=1.15, rpm=1.1, recoil=0.85)),
+    dict(id='stormcaller', base='vector45', tier='military', element=('storm', 2), name='Stormcaller', sig=('minecraft:lightning_rod', 2),
+         pattern=['RRB', 'TX '], theme=['#05061a', '#1a2260', '#3a52b0', '#f0d840', '#fffbd0'],
+         lore='Coil-wrapped SMG. Every hit jumps to the mobs around it as chain lightning.',
+         mods=dict(rpm=1.05, damage=1.1)),
+    dict(id='soulreaver', base='deagle', tier='military', element=('soul', 2), name='Soulreaver', sig=('minecraft:ghast_tear', 2),
+         pattern=['RBB', 'TX '], theme=['#020c0e', '#0a3036', '#167070', '#40d0c8', '#c8fff8'],
+         lore='A hand cannon that drinks the life of what it kills.',
+         mods=dict(damage=1.25)),
+    dict(id='voidpiercer', base='m95', tier='elite', element=('ender', 3), name='Voidpiercer', sig=('minecraft:ender_eye', 4),
+         pattern=['KRBBBY', ' TAX  '], theme=['#050308', '#1e1036', '#40207a', '#9a5ad8', '#f0d8ff'],
+         lore='Anti-materiel rifle with an ender-pearl core: its rounds tear holes in space and fling targets away.',
+         mods=dict(damage=1.2, pierce=3, speed=1.3)),
+]
+ELEMENT_COLOR = {k: v[4] for k, v in ELEMENTS.items()}
 CUSTOM_NS = MODID
 LEGEND_NS = CUSTOM_NS
-SIG_COST = {'minecraft:iron_nugget': 0.7, 'minecraft:honeycomb': 3.0, 'minecraft:gold_nugget': 1.3, 'minecraft:leather': 4.0,
+SIG_COST = {'minecraft:blaze_powder': 7.5, 'minecraft:blaze_rod': 15.0, 'minecraft:magma_cream': 6.0,
+            'minecraft:magma_block': 6.0, 'minecraft:blue_ice': 20.0, 'minecraft:lightning_rod': 4.5,
+            'minecraft:ghast_tear': 25.0, 'minecraft:ender_eye': 12.0,
+            'minecraft:iron_nugget': 0.7, 'minecraft:honeycomb': 3.0, 'minecraft:gold_nugget': 1.3, 'minecraft:leather': 4.0,
             'minecraft:hay_block': 9.0, 'minecraft:shield': 8.0, 'minecraft:spider_eye': 2.0, 'minecraft:bow': 4.0,
             'minecraft:tnt': 25.0, 'minecraft:chain': 6.0, 'minecraft:phantom_membrane': 10.0, 'minecraft:anvil': 200.0}
 LEGEND_EXTRA_COST = {'minecraft:gold_block': 108, 'minecraft:crying_obsidian': 20, 'minecraft:lightning_rod': 20,
@@ -1122,7 +1189,7 @@ def apply_mods(d, mods):
         ed['head_shot_multiplier'] = mods['headshot']
     if mods.get('ignite'):
         b['ignite'] = True
-    for k in ('pierce', 'gravity', 'bullet_amount'):
+    for k in ('pierce', 'gravity', 'bullet_amount', 'life'):
         if k in mods:
             b[k] = mods[k]
     if 'speed' in mods:
@@ -1152,7 +1219,7 @@ def apply_mods(d, mods):
 
 def stat_line(mods):
     stats = [f"x{mods['damage']} damage"] if 'damage' in mods else []
-    for k, label in [('ignite', 'incendiary'), ('pierce', 'pierce {}'), ('explosion', 'explosive rounds'),
+    for k, label in [('ignite', 'incendiary'), ('life', 'short range'), ('bullet_amount', '{} pellets'), ('pierce', 'pierce {}'), ('explosion', 'explosive rounds'),
                      ('explosion_scale', 'bigger blast'), ('speed', 'x{} velocity'), ('rpm', 'x{} fire rate'),
                      ('ammo_amount', '{}-round mag'), ('recoil', 'x{} recoil'), ('armor_ignore', '{:.0%} armour pierce'),
                      ('headshot', 'x{} headshots'), ('inaccuracy', 'x{} spread')]:
@@ -1207,7 +1274,7 @@ def build_custom_gun(gdef, sort):
     allow = f'data/tacz/tacz_tags/attachments/allow_attachments/{base}.json'
     if os.path.exists(os.path.join(BASE, allow)):
         CUSTOM_FILES[f'data/{CUSTOM_NS}/tacz_tags/attachments/allow_attachments/{gid}.json'] = load_base(allow)
-    color = '§6' if gdef in LEGENDARY else '§b'
+    color = '§6' if gdef in LEGENDARY else ELEMENT_COLOR[gdef['element'][0]] if 'element' in gdef else '§b'
     LANG[f'{CUSTOM_NS}.gun.{gid}.name'] = f'{color}{gdef["name"]}'
     LANG[f'{CUSTOM_NS}.gun.{gid}.desc'] = gdef['lore']
     return f'{CUSTOM_NS}:{gid}', data['fire_mode'][0].upper()
@@ -1239,8 +1306,11 @@ def build_legendary():
                                  lore=L_['lore'], price=price, cost=cost))
 
 
+GUIDE_ELEMENTAL = []
+
+
 def build_tycoon_arms():
-    for i, A_ in enumerate(TYCOON_ARMS):
+    for i, A_ in enumerate(TYCOON_ARMS + ELEMENTAL_ARMS):
         aid, base, tier = A_['id'], A_['base'], A_['tier']
         gun_id, mode = build_custom_gun(A_, 800 + i)
         base_info = REF['guns'][base]
@@ -1280,9 +1350,15 @@ def build_tycoon_arms():
         GUN_PRICE[gun_id] = price
         GUN_COST[gun_id] = cost
         BLUEPRINTS.append((gun_id, TIER_NUM[tier], tier, None))
-        GUIDE_ARMS.append(dict(name=A_['name'], id=gun_id, tier=tier, base=base_info['name'], ammo=base_info['ammo'],
-                               sig=f'{sig_n}x {sig_item.split(":")[1].replace("_", " ")}', stats=stat_line(A_['mods']),
-                               lore=A_['lore'], price=price, cost=cost, fab_cost=fab_cost))
+        entry = dict(name=A_['name'], id=gun_id, tier=tier, base=base_info['name'], ammo=base_info['ammo'],
+                     sig=f'{sig_n}x {sig_item.split(":")[1].replace("_", " ")}', stats=stat_line(A_['mods']),
+                     lore=A_['lore'], price=price, cost=cost, fab_cost=fab_cost)
+        if 'element' in A_:
+            el, lvl = A_['element']
+            entry['element'] = f'{ELEMENTS[el][1]} {"I" * lvl if lvl < 4 else "IV"}'
+            GUIDE_ELEMENTAL.append(entry)
+        else:
+            GUIDE_ARMS.append(entry)
 
 
 # Legendary core: two ways to build it
@@ -1585,6 +1661,12 @@ GRENADES = OrderedDict([
     ('flashbang', ('Flashbang', 'FLASHBANG', T('forge:dusts/glowstone'), 3.0,
                    TX.pal('#111418', '#2a3038', '#3e4650', '#5a6470', '#808a96', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#101010'}),
                    'Blinds and stuns everything that can see the flash.')),
+    ('cryo_grenade', ('Cryo Grenade', 'CRYO', I('minecraft:packed_ice'), 5.0,
+                      TX.pal('#06121c', '#14365a', '#2a5e8e', '#5a9ac8', '#a8dcf5', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#e8fbff'}),
+                      'Flash-freezes everything within 5 blocks: frozen solid, slowed and weakened for 6 seconds.')),
+    ('shock_grenade', ('Shock Grenade', 'SHOCK', I('minecraft:lightning_rod'), 4.5,
+                       TX.pal('#0c0c18', '#22264a', '#3a4270', '#5a64a0', '#8a96d0', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#ffe45a'}),
+                       'An electric burst: chain lightning to everything within 5 blocks (more if wet) and a 3-second stun.')),
 ])
 GRENADE_PRICE = {}
 GUIDE_GRENADES = []
@@ -1715,6 +1797,223 @@ LANG.update({
 })
 
 # =====================================================================
+# 10j. ELEMENTAL GUN PARTS: blaze, cryo, storm, soul, ender - Arms Fabricator, no other mod needed
+# =====================================================================
+ELEM_UNITS = {'barrel': 2, 'receiver': 3, 'trigger': 1}
+ELEM_PART_PRICE = {}
+for el, (ename, trait, tdesc, epal, _col, (cat_item, cat_n), extra) in ELEMENTS.items():
+    LANG[f'material.{MODID}.{el}'] = ename
+    LANG[f'trait.{MODID}.{el}'] = trait
+    LANG[f'trait.{MODID}.{el}.desc'] = tdesc
+    GUIDE_TRAITS.append((ename, trait, tdesc))
+    ppal = TPAL(*epal)
+    for slot, (slabel, cast, mb, std, sprite) in PART_SLOTS.items():
+        pid = f'{el}_gun_{slot}'
+        units = ELEM_UNITS[slot]
+        item(pid, f'{ename} Gun {slabel}', rarity='EPIC', stack=16, tex=(lambda f=sprite, p=ppal: f().render(p)),
+             java=f'new TinkeredPartItem(PROPS, "{el}", "{slot}")')
+        ins = [(I(m(std)), 1), (I(cat_item), cat_n * units)]
+        cost = c(m(std)) + SIG_COST.get(cat_item, 5.0) * cat_n * units
+        if extra:
+            ins.append((I(extra[0]), extra[1] * units))
+            cost += 2.0 * extra[1] * units
+        machine(f'elemental_parts/{pid}', FAB, ins, result(m(pid)), 240, 80)
+        setcost(m(pid), cost)
+        ELEM_PART_PRICE[pid] = round(cost * 1.2, 2)
+LANG['tooltip.tacztycoon.built_in'] = 'Built-in element: %s %s'
+
+# =====================================================================
+# 10k. CASH: found in structures, right-click to bank it
+# =====================================================================
+CASH = OrderedDict([('cash_bundle', ('Bundle of Cash', 10000, 'UNCOMMON')), ('cash_brick', ('Brick of Cash', 100000, 'RARE'))])
+for cid, (cname, cents, rar) in CASH.items():
+    item(cid, cname, rarity=rar, tex=(lambda k=cid: TX.cash(k == 'cash_brick').render(TX.CASH_PALETTE)),
+         java=f'new CashItem(PROPS, {cents}L)')
+LANG.update({
+    'tooltip.tacztycoon.cash_value': 'Worth %s', 'tooltip.tacztycoon.cash_use': 'Right-click to bank it (sneak: the whole stack).',
+    'message.tacztycoon.cash_deposited': 'Banked %s',
+})
+
+# =====================================================================
+# 10l. DRAFTING TABLE: draw any blueprint from paper, blue dye and a few materials (no gun needed)
+# =====================================================================
+BLUE = T('forge:dyes/blue')
+PAPER = I('minecraft:paper')
+DRAFT_COST = {
+    'scrap': [(PAPER, 4), (BLUE, 1), (T('forge:ingots/iron'), 2)],
+    'standard': [(PAPER, 6), (BLUE, 1), (I(m('gun_steel_ingot')), 2)],
+    'military': [(PAPER, 8), (BLUE, 2), (PS, 2), (T('forge:ingots/gold'), 1)],
+    'elite': [(PAPER, 8), (BLUE, 2), (AS, 2), (T('forge:gems/diamond'), 1)],
+}
+DRAFT_CATEGORIES = ['scrap', 'standard', 'military', 'elite', 'arms', 'elemental', 'legendary']
+DRAFTS = []
+
+
+def drafting(path, category, sort, inputs, gun_id, tier=0):
+    assert 1 <= len(inputs) <= 5, path
+    obj = OrderedDict([('type', f'{MODID}:drafting'), ('category', category), ('sort', sort), ('inputs', [])])
+    for ing, n in inputs:
+        e = OrderedDict([('ingredient', ing)])
+        if n != 1:
+            e['count'] = n
+        obj['inputs'].append(e)
+    obj['result'] = result(m('blueprint'), 1, blueprint_nbt(gun_id, tier))
+    add_recipe(f'drafting/{path}', obj)
+    DRAFTS.append((category, gun_id))
+
+
+_sort = {k: i * 1000 for i, k in enumerate(DRAFT_CATEGORIES)}
+for gid, tier, _pattern in GUNS:
+    drafting(f'{tier}/{gid}', tier, _sort[tier] + TIER_NUM[tier] * 0 + len(DRAFTS), DRAFT_COST[tier], f'tacz:{gid}')
+for A_ in TYCOON_ARMS + ELEMENTAL_ARMS:
+    cat = 'elemental' if 'element' in A_ else 'arms'
+    drafting(f'{cat}/{A_["id"]}', cat, _sort[cat] + TIER_NUM[A_['tier']] * 100 + len(DRAFTS),
+             DRAFT_COST[A_['tier']] + [(I(A_['sig'][0]), 1)], f'{CUSTOM_NS}:{A_["id"]}')
+for L_ in LEGENDARY:
+    extra_item, extra_n = L_['extra']
+    drafting(f'legendary/{L_["id"]}', 'legendary', _sort['legendary'] + len(DRAFTS),
+             [(PAPER, 8), (BLUE, 2), (I(m('legendary_core')), 1), (I(extra_item), extra_n)], f'{CUSTOM_NS}:{L_["id"]}', 5)
+shaped('business/drafting_table', ['DPD', 'WCW', 'W W'],
+       {'D': BLUE, 'P': PAPER, 'W': T('minecraft:planks'), 'C': I('minecraft:crafting_table')}, result(m('drafting_table')))
+LANG.update({
+    'block.tacztycoon.drafting_table': 'Drafting Table',
+    'block.tacztycoon.drafting_table.desc': 'Draw the blueprint for any gun from paper, blue dye and a few materials - no gun needed. '
+                                            'Pick it from the list; the cost comes out of your inventory.',
+    'gui.tacztycoon.drafting.search': 'Search...', 'gui.tacztycoon.drafting.none': 'No blueprints match.',
+    'gui.tacztycoon.drafting.title': '%s - %s', 'gui.tacztycoon.drafting.results': 'Search: %s found',
+    'gui.tacztycoon.drafting.needs': 'Needs (you have):', 'gui.tacztycoon.drafting.click': 'Click to draw this blueprint',
+    'gui.tacztycoon.drafting.missing': 'Missing materials',
+    'gui.tacztycoon.drafting.category.scrap': 'Scrap guns', 'gui.tacztycoon.drafting.category.standard': 'Standard guns',
+    'gui.tacztycoon.drafting.category.military': 'Military-Grade guns', 'gui.tacztycoon.drafting.category.elite': 'Elite guns',
+    'gui.tacztycoon.drafting.category.arms': 'Tycoon Arms', 'gui.tacztycoon.drafting.category.elemental': 'Elemental Arms',
+    'gui.tacztycoon.drafting.category.legendary': 'Legendary weapons',
+    'gui.tacztycoon.bench.parts': 'PARTS', 'gui.tacztycoon.bench.traits': 'TRAITS',
+})
+
+# =====================================================================
+# 10m. STRUCTURES: abandoned arms-trade sites with loot (templates and worldgen in tools/structures.py)
+# =====================================================================
+STRUCTURES = ST.STRUCTURES
+LOOT_TABLES = OrderedDict()
+TIER_GUNS = {t: [f'tacz:{g}' for g, tt, _p in GUNS if tt == t] for t in TIERS}
+ARMS_GUNS = {t: [f'{CUSTOM_NS}:{a["id"]}' for a in TYCOON_ARMS if a['tier'] == t] for t in TIERS}
+ELEM_GUNS = {el: [f'{CUSTOM_NS}:{a["id"]}' for a in ELEMENTAL_ARMS if a['element'][0] == el] for el in ELEMENTS}
+LEGEND_GUNS = [f'{CUSTOM_NS}:{L_["id"]}' for L_ in LEGENDARY]
+
+
+def _count(n):
+    return n if isinstance(n, int) else OrderedDict([('type', 'minecraft:uniform'), ('min', n[0]), ('max', n[1])])
+
+
+def lt_item(name, weight=1, count=None, nbt=None, fns=None):
+    e = OrderedDict([('type', 'minecraft:item'), ('name', name), ('weight', weight)])
+    f = []
+    if count is not None and count != 1:
+        f.append(OrderedDict([('function', 'minecraft:set_count'), ('count', _count(count))]))
+    if nbt:
+        f.append(OrderedDict([('function', 'minecraft:set_nbt'), ('tag', nbt)]))
+    f += fns or []
+    if f:
+        e['functions'] = f
+    return e
+
+
+def lt_bp(guns, weight=1, legendary=False):
+    return lt_item(m('blueprint'), weight, fns=[OrderedDict([('function', f'{MODID}:random_blueprint'), ('guns', guns),
+                                                              ('legendary', legendary)])])
+
+
+def lt_ammo(aid, weight, count):
+    return lt_item('tacz:ammo', weight, count, ammo_nbt(aid))
+
+
+def lt_empty(weight):
+    return OrderedDict([('type', 'minecraft:empty'), ('weight', weight)])
+
+
+def lt_pool(rolls, entries):
+    return OrderedDict([('rolls', _count(rolls)), ('bonus_rolls', 0), ('entries', entries)])
+
+
+def loot(name, *pools):
+    LOOT_TABLES[f'chests/{name}'] = OrderedDict([('type', 'minecraft:chest'), ('pools', list(pools))])
+
+
+def parts(tier, weight=3, count=(1, 2)):
+    return [lt_item(m(f'{tier}_{p_}'), weight, count) for p_ in ('receiver', 'barrel', 'trigger_group', 'stock')]
+
+
+def elem_parts(el, weight=2):
+    return [lt_item(m(f'{el}_gun_{s_}'), weight) for s_ in ('barrel', 'receiver', 'trigger')]
+
+
+VAULT_MAP = lt_item('minecraft:map', 1, fns=[
+    OrderedDict([('function', 'minecraft:exploration_map'), ('destination', f'{MODID}:on_vault_maps'), ('decoration', 'red_x'),
+                 ('zoom', 1), ('search_radius', 50), ('skip_existing_chunks', False)]),
+    OrderedDict([('function', 'minecraft:set_name'), ('name', OrderedDict([('translate', 'item.tacztycoon.vault_map')]))])])
+LANG['item.tacztycoon.vault_map'] = 'Vault Map'
+CASH_BUNDLE, CASH_BRICK = m('cash_bundle'), m('cash_brick')
+
+loot('gun_shop',
+     lt_pool((1, 2), [lt_bp(TIER_GUNS['scrap'], 6), lt_bp(TIER_GUNS['standard'], 4), lt_bp(ARMS_GUNS['scrap'] + ARMS_GUNS['standard'], 1)]),
+     lt_pool((2, 4), parts('scrap', 4) + parts('standard', 2) + [lt_item(m('gun_steel_ingot'), 4, (2, 6)), lt_item(m('recoil_spring'), 3, (1, 4)),
+                                                                lt_item('minecraft:paper', 2, (3, 8)), lt_item(m('frag_grenade'), 1, (1, 2))]),
+     lt_pool((1, 3), [lt_ammo('9mm', 4, (12, 40)), lt_ammo('45acp', 3, (12, 30)), lt_ammo('12g', 2, (6, 18))]),
+     lt_pool(1, [lt_item(CASH_BUNDLE, 3, (1, 3)), lt_empty(2)]))
+loot('gun_shop_crate',
+     lt_pool((2, 4), [lt_ammo('9mm', 3, (8, 24)), lt_ammo('45acp', 2, (8, 20)), lt_item('minecraft:gunpowder', 3, (2, 8)),
+                      lt_item(m('pistol_casings'), 2, (8, 24)), lt_item(m('scrap_barrel'), 1), lt_item('minecraft:iron_nugget', 2, (3, 12))]))
+loot('military_bunker',
+     lt_pool((1, 3), [lt_bp(TIER_GUNS['standard'], 5), lt_bp(TIER_GUNS['military'], 4), lt_bp(ARMS_GUNS['standard'] + ARMS_GUNS['military'], 2)]),
+     lt_pool((2, 4), parts('standard', 3) + parts('military', 3) + [lt_item(m('polymer_sheet'), 3, (2, 6)),
+                                                                   lt_item(m('optic_lens'), 2, (1, 3))]),
+     lt_pool((0, 2), [lt_item(m(f'tactical_{p_}'), 1) for p_ in ('helmet', 'vest', 'leggings', 'boots')] + [lt_empty(3)]),
+     lt_pool(1, [VAULT_MAP, lt_empty(2)]),
+     lt_pool(1, [lt_item(CASH_BUNDLE, 4, (2, 5)), lt_item(CASH_BRICK, 1), lt_empty(2)]))
+loot('military_armory',
+     lt_pool((2, 4), [lt_item(m('frag_grenade'), 4, (1, 4)), lt_item(m('smoke_grenade'), 3, (1, 3)), lt_item(m('flashbang'), 2, (1, 2)),
+                      lt_item(m('shock_grenade'), 1, (1, 2)), lt_ammo('556x45', 4, (20, 60)), lt_ammo('762x39', 3, (20, 50)),
+                      lt_ammo('308', 2, (10, 30))]),
+     lt_pool(1, [lt_bp(TIER_GUNS['military'], 2), lt_item(m('overclock_chip'), 1), lt_item(m('efficiency_chip'), 1), lt_empty(4)]))
+loot('ammo_crate',
+     lt_pool((2, 4), [lt_ammo('9mm', 3, (16, 48)), lt_ammo('45acp', 2, (16, 40)), lt_ammo('12g', 2, (8, 24)),
+                      lt_ammo('556x45', 3, (16, 48)), lt_ammo('762x39', 2, (16, 40)), lt_ammo('308', 1, (8, 24)),
+                      lt_item('minecraft:gunpowder', 2, (4, 12)), lt_item(m('smokeless_powder'), 1, (4, 12))]))
+loot('smuggler_camp',
+     lt_pool((1, 3), [lt_bp(TIER_GUNS['military'], 4), lt_bp(ARMS_GUNS['military'] + ARMS_GUNS['standard'], 3),
+                      lt_bp(ELEM_GUNS['storm'] + ELEM_GUNS['soul'], 1)]),
+     lt_pool((2, 4), parts('military', 3) + [lt_item(m('raw_chlorophyte'), 4, (2, 6)), lt_item(m('chlorophyte_ingot'), 2, (1, 3))]
+             + [lt_item(m(f'chlorophyte_gun_{s_}'), 1) for s_ in ('barrel', 'receiver', 'trigger')]),
+     lt_pool((1, 2), [lt_ammo('556x45', 3, (16, 40)), lt_ammo('762x39', 3, (16, 40)), lt_item('minecraft:emerald', 1, (2, 6))]),
+     lt_pool(1, [lt_item(CASH_BUNDLE, 4, (3, 8)), lt_item(CASH_BRICK, 1), lt_empty(1)]))
+loot('nether_forge',
+     lt_pool((1, 3), [lt_bp(ELEM_GUNS['blaze'], 6), lt_bp(ELEM_GUNS['soul'], 2), lt_bp(sum(ELEM_GUNS.values(), []), 2)]),
+     lt_pool((2, 3), elem_parts('blaze', 4) + elem_parts('soul', 1) + [lt_item(m('incendiary_grenade'), 3, (2, 4)),
+                                                                     lt_item(m('nitro_propellant'), 2, (4, 12))]),
+     lt_pool(1, [lt_item(m('legendary_core'), 1), lt_item('minecraft:netherite_scrap', 2), lt_item(CASH_BRICK, 2), lt_empty(6)]),
+     lt_pool(1, [lt_item(CASH_BUNDLE, 3, (2, 6)), lt_item('minecraft:gold_ingot', 2, (3, 9))]))
+loot('nether_forge_supplies',
+     lt_pool((2, 4), [lt_item('minecraft:blaze_rod', 3, (1, 4)), lt_item('minecraft:magma_cream', 3, (2, 6)),
+                      lt_item('minecraft:blaze_powder', 3, (2, 8)), lt_item('minecraft:gunpowder', 2, (4, 12)),
+                      lt_item('minecraft:gold_nugget', 2, (6, 18))]))
+loot('frozen_outpost',
+     lt_pool((1, 2), [lt_bp(ELEM_GUNS['cryo'], 6), lt_bp(TIER_GUNS['military'], 3), lt_bp(ELEM_GUNS['storm'], 1)]),
+     lt_pool((2, 3), elem_parts('cryo', 4) + parts('military', 1) + [lt_item(m('cryo_grenade'), 3, (2, 4)),
+                                                                   lt_item('minecraft:blue_ice', 2, (1, 4))]),
+     lt_pool(1, [lt_item(CASH_BUNDLE, 3, (2, 5)), lt_empty(1)]))
+loot('arms_vault',
+     lt_pool(1, [lt_bp(LEGEND_GUNS, 1, True), lt_bp(TIER_GUNS['elite'], 4)]),
+     lt_pool((1, 2), [lt_bp(TIER_GUNS['elite'], 3), lt_bp(ARMS_GUNS['elite'], 2), lt_bp(ELEM_GUNS['ender'] + ELEM_GUNS['cryo'], 1)]),
+     lt_pool(1, [lt_item(m('legendary_core'), 1), lt_empty(3)]),
+     lt_pool((2, 3), [lt_item(CASH_BRICK, 2, (1, 2)), lt_item(CASH_BUNDLE, 3, (3, 8)), lt_item('minecraft:diamond', 2, (2, 5))]))
+loot('arms_vault_armory',
+     lt_pool((2, 4), parts('elite', 3) + elem_parts('ender', 1) + [lt_item(m('tactical_alloy_sheet'), 3, (2, 6)),
+                                                                  lt_item(m('overclock_chip'), 1, (1, 2))]),
+     lt_pool((0, 1), [lt_item(m(f'heavy_tactical_{p_}'), 1) for p_ in ('helmet', 'vest', 'leggings', 'boots')] + [lt_empty(2)]),
+     lt_pool(1, [lt_item('minecraft:enchanted_book', 1, nbt=book_nbt(e_, 2)) for e_ in ('firepower', 'lifesteal', 'executioner')]
+             + [lt_empty(2)]))
+
+# =====================================================================
 # 11. PRICES
 # =====================================================================
 price_entries = []
@@ -1727,7 +2026,7 @@ for aid, price in ATTACH_PRICE.items():
     price_entries.append(OrderedDict([('item', 'tacz:attachment'), ('nbt', '{AttachmentId:"tacz:%s"}' % aid), ('price', price)]))
 for aid_, p_ in [('raw_chlorophyte', 25.0), ('chlorophyte_ingot', 35.0), ('chlorophyte_nugget', 3.5), ('chlorophyte_block', 315.0)]:
     price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
-for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()):
+for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()) + list(ELEM_PART_PRICE.items()):
     price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
 price_entries.append(OrderedDict([('item', 'tacz:modern_kinetic_gun'), ('price', 50)]))
 price_entries.append(OrderedDict([('item', 'tacz:ammo'), ('price', 0.25)]))
@@ -1832,7 +2131,8 @@ SHOP['40_gear'] = ('gear', [
     attach('sniper_extended_mag_2', 900, 3), attach('ammo_mod_hp', 900, 3), attach('ammo_mod_i', 1200, 3), attach('extended_mag_3', 1500, 3),
     attach('scope_standard_8x', 3000, 4), attach('ammo_mod_he', 4000, 4), attach('stock_militech_b5', 2000, 4),
     offer(m('gunsmith_bench'), 1, 400, 1), offer(m('frag_grenade'), 4, 140, 1), offer(m('smoke_grenade'), 4, 100, 1), offer(m('flashbang'), 4, 140, 2),
-    offer(m('incendiary_grenade'), 4, 160, 2),
+    offer(m('incendiary_grenade'), 4, 160, 2), offer(m('cryo_grenade'), 4, 200, 2), offer(m('shock_grenade'), 4, 220, 2),
+    offer(m('drafting_table'), 1, 250),
     offer(m('tactical_helmet'), 1, 150, 1), offer(m('tactical_vest'), 1, 250, 1), offer(m('tactical_leggings'), 1, 220, 1),
     offer(m('tactical_boots'), 1, 130, 1),
     offer(m('heavy_tactical_helmet'), 1, 1800, 3), offer(m('heavy_tactical_vest'), 1, 2600, 3),
@@ -1908,7 +2208,7 @@ LANG.update({
     'gui.tacztycoon.rank': 'Rank: %s', 'gui.tacztycoon.next_rank': 'Next rank at %s earned', 'gui.tacztycoon.max_rank': 'Top rank reached',
     'gui.tacztycoon.shop_hint': 'Click: buy 1  |  Shift-click: buy 10', 'gui.tacztycoon.price': 'Price: %s',
     'gui.tacztycoon.requires_rank': 'Requires rank: %s', 'gui.tacztycoon.locked': 'Locked',
-    'gui.tacztycoon.sell_hint': 'Drop guns, ammo and parts here', 'gui.tacztycoon.bonus': 'Rank bonus: +%s%%',
+    'gui.tacztycoon.sell_hint': 'Drop items above to sell', 'gui.tacztycoon.bonus': 'Rank bonus: +%s%%',
     'gui.tacztycoon.machine.idle': 'Idle', 'gui.tacztycoon.machine.working': 'Working',
     'gui.tacztycoon.machine.working_fe': 'Working (%s FE/t)', 'gui.tacztycoon.machine.select': 'Pick a recipe on the right',
     'gui.tacztycoon.machine.no_power': 'Needs power (FE)', 'gui.tacztycoon.machine.blocked': 'Output full',
@@ -1942,7 +2242,8 @@ def clean(path):
 
 
 def main():
-    for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags', 'worldgen', 'forge']:
+    for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags', 'worldgen', 'forge',
+                'structures', 'tags/worldgen']:
         clean(os.path.join(DATA, sub))
     for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'textures/models', 'display', 'blockstates']:
         clean(os.path.join(ASSETS, sub))
@@ -2016,8 +2317,9 @@ def main():
     for mid in MACHINES:
         write_3d(mid, M3.MACHINES[mid], True)
     write_3d('gunsmith_bench', M3.BENCH, False)
+    write_3d('drafting_table', M3.DRAFTING, False)
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'),
-               {'replace': False, 'values': [f'{MODID}:shipping_crate', f'{MODID}:gunsmith_bench']})
+               {'replace': False, 'values': [f'{MODID}:shipping_crate', f'{MODID}:gunsmith_bench', f'{MODID}:drafting_table']})
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/pickaxe.json'),
                {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES]
                 + [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore', f'{MODID}:chlorophyte_block']})
@@ -2077,7 +2379,7 @@ def main():
     tag('forge/tags/fluids/molten_chlorophyte', [f'{MODID}:molten_chlorophyte', f'{MODID}:flowing_molten_chlorophyte'])
     tag('minecraft/tags/blocks/needs_diamond_tool', ore_ids)
     tag('minecraft/tags/blocks/needs_iron_tool', [f'{MODID}:chlorophyte_block'])
-    metals = list(TINKER_METALS) + ['chlorophyte']
+    metals = list(TINKER_METALS) + ['chlorophyte'] + list(ELEMENTS)
     for slot_, suffix in [('receiver', 'receiver'), ('barrel', 'barrel'), ('trigger', 'trigger_group'), ('stock', 'stock')]:
         values = [m(f'{t}_{suffix}') for t in TIERS]
         if slot_ != 'stock':
@@ -2103,6 +2405,11 @@ def main():
         os.makedirs(os.path.dirname(out), exist_ok=True)
         TX.gradient_map(Image.open(os.path.join(BASE, src)), theme).save(out)
 
+    # structures: templates + worldgen (tools/structures.py) and their loot tables
+    ST.write(RES, write_json)
+    for path, obj in LOOT_TABLES.items():
+        write_json(os.path.join(DATA, f'loot_tables/{path}.json'), obj)
+
     write_json(os.path.join(ASSETS, 'lang/en_us.json'), LANG)
     for path, obj in RECIPES.items():
         write_json(os.path.join(DATA, 'recipes', path + '.json'), obj)
@@ -2111,7 +2418,7 @@ def main():
         write_json(os.path.join(DATA, f'tycoon_shop/{fname}.json'), {'category': cat, 'offers': offers})
 
     lines = ['package com.tacztycoon.registry;', '', '// AUTO-GENERATED by tools/datagen.py. Edit the generator, not this file.', '',
-             'import com.tacztycoon.item.GrenadeItem;', 'import com.tacztycoon.item.TacticalArmorItem;',
+             'import com.tacztycoon.item.CashItem;', 'import com.tacztycoon.item.GrenadeItem;', 'import com.tacztycoon.item.TacticalArmorItem;',
              'import com.tacztycoon.item.TinkeredPartItem;', 'import com.tacztycoon.item.TycoonArmorMaterials;',
              'import com.tacztycoon.item.TycoonItem;', 'import net.minecraft.world.item.ArmorItem;',
              'import net.minecraft.world.item.BucketItem;', 'import net.minecraft.world.item.Items;',
@@ -2182,6 +2489,7 @@ def write_guide():
             out.append(f'| {prod} ({MACHINE_INFO[mtype][0]}) | {inp} | {note} |')
     out += ['| Guns (Arms Fabricator) | Blueprint + any receiver + barrel(s) + trigger group (+ stock) | Parts decide quality and value; long guns need fewer barrels |',
             '| Ammo (Cartridge Loader) | Casings + bullet heads + gunpowder / smokeless / nitro | 1.3x / 1.6x / 2x the Create line yield |',
+            '| Blueprints (Drafting Table) | Paper + blue dye + a few tier materials, picked from a list | Any gun, no gun needed |',
             '| Blueprints (Arms Fabricator) | Any gun + 8 paper + blue dye | Reverse-engineers the gun; the gun is returned |\n']
 
     out += ['## Materials\n', '| Material | Create | Mekanism | Immersive Engineering | Arms Foundry |', '|---|---|---|---|---|',
@@ -2251,6 +2559,48 @@ def write_guide():
         out.append(f"| **{Lg['name']}** (`{Lg['id']}`) | {Lg['base']} | {Lg['ammo']} | {Lg['extra']} | {Lg['stats']} | ${Lg['price']:,} |")
     out += ['', *[f"- *{Lg['name']}*: {Lg['lore']}" for Lg in GUIDE_LEGEND]]
 
+    out += ['\n## Drafting Table: craft any blueprint\n',
+            'The **Drafting Table** (crafting table + paper + 2 blue dye + planks, or $250 from the Shopkeeper) draws blueprints without '
+            'needing the gun. Open it, pick a tab (Scrap, Standard, Military-Grade, Elite, Tycoon Arms, Elemental Arms, Legendary) or search '
+            'by name, and click a gun: the materials come out of your inventory. Red cost icons are the ones you are missing.\n',
+            '| Blueprint | Cost |', '|---|---|',
+            '| Scrap gun | 4 paper, 1 blue dye, 2 iron ingots |',
+            '| Standard gun | 6 paper, 1 blue dye, 2 gun steel ingots |',
+            '| Military-Grade gun | 8 paper, 2 blue dye, 2 tactical polymer, 1 gold ingot |',
+            '| Elite gun | 8 paper, 2 blue dye, 2 tactical alloy sheets, 1 diamond |',
+            '| Tycoon Arms / Elemental Arms | the cost of its tier + 1 of its signature item |',
+            '| Legendary | 8 paper, 2 blue dye, a Legendary Core + its signature items |',
+            '\nOther ways to get blueprints: the Shopkeeper (Blueprints tab), reverse-engineering a gun you own in the Arms Fabricator, '
+            'and loot chests in the world (see Structures).\n']
+
+    out += ['\n## Elemental parts\n',
+            'Five element sets of barrel, receiver and trigger, made in the Arms Fabricator from a Standard part plus the element\'s materials '
+            '(barrel x2, receiver x3, trigger x1). They work like the metal parts: each one adds a level of its trait, and they count as '
+            'Military-Grade for quality. Mix them with other parts freely.\n',
+            '| Element | Materials per unit | Trait | Effect |', '|---|---|---|---|']
+    for el, (ename, trait, tdesc, _p, _c, (ci, cn), extra) in ELEMENTS.items():
+        mats = f"{cn}x {ci.split(':')[1].replace('_', ' ')}" + (f", {extra[1]}x {extra[0].split(':')[1].replace('_', ' ')}" if extra else '')
+        out.append(f'| {ename} | {mats} | **{trait}** | {tdesc} |')
+    out += ['\nArea effects (fire bursts, chain lightning) never hit you, your pets or your allies, and only hit other players if '
+            '`elementsHitPlayers` is on in the config.\n']
+
+    out += ['\n## Elemental Arms\n',
+            'Guns with an element built in, on top of whatever parts you build them with (so an elemental part of the same element pushes '
+            'the trait higher, up to IV). Build them like Tycoon Arms: blueprint + tier parts + the signature item in the Arms Fabricator, '
+            'or crafting table / Mechanical Crafters.\n',
+            '| Gun | Tier | Built on | Ammo | Element | Signature | Perks | Factory cost | Sells for |', '|---|---|---|---|---|---|---|---|---|']
+    for a in GUIDE_ELEMENTAL:
+        out.append(f"| **{a['name']}** (`{a['id']}`) | {TIER_LABEL[a['tier']]} | {a['base']} | {a['ammo']} | {a['element']} | {a['sig']} | "
+                   f"{a['stats']} | {money(a['fab_cost'])} | ${a['price']:,} |")
+    out += ['', *[f"- *{a['name']}*: {a['lore']}" for a in GUIDE_ELEMENTAL]]
+
+    out += ['\n## Structures\n',
+            'Abandoned arms-trade sites generate in new chunks. Their chests hold blueprints (random guns of the site\'s tier), gun parts, '
+            'ammo, grenades and **cash** (right-click a Bundle or Brick of Cash to bank it). Find them with `/locate structure tacztycoon:<id>`.\n',
+            '| Structure | Where | Best loot |', '|---|---|---|']
+    for sid, (sname, where, loot, *_rest) in STRUCTURES.items():
+        out.append(f'| **{sname}** (`tacztycoon:{sid}`) | {where} | {loot} |')
+
     out += ['\n## Gun enchantments\n',
             'Gun enchantments go on TaCZ guns with an **anvil** and an enchanted book. Books come from the enchanting table, librarian villagers, the '
             'Shopkeeper (Enchants tab), or the Arms Fabricator (a book plus the theme items, below). Combine two books of the same level in an anvil to level them up.\n',
@@ -2261,7 +2611,7 @@ def write_guide():
     out.append('\nIncendiary, Frostbite and Toxic exclude each other, as do Long Shot and Point Blank.\n')
 
     out += ["## Tinkers' gun parts\n",
-            "With Tinkers' Construct installed, cast gun parts from Tinkers metals and fit them to any TaCZ gun in an **anvil** (4 levels). "
+            "With Tinkers' Construct installed, cast gun parts from Tinkers metals. Build them into a gun in the **Arms Fabricator**, or fit them to a finished gun at a **Gunsmith Bench**. "
             'A gun has three part slots (barrel, receiver, trigger) and each part gives its metal\'s trait. Two or three parts of the same metal '
             'raise the trait to level II or III. Fitting a new part to a slot replaces the old one.\n',
             '- **Casting table**: pour the metal into a gold Barrel Cast (180 mB), Receiver Cast (270 mB) or Trigger Cast (90 mB). '
@@ -2279,7 +2629,7 @@ def write_guide():
             'Mekanism Enrichment Chamber or IE Crusher (2 raw per ore), or the Tinkers smeltery.',
             "- **Molten Chlorophyte** is a real fluid with its own bucket. In the Tinkers smeltery it casts into ingots, nuggets, blocks and gun parts.",
             '- **Chlorophyte gun parts** work like the other Tinkers parts but do not need Tinkers: the Arms Fabricator makes them from a Standard '
-            'part plus Chlorophyte Ingots (barrel 2, receiver 3, trigger 1). Fit them in an anvil.',
+            'part plus Chlorophyte Ingots (barrel 2, receiver 3, trigger 1). Build them into a gun or fit them at a Gunsmith Bench.',
             f"- **Jungle's Wrath** (the Chlorophyte trait): {CHLORO_TRAIT}",
             '- Raw Chlorophyte is sold by the Shopkeeper at rank 3, and the Arms Dealer buys raw, ingots, nuggets and blocks.\n']
 

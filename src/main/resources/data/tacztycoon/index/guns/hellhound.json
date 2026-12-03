@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.hellhound.name",
+  "display": "tacztycoon:hellhound_display",
+  "data": "tacztycoon:hellhound_data",
+  "tooltip": "tacztycoon.gun.hellhound.desc",
+  "type": "shotgun",
+  "sort": 813
+}

@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:packed_ice"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:snowball"
+      },
+      "count": 12
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:cryo_gun_receiver"
+  },
+  "time": 240,
+  "energy_per_tick": 80
+}

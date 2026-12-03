@@ -14,6 +14,11 @@
     "tacztycoon:rose_gold_gun_receiver",
     "tacztycoon:amethyst_bronze_gun_receiver",
     "tacztycoon:netherite_gun_receiver",
-    "tacztycoon:chlorophyte_gun_receiver"
+    "tacztycoon:chlorophyte_gun_receiver",
+    "tacztycoon:blaze_gun_receiver",
+    "tacztycoon:cryo_gun_receiver",
+    "tacztycoon:storm_gun_receiver",
+    "tacztycoon:soul_gun_receiver",
+    "tacztycoon:ender_gun_receiver"
   ]
 }

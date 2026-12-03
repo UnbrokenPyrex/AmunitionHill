@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.magma_mortar.name",
+  "display": "tacztycoon:magma_mortar_display",
+  "data": "tacztycoon:magma_mortar_data",
+  "tooltip": "tacztycoon.gun.magma_mortar.desc",
+  "type": "rpg",
+  "sort": 815
+}

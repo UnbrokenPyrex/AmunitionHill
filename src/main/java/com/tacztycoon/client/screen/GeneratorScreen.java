@@ -48,12 +48,13 @@ public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16, 0x404040, false);
         g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
         Component status = this.menu.burn() > 0
                 ? Component.translatable("gui.tacztycoon.generator.burning", GeneratorBlockEntity.GENERATION)
                 : Component.translatable("gui.tacztycoon.generator.idle");
-        g.drawString(this.font, status, 8, 64, this.menu.burn() > 0 ? 0x2E7D32 : 0x606060, false);
+        // in the empty space left of the fuel slot, wrapped if needed
+        GuiDraw.wrap(g, this.font, status, 8, 22, 70, this.menu.burn() > 0 ? 0x2E7D32 : 0x606060, 0.85F, 4);
     }
 
     @Override

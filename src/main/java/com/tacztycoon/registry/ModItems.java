@@ -33,6 +33,8 @@ public final class ModItems {
     public static final RegistryObject<Item> COMBUSTION_GENERATOR = blockItem("combustion_generator", ModBlocks.COMBUSTION_GENERATOR);
     public static final RegistryObject<Item> GUNSMITH_BENCH = ITEMS.register("gunsmith_bench",
             () -> new DescribedBlockItem(ModBlocks.GUNSMITH_BENCH.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DRAFTING_TABLE = ITEMS.register("drafting_table",
+            () -> new DescribedBlockItem(ModBlocks.DRAFTING_TABLE.get(), new Item.Properties()));
     public static final RegistryObject<Item> CHLOROPHYTE_ORE = ITEMS.register("chlorophyte_ore",
             () -> new DescribedBlockItem(ModBlocks.CHLOROPHYTE_ORE.get(), new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> DEEPSLATE_CHLOROPHYTE_ORE = ITEMS.register("deepslate_chlorophyte_ore",

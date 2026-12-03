@@ -7,6 +7,10 @@ import com.tacztycoon.gunmod.GunParts;
 import com.tacztycoon.machine.MachineBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.client.event.RenderTooltipEvent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Map;
@@ -29,16 +33,19 @@ public final class ClientForgeEvents {
         MachineBlockEntity.clearCaches();
     }
 
-    private static final String[] ROMAN = {"", "I", "II", "III"};
-
     /** Lists what a gun was built from: quality, parts, and the traits of metal parts. */
     @SubscribeEvent
     public static void onGunTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
-        if (!GunParts.hasParts(stack)) {
+        if (!GunParts.hasTraits(stack)) {
             return;
         }
         var tip = event.getToolTip();
+        Map.Entry<String, Integer> built = GunParts.intrinsic(stack);
+        if (built != null) {
+            tip.add(Component.translatable("tooltip.tacztycoon.built_in", Component.translatable("trait.tacztycoon." + built.getKey()),
+                    GunParts.roman(built.getValue())).withStyle(Style.EMPTY.withColor(GunParts.traitColor(built.getKey()))));
+        }
         String q = GunParts.qualityName(stack);
         if (q != null) {
             tip.add(Component.translatable("tooltip.tacztycoon.quality", Component.translatable("quality.tacztycoon." + q),
@@ -60,12 +67,34 @@ public final class ClientForgeEvents {
         }
         for (Map.Entry<String, Integer> e : GunParts.levels(stack).entrySet()) {
             tip.add(Component.literal("  ")
-                    .append(Component.translatable("trait.tacztycoon." + e.getKey()))
-                    .append(Component.literal(" " + ROMAN[Math.min(3, e.getValue())] + ": "))
-                    .append(Component.translatable("trait.tacztycoon." + e.getKey() + ".desc"))
-                    .withStyle(ChatFormatting.YELLOW));
+                    .append(Component.translatable("trait.tacztycoon." + e.getKey())
+                            .withStyle(Style.EMPTY.withColor(GunParts.traitColor(e.getKey()))))
+                    .append(Component.literal(" " + GunParts.roman(e.getValue()) + ": ").withStyle(ChatFormatting.YELLOW))
+                    .append(Component.translatable("trait.tacztycoon." + e.getKey() + ".desc").withStyle(ChatFormatting.YELLOW)));
         }
     }
+
+    /**
+     * Long descriptions (traits, machines, items) wrap at a readable width instead of stretching the tooltip across the
+     * screen.
+     */
+    @SubscribeEvent
+    public static void onGatherTooltip(RenderTooltipEvent.GatherComponents event) {
+        ItemStack stack = event.getItemStack();
+        if (stack.isEmpty()) {
+            return;
+        }
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        boolean ours = id != null && TaczTycoon.MODID.equals(id.getNamespace());
+        if (ours || GunParts.hasTraits(stack)) {
+            int width = Math.min(TOOLTIP_WIDTH, Math.max(120, event.getScreenWidth() / 2));
+            if (event.getMaxWidth() <= 0 || event.getMaxWidth() > width) {
+                event.setMaxWidth(width);
+            }
+        }
+    }
+
+    private static final int TOOLTIP_WIDTH = 230;
 
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {

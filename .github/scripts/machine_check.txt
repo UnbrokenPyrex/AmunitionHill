@@ -15,3 +15,8 @@ execute unless entity @e[tag=grenadetest] unless entity @e[type=tacztycoon:grena
 data get block 9 121 0 Items
 data get block 7 121 0 Items
 data get block 2 122 0 Items
+data get block 17 120 0 Items
+data get block 17 121 0 Items
+data get block 19 120 0 Items
+data get block 19 121 0 Items
+data get block 21 120 0 Items

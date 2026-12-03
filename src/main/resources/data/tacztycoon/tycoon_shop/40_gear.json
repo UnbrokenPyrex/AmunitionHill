@@ -202,6 +202,22 @@
       "rank": 2
     },
     {
+      "item": "tacztycoon:cryo_grenade",
+      "count": 4,
+      "price": 200,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:shock_grenade",
+      "count": 4,
+      "price": 220,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:drafting_table",
+      "price": 250
+    },
+    {
       "item": "tacztycoon:tactical_helmet",
       "price": 150,
       "rank": 1

@@ -14,6 +14,11 @@
     "tacztycoon:rose_gold_gun_trigger",
     "tacztycoon:amethyst_bronze_gun_trigger",
     "tacztycoon:netherite_gun_trigger",
-    "tacztycoon:chlorophyte_gun_trigger"
+    "tacztycoon:chlorophyte_gun_trigger",
+    "tacztycoon:blaze_gun_trigger",
+    "tacztycoon:cryo_gun_trigger",
+    "tacztycoon:storm_gun_trigger",
+    "tacztycoon:soul_gun_trigger",
+    "tacztycoon:ender_gun_trigger"
   ]
 }

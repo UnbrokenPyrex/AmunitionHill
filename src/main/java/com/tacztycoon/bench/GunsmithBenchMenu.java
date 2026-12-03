@@ -15,11 +15,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.items.SlotItemHandler;
 
 public class GunsmithBenchMenu extends AbstractContainerMenu {
-    public static final int GUN_X = 26;
+    public static final int GUN_X = 44;
     public static final int GUN_Y = 35;
-    public static final int PART_X = 62;
+    public static final int PART_X = 80;
     public static final int PART_Y = 35;
-    public static final int OUT_X = 116;
+    public static final int OUT_X = 134;
     public static final int OUT_Y = 35;
     public static final int INV_Y = 96;
 

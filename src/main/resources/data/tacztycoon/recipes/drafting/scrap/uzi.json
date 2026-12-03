@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:drafting",
+  "category": "scrap",
+  "sort": 3,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dyes/blue"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:blueprint",
+    "nbt": "{Gun:\"tacz:uzi\"}"
+  }
+}

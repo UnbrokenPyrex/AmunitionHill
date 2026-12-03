@@ -1135,3 +1135,50 @@ def molten_frames(size, frames, stops, seed=3):
                 i = min(len(cols) - 1, int(v * 1.6))
                 img.putpixel((x, y + f * size), cols[i])
     return img
+
+
+# ================================================================ cash
+CASH_PALETTE = pal('#0d2a12', '#1f5a2a', '#3a8a46', '#6ab874', '#bfe8b0',
+                   extra={'b': '#e8dcb0', 'B': '#c8a850', 'g': '#d8b440', 'G': '#fff0a0', 'q': '#0a1a0c'})
+CASH_BUNDLE_ROWS = [
+    "................",
+    "................",
+    "................",
+    "....oooooooooo..",
+    "...ohhhhhhhhhho.",
+    "..ohlllllllllldo",
+    "..ollbbbblllldo.",
+    ".ohlllBBBlllldo.",
+    ".olllbbbbbllldo.",
+    "ohllllllllllddo.",
+    "olmmmmmmmmmmdo..",
+    "oddddddddddddo..",
+    ".oooooooooooo...",
+    "................",
+    "................",
+    "................",
+]
+CASH_BRICK_ROWS = [
+    "................",
+    "................",
+    "...oooooooooo...",
+    "..ohhhhhhhhhho..",
+    ".ohlllllllllldo.",
+    ".olllbbBBbbllldo",
+    "ohhhhhhhhhhhhdo.",
+    "olllllllllllldo.",
+    "olllbbBBbblllddo",
+    "ohhhhhhhhhhhhhdo",
+    "ollllllllllllldo",
+    "ollllbbBBbbllldo",
+    "oddddddddddddddo",
+    ".oooooooooooooo.",
+    "................",
+    "................",
+]
+
+
+def cash(brick=False):
+    cv = Canvas()
+    cv.ascii(CASH_BRICK_ROWS if brick else CASH_BUNDLE_ROWS)
+    return cv

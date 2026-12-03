@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "KRBA",
+    " TAX"
+  ],
+  "key": {
+    "A": {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    },
+    "B": {
+      "item": "tacztycoon:elite_barrel"
+    },
+    "K": {
+      "item": "tacztycoon:elite_stock"
+    },
+    "R": {
+      "item": "tacztycoon:elite_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:elite_trigger_group"
+    },
+    "X": {
+      "item": "minecraft:blue_ice"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:avalanche\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b,TycoonParts:{receiver:\"tacztycoon:elite_receiver\",barrel:\"tacztycoon:elite_barrel\",barrels:1,trigger:\"tacztycoon:elite_trigger_group\",stock:\"tacztycoon:elite_stock\"}}"
+  }
+}

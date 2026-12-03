@@ -2,6 +2,7 @@ package com.tacztycoon.registry;
 
 import com.tacztycoon.TaczTycoon;
 import com.tacztycoon.bench.GunsmithBenchBlock;
+import com.tacztycoon.drafting.DraftingTableBlock;
 import com.tacztycoon.block.ChlorophyteOreBlock;
 import com.tacztycoon.block.ShippingCrateBlock;
 import com.tacztycoon.machine.MachineBlock;
@@ -35,6 +36,9 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> GUNSMITH_BENCH = BLOCKS.register("gunsmith_bench",
             () -> new GunsmithBenchBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(2.5F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<Block> DRAFTING_TABLE = BLOCKS.register("drafting_table",
+            () -> new DraftingTableBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD).strength(2.5F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<Block> CHLOROPHYTE_ORE = BLOCKS.register("chlorophyte_ore",
             () -> new ChlorophyteOreBlock(BlockBehaviour.Properties.of()

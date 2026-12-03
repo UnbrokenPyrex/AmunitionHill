@@ -1,19 +1,21 @@
 gamerule doDaylightCycle false
 gamerule doWeatherCycle false
 gamerule doMobSpawning false
+gamerule doFireTick false
 time set 6000
 weather clear
 forceload add 96 96 127 127
-fill 98 99 104 122 99 122 minecraft:polished_andesite
-fill 98 100 104 122 112 122 minecraft:air
-fill 98 100 104 122 104 104 minecraft:gray_concrete
+fill 98 99 104 124 99 122 minecraft:polished_andesite
+fill 98 100 104 124 112 122 minecraft:air
+fill 98 100 104 124 104 104 minecraft:gray_concrete
 setblock 102 100 110 tacztycoon:combustion_generator[facing=south]
 setblock 104 100 110 tacztycoon:arms_foundry[facing=south]
 setblock 106 100 110 tacztycoon:rifling_lathe[facing=south]
 setblock 108 100 110 tacztycoon:arms_fabricator[facing=south]
 setblock 110 100 110 tacztycoon:cartridge_loader[facing=south]
 setblock 112 100 110 tacztycoon:gunsmith_bench[facing=south]
-setblock 114 100 110 tacztycoon:shipping_crate
+setblock 114 100 110 tacztycoon:drafting_table[facing=south]
+setblock 116 100 110 tacztycoon:shipping_crate
 data merge block 112 100 110 {Items:{Items:[{Slot:0,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:ak47",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,TycoonParts:{receiver:"tacztycoon:elite_receiver",barrel:"tacztycoon:chlorophyte_gun_barrel",barrels:1,trigger:"tacztycoon:cobalt_gun_trigger",stock:"tacztycoon:military_stock"}}}]}}
 gamemode spectator TycoonCI
-tp TycoonCI 108.5 102.6 117.2 180 18
+tp TycoonCI 109.5 102.6 117.4 180 18

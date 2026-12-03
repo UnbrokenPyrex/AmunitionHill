@@ -5,6 +5,7 @@ import com.tacztycoon.client.render.GunsmithBenchRenderer;
 import com.tacztycoon.client.render.MachineAnimRenderer;
 import com.tacztycoon.client.render.TycoonNpcRenderer;
 import com.tacztycoon.client.screen.GunsmithBenchScreen;
+import com.tacztycoon.client.screen.DraftingTableScreen;
 import com.tacztycoon.registry.ModBlockEntities;
 import net.minecraftforge.client.event.ModelEvent;
 import com.tacztycoon.client.screen.GeneratorScreen;
@@ -37,6 +38,7 @@ public final class ClientModEvents {
             MenuScreens.register(ModMenus.MACHINE.get(), MachineScreen::new);
             MenuScreens.register(ModMenus.GENERATOR.get(), GeneratorScreen::new);
             MenuScreens.register(ModMenus.GUNSMITH_BENCH.get(), GunsmithBenchScreen::new);
+            MenuScreens.register(ModMenus.DRAFTING_TABLE.get(), DraftingTableScreen::new);
         });
     }
 
