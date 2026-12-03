@@ -45,14 +45,14 @@ public final class PriceTable {
             long parts = partsCents(stack);
             if (parts > 0) {
                 // a factory gun is worth its parts plus assembly, with a little extra for the model
-                return Math.round(parts * ASSEMBLY_MARKUP) + 5000L + Math.round(listed * MODEL_SHARE);
+                return Math.round(parts * ASSEMBLY_MARKUP) + 3000L + Math.round(listed * MODEL_SHARE);
             }
         }
         return listed;
     }
 
-    private static final double ASSEMBLY_MARKUP = 1.8;
-    private static final double MODEL_SHARE = 0.15;
+    private static final double ASSEMBLY_MARKUP = 1.5;
+    private static final double MODEL_SHARE = 0.08;
     /** Value of a Tinkers / Chlorophyte part for gun pricing: the tier part of the same grade, plus a premium. */
     private static final double METAL_PART_PREMIUM = 1.3;
 

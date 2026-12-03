@@ -2679,7 +2679,7 @@ def write_guide():
             "Tinkers' metal and Chlorophyte parts all fit, and you can mix them. The gun remembers its parts:\n",
             '- **Quality** = the weighted grade of its parts (receiver and barrel count most): Scrap x0.90 damage, Standard x1.00, '
             'Military-Grade x1.10, Elite x1.20. Tinkers metal parts count as Standard to Elite depending on the metal; Chlorophyte counts as Elite.',
-            '- **Value**: the Arms Dealer pays 1.8x the sell value of its parts + $50 + 15% of the gun model\'s list price.',
+            '- **Value**: the Arms Dealer pays 1.5x the sell value of its parts + $30 + 8% of the gun model\'s list price.',
             '- **Traits**: every Tinkers or Chlorophyte barrel / receiver / trigger adds its metal\'s trait.',
             '- **Gunsmith Bench**: swap a part on a finished gun (gun + new part in, upgraded gun out, old part back to you). '
             'Barrels are swapped in matching pairs on guns built with two.\n',
@@ -2694,7 +2694,7 @@ def write_guide():
                    f"{money(g['fab_cost'])} | {money(g['table'])} | {saving} | ${g['price']:,} | {g['min'] or '1.1.4'} |")
 
     out += ['\n## Tycoon Arms\n',
-            'Original factory-line guns, each one a tuned and recoloured take on a TaCZ gun. Build them in the Arms Fabricator with their blueprint '
+            'Original factory-line guns, each with its own 3D model in TaCZ\'s style and tuned stats (sounds and animations from the base gun). Build them in the Arms Fabricator with their blueprint '
             '(Shopkeeper, or reverse-engineer one you own) plus the tier parts and a signature item, or on Mechanical Crafters (crafting table for Scrap). '
             'They work on every TaCZ version from 1.1.4.\n',
             '| Gun | Tier | Built on | Ammo | Signature | Perks | Factory cost | Sells for |', '|---|---|---|---|---|---|---|---|']
@@ -2704,7 +2704,7 @@ def write_guide():
     out += ['', *[f"- *{a['name']}*: {a['lore']}" for a in GUIDE_ARMS]]
 
     out += ['\n## Legendary guns\n',
-            'Original weapons built on top of an existing TaCZ gun, with recoloured skins and boosted stats. They work on every TaCZ version from 1.1.4. Two ways to build one:\n',
+            'Original weapons built on top of an existing TaCZ gun, with their own 3D models, glowing details and boosted stats. They work on every TaCZ version from 1.1.4. Two ways to build one:\n',
             '- **Arms Fabricator**: the Legendary Blueprint (not used up) + the base gun + a **Legendary Core** + the signature item.',
             '- **Create Mechanical Crafters** (no blueprint): base gun + Legendary Core + Precision Mechanism + 8 Tactical Alloy Sheets + 4 signature items.\n',
             '- **Legendary Core**: Arms Fabricator: 4 Tactical Alloy Ingots + Diamond Block + Netherite Ingot (or 4 Mekanism Atomic Alloy) + 2 Precision Mechanisms; or Mechanical Crafters with the netherite recipe.',

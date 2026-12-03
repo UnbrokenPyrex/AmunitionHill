@@ -207,8 +207,10 @@ public class TycoonEnemy extends Zombie {
             case JUGGERNAUT, WARLORD -> {
                 gear(EquipmentSlot.HEAD, "tacztycoon:heavy_tactical_helmet", Items.NETHERITE_HELMET);
                 gear(EquipmentSlot.CHEST, "tacztycoon:heavy_tactical_vest", Items.NETHERITE_CHESTPLATE);
-                gear(EquipmentSlot.LEGS, "minecraft:iron_leggings", Items.IRON_LEGGINGS);
-                gear(EquipmentSlot.FEET, "minecraft:iron_boots", Items.IRON_BOOTS);
+                if (kind == EnemyKind.JUGGERNAUT) {
+                    gear(EquipmentSlot.LEGS, "tacztycoon:heavy_tactical_leggings", Items.CHAINMAIL_LEGGINGS);
+                    gear(EquipmentSlot.FEET, "tacztycoon:heavy_tactical_boots", Items.CHAINMAIL_BOOTS);
+                }
             }
             case BLAZE_TROOPER -> gear(EquipmentSlot.HEAD, "tacztycoon:tactical_helmet", Items.GOLDEN_HELMET);
         }
