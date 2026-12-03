@@ -172,7 +172,6 @@ public final class GunEnchantEvents {
         }
         int thunder = level(gun, GunEnchantments.THUNDERSTRIKE.get());
         if (thunder > 0 && target.level() instanceof ServerLevel level) {
-            long now = level.getGameTime();
             Long last = LAST_PROC.get(target);
             if ((last == null || last != now) && level.random.nextFloat() < 0.06F * thunder) {
                 LAST_PROC.put(target, now);
