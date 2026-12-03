@@ -42,6 +42,10 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 
 6. **Build a factory.** The four **Tycoon machines** are the cheapest way to make everything (see below). Feed finished goods into a **Shipping Crate** with hoppers, funnels or belts and get paid automatically, even while you're offline.
 
+![Generator, foundry, rifling lathe, arms fabricator, cartridge loader, gunsmith bench and shipping crate, in game](https://raw.githubusercontent.com/UnbrokenPyrex/AmunitionHill/screens/3_closeup_left.png)
+
+*Screenshot taken automatically by CI on every build: a real client joins a real server and photographs every machine running.*
+
 ## Guns: one blueprint, any parts
 
 Every gun has **one blueprint**, and the parts you build it from decide how good it is.

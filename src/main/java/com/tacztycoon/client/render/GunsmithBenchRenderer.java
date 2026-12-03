@@ -29,7 +29,7 @@ public class GunsmithBenchRenderer implements BlockEntityRenderer<GunsmithBenchB
         pose.translate(0.5, 12.6 / 16.0, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + 180.0F));
         pose.mulPose(Axis.XP.rotationDegrees(90));
-        pose.scale(0.62F, 0.62F, 0.62F);
+        pose.scale(0.5F, 0.5F, 0.5F);
         Minecraft.getInstance().getItemRenderer().renderStatic(gun, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY,
                 pose, buffers, bench.getLevel(), (int) bench.getBlockPos().asLong());
         pose.popPose();
