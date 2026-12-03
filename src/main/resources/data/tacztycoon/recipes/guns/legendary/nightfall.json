@@ -1,0 +1,44 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "XAAAX",
+    "ACGPA",
+    "XAAAX"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "A": {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    },
+    "C": {
+      "item": "tacztycoon:legendary_core"
+    },
+    "G": {
+      "type": "forge:partial_nbt",
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": {
+        "GunId": "tacz:vector45"
+      }
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:nightfall\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  }
+}

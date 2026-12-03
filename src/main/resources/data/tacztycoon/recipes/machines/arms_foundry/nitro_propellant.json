@@ -1,0 +1,22 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blaze_powder"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:nitro_propellant",
+    "count": 5
+  },
+  "time": 80
+}

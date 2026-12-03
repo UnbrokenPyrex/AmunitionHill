@@ -6,7 +6,11 @@ import com.tacztycoon.machine.MachineType;
 import com.tacztycoon.recipe.MachineRecipe;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import com.tacztycoon.registry.ModItems;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -57,8 +61,18 @@ public class TycoonJeiPlugin implements IModPlugin {
             return;
         }
         for (MachineType type : MachineType.values()) {
+            MachineBlockEntity.clearCaches(); // the client recipe list may have just been replaced
             registration.addRecipes(TYPES.get(type), MachineBlockEntity.recipesFor(level.getRecipeManager(), type));
         }
+    }
+
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        // every blueprint is its own JEI entry (one per gun)
+        registration.registerSubtypeInterpreter(VanillaTypes.ITEM_STACK, ModItems.BLUEPRINT.get(), (stack, context) -> {
+            var tag = stack.getTag();
+            return tag != null && tag.contains("Gun") ? tag.getString("Gun") : IIngredientSubtypeInterpreter.NONE;
+        });
     }
 
     @Override

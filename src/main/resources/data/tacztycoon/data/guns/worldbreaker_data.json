@@ -1,5 +1,4 @@
 {
-  "allow_ammo_unload": true,
   "ammo": "tacz:rpg_rocket",
   "rpm": 150,
   "ammo_amount": 1,
@@ -49,7 +48,6 @@
     "reload": -0.2
   },
   "crawl_recoil_multiplier": 0.5,
-  "can_slide": false,
   "fire_mode": [
     "semi"
   ],
@@ -117,7 +115,7 @@
   },
   "inaccuracy": {
     "stand": 3,
-    "move": 4,
+    "move": 8,
     "sneak": 2,
     "lie": 1.5,
     "aim": 0.25

@@ -1,0 +1,17 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/lead"
+      }
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "forge:ingots/lead"
+  },
+  "result": "tacztycoon:bullet_68x51fury",
+  "count": 3
+}

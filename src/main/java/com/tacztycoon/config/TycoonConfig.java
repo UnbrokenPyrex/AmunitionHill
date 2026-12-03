@@ -30,6 +30,9 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.DoubleValue shippingCrateRate;
         public final ForgeConfigSpec.DoubleValue rankThresholdMultiplier;
         public final ForgeConfigSpec.BooleanValue lockGunSmithTables;
+        public final ForgeConfigSpec.BooleanValue removeGunSmithTableRecipes;
+        public final ForgeConfigSpec.BooleanValue convertOtherTableRecipes;
+        public final ForgeConfigSpec.DoubleValue bountyPerKill;
         public final ForgeConfigSpec.BooleanValue creativeBypassLock;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> lockedBlocks;
         public final ForgeConfigSpec.BooleanValue onlyOwnerCanPackUp;
@@ -51,12 +54,24 @@ public final class TycoonConfig {
             b.comment("Timeless and Classics Zero integration").push("tacz");
             lockGunSmithTables = b.comment("Stop players from using TaCZ gun smith tables so guns and ammo must come from your factory.")
                     .define("lockGunSmithTables", true);
+            removeGunSmithTableRecipes = b.comment("Remove the TaCZ Gun Smith Table recipes for everything Tycoon can make, so guns, ammo",
+                            "and attachments only come from Tycoon recipes (crafting, Create, Mekanism, Tycoon machines and add-on mods).")
+                    .define("removeGunSmithTableRecipes", true);
+            convertOtherTableRecipes = b.comment("Gun Smith Table recipes for things Tycoon does not cover (for example guns from extra gun packs)",
+                            "are turned into Arms Fabricator recipes with the same materials, so nothing becomes unobtainable.",
+                            "Recipes that cannot be converted (more than 6 materials) stay on the table, and the table then stays usable.")
+                    .define("convertOtherTableRecipes", true);
             creativeBypassLock = b.comment("Creative-mode players can still open locked gun smith tables.")
                     .define("creativeBypassLock", true);
             lockedBlocks = b.comment("Block ids that count as gun smith tables.")
                     .defineList("lockedBlocks",
                             List.of("tacz:gun_smith_table", "tacz:workbench_a", "tacz:workbench_b", "tacz:workbench_c"),
                             o -> o instanceof String);
+            b.pop();
+
+            b.comment("Gun enchantments").push("enchantments");
+            bountyPerKill = b.comment("Dollars per hostile mob killed, per level of Bounty Hunter (bosses pay 20x).")
+                    .defineInRange("bountyPerKill", 2.0D, 0.0D, 1.0E6D);
             b.pop();
 
             b.push("npc");

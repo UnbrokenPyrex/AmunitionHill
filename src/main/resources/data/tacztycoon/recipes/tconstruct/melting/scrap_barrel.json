@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:scrap_barrel"
+  },
+  "result": {
+    "amount": 270,
+    "tag": "forge:molten_iron"
+  },
+  "temperature": 800,
+  "time": 180
+}

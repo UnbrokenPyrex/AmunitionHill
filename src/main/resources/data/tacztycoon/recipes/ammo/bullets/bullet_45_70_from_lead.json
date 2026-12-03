@@ -6,10 +6,6 @@
         "type": "forge:tag_empty",
         "tag": "forge:ingots/lead"
       }
-    },
-    {
-      "type": "tacztycoon:tacz_version",
-      "min": "1.1.5"
     }
   ],
   "type": "minecraft:stonecutting",

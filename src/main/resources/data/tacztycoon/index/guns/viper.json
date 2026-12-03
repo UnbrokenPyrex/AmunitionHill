@@ -1,0 +1,9 @@
+{
+  "name": "tacztycoon.gun.viper.name",
+  "display": "tacztycoon:viper_display",
+  "data": "tacztycoon:viper_data",
+  "tooltip": "tacztycoon.gun.viper.desc",
+  "type": "rifle",
+  "sort": 806,
+  "item_type": "modern_kinetic"
+}

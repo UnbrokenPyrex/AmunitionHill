@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.homesteader.name",
+  "display": "tacztycoon:homesteader_display",
+  "data": "tacztycoon:homesteader_data",
+  "tooltip": "tacztycoon.gun.homesteader.desc",
+  "type": "rifle",
+  "sort": 804
+}

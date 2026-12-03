@@ -88,6 +88,18 @@ public final class GeneratedItems {
             {"tacztycoon:ironwall", "5"},
             {"tacztycoon:starfall", "5"},
             {"tacztycoon:worldbreaker", "5"},
+            {"tacztycoon:rustbucket", "1"},
+            {"tacztycoon:hornet", "1"},
+            {"tacztycoon:marshal", "2"},
+            {"tacztycoon:bulldog", "2"},
+            {"tacztycoon:homesteader", "2"},
+            {"tacztycoon:vanguard", "3"},
+            {"tacztycoon:viper", "3"},
+            {"tacztycoon:longbow", "3"},
+            {"tacztycoon:thumper", "3"},
+            {"tacztycoon:warden", "3"},
+            {"tacztycoon:reaper", "4"},
+            {"tacztycoon:goliath", "4"},
     };
 
     private GeneratedItems() {
@@ -155,6 +167,13 @@ public final class GeneratedItems {
         items.register("bullet_300blk", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_338", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("bullet_50bmg", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_762x25", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("bullet_68x51fury", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
         items.register("buckshot", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("pistol_casing_cast", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), 0, true));
+        items.register("rifle_casing_cast", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), 0, true));
+        items.register("heavy_casing_cast", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), 0, true));
+        items.register("shotgun_hull_cast", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), 0, true));
+        items.register("barrel_cast", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), 0, true));
     }
 }

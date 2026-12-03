@@ -1,15 +1,13 @@
 {
-  "ads_preset": "tacz:renew",
-  "model": "tacz:gun/hk416a5_geo",
+  "model": "tacz:gun/hk416d_geo",
   "texture": "tacztycoon:gun/uv/tempest",
   "lod": {
-    "model": "tacz:gun/lod/hk416a5",
+    "model": "tacz:gun/lod/hk416d",
     "texture": "tacztycoon:gun/lod/tempest"
   },
   "hud": "tacztycoon:gun/hud/tempest",
   "slot": "tacztycoon:gun/slot/tempest",
-  "animation": "tacz:hk416a5",
-  "state_machine": "tacz:hk416d_state_machine",
+  "animation": "tacz:hk416d",
   "use_default_animation": "rifle",
   "third_person_animation": "default",
   "transform": {
@@ -32,15 +30,11 @@
     }
   },
   "muzzle_flash": {
-    "type": "renew",
     "texture": "tacz:flash/common_muzzle_flash",
-    "scale": 0.75,
-    "smoke_scale": 1.45,
-    "initial_speed_scale": 1.5
+    "scale": 0.75
   },
   "iron_zoom": 1.33,
-  "model_fov": 60,
-  "zoom_model_fov": 38,
+  "zoom_model_fov": 60,
   "shell": {
     "initial_velocity": [
       5,
@@ -76,14 +70,14 @@
   },
   "offhand_show": {
     "pos": [
-      3,
-      20,
-      3.5
+      1,
+      19,
+      4
     ],
     "rotate": [
       0,
       0,
-      60
+      50
     ],
     "scale": [
       0.5,
@@ -94,14 +88,14 @@
   "hotbar_show": {
     "0": {
       "pos": [
-        -3,
-        20,
+        -1,
+        19,
         3
       ],
       "rotate": [
         -180,
         0,
-        120
+        130
       ],
       "scale": [
         0.5,

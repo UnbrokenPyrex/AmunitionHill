@@ -27,8 +27,8 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
     private static final int ROW_H = 20;
     private static final int VISIBLE_ROWS = 8;
     private static final int LIST_X = 8;
-    private static final int LIST_Y = 46;
     private static final int TAB_Y = 29;
+    private static final int TABS_PER_ROW = 6;
     private static final int TAB_H = 13;
     private static final int SCROLL_W = 6;
 
@@ -37,17 +37,19 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
     private String selected = "all";
     private int scroll;
     private boolean dragging;
+    private int listY = 46;
 
     public ShopScreen(ShopMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         this.imageWidth = 240;
-        this.imageHeight = LIST_Y + VISIBLE_ROWS * ROW_H + 10;
         this.categories.add("all");
         for (ShopOffer offer : menu.offers()) {
             if (!this.categories.contains(offer.category())) {
                 this.categories.add(offer.category());
             }
         }
+        this.listY = TAB_Y + tabRows() * (TAB_H + 2) + 2;
+        this.imageHeight = this.listY + VISIBLE_ROWS * ROW_H + 10;
         refilter();
     }
 
@@ -70,8 +72,24 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
         return Math.max(0, this.visible.size() - VISIBLE_ROWS);
     }
 
+    private int tabRows() {
+        return Math.max(1, (this.categories.size() + TABS_PER_ROW - 1) / TABS_PER_ROW);
+    }
+
+    private int tabsPerRow() {
+        return Math.min(TABS_PER_ROW, this.categories.size());
+    }
+
     private int tabWidth() {
-        return (this.imageWidth - 16) / this.categories.size();
+        return (this.imageWidth - 16) / tabsPerRow();
+    }
+
+    private int tabX(int i) {
+        return 8 + (i % tabsPerRow()) * tabWidth();
+    }
+
+    private int tabY(int i) {
+        return TAB_Y + (i / tabsPerRow()) * (TAB_H + 2);
     }
 
     private static Component categoryName(String id) {
@@ -84,7 +102,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
 
     private int rowAt(double mouseX, double mouseY) {
         int x0 = this.leftPos + LIST_X;
-        int y0 = this.topPos + LIST_Y;
+        int y0 = this.topPos + this.listY;
         if (mouseX < x0 || mouseX >= x0 + listWidth() || mouseY < y0 || mouseY >= y0 + VISIBLE_ROWS * ROW_H) {
             return -1;
         }
@@ -93,13 +111,14 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
     }
 
     private int tabAt(double mouseX, double mouseY) {
-        int y0 = this.topPos + TAB_Y;
-        if (mouseY < y0 || mouseY >= y0 + TAB_H) {
-            return -1;
+        for (int i = 0; i < this.categories.size(); i++) {
+            int tx = this.leftPos + tabX(i);
+            int ty = this.topPos + tabY(i);
+            if (mouseX >= tx && mouseX < tx + tabWidth() - 2 && mouseY >= ty && mouseY < ty + TAB_H) {
+                return i;
+            }
         }
-        int x0 = this.leftPos + 8;
-        int i = (int) ((mouseX - x0) / tabWidth());
-        return mouseX >= x0 && i >= 0 && i < this.categories.size() ? i : -1;
+        return -1;
     }
 
     // ------------------------------------------------------------------ drawing
@@ -114,18 +133,19 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
         int tw = tabWidth();
         int hoveredTab = tabAt(mouseX, mouseY);
         for (int i = 0; i < this.categories.size(); i++) {
-            int tx = x + 8 + i * tw;
+            int tx = x + tabX(i);
+            int ty = y + tabY(i);
             boolean active = this.categories.get(i).equals(this.selected);
             int color = active ? 0xFF4C7A52 : (i == hoveredTab ? 0xFF6E6E6E : 0xFF5A5A5A);
-            g.fill(tx, y + TAB_Y, tx + tw - 2, y + TAB_Y + TAB_H, 0xFF202020);
-            g.fill(tx + 1, y + TAB_Y + 1, tx + tw - 3, y + TAB_Y + TAB_H - 1, color);
+            g.fill(tx, ty, tx + tw - 2, ty + TAB_H, 0xFF202020);
+            g.fill(tx + 1, ty + 1, tx + tw - 3, ty + TAB_H - 1, color);
             String label = this.font.plainSubstrByWidth(categoryName(this.categories.get(i)).getString(), tw - 6);
-            g.drawString(this.font, label, tx + (tw - 2 - this.font.width(label)) / 2, y + TAB_Y + 3, active ? 0xFFFFFF : 0xD0D0D0, false);
+            g.drawString(this.font, label, tx + (tw - 2 - this.font.width(label)) / 2, ty + 3, active ? 0xFFFFFF : 0xD0D0D0, false);
         }
 
         // list background
         int lx = x + LIST_X;
-        int ly = y + LIST_Y;
+        int ly = y + this.listY;
         GuiDraw.inset(g, lx - 1, ly - 1, listWidth() + 2, VISIBLE_ROWS * ROW_H + 2, 0xFF1E1E1E);
 
         int hovered = rowAt(mouseX, mouseY);
@@ -226,7 +246,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
                 return true;
             }
             int sx = this.leftPos + LIST_X + listWidth() + 2;
-            int ly = this.topPos + LIST_Y;
+            int ly = this.topPos + this.listY;
             if (mouseX >= sx && mouseX < sx + SCROLL_W && mouseY >= ly && mouseY < ly + VISIBLE_ROWS * ROW_H) {
                 this.dragging = true;
                 scrollTo(mouseY);
@@ -268,7 +288,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
     }
 
     private void scrollTo(double mouseY) {
-        int ly = this.topPos + LIST_Y;
+        int ly = this.topPos + this.listY;
         float t = (float) ((mouseY - ly) / (VISIBLE_ROWS * ROW_H));
         this.scroll = Mth.clamp(Math.round(t * maxScroll()), 0, maxScroll());
     }

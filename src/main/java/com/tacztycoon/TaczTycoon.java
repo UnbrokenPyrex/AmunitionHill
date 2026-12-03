@@ -2,6 +2,7 @@ package com.tacztycoon;
 
 import com.mojang.logging.LogUtils;
 import com.tacztycoon.config.TycoonConfig;
+import com.tacztycoon.enchant.GunEnchantments;
 import com.tacztycoon.network.TycoonNetwork;
 import com.tacztycoon.recipe.ModRecipes;
 import com.tacztycoon.recipe.TaczVersionCondition;
@@ -40,6 +41,7 @@ public class TaczTycoon {
         ModCreativeTabs.TABS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);
         ModRecipes.TYPES.register(modBus);
+        GunEnchantments.ENCHANTMENTS.register(modBus);
         CraftingHelper.register(TaczVersionCondition.Serializer.INSTANCE);
         modBus.addListener(ModEntities::registerAttributes);
 

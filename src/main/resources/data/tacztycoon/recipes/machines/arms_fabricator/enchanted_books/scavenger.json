@@ -1,0 +1,29 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:book"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:rifle_casings"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:pistol_casings"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"tacztycoon:scavenger\",lvl:1s}]}"
+  },
+  "time": 300,
+  "energy_per_tick": 60
+}

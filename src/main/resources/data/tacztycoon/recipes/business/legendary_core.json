@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    " ADA ",
+    "APNPA",
+    " ADA "
+  ],
+  "key": {
+    "A": {
+      "item": "tacztycoon:tactical_alloy_ingot"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "N": {
+      "tag": "forge:ingots/netherite"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:legendary_core"
+  }
+}

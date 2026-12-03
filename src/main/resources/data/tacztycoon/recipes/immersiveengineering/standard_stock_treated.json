@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "PPPS",
+    "PP  "
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:treated_wood"
+    },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:standard_stock",
+    "count": 2
+  }
+}

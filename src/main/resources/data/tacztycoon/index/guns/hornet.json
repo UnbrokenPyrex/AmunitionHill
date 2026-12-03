@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.hornet.name",
+  "display": "tacztycoon:hornet_display",
+  "data": "tacztycoon:hornet_data",
+  "tooltip": "tacztycoon.gun.hornet.desc",
+  "type": "smg",
+  "sort": 801
+}

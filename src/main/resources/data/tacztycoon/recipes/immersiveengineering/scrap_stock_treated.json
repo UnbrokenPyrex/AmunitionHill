@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "S  "
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:treated_wood"
+    },
+    "S": {
+      "tag": "forge:rods/treated_wood"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:scrap_stock",
+    "count": 2
+  }
+}

@@ -3,7 +3,6 @@ package com.tacztycoon.compat.jei;
 import com.tacztycoon.machine.MachineType;
 import com.tacztycoon.recipe.MachineRecipe;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -74,13 +73,9 @@ public class MachineRecipeCategory implements IRecipeCategory<MachineRecipe> {
                 c.setCount(in.count());
                 stacks.add(c);
             }
-            IRecipeSlotBuilder slotBuilder = builder.addSlot(RecipeIngredientRole.INPUT, x, y)
+            builder.addSlot(RecipeIngredientRole.INPUT, x, y)
                     .setBackground(slot, -1, -1)
                     .addItemStacks(stacks);
-            if (!in.consume()) {
-                slotBuilder.addTooltipCallback((view, tooltip) ->
-                        tooltip.add(Component.translatable("jei.tacztycoon.not_consumed").withStyle(ChatFormatting.GOLD)));
-            }
         }
         int outY = machine.inputs() > 3 ? 10 : 1;
         builder.addSlot(RecipeIngredientRole.OUTPUT, 96, outY)
@@ -99,5 +94,36 @@ public class MachineRecipeCategory implements IRecipeCategory<MachineRecipe> {
         var font = Minecraft.getInstance().font;
         g.drawString(font, time, WIDTH - font.width(time), ay - 1, 0x606060, false);
         g.drawString(font, fe, WIDTH - font.width(fe), ay + 9, 0x606060, false);
+        // gold corner on inputs that are not used up (blueprints, the gun being reverse-engineered)
+        List<MachineRecipe.Input> inputs = recipe.inputs();
+        for (int i = 0; i < inputs.size(); i++) {
+            if (!inputs.get(i).consume()) {
+                int x = 1 + (i % 3) * 18;
+                int y = 1 + (i / 3) * 18;
+                g.fill(x + 11, y - 1, x + 17, y + 1, 0xFFE0B030);
+                g.fill(x + 15, y - 1, x + 17, y + 5, 0xFFE0B030);
+            }
+        }
+    }
+
+    /** Hover text for inputs that are kept. Plain method (no @Override) so it works across JEI 15.x versions. */
+    public List<Component> getTooltipStrings(MachineRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+        List<MachineRecipe.Input> inputs = recipe.inputs();
+        for (int i = 0; i < inputs.size(); i++) {
+            int x = 1 + (i % 3) * 18;
+            int y = 1 + (i / 3) * 18;
+            if (!inputs.get(i).consume() && mouseX >= x + 10 && mouseX < x + 18 && mouseY >= y - 1 && mouseY < y + 6) {
+                return List.of(Component.translatable("jei.tacztycoon.not_consumed").withStyle(ChatFormatting.GOLD));
+            }
+        }
+        return List.of();
+    }
+
+    public int getWidth() {
+        return WIDTH;
+    }
+
+    public int getHeight() {
+        return height;
     }
 }

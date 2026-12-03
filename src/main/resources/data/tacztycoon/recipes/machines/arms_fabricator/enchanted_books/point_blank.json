@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:book"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:flint"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      }
+    }
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"tacztycoon:point_blank\",lvl:1s}]}"
+  },
+  "time": 300,
+  "energy_per_tick": 60
+}

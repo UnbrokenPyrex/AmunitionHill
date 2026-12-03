@@ -1,0 +1,9 @@
+{
+  "name": "tacztycoon.gun.warden.name",
+  "display": "tacztycoon:warden_display",
+  "data": "tacztycoon:warden_data",
+  "tooltip": "tacztycoon.gun.warden.desc",
+  "type": "mg",
+  "sort": 809,
+  "item_type": "modern_kinetic"
+}

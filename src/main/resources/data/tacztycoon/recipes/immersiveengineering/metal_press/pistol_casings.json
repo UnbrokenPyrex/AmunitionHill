@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "forge:ingots/brass"
+  },
+  "mold": "immersiveengineering:mold_bullet_casing",
+  "result": {
+    "item": "tacztycoon:pistol_casings",
+    "count": 8
+  }
+}

@@ -391,6 +391,66 @@
       "price": 19100
     },
     {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:rustbucket\"}",
+      "price": 215
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:hornet\"}",
+      "price": 230
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:marshal\"}",
+      "price": 330
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:bulldog\"}",
+      "price": 515
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:homesteader\"}",
+      "price": 455
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:vanguard\"}",
+      "price": 1260
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:viper\"}",
+      "price": 1160
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:longbow\"}",
+      "price": 1315
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:thumper\"}",
+      "price": 1190
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:warden\"}",
+      "price": 1285
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:reaper\"}",
+      "price": 4175
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:goliath\"}",
+      "price": 5145
+    },
+    {
       "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:9mm\"}",
       "price": 0.99
@@ -497,6 +557,16 @@
     },
     {
       "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:762x25\"}",
+      "price": 1.1
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:68x51fury\"}",
+      "price": 2.11
+    },
+    {
+      "item": "tacz:ammo",
       "nbt": "{AmmoId:\"tacz:rpg_rocket\"}",
       "price": 67.6
     },
@@ -507,93 +577,48 @@
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:sight_rmr_dot\"}",
-      "price": 40.5
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_fmj\"}",
+      "price": 46.0
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:sight_t1\"}",
-      "price": 40.5
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_he\"}",
+      "price": 75.2
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:sight_exp3\"}",
-      "price": 38.0
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_hp\"}",
+      "price": 50.0
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:scope_retro_2x\"}",
-      "price": 47.0
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_i\"}",
+      "price": 50.0
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:scope_acog_ta31\"}",
-      "price": 104.0
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_overpressure_recoil\"}",
+      "price": 60.8
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:scope_elcan_4x\"}",
-      "price": 80.8
-    },
-    {
-      "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:scope_lpvo_1_6\"}",
-      "price": 184.8
-    },
-    {
-      "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:scope_standard_8x\"}",
-      "price": 502.4
-    },
-    {
-      "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:muzzle_brake_pioneer\"}",
+      "nbt": "{AttachmentId:\"tacz:ammo_mod_slug\"}",
       "price": 49.0
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:muzzle_compensator_trident\"}",
-      "price": 54.4
+      "nbt": "{AttachmentId:\"tacz:bayonet_6h3\"}",
+      "price": 55.04
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_ursus\"}",
-      "price": 73.6
+      "nbt": "{AttachmentId:\"tacz:bayonet_m9\"}",
+      "price": 55.04
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_phantom_s1\"}",
-      "price": 34.0
-    },
-    {
-      "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_vulture\"}",
-      "price": 249.6
-    },
-    {
-      "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:grip_vertical_military\"}",
-      "price": 30.0
-    },
-    {
-      "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:grip_vertical_ranger\"}",
-      "price": 34.0
-    },
-    {
-      "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:grip_magpul_afg_2\"}",
-      "price": 27.0
-    },
-    {
-      "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:light_extended_mag_1\"}",
-      "price": 51.5
-    },
-    {
-      "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:light_extended_mag_2\"}",
-      "price": 32.1
+      "nbt": "{AttachmentId:\"tacz:deagle_golden_long_barrel\"}",
+      "price": 137.6
     },
     {
       "item": "tacz:attachment",
@@ -612,23 +637,583 @@
     },
     {
       "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_cobra\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_cqr\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_magpul_afg\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_magpul_afg_2\"}",
+      "price": 27.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_osovets_black\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_rk0\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_rk1_b25u\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_rk6\"}",
+      "price": 26.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_se_5\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_td\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_troy\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_vertical_military\"}",
+      "price": 30.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_vertical_ranger\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:grip_vertical_talon\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:laser_compact\"}",
+      "price": 43.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:laser_lopro\"}",
+      "price": 55.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:laser_ngal\"}",
+      "price": 55.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:laser_nightstick\"}",
+      "price": 43.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:laser_peq15\"}",
+      "price": 59.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:laser_peq6\"}",
+      "price": 55.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:light_extended_mag_1\"}",
+      "price": 51.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:light_extended_mag_2\"}",
+      "price": 32.1
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:light_extended_mag_3\"}",
+      "price": 142.72
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_brake_cthulhu\"}",
+      "price": 83.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_brake_cyclone_d2\"}",
+      "price": 54.4
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_brake_mastiff_sg\"}",
+      "price": 83.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_brake_pioneer\"}",
+      "price": 49.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_brake_timeless50\"}",
+      "price": 54.4
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_brake_trex\"}",
+      "price": 83.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_choke_sg\"}",
+      "price": 83.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_compensator_trident\"}",
+      "price": 54.4
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_knight_qd\"}",
+      "price": 59.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_mirage\"}",
+      "price": 59.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_phantom_s1\"}",
+      "price": 34.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_ptilopsis\"}",
+      "price": 59.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_sg\"}",
+      "price": 86.4
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_socom_rc1\"}",
+      "price": 59.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_ursus\"}",
+      "price": 73.6
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_vulture\"}",
+      "price": 59.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:muzzle_silencer_wraith\"}",
+      "price": 59.2
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_barrel_cannon\"}",
+      "price": 54.4
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_grip_cover\"}",
+      "price": 26.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_m16a1_handguard_a2\"}",
+      "price": 26.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_m1897_bayonet\"}",
+      "price": 35.4
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_side_cover\"}",
+      "price": 43.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_sight_1\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_sight_2\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_sight_aug\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_sight_hk\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_stock_heavy\"}",
+      "price": 42.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_stock_light\"}",
+      "price": 42.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_stock_removed\"}",
+      "price": 42.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_stock_tactical\"}",
+      "price": 42.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:oem_stock_unfolded\"}",
+      "price": 42.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_1866_4x\"}",
+      "price": 81.6
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_1873_6x\"}",
+      "price": 81.6
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_98k\"}",
+      "price": 78.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_acog_ta31\"}",
+      "price": 104.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_amg_10\"}",
+      "price": 100.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_aug_default\"}",
+      "price": 81.6
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_c79\"}",
+      "price": 81.6
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_contender\"}",
+      "price": 81.6
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_elcan_4x\"}",
+      "price": 80.8
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_hamr\"}",
+      "price": 100.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_lpvo_1_6\"}",
+      "price": 184.8
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_mk4ert\"}",
+      "price": 100.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_mk5hd\"}",
+      "price": 100.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_pso_1\"}",
+      "price": 81.6
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_qmk152\"}",
+      "price": 100.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_reap_ir\"}",
+      "price": 228.8
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_retro_2x\"}",
+      "price": 47.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_standard_8x\"}",
+      "price": 100.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_vudu\"}",
+      "price": 100.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_xl50\"}",
+      "price": 228.8
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:scope_xm157\"}",
+      "price": 228.8
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:shotgun_extended_mag_1\"}",
+      "price": 54.56
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:shotgun_extended_mag_2\"}",
+      "price": 44.1
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:shotgun_extended_mag_3\"}",
+      "price": 165.12
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_1p87\"}",
+      "price": 48.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_552\"}",
+      "price": 132.8
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_acro_pistol\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_acro_rifle\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_apm4s\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_coyote\"}",
+      "price": 48.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_deltapoint_pistol\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_deltapoint_rifle\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_exp3\"}",
+      "price": 38.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_fastfire_pistol\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_fastfire_rifle\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_infitac_fmp13\"}",
+      "price": 48.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_okp7\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_p90\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_pk06_pistol\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_pk06_rifle\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_rmr_dot\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_sro_dot\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_srs_02\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_t1\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_t2\"}",
+      "price": 40.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:sight_uh1\"}",
+      "price": 132.8
+    },
+    {
+      "item": "tacz:attachment",
       "nbt": "{AttachmentId:\"tacz:sniper_extended_mag_1\"}",
       "price": 53.1
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:ammo_mod_fmj\"}",
-      "price": 46.0
+      "nbt": "{AttachmentId:\"tacz:sniper_extended_mag_2\"}",
+      "price": 40.2
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:ammo_mod_hp\"}",
-      "price": 50.0
+      "nbt": "{AttachmentId:\"tacz:sniper_extended_mag_3\"}",
+      "price": 442.08
     },
     {
       "item": "tacz:attachment",
-      "nbt": "{AttachmentId:\"tacz:ammo_mod_i\"}",
-      "price": 73.6
+      "nbt": "{AttachmentId:\"tacz:stock_ak12\"}",
+      "price": 39.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_carbon_bone_c5\"}",
+      "price": 39.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_heavy_ctr\"}",
+      "price": 56.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_heavy_spas_12\"}",
+      "price": 56.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_hk_slim_line\"}",
+      "price": 39.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_m4ss\"}",
+      "price": 39.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_militech_b5\"}",
+      "price": 39.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_moe\"}",
+      "price": 39.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_psg\"}",
+      "price": 56.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_ripstock\"}",
+      "price": 39.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_sba3\"}",
+      "price": 39.5
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_tactical_ar\"}",
+      "price": 56.0
+    },
+    {
+      "item": "tacz:attachment",
+      "nbt": "{AttachmentId:\"tacz:stock_tactical_spas_12\"}",
+      "price": 39.5
     },
     {
       "item": "tacz:modern_kinetic_gun",
@@ -841,6 +1426,14 @@
     {
       "item": "tacztycoon:bullet_50bmg",
       "price": 4.95
+    },
+    {
+      "item": "tacztycoon:bullet_762x25",
+      "price": 1.1
+    },
+    {
+      "item": "tacztycoon:bullet_68x51fury",
+      "price": 3.3
     },
     {
       "item": "tacztycoon:buckshot",

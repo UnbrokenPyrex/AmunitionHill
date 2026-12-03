@@ -1,0 +1,29 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:book"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:packed_ice"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:snowball"
+      },
+      "count": 8
+    }
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"tacztycoon:frostbite\",lvl:1s}]}"
+  },
+  "time": 300,
+  "energy_per_tick": 60
+}

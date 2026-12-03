@@ -3,10 +3,6 @@
     {
       "type": "forge:mod_loaded",
       "modid": "tacz"
-    },
-    {
-      "type": "tacztycoon:tacz_version",
-      "min": "1.2.0"
     }
   ],
   "type": "minecraft:crafting_shapeless",

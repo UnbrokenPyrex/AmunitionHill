@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "base_ingredient": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "count": 2
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "item": "tacztycoon:standard_trigger_group",
+    "count": 2
+  }
+}

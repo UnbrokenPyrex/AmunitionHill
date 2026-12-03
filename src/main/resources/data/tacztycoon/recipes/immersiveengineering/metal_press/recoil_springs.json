@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "base_ingredient": {
+      "tag": "forge:nuggets/iron"
+    },
+    "count": 3
+  },
+  "mold": "immersiveengineering:mold_wire",
+  "result": {
+    "item": "tacztycoon:recoil_spring",
+    "count": 3
+  }
+}

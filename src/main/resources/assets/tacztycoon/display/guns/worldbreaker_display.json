@@ -4,7 +4,6 @@
   "hud": "tacztycoon:gun/hud/worldbreaker",
   "slot": "tacztycoon:gun/slot/worldbreaker",
   "animation": "tacz:rpg7",
-  "state_machine": "tacz:default_state_machine_v2",
   "use_default_animation": "rifle",
   "lod": {
     "model": "tacz:gun/lod/rpg7",
@@ -29,9 +28,6 @@
       ]
     }
   },
-  "iron_zoom": 1.2,
-  "model_fov": 60,
-  "zoom_model_fov": 60,
   "sounds": {
     "reload_empty": "tacz:rpg7/rpg7_reload",
     "inspect": "tacz:rpg7/rpg7_inspect",
@@ -45,14 +41,14 @@
   },
   "offhand_show": {
     "pos": [
-      6,
-      24,
-      4
+      0,
+      20,
+      5
     ],
     "rotate": [
-      -90,
-      -5,
-      -90
+      -20,
+      0,
+      30
     ],
     "scale": [
       0.5,

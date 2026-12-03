@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.marshal.name",
+  "display": "tacztycoon:marshal_display",
+  "data": "tacztycoon:marshal_data",
+  "tooltip": "tacztycoon.gun.marshal.desc",
+  "type": "pistol",
+  "sort": 802
+}

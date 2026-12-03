@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:heavy_casings"
+  },
+  "result": {
+    "amount": 45,
+    "tag": "forge:molten_brass"
+  },
+  "temperature": 605,
+  "time": 30
+}

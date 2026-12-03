@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "KRBBY",
+    " TX  "
+  ],
+  "key": {
+    "B": {
+      "item": "tacztycoon:military_barrel"
+    },
+    "K": {
+      "item": "tacztycoon:military_stock"
+    },
+    "R": {
+      "item": "tacztycoon:military_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:military_trigger_group"
+    },
+    "X": {
+      "item": "minecraft:bow"
+    },
+    "Y": {
+      "item": "minecraft:spyglass"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:longbow\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  }
+}

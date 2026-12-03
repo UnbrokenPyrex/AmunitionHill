@@ -1,0 +1,131 @@
+{
+  "category": "immersive",
+  "offers": [
+    {
+      "item": "immersiveengineering:hammer",
+      "price": 25
+    },
+    {
+      "item": "immersiveengineering:coal_coke",
+      "count": 16,
+      "price": 48
+    },
+    {
+      "item": "immersiveengineering:treated_wood_horizontal",
+      "count": 32,
+      "price": 48
+    },
+    {
+      "item": "immersiveengineering:stick_treated",
+      "count": 16,
+      "price": 8
+    },
+    {
+      "item": "immersiveengineering:cokebrick",
+      "count": 27,
+      "price": 135,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:blastbrick",
+      "count": 27,
+      "price": 270,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:light_engineering",
+      "count": 8,
+      "price": 240,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:rs_engineering",
+      "count": 4,
+      "price": 160,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:steel_scaffolding_standard",
+      "count": 16,
+      "price": 96,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:component_iron",
+      "count": 8,
+      "price": 96,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:wirecoil_copper",
+      "count": 8,
+      "price": 64,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:capacitor_lv",
+      "price": 80,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:mold_bullet_casing",
+      "price": 120,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:mold_plate",
+      "price": 120,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:mold_rod",
+      "price": 120,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:mold_gear",
+      "price": 120,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:mold_wire",
+      "price": 120,
+      "rank": 1
+    },
+    {
+      "item": "immersiveengineering:heavy_engineering",
+      "count": 8,
+      "price": 480,
+      "rank": 2
+    },
+    {
+      "item": "immersiveengineering:sheetmetal_steel",
+      "count": 8,
+      "price": 160,
+      "rank": 2
+    },
+    {
+      "item": "immersiveengineering:component_steel",
+      "count": 8,
+      "price": 192,
+      "rank": 2
+    },
+    {
+      "item": "immersiveengineering:ingot_steel",
+      "count": 16,
+      "price": 192,
+      "rank": 2
+    },
+    {
+      "item": "immersiveengineering:thermoelectric_generator",
+      "price": 200,
+      "rank": 2
+    },
+    {
+      "item": "immersiveengineering:plate_duroplast",
+      "count": 8,
+      "price": 120,
+      "rank": 2
+    }
+  ]
+}

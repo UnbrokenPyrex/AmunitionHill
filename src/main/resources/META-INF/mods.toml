@@ -26,7 +26,7 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="tacz"
     mandatory=true
-    versionRange="[1.0.0,)"
+    versionRange="[1.1.4,)"
     ordering="AFTER"
     side="BOTH"
 
@@ -41,5 +41,19 @@ description='''${mod_description}'''
     modId="mekanism"
     mandatory=false
     versionRange="[10.4,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="immersiveengineering"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="tconstruct"
+    mandatory=false
+    versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"

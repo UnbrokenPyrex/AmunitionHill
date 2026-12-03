@@ -14,7 +14,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
+import com.tacztycoon.compat.TaczCompat;
+
+import javax.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -32,13 +36,37 @@ public final class ShopRegistry extends SimpleJsonResourceReloadListener {
     public static final ShopRegistry INSTANCE = new ShopRegistry();
 
     private volatile List<ShopOffer> offers = List.of();
+    @Nullable
+    private volatile List<ShopOffer> available;
 
     private ShopRegistry() {
         super(GSON, "tycoon_shop");
     }
 
+    /** Offers whose guns / ammo / attachments / blueprints exist in the installed TaCZ version. */
     public List<ShopOffer> offers() {
+        List<ShopOffer> list = available;
+        if (list == null) {
+            List<ShopOffer> filtered = new ArrayList<>();
+            for (ShopOffer offer : offers) {
+                if (TaczCompat.isAvailable(offer.stack())) {
+                    filtered.add(offer);
+                }
+            }
+            list = List.copyOf(filtered);
+            available = list;
+        }
+        return list;
+    }
+
+    /** Every loaded offer, including ones for content that is not installed. */
+    public List<ShopOffer> allOffers() {
         return offers;
+    }
+
+    /** Called after TaCZ reloads its gun packs. */
+    public void invalidateAvailability() {
+        available = null;
     }
 
     @Override
@@ -58,6 +86,9 @@ public final class ShopRegistry extends SimpleJsonResourceReloadListener {
                     ResourceLocation itemId = new ResourceLocation(GsonHelper.getAsString(o, "item"));
                     if (!ForgeRegistries.ITEMS.containsKey(itemId)) {
                         continue;
+                    }
+                    if (o.has("requires") && !ModList.get().isLoaded(GsonHelper.getAsString(o, "requires"))) {
+                        continue; // e.g. Tinkers' casts are only useful with Tinkers installed
                     }
                     if (o.has("tacz_min") && !TaczVersionCondition.isAtLeast(GsonHelper.getAsString(o, "tacz_min"))) {
                         continue; // gun or item only exists in a newer TaCZ
@@ -82,6 +113,7 @@ public final class ShopRegistry extends SimpleJsonResourceReloadListener {
             }
         }
         offers = List.copyOf(loaded);
+        available = null;
         TaczTycoon.LOGGER.info("Loaded {} tycoon shop offers", loaded.size());
     }
 }

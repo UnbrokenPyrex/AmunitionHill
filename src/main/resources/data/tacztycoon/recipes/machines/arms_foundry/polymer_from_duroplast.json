@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "immersiveengineering:plate_duroplast"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:polymer_sheet",
+    "count": 4
+  },
+  "time": 60
+}

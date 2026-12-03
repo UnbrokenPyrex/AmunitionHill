@@ -1,11 +1,7 @@
 [
-  "#tacz:scope_scope",
-  "#tacz:scope_sight",
+  "#tacz:scope",
   "#tacz:muzzle",
   "#tacz:extended_mag",
   "#tacz:grip",
-  "#tacz:ammo_mod_no_he",
-  "#tacz:ar_laser",
-  "#tacz:adapter/pistol_riser",
-  "#tacz:adapter/rail_mid"
+  "#tacz:ammo_mod_no_he"
 ]

@@ -3,8 +3,9 @@
 
 Run from the repository root:  python3 tools/datagen.py
 
-Needs: Pillow. For legendary gun textures/data it reads tools/data/tacz_base/ (files taken from the
-GPL-3.0 TaCZ 1.2.0 default gun pack) and tools/data/tacz_120_reference.json.
+Needs: Pillow and json5. For legendary / Tycoon Arms gun textures and data it reads tools/data/tacz_base/
+(files taken from the GPL-3.0 TaCZ 1.1.4 default gun pack, whose assets exist in every TaCZ release from 1.1.4
+to 1.2.x), tools/data/tacz_portability.json and tools/data/tacz_120_reference.json.
 """
 import copy
 import json
@@ -28,6 +29,7 @@ DATA = os.path.join(RES, 'data', MODID)
 JAVA_GEN = os.path.join(ROOT, 'src/main/java/com/tacztycoon/registry/GeneratedItems.java')
 REF = json.load(open(os.path.join(TOOLS, 'data/tacz_120_reference.json')))
 BASE = os.path.join(TOOLS, 'data/tacz_base')
+PORT = json.load(open(os.path.join(TOOLS, 'data/tacz_portability.json')))
 
 TIERS = ['scrap', 'standard', 'military', 'elite']
 TIER_LABEL = {'scrap': 'Scrap', 'standard': 'Standard', 'military': 'Military-Grade', 'elite': 'Elite', 'legendary': 'Legendary'}
@@ -59,7 +61,9 @@ def write_json(path, obj):
 
 
 def vcond(version):
-    return [{'type': 'tacztycoon:tacz_version', 'min': version}] if version else []
+    # No load-time version gating: the mod prunes recipes for content the installed TaCZ lacks at runtime
+    # (RecipePruner), which also covers gun packs and future TaCZ versions.
+    return []
 
 
 # =====================================================================
@@ -129,7 +133,8 @@ item('shotgun_hulls', 'Shotgun Hulls', desc='Empty shells with brass bases.',
 item('incomplete_cartridge', 'Incomplete Cartridge', stack=1, tex=lambda: TX.incomplete_cartridge().render(MP['brass']))
 
 BAND_COLORS = {'blue': '#2f5fd0', 'silver': '#d7dde5', 'green': '#2e9e44', 'yellow': '#e3c12c', 'orange': '#e07a1e',
-               'red': '#c22a2a', 'black': '#141414', 'purple': '#7b3fc4', 'white': '#f4f4f4', 'teal': '#1fa39a'}
+               'red': '#c22a2a', 'black': '#141414', 'purple': '#7b3fc4', 'white': '#f4f4f4', 'teal': '#1fa39a',
+               'lime': '#8fd14f'}
 
 # ammo: family, bullet item, sprite, tip, base hand yield, label, tier, min TaCZ
 CALIBERS = OrderedDict([
@@ -154,11 +159,15 @@ CALIBERS = OrderedDict([
     ('300blk', dict(family='rifle',   bullet='bullet_300blk', shape='rifle',  band='purple', hand=4, label='.300 Blackout', tier=4, min='1.2.0')),
     ('338',    dict(family='heavy',   bullet='bullet_338',    shape='heavy',  band='purple', hand=2, label='.338 Lapua', tier=4)),
     ('50bmg',  dict(family='heavy',   bullet='bullet_50bmg',  shape='heavy',  band='black',  hand=1, label='.50 BMG', tier=4)),
+    ('762x25', dict(family='pistol',  bullet='bullet_762x25', shape='small',  band='orange', hand=6, label='7.62x25mm Tokarev', tier=1, min='1.2.0')),
+    ('68x51fury', dict(family='rifle', bullet='bullet_68x51fury', shape='full', band='lime', hand=3, label='6.8x51mm Fury', tier=4, min='1.2.0')),
 ])
 FAMILY_CASING = {'pistol': 'pistol_casings', 'rifle': 'rifle_casings', 'heavy': 'heavy_casings', 'shotgun': 'shotgun_hulls'}
 STACK = {a: 60 for a in CALIBERS}
 STACK.update({'12g': 36, '308': 48, '30_06': 36, '338': 30, '357mag': 48, '45_70': 48, '500mag': 42, '50ae': 48,
               '50bmg': 30, '792x57': 36, '300blk': 50, '22wmr': 64, 'rpg_rocket': 6, '40mm': 6})
+STACK.update({a: v['stack'] for a, v in REF['ammo'].items() if v.get('stack')})
+assert set(CALIBERS) | {'rpg_rocket', '40mm'} >= set(REF['ammo']), set(REF['ammo']) - set(CALIBERS)
 
 for aid, cal in CALIBERS.items():
     if cal['bullet'] == 'buckshot':
@@ -240,7 +249,8 @@ def collect_namespaces(obj, out):
 def add_recipe(path, obj, extra_conditions=None):
     nss = set()
     collect_namespaces(obj, nss)
-    conds = [{'type': 'forge:mod_loaded', 'modid': ns} for ns in sorted(nss) if ns in ('create', 'mekanism', 'tacz')]
+    conds = [{'type': 'forge:mod_loaded', 'modid': ns} for ns in sorted(nss)
+             if ns in ('create', 'mekanism', 'tacz', 'immersiveengineering', 'tconstruct')]
     if extra_conditions:
         conds += extra_conditions
     out = OrderedDict()
@@ -355,10 +365,15 @@ def machine(path, mtype, inputs, res, time=100, ept=None, extra_conditions=None,
     norm = [(i[0], i[1], i[2] if len(i) > 2 else True) for i in inputs]
     sig = (mtype, frozenset(json.dumps(i[0], sort_keys=True) for i in norm),
            json.dumps(extra_conditions or [], sort_keys=True))
-    # the Rifling Lathe lets the player pick an output, so shared inputs are fine there
-    if mtype != 'rifling_lathe' and sig in MACHINE_SIGS:
-        raise SystemExit(f'machine input clash: {path} vs {MACHINE_SIGS[sig]}')
-    MACHINE_SIGS[sig] = path
+    # Machines let the player pick an output when several recipes fit. That is fine on the Rifling Lathe and
+    # between attachments (pick which scope to build); anywhere else a clash is a data bug.
+    if sig in MACHINE_SIGS:
+        other = MACHINE_SIGS[sig]
+        pickable = mtype == 'rifling_lathe' or (path.startswith('attachments/') and other.startswith('attachments/'))
+        if not pickable:
+            raise SystemExit(f'machine input clash: {path} vs {other}')
+    else:
+        MACHINE_SIGS[sig] = path
     max_inputs = {'arms_foundry': 3, 'rifling_lathe': 2, 'cartridge_loader': 3, 'arms_fabricator': 6}[mtype]
     assert len(norm) <= max_inputs, (path, len(norm))
     obj = OrderedDict([('type', 'tacztycoon:machining'), ('machine', mtype)])
@@ -430,6 +445,11 @@ mek('materials/nitro_propellant_reaction', OrderedDict([
     ('itemOutput', result(m('nitro_propellant'), 3)),
 ]))
 setcost(m('nitro_propellant'), c('forge:gunpowder') / 3 + 0.5)
+# without Mekanism: Create heated mixing with blaze powder and water
+create_proc('materials/nitro_propellant_mixing', 'mixing',
+            [T('forge:gunpowder'), T('forge:gunpowder'), T('forge:gunpowder'), I('minecraft:blaze_powder'),
+             OrderedDict([('fluid', 'minecraft:water'), ('amount', 250)])],
+            [result(m('nitro_propellant'), 6)], heat='heated')
 
 shaped('materials/optic_lens', [' G ', 'GQG', ' G '], {'G': T('forge:glass'), 'Q': T('forge:gems/quartz')},
        result(m('optic_lens'), 2))
@@ -462,6 +482,12 @@ machine('brass_ingot', F, [(T('forge:ingots/copper'), 1), (T('forge:ingots/zinc'
         guide=('Brass Ingot', 'Copper + Zinc', '3 (Create mixer: 2)'))
 machine('optic_lens', F, [(T('forge:glass'), 1), (T('forge:gems/quartz'), 1)], result(m('optic_lens'), 3), 60,
         guide=('Optic Lens', 'Glass + Quartz', '3'))
+machine('nitro_propellant', F, [(T('forge:gunpowder'), 2), (I('minecraft:blaze_powder'), 1)], result(m('nitro_propellant'), 5), 80,
+        guide=('Nitro Propellant', '2 Gunpowder + Blaze Powder', '5 (no Mekanism needed)'))
+machine('gun_steel_from_steel', F, [(T('forge:ingots/steel'), 1), (T('minecraft:coals'), 1)], result(m('gun_steel_ingot'), 2), 100,
+        guide=('Gun Steel Ingot', 'Steel Ingot (Mekanism / IE) + Coal', '2'))
+machine('gun_steel_coke', F, [(T('forge:ingots/iron'), 2), (T('forge:coal_coke'), 1)], result(m('gun_steel_ingot'), 3), 140,
+        extra_conditions=[tag_present('forge:coal_coke')], guide=('Gun Steel Ingot', '2 Iron + Coal Coke (IE)', '3'))
 
 # =====================================================================
 # 5. AMMUNITION
@@ -814,57 +840,146 @@ for gid, tier, pattern in GUNS:
                            mech=tier != 'scrap', cost=cost, fab_cost=fab_cost, table=t_cost, price=price, min=GUN_MIN.get(gid)))
 
 # =====================================================================
-# 8. ATTACHMENTS (Arms Fabricator)
+# 8. ATTACHMENTS (Arms Fabricator) - every attachment in TaCZ, so nothing needs the Gun Smith Table
 # =====================================================================
 LENS = I(m('optic_lens'))
 SPRING = I(m('recoil_spring'))
-ATTACHMENTS = [
-    # id, inputs, shop price (for sell-price cap)
-    ('sight_rmr_dot', [(LENS, 1), (GS, 1), (T('forge:dusts/redstone'), 1)], 120),
-    ('sight_t1', [(LENS, 1), (GS, 1), (T('forge:dusts/glowstone'), 1)], 150),
-    ('sight_exp3', [(LENS, 2), (PS, 1), (T('forge:dusts/redstone'), 2)], 400),
-    ('scope_retro_2x', [(LENS, 2), (GS, 1), (T('forge:ingots/copper'), 2)], 350),
-    ('scope_acog_ta31', [(LENS, 2), (GS, 2), (I('minecraft:spyglass'), 1)], 500),
-    ('scope_elcan_4x', [(LENS, 3), (PS, 2), (I('minecraft:spyglass'), 1)], 1200),
-    ('scope_lpvo_1_6', [(LENS, 3), (AS, 1), (I('minecraft:spyglass'), 1)], 1500),
-    ('scope_standard_8x', [(LENS, 4), (AS, 2), (I('minecraft:spyglass'), 1), (T('forge:gems/diamond'), 1)], 3000),
-    ('muzzle_brake_pioneer', [(GS, 2), (I('minecraft:flint'), 1)], 90),
-    ('muzzle_compensator_trident', [(GS, 2), (PS, 1), (I('minecraft:flint'), 1)], 400),
-    ('muzzle_silencer_ursus', [(GS, 3), (T('minecraft:wool'), 2)], 600),
-    ('muzzle_silencer_phantom_s1', [(PS, 2), (T('minecraft:wool'), 2)], 600),
-    ('muzzle_silencer_vulture', [(AS, 2), (T('minecraft:wool'), 3)], 1500),
-    ('grip_vertical_military', [(PS, 2)], 100),
-    ('grip_vertical_ranger', [(PS, 2), (I('minecraft:leather'), 1)], 350),
-    ('grip_magpul_afg_2', [(PS, 1), (T('forge:string'), 2)], 200),
-    ('light_extended_mag_1', [(GS, 2), (SPRING, 1), (T('forge:nuggets/iron'), 2)], 120),
-    ('light_extended_mag_2', [(PS, 2), (SPRING, 1)], 450),
-    ('extended_mag_1', [(GS, 3), (SPRING, 1), (T('forge:ingots/iron'), 1)], 140),
-    ('extended_mag_2', [(PS, 2), (SPRING, 2), (GS, 1)], 500),
-    ('extended_mag_3', [(AS, 2), (SPRING, 2)], 1500),
-    ('sniper_extended_mag_1', [(GS, 2), (SPRING, 1), (T('forge:ingots/copper'), 1)], 400),
-    ('ammo_mod_fmj', [(T('forge:ingots/copper'), 4), (GS, 1)], 400),
-    ('ammo_mod_hp', [(T('forge:ingots/lead'), 4), (GS, 1)], 900),
-    ('ammo_mod_i', [(I('minecraft:blaze_powder'), 4), (GS, 1)], 1200),
-]
+RED, GLOW, GOLD, CU = T('forge:dusts/redstone'), T('forge:dusts/glowstone'), T('forge:ingots/gold'), T('forge:ingots/copper')
+WOOL, LEATHER, SPY, FLINT = T('minecraft:wool'), T('forge:leather'), I('minecraft:spyglass'), I('minecraft:flint')
+# hand-tuned recipes: id -> (inputs, shop price)
+ATTACH_CURATED = OrderedDict([
+    ('sight_rmr_dot', ([(LENS, 1), (GS, 1), (RED, 1)], 120)),
+    ('sight_t1', ([(LENS, 1), (GS, 1), (GLOW, 1)], 150)),
+    ('sight_exp3', ([(LENS, 2), (PS, 1), (RED, 2)], 400)),
+    ('scope_retro_2x', ([(LENS, 2), (GS, 1), (CU, 2)], 350)),
+    ('scope_acog_ta31', ([(LENS, 2), (GS, 2), (SPY, 1)], 500)),
+    ('scope_elcan_4x', ([(LENS, 3), (PS, 2), (SPY, 1)], 1200)),
+    ('scope_lpvo_1_6', ([(LENS, 3), (AS, 1), (SPY, 1)], 1500)),
+    ('scope_standard_8x', ([(LENS, 4), (AS, 2), (SPY, 1), (T('forge:gems/diamond'), 1)], 3000)),
+    ('muzzle_brake_pioneer', ([(GS, 2), (FLINT, 1)], 90)),
+    ('muzzle_compensator_trident', ([(GS, 2), (PS, 1), (FLINT, 1)], 400)),
+    ('muzzle_silencer_ursus', ([(GS, 3), (WOOL, 2)], 600)),
+    ('muzzle_silencer_phantom_s1', ([(PS, 2), (WOOL, 2)], 600)),
+    ('muzzle_silencer_vulture', ([(AS, 2), (WOOL, 3)], 1500)),
+    ('grip_vertical_military', ([(PS, 2)], 100)),
+    ('grip_vertical_ranger', ([(PS, 2), (I('minecraft:leather'), 1)], 350)),
+    ('grip_magpul_afg_2', ([(PS, 1), (T('forge:string'), 2)], 200)),
+    ('light_extended_mag_1', ([(GS, 2), (SPRING, 1), (T('forge:nuggets/iron'), 2)], 120)),
+    ('light_extended_mag_2', ([(PS, 2), (SPRING, 1)], 450)),
+    ('extended_mag_1', ([(GS, 3), (SPRING, 1), (T('forge:ingots/iron'), 1)], 140)),
+    ('extended_mag_2', ([(PS, 2), (SPRING, 2), (GS, 1)], 500)),
+    ('extended_mag_3', ([(AS, 2), (SPRING, 2)], 1500)),
+    ('sniper_extended_mag_1', ([(GS, 2), (SPRING, 1), (CU, 1)], 400)),
+    ('ammo_mod_fmj', ([(CU, 4), (GS, 1)], 400)),
+    ('ammo_mod_hp', ([(T('forge:ingots/lead'), 4), (GS, 1)], 900)),
+    ('ammo_mod_i', ([(I('minecraft:blaze_powder'), 2), (GS, 1)], 1200)),
+])
+# recipe templates by kind and tier (1-4, or magazine level 1-3)
+ATTACH_TPL = {
+    'sight': {1: [(LENS, 1), (GS, 1), (RED, 1)], 2: [(LENS, 1), (GS, 1), (PS, 1), (GLOW, 2)],
+              3: [(LENS, 2), (PS, 2), (PM, 1), (GLOW, 2)]},
+    'scope': {1: [(LENS, 2), (GS, 1), (CU, 2)], 2: [(LENS, 2), (GS, 1), (SPY, 1)],
+              3: [(LENS, 3), (PS, 2), (SPY, 1), (GOLD, 1)], 4: [(LENS, 4), (AS, 1), (SPY, 1), (GOLD, 2)]},
+    'brake': {1: [(GS, 2), (FLINT, 1)], 2: [(GS, 2), (PS, 1), (FLINT, 1)], 3: [(GS, 2), (GOLD, 2)], 4: [(AS, 1), (GOLD, 2)]},
+    'silencer': {1: [(GS, 2), (WOOL, 2)], 2: [(GS, 2), (WOOL, 2), (PS, 1)], 3: [(GS, 3), (WOOL, 2), (LEATHER, 2)],
+                 4: [(AS, 1), (WOOL, 3), (LEATHER, 2)]},
+    'bayonet': {1: [(GS, 1), (T('forge:rods/wooden'), 1), (FLINT, 1)], 2: [(GS, 2), (T('forge:rods/wooden'), 1), (T('forge:ingots/iron'), 1)]},
+    'grip': {1: [(PS, 1), (T('forge:string'), 1)], 2: [(PS, 2), (LEATHER, 1)], 3: [(PS, 2), (LEATHER, 1), (GS, 1)],
+             4: [(PS, 2), (AS, 1), (LEATHER, 1)]},
+    'laser': {1: [(RED, 2), (LENS, 1), (GS, 1)], 2: [(RED, 4), (LENS, 1), (PS, 1), (GS, 1)], 3: [(RED, 4), (LENS, 2), (GLOW, 2), (GOLD, 1)]},
+    'stock': {1: [(GS, 1), (LEATHER, 2)], 2: [(PS, 2), (LEATHER, 2), (T('minecraft:planks'), 2)], 3: [(PS, 3), (GOLD, 1), (LEATHER, 2)],
+              4: [(AS, 1), (LEATHER, 2), (GOLD, 1)]},
+    'barrel_kit': {1: [(GOLD, 6), (GS, 1)]},
+    'light_mag': {3: [(PS, 2), (SPRING, 2), (AS, 1)]},
+    'mag': {},
+    'shotgun_mag': {1: [(GS, 2), (SPRING, 1), (LEATHER, 1)], 2: [(PS, 2), (SPRING, 1), (GOLD, 1)], 3: [(AS, 1), (SPRING, 2), (GOLD, 2)]},
+    'sniper_mag': {2: [(PS, 2), (SPRING, 2), (CU, 2)], 3: [(AS, 2), (SPRING, 3), (T('forge:gems/diamond'), 1)]},
+    'ammo_mod_slug': {1: [(T('forge:ingots/iron'), 2), (GS, 1), (CU, 1)]},
+    'ammo_mod_he': {1: [(I('minecraft:tnt'), 1), (GS, 1), (T('forge:gunpowder'), 2)]},
+    'ammo_mod_overpressure_recoil': {1: [(T('forge:gunpowder'), 4), (I('minecraft:blaze_powder'), 1), (GS, 1)]},
+}
+ATTACH_NO_TABLE_TIER = {'grip_cqr': 2, 'laser_peq15': 3, 'scope_aug_default': 2, 'scope_pso_1': 2, 'stock_psg': 3, 'oem_barrel_cannon': 2}
 ATTACH_COST = {'forge:dusts/glowstone': 3.0, 'minecraft:flint': 1.0, 'minecraft:wool': 2.0, 'minecraft:leather': 4.0,
-               'forge:string': 1.0, 'minecraft:blaze_powder': 8.0}
+               'forge:leather': 4.0, 'forge:string': 1.0, 'minecraft:blaze_powder': 8.0, 'forge:gems/amethyst': 4.0,
+               'minecraft:shroomlight': 6.0, 'minecraft:observer': 15.0, 'minecraft:ender_eye': 25.0,
+               'minecraft:crying_obsidian': 20.0, 'minecraft:end_crystal': 150.0, 'minecraft:fire_charge': 5.0,
+               'minecraft:gunpowder': 4.0, 'minecraft:copper_block': 27.0, 'minecraft:spyglass': 30.0}
+
+
+def acost(key):
+    return COST.get(key, ATTACH_COST.get(key, 5.0))
+
+
+def attach_kind(aid, typ):
+    if aid.startswith('ammo_mod_'):
+        return aid
+    if aid == 'deagle_golden_long_barrel':
+        return 'barrel_kit'
+    if 'bayonet' in aid:
+        return 'bayonet'
+    if 'silencer' in aid:
+        return 'silencer'
+    if typ == 'muzzle':
+        return 'brake'
+    if typ == 'scope':
+        return 'scope' if aid.startswith('scope_') else 'sight'
+    if typ == 'extended_mag':
+        for fam in ('light', 'shotgun', 'sniper'):
+            if aid.startswith(fam + '_'):
+                return fam + '_mag'
+        return 'mag'
+    return typ
+
+
+def pick_template(kind, tier):
+    tpl = ATTACH_TPL[kind]
+    for t in range(tier, 0, -1):
+        if t in tpl:
+            return tpl[t]
+    return tpl[min(tpl)]
+
+
 ATTACH_PRICE = {}
 GUIDE_ATTACH = []
-for aid, ins, shop in ATTACHMENTS:
+for aid, info in REF['attachments'].items():
+    t_cost = sum(acost(mt['item'].get('tag') or mt['item'].get('item')) * mt.get('count', 1) for mt in info['materials'] or [])
+    kind = attach_kind(aid, info['type'])
+    if kind.endswith('mag'):
+        tier = int(aid.rsplit('_', 1)[1])
+    elif not t_cost:
+        tier = ATTACH_NO_TABLE_TIER.get(aid, 1)
+    else:
+        tier = 1 if t_cost < 60 else 2 if t_cost < 130 else 3 if t_cost < 250 else 4
+    ins, shop = None, None
+    if aid in ATTACH_CURATED:
+        ins, shop = ATTACH_CURATED[aid]
+        if t_cost and sum(acost(i.get('tag') or i.get('item')) * n for i, n in ins) > 0.9 * t_cost and kind in ATTACH_TPL \
+                and ATTACH_TPL[kind]:
+            ins = None   # the curated recipe would cost more than the table: use the template
+    if ins is None:
+        ins = pick_template(kind, tier)
+    if shop is None:
+        shop = max(100, int(round(t_cost * 2.0 / 10) * 10)) if t_cost else {1: 150, 2: 400, 3: 900, 4: 2000}[tier]
     cost = 0.0
     names = []
     for ing, n in ins:
         k = ing.get('tag') or ing.get('item')
-        cost += n * COST.get(k, ATTACH_COST.get(k, 5.0))
+        cost += n * acost(k)
         names.append(f'{n}x {k.split(":")[-1].split("/")[-1].replace("_", " ")}')
-    cond = [tag_present('forge:ingots/lead')] if any(i[0] == T('forge:ingots/lead') for i in ins) else None
-    machine(f'attachments/{aid}', FAB, ins, result('tacz:attachment', 1, '{AttachmentId:"tacz:%s"}' % aid), 160, 50,
-            extra_conditions=cond)
+    res = result('tacz:attachment', 1, '{AttachmentId:"tacz:%s"}' % aid)
+    if any(i[0] == T('forge:ingots/lead') for i in ins):
+        machine(f'attachments/{aid}', FAB, ins, res, 160, 50, extra_conditions=[tag_present('forge:ingots/lead')])
+        no_lead = [(CU, 2), (T('forge:nuggets/iron'), 4), (GS, 1)]
+        machine(f'attachments/{aid}_no_lead', FAB, no_lead, res, 160, 50,
+                extra_conditions=[{'type': 'forge:tag_empty', 'tag': 'forge:ingots/lead'}])
+    else:
+        machine(f'attachments/{aid}', FAB, ins, res, 160, 50)
     ATTACH_PRICE[aid] = round(min(shop * 0.6, max(cost * 1.6, cost + 20)), 2)
-    GUIDE_ATTACH.append((aid, ', '.join(names), cost, ATTACH_PRICE[aid], shop))
+    GUIDE_ATTACH.append((aid, info['name'], ', '.join(names), cost, t_cost, ATTACH_PRICE[aid], tier))
 
 # =====================================================================
-# 9. LEGENDARY GUNS (built-in TaCZ gun data, recoloured from the GPL TaCZ default pack)
+# 9. CUSTOM GUNS: legendary and Tycoon Arms (built-in TaCZ gun data, recoloured from the GPL TaCZ 1.1.4 default
+#    pack; the base files reference only models, animations and textures that exist in TaCZ 1.1.4 to 1.2.x)
 # =====================================================================
 LEGENDARY = [
     dict(id='sunforge', base='deagle', name='Sunforge', theme=['#2a1400', '#7a4a08', '#d4a017', '#ffe58a', '#fffbe6'],
@@ -892,8 +1007,65 @@ LEGENDARY = [
          extra=('minecraft:magma_block', 8), lore='Launcher of last resort. A wider, deadlier blast.',
          mods=dict(speed=1.5, explosion_scale=dict(damage=2.2, radius=1.7))),
 ]
-LEGEND_NS = MODID
-LEGEND_MIN = '1.2.0'
+# Tycoon Arms: original factory-line guns, one step above their base gun. sig = signature item and count.
+TYCOON_ARMS = [
+    dict(id='rustbucket', base='db_short', tier='scrap', name='Rustbucket', sig=('minecraft:iron_nugget', 4),
+         pattern=['KRB', 'XTB'], theme=['#1a0c05', '#4a2410', '#8a4a1c', '#c47a3a', '#e8b07a'],
+         lore='A sawn-off held together with wire and optimism. Hits harder than it looks.',
+         mods=dict(damage=1.25, inaccuracy=1.15)),
+    dict(id='hornet', base='uzi', tier='scrap', name='Hornet', sig=('minecraft:honeycomb', 2),
+         pattern=['RRB', 'TX '], theme=['#0c0a02', '#2a2408', '#6a5a10', '#e0c020', '#fff4a0'],
+         lore='Buzzing machine pistol with a longer magazine and a faster sting.',
+         mods=dict(rpm=1.25, ammo_amount=40, damage=1.05)),
+    dict(id='marshal', base='m1911', tier='standard', name='Marshal', sig=('minecraft:gold_nugget', 4),
+         pattern=['RB', 'TX'], theme=['#14110c', '#3a342a', '#8a8070', '#d6ccb8', '#fffaf0'],
+         lore='Ivory-gripped duty pistol. Ten rounds, every one of them counts double on a headshot.',
+         mods=dict(damage=1.3, headshot=2.2, ammo_amount=10)),
+    dict(id='bulldog', base='ump45', tier='standard', name='Bulldog', sig=('minecraft:leather', 2),
+         pattern=['RRB', 'TSX'], theme=['#120a04', '#3a2410', '#7a5230', '#b88a5a', '#ead2a8'],
+         lore='Slow, heavy and stubborn. Its .45 rounds knock the fight out of anything.',
+         mods=dict(damage=1.35, rpm=0.9, recoil=0.85)),
+    dict(id='homesteader', base='sks_tactical', tier='standard', name='Homesteader', sig=('minecraft:hay_block', 1),
+         pattern=['KRBB', ' TX '], theme=['#0e0a04', '#3a2a12', '#6a4a22', '#a87a3a', '#e6c48a'],
+         lore='A ranch rifle with a hot load and a long reach.',
+         mods=dict(damage=1.25, speed=1.2)),
+    dict(id='vanguard', base='m16a4', tier='military', name='Vanguard', sig=('minecraft:shield', 1),
+         pattern=['KRBB', ' TX '], theme=['#05080c', '#142235', '#2a4a70', '#5a86b8', '#cfe2ff'],
+         lore='Front-line rifle with a tuned gas system: tighter groups, gentler kick.',
+         mods=dict(damage=1.2, recoil=0.7, inaccuracy=0.8)),
+    dict(id='viper', base='qbz_95', tier='military', name='Viper', sig=('minecraft:spider_eye', 2),
+         pattern=['KRB', 'XTS'], theme=['#030a04', '#0c2a12', '#1a5a26', '#3aa84a', '#c8f5b0'],
+         lore='Compact bullpup that strikes fast and often.',
+         mods=dict(rpm=1.1, damage=1.15)),
+    dict(id='longbow', base='m700', tier='military', name='Longbow', sig=('minecraft:bow', 1),
+         pattern=['KRBBY', ' TX  '], theme=['#0a0604', '#2a1a10', '#5a3a22', '#9a6a3a', '#e8c89a'],
+         lore='Hunting rifle rebuilt for distance. Rounds fly faster and pass through.',
+         mods=dict(damage=1.3, speed=1.4, pierce=2)),
+    dict(id='thumper', base='m320', tier='military', name='Thumper', sig=('minecraft:tnt', 2),
+         pattern=['PRB', 'TKX'], theme=['#0a0a04', '#2a2a10', '#55551e', '#8f8f3a', '#d8d890'],
+         lore='Grenade launcher with a hotter charge and a bigger bang.',
+         mods=dict(explosion_scale=dict(damage=1.4, radius=1.3))),
+    dict(id='warden', base='rpk', tier='military', name='Warden', sig=('minecraft:chain', 4),
+         pattern=['KRBB', ' TXS'], theme=['#06080a', '#1a2026', '#3a4650', '#76848f', '#d0dae2'],
+         lore='Squad machine gun with a 75-round drum and a steadier stock.',
+         mods=dict(ammo_amount=75, damage=1.15, recoil=0.85)),
+    dict(id='reaper', base='mk14', tier='elite', name='Reaper', sig=('minecraft:phantom_membrane', 2),
+         pattern=['KRBBY', ' TAX '], theme=['#050307', '#16101e', '#352848', '#6a5a86', '#d6cce8'],
+         lore='Marksman rifle whose rounds ignore most armour and keep going.',
+         mods=dict(damage=1.35, pierce=2, armor_ignore=0.4)),
+    dict(id='goliath', base='m107', tier='elite', name='Goliath', sig=('minecraft:anvil', 1),
+         pattern=['KRBBBY', ' TAX  '], theme=['#080604', '#221a12', '#4a3a28', '#8a7454', '#e2d2b4'],
+         lore='The heaviest rifle the factory makes. Punches through walls of enemies.',
+         mods=dict(damage=1.3, pierce=4, armor_ignore=0.5)),
+]
+CUSTOM_NS = MODID
+LEGEND_NS = CUSTOM_NS
+SIG_COST = {'minecraft:iron_nugget': 0.7, 'minecraft:honeycomb': 3.0, 'minecraft:gold_nugget': 1.3, 'minecraft:leather': 4.0,
+            'minecraft:hay_block': 9.0, 'minecraft:shield': 8.0, 'minecraft:spider_eye': 2.0, 'minecraft:bow': 4.0,
+            'minecraft:tnt': 25.0, 'minecraft:chain': 6.0, 'minecraft:phantom_membrane': 10.0, 'minecraft:anvil': 200.0}
+LEGEND_EXTRA_COST = {'minecraft:gold_block': 108, 'minecraft:crying_obsidian': 20, 'minecraft:lightning_rod': 20,
+                     'minecraft:blaze_rod': 15, 'minecraft:tnt': 25, 'minecraft:netherite_scrap': 600,
+                     'minecraft:glowstone': 12, 'minecraft:magma_block': 6}
 
 
 def load_base(rel):
@@ -948,77 +1120,141 @@ def apply_mods(d, mods):
     return d
 
 
+def stat_line(mods):
+    stats = [f"x{mods['damage']} damage"] if 'damage' in mods else []
+    for k, label in [('ignite', 'incendiary'), ('pierce', 'pierce {}'), ('explosion', 'explosive rounds'),
+                     ('explosion_scale', 'bigger blast'), ('speed', 'x{} velocity'), ('rpm', 'x{} fire rate'),
+                     ('ammo_amount', '{}-round mag'), ('recoil', 'x{} recoil'), ('armor_ignore', '{:.0%} armour pierce'),
+                     ('headshot', 'x{} headshots'), ('inaccuracy', 'x{} spread')]:
+        if k in mods:
+            stats.append(label.format(mods[k]) if '{' in label else label)
+    return ', '.join(stats)
+
+
 GUIDE_LEGEND = []
-LEGEND_FILES = {}       # relative resource path -> json object
-LEGEND_TEXTURES = {}    # relative resource path -> (source png, theme)
+GUIDE_ARMS = []
+CUSTOM_FILES = {}       # relative resource path -> json object
+CUSTOM_TEXTURES = {}    # relative resource path -> (source png, theme)
+LEGEND_FILES, LEGEND_TEXTURES = CUSTOM_FILES, CUSTOM_TEXTURES
+
+
+def build_custom_gun(gdef, sort):
+    """Writes TaCZ index/data/display for one custom gun. Returns (gun id, fire mode)."""
+    gid, base = gdef['id'], gdef['base']
+    idx = load_base(f'data/tacz/index/guns/{base}.json')
+    data = apply_mods(copy.deepcopy(load_base(f'data/tacz/data/guns/{base}_data.json')), gdef['mods'])
+    disp = copy.deepcopy(load_base(f'assets/tacz/display/guns/{base}_display.json'))
+    port = PORT[base]
+    assert not port['missing_other'], (base, port['missing_other'])
+    if isinstance(disp.get('sounds'), dict):
+        # sounds that some TaCZ versions lack are dropped, so the gun is silent there instead of erroring
+        disp['sounds'] = OrderedDict((k, v) for k, v in disp['sounds'].items() if v not in port['drop_sounds'])
+
+    def retex(value, kind):
+        # "tacz:gun/uv/deagle" -> recoloured copy at "tacztycoon:gun/uv/<custom id>"
+        if not isinstance(value, str) or not value.startswith(f'tacz:gun/{kind}/'):
+            return value
+        src = f"assets/tacz/textures/{value.split(':', 1)[1]}.png"
+        if not os.path.exists(os.path.join(BASE, src)):
+            raise SystemExit(f'missing base texture {src} for {gid}')
+        CUSTOM_TEXTURES[f'assets/{CUSTOM_NS}/textures/gun/{kind}/{gid}.png'] = (src, gdef['theme'])
+        return f'{CUSTOM_NS}:gun/{kind}/{gid}'
+
+    disp['texture'] = retex(disp.get('texture'), 'uv')
+    for kind in ('hud', 'slot'):
+        if kind in disp:
+            disp[kind] = retex(disp[kind], kind)
+    if isinstance(disp.get('lod'), dict):
+        disp['lod']['texture'] = retex(disp['lod'].get('texture'), 'lod')
+    new_idx = OrderedDict([('name', f'{CUSTOM_NS}.gun.{gid}.name'), ('display', f'{CUSTOM_NS}:{gid}_display'),
+                           ('data', f'{CUSTOM_NS}:{gid}_data'), ('tooltip', f'{CUSTOM_NS}.gun.{gid}.desc'),
+                           ('type', idx.get('type', 'rifle')), ('sort', sort)])
+    if 'item_type' in idx:
+        new_idx['item_type'] = idx['item_type']
+    CUSTOM_FILES[f'data/{CUSTOM_NS}/index/guns/{gid}.json'] = new_idx
+    CUSTOM_FILES[f'data/{CUSTOM_NS}/data/guns/{gid}_data.json'] = data
+    CUSTOM_FILES[f'assets/{CUSTOM_NS}/display/guns/{gid}_display.json'] = disp
+    allow = f'data/tacz/tacz_tags/attachments/allow_attachments/{base}.json'
+    if os.path.exists(os.path.join(BASE, allow)):
+        CUSTOM_FILES[f'data/{CUSTOM_NS}/tacz_tags/attachments/allow_attachments/{gid}.json'] = load_base(allow)
+    color = '§6' if gdef in LEGENDARY else '§b'
+    LANG[f'{CUSTOM_NS}.gun.{gid}.name'] = f'{color}{gdef["name"]}'
+    LANG[f'{CUSTOM_NS}.gun.{gid}.desc'] = gdef['lore']
+    return f'{CUSTOM_NS}:{gid}', data['fire_mode'][0].upper()
 
 
 def build_legendary():
     for i, L_ in enumerate(LEGENDARY):
         lid, base = L_['id'], L_['base']
-        idx = load_base(f'data/tacz/index/guns/{base}.json')
-        data = apply_mods(copy.deepcopy(load_base(f'data/tacz/data/guns/{base}_data.json')), L_['mods'])
-        disp = copy.deepcopy(load_base(f'assets/tacz/display/guns/{base}_display.json'))
-        def retex(value, kind):
-            # "tacz:gun/uv/hk416a5" -> recoloured copy at "tacztycoon:gun/uv/<legendary id>"
-            if not isinstance(value, str) or not value.startswith(f'tacz:gun/{kind}/'):
-                return value
-            src = f"assets/tacz/textures/{value.split(':', 1)[1]}.png"
-            if not os.path.exists(os.path.join(BASE, src)):
-                return value
-            LEGEND_TEXTURES[f'assets/{LEGEND_NS}/textures/gun/{kind}/{lid}.png'] = (src, L_['theme'])
-            return f'{LEGEND_NS}:gun/{kind}/{lid}'
-
-        disp['texture'] = retex(disp.get('texture'), 'uv')
-        for kind in ('hud', 'slot'):
-            if kind in disp:
-                disp[kind] = retex(disp[kind], kind)
-        if isinstance(disp.get('lod'), dict):
-            disp['lod']['texture'] = retex(disp['lod'].get('texture'), 'lod')
-        new_idx = OrderedDict([('name', f'{LEGEND_NS}.gun.{lid}.name'), ('display', f'{LEGEND_NS}:{lid}_display'),
-                               ('data', f'{LEGEND_NS}:{lid}_data'), ('tooltip', f'{LEGEND_NS}.gun.{lid}.desc'),
-                               ('type', idx.get('type', 'rifle')), ('sort', 900 + i)])
-        if 'item_type' in idx:
-            new_idx['item_type'] = idx['item_type']
-        LEGEND_FILES[f'data/{LEGEND_NS}/index/guns/{lid}.json'] = new_idx
-        LEGEND_FILES[f'data/{LEGEND_NS}/data/guns/{lid}_data.json'] = data
-        LEGEND_FILES[f'assets/{LEGEND_NS}/display/guns/{lid}_display.json'] = disp
-        allow = os.path.join(BASE, f'data/tacz/tacz_tags/attachments/allow_attachments/{base}.json')
-        if os.path.exists(allow):
-            LEGEND_FILES[f'data/{LEGEND_NS}/tacz_tags/attachments/allow_attachments/{lid}.json'] = load_base(
-                f'data/tacz/tacz_tags/attachments/allow_attachments/{base}.json')
-        LANG[f'{LEGEND_NS}.gun.{lid}.name'] = f'§6{L_["name"]}'
-        LANG[f'{LEGEND_NS}.gun.{lid}.desc'] = L_['lore']
-
+        gun_id, mode = build_custom_gun(L_, 900 + i)
         base_info = REF['guns'][base]
-        mode = data['fire_mode'][0].upper()
-        gun_id = f'{LEGEND_NS}:{lid}'
         extra_item, extra_n = L_['extra']
-        vc = vcond(LEGEND_MIN)
+        out = result('tacz:modern_kinetic_gun', 1, gun_nbt(lid, mode, CUSTOM_NS))
+        base_gun = NBT('tacz:modern_kinetic_gun', {'GunId': f'tacz:{base}'})
         machine(f'legendary/{lid}', FAB, [
-            (NBT(m('blueprint'), {'Gun': gun_id}), 1, False),
-            (NBT('tacz:modern_kinetic_gun', {'GunId': f'tacz:{base}'}), 1),
-            (I(m('legendary_core')), 1), (I(extra_item), extra_n)],
-            result('tacz:modern_kinetic_gun', 1, gun_nbt(lid, mode, LEGEND_NS)), 600, 120, extra_conditions=vc)
+            (NBT(m('blueprint'), {'Gun': gun_id}), 1, False), (base_gun, 1),
+            (I(m('legendary_core')), 1), (I(extra_item), extra_n)], out, 600, 120)
         machine(f'legendary_blueprints/{lid}', FAB, [(I(m('legendary_core')), 1), (I('minecraft:paper'), 8), (I(extra_item), extra_n)],
-                result(m('blueprint'), 1, blueprint_nbt(gun_id, 5)), 400, 80, extra_conditions=vc)
-        extra_cost = {'minecraft:gold_block': 108, 'minecraft:crying_obsidian': 20, 'minecraft:lightning_rod': 20,
-                      'minecraft:blaze_rod': 15, 'minecraft:tnt': 25, 'minecraft:netherite_scrap': 600,
-                      'minecraft:glowstone': 12, 'minecraft:magma_block': 6}[extra_item] * extra_n
+                result(m('blueprint'), 1, blueprint_nbt(gun_id, 5)), 400, 80)
+        # second route without the Fabricator: Create Mechanical Crafters, no blueprint, more materials
+        shaped(f'guns/legendary/{lid}', ['XAAAX', 'ACGPA', 'XAAAX'],
+               {'X': I(extra_item), 'A': AS, 'C': I(m('legendary_core')), 'G': base_gun, 'P': PM}, out, mechanical=True)
+        extra_cost = LEGEND_EXTRA_COST[extra_item] * extra_n
         cost = GUN_COST[base] + c(m('legendary_core')) + extra_cost
         price = int(round((cost * 2 + 10000) / 100) * 100)
-        GUN_PRICE[f'{LEGEND_NS}:{lid}'] = price
-        BLUEPRINTS.append((gun_id, 5, 'legendary', LEGEND_MIN))
-        stats = [f"x{L_['mods'].get('damage', 1)} damage"] if 'damage' in L_['mods'] else []
-        for k, label in [('ignite', 'incendiary'), ('pierce', 'pierce {}'), ('explosion', 'explosive rounds'),
-                         ('explosion_scale', 'bigger blast'), ('speed', 'x{} velocity'), ('rpm', 'x{} fire rate'),
-                         ('ammo_amount', '{}-round mag'), ('recoil', 'x{} recoil'), ('armor_ignore', '{:.0%} armour pierce')]:
-            if k in L_['mods']:
-                v = L_['mods'][k]
-                stats.append(label.format(v) if '{' in label else label)
+        GUN_PRICE[gun_id] = price
+        BLUEPRINTS.append((gun_id, 5, 'legendary', None))
         GUIDE_LEGEND.append(dict(name=L_['name'], id=gun_id, base=base_info['name'], ammo=base_info['ammo'],
-                                 extra=f'{extra_n}x {extra_item.split(":")[1].replace("_", " ")}', stats=', '.join(stats),
+                                 extra=f'{extra_n}x {extra_item.split(":")[1].replace("_", " ")}', stats=stat_line(L_['mods']),
                                  lore=L_['lore'], price=price, cost=cost))
+
+
+def build_tycoon_arms():
+    for i, A_ in enumerate(TYCOON_ARMS):
+        aid, base, tier = A_['id'], A_['base'], A_['tier']
+        gun_id, mode = build_custom_gun(A_, 800 + i)
+        base_info = REF['guns'][base]
+        sig_item, sig_n = A_['sig']
+        pattern = A_['pattern']
+        letters = ''.join(pattern).replace(' ', '')
+        assert letters.count('X') == 1, aid
+        key = OrderedDict()
+        cost = 0.0
+        for ch in sorted(set(letters)):
+            if ch in PART_LETTER:
+                pid = f'{tier}_{PART_LETTER[ch]}'
+                key[ch] = I(m(pid))
+                cost += letters.count(ch) * c(m(pid))
+            elif ch == 'X':
+                key[ch] = I(sig_item)
+                cost += SIG_COST[sig_item]
+            else:
+                ck, ing = EXTRA[ch]
+                key[ch] = ing
+                cost += letters.count(ch) * c(ck)
+        out = result('tacz:modern_kinetic_gun', 1, gun_nbt(aid, mode, CUSTOM_NS))
+        shaped(f'guns/tycoon_arms/{aid}', pattern, key, out, mechanical=tier != 'scrap')
+        nb = 2 if letters.count('B') >= 3 else 1
+        fab = [(NBT(m('blueprint'), {'Gun': gun_id}), 1, False), (I(m(f'{tier}_receiver')), 1),
+               (I(m(f'{tier}_barrel')), nb), (I(m(f'{tier}_trigger_group')), 1)]
+        fab_cost = BEST[m(f'{tier}_receiver')] + nb * BEST[m(f'{tier}_barrel')] + BEST[m(f'{tier}_trigger_group')]
+        if 'K' in letters:
+            fab.append((I(m(f'{tier}_stock')), 1))
+            fab_cost += BEST[m(f'{tier}_stock')]
+        fab.append((I(sig_item), sig_n))
+        fab_cost += SIG_COST[sig_item] * sig_n
+        machine(f'guns/{aid}', FAB, fab, out, 220, 60)
+        machine(f'blueprints/{aid}', FAB, [(NBT('tacz:modern_kinetic_gun', {'GunId': gun_id}), 1, False),
+                                           (I('minecraft:paper'), 8), (T('forge:dyes/blue'), 1)],
+                result(m('blueprint'), 1, blueprint_nbt(gun_id, TIER_NUM[tier])), 400, 40)
+        mult, flat = GUN_MARKUP[tier]
+        price = round((cost * mult + flat) * 1.15 / 5) * 5
+        GUN_PRICE[gun_id] = price
+        GUN_COST[gun_id] = cost
+        BLUEPRINTS.append((gun_id, TIER_NUM[tier], tier, None))
+        GUIDE_ARMS.append(dict(name=A_['name'], id=gun_id, tier=tier, base=base_info['name'], ammo=base_info['ammo'],
+                               sig=f'{sig_n}x {sig_item.split(":")[1].replace("_", " ")}', stats=stat_line(A_['mods']),
+                               lore=A_['lore'], price=price, cost=cost, fab_cost=fab_cost))
 
 
 # Legendary core: two ways to build it
@@ -1026,9 +1262,13 @@ machine('legendary_core', FAB, [(I(m('tactical_alloy_ingot')), 4), (I('minecraft
                                 (T('forge:ingots/netherite'), 1), (PM, 2)], result(m('legendary_core')), 800, 200)
 machine('legendary_core_atomic', FAB, [(I(m('tactical_alloy_ingot')), 4), (I('minecraft:diamond_block'), 1),
                                        (I('mekanism:alloy_atomic'), 4), (PM, 2)], result(m('legendary_core')), 800, 200)
+shaped('business/legendary_core', [' ADA ', 'APNPA', ' ADA '],
+       {'A': I(m('tactical_alloy_ingot')), 'D': I('minecraft:diamond_block'), 'P': PM, 'N': T('forge:ingots/netherite')},
+       result(m('legendary_core')), mechanical=True)
 setcost(m('legendary_core'), 4 * c(m('tactical_alloy_ingot')) + c('minecraft:diamond_block') + c('forge:ingots/netherite')
         + 2 * c('create:precision_mechanism'))
 build_legendary()
+build_tycoon_arms()
 
 # upgrade chips
 machine('overclock_chip', FAB, [(I('minecraft:redstone_block'), 1), (T('forge:ingots/gold'), 4), (ET, 2)],
@@ -1072,6 +1312,137 @@ shaped('business/shipping_crate', ['PGP', 'PCP', 'PAP'],
        result(m('shipping_crate')))
 
 # =====================================================================
+# 10b. GUN ENCHANTMENTS (books from the Arms Fabricator; apply with an anvil)
+# =====================================================================
+ENCHANTS = OrderedDict([
+    # id: (name, max level, description, fabricator theme inputs, shop price for a level I book, shop rank)
+    ('firepower', ('Firepower', 5, '+8% bullet damage per level.', [(T('forge:gunpowder'), 8), (GS, 1)], 400, 1)),
+    ('executioner', ('Executioner', 3, '+15% damage per level against targets below 35% health.',
+                     [(I('minecraft:bone'), 8), (GS, 1)], 900, 2)),
+    ('long_shot', ('Long Shot', 3, 'Up to +15% damage per level the further the target (full bonus at 48+ blocks).',
+                   [(SPY, 1), (LENS, 2)], 900, 2)),
+    ('point_blank', ('Point Blank', 3, '+12% damage per level within 8 blocks.', [(FLINT, 8), (GS, 1)], 900, 2)),
+    ('incendiary', ('Incendiary', 2, 'Sets targets on fire for 3 seconds per level.',
+                    [(I('minecraft:blaze_powder'), 4), (I('minecraft:fire_charge'), 2)], 1500, 2)),
+    ('frostbite', ('Frostbite', 2, 'Slows targets.', [(I('minecraft:packed_ice'), 4), (I('minecraft:snowball'), 8)], 1500, 2)),
+    ('toxic', ('Toxic', 2, 'Poisons targets.', [(I('minecraft:spider_eye'), 4), (I('minecraft:poisonous_potato'), 2)], 1500, 2)),
+    ('lifesteal', ('Lifesteal', 3, 'Heals you for 3% of the damage dealt per level.',
+                   [(I('minecraft:ghast_tear'), 1), (I('minecraft:glistering_melon_slice'), 2)], 2500, 3)),
+    ('scavenger', ('Scavenger', 3, 'Kills have a 25% chance per level to drop rounds of the gun\'s own ammo.',
+                   [(I(m('rifle_casings')), 4), (I(m('pistol_casings')), 4)], 1200, 2)),
+    ('bounty_hunter', ('Bounty Hunter', 3, 'Hostile kills pay cash ($2 per level, bosses x20).',
+                       [(GOLD, 4), (I('minecraft:emerald'), 2)], 3000, 3)),
+    ('thunderstrike', ('Thunderstrike', 2, 'Treasure. Each hit has a 6% chance per level to call down lightning.',
+                       [(I('minecraft:lightning_rod'), 4), (I('minecraft:heart_of_the_sea'), 1)], 12000, 4)),
+])
+
+
+def book_nbt(eid, level):
+    return '{StoredEnchantments:[{id:"%s:%s",lvl:%ds}]}' % (MODID, eid, level)
+
+
+for eid, (ename, emax, edesc, eins, eprice, erank) in ENCHANTS.items():
+    machine(f'enchanted_books/{eid}', FAB, [(I('minecraft:book'), 1)] + eins, result('minecraft:enchanted_book', 1, book_nbt(eid, 1)),
+            300, 60)
+    LANG[f'enchantment.{MODID}.{eid}'] = ename
+    LANG[f'enchantment.{MODID}.{eid}.desc'] = edesc
+
+# =====================================================================
+# 10c. IMMERSIVE ENGINEERING (recipes load only when IE is installed)
+# =====================================================================
+IE = 'immersiveengineering'
+
+
+def ie_size(ing, n):
+    return ing if n == 1 else OrderedDict([('base_ingredient', ing), ('count', n)])
+
+
+def ie_press(path, ing, n, mold, out, count, energy=2400):
+    add_recipe(f'immersiveengineering/metal_press/{path}', OrderedDict([
+        ('type', f'{IE}:metal_press'), ('energy', energy), ('input', ie_size(ing, n)), ('mold', f'{IE}:{mold}'),
+        ('result', result(out, count))]))
+
+
+ie_press('pistol_casings', T('forge:ingots/brass'), 1, 'mold_bullet_casing', m('pistol_casings'), 8)
+ie_press('rifle_casings', T('forge:plates/brass'), 1, 'mold_bullet_casing', m('rifle_casings'), 5)
+ie_press('heavy_casings', T('forge:storage_blocks/brass'), 1, 'mold_bullet_casing', m('heavy_casings'), 20)
+ie_press('shotgun_hulls', T('forge:plates/copper'), 1, 'mold_bullet_casing', m('shotgun_hulls'), 6)
+ie_press('gun_steel_sheet', I(m('gun_steel_ingot')), 1, 'mold_plate', m('gun_steel_sheet'), 1)
+ie_press('tactical_alloy_sheet', I(m('tactical_alloy_ingot')), 1, 'mold_plate', m('tactical_alloy_sheet'), 1)
+ie_press('standard_barrel', I(m('gun_steel_ingot')), 1, 'mold_rod', m('standard_barrel'), 1)
+ie_press('standard_trigger_group', I(m('gun_steel_sheet')), 2, 'mold_gear', m('standard_trigger_group'), 2)
+ie_press('recoil_springs', T('forge:nuggets/iron'), 3, 'mold_wire', m('recoil_spring'), 3)
+add_recipe('immersiveengineering/arc_furnace/gun_steel', OrderedDict([
+    ('type', f'{IE}:arc_furnace'), ('additives', [T('minecraft:coals')]), ('energy', 102400),
+    ('input', ie_size(T('forge:ingots/iron'), 2)),
+    ('results', [OrderedDict([('base_ingredient', I(m('gun_steel_ingot'))), ('count', 3)])]),
+    ('slag', T('forge:slag')), ('time', 200)]))
+add_recipe('immersiveengineering/arc_furnace/tactical_alloy', OrderedDict([
+    ('type', f'{IE}:arc_furnace'), ('additives', [T('forge:gems/diamond')]), ('energy', 204800),
+    ('input', ie_size(I(m('gun_steel_ingot')), 2)),
+    ('results', [OrderedDict([('base_ingredient', I(m('tactical_alloy_ingot'))), ('count', 3)])]),
+    ('slag', T('forge:slag')), ('time', 300)]))
+add_recipe('immersiveengineering/crusher/gun_steel_dust', OrderedDict([
+    ('type', f'{IE}:crusher'), ('energy', 3200), ('input', I(m('gun_steel_ingot'))), ('result', result(m('gun_steel_dust'))),
+    ('secondaries', [])]))
+add_recipe('immersiveengineering/blast_furnace/gun_steel_from_raw_iron', OrderedDict([
+    ('type', f'{IE}:blast_furnace'), ('input', I('minecraft:raw_iron')), ('result', result(m('gun_steel_ingot'))),
+    ('slag', T('forge:slag')), ('time', 600)]))
+stonecut('immersiveengineering/polymer_from_duroplast', I(f'{IE}:plate_duroplast'), m('polymer_sheet'), 2)
+machine('polymer_from_duroplast', F, [(I(f'{IE}:plate_duroplast'), 1)], result(m('polymer_sheet'), 4), 60,
+        guide=('Tactical Polymer', 'Duroplast Sheet (IE)', '4'))
+shaped('immersiveengineering/scrap_stock_treated', ['PPP', 'S  '], {'P': T('forge:treated_wood'), 'S': T('forge:rods/treated_wood')},
+       result(m('scrap_stock'), 2))
+shaped('immersiveengineering/standard_stock_treated', ['PPPS', 'PP  '], {'P': T('forge:treated_wood'), 'S': GS},
+       result(m('standard_stock'), 2), mechanical=True)
+machine('military_receiver_ie', FAB, [(I(m('standard_receiver')), 1), (GS, 3), (PS, 2), (I(f'{IE}:component_steel'), 2)],
+        result(m('military_receiver')), 160)
+
+# =====================================================================
+# 10d. TINKERS' CONSTRUCT (recipes load only when Tinkers is installed)
+# =====================================================================
+TIC = 'tconstruct'
+GOLD_CAST = TX.pal('#3a2405', '#7a5210', '#c49a20', '#f0d050', '#fff4b0', a='#7a5210', A='#c49a20', B='#fff4b0')
+CASTS = [
+    # cast item, name, made from, product, molten metal, mB per product
+    ('pistol_casing_cast', 'Pistol Casing Cast', m('pistol_casings'), m('pistol_casings'), 'forge:molten_brass', 15,
+     lambda: TX.casings('pistol').render(GOLD_CAST)),
+    ('rifle_casing_cast', 'Rifle Casing Cast', m('rifle_casings'), m('rifle_casings'), 'forge:molten_brass', 25,
+     lambda: TX.casings('rifle').render(GOLD_CAST)),
+    ('heavy_casing_cast', 'Heavy Casing Cast', m('heavy_casings'), m('heavy_casings'), 'forge:molten_brass', 45,
+     lambda: TX.casings('heavy').render(GOLD_CAST)),
+    ('shotgun_hull_cast', 'Shotgun Hull Cast', m('shotgun_hulls'), m('shotgun_hulls'), 'forge:molten_brass', 20,
+     lambda: TX.shotgun_hulls().render(GOLD_CAST)),
+    ('barrel_cast', 'Barrel Cast', m('scrap_barrel'), m('standard_barrel'), 'forge:molten_steel', 90,
+     lambda: TX.barrel().render(GOLD_CAST)),
+]
+for cid, cname, src, prod, fluid, mb, tex in CASTS:
+    item(cid, cname, rarity='UNCOMMON', desc="Tinkers' Construct casting-table cast. Never used up.", tex=tex, stack=16)
+    add_recipe(f'tconstruct/casts/{cid}', OrderedDict([
+        ('type', f'{TIC}:casting_table'), ('cast', I(src)), ('cast_consumed', True), ('cooling_time', 57),
+        ('fluid', OrderedDict([('amount', 90), ('tag', 'forge:molten_gold')])), ('result', m(cid)), ('switch_slots', True)]))
+    add_recipe(f'tconstruct/casting/{cid.replace("_cast", "")}', OrderedDict([
+        ('type', f'{TIC}:casting_table'), ('cast', I(m(cid))), ('cooling_time', max(20, mb // 2)),
+        ('fluid', OrderedDict([('amount', mb), ('tag', fluid)])), ('result', prod)]))
+# casting molten iron in the barrel cast gives the cheap barrel
+add_recipe('tconstruct/casting/scrap_barrel', OrderedDict([
+    ('type', f'{TIC}:casting_table'), ('cast', I(m('barrel_cast'))), ('cooling_time', 45),
+    ('fluid', OrderedDict([('amount', 180), ('tag', 'forge:molten_iron')])), ('result', m('scrap_barrel'))]))
+MELTING = [
+    # item, molten tag, amount, temperature
+    (m('gun_steel_ingot'), 'forge:molten_steel', 90, 950), (m('gun_steel_sheet'), 'forge:molten_steel', 90, 950),
+    (m('gun_steel_dust'), 'forge:molten_steel', 90, 950), (m('standard_barrel'), 'forge:molten_steel', 90, 950),
+    (m('scrap_barrel'), 'forge:molten_iron', 270, 800), (m('scrap_receiver'), 'forge:molten_iron', 360, 800),
+    (m('scrap_trigger_group'), 'forge:molten_iron', 110, 800), (m('recoil_spring'), 'forge:molten_iron', 30, 800),
+    (m('pistol_casings'), 'forge:molten_brass', 15, 605), (m('rifle_casings'), 'forge:molten_brass', 25, 605),
+    (m('heavy_casings'), 'forge:molten_brass', 45, 605), (m('shotgun_hulls'), 'forge:molten_brass', 20, 605),
+]
+for it, fl, amt, temp in MELTING:
+    add_recipe(f'tconstruct/melting/{it.split(":")[1]}', OrderedDict([
+        ('type', f'{TIC}:melting'), ('ingredient', I(it)), ('result', OrderedDict([('amount', amt), ('tag', fl)])),
+        ('temperature', temp), ('time', max(20, amt * 2 // 3))]))
+
+# =====================================================================
 # 11. PRICES
 # =====================================================================
 price_entries = []
@@ -1095,8 +1466,10 @@ for iid in ITEM_ORDER:
 # =====================================================================
 # 12. SHOP
 # =====================================================================
-def offer(itemid, count, price, rank=0, nbt=None, tacz_min=None):
+def offer(itemid, count, price, rank=0, nbt=None, tacz_min=None, requires=None):
     o = OrderedDict([('item', itemid)])
+    if requires:
+        o['requires'] = requires
     if count != 1:
         o['count'] = count
     if nbt:
@@ -1123,8 +1496,8 @@ SHOP['05_machines'] = ('machines', [
     offer(m('efficiency_chip'), 1, 900, 2), offer(m('overclock_chip'), 1, 1200, 2), offer(m('legendary_core'), 1, 12000, 4),
 ])
 SHOP['06_blueprints'] = ('blueprints', [
-    offer(m('blueprint'), 1, BLUEPRINT_PRICE[t][0] if t != 'legendary' else 40000,
-          BLUEPRINT_PRICE[t][1] if t != 'legendary' else 4, blueprint_nbt(g, n), tacz_min=v)
+    offer(m('blueprint'), 1, (BLUEPRINT_PRICE[t][0] * (1 if g.startswith('tacz:') else 2)) if t != 'legendary' else 40000,
+          BLUEPRINT_PRICE[t][1] if t != 'legendary' else 4, blueprint_nbt(g, n))
     for g, n, t, v in BLUEPRINTS
 ])
 SHOP['10_materials'] = ('materials', [
@@ -1183,6 +1556,23 @@ SHOP['40_gear'] = ('gear', [
     attach('sniper_extended_mag_2', 900, 3), attach('ammo_mod_hp', 900, 3), attach('ammo_mod_i', 1200, 3), attach('extended_mag_3', 1500, 3),
     attach('scope_standard_8x', 3000, 4), attach('ammo_mod_he', 4000, 4), attach('stock_militech_b5', 2000, 4),
 ])
+SHOP['35_immersive'] = ('immersive', [offer(f'{IE}:{i}', n, p_, r) for i, n, p_, r in [
+    ('hammer', 1, 25, 0), ('coal_coke', 16, 48, 0), ('treated_wood_horizontal', 32, 48, 0), ('stick_treated', 16, 8, 0),
+    ('cokebrick', 27, 135, 1), ('blastbrick', 27, 270, 1), ('light_engineering', 8, 240, 1), ('rs_engineering', 4, 160, 1),
+    ('steel_scaffolding_standard', 16, 96, 1), ('component_iron', 8, 96, 1), ('wirecoil_copper', 8, 64, 1), ('capacitor_lv', 1, 80, 1),
+    ('mold_bullet_casing', 1, 120, 1), ('mold_plate', 1, 120, 1), ('mold_rod', 1, 120, 1), ('mold_gear', 1, 120, 1), ('mold_wire', 1, 120, 1),
+    ('heavy_engineering', 8, 480, 2), ('sheetmetal_steel', 8, 160, 2), ('component_steel', 8, 192, 2), ('ingot_steel', 16, 192, 2),
+    ('thermoelectric_generator', 1, 200, 2), ('plate_duroplast', 8, 120, 2),
+]])
+SHOP['36_tinkers'] = ('tinkers', [offer(f'{TIC}:{i}', n, p_, r) for i, n, p_, r in [
+    ('grout', 32, 32, 0), ('seared_brick', 64, 96, 0), ('seared_faucet', 2, 60, 0), ('seared_table', 1, 60, 0), ('seared_basin', 1, 60, 0),
+    ('seared_melter', 1, 200, 1), ('seared_heater', 1, 120, 1), ('smeltery_controller', 1, 300, 1), ('seared_drain', 1, 100, 1),
+    ('seared_fuel_tank', 1, 150, 1), ('seared_ingot_tank', 1, 150, 1), ('ingot_cast', 1, 50, 1),
+]] + [offer(m(cid), 1, 250, 1, requires=TIC) for cid, *_ in CASTS])
+SHOP['45_enchanting'] = ('enchanting', [offer('minecraft:book', 8, 16)] + [
+    offer('minecraft:enchanted_book', 1, ep, er, book_nbt(eid, 1)) for eid, (_n, _mx, _d, _i, ep, er) in ENCHANTS.items()
+] + [offer('minecraft:enchanted_book', 1, 12000, 4, book_nbt('firepower', 5)),
+     offer('minecraft:enchanted_book', 1, 9000, 4, book_nbt('lifesteal', 3))])
 SHOP['50_supplies'] = ('supplies', [
     offer('minecraft:bread', 16, 16), offer('minecraft:cooked_beef', 16, 40), offer('minecraft:torch', 32, 8),
     offer('minecraft:chest', 4, 8), offer('minecraft:oak_planks', 64, 32), offer('minecraft:cobblestone', 64, 16),
@@ -1228,7 +1618,8 @@ RANK_THRESHOLDS = [0, 5000, 40000, 200000, 1000000]   # keep in sync with Ranks.
 for i, r in enumerate(RANKS):
     LANG[f'tacztycoon.rank.{i}'] = r
 for cat, label in [('all', 'All'), ('business', 'Business'), ('machines', 'Machines'), ('blueprints', 'Blueprints'),
-                   ('materials', 'Materials'), ('create', 'Create'), ('mekanism', 'Mekanism'), ('gear', 'Gear'), ('supplies', 'Supplies')]:
+                   ('materials', 'Materials'), ('create', 'Create'), ('mekanism', 'Mekanism'), ('gear', 'Gear'), ('supplies', 'Supplies'),
+                   ('immersive', 'Immersive'), ('tinkers', 'Tinkers'), ('enchanting', 'Enchants')]:
     LANG[f'shop.tacztycoon.category.{cat}'] = label
 LANG.update({
     'gui.tacztycoon.sell_all': 'Sell All', 'gui.tacztycoon.offer': 'Offer: %s', 'gui.tacztycoon.balance': 'Balance: %s',
@@ -1243,11 +1634,12 @@ LANG.update({
     'gui.tacztycoon.machine.upgrade_slot': 'Overclock or Efficiency Chip',
     'gui.tacztycoon.generator.burning': 'Generating %s FE/t', 'gui.tacztycoon.generator.idle': 'Add fuel',
     'jei.tacztycoon.not_consumed': 'Not consumed',
+    'message.tacztycoon.bounty': 'Bounty paid: %s',
     'message.tacztycoon.welcome': 'Welcome to the arms business! Starting funds: %s. Craft an Arms Dealer Contract to start selling.',
     'message.tacztycoon.sold': 'Sold %s item(s) for %s', 'message.tacztycoon.nothing_to_sell': 'Nothing here the dealer wants.',
     'message.tacztycoon.bought': 'Bought %sx %s for %s', 'message.tacztycoon.not_enough_money': 'Not enough money. You need %s.',
     'message.tacztycoon.rank_locked': 'You need the rank %s to buy that.', 'message.tacztycoon.rank_up': 'Rank up! You are now a %s.',
-    'message.tacztycoon.table_locked': 'Tycoon mode: guns and ammo are manufactured in your factory, not at the Gun Smith Table.',
+    'message.tacztycoon.table_locked': 'Tycoon mode: guns, ammo and attachments are made in your factory (Arms Fabricator, Create, Mekanism...), not at the Gun Smith Table.',
     'message.tacztycoon.no_room': 'Not enough room here.', 'message.tacztycoon.not_owner': 'Only %s can pack up this NPC.',
     'message.tacztycoon.packed_up': '%s packed up their things.',
     'message.tacztycoon.crate_status': 'Shipping Crate | Owner: %s | Paid out: %s | Payout rate: %s%%',
@@ -1372,7 +1764,7 @@ def main():
 
     write_guide()
     n_machine = sum(1 for p in RECIPES if p.startswith('machines/'))
-    print(f'items={len(ITEMS)} recipes={len(RECIPES)} (machine {n_machine}) guns={len(GUNS)}+{len(LEGENDARY)} legendary '
+    print(f'items={len(ITEMS)} recipes={len(RECIPES)} (machine {n_machine}) guns={len(GUNS)}+{len(LEGENDARY)} legendary+{len(TYCOON_ARMS)} arms '
           f'prices={len(price_entries)} shop={sum(len(o) for _, o in SHOP.values())} lang={len(LANG)}')
 
 
@@ -1386,27 +1778,32 @@ def write_guide():
     out = ['# TaCZ Tycoon: Production & Price Guide\n',
            '_Generated by `tools/datagen.py`. Prices are base prices; each rank adds +5% (configurable)._\n',
            '## Ranks\n', '| Rank | Lifetime earnings | Unlocks in the shop |', '|---|---|---|']
-    unlocks = ['Basic materials, Create starter machines, NPC contracts, Scrap blueprints',
-               'Machines, brass, Mekanism basics, mixers/saws/deployers/crafters, Shipping Crate, Standard blueprints, basic attachments',
-               'Arms Fabricator, upgrade chips, precision mechanisms, diamonds, Mekanism PRC/combiner, Military blueprints, scopes',
-               'Elite blueprints, enriched diamond, elite circuits, Mekanism upgrades, long-range optics',
-               'Legendary blueprints & cores, atomic alloy, 8x scope, HE rounds, totems, netherite, elytra']
+    unlocks = ['Basic materials, Create starter machines, NPC contracts, Scrap blueprints, IE and Tinkers basics',
+               'Machines, brass, Mekanism basics, mixers/saws/deployers/crafters, Shipping Crate, Standard blueprints, IE molds, smeltery parts, first gun enchantments',
+               'Arms Fabricator, upgrade chips, precision mechanisms, diamonds, Mekanism PRC/combiner, Military blueprints, scopes, rarer enchantments',
+               'Elite blueprints, enriched diamond, elite circuits, Mekanism upgrades, long-range optics, Lifesteal and Bounty Hunter books',
+               'Legendary blueprints & cores, atomic alloy, 8x scope, HE rounds, totems, netherite, elytra, Thunderstrike and max-level books']
     for i, (r, th) in enumerate(zip(RANKS, RANK_THRESHOLDS)):
         out.append(f'| {i}. {r} | ${th:,} | {unlocks[i]} |')
 
-    out += ['\n## Production routes, from slowest to most efficient\n',
-            '1. **Gun Smith Table** (TaCZ default, locked by default in Tycoon mode): the most expensive way. See the comparison tables below.',
-            '2. **Crafting table / stonecutter**: Scrap parts, hand-loaded ammo.',
-            '3. **Create**: presses, mixers, saws, deployers (sequenced assembly) and mechanical crafters.',
-            '4. **Mekanism**: Metallurgic Infuser, Crusher, Enrichment Chamber, Precision Sawmill, Combiner and PRC give cheaper materials and extra routes.',
-            '5. **Tycoon machines** (Arms Foundry, Rifling Lathe, Cartridge Loader, Arms Fabricator): the cheapest per unit. They run on Forge Energy (Combustion Generator, Mekanism, or any FE mod) and take Overclock / Efficiency Chips.\n',
+    out += ['\n## Where guns, ammo and attachments come from\n',
+            'Tycoon mode removes the TaCZ **Gun Smith Table** recipes: every gun, round and attachment is made with Tycoon recipes instead. '
+            'Each one has at least one recipe, and the server checks this at startup (`TaCZ Tycoon coverage: ... everything is craftable` in the log). '
+            'Table recipes from extra gun packs that Tycoon does not know are turned into Arms Fabricator recipes with the same materials. '
+            'Both behaviours can be switched off in `tacztycoon-common.toml` (`removeGunSmithTableRecipes`, `convertOtherTableRecipes`).\n',
+            '1. **Crafting table / stonecutter**: Scrap parts and guns, hand-loaded ammo.',
+            '2. **Create**: presses, mixers, saws, deployers (sequenced assembly) and mechanical crafters for parts, ammo lines and every non-Scrap gun.',
+            '3. **Mekanism** (optional): Metallurgic Infuser, Crusher, Enrichment Chamber, Precision Sawmill, Combiner and PRC give cheaper materials and extra routes.',
+            '4. **Immersive Engineering** (optional): Metal Press molds for casings, sheets, barrels, trigger groups and springs; Arc Furnace gun steel and tactical alloy; Crusher; Blast Furnace; duroplast polymer; treated-wood stocks.',
+            "5. **Tinkers' Construct** (optional): melt parts and casings back down, and cast casings and barrels from molten brass, steel and iron in gold casts.",
+            '6. **Tycoon machines** (Arms Foundry, Rifling Lathe, Cartridge Loader, Arms Fabricator): the cheapest per unit, and the only place for attachments, blueprints, legendary weapons and enchanted books. They run on Forge Energy (Combustion Generator, Mekanism, IE, or any FE mod) and take Overclock / Efficiency Chips.\n',
             '## Tycoon machines\n',
             '| Machine | What it does |', '|---|---|']
     for mid, (name, desc) in MACHINE_INFO.items():
         out.append(f'| **{name}** | {desc} |')
     out += ['\nUpgrades: each **Overclock Chip** adds +50% speed (+40% power); each **Efficiency Chip** cuts power by 15%. Up to 4 per slot, 2 slots.',
             'Automation: insert from any side (one item type per slot), pull results from the output slot (hoppers, Create funnels, Mekanism pipes). Machines accept FE from any side.',
-            'When several recipes fit the inputs (for example a Rifling Lathe with copper ingots), pick the output in the panel on the right. The machine remembers it.\n',
+            'When several recipes fit the inputs (a Rifling Lathe with copper ingots, or an Arms Fabricator with the materials for a family of scopes), pick the output in the panel on the right. The machine remembers it.\n',
             '### Highlights: why the machines are worth it\n', '| Product | Machine input | Yield / note |', '|---|---|---|']
     for mtype in ['arms_foundry', 'rifling_lathe']:
         for prod, inp, note in GUIDE_MACHINE.get(mtype, []):
@@ -1415,17 +1812,26 @@ def write_guide():
             '| Ammo (Cartridge Loader) | Casings + bullet heads + gunpowder / smokeless / nitro | 1.3x / 1.6x / 2x the Create line yield |',
             '| Blueprints (Arms Fabricator) | Any gun + 8 paper + blue dye | Reverse-engineers the gun; the gun is returned |\n']
 
-    out += ['## Materials and Mekanism routes\n', '| Material | Create | Mekanism | Arms Foundry |', '|---|---|---|---|',
-            '| Gun Steel Ingot | Heated mix: 2 iron + coal -> 1 | Infuser: steel ingot + 10 carbon -> 2; iron dust + 10 carbon -> 1 gun steel dust | Iron + coal -> 1 |',
-            '| Gun Steel Dust | Crushing wheels: gun steel -> dust | Crusher: gun steel -> dust | Dust -> ingot (or smelt/blast) |',
-            '| Tactical Polymer | Heated mix 4 kelp + slime + coal -> 2; compact 6 kelp + slime -> 2 | Press HDPE sheet -> 3 | 2 kelp + slime -> 3; HDPE -> 4 |',
-            '| Tactical Alloy | Superheated mix: gun steel + diamond + 2 obsidian -> 2 | Infuser: gun steel + 10 diamond -> 1 | 2 gun steel + diamond -> 3; + enriched diamond -> 2 |',
-            '| Smokeless Powder | Mix 2 gunpowder + coal -> 3 | Infuser: gunpowder + 10 carbon -> 2 | Gunpowder -> 2 |',
-            '| Nitro Propellant | - | PRC: gunpowder + 100 mB water + 50 mB sulfuric acid -> 3 | - |',
-            '| Optic Lens | Press glass pane -> 1; crafting 4 glass + quartz -> 2 | Enrich glass -> 2 | Glass + quartz -> 3 |',
-            '| Standard Barrel | Sequenced assembly | Precision Sawmill: gun steel -> barrel (+25% spring) | Rifling Lathe: gun steel -> barrel |',
-            '| Standard Receiver | Mechanical crafting | Combiner: 3 gun steel sheets + infused alloy | Fabricator: 3 sheets + cogwheel |',
-            '| Military Stock | Mechanical crafting | Combiner: 4 polymer + gun steel sheet | Fabricator: 3 polymer + sheet |\n']
+    out += ['## Materials\n', '| Material | Create | Mekanism | Immersive Engineering | Arms Foundry |', '|---|---|---|---|---|',
+            '| Gun Steel Ingot | Heated mix: 2 iron + coal -> 1 | Infuser: steel ingot + 10 carbon -> 2; iron dust + 10 carbon -> 1 gun steel dust | Arc Furnace: 2 iron + coal -> 3; Blast Furnace: raw iron -> 1 | Iron + coal -> 1; steel + coal -> 2; 2 iron + coke -> 3 |',
+            '| Gun Steel Dust | Crushing wheels: gun steel -> dust | Crusher: gun steel -> dust | Crusher: gun steel -> dust | Dust -> ingot (or smelt/blast) |',
+            '| Tactical Polymer | Heated mix 4 kelp + slime + coal -> 2; compact 6 kelp + slime -> 2 | Press HDPE sheet -> 3 | Stonecut duroplast -> 2 | 2 kelp + slime -> 3; HDPE -> 4; duroplast -> 4 |',
+            '| Tactical Alloy | Superheated mix: gun steel + diamond + 2 obsidian -> 2 | Infuser: gun steel + 10 diamond -> 1 | Arc Furnace: 2 gun steel + diamond -> 3 | 2 gun steel + diamond -> 3; + enriched diamond -> 2 |',
+            '| Smokeless Powder | Mix 2 gunpowder + coal -> 3 | Infuser: gunpowder + 10 carbon -> 2 | - | Gunpowder -> 2 |',
+            '| Nitro Propellant | Heated mix: 3 gunpowder + blaze powder + 250 mB water -> 6 | PRC: gunpowder + 100 mB water + 50 mB sulfuric acid -> 3 | - | 2 gunpowder + blaze powder -> 5 |',
+            '| Optic Lens | Press glass pane -> 1; crafting 4 glass + quartz -> 2 | Enrich glass -> 2 | - | Glass + quartz -> 3 |',
+            '| Casings | - | - | Metal Press (bullet casing mold): brass ingot -> 8 pistol, brass sheet -> 5 rifle, brass block -> 20 heavy, copper sheet -> 6 shotgun | Rifling Lathe |',
+            '| Standard Barrel | Sequenced assembly | Precision Sawmill: gun steel -> barrel (+25% spring) | Metal Press (rod mold): gun steel -> barrel | Rifling Lathe: gun steel -> barrel |',
+            '| Standard Receiver | Mechanical crafting | Combiner: 3 gun steel sheets + infused alloy | - | Fabricator: 3 sheets + cogwheel |',
+            '| Military Stock | Mechanical crafting | Combiner: 4 polymer + gun steel sheet | - | Fabricator: 3 polymer + sheet |\n']
+
+    out += ["### Tinkers' Construct\n",
+            'Pour 90 mB of molten gold over a part to make its cast (the part is used up); casts are never used up.\n',
+            '| Cast | Made from | Pour | Gives |', '|---|---|---|---|']
+    for cid, cname, src, prod, fluid, mb, _t in CASTS:
+        out.append(f"| {cname} | {ITEMS[src.split(':')[1]]['name']} | {mb} mB {fluid.split('molten_')[1]} | {ITEMS[prod.split(':')[1]]['name']} |")
+    out.append('| Barrel Cast | | 180 mB iron | Scrap Barrel |')
+    out.append('\nMelting gives the metal back: gun steel items -> molten steel, scrap parts and springs -> molten iron, casings -> molten brass.\n')
 
     out += ['## Gun parts\n', '| Part | Machine | Inputs | Material cost | Sells for |', '|---|---|---|---|---|']
     for name, mach, inputs, cost in GUIDE_PARTS:
@@ -1433,36 +1839,61 @@ def write_guide():
     out.append('\n\\* With Mekanism installed. Without it, a Precision Mechanism / Electron Tube is used instead.\n')
 
     out += ['## Guns\n',
-            'Scrap guns fit in a crafting table; every other tier is built with Create Mechanical Crafters, or in the Arms Fabricator with a blueprint (cheaper). "Needs TaCZ" means the gun only exists in that TaCZ version or newer. Older versions simply skip it.\n',
-            '"Factory" is the Arms Fabricator with parts and materials from the other Tycoon machines. "Saving" compares it with the Gun Smith Table.\n',
-            '| Gun | Tier | Type | Ammo | Create (mech. crafting) | Factory | Gun Smith Table | Saving | Sells for | Needs TaCZ |',
+            'Scrap guns fit in a crafting table; every other tier is built with Create Mechanical Crafters, or in the Arms Fabricator with a blueprint (cheaper). '
+            '"Added in" is the TaCZ version that introduced the gun; on older TaCZ versions it simply does not appear.\n',
+            '"Factory" is the Arms Fabricator with parts and materials from the other Tycoon machines. "Saving" compares it with the old Gun Smith Table recipe.\n',
+            '| Gun | Tier | Type | Ammo | Create (mech. crafting) | Factory | Old table cost | Saving | Sells for | Added in |',
             '|---|---|---|---|---|---|---|---|---|---|']
     for g in GUIDE_GUNS:
         saving = f"{1 - g['fab_cost'] / g['table']:.0%}" if g['table'] else '-'
         out.append(f"| {g['label']} (`tacz:{g['gid']}`) | {TIER_LABEL[g['tier']]} | {g['role']} | {g['ammo']} | {money(g['cost'])} | "
                    f"{money(g['fab_cost'])} | {money(g['table'])} | {saving} | ${g['price']:,} | {g['min'] or '1.1.4'} |")
 
+    out += ['\n## Tycoon Arms\n',
+            'Original factory-line guns, each one a tuned and recoloured take on a TaCZ gun. Build them in the Arms Fabricator with their blueprint '
+            '(Shopkeeper, or reverse-engineer one you own) plus the tier parts and a signature item, or on Mechanical Crafters (crafting table for Scrap). '
+            'They work on every TaCZ version from 1.1.4.\n',
+            '| Gun | Tier | Built on | Ammo | Signature | Perks | Factory cost | Sells for |', '|---|---|---|---|---|---|---|---|']
+    for a in GUIDE_ARMS:
+        out.append(f"| **{a['name']}** (`{a['id']}`) | {TIER_LABEL[a['tier']]} | {a['base']} | {a['ammo']} | {a['sig']} | {a['stats']} | "
+                   f"{money(a['fab_cost'])} | ${a['price']:,} |")
+    out += ['', *[f"- *{a['name']}*: {a['lore']}" for a in GUIDE_ARMS]]
+
     out += ['\n## Legendary guns\n',
-            'Original weapons built on top of an existing TaCZ gun, with recoloured skins and boosted stats. Each one needs TaCZ 1.2.0+, a **Legendary Core**, the matching **Legendary Blueprint** and the base gun, assembled in an **Arms Fabricator**.\n',
-            '- **Legendary Core**: Arms Fabricator: 4 Tactical Alloy Ingots + Diamond Block + Netherite Ingot (or 4 Mekanism Atomic Alloy) + 2 Precision Mechanisms.',
+            'Original weapons built on top of an existing TaCZ gun, with recoloured skins and boosted stats. They work on every TaCZ version from 1.1.4. Two ways to build one:\n',
+            '- **Arms Fabricator**: the Legendary Blueprint (not used up) + the base gun + a **Legendary Core** + the signature item.',
+            '- **Create Mechanical Crafters** (no blueprint): base gun + Legendary Core + Precision Mechanism + 8 Tactical Alloy Sheets + 4 signature items.\n',
+            '- **Legendary Core**: Arms Fabricator: 4 Tactical Alloy Ingots + Diamond Block + Netherite Ingot (or 4 Mekanism Atomic Alloy) + 2 Precision Mechanisms; or Mechanical Crafters with the netherite recipe.',
             '- **Legendary Blueprint**: Shopkeeper (rank 4, $40,000), or Arms Fabricator: Legendary Core + 8 paper + the gun\'s signature item.\n',
             '| Legendary | Built from | Ammo | Signature item | Perks | Sells for |', '|---|---|---|---|---|---|']
     for Lg in GUIDE_LEGEND:
         out.append(f"| **{Lg['name']}** (`{Lg['id']}`) | {Lg['base']} | {Lg['ammo']} | {Lg['extra']} | {Lg['stats']} | ${Lg['price']:,} |")
     out += ['', *[f"- *{Lg['name']}*: {Lg['lore']}" for Lg in GUIDE_LEGEND]]
 
-    out += ['\n## Ammunition\n',
-            'Rounds per batch (one casing batch + one bullet-head batch + one powder) by route. "Table" is the TaCZ Gun Smith Table cost per round, for comparison.\n',
-            '| Ammo | Tier | By hand | Create line | Loader (gunpowder / smokeless / nitro) | Table cost/round | Hand cost/round | Best cost/round | Sells for | Needs TaCZ |',
+    out += ['\n## Gun enchantments\n',
+            'Gun enchantments go on TaCZ guns with an **anvil** and an enchanted book. Books come from the enchanting table, librarian villagers, the '
+            'Shopkeeper (Enchants tab), or the Arms Fabricator (a book plus the theme items, below). Combine two books of the same level in an anvil to level them up.\n',
+            '| Enchantment | Max | Effect | Arms Fabricator (book +) | Shop (level I) |', '|---|---|---|---|---|']
+    for eid, (ename, emax, edesc, eins, eprice, erank) in ENCHANTS.items():
+        ins = ', '.join(f"{n}x {(i.get('tag') or i.get('item')).split(':')[-1].split('/')[-1].replace('_', ' ')}" for i, n in eins)
+        out.append(f'| **{ename}** | {emax} | {edesc} | {ins} | ${eprice:,} (rank {erank}) |')
+    out.append('\nIncendiary, Frostbite and Toxic exclude each other, as do Long Shot and Point Blank.\n')
+
+    out += ['## Ammunition\n',
+            'Rounds per batch (one casing batch + one bullet-head batch + one powder) by route. "Old table" is what the TaCZ Gun Smith Table used to charge per round, for comparison.\n',
+            '| Ammo | Tier | By hand | Create line | Loader (gunpowder / smokeless / nitro) | Old table cost/round | Hand cost/round | Best cost/round | Sells for | Added in |',
             '|---|---|---|---|---|---|---|---|---|---|']
     for a in GUIDE_AMMO:
         loads = ' / '.join(str(x) for x in a['loads'])
         out.append(f"| {a['label']} (`tacz:{a['aid']}`) | {TIER_LABEL[a['tier']]} | {a['hand'] or '-'} | {a['create']} | {loads} | "
                    f"{money(a['table'])} | {money(a['hand_cost'])} | {money(a['best_cost'])} | {money(a['price'])} | {a['min'] or '1.1.4'} |")
 
-    out += ['\n## Attachments (Arms Fabricator)\n', '| Attachment | Inputs | Cost | Sells for | Shop price |', '|---|---|---|---|---|']
-    for aid, ins, cost, price, shop in GUIDE_ATTACH:
-        out.append(f'| `tacz:{aid}` | {ins} | {money(cost)} | {money(price)} | ${shop:,} |')
+    out += ['\n## Attachments (Arms Fabricator)\n',
+            'Every TaCZ attachment, including the factory (OEM) ones that had no table recipe. Attachments of the same family and tier share materials: '
+            'load them and pick which one to build in the panel on the right.\n',
+            '| Attachment | Tier | Inputs | Cost | Old table cost | Sells for |', '|---|---|---|---|---|---|']
+    for aid, name, ins, cost, t_cost, price, tier in sorted(GUIDE_ATTACH, key=lambda r: (r[0].split('_')[0], r[6], r[0])):
+        out.append(f'| {name} (`tacz:{aid}`) | {tier} | {ins} | {money(cost)} | {money(t_cost) if t_cost else "-"} | {money(price)} |')
     with open(os.path.join(ROOT, 'GUIDE.md'), 'w') as f:
         f.write('\n'.join(out) + '\n')
 

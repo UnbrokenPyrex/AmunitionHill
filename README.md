@@ -1,24 +1,27 @@
 # TaCZ Tycoon Edition
 
 A tycoon add-on for **Timeless and Classics Zero (TaCZ)** on **Minecraft 1.20.1 Forge**.
-Build gun parts and ammunition on **Create** production lines (with faster **Mekanism** routes),
-sell them to an **Arms Dealer** NPC, climb five business ranks, and spend your money at a
-**Shopkeeper** NPC on machines, materials, attachments and supplies.
+Every gun, round and attachment comes out of **your own factory**: **Create** production lines, faster **Mekanism**,
+**Immersive Engineering** and **Tinkers' Construct** routes, and four Tycoon machines. Sell to an **Arms Dealer** NPC,
+climb five business ranks, and spend your money at a **Shopkeeper** NPC on machines, materials, blueprints,
+gun enchantments and supplies.
 
 ## Requirements
 
 | Mod | Version | Needed? |
 |---|---|---|
 | Minecraft Forge | 1.20.1, 47.x | Required |
-| Timeless and Classics Zero | 1.1.4 or newer (1.2.0+ for every gun and the legendaries) | Required |
+| Timeless and Classics Zero | 1.1.4 or newer | Required. Every gun your version has is craftable; legendary and Tycoon Arms guns work on all of them |
 | Create | 0.5.1 or 6.x for 1.20.1 | Required |
-| Mekanism (+ Generators) | 10.4.x | Optional. Unlocks the efficient routes and is used for elite parts |
+| Mekanism (+ Generators) | 10.4.x | Optional. Cheaper materials, nitro propellant, elite parts |
+| Immersive Engineering | 10.x for 1.20.1 | Optional. Metal Press, Arc Furnace, Crusher and Blast Furnace routes |
+| Tinkers' Construct (+ Mantle) | 3.x for 1.20.1 | Optional. Melting and casting routes |
 | JEI | any | Recommended, so you can look up every recipe in game |
 
 ## Install
 
-1. Build or download `tacztycoon-1.0.0.jar` (see *Building* below).
-2. Put it in your `mods` folder next to TaCZ and Create (and Mekanism if you want it).
+1. Download `tacztycoon-3.0.0.jar` (see *Download* below).
+2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
 ## How the game loop works
@@ -35,7 +38,7 @@ sell them to an **Arms Dealer** NPC, climb five business ranks, and spend your m
 | Standard | Create lines or Tycoon machines | Gun Steel | AKM, M16A1, MP5, SVD, Kar98k | $300–$650 |
 | Military-Grade | + precision mechanisms | Tactical Polymer | M4A1, HK-416, AK-12, P90, RPG-7 | $1,015–$1,875 |
 | Elite | Superheated mixer, Mekanism or the Foundry | Tactical Alloy | SCAR-H, M249, AWM, M107, Minigun | $3,200–$6,330 |
-| **Legendary** | Arms Fabricator + Legendary Core | Everything | Sunforge, Tempest, Thunderclap... | $18,700–$24,200 |
+| **Legendary** | Arms Fabricator or Mechanical Crafters + Legendary Core | Everything | Sunforge, Ironwall, Thunderclap... | $18,700–$24,200 |
 
 6. **Build a factory.** The four **Tycoon machines** are the cheapest way to make everything (see below). Feed finished goods into a **Shipping Crate** with hoppers, funnels or belts and get paid automatically, even while you're offline.
 
@@ -48,17 +51,18 @@ All four run on **Forge Energy**: use the *Combustion Generator* (burns any furn
 | **Arms Foundry** | Gun steel from 1 iron + coal (Create needs 2), polymer, tactical alloy (no blaze cake or obsidian), smokeless powder, brass (3 per copper + zinc), optic lenses. |
 | **Rifling Lathe** | Barrels straight from gun steel, barrel upgrades with fewer sheets, casings, bullet heads (more than the stonecutter), recoil springs. When several outputs fit, pick one in the side panel and it's remembered. |
 | **Cartridge Loader** | Casings + bullet heads + powder give **1.3x / 1.6x / 2x** the Create line yield with gunpowder / smokeless powder / nitro propellant. Also rockets and 40 mm grenades. |
-| **Arms Fabricator** | Builds any gun from a **blueprint** plus its parts, with no extra materials and fewer barrels. Also attachments (25 scopes, sights, suppressors, grips, mags, ammo mods), cheaper parts, upgrade chips, Legendary Cores and legendary guns. |
+| **Arms Fabricator** | Builds any gun from a **blueprint** plus its parts, with no extra materials and fewer barrels. Also **every TaCZ attachment** (all 128: scopes, sights, suppressors, brakes, grips, lasers, stocks, mags, ammo mods, bayonets), cheaper parts, upgrade chips, Legendary Cores, legendary and Tycoon Arms guns, and gun enchantment books. |
 | **Combustion Generator** | Burns fuel into FE and pushes it into adjacent machines. |
 
 * **Upgrades:** *Overclock Chip* (+50% speed each) and *Efficiency Chip* (−15% power each), up to 4 per slot in 2 slots.
 * **Automation:** insert from any side, pull from the output slot (hoppers, Create funnels, Mekanism transporters).
 * **Blueprints** are never used up. Buy them from the Shopkeeper, or reverse-engineer a gun you own: Fabricator + the gun + 8 paper + blue dye (you keep the gun).
+* **Picking an output:** attachments of the same family and tier share materials. Load them and click the one you want in the panel on the right; the machine remembers it.
 * **JEI** shows every machine recipe when it's installed.
 
 ### More efficient than the regular way
 
-The factory route (Fabricator plus machine-made parts) is cheaper than TaCZ's Gun Smith Table for **every one of the 70 guns**: about **67% cheaper on average** and at least 13%. Every ammo type is cheaper too, even loaded by hand. A Cartridge Loader with nitro gets the per-round cost down to about a tenth of the table's. Exact numbers for each gun and caliber are in [GUIDE.md](GUIDE.md).
+The factory route (Fabricator plus machine-made parts) is cheaper than TaCZ's old Gun Smith Table recipe for **every one of the 70 guns**: about **67% cheaper on average** and at least 13%. Every ammo type and every attachment is cheaper too. A Cartridge Loader with nitro gets the per-round cost down to about a tenth of the table's. Exact numbers for each gun, caliber and attachment are in [GUIDE.md](GUIDE.md).
 
 ### Mekanism
 
@@ -69,10 +73,51 @@ Mekanism is optional, but it adds routes and shortcuts:
 * **Precision Sawmill:** gun steel → Standard Barrel (+ spring chance). **Combiner:** receivers and stocks. **Crusher / Enrichment Chamber:** gun steel dust, optic lenses.
 * Elite receivers and trigger groups use Mekanism control circuits when Mekanism is installed.
 * Mekanism energy powers the Tycoon machines, and the Shopkeeper stocks Mekanism machines, circuits, alloys and generators.
+* No Mekanism? Nitro Propellant also comes from a Create heated mixer (3 gunpowder + blaze powder + water) or the Arms Foundry (2 gunpowder + blaze powder).
+
+### Immersive Engineering
+
+* **Metal Press**: the bullet-casing mold makes casings (brass ingot → 8 pistol, brass sheet → 5 rifle, brass block → 20 heavy, copper sheet → 6 shotgun hulls); the plate mold makes gun steel and tactical alloy sheets; the rod mold turns gun steel into Standard Barrels; the gear mold makes trigger groups; the wire mold makes recoil springs.
+* **Arc Furnace**: 2 iron + coal → 3 gun steel (with slag); 2 gun steel + diamond → 3 tactical alloy. **Crusher**: gun steel dust. **Blast Furnace**: raw iron → gun steel.
+* Duroplast sheets become Tactical Polymer, treated wood makes stocks, steel components can replace the precision mechanism in Military receivers, IE steel feeds the Arms Foundry, and coal coke gives 3 gun steel per 2 iron.
+* IE power runs the Tycoon machines. The Shopkeeper has an *Immersive* tab (molds, coke bricks, engineering blocks, components, wire).
+
+### Tinkers' Construct
+
+* Pour molten gold over a part to make a **cast** (pistol, rifle, heavy and shotgun casing casts, and a barrel cast). Then cast casings from molten brass, Standard Barrels from molten steel and Scrap Barrels from molten iron.
+* Melt gun steel, scrap parts, springs and casings back down in the smeltery or melter.
+* The Shopkeeper has a *Tinkers* tab with smeltery parts and the casts.
+
+## Gun Smith Table recipes are gone
+
+In Tycoon mode every TaCZ **Gun Smith Table recipe is removed**: guns, ammo and attachments are only made with this mod's recipes (crafting, Create, Mekanism, Immersive Engineering, Tinkers' Construct and the Tycoon machines). Every gun, every caliber and every attachment your TaCZ version has can be made, and the server checks this when it starts (`TaCZ Tycoon coverage: ... everything is craftable` in the log).
+
+Gun packs you add yourself are covered too: their table recipes are turned into Arms Fabricator recipes with the same materials. Anything that can't be converted (more than 6 materials) stays on the table, and then the table stays usable. Recipes for guns your TaCZ version doesn't have are switched off, and their blueprints are hidden from the shop and the creative tab.
+
+Turn this off with `removeGunSmithTableRecipes = false` (and `lockGunSmithTables = false`) in `config/tacztycoon-common.toml` if you want both.
+
+## Tycoon Arms
+
+Twelve **original** factory-line guns, each a tuned and recoloured take on a TaCZ gun. They work on every TaCZ version from 1.1.4. Build them in the Arms Fabricator with their blueprint, the tier's parts and a signature item, or on Mechanical Crafters (a crafting table for Scrap ones). Blueprints are in the Shopkeeper's *Blueprints* tab.
+
+| Gun | Tier | Built on | Signature | Perks |
+|---|---|---|---|---|
+| **Rustbucket** | Scrap | DB-2 Durin | 4x iron nugget | x1.25 damage, x1.15 spread |
+| **Hornet** | Scrap | UZI | 2x honeycomb | x1.05 damage, x1.25 fire rate, 40-round mag |
+| **Marshal** | Standard | M1911 | 4x gold nugget | x1.3 damage, 10-round mag, x2.2 headshots |
+| **Bulldog** | Standard | UMP45 SMG | 2x leather | x1.35 damage, x0.9 fire rate, x0.85 recoil |
+| **Homesteader** | Standard | Sks Tactical Rifle | 1x hay block | x1.25 damage, x1.2 velocity |
+| **Vanguard** | Military-Grade | M16A4 Service Rifle | 1x shield | x1.2 damage, x0.7 recoil, x0.8 spread |
+| **Viper** | Military-Grade | QBZ-95 "Longbow" | 2x spider eye | x1.15 damage, x1.1 fire rate |
+| **Longbow** | Military-Grade | M700 Sniper Rifle | 1x bow | x1.3 damage, pierce 2, x1.4 velocity |
+| **Thumper** | Military-Grade | M320 Grenade Launcher | 2x tnt | bigger blast |
+| **Warden** | Military-Grade | RPK | 4x chain | x1.15 damage, 75-round mag, x0.85 recoil |
+| **Reaper** | Elite | MK14 EBR | 2x phantom membrane | x1.35 damage, pierce 2, 40% armour pierce |
+| **Goliath** | Elite | M107 Sniper Rifle | 1x anvil | x1.3 damage, pierce 4, 50% armour pierce |
 
 ## Legendary guns
 
-Eight **original** legendary weapons, each built on a TaCZ gun with its own recoloured skin, lore and much stronger stats. They need TaCZ 1.2.0+.
+Eight **original** legendary weapons, each built on a TaCZ gun with its own recoloured skin, lore and much stronger stats. They work on every TaCZ version from 1.1.4.
 
 | Legendary | Based on | Perks |
 |---|---|---|
@@ -85,7 +130,32 @@ Eight **original** legendary weapons, each built on a TaCZ gun with its own reco
 | **Starfall** | SCAR-H (.308) | 2x damage, 2.5x bullet speed, no bullet drop, pierce 5 |
 | **Worldbreaker** | RPG-7 | 2.2x blast damage, 1.7x blast radius |
 
-To build one: a **Legendary Core** (Fabricator: 4 tactical alloy, a diamond block, a netherite ingot or 4 Mekanism atomic alloy, and 2 precision mechanisms), the **Legendary Blueprint** (Shopkeeper at rank 4, or Fabricator: core + 8 paper + the signature item), the base gun, and its signature item.
+Two ways to build one:
+
+* **Arms Fabricator:** the **Legendary Blueprint** (Shopkeeper at rank 4, or Fabricator: core + 8 paper + the signature item), the base gun, a **Legendary Core**, and the signature item.
+* **Create Mechanical Crafters** (no blueprint): the base gun, a Legendary Core, a precision mechanism, 8 tactical alloy sheets and 4 signature items.
+
+The **Legendary Core** comes from the Fabricator (4 tactical alloy, a diamond block, a netherite ingot or 4 Mekanism atomic alloy, and 2 precision mechanisms) or from Mechanical Crafters (the netherite version).
+
+## Gun enchantments
+
+Eleven enchantments for TaCZ guns. Put the book on a gun with an **anvil**; combine two books of the same level to level up. Books come from the enchanting table, librarian villagers, the Shopkeeper's *Enchants* tab, or the Arms Fabricator (a book plus theme items).
+
+| Enchantment | Max | Effect |
+|---|---|---|
+| **Firepower** | 5 | +8% bullet damage per level. |
+| **Executioner** | 3 | +15% damage per level against targets below 35% health. |
+| **Long Shot** | 3 | Up to +15% damage per level the further the target (full bonus at 48+ blocks). |
+| **Point Blank** | 3 | +12% damage per level within 8 blocks. |
+| **Incendiary** | 2 | Sets targets on fire for 3 seconds per level. |
+| **Frostbite** | 2 | Slows targets. |
+| **Toxic** | 2 | Poisons targets. |
+| **Lifesteal** | 3 | Heals you for 3% of the damage dealt per level. |
+| **Scavenger** | 3 | Kills have a 25% chance per level to drop rounds of the gun's own ammo. |
+| **Bounty Hunter** | 3 | Hostile kills pay cash ($2 per level, bosses x20). |
+| **Thunderstrike** | 2 | Treasure. Each hit has a 6% chance per level to call down lightning. |
+
+Incendiary, Frostbite and Toxic exclude each other, and so do Long Shot and Point Blank.
 
 ## Ranks
 
@@ -107,10 +177,6 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 * Rename them with a name tag, or rename the contract in an anvil before placing it.
 * Spawn eggs are in the creative tab for admins.
 
-## Gun Smith Table lock
-
-By default the TaCZ Gun Smith Table (and workbenches A/B/C) are **locked** in survival, so guns and ammo have to come from your factory. Attachments are sold by the Shopkeeper instead. Turn this off in `config/tacztycoon-common.toml` (`lockGunSmithTables = false`) if you want both.
-
 ## Commands
 
 | Command | What it does |
@@ -125,7 +191,8 @@ By default the TaCZ Gun Smith Table (and workbenches A/B/C) are **locked** in su
 
 `config/tacztycoon-common.toml` (server side):
 `startingBalance`, `sellMultiplier`, `rankBonusPerRank`, `shippingCrateRate`, `rankThresholdMultiplier`,
-`lockGunSmithTables`, `creativeBypassLock`, `lockedBlocks`, `onlyOwnerCanPackUp`.
+`removeGunSmithTableRecipes`, `convertOtherTableRecipes`, `lockGunSmithTables`, `creativeBypassLock`, `lockedBlocks`,
+`bountyPerKill`, `onlyOwnerCanPackUp`.
 
 `config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`.
 
@@ -153,8 +220,8 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-2.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
-Every push to `main` rebuilds it. GitHub Actions compiles the jar, boots a real Forge 1.20.1 server with TaCZ, Create and Mekanism to check that it loads without errors, and only then publishes it.
+Grab `tacztycoon-3.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments and enchanted books. Only then is the jar published.
 
 ## Building from source
 
@@ -172,11 +239,11 @@ All recipes, prices, shop stock, item textures and `GUIDE.md` are generated by `
 
 ## Notes
 
-* Recipes cover all **70** guns in TaCZ's default pack (1.2.0) and all their calibers. Guns and ammo added in newer TaCZ versions are switched on automatically, depending on which TaCZ you have installed, so older versions never get broken items. Guns from other gun packs sell at a $50 fallback unless a datapack gives them a price.
-* After a server starts, the log has a line *"TaCZ Tycoon content check: … all TaCZ ids present"*. If anything is missing, the line lists it.
+* Recipes cover all **70** guns, **25** calibers and **128** attachments in TaCZ's default pack (1.2.0), plus the 8 legendary and 12 Tycoon Arms guns. On older TaCZ versions, recipes for content that version doesn't have are switched off automatically. Guns from other gun packs sell at a $50 fallback unless a datapack gives them a price.
+* After a server starts, the log has two lines: *"TaCZ Tycoon recipes: removed … Gun Smith Table recipes …"* and *"TaCZ Tycoon coverage: guns …, ammo …, attachments … craftable"*. If anything can't be made, the second line lists it.
 * Money is stored per player in the world save (`data/tacztycoon_bank.dat`) and works for offline players.
 
 ## License & credits
 
 TaCZ Tycoon is licensed under **GPL-3.0-or-later** (see `LICENSE`).
-The legendary guns reuse models, animations and sounds from **Timeless and Classics Zero** by reference. Their stats and recoloured textures are derived from TaCZ's GPL-3.0 default gun pack (source files are in `tools/data/tacz_base/`).
+The legendary and Tycoon Arms guns reuse models, animations and sounds from **Timeless and Classics Zero** by reference. Their stats and recoloured textures are derived from TaCZ's GPL-3.0 default gun pack (source files are in `tools/data/tacz_base/`).

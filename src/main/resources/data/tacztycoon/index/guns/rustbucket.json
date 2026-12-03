@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.rustbucket.name",
+  "display": "tacztycoon:rustbucket_display",
+  "data": "tacztycoon:rustbucket_data",
+  "tooltip": "tacztycoon.gun.rustbucket.desc",
+  "type": "shotgun",
+  "sort": 800
+}

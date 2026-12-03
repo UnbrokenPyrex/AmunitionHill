@@ -1,5 +1,4 @@
 {
-  "allow_ammo_unload": true,
   "ammo": "tacz:50bmg",
   "ammo_amount": 5,
   "extended_mag_ammo_amount": [
@@ -7,15 +6,8 @@
     8,
     10
   ],
-  "can_slide": false,
   "bolt": "manual_action",
   "rpm": 151,
-  "recoil_push": {
-    "ground_strength": 0.05,
-    "air_strength": 0.25,
-    "sneak_strength": 0.025,
-    "crawl_strength": 0.0
-  },
   "bullet": {
     "life": 1.1,
     "bullet_amount": 1,
@@ -67,7 +59,7 @@
   },
   "draw_time": 1.03,
   "put_away_time": 0.87,
-  "aim_time": 0.37,
+  "aim_time": 0.23,
   "sprint_time": 0.2,
   "bolt_action_time": 1.43,
   "weight": 10.7,
@@ -185,10 +177,10 @@
     ]
   },
   "inaccuracy": {
-    "stand": 5,
-    "move": 5.5,
-    "sneak": 3.5,
-    "lie": 2.5,
+    "stand": 9,
+    "move": 12.5,
+    "sneak": 7.5,
+    "lie": 6,
     "aim": 0.05
   },
   "melee": {

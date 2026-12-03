@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.vanguard.name",
+  "display": "tacztycoon:vanguard_display",
+  "data": "tacztycoon:vanguard_data",
+  "tooltip": "tacztycoon.gun.vanguard.desc",
+  "type": "rifle",
+  "sort": 805
+}

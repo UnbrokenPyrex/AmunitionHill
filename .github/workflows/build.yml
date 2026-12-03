@@ -19,6 +19,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
+      - name: Check every gun, ammo and attachment has a recipe (offline)
+        run: python3 tools/check_coverage.py
       - name: Build
         run: gradle build --no-daemon --stacktrace
       - name: Show jar contents
@@ -31,12 +33,17 @@ jobs:
           name: tacztycoon-jar
           path: build/libs/*.jar
 
-  # Boots a real Forge 1.20.1 server with TaCZ + Create + Mekanism and the freshly built jar,
-  # then fails if the mod (or any of its recipes, prices or shop files) logged an error.
+  # Boots a real Forge 1.20.1 server with TaCZ + Create + Mekanism + Immersive Engineering + Tinkers' Construct
+  # and the freshly built jar, on the newest and the oldest supported TaCZ, then fails if the mod (or any of its
+  # recipes, prices or shop files) logged an error, if anything TaCZ has cannot be crafted, or a machine test fails.
   server-test:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        tacz: [latest, oldest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -56,7 +63,9 @@ jobs:
           echo "eula=true" > eula.txt
           printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\n' > server.properties
           cp ../jar/*.jar mods/
-      - name: Download TaCZ, Create and Mekanism from Modrinth
+      - name: Download TaCZ, Create, Mekanism, IE and Tinkers
+        env:
+          TACZ_VERSION: ${{ matrix.tacz }}
         run: python3 .github/scripts/fetch_mods.py server/mods
       - name: Run server
         run: |
@@ -68,7 +77,7 @@ jobs:
               sleep 5
             done
             cat ../.github/scripts/machine_test.txt
-            sleep 25
+            sleep 30
             cat ../.github/scripts/machine_check.txt
             sleep 3
             echo "tycoon top"; sleep 3
@@ -82,7 +91,7 @@ jobs:
           echo "===== tycoon lines ====="
           grep -iE "tacztycoon|tycoon" logs/latest.log | head -n 80 || true
           echo "===== loaded mods ====="
-          grep -E "Found mod file|mod file" logs/latest.log | grep -iE "tacz|create|mekanism" | head -n 20 || true
+          ls mods
           echo "===== problems mentioning this mod ====="
           if grep -iE "ERROR|Exception|Parsing error|Couldn't parse|Failed to" logs/latest.log | grep -iE "tacztycoon|tycoon"; then
             echo "::error::tacztycoon logged errors"; exit 1
@@ -92,6 +101,10 @@ jobs:
           grep -q "Loaded [1-9][0-9]* tycoon shop offers" logs/latest.log || { echo "::error::shop not loaded"; exit 1; }
           grep "TaCZ Tycoon content check" logs/latest.log || true
           grep -q "all TaCZ ids present" logs/latest.log || { echo "::error::some recipe or shop output points at a missing TaCZ gun/ammo/attachment"; exit 1; }
+          grep "TaCZ Tycoon recipes:" logs/latest.log || true
+          grep -q "removed [1-9][0-9]* Gun Smith Table recipes" logs/latest.log || { echo "::error::Gun Smith Table recipes were not removed"; exit 1; }
+          grep "TaCZ Tycoon coverage" logs/latest.log || true
+          grep -q "everything is craftable" logs/latest.log || { echo "::error::some TaCZ gun, ammo or attachment has no recipe"; exit 1; }
           echo "===== machine test ====="
           grep "has the following block data" logs/latest.log | cut -c1-400 || true
           check() { grep "has the following block data" logs/latest.log | grep -q "$1" || { echo "::error::machine test failed: $2"; exit 1; }; }
@@ -100,11 +113,15 @@ jobs:
           check 'GunId: "tacz:ak47"' "Arms Fabricator did not build the AKM"
           check 'tacztycoon:standard_barrel' "Rifling Lathe (powered by the Combustion Generator, recipe picked) did not make a barrel"
           check 'GunId: "tacztycoon:sunforge"' "Arms Fabricator did not build the Sunforge legendary"
+          check 'GunId: "tacztycoon:ironwall"' "Arms Fabricator did not build the Ironwall legendary"
+          check 'GunId: "tacztycoon:marshal"' "Arms Fabricator did not build the Marshal (Tycoon Arms)"
+          check 'tacztycoon:firepower' "Arms Fabricator did not make a Firepower book"
+          check 'AttachmentId: "tacz:sight_rmr_dot"' "Arms Fabricator did not make the picked red dot sight"
           echo "Server started cleanly with TaCZ Tycoon and all machine tests passed."
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: server-logs
+          name: server-logs-${{ matrix.tacz }}
           path: |
             server/logs/
             server/console.log
@@ -127,7 +144,7 @@ jobs:
           gh release delete latest -y --cleanup-tag || true
           gh release create latest jar/*.jar \
             --title "TaCZ Tycoon Edition (latest build)" \
-            --notes "Built from ${GITHUB_SHA::7}. Drop the jar into your mods folder next to Timeless and Classics Zero and Create (Mekanism optional). Minecraft 1.20.1 Forge."
+            --notes "Built from ${GITHUB_SHA::7}. Drop the jar into your mods folder next to Timeless and Classics Zero (1.1.4 or newer) and Create. Mekanism, Immersive Engineering and Tinkers' Construct are optional. Minecraft 1.20.1 Forge."
       - name: Copy jar to the builds branch
         run: |
           git config user.name "github-actions[bot]"

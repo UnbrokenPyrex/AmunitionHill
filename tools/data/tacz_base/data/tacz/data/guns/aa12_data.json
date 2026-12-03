@@ -1,5 +1,4 @@
 {
-  "allow_ammo_unload": true,
   "ammo": "tacz:12g",
   "rpm": 350,
   "bullet": {
@@ -62,8 +61,7 @@
   "allow_attachment_types": [
     "scope",
     "extended_mag",
-    "grip",
-    "muzzle"
+    "grip"
   ],
   "recoil": {
     "pitch": [

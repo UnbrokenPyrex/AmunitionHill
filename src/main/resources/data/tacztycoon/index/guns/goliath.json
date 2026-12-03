@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.goliath.name",
+  "display": "tacztycoon:goliath_display",
+  "data": "tacztycoon:goliath_data",
+  "tooltip": "tacztycoon.gun.goliath.desc",
+  "type": "sniper",
+  "sort": 811
+}

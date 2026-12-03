@@ -55,6 +55,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     public static final int STATUS_BLOCKED = 4;
 
     private static final Map<RecipeManager, Map<MachineType, Set<Item>>> VALID_INPUTS = new WeakHashMap<>();
+    private static final Map<RecipeManager, Map<MachineType, List<MachineRecipe>>> RECIPES = new WeakHashMap<>();
 
     private final MachineType type;
     private final ItemStackHandler items;
@@ -197,15 +198,33 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
 
     // ------------------------------------------------------------------ recipes
 
-    public static List<MachineRecipe> recipesFor(RecipeManager manager, MachineType type) {
-        List<MachineRecipe> list = new ArrayList<>();
-        for (MachineRecipe r : manager.getAllRecipesFor(ModRecipes.MACHINE_TYPE.get())) {
-            if (r.machine() == type) {
-                list.add(r);
-            }
+    /** Recipes changed (data reload, pruning, or a new list from the server): forget cached lookups. */
+    public static void clearCaches() {
+        synchronized (VALID_INPUTS) {
+            VALID_INPUTS.clear();
         }
-        list.sort((a, b) -> a.getId().toString().compareTo(b.getId().toString()));
-        return list;
+        synchronized (RECIPES) {
+            RECIPES.clear();
+        }
+    }
+
+    public static List<MachineRecipe> recipesFor(RecipeManager manager, MachineType type) {
+        Map<MachineType, List<MachineRecipe>> byType;
+        synchronized (RECIPES) {
+            byType = RECIPES.computeIfAbsent(manager, m -> new java.util.EnumMap<>(MachineType.class));
+        }
+        synchronized (byType) {
+            return byType.computeIfAbsent(type, t -> {
+                List<MachineRecipe> list = new ArrayList<>();
+                for (MachineRecipe r : manager.getAllRecipesFor(ModRecipes.MACHINE_TYPE.get())) {
+                    if (r.machine() == t) {
+                        list.add(r);
+                    }
+                }
+                list.sort((a, b) -> a.getId().toString().compareTo(b.getId().toString()));
+                return List.copyOf(list);
+            });
+        }
     }
 
     public static List<MachineRecipe> candidates(RecipeManager manager, MachineType type, List<ItemStack> stacks) {

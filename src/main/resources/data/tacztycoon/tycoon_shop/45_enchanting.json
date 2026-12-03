@@ -1,0 +1,88 @@
+{
+  "category": "enchanting",
+  "offers": [
+    {
+      "item": "minecraft:book",
+      "count": 8,
+      "price": 16
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:firepower\",lvl:1s}]}",
+      "price": 400,
+      "rank": 1
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:executioner\",lvl:1s}]}",
+      "price": 900,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:long_shot\",lvl:1s}]}",
+      "price": 900,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:point_blank\",lvl:1s}]}",
+      "price": 900,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:incendiary\",lvl:1s}]}",
+      "price": 1500,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:frostbite\",lvl:1s}]}",
+      "price": 1500,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:toxic\",lvl:1s}]}",
+      "price": 1500,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:lifesteal\",lvl:1s}]}",
+      "price": 2500,
+      "rank": 3
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:scavenger\",lvl:1s}]}",
+      "price": 1200,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:bounty_hunter\",lvl:1s}]}",
+      "price": 3000,
+      "rank": 3
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:thunderstrike\",lvl:1s}]}",
+      "price": 12000,
+      "rank": 4
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:firepower\",lvl:5s}]}",
+      "price": 12000,
+      "rank": 4
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:lifesteal\",lvl:3s}]}",
+      "price": 9000,
+      "rank": 4
+    }
+  ]
+}

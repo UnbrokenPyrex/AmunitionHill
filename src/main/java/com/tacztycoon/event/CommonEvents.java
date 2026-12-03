@@ -2,6 +2,7 @@ package com.tacztycoon.event;
 
 import com.tacztycoon.TaczTycoon;
 import com.tacztycoon.command.TycoonCommand;
+import com.tacztycoon.compat.RecipePruner;
 import com.tacztycoon.compat.TaczCompat;
 import com.tacztycoon.config.TycoonConfig;
 import com.tacztycoon.economy.EconomyService;
@@ -66,7 +67,7 @@ public final class CommonEvents {
 
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
-        TaczCompat.checkContent(event.getServer());
+        TaczCompat.logStatus(event.getServer());
     }
 
     @SubscribeEvent
@@ -77,8 +78,8 @@ public final class CommonEvents {
     /** Tycoon mode: TaCZ gun smith tables are closed so guns and ammo come from the factory. */
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (!TycoonConfig.COMMON.lockGunSmithTables.get()) {
-            return;
+        if (!TycoonConfig.COMMON.lockGunSmithTables.get() || RecipePruner.hasLeftoverTableRecipes()) {
+            return; // the table still holds recipes nothing else can make, so it stays usable
         }
         Player player = event.getEntity();
         if (player.getAbilities().instabuild && TycoonConfig.COMMON.creativeBypassLock.get()) {

@@ -12,11 +12,11 @@
       "ingredient": {
         "item": "tacztycoon:optic_lens"
       },
-      "count": 4
+      "count": 3
     },
     {
       "ingredient": {
-        "item": "tacztycoon:tactical_alloy_sheet"
+        "item": "tacztycoon:polymer_sheet"
       },
       "count": 2
     },
@@ -27,7 +27,7 @@
     },
     {
       "ingredient": {
-        "tag": "forge:gems/diamond"
+        "tag": "forge:ingots/gold"
       }
     }
   ],

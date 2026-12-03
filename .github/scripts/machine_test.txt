@@ -11,3 +11,11 @@ data merge block 6 120 0 {Items:{Size:1,Items:[{Slot:0,id:"minecraft:coal",Count
 data merge block 7 120 0 {Selected:"tacztycoon:machines/rifling_lathe/standard_barrel",Items:{Size:5,Items:[{Slot:0,id:"tacztycoon:gun_steel_ingot",Count:2b}]}}
 setblock 9 120 0 tacztycoon:arms_fabricator
 data merge block 9 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:sunforge",Tier:5}},{Slot:1,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:deagle",GunFireMode:"SEMI",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}},{Slot:2,id:"tacztycoon:legendary_core",Count:1b},{Slot:3,id:"minecraft:gold_block",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 11 120 0 tacztycoon:arms_fabricator
+data merge block 11 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:marshal",Tier:2}},{Slot:1,id:"tacztycoon:standard_receiver",Count:1b},{Slot:2,id:"tacztycoon:standard_barrel",Count:1b},{Slot:3,id:"tacztycoon:standard_trigger_group",Count:1b},{Slot:4,id:"minecraft:gold_nugget",Count:4b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 13 120 0 tacztycoon:arms_fabricator
+data merge block 13 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:ironwall",Tier:5}},{Slot:1,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:m249",GunFireMode:"AUTO",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}},{Slot:2,id:"tacztycoon:legendary_core",Count:1b},{Slot:3,id:"minecraft:netherite_scrap",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 15 120 0 tacztycoon:arms_fabricator
+data merge block 15 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"minecraft:book",Count:1b},{Slot:1,id:"minecraft:gunpowder",Count:8b},{Slot:2,id:"tacztycoon:gun_steel_sheet",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+setblock 15 121 0 tacztycoon:arms_fabricator
+data merge block 15 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:optic_lens",Count:1b},{Slot:1,id:"tacztycoon:gun_steel_sheet",Count:1b},{Slot:2,id:"minecraft:redstone",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}],Selected:"tacztycoon:machines/arms_fabricator/attachments/sight_rmr_dot"}}

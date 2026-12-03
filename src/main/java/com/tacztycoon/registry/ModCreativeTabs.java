@@ -1,7 +1,14 @@
 package com.tacztycoon.registry;
 
 import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.compat.TaczCompat;
+import com.tacztycoon.enchant.GunEnchantments;
 import com.tacztycoon.item.BlueprintItem;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraftforge.fml.ModList;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -18,12 +25,23 @@ public final class ModCreativeTabs {
             .displayItems((params, output) -> {
                 ModItems.ITEMS.getEntries().forEach(entry -> {
                     String path = entry.getId().getPath();
-                    if (!path.startsWith("incomplete_") && !path.equals("blueprint")) {
-                        output.accept(entry.get());
+                    if (path.startsWith("incomplete_") || path.equals("blueprint")) {
+                        return;
                     }
+                    if (path.endsWith("_cast") && !ModList.get().isLoaded("tconstruct")) {
+                        return; // Tinkers' Construct casts
+                    }
+                    output.accept(entry.get());
                 });
                 for (String[] gun : GeneratedItems.BLUEPRINTS) {
-                    output.accept(BlueprintItem.of(gun[0], Integer.parseInt(gun[1])));
+                    ResourceLocation id = ResourceLocation.tryParse(gun[0]);
+                    if (id != null && TaczCompat.clientGunExists(id)) {
+                        output.accept(BlueprintItem.of(gun[0], Integer.parseInt(gun[1])));
+                    }
+                }
+                for (RegistryObject<Enchantment> ench : GunEnchantments.ENCHANTMENTS.getEntries()) {
+                    Enchantment e = ench.get();
+                    output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(e, e.getMaxLevel())));
                 }
             })
             .build());

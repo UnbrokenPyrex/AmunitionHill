@@ -28,7 +28,6 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     private static final int ENERGY_H = 54;
     private static final int ARROW_X = 92;
     private static final int ARROW_Y = 34;
-    private static final int PICK_COLS = 3;
 
     private List<MachineRecipe> candidates = new ArrayList<>();
 
@@ -45,6 +44,12 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if (this.minecraft != null && this.minecraft.level != null) {
             this.candidates = MachineBlockEntity.candidates(this.minecraft.level.getRecipeManager(), this.menu.type(), this.menu.inputStacks());
         }
+    }
+
+    /** More columns when many recipes share the same inputs (for example attachments). */
+    private int pickCols() {
+        int n = this.candidates.size();
+        return n > 24 ? 8 : n > 12 ? 6 : n > 6 ? 4 : 3;
     }
 
     private boolean showPicker() {
@@ -70,10 +75,10 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
         int col = (int) ((mx - x0) / 18);
         int row = (int) ((my - y0) / 18);
-        if (col >= PICK_COLS) {
+        if (col >= pickCols()) {
             return -1;
         }
-        int idx = row * PICK_COLS + col;
+        int idx = row * pickCols() + col;
         return idx < this.candidates.size() ? idx : -1;
     }
 
@@ -118,14 +123,14 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
         // recipe picker
         if (showPicker()) {
-            int rows = (this.candidates.size() + PICK_COLS - 1) / PICK_COLS;
-            int pw = PICK_COLS * 18 + 8;
+            int rows = (this.candidates.size() + pickCols() - 1) / pickCols();
+            int pw = pickCols() * 18 + 8;
             int ph = 20 + rows * 18;
             GuiDraw.panel(g, pickerX(), pickerY(), pw, ph);
             int hovered = pickerIndexAt(mouseX, mouseY);
             for (int i = 0; i < this.candidates.size(); i++) {
-                int cx = pickerX() + 4 + (i % PICK_COLS) * 18;
-                int cy = pickerY() + 16 + (i / PICK_COLS) * 18;
+                int cx = pickerX() + 4 + (i % pickCols()) * 18;
+                int cy = pickerY() + 16 + (i / pickCols()) * 18;
                 boolean sel = this.candidates.get(i).getId().equals(this.menu.selected());
                 GuiDraw.inset(g, cx, cy, 18, 18, sel ? 0xFF4C7A52 : (i == hovered ? 0xFF9C9C9C : GuiDraw.SLOT_FACE));
                 ItemStack out = this.candidates.get(i).result();
@@ -208,8 +213,8 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {
-        if (showPicker() && mouseX >= pickerX() && mouseX < pickerX() + PICK_COLS * 18 + 8
-                && mouseY >= pickerY() && mouseY < pickerY() + 20 + ((this.candidates.size() + PICK_COLS - 1) / PICK_COLS) * 18) {
+        if (showPicker() && mouseX >= pickerX() && mouseX < pickerX() + pickCols() * 18 + 8
+                && mouseY >= pickerY() && mouseY < pickerY() + 20 + ((this.candidates.size() + pickCols() - 1) / pickCols()) * 18) {
             return false;
         }
         return super.hasClickedOutside(mouseX, mouseY, left, top, button);

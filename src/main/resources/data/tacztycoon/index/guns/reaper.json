@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.reaper.name",
+  "display": "tacztycoon:reaper_display",
+  "data": "tacztycoon:reaper_data",
+  "tooltip": "tacztycoon.gun.reaper.desc",
+  "type": "rifle",
+  "sort": 810
+}

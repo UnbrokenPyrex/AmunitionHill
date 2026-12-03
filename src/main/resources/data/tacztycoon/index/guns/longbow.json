@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.longbow.name",
+  "display": "tacztycoon:longbow_display",
+  "data": "tacztycoon:longbow_data",
+  "tooltip": "tacztycoon.gun.longbow.desc",
+  "type": "sniper",
+  "sort": 807
+}

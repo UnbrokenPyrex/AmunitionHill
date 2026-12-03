@@ -7,10 +7,6 @@
     {
       "type": "forge:mod_loaded",
       "modid": "tacz"
-    },
-    {
-      "type": "tacztycoon:tacz_version",
-      "min": "1.1.5"
     }
   ],
   "type": "create:sequenced_assembly",

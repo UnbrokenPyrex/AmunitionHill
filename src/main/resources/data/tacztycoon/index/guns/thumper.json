@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.thumper.name",
+  "display": "tacztycoon:thumper_display",
+  "data": "tacztycoon:thumper_data",
+  "tooltip": "tacztycoon.gun.thumper.desc",
+  "type": "rpg",
+  "sort": 808
+}

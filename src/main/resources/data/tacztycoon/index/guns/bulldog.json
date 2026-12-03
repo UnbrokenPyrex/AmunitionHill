@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.bulldog.name",
+  "display": "tacztycoon:bulldog_display",
+  "data": "tacztycoon:bulldog_data",
+  "tooltip": "tacztycoon.gun.bulldog.desc",
+  "type": "smg",
+  "sort": 803
+}

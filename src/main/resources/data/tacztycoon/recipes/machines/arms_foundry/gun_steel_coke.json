@@ -1,0 +1,31 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:coal_coke"
+      }
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:coal_coke"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:gun_steel_ingot",
+    "count": 3
+  },
+  "time": 140
+}

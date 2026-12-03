@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "immersiveengineering:blast_furnace",
+  "input": {
+    "item": "minecraft:raw_iron"
+  },
+  "result": {
+    "item": "tacztycoon:gun_steel_ingot"
+  },
+  "slag": {
+    "tag": "forge:slag"
+  },
+  "time": 600
+}

@@ -1,5 +1,4 @@
 {
-  "ads_preset": "tacz:renew",
   "model": "tacz:gun/deagle_geo",
   "texture": "tacztycoon:gun/uv/sunforge",
   "lod": {
@@ -10,7 +9,6 @@
   "slot": "tacztycoon:gun/slot/sunforge",
   "animation": "tacz:deagle",
   "use_default_animation": "pistol",
-  "state_machine": "tacz:deagle_state_machine",
   "player_animator_3rd": "tacz:pistol_default.player_animation",
   "transform": {
     "scale": {
@@ -31,9 +29,6 @@
       ]
     }
   },
-  "iron_zoom": 1.2,
-  "model_fov": 60,
-  "zoom_model_fov": 45,
   "shell": {
     "initial_velocity": [
       8.0,
@@ -58,12 +53,8 @@
     "living_time": 1.0
   },
   "muzzle_flash": {
-    "type": "renew",
     "texture": "tacz:flash/common_muzzle_flash",
-    "scale": 0.7,
-    "smoke_scale": 1.35,
-    "initial_speed_scale": 1.35,
-    "smoke_particle_count": 20
+    "scale": 0.7
   },
   "sounds": {
     "draw": "tacz:deagle/deagle_draw",

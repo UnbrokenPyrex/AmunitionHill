@@ -10,7 +10,7 @@
   "inputs": [
     {
       "ingredient": {
-        "item": "tacztycoon:tactical_alloy_sheet"
+        "item": "tacztycoon:gun_steel_sheet"
       },
       "count": 2
     },
@@ -18,7 +18,12 @@
       "ingredient": {
         "tag": "minecraft:wool"
       },
-      "count": 3
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:polymer_sheet"
+      }
     }
   ],
   "result": {

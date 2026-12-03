@@ -1,0 +1,21 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_foundry",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/steel"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "minecraft:coals"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:gun_steel_ingot",
+    "count": 2
+  },
+  "time": 100
+}

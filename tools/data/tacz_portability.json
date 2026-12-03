@@ -1,0 +1,222 @@
+{
+ "aa12": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "ai_awp": {
+  "drop_sounds": [
+   "tacz:ai_awp/awp_bolt",
+   "tacz:ai_awp/awp_inspect",
+   "tacz:ai_awp/awp_inspect_empty",
+   "tacz:ai_awp/awp_reload_empty",
+   "tacz:ai_awp/awp_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "ak47": {
+  "drop_sounds": [
+   "tacz:ak47/ak47_inspect",
+   "tacz:ak47/ak47_inspect_empty",
+   "tacz:ak47/ak47_reload_empty",
+   "tacz:ak47/ak47_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "aug": {
+  "drop_sounds": [
+   "tacz:aug/aug_inspect",
+   "tacz:aug/aug_inspect_empty",
+   "tacz:aug/aug_reload_empty",
+   "tacz:aug/aug_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "cz75": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "db_long": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "db_short": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "deagle": {
+  "drop_sounds": [
+   "tacz:deagle/deagle_inspect",
+   "tacz:deagle/deagle_inspect_empty",
+   "tacz:deagle/deagle_reload_empty",
+   "tacz:deagle/deagle_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "deagle_golden": {
+  "drop_sounds": [
+   "tacz:deagle/deagle_inspect",
+   "tacz:deagle/deagle_inspect_empty",
+   "tacz:deagle/deagle_reload_empty",
+   "tacz:deagle/deagle_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "glock_17": {
+  "drop_sounds": [
+   "tacz:glock_17/glock17_inspect",
+   "tacz:glock_17/glock17_inspect_empty"
+  ],
+  "missing_other": []
+ },
+ "hk416d": {
+  "drop_sounds": [
+   "tacz:hk416d/hk416d_inspect",
+   "tacz:hk416d/hk416d_inspect_empty",
+   "tacz:hk416d/hk416d_reload_empty",
+   "tacz:hk416d/hk416d_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "hk_g3": {
+  "drop_sounds": [
+   "tacz:hk_g3/hk_g3_inspect",
+   "tacz:hk_g3/hk_g3_inspect_empty",
+   "tacz:hk_g3/hk_g3_reload_empty",
+   "tacz:hk_g3/hk_g3_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "hk_mp5a5": {
+  "drop_sounds": [
+   "tacz:hk_mp5a5/hk_mp5a5_inspect",
+   "tacz:hk_mp5a5/hk_mp5a5_inspect_empty",
+   "tacz:hk_mp5a5/hk_mp5a5_reload_empty",
+   "tacz:hk_mp5a5/hk_mp5a5_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "m107": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "m16a1": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "m16a4": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "m1911": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "m249": {
+  "drop_sounds": [
+   "tacz:m249/m249_inspect",
+   "tacz:m249/m249_inspect_empty",
+   "tacz:m249/m249_reload_empty",
+   "tacz:m249/m249_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "m320": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "m4a1": {
+  "drop_sounds": [
+   "tacz:m4a1/m4a1_inspect",
+   "tacz:m4a1/m4a1_inspect_empty",
+   "tacz:m4a1/m4a1_reload_empty",
+   "tacz:m4a1/m4a1_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "m700": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "m870": {
+  "drop_sounds": [
+   "tacz:m870/m870_silence",
+   "tacz:m870/m870_silence_3p"
+  ],
+  "missing_other": []
+ },
+ "m95": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "mk14": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "p320": {
+  "drop_sounds": [
+   "tacz:p320/p320_inspect",
+   "tacz:p320/p320_inspect_empty",
+   "tacz:p320/p320_reload_empty",
+   "tacz:p320/p320_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "p90": {
+  "drop_sounds": [
+   "tacz:p90/p90_inspect",
+   "tacz:p90/p90_inspect_empty",
+   "tacz:p90/p90_reload_empty",
+   "tacz:p90/p90_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "qbz_95": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "rpg7": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "rpk": {
+  "drop_sounds": [
+   "tacz:rpk/rpk_inspect",
+   "tacz:rpk/rpk_reload_empty",
+   "tacz:rpk/rpk_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "scar_h": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "scar_l": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "sks_tactical": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "type_81": {
+  "drop_sounds": [
+   "tacz:type_81/type_81_inspect",
+   "tacz:type_81/type_81_inspect_empty",
+   "tacz:type_81/type_81_reload_empty",
+   "tacz:type_81/type_81_reload_tactical"
+  ],
+  "missing_other": []
+ },
+ "ump45": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "uzi": {
+  "drop_sounds": [],
+  "missing_other": []
+ },
+ "vector45": {
+  "drop_sounds": [],
+  "missing_other": []
+ }
+}

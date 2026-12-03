@@ -29,32 +29,27 @@
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:tec_9\",Tier:1}",
-      "price": 150,
-      "tacz_min": "1.2.0"
+      "price": 150
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:taurus943\",Tier:1}",
-      "price": 150,
-      "tacz_min": "1.1.8"
+      "price": 150
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:m1897\",Tier:1}",
-      "price": 150,
-      "tacz_min": "1.2.0"
+      "price": 150
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:springfield1873\",Tier:1}",
-      "price": 150,
-      "tacz_min": "1.1.5"
+      "price": 150
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:m1866\",Tier:1}",
-      "price": 150,
-      "tacz_min": "1.2.0"
+      "price": 150
     },
     {
       "item": "tacztycoon:blueprint",
@@ -120,71 +115,61 @@
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:b93r\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.1.5"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:m9a4\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.1.8"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:hk_mk23\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.1.8"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:rhino357\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.1.8"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:kar98\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.1.8"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:spas_12\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.1.7"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:m1014\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.1.7"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:ak74m\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.2.0"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:svd\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.2.0"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:g36k\",Tier:2}",
       "price": 600,
-      "rank": 1,
-      "tacz_min": "1.1.5"
+      "rank": 1
     },
     {
       "item": "tacztycoon:blueprint",
@@ -268,92 +253,79 @@
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:taurus500\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.1.8"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:timeless50\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.1.6"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:hk_mp7a1\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.2.0"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:ak12\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.2.0"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:mk18\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.2.0"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:urgi\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.2.0"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:qr_24\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.2.0"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:qbz_191\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.1.7"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:spr15hb\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.1.5"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:fn_fal\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.1.7"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:scar_mk20\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.2.0"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:lonetrail\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.1.8"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:pkm\",Tier:3}",
       "price": 2500,
-      "rank": 2,
-      "tacz_min": "1.2.0"
+      "rank": 2
     },
     {
       "item": "tacztycoon:blueprint",
@@ -407,99 +379,155 @@
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:minigun\",Tier:4}",
       "price": 8000,
-      "rank": 3,
-      "tacz_min": "1.1.5"
+      "rank": 3
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:fn_evolys\",Tier:4}",
       "price": 8000,
-      "rank": 3,
-      "tacz_min": "1.1.7"
+      "rank": 3
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:hcar\",Tier:4}",
       "price": 8000,
-      "rank": 3,
-      "tacz_min": "1.2.0"
+      "rank": 3
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:mcx_spear_lt\",Tier:4}",
       "price": 8000,
-      "rank": 3,
-      "tacz_min": "1.2.0"
+      "rank": 3
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:mrad\",Tier:4}",
       "price": 8000,
-      "rank": 3,
-      "tacz_min": "1.2.0"
+      "rank": 3
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacz:hm50b\",Tier:4}",
       "price": 8000,
-      "rank": 3,
-      "tacz_min": "1.2.0"
+      "rank": 3
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:sunforge\",Tier:5}",
       "price": 40000,
-      "rank": 4,
-      "tacz_min": "1.2.0"
+      "rank": 4
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:nightfall\",Tier:5}",
       "price": 40000,
-      "rank": 4,
-      "tacz_min": "1.2.0"
+      "rank": 4
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:tempest\",Tier:5}",
       "price": 40000,
-      "rank": 4,
-      "tacz_min": "1.2.0"
+      "rank": 4
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:dragonbreath\",Tier:5}",
       "price": 40000,
-      "rank": 4,
-      "tacz_min": "1.2.0"
+      "rank": 4
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:thunderclap\",Tier:5}",
       "price": 40000,
-      "rank": 4,
-      "tacz_min": "1.2.0"
+      "rank": 4
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:ironwall\",Tier:5}",
       "price": 40000,
-      "rank": 4,
-      "tacz_min": "1.2.0"
+      "rank": 4
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:starfall\",Tier:5}",
       "price": 40000,
-      "rank": 4,
-      "tacz_min": "1.2.0"
+      "rank": 4
     },
     {
       "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:worldbreaker\",Tier:5}",
       "price": 40000,
-      "rank": 4,
-      "tacz_min": "1.2.0"
+      "rank": 4
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:rustbucket\",Tier:1}",
+      "price": 300
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:hornet\",Tier:1}",
+      "price": 300
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:marshal\",Tier:2}",
+      "price": 1200,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:bulldog\",Tier:2}",
+      "price": 1200,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:homesteader\",Tier:2}",
+      "price": 1200,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:vanguard\",Tier:3}",
+      "price": 5000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:viper\",Tier:3}",
+      "price": 5000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:longbow\",Tier:3}",
+      "price": 5000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:thumper\",Tier:3}",
+      "price": 5000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:warden\",Tier:3}",
+      "price": 5000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:reaper\",Tier:4}",
+      "price": 16000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:goliath\",Tier:4}",
+      "price": 16000,
+      "rank": 3
     }
   ]
 }
