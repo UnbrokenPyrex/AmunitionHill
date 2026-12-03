@@ -337,6 +337,26 @@ Abandoned arms-trade sites generate in new chunks. Their chests hold blueprints 
 | **Frozen Outpost** (`tacztycoon:frozen_outpost`) | Snowy plains, snowy taiga, ice spikes, groves, snowy slopes | Cryo parts, Glacier and Avalanche blueprints, cryo grenades |
 | **Lost Arms Vault** (`tacztycoon:arms_vault`) | Underground, anywhere in the Overworld (follow a Vault Map from a bunker) | Elite and Legendary blueprints, Legendary Cores, elite parts, heavy tactical armour, bricks of cash |
 
+## Armed undead and horde nights
+
+The dead have found the gun racks. These zombies carry real TaCZ guns (including this mod's own) and use them: they keep their distance, strafe, fire in bursts, reload, and club you if you get close. They wear tactical armour, don't burn in daylight and don't shoot each other. Every kill pays a cash bounty, and they drop rounds for their gun, now and then the gun itself, parts and blueprints.
+
+| Enemy | Carries | Spawns | Bounty |
+|---|---|---|---|
+| **Gunner Zombie** | Pistols, SMGs and shotguns (Scrap and Standard) | Overworld at night | $15 |
+| **Zombie Soldier** | Assault rifles in tactical armour; better aim | Overworld at night from day 3 | $25 |
+| **Juggernaut** | LMGs and auto shotguns, heavy armour, 90 health, shrugs off knockback | Overworld at night from day 8 | $60 |
+| **Blaze Trooper** | Blaze Elemental Arms; fireproof, sets you alight | The Nether | $35 |
+| **Frost Raider** | Glacier, Avalanche and marksman rifles; chills and slows you | Snowy biomes from day 3 | $35 |
+| **Warlord** | Minigun or a Legendary; 320 health, boss bar, calls reinforcements | Last wave of a horde | $500 |
+
+**Horde nights.** Every 7th night (config `hordeNightInterval`), at dusk, waves of armed undead come for every player in the Overworld: 5 waves (config `hordeWaves`), each bigger and tougher than the last, with Juggernauts from wave 3, elemental troopers from wave 4 and a **Warlord** boss in the last wave. A boss bar counts what is left. Each wave cleared pays $100 x the wave number to everyone in the fight, and seeing the whole horde through gives each player a roll on the horde reward table (blueprints up to Legendary, ammo, grenades, cash, sometimes a War Horn). You can't sleep through a horde night. If everyone dies or runs more than 160 blocks away for 30 seconds, the horde wins and the rest of it crumbles to dust.
+
+**War Horn** ($600 at the Shopkeeper, rank 1, or from horde rewards): blow it to start a horde on yourself (and anyone within 48 blocks) whenever you like.
+
+Admins: `/tycoon wave start [player] [waves]`, `/tycoon wave stop`, `/tycoon wave status`. Enemy bullet damage is scaled by `gunDamage` (0.4 by default; TaCZ guns are tuned for players); natural spawns can be turned off with `naturalSpawns`.
+
+
 ## Gun enchantments
 
 Gun enchantments go on TaCZ guns with an **anvil** and an enchanted book. Books come from the enchanting table, librarian villagers, the Shopkeeper (Enchants tab), or the Arms Fabricator (a book plus the theme items, below). Combine two books of the same level in an anvil to level them up.

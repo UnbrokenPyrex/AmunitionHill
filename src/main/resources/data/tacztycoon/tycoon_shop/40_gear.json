@@ -218,6 +218,11 @@
       "price": 250
     },
     {
+      "item": "tacztycoon:war_horn",
+      "price": 600,
+      "rank": 1
+    },
+    {
       "item": "tacztycoon:tactical_helmet",
       "price": 150,
       "rank": 1

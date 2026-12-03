@@ -547,8 +547,9 @@ def build_breakshotgun(m, L, spec):
     m.box(-0.9, by - 1.15, zm + 3.0, 0.9, by - 0.4, hinge_z - 0.2, spec.get('hg_mat', 'wood'), bone=front)
     m.box(-0.04, by + 0.55, zm + 0.3, 0.04, L.sy - 0.05, zm + 0.5, 'brass', bone=front)
     # receiver and grip-stock
-    m.box(-0.95, by - 1.3, hinge_z, 0.95, by + 0.7, hinge_z + 3.4, f"{spec.get('rec_mat', 'metal')}:screws:text", bone=rear)
-    m.box(-0.2, by + 0.55, hinge_z + 2.6, 0.2, min(by + 0.85, L.sy - 0.45), hinge_z + 3.2, 'dark', bone=L.find('lever') or rear)
+    # receiver top sits under the rib so the barrels and bead show when aiming
+    m.box(-0.95, by - 1.3, hinge_z, 0.95, by + 0.45, hinge_z + 3.4, f"{spec.get('rec_mat', 'metal')}:screws:text", bone=rear)
+    m.box(-0.2, by + 0.4, hinge_z + 2.6, 0.2, min(by + 0.6, L.sy - 0.45), hinge_z + 3.2, 'dark', bone=L.find('lever') or rear)
     gz = hinge_z + 4.6
     piv = [0, by - 0.4, gz]
     m.box(-0.62, by - 4.2, gz - 0.8, 0.62, by - 0.2, gz + 0.9, spec.get('furniture', 'wood'), bone=rear, rot=[28, 0, 0], pivot=piv)
@@ -606,7 +607,7 @@ def build_rocket(m, L, spec):
     trigger_guard(m, L, zm + 10.5, zm + 12.0, by - r, 1.0)
     # optic box on the side, iron sight
     m.box(0.9, by + 0.3, zm + 9.0, 1.6, by + 1.4, zm + 11.0, 'dark')
-    iron_sights(m, L, zm + 4.2, L.eye[2] - 3.2, 'hood', base_front=by + r * 0.55, base_rear=by + r * 0.55)
+    iron_sights(m, L, zm + 4.2, L.eye[2] - 6.5, 'hood', base_front=by + r * 0.55, base_rear=by + r * 0.55)
     ctx = dict(by=by, zr0=zm + 6.0, zr1=zm + 13.0, zh0=zm + 3.0, top=by + r, bot=by - r)
     extras(m, L, spec, ctx)
     return ctx

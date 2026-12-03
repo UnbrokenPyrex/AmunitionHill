@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#forge:is_snowy",
+  "spawners": [
+    {
+      "type": "tacztycoon:frost_raider",
+      "weight": 18,
+      "minCount": 1,
+      "maxCount": 3
+    }
+  ]
+}

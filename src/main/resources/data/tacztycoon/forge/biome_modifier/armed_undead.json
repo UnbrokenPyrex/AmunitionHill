@@ -1,0 +1,33 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": {
+    "type": "forge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      {
+        "type": "forge:not",
+        "value": "#forge:is_mushroom"
+      }
+    ]
+  },
+  "spawners": [
+    {
+      "type": "tacztycoon:gunner_zombie",
+      "weight": 28,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "tacztycoon:soldier_zombie",
+      "weight": 12,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "tacztycoon:juggernaut",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

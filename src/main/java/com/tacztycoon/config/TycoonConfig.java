@@ -39,6 +39,15 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue creativeBypassLock;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> lockedBlocks;
         public final ForgeConfigSpec.BooleanValue onlyOwnerCanPackUp;
+        public final ForgeConfigSpec.BooleanValue enemyNaturalSpawns;
+        public final ForgeConfigSpec.DoubleValue enemyGunDamage;
+        public final ForgeConfigSpec.DoubleValue enemyGunDropChance;
+        public final ForgeConfigSpec.DoubleValue enemyBountyMultiplier;
+        public final ForgeConfigSpec.IntValue hordeNightInterval;
+        public final ForgeConfigSpec.IntValue hordeWaves;
+        public final ForgeConfigSpec.DoubleValue waveSizeMultiplier;
+        public final ForgeConfigSpec.DoubleValue waveRewardCash;
+        public final ForgeConfigSpec.BooleanValue logEnemyShots;
 
         Common(ForgeConfigSpec.Builder b) {
             b.comment("Money, ranks and payouts").push("economy");
@@ -90,6 +99,28 @@ public final class TycoonConfig {
             b.push("npc");
             onlyOwnerCanPackUp = b.comment("Only the player who hired an NPC (or a creative player) can pack it back into a contract.")
                     .define("onlyOwnerCanPackUp", true);
+            b.pop();
+
+            b.comment("Armed undead and zombie waves").push("enemies");
+            enemyNaturalSpawns = b.comment("Gunner zombies, soldiers, juggernauts, blaze troopers and frost raiders spawn at night like other monsters.",
+                            "Off: they only come in waves (horde nights, War Horns, /tycoon wave).")
+                    .define("naturalSpawns", true);
+            enemyGunDamage = b.comment("Damage multiplier for bullets fired by enemies (TaCZ guns are tuned for players: 1.0 is brutal).")
+                    .defineInRange("gunDamage", 0.4D, 0.0D, 10.0D);
+            enemyGunDropChance = b.comment("Chance an enemy drops its gun when killed by a player (the Warlord: 8x).")
+                    .defineInRange("gunDropChance", 0.05D, 0.0D, 1.0D);
+            enemyBountyMultiplier = b.comment("Multiplier for the cash bounty paid for each armed undead you kill (0 = none).")
+                    .defineInRange("bountyMultiplier", 1.0D, 0.0D, 1000.0D);
+            hordeNightInterval = b.comment("Every Nth night is a horde night: waves come for every player in the Overworld at dusk. 0 = never.")
+                    .defineInRange("hordeNightInterval", 7, 0, 1000);
+            hordeWaves = b.comment("Waves in a horde night or War Horn horde; the last one brings a Warlord (3 waves or more).")
+                    .defineInRange("hordeWaves", 5, 1, 20);
+            waveSizeMultiplier = b.comment("Multiplier for the number of enemies in each wave.")
+                    .defineInRange("waveSizeMultiplier", 1.0D, 0.1D, 10.0D);
+            waveRewardCash = b.comment("Dollars per player for clearing a wave, times the wave number (wave 3 pays 3x).")
+                    .defineInRange("waveRewardCash", 100.0D, 0.0D, 1.0E6D);
+            logEnemyShots = b.comment("Log the first shot of each armed enemy (for testing).")
+                    .define("logEnemyShots", false);
             b.pop();
         }
     }

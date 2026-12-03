@@ -5,9 +5,17 @@ import com.tacztycoon.entity.ArmsDealerEntity;
 import com.tacztycoon.entity.GrenadeEntity;
 import com.tacztycoon.entity.ShopkeeperEntity;
 import com.tacztycoon.entity.TycoonNpc;
+import com.tacztycoon.entity.enemy.EnemyKind;
+import com.tacztycoon.entity.enemy.TycoonEnemy;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+
+import java.util.EnumMap;
+import java.util.Map;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -35,11 +43,44 @@ public final class ModEntities {
                     .updateInterval(5)
                     .build(TaczTycoon.id("grenade").toString()));
 
+    /** The armed undead, one entity type per kind (tacztycoon:gunner_zombie, ...). */
+    public static final Map<EnemyKind, RegistryObject<EntityType<TycoonEnemy>>> ENEMIES = new EnumMap<>(EnemyKind.class);
+
+    static {
+        for (EnemyKind kind : EnemyKind.values()) {
+            ENEMIES.put(kind, ENTITY_TYPES.register(kind.id, () -> {
+                EntityType.Builder<TycoonEnemy> b = EntityType.Builder.<TycoonEnemy>of(
+                                (type, level) -> new TycoonEnemy(type, level, kind), MobCategory.MONSTER)
+                        .sized(0.6F * kind.scale, 1.95F * kind.scale)
+                        .clientTrackingRange(kind.isBoss() ? 16 : 10);
+                if (kind.fireImmune) {
+                    b.fireImmune();
+                }
+                return b.build(TaczTycoon.id(kind.id).toString());
+            }));
+        }
+    }
+
     private ModEntities() {
+    }
+
+    public static EntityType<TycoonEnemy> enemy(EnemyKind kind) {
+        return ENEMIES.get(kind).get();
     }
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(ARMS_DEALER.get(), TycoonNpc.createAttributes().build());
         event.put(SHOPKEEPER.get(), TycoonNpc.createAttributes().build());
+        for (EnemyKind kind : EnemyKind.values()) {
+            event.put(enemy(kind), TycoonEnemy.attributes(kind).build());
+        }
+    }
+
+    public static void registerSpawns(SpawnPlacementRegisterEvent event) {
+        for (EnemyKind kind : EnemyKind.values()) {
+            event.register(enemy(kind), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    (type, level, reason, pos, random) -> TycoonEnemy.checkSpawn(kind, type, level, reason, pos, random),
+                    SpawnPlacementRegisterEvent.Operation.REPLACE);
+        }
     }
 }

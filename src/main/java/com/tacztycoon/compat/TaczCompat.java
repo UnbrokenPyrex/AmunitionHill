@@ -130,6 +130,21 @@ public final class TaczCompat {
         return ids(allAttachments);
     }
 
+    /** TaCZ's GunData for a gun id (via reflection), or null. */
+    @Nullable
+    public static Object gunData(ResourceLocation gunId) {
+        resolve();
+        Optional<?> idx = lookup(gunIndex, gunId);
+        if (idx.isEmpty()) {
+            return null;
+        }
+        try {
+            return idx.get().getClass().getMethod("getGunData").invoke(idx.get());
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return null;
+        }
+    }
+
     /** The ammo id a gun fires, or null if unknown. */
     @Nullable
     public static ResourceLocation ammoOf(ResourceLocation gunId) {

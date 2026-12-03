@@ -118,6 +118,14 @@ Find one with `/locate structure tacztycoon:gun_shop` (and so on).
 
 ![Every structure, placed side by side by the CI test](https://raw.githubusercontent.com/UnbrokenPyrex/AmunitionHill/screens/21_structure_300.png)
 
+## Armed undead and horde nights
+
+The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers** and **Frost Raiders** carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
+
+**Horde nights:** every 7th night, at dusk, five waves come for every player in the Overworld, each bigger than the last, ending with a **Warlord** boss (320 health, a minigun or a Legendary, and reinforcements). Clearing waves pays everyone in the fight, and surviving the whole horde rolls the reward table (blueprints up to Legendary, ammo, grenades, cash). Want one now? Blow a **War Horn** ($600 at the Shopkeeper).
+
+Enemy bullets do 40% of player damage by default (`gunDamage`); natural spawns, horde frequency, wave count and size are all in the config. Full table in [GUIDE.md](GUIDE.md#armed-undead-and-horde-nights).
+
 ## Tycoon machines
 
 Every machine is a proper 3D model in TaCZ's pixel style, and their parts move while they work: the **Rifling Lathe**'s chuck spins the barrel blank, the **Arms Fabricator** (a CNC mill) slides its head and spins its cutter, the **Cartridge Loader**'s press ram stamps and its shell plate indexes round, the **Arms Foundry**'s fire and crucible glow, and the **Combustion Generator**'s flywheel turns. Screens and warning lamps light up when a machine is running.
@@ -318,13 +326,17 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 | `/tycoon top` | Lifetime-earnings leaderboard |
 | `/tycoon admin give\|take\|set\|setlifetime <player> <amount>` | Admin money tools (op) |
 | `/tycoon admin reset <player>` | Reset an account (op) |
+| `/tycoon wave start [player] [waves]` | Call a horde of armed undead on a player (op) |
+| `/tycoon wave stop` / `status` | End every horde / list them (op) |
 
 ## Config
 
 `config/tacztycoon-common.toml` (server side):
 `startingBalance`, `sellMultiplier`, `rankBonusPerRank`, `shippingCrateRate`, `rankThresholdMultiplier`,
 `removeGunSmithTableRecipes`, `convertOtherTableRecipes`, `lockGunSmithTables`, `creativeBypassLock`, `lockedBlocks`,
-`bountyPerKill`, `grenadesBreakBlocks`, `incendiaryPlacesFire`, `onlyOwnerCanPackUp`.
+`bountyPerKill`, `grenadesBreakBlocks`, `incendiaryPlacesFire`, `onlyOwnerCanPackUp`,
+`enemies.naturalSpawns`, `enemies.gunDamage`, `enemies.gunDropChance`, `enemies.bountyMultiplier`, `enemies.hordeNightInterval`,
+`enemies.hordeWaves`, `enemies.waveSizeMultiplier`, `enemies.waveRewardCash`.
 
 `config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`.
 

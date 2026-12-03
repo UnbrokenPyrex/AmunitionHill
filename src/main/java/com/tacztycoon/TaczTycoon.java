@@ -57,6 +57,7 @@ public class TaczTycoon {
         GunEnchantments.ENCHANTMENTS.register(modBus);
         CraftingHelper.register(TaczVersionCondition.Serializer.INSTANCE);
         modBus.addListener(ModEntities::registerAttributes);
+        modBus.addListener(ModEntities::registerSpawns);
         modBus.addListener(this::commonSetup);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TycoonConfig.COMMON_SPEC);

@@ -39,6 +39,9 @@ import java.util.UUID;
  * /tycoon admin give|take|set|setlifetime &lt;player&gt; &lt;amount&gt; | reset &lt;player&gt;   (op level 2)
  * /tycoon admin open &lt;player&gt; &lt;pos&gt;          use a block for a player (opens its screen; for testing)
  * /tycoon admin interact &lt;player&gt; &lt;entity&gt;   talk to an NPC for a player (opens its screen; for testing)
+ * /tycoon wave start [player] [waves]           call a horde of armed undead on a player (op)
+ * /tycoon wave stop | status                    end every horde / list them (op)
+ * /tycoon wave test &lt;pos&gt; &lt;wave&gt;               spawn one wave's enemies at a spot, no players needed (op, testing)
  */
 public final class TycoonCommand {
     private TycoonCommand() {
@@ -58,6 +61,40 @@ public final class TycoonCommand {
                                         .executes(ctx -> pay(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                                 DoubleArgumentType.getDouble(ctx, "amount"))))))
                 .then(Commands.literal("top").executes(ctx -> top(ctx.getSource())))
+                .then(Commands.literal("wave")
+                        .requires(src -> src.hasPermission(2))
+                        .then(Commands.literal("start")
+                                .executes(ctx -> waveStart(ctx.getSource(), ctx.getSource().getPlayerOrException(),
+                                        com.tacztycoon.config.TycoonConfig.COMMON.hordeWaves.get()))
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> waveStart(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                                com.tacztycoon.config.TycoonConfig.COMMON.hordeWaves.get()))
+                                        .then(Commands.argument("waves", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 20))
+                                                .executes(ctx -> waveStart(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "waves"))))))
+                        .then(Commands.literal("stop")
+                                .executes(ctx -> {
+                                    int n = com.tacztycoon.wave.WaveManager.stopAll();
+                                    ctx.getSource().sendSuccess(() -> Component.translatable("command.tacztycoon.wave_stopped", n), true);
+                                    return n;
+                                }))
+                        .then(Commands.literal("status")
+                                .executes(ctx -> {
+                                    var waves = com.tacztycoon.wave.WaveManager.active();
+                                    ctx.getSource().sendSuccess(() -> Component.translatable("command.tacztycoon.wave_status", waves.size()), false);
+                                    for (var w : waves) {
+                                        ctx.getSource().sendSuccess(() -> Component.translatable("command.tacztycoon.wave_status_line",
+                                                w.wave(), w.maxWaves(), w.remaining()), false);
+                                    }
+                                    return waves.size();
+                                }))
+                        .then(Commands.literal("shots").executes(ctx -> shots(ctx.getSource())))
+                        .then(Commands.literal("test")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .then(Commands.argument("wave", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 20))
+                                                .executes(ctx -> com.tacztycoon.wave.WaveManager.test(ctx.getSource().getLevel(),
+                                                        BlockPosArgument.getLoadedBlockPos(ctx, "pos"),
+                                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "wave")))))))
                 .then(Commands.literal("admin")
                         .requires(src -> src.hasPermission(2))
                         .then(adminOp("give"))
@@ -77,6 +114,43 @@ public final class TycoonCommand {
                                         .then(Commands.argument("target", EntityArgument.entity())
                                                 .executes(ctx -> interact(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                                         EntityArgument.getEntity(ctx, "target"))))))));
+    }
+
+    /** How many armed undead are loaded, how many have a gun drawn and how many rounds they have fired (for testing). */
+    private static int shots(CommandSourceStack source) {
+        int loaded = 0;
+        int armed = 0;
+        int shots = 0;
+        StringBuilder guns = new StringBuilder();
+        for (net.minecraft.server.level.ServerLevel level : source.getServer().getAllLevels()) {
+            for (net.minecraft.world.entity.Entity e : level.getAllEntities()) {
+                if (e instanceof com.tacztycoon.entity.enemy.TycoonEnemy mob) {
+                    loaded++;
+                    if (mob.hasGun()) {
+                        armed++;
+                    }
+                    shots += mob.shots();
+                    if (guns.length() < 400) {
+                        guns.append(' ').append(mob.kind().id).append('=')
+                                .append(com.tacztycoon.compat.TaczCompat.gunId(mob.getMainHandItem())).append('/').append(mob.shots());
+                    }
+                }
+            }
+        }
+        int fired = shots;
+        String text = "Armed undead: " + loaded + " loaded, " + armed + " armed, " + shots + " shots fired;" + guns;
+        source.sendSuccess(() -> Component.literal(text), true);
+        return fired;
+    }
+
+    private static int waveStart(CommandSourceStack source, ServerPlayer player, int waves) {
+        var w = com.tacztycoon.wave.WaveManager.start(player, waves, false);
+        if (w == null) {
+            source.sendFailure(Component.translatable("command.tacztycoon.wave_busy", player.getDisplayName()));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("command.tacztycoon.wave_started", waves, player.getDisplayName()), true);
+        return 1;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> adminOp(String op) {

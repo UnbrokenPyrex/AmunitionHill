@@ -1182,3 +1182,262 @@ def cash(brick=False):
     cv = Canvas()
     cv.ascii(CASH_BRICK_ROWS if brick else CASH_BUNDLE_ROWS)
     return cv
+
+
+# ------------------------------------------------------------------------------------------------ armed undead skins
+def _box_faces(u, v, w, h, d):
+    """Texture rectangles of a model cube at texOffs(u, v), size w x h x d: name -> (x, y, width, height)."""
+    return {'top': (u + d, v, w, d), 'bottom': (u + d + w, v, w, d), 'right': (u, v + d, d, h),
+            'front': (u + d, v + d, w, h), 'left': (u + d + w, v + d, d, h), 'back': (u + d + w + d, v + d, w, h)}
+
+
+SKIN_PARTS = {
+    'head': (0, 0, 8, 8, 8), 'hat': (32, 0, 8, 8, 8), 'body': (16, 16, 8, 12, 4),
+    'arm': (40, 16, 4, 12, 4), 'leg': (0, 16, 4, 12, 4), 'arm_l': (32, 48, 4, 12, 4), 'leg_l': (16, 48, 4, 12, 4),
+}
+
+
+def enemy_skin(kind):
+    """Original 64x64 zombie-model skins for the armed undead (uniforms, plate, char, frost)."""
+    import random as _r
+    rng = _r.Random(sum(ord(c) * (i + 1) for i, c in enumerate(kind)))
+    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    px = img.load()
+
+    def rgb(h):
+        return hexc(h)
+
+    def jit(c, amt=10):
+        d = rng.randint(-amt, amt)
+        return tuple(max(0, min(255, v + d)) for v in c[:3]) + (255,)
+
+    def mix(a, b, t):
+        return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)) + (255,)
+
+    def rect(x, y, w, h, col, noise=8):
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                px[xx, yy] = jit(col, noise) if noise else col
+
+    def camo(x, y, w, h, cols, blob=0.45):
+        # blotchy pattern from a few seeded blobs
+        cells = {}
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                key = (xx // 2, yy // 2)
+                if key not in cells:
+                    cells[key] = cols[0] if rng.random() > blob else rng.choice(cols[1:])
+                px[xx, yy] = jit(cells[key], 6)
+
+    def part(name, fn):
+        u, v, w, h, d = SKIN_PARTS[name]
+        for face, (x, y, fw, fh) in _box_faces(u, v, w, h, d).items():
+            fn(face, x, y, fw, fh)
+
+    S = {
+        'gunner_zombie': dict(skin='#5f8a4c', dark='#3f5f32', shirt='#8a7a55', shirt2='#6e6045', pants='#3c4f6e', boots='#2a2219',
+                              eye='#1a1a10', glow=None, cloth='bandana', band='#9a2a22'),
+        'soldier_zombie': dict(skin='#577a4a', dark='#3a5232', shirt='#4d5b38', shirt2='#6b6a44', pants='#4d5b38', boots='#1a1a16',
+                               eye='#12140e', glow='#d8e04a', cloth='helmet', band='#3f4a2c', vest='#2b2f24'),
+        'juggernaut': dict(skin='#6d7f6a', dark='#4a5a48', shirt='#2a2d33', shirt2='#3a3f47', pants='#2a2d33', boots='#141518',
+                           eye='#000000', glow='#ff3a2a', cloth='visor', band='#b0302a', vest='#3a3f47'),
+        'blaze_trooper': dict(skin='#2a1c18', dark='#120c0a', shirt='#5a1e0e', shirt2='#3a140a', pants='#3a1a12', boots='#160c08',
+                              eye='#000000', glow='#ffae2a', cloth='mask', band='#ff8a1a', lava='#ff7a10'),
+        'frost_raider': dict(skin='#8fb4c0', dark='#5f8a9a', shirt='#e4ecef', shirt2='#b8c6cc', pants='#c9d4d8', boots='#4a5258',
+                             eye='#0a1a2a', glow='#7fe6ff', cloth='hood', band='#f4f6f6'),
+        'warlord': dict(skin='#3f5a3a', dark='#25361f', shirt='#1a1a1e', shirt2='#2a2a30', pants='#1a1a1e', boots='#0c0c0e',
+                        eye='#000000', glow='#ff2020', cloth='cap', band='#e0b040', sash='#8a1a1a'),
+    }[kind]
+    C = {k: rgb(v) for k, v in S.items() if isinstance(v, str) and v.startswith('#')}
+
+    # ---- head: rotting skin, sunken eyes, torn mouth
+    def head(face, x, y, w, h):
+        rect(x, y, w, h, C['skin'], 12)
+        for _ in range(w * h // 9):
+            px[x + rng.randrange(w), y + rng.randrange(h)] = jit(C['dark'], 6)
+        if kind == 'blaze_trooper':
+            for _ in range(w * h // 6):
+                px[x + rng.randrange(w), y + rng.randrange(h)] = jit(C['lava'], 20)
+    part('head', head)
+    fx, fy = 8, 8
+    for ex in (fx + 1, fx + 5):
+        rect(ex, fy + 3, 2, 2, C['dark'], 0)
+        px[ex + (1 if ex == fx + 1 else 0), fy + 4] = C['glow'] if C.get('glow') else C['eye']
+    rect(fx + 2, fy + 6, 4, 1, mix(C['dark'], (0, 0, 0, 255), 0.5), 0)
+    px[fx + 3, fy + 7] = mix(C['dark'], (0, 0, 0, 255), 0.3)
+    px[fx + 5, fy + 7] = (190, 180, 150, 255)   # a tooth
+
+    # ---- body: uniform
+    def body(face, x, y, w, h):
+        if kind == 'soldier_zombie':
+            camo(x, y, w, h, [C['shirt'], C['shirt2'], rgb('#3a2e1e'), rgb('#2e3a22')])
+        elif kind == 'frost_raider':
+            camo(x, y, w, h, [C['shirt'], C['shirt2'], rgb('#9aa8ae')], 0.3)
+        else:
+            rect(x, y, w, h, C['shirt'], 8)
+    part('body', body)
+    bx, by_ = 20, 20  # body front 8x12
+    if kind == 'gunner_zombie':
+        rect(bx, by_ + 9, 8, 3, C['pants'], 6)                  # jeans top
+        for _ in range(7):                                       # torn shirt shows rotten skin
+            px[bx + rng.randrange(8), by_ + rng.randrange(9)] = jit(C['skin'], 10)
+        rect(bx + 3, by_ + 1, 2, 7, C['shirt2'], 4)              # button placket
+    if kind in ('soldier_zombie', 'juggernaut', 'warlord'):
+        vest = C['vest'] if 'vest' in C else C['shirt2']
+        rect(bx, by_ + 1, 8, 8, vest, 5)
+        for x0 in (bx + 1, bx + 5):                              # mag pouches
+            rect(x0, by_ + 5, 2, 3, mix(vest, (255, 255, 255, 255), 0.12), 3)
+        rect(32, by_ + 1, 8, 8, vest, 5)                         # back panel
+        for xx in (bx + 1, bx + 6):                              # shoulder straps
+            rect(xx, by_, 1, 1, vest, 0)
+    if kind == 'juggernaut':
+        for yy in range(by_ + 1, by_ + 9, 2):                    # plate rivets
+            px[bx + 1, yy] = (150, 156, 166, 255); px[bx + 6, yy] = (150, 156, 166, 255)
+        rect(bx, by_ + 9, 8, 1, C['band'], 0)                    # red stripe
+    if kind == 'warlord':
+        rect(bx, by_, 8, 12, C['shirt'], 4)
+        for i in range(8):                                       # red sash, shoulder to hip
+            px[bx + i, by_ + 1 + i] = C['sash']; px[bx + i, by_ + 2 + i] = C['sash']
+        rect(bx + 1, by_ + 2, 2, 1, C['band'], 0)                # medals
+        px[bx + 1, by_ + 3] = rgb('#c03030'); px[bx + 2, by_ + 3] = rgb('#3060c0')
+        rect(bx + 3, by_ + 1, 1, 9, C['band'], 0)                # gold buttons line
+        for yy in range(by_ + 1, by_ + 10, 2):
+            px[bx + 3, yy] = mix(C['band'], (255, 255, 255, 255), 0.3)
+    if kind == 'blaze_trooper':
+        for _ in range(14):                                      # burns and glowing seams
+            px[bx + rng.randrange(8), by_ + rng.randrange(12)] = jit(C['lava'], 25)
+        rect(bx, by_ + 10, 8, 1, C['band'], 0)
+    if kind == 'frost_raider':
+        rect(bx, by_, 8, 2, rgb('#f4f6f6'), 3)                   # fur collar
+        for _ in range(8):
+            px[bx + rng.randrange(8), by_ + 2 + rng.randrange(10)] = rgb('#d8f4ff')   # frost
+    rect(bx, by_ + 9, 8, 1, mix(C['boots'], (60, 50, 30, 255), 0.4), 0)      # belt
+    px[bx + 3, by_ + 9] = rgb('#b09040'); px[bx + 4, by_ + 9] = rgb('#b09040')
+
+    # ---- arms: sleeves to the wrist, rotten hands
+    def arm(face, x, y, w, h):
+        if face == 'bottom':
+            rect(x, y, w, h, C['skin'], 10)
+            return
+        if face == 'top':
+            rect(x, y, w, h, C['shirt'] if kind != 'warlord' else C['band'], 6)
+            return
+        if kind == 'soldier_zombie':
+            camo(x, y, w, h - 3, [C['shirt'], C['shirt2'], rgb('#3a2e1e')])
+        elif kind == 'frost_raider':
+            camo(x, y, w, h - 3, [C['shirt'], C['shirt2']], 0.3)
+        elif kind == 'gunner_zombie':
+            rect(x, y, w, 4, C['shirt'], 6)
+            rect(x, y + 4, w, h - 7, C['skin'], 10)       # short sleeves: rotten forearms
+        else:
+            rect(x, y, w, h - 3, C['shirt'], 6)
+        rect(x, y + h - 3, w, 3, C['skin'], 10)
+        if kind == 'juggernaut':
+            rect(x, y, w, 4, C['shirt2'], 4)              # pauldron
+            px[x + 1, y + 1] = (150, 156, 166, 255)
+        if kind == 'warlord' and face in ('front', 'right', 'left', 'back'):
+            rect(x, y, w, 1, C['band'], 0)                # epaulette fringe
+        if kind == 'blaze_trooper':
+            for _ in range(3):
+                px[x + rng.randrange(w), y + rng.randrange(h)] = jit(C['lava'], 25)
+    part('arm', arm)
+    part('arm_l', arm)
+
+    # ---- legs
+    def leg(face, x, y, w, h):
+        if face == 'bottom':
+            rect(x, y, w, h, C['boots'], 4)
+            return
+        if kind == 'soldier_zombie':
+            camo(x, y, w, h, [C['pants'], C['shirt2'], rgb('#3a2e1e')])
+        elif kind == 'frost_raider':
+            camo(x, y, w, h, [C['pants'], C['shirt2']], 0.3)
+        else:
+            rect(x, y, w, h, C['pants'], 6)
+        if face != 'top':
+            rect(x, y + h - 4, w, 4, C['boots'], 4)
+        if kind == 'gunner_zombie' and face == 'front':
+            px[x + 1, y + 3] = jit(C['skin'], 8); px[x + 2, y + 4] = jit(C['skin'], 8)   # torn knee
+        if kind == 'juggernaut' and face == 'front':
+            rect(x, y + 2, w, 3, C['shirt2'], 3)          # knee plate
+    part('leg', leg)
+    part('leg_l', leg)
+
+    # ---- hat layer (helmets, hoods, masks); transparent where nothing is worn
+    hx = lambda face: _box_faces(32, 0, 8, 8, 8)[face]   # noqa: E731
+    cloth = S['cloth']
+    if cloth == 'bandana':
+        x, y, w, h = hx('front'); rect(x, y + 6, w, 2, C['band'], 6)            # bandana over the mouth
+        for f in ('left', 'right', 'back'):
+            x, y, w, h = hx(f); rect(x, y + 6, w, 2, C['band'], 6)
+        x, y, w, h = hx('back'); px[x + 3, y + 7] = C['band']
+    elif cloth == 'helmet':
+        for f in ('top', 'left', 'right', 'back', 'front'):
+            x, y, w, h = hx(f)
+            rect(x, y, w, h if f == 'top' else 3, C['band'], 6)
+        x, y, w, h = hx('front')
+        rect(x + 1, y + 3, 6, 1, rgb('#1a1a1a'), 0)                          # goggle strap
+        rect(x + 1, y + 2, 2, 1, rgb('#6a7a40'), 0); rect(x + 5, y + 2, 2, 1, rgb('#6a7a40'), 0)
+    elif cloth == 'visor':
+        for f in ('top', 'left', 'right', 'back', 'front'):
+            x, y, w, h = hx(f)
+            rect(x, y, w, h, C['shirt2'], 5)
+        x, y, w, h = hx('front')
+        rect(x + 1, y + 3, 6, 2, rgb('#120a0a'), 0)
+        rect(x + 2, y + 3, 4, 1, C['glow'], 0)                                # glowing visor slit
+        for yy in range(y + 5, y + 8):
+            for xx in range(x + 1, x + 7, 2):
+                px[xx, yy] = rgb('#20242a')                                     # breathing grille
+    elif cloth == 'mask':
+        x, y, w, h = hx('front')
+        rect(x + 1, y + 2, 6, 6, rgb('#1a1410'), 3)
+        rect(x + 1, y + 3, 2, 2, C['glow'], 0); rect(x + 5, y + 3, 2, 2, C['glow'], 0)   # lenses
+        rect(x + 3, y + 6, 2, 2, rgb('#3a2e26'), 0)                                     # filter
+        for f in ('left', 'right'):
+            x, y, w, h = hx(f); rect(x, y + 3, w, 1, rgb('#1a1410'), 0)
+    elif cloth == 'hood':
+        for f in ('top', 'left', 'right', 'back'):
+            x, y, w, h = hx(f)
+            rect(x, y, w, h, C['band'], 8)
+        x, y, w, h = hx('front')
+        rect(x, y, w, 2, C['band'], 8); rect(x, y, 1, h, C['band'], 8); rect(x + 7, y, 1, h, C['band'], 8)
+        rect(x + 1, y + 6, 6, 2, rgb('#dfe6e8'), 4)                            # scarf
+    elif cloth == 'cap':
+        for f in ('top', 'left', 'right', 'back', 'front'):
+            x, y, w, h = hx(f)
+            rect(x, y, w, h if f == 'top' else 2, C['shirt'], 3)
+        for f in ('left', 'right', 'back', 'front'):
+            x, y, w, h = hx(f); rect(x, y + 2, w, 1, C['band'], 0)             # gold band
+        x, y, w, h = hx('front')
+        rect(x + 3, y, 2, 2, C['band'], 0)                                       # badge
+        px[x + 3, y + 1] = rgb('#c03030')
+    return img
+
+
+WAR_HORN_ROWS = [
+    "................",
+    "................",
+    "...........ooo..",
+    "..........ohhho.",
+    ".........ohlllAo",
+    "........ohllBlAo",
+    ".......ohlllBldo",
+    "......ohlllBlldo",
+    "....ooAAllBlldo.",
+    "..oohAAAlllldo..",
+    ".ohllAAAllddo...",
+    "ohllldddddoo....",
+    "olldddoooo......",
+    "odddoo..........",
+    ".ooo............",
+    "................",
+]
+WAR_HORN_PALETTE = {k: hexc(v) for k, v in {
+    'o': '#1a120c', 'd': '#6e4a2a', 'm': '#9a7048', 'l': '#c49a6a', 'h': '#e8cfa4',
+    'A': '#3a3f47', 'B': '#8a1a1a'}.items()}
+
+
+def war_horn():
+    cv = Canvas()
+    cv.ascii(WAR_HORN_ROWS)
+    return cv

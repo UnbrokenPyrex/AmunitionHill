@@ -50,3 +50,7 @@ place structure tacztycoon:smuggler_camp 1064 100 1000
 place structure tacztycoon:nether_forge 1096 100 1000
 place structure tacztycoon:frozen_outpost 1128 100 1000
 place structure tacztycoon:arms_vault 1160 100 1000
+forceload add 176 176 264 264
+fill 185 150 185 255 150 255 minecraft:stone
+summon minecraft:iron_golem 220 151 220 {Tags:["wavetest"],PersistenceRequired:1b}
+tycoon wave test 220 151 220 3

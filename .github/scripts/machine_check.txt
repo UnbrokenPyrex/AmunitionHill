@@ -20,3 +20,8 @@ data get block 17 121 0 Items
 data get block 19 120 0 Items
 data get block 19 121 0 Items
 data get block 21 120 0 Items
+tycoon wave shots
+data get entity @e[tag=wavetest,limit=1] Health
+kill @e[type=tacztycoon:gunner_zombie]
+kill @e[type=tacztycoon:soldier_zombie]
+kill @e[type=tacztycoon:juggernaut]
