@@ -2026,7 +2026,7 @@ for aid, price in ATTACH_PRICE.items():
     price_entries.append(OrderedDict([('item', 'tacz:attachment'), ('nbt', '{AttachmentId:"tacz:%s"}' % aid), ('price', price)]))
 for aid_, p_ in [('raw_chlorophyte', 25.0), ('chlorophyte_ingot', 35.0), ('chlorophyte_nugget', 3.5), ('chlorophyte_block', 315.0)]:
     price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
-for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()):
+for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()) + list(ELEM_PART_PRICE.items()):
     price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
 price_entries.append(OrderedDict([('item', 'tacz:modern_kinetic_gun'), ('price', 50)]))
 price_entries.append(OrderedDict([('item', 'tacz:ammo'), ('price', 0.25)]))
@@ -2208,7 +2208,7 @@ LANG.update({
     'gui.tacztycoon.rank': 'Rank: %s', 'gui.tacztycoon.next_rank': 'Next rank at %s earned', 'gui.tacztycoon.max_rank': 'Top rank reached',
     'gui.tacztycoon.shop_hint': 'Click: buy 1  |  Shift-click: buy 10', 'gui.tacztycoon.price': 'Price: %s',
     'gui.tacztycoon.requires_rank': 'Requires rank: %s', 'gui.tacztycoon.locked': 'Locked',
-    'gui.tacztycoon.sell_hint': 'Drop guns, ammo and parts here', 'gui.tacztycoon.bonus': 'Rank bonus: +%s%%',
+    'gui.tacztycoon.sell_hint': 'Drop items above to sell', 'gui.tacztycoon.bonus': 'Rank bonus: +%s%%',
     'gui.tacztycoon.machine.idle': 'Idle', 'gui.tacztycoon.machine.working': 'Working',
     'gui.tacztycoon.machine.working_fe': 'Working (%s FE/t)', 'gui.tacztycoon.machine.select': 'Pick a recipe on the right',
     'gui.tacztycoon.machine.no_power': 'Needs power (FE)', 'gui.tacztycoon.machine.blocked': 'Output full',

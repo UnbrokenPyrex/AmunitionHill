@@ -41,7 +41,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
 
     public ShopScreen(ShopMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        this.imageWidth = 240;
+        this.imageWidth = 300;
         this.categories.add("all");
         for (ShopOffer offer : menu.offers()) {
             if (!this.categories.contains(offer.category())) {

@@ -217,16 +217,17 @@ jobs:
             # every screen
             cmd < .github/scripts/showcase_gui.txt
             sleep 4
-            gui() { echo "tycoon admin $2" | cmd; sleep 3; away; shot "$1"; }
-            gui 10_gui_drafting "open TycoonCI 114 100 110"
+            # stand next to each block first (screens close when you are more than 8 blocks away)
+            gui() { echo "tp TycoonCI $3 100 113.5 180 30" | cmd; sleep 1; echo "tycoon admin $2" | cmd; sleep 3; away; shot "$1"; }
+            gui 10_gui_drafting "open TycoonCI 114 100 110" 114.5
             xdotool mousemove 450 160; sleep 1; shot 11_gui_drafting_hover
             xdotool mousemove 850 45; sleep 0.3; xdotool click 1; sleep 0.5; xdotool type --delay 80 "storm"; sleep 1.5; away; shot 12_gui_drafting_search
-            gui 13_gui_bench "open TycoonCI 112 100 110"
-            gui 14_gui_fabricator "open TycoonCI 108 100 110"
-            gui 15_gui_lathe "open TycoonCI 106 100 110"
-            gui 16_gui_generator "open TycoonCI 102 100 110"
-            gui 17_gui_shop "interact TycoonCI @e[tag=showshop,limit=1]"
-            gui 18_gui_sell "interact TycoonCI @e[tag=showdealer,limit=1]"
+            gui 13_gui_bench "open TycoonCI 112 100 110" 112.5
+            gui 14_gui_fabricator "open TycoonCI 108 100 110" 108.5
+            gui 15_gui_lathe "open TycoonCI 106 100 110" 106.5
+            gui 16_gui_generator "open TycoonCI 102 100 110" 102.5
+            gui 17_gui_shop "interact TycoonCI @e[tag=showshop,limit=1]" 107.5
+            gui 18_gui_sell "interact TycoonCI @e[tag=showdealer,limit=1]" 111.5
             xdotool key Escape; sleep 1
             # every structure, placed side by side on the flat world
             echo "gamemode spectator TycoonCI" | cmd
@@ -242,8 +243,12 @@ jobs:
             done
             echo "tp TycoonCI 302.5 -58.6 302.5 -30 15" | cmd
             shot 27_gun_shop_inside 5
-            echo "tp TycoonCI 336.5 -60.4 310.5 160 10" | cmd
+            echo "tp TycoonCI 336.5 -62 311.5 160 8" | cmd
             shot 28_bunker_inside 5
+            echo "tp TycoonCI 396.5 -60 301.5 0 12" | cmd
+            shot 29_forge_inside 5
+            echo "tp TycoonCI 452.5 -60 302.5 -45 8" | cmd
+            shot 30_vault_inside 5
             ls -la shots
           fi
           echo "stop" | cmd

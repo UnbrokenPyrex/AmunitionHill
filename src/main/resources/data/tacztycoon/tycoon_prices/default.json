@@ -1333,6 +1333,66 @@
       "price": 29.5
     },
     {
+      "item": "tacztycoon:blaze_gun_barrel",
+      "price": 68.4
+    },
+    {
+      "item": "tacztycoon:blaze_gun_receiver",
+      "price": 129.6
+    },
+    {
+      "item": "tacztycoon:blaze_gun_trigger",
+      "price": 36.84
+    },
+    {
+      "item": "tacztycoon:cryo_gun_barrel",
+      "price": 75.6
+    },
+    {
+      "item": "tacztycoon:cryo_gun_receiver",
+      "price": 140.4
+    },
+    {
+      "item": "tacztycoon:cryo_gun_trigger",
+      "price": 40.44
+    },
+    {
+      "item": "tacztycoon:storm_gun_barrel",
+      "price": 52.8
+    },
+    {
+      "item": "tacztycoon:storm_gun_receiver",
+      "price": 106.2
+    },
+    {
+      "item": "tacztycoon:storm_gun_trigger",
+      "price": 29.04
+    },
+    {
+      "item": "tacztycoon:soul_gun_barrel",
+      "price": 61.2
+    },
+    {
+      "item": "tacztycoon:soul_gun_receiver",
+      "price": 118.8
+    },
+    {
+      "item": "tacztycoon:soul_gun_trigger",
+      "price": 33.24
+    },
+    {
+      "item": "tacztycoon:ender_gun_barrel",
+      "price": 49.2
+    },
+    {
+      "item": "tacztycoon:ender_gun_receiver",
+      "price": 100.8
+    },
+    {
+      "item": "tacztycoon:ender_gun_trigger",
+      "price": 27.24
+    },
+    {
       "item": "tacz:modern_kinetic_gun",
       "price": 50
     },

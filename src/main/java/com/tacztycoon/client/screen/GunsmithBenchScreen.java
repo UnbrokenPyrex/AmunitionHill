@@ -16,7 +16,7 @@ import java.util.Map;
 
 /** Gun + new part -> upgraded gun; the panel on the right shows what the gun is built from. */
 public class GunsmithBenchScreen extends AbstractContainerScreen<GunsmithBenchMenu> {
-    private static final int PANEL_X = 140;
+    private static final int PANEL_X = 176;
     private static final int PANEL_W = 128;
 
     public GunsmithBenchScreen(GunsmithBenchMenu menu, Inventory inv, Component title) {
@@ -38,11 +38,12 @@ public class GunsmithBenchScreen extends AbstractContainerScreen<GunsmithBenchMe
         GuiDraw.inset(g, x + GunsmithBenchMenu.OUT_X - 4, y + GunsmithBenchMenu.OUT_Y - 4, 24, 24, GuiDraw.SLOT_FACE);
         // "+" between gun and part, arrow to the result
         int py = y + GunsmithBenchMenu.GUN_Y + 7;
-        g.fill(x + 47, py - 1, x + 55, py + 1, 0xFF404040);
-        g.fill(x + 50, py - 4, x + 52, py + 4, 0xFF404040);
-        g.fill(x + 84, py - 1, x + 104, py + 1, 0xFF404040);
+        int d = GunsmithBenchMenu.GUN_X - 26;
+        g.fill(x + d + 47, py - 1, x + d + 55, py + 1, 0xFF404040);
+        g.fill(x + d + 50, py - 4, x + d + 52, py + 4, 0xFF404040);
+        g.fill(x + d + 84, py - 1, x + d + 104, py + 1, 0xFF404040);
         for (int i = 0; i < 5; i++) {
-            g.fill(x + 104 + i, py - 4 + i, x + 105 + i, py + 4 - i, 0xFF404040);
+            g.fill(x + d + 104 + i, py - 4 + i, x + d + 105 + i, py + 4 - i, 0xFF404040);
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {

@@ -436,7 +436,7 @@
   "gui.tacztycoon.price": "Price: %s",
   "gui.tacztycoon.requires_rank": "Requires rank: %s",
   "gui.tacztycoon.locked": "Locked",
-  "gui.tacztycoon.sell_hint": "Drop guns, ammo and parts here",
+  "gui.tacztycoon.sell_hint": "Drop items above to sell",
   "gui.tacztycoon.bonus": "Rank bonus: +%s%%",
   "gui.tacztycoon.machine.idle": "Idle",
   "gui.tacztycoon.machine.working": "Working",
