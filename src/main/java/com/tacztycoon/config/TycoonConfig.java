@@ -49,7 +49,7 @@ public final class TycoonConfig {
             rankBonusPerRank = b.comment("Extra sell bonus per rank. 0.05 = +5% at rank 1, +10% at rank 2, ...")
                     .defineInRange("rankBonusPerRank", 0.05D, 0.0D, 10.0D);
             shippingCrateRate = b.comment("Share of the price paid for items fed into a Shipping Crate (automation tax).")
-                    .defineInRange("shippingCrateRate", 0.85D, 0.0D, 10.0D);
+                    .defineInRange("shippingCrateRate", 0.75D, 0.0D, 10.0D);
             rankThresholdMultiplier = b.comment("Multiplier on the lifetime earnings needed for each rank (5k / 40k / 200k / 1M).")
                     .defineInRange("rankThresholdMultiplier", 1.0D, 0.0D, 1000.0D);
             b.pop();

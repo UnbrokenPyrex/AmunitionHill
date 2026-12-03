@@ -5,7 +5,10 @@ barrel, muzzle, stock, magazine, extras and colours.
 """
 import math
 
+import numpy as np
+
 from forge import Model, Palette  # noqa: F401
+from geo import bone_transforms
 
 ELEMENT_GLOW = {
     'blaze': ['#d83a00', '#ff9a1a', '#fff3a0'],
@@ -43,6 +46,20 @@ class Layout:
         self.zm = sk['muzzle'][2]
         self.sy = (sk['iron_view'] or [0, self.by + 1.5, 0])[1]
         self.ry = sk['scope_pos'][1] if sk.get('scope_pos') else (self.by + self.sy) / 2 + 0.3
+        # the line of sight: TaCZ puts the aiming camera on the iron_view bone, looking down its -z (some are offset
+        # to the side, canted or pitched, like the RPG-7's side sight or the M320's ladder)
+        by_name = {b['name']: b for b in sk['bones']}
+        if 'iron_view' in by_name:
+            tr = bone_transforms(sk['bones'])['iron_view']
+            self.eye = tr.apply(np.array([by_name['iron_view']['pivot']], float))[0]
+            self.look = tr.m @ np.array([0.0, 0.0, -1.0])
+        else:
+            self.eye = np.array([0.0, self.sy, self.back + 4.0])
+            self.look = np.array([0.0, 0.0, -1.0])
+        self.sx = float(self.eye[0])
+        # a scope rail whose top would poke above the iron sight line goes in TaCZ's 'mount' bone, which only shows
+        # while a scope is fitted
+        self.rail_bone = 'mount' if self.ry > self.sy - 0.5 else None
         self.mag = sk.get('mag_box')
         self.shell = sk.get('shell') or [0, self.by + 0.3, (self.zm + self.back) / 2]
         self.length = self.back - self.zm
@@ -50,6 +67,12 @@ class Layout:
         names = {b['name'] for b in sk['bones']}
         self.names = names
         self.anim = anim
+
+    def sight_at(self, z):
+        """(x, y) of the line of sight at depth z."""
+        t = (self.eye[2] - z) / max(1e-6, -self.look[2])
+        p = self.eye + t * self.look
+        return float(p[0]), float(p[1])
 
     def find(self, *cands, animated=False):
         for c in cands:
@@ -116,19 +139,25 @@ def iron_sights(m, L, z_front, z_rear, style='post', base_front=None, base_rear=
     """Front post and rear aperture with their tops on the sight line, on towers down to the gun (base_* = y of the gun
     surface under them)."""
     bone = 'sight' if 'sight' in L.names else m.bone('sight')
-    sy = L.sy
-    bf = base_front if base_front is not None else sy - 1.05
-    br = base_rear if base_rear is not None else sy - 1.0
+    fx, fy = L.sight_at(z_front)
+    rx, ry = L.sight_at(z_rear)
+    bf = base_front if base_front is not None else fy - 1.05
+    br = base_rear if base_rear is not None else ry - 1.0
     # front: tower + post (tip on the sight line)
-    m.box(-0.3, bf, z_front - 0.3, 0.3, sy - 0.7, z_front + 0.3, 'metal', bone=bone)
-    m.box(-0.08, sy - 0.75, z_front - 0.1, 0.08, sy - 0.02, z_front + 0.1, 'dark', bone=bone)
-    if style == 'hood' or sy - bf > 1.2:
-        m.box(-0.4, sy - 0.75, z_front - 0.28, -0.3, sy + 0.12, z_front + 0.28, 'metal', bone=bone)
-        m.box(0.3, sy - 0.75, z_front - 0.28, 0.4, sy + 0.12, z_front + 0.28, 'metal', bone=bone)
+    m.box(fx - 0.3, bf, z_front - 0.3, fx + 0.3, fy - 0.7, z_front + 0.3, 'metal', bone=bone)
+    m.box(fx - 0.08, fy - 0.75, z_front - 0.1, fx + 0.08, fy - 0.02, z_front + 0.1, 'dark', bone=bone)
+    if style == 'hood' or fy - bf > 1.2:
+        m.box(fx - 0.4, fy - 0.75, z_front - 0.28, fx - 0.3, fy + 0.12, z_front + 0.28, 'metal', bone=bone)
+        m.box(fx + 0.3, fy - 0.75, z_front - 0.28, fx + 0.4, fy + 0.12, z_front + 0.28, 'metal', bone=bone)
     # rear: block + two ears with the notch on the sight line
-    m.box(-0.42, br, z_rear - 0.3, 0.42, sy - 0.7, z_rear + 0.3, 'metal', bone=bone)
+    m.box(rx - 0.42, br, z_rear - 0.3, rx + 0.42, ry - 0.7, z_rear + 0.3, 'metal', bone=bone)
+    # side-mounted sights (launchers): arms out to the towers
+    for x, z, base in ((fx, z_front, bf), (rx, z_rear, br)):
+        if abs(x) > 0.45:
+            x0 = 0.2 if x > 0 else -0.2
+            m.box(min(x0, x), base - 0.35, z - 0.22, max(x0, x), base + 0.05, z + 0.22, 'metal', bone=bone)
     for x in (-0.38, 0.22):
-        m.box(x, sy - 0.75, z_rear - 0.2, x + 0.16, sy + 0.1, z_rear + 0.2, 'dark', bone=bone)
+        m.box(rx + x, ry - 0.75, z_rear - 0.2, rx + x + 0.16, ry + 0.1, z_rear + 0.2, 'dark', bone=bone)
 
 
 def magazine(m, L, kind, z0, z1, y_top, y_bot, w, mat='dark', curve=0.0):
@@ -356,11 +385,12 @@ def build_long(m, L, spec, kind):
         mz0, mz1 = L.shell[2] - 1.5, L.shell[2] + 1.5
         mtop, mbot = by - 1.0, by - 5.0
         mw = 0.9
-    bullpup = mag and (((mz0 + mz1) / 2 - zm) / max(1e-3, L.back - zm)) > 0.68
+    # bullpup: magazine far back (measured to the shooter's cheek, since some bases fold their stock away)
+    bullpup = mag and (((mz0 + mz1) / 2 - zm) / max(1e-3, max(L.back, L.eye[2] - 1.0) - zm)) > 0.68
     # receiver
     rec_h = spec.get('rec_h', 2.6 if kind != 'smg' else 2.8)
     rb = min(by - 1.2, mtop - 0.4)                    # receiver bottom
-    rt = max(by + 0.7, min(L.ry - 0.25, rb + rec_h))  # receiver top (under the rail)
+    rt = max(by + 0.7, min(L.ry - 0.25, rb + rec_h, sy - 0.55))  # receiver top (under the rail and the sight line)
     if bullpup:
         zr0 = mz0 - 4.0
         zr1 = L.back - 1.0
@@ -384,7 +414,8 @@ def build_long(m, L, spec, kind):
     m.box(rw / 2 - 0.1, by - 0.1, ez - 0.4, rw / 2 + 0.35, by + 0.25, ez + 0.0, 'steel', **kw)
     # rail on top
     if spec.get('rail', True):
-        m.rail(zr0 + 0.2, zr1 - 0.4, L.ry, w=min(1.0, rw - 0.3))
+        m.rail(zr0 + 0.2, min(zr1 - 0.4, L.eye[2] - 2.0), L.ry, w=min(1.0, rw - 0.3),
+               **({'bone': m.bone(L.rail_bone)} if L.rail_bone else {}))
     # handguard
     hg_len = spec.get('hg_len', 0.55)
     zh0 = zr0 - (zr0 - zm) * hg_len
@@ -430,13 +461,15 @@ def build_long(m, L, spec, kind):
     # stock
     if not bullpup:
         st = spec.get('stock', 'solid')
-        stock(m, L, st, zr1, L.back, by + 0.45, max(L.bottom + 0.8, by - 3.0), furn, y_join=rb + 0.2)
+        # the butt reaches back to the shooter's cheek (some bases fold their stock away, leaving a gap)
+        z_butt = max(L.back, min(L.eye[2] - 1.0, L.back + 6.5))
+        stock(m, L, st, zr1, z_butt, min(by + 0.45, sy - 0.9), max(L.bottom + 0.8, by - 3.0), furn, y_join=rb + 0.2)
     else:
         m.box(-0.8, by - 3.0, mz1 + 0.3, 0.8, rb, L.back - 0.8, furn)
-        m.box(-0.85, by - 3.1, L.back - 0.8, 0.85, rt + 0.1, L.back, 'rubber')
+        m.box(-0.85, by - 3.1, L.back - 0.8, 0.85, min(rt + 0.1, sy - 0.6), L.back, 'rubber')
     # sights (hidden when a scope is fitted)
     if spec.get('sights', True):
-        rail_top = L.ry if spec.get('rail', True) else rt
+        rail_top = L.ry if spec.get('rail', True) and not L.rail_bone else rt
         hg_top = by - 0.1 + hh / 2 + (0.25 if spec.get('hg_rail', True) and hg != 'shroud' else 0.0)
         iron_sights(m, L, zh0 + 0.4, min(zr1 - 0.6, L.back - 1.0) if not bullpup else zr0 + 1.5, spec.get('sight_style', 'post'),
                     base_front=min(hg_top, by + 0.3), base_rear=rail_top)
@@ -515,7 +548,7 @@ def build_breakshotgun(m, L, spec):
     m.box(-0.04, by + 0.55, zm + 0.3, 0.04, L.sy - 0.05, zm + 0.5, 'brass', bone=front)
     # receiver and grip-stock
     m.box(-0.95, by - 1.3, hinge_z, 0.95, by + 0.7, hinge_z + 3.4, f"{spec.get('rec_mat', 'metal')}:screws:text", bone=rear)
-    m.box(-0.2, by + 0.6, hinge_z + 2.6, 0.2, by + 1.0, hinge_z + 3.2, 'dark', bone=L.find('lever') or rear)
+    m.box(-0.2, by + 0.55, hinge_z + 2.6, 0.2, min(by + 0.85, L.sy - 0.45), hinge_z + 3.2, 'dark', bone=L.find('lever') or rear)
     gz = hinge_z + 4.6
     piv = [0, by - 0.4, gz]
     m.box(-0.62, by - 4.2, gz - 0.8, 0.62, by - 0.2, gz + 0.9, spec.get('furniture', 'wood'), bone=rear, rot=[28, 0, 0], pivot=piv)
@@ -545,10 +578,9 @@ def build_grenade(m, L, spec):
     trigger_guard(m, L, gz - 2.0, gz - 0.4, by - r, 1.1)
     stock(m, L, spec.get('stock', 'skeleton'), z_back + 3.5, L.back, by + 0.6, by - 2.8, spec.get('furniture', 'furniture'),
           y_join=by - r + 0.2)
-    # ladder sight on top
-    m.box(-0.4, by + r, zm + 1.0, 0.4, L.sy - 0.4, zm + 1.6, 'dark')
-    m.box(-0.05, L.sy - 0.4, zm + 1.2, 0.05, L.sy - 0.02, zm + 1.4, 'steel')
-    m.rail(z_back - 0.3, z_back + 3.2, by + r * 0.8 + 0.5, w=0.9)
+    # ladder sight up on the side, where TaCZ's aiming camera sits
+    iron_sights(m, L, zm + 1.3, min(z_back + 2.6, L.eye[2] - 2.5), 'hood', base_front=by + r * 0.6, base_rear=by + r * 0.8)
+    m.rail(z_back - 0.3, z_back + 3.2, by + r * 0.8 + 0.5, w=0.9, **({'bone': m.bone(L.rail_bone)} if L.rail_bone else {}))
     ctx = dict(by=by, zr0=z_back - 0.5, zr1=z_back + 3.5, zh0=zm + 1.0, top=by + r, bot=by - r)
     extras(m, L, spec, ctx)
     return ctx
@@ -574,7 +606,7 @@ def build_rocket(m, L, spec):
     trigger_guard(m, L, zm + 10.5, zm + 12.0, by - r, 1.0)
     # optic box on the side, iron sight
     m.box(0.9, by + 0.3, zm + 9.0, 1.6, by + 1.4, zm + 11.0, 'dark')
-    m.box(-0.06, by + r, zm + 4.0, 0.06, L.sy - 0.02, zm + 4.25, 'dark')
+    iron_sights(m, L, zm + 4.2, L.eye[2] - 3.2, 'hood', base_front=by + r * 0.55, base_rear=by + r * 0.55)
     ctx = dict(by=by, zr0=zm + 6.0, zr1=zm + 13.0, zh0=zm + 3.0, top=by + r, bot=by - r)
     extras(m, L, spec, ctx)
     return ctx

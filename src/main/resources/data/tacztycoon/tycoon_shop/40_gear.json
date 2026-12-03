@@ -180,25 +180,25 @@
     {
       "item": "tacztycoon:frag_grenade",
       "count": 4,
-      "price": 140,
+      "price": 190,
       "rank": 1
     },
     {
       "item": "tacztycoon:smoke_grenade",
       "count": 4,
-      "price": 100,
+      "price": 180,
       "rank": 1
     },
     {
       "item": "tacztycoon:flashbang",
       "count": 4,
-      "price": 140,
+      "price": 185,
       "rank": 2
     },
     {
       "item": "tacztycoon:incendiary_grenade",
       "count": 4,
-      "price": 160,
+      "price": 205,
       "rank": 2
     },
     {

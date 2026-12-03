@@ -21,6 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textures as TX  # noqa: E402
 import models3d as M3
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gunforge'))
+import ads_preview as GFA  # noqa: E402
+import check_sights as GFC  # noqa: E402
 import designs as GF  # noqa: E402
 import forge as GFF  # noqa: E402
 import structures as ST  # noqa: E402
@@ -576,7 +578,7 @@ for aid, cal in CALIBERS.items():
                 result('tacz:ammo', n, ammo_nbt(aid)), 40, extra_conditions=vc or None)
     hand_cost = batch_gp / hand
     best_cost = (c(m(casing)) + c(m(bullet)) + c(m('nitro_propellant'))) / loads[2]
-    price = max(round((t_round or hand_cost) * 1.3, 2), round(hand_cost * 1.15, 2))
+    price = max(round((t_round or hand_cost) * 1.1, 2), round(hand_cost * 1.05, 2))
     AMMO_PRICE[aid] = price
     GUIDE_AMMO.append(dict(label=cal['label'], aid=aid, tier=TIERS[cal['tier'] - 1], casing=casing, bullet=bullet,
                            hand=hand, create=create, loads=loads, table=t_round, table_count=ref['count'] if ref else None,
@@ -596,7 +598,7 @@ for aid, cost_each in [('rpg_rocket', (4 * c(m('gun_steel_sheet')) + c('minecraf
                        ('40mm', (2 * c('forge:plates/iron') + c('minecraft:tnt') + c(m('smokeless_powder'))) / 6)]:
     ref = REF['ammo_recipes'].get(aid)
     t_round = table_cost(ref['materials']) / ref['count'] if ref else None
-    AMMO_PRICE[aid] = round(max(cost_each * 1.25, (t_round or 0) * 1.3), 2)
+    AMMO_PRICE[aid] = round(max(cost_each * 1.15, (t_round or 0) * 1.1), 2)
     GUIDE_AMMO.append(dict(label={'rpg_rocket': 'RPG-7 Rocket', '40mm': '40mm Grenade'}[aid], aid=aid, tier='elite',
                            casing='-', bullet='-', hand=None, create=2 if aid == 'rpg_rocket' else 6,
                            loads=[4 if aid == 'rpg_rocket' else 6] * 3, table=t_round, table_count=ref['count'] if ref else None,
@@ -793,8 +795,9 @@ GUNS = [
 ]
 ROLE = {'pistol': 'Pistol', 'smg': 'SMG', 'rifle': 'Rifle', 'shotgun': 'Shotgun', 'sniper': 'Sniper', 'mg': 'LMG',
         'rpg': 'Launcher', 'dmr': 'DMR'}
-GUN_MARKUP = {'scrap': (2.2, 20), 'standard': (2.0, 75), 'military': (1.9, 200), 'elite': (1.8, 500)}
-BLUEPRINT_PRICE = {'scrap': (150, 0), 'standard': (600, 1), 'military': (2500, 2), 'elite': (8000, 3)}
+# sell price = material cost x mult + flat (v5 rebalance: was 2.2/20, 2.0/75, 1.9/200, 1.8/500)
+GUN_MARKUP = {'scrap': (1.6, 10), 'standard': (1.55, 35), 'military': (1.5, 100), 'elite': (1.45, 250)}
+BLUEPRINT_PRICE = {'scrap': (250, 0), 'standard': (1000, 1), 'military': (4000, 2), 'elite': (12000, 3)}
 GUN_PRICE, GUN_COST, GUIDE_GUNS, BLUEPRINTS = {}, {}, [], []
 assert len({g[0] for g in GUNS}) == len(GUNS) == len(REF['guns']), (len(GUNS), len(REF['guns']))
 
@@ -1261,6 +1264,11 @@ def build_custom_gun(gdef, sort):
     sk = dict(SKELETONS[base])
     sk['_base'] = base
     geo, tex = GF.build(gid, spec, sk)
+    # aiming down the sights must show the sight on the crosshair with nothing above it
+    bones = geo['minecraft:geometry'][0]['bones']
+    aim = GFA.aim_check(bones)
+    if aim is None or aim[0] > 0.02 or not GFC.has_post(bones):
+        raise SystemExit(f'{gid}: bad aim view (blocked={aim and round(aim[0], 3)}, post={GFC.has_post(bones)})')
     CUSTOM_FILES[f'assets/{CUSTOM_NS}/geo_models/gun/{gid}_geo.json'] = geo
     CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/uv/{gid}.png'] = tex
     CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/slot/{gid}.png'] = GFF.slot_icon(geo, tex)
@@ -1306,7 +1314,7 @@ def build_legendary():
                {'X': I(extra_item), 'A': AS, 'C': I(m('legendary_core')), 'G': base_gun, 'P': PM}, out, mechanical=True)
         extra_cost = LEGEND_EXTRA_COST[extra_item] * extra_n
         cost = GUN_COST[base] + c(m('legendary_core')) + extra_cost
-        price = int(round((cost * 2 + 10000) / 100) * 100)
+        price = int(round((cost * 1.6 + 6000) / 100) * 100)
         GUN_PRICE[gun_id] = price
         BLUEPRINTS.append((gun_id, 5, 'legendary', None))
         GUIDE_LEGEND.append(dict(name=L_['name'], id=gun_id, base=base_info['name'], ammo=base_info['ammo'],
@@ -2038,7 +2046,7 @@ for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()) + list(E
     price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
 price_entries.append(OrderedDict([('item', 'tacz:modern_kinetic_gun'), ('price', 50)]))
 price_entries.append(OrderedDict([('item', 'tacz:ammo'), ('price', 0.25)]))
-SELL_MARKUP = {'part': 1.15, 'material': 1.1}
+SELL_MARKUP = {'part': 1.1, 'material': 1.05}
 NOT_SOLD = {'overclock_chip', 'efficiency_chip', 'machine_frame'}
 for iid in ITEM_ORDER:
     if iid.startswith('incomplete_') or iid in NOT_SOLD or m(iid) not in COST:
@@ -2071,15 +2079,15 @@ def attach(aid, price, rank):
 
 SHOP = OrderedDict()
 SHOP['00_business'] = ('business', [
-    offer(m('arms_dealer_contract'), 1, 150), offer(m('shopkeeper_contract'), 1, 150), offer(m('shipping_crate'), 1, 1500, 1),
+    offer(m('arms_dealer_contract'), 1, 150), offer(m('shopkeeper_contract'), 1, 150), offer(m('shipping_crate'), 1, 3000, 1),
 ])
 SHOP['05_machines'] = ('machines', [
-    offer(m('machine_frame'), 1, 250, 1), offer(m('combustion_generator'), 1, 450, 1), offer(m('arms_foundry'), 1, 1500, 1),
-    offer(m('rifling_lathe'), 1, 1800, 1), offer(m('cartridge_loader'), 1, 1800, 1), offer(m('arms_fabricator'), 1, 4500, 2),
-    offer(m('efficiency_chip'), 1, 900, 2), offer(m('overclock_chip'), 1, 1200, 2), offer(m('legendary_core'), 1, 12000, 4),
+    offer(m('machine_frame'), 1, 350, 1), offer(m('combustion_generator'), 1, 650, 1), offer(m('arms_foundry'), 1, 2200, 1),
+    offer(m('rifling_lathe'), 1, 2700, 1), offer(m('cartridge_loader'), 1, 2700, 1), offer(m('arms_fabricator'), 1, 6500, 2),
+    offer(m('efficiency_chip'), 1, 1500, 2), offer(m('overclock_chip'), 1, 2000, 2), offer(m('legendary_core'), 1, 20000, 4),
 ])
 SHOP['06_blueprints'] = ('blueprints', [
-    offer(m('blueprint'), 1, (BLUEPRINT_PRICE[t][0] * (1 if g.startswith('tacz:') else 2)) if t != 'legendary' else 40000,
+    offer(m('blueprint'), 1, (BLUEPRINT_PRICE[t][0] * (1 if g.startswith('tacz:') else 2)) if t != 'legendary' else 75000,
           BLUEPRINT_PRICE[t][1] if t != 'legendary' else 4, blueprint_nbt(g, n))
     for g, n, t, v in BLUEPRINTS
 ])
@@ -2248,6 +2256,30 @@ def clean(path):
     if os.path.isdir(path):
         shutil.rmtree(path)
 
+
+
+def guard_shop_prices():
+    """No buying from the Shopkeeper and selling to the Arms Dealer at a profit, even at the top rank (+20%): every shop
+    price is at least 1.6x what the dealer pays for the same item."""
+    dealer = {}
+    for e in price_entries:
+        dealer[(e['item'], e.get('nbt'))] = e['price']
+    raised = 0
+    for _key, (_cat, offers) in SHOP.items():
+        for o in offers:
+            pay = dealer.get((o['item'], o.get('nbt')))
+            if pay is None and o.get('nbt') is None:
+                pay = dealer.get((o['item'], None))
+            if pay is None:
+                continue
+            floor = math.ceil(pay * 1.6 * o.get('count', 1) / 5) * 5
+            if o['price'] < floor:
+                o['price'] = floor
+                raised += 1
+    return raised
+
+
+GUARDED = guard_shop_prices()
 
 def main():
     for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags', 'worldgen', 'forge',
