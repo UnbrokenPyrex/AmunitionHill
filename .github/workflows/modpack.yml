@@ -48,7 +48,10 @@ jobs:
           mkdir srv && cd srv
           unzip -q ../build/Ammunition-Hill-Server-*.zip
           ACCEPT_EULA=yes ./install-server.sh
-          ls mods | wc -l
+          ACCEPT_EULA=yes ./install-server.sh | tail -n 3   # a second run must keep every mod and download nothing
+          want=$(( $(grep -c . server-mods.tsv) + 1 )); have=$(ls mods/*.jar | wc -l)
+          echo "$have mods installed, $want expected"
+          [ "$have" -eq "$want" ] || { echo "::error::the install script lost mods"; exit 1; }
       - name: Start the server and run a few commands
         run: |
           cd srv

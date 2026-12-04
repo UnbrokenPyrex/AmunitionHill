@@ -26,7 +26,7 @@ while IFS=$'\t' read -r file hash url; do
   n=$((n + 1))
   if [ -f "mods/$file" ] && [ "$(sha1 "mods/$file")" = "$hash" ]; then continue; fi
   echo "[$n/$total] $file"
-  curl -fsSL --retry 3 -o "mods/$file" "$url"
+  curl -gfsSL --retry 3 -o "mods/$file" "$url"
   [ "$(sha1 "mods/$file")" = "$hash" ] || { echo "Download of $file is damaged, run the script again"; rm -f "mods/$file"; exit 1; }
 done < server-mods.tsv
 
@@ -34,7 +34,7 @@ done < server-mods.tsv
 for f in mods/*.jar; do
   name=$(basename "$f")
   case "$name" in tacztycoon-*) continue ;; esac
-  grep -q "^${name}	" server-mods.tsv || { echo "removing old $name"; rm -f "$f"; }
+  cut -f1 server-mods.tsv | grep -qxF -- "$name" || { echo "removing old $name"; rm -f "$f"; }
 done
 ls mods/tacztycoon-*.jar >/dev/null 2>&1 && [ "$(ls mods/tacztycoon-*.jar | wc -l)" -gt 1 ] && echo "Note: more than one tacztycoon jar in mods/, keep only the newest"
 
