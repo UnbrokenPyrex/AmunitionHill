@@ -1,0 +1,5 @@
+# Ammunition Hill: the body-part health overlay sits below the minimap instead of on top of it.
+[Overlay]
+	overlayPosition = "TOP_LEFT"
+	xOffset = 4
+	yOffset = 235

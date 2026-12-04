@@ -160,7 +160,9 @@ jobs:
           echo "time set 6000" | cmd
           echo "gamerule doMobSpawning false" | cmd
           echo "weather clear" | cmd
-          sleep 60
+          sleep 50
+          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ ~ 8" | cmd
+          sleep 10
           shot 01_spawn
           echo "gamemode spectator TycoonCI" | cmd
           echo "execute as TycoonCI at @s run tp @s ~ ~24 ~ 45 8" | cmd
@@ -189,7 +191,8 @@ jobs:
           grep -E "joined the game|left the game|lost connection|Disconnecting|kick|/ERROR\]|Exception|Caused by" srv/logs/latest.log | grep -v "^\s*at " | head -n 80 | cut -c1-400 || true
           echo "===== client configs ====="
           ls client/config | tr '\n' ' '; echo; ls client/config/xaero 2>/dev/null
-          for f in client/config/firstaid* client/config/improvedmobs* client/config/xaero/minimap* client/xaerominimap.txt client/config/xaerominimap* client/config/toughasnails/client.toml; do
+          ls -R client/config/improvedmobs client/config/xaero 2>/dev/null | head -n 30
+          for f in client/config/firstaid-client.toml client/config/improvedmobs/* client/config/xaero/minimap/* client/xaerohud.txt; do
             [ -f "$f" ] || continue; echo "== $f"; grep -inE "pos|location|corner|offset|overlay|hud|difficulty|show|display" "$f" | head -n 30 | cut -c1-200
           done
           echo "===== client ====="
