@@ -54,6 +54,8 @@ public class GunsmithBenchBlockEntity extends BlockEntity {
     };
     /** Set when a hopper/pipe delivers a gun or part: the bench then fits the part by itself. */
     private boolean autoPending;
+    private com.tacztycoon.machine.RedstoneMode redstone = com.tacztycoon.machine.RedstoneMode.IGNORED;
+    private final com.tacztycoon.machine.ComparatorOutput comparator = new com.tacztycoon.machine.ComparatorOutput();
     private final IItemHandler automation = new Automation();
     private LazyOptional<IItemHandler> handler = LazyOptional.of(() -> automation);
 
@@ -65,12 +67,27 @@ public class GunsmithBenchBlockEntity extends BlockEntity {
         return items;
     }
 
+    public com.tacztycoon.machine.RedstoneMode redstone() {
+        return redstone;
+    }
+
+    public void setRedstone(com.tacztycoon.machine.RedstoneMode mode) {
+        this.redstone = mode;
+        setChanged();
+    }
+
+    /** Comparator level: how full the output buffer is (finished guns and swapped parts waiting to be pulled). */
+    public int comparatorSignal() {
+        return com.tacztycoon.machine.ComparatorOutput.of(output);
+    }
+
     public ItemStackHandler output() {
         return output;
     }
 
     public static void serverTick(net.minecraft.world.level.Level level, BlockPos pos, BlockState state, GunsmithBenchBlockEntity be) {
-        if (be.autoPending && level.getGameTime() % 10 == 0) {
+        be.comparator.tick(level, pos, state.getBlock(), be::comparatorSignal);
+        if (be.autoPending && level.getGameTime() % 10 == 0 && be.redstone.allows(level.hasNeighborSignal(pos))) {
             be.autoInstall();
         }
     }
@@ -206,6 +223,7 @@ public class GunsmithBenchBlockEntity extends BlockEntity {
         tag.put("Items", items.serializeNBT());
         tag.put("Output", output.serializeNBT());
         tag.putBoolean("Auto", autoPending);
+        tag.putByte("Redstone", (byte) redstone.ordinal());
     }
 
     @Override
@@ -218,6 +236,7 @@ public class GunsmithBenchBlockEntity extends BlockEntity {
             output.deserializeNBT(tag.getCompound("Output"));
         }
         autoPending = tag.getBoolean("Auto");
+        redstone = com.tacztycoon.machine.RedstoneMode.byId(tag.getByte("Redstone"));
     }
 
     @Override

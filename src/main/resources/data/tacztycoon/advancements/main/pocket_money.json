@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/first_sale",
+  "display": {
+    "icon": {
+      "item": "minecraft:gold_nugget"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.pocket_money.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.pocket_money.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "lifetime",
+        "min": 1000
+      }
+    }
+  }
+}

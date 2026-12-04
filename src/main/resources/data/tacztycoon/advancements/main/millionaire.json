@@ -1,0 +1,30 @@
+{
+  "parent": "tacztycoon:main/arms_magnate",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:cash_brick"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.millionaire.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.millionaire.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "balance",
+        "min": 1000000
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

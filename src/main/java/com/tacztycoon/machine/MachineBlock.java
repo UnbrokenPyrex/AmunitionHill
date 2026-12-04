@@ -118,6 +118,25 @@ public class MachineBlock extends BaseEntityBlock {
 
     @SuppressWarnings("deprecation")
     @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof MachineBlockEntity machine) {
+            return machine.comparatorSignal();
+        }
+        if (be instanceof GeneratorBlockEntity generator) {
+            return generator.comparatorSignal();
+        }
+        return 0;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         if (!state.is(newState.getBlock())) {
             BlockEntity be = level.getBlockEntity(pos);

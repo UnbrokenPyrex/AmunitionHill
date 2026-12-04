@@ -1,0 +1,184 @@
+{
+  "category": "black_market",
+  "offers": [
+    {
+      "item": "tacztycoon:legendary_core",
+      "price": 15000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:overclock_chip",
+      "count": 2,
+      "price": 3000,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:efficiency_chip",
+      "count": 2,
+      "price": 2200,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:raw_chlorophyte",
+      "count": 8,
+      "price": 600,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:power_coil",
+      "count": 2,
+      "price": 600,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:arms_machinery",
+      "count": 4,
+      "price": 1400,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:gunmetal_casing",
+      "count": 20,
+      "price": 700,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:war_horn",
+      "price": 1500,
+      "rank": 1
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "price": 3500,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "price": 6000,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "price": 4000,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:elytra",
+      "price": 18000,
+      "rank": 3
+    },
+    {
+      "item": "minecraft:shulker_box",
+      "price": 2500,
+      "rank": 2
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 32,
+      "price": 600,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:frag_grenade",
+      "count": 16,
+      "price": 750,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:military_receiver",
+      "count": 2,
+      "price": 795,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:military_barrel",
+      "count": 2,
+      "price": 195,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:elite_receiver",
+      "count": 2,
+      "price": 2760,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:elite_barrel",
+      "count": 2,
+      "price": 990,
+      "rank": 3
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m249\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}",
+      "price": 3800,
+      "rank": 2
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:ai_awp\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}",
+      "price": 4200,
+      "rank": 2
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:scar_h\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}",
+      "price": 3050,
+      "rank": 2
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:aa12\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}",
+      "price": 3500,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:sunforge\",Tier:5}",
+      "price": 55000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:nightfall\",Tier:5}",
+      "price": 55000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:tempest\",Tier:5}",
+      "price": 55000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:dragonbreath\",Tier:5}",
+      "price": 55000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:thunderclap\",Tier:5}",
+      "price": 55000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:ironwall\",Tier:5}",
+      "price": 55000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:starfall\",Tier:5}",
+      "price": 55000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:worldbreaker\",Tier:5}",
+      "price": 55000,
+      "rank": 3
+    }
+  ]
+}

@@ -145,6 +145,60 @@ public final class TaczCompat {
         }
     }
 
+    /**
+     * The translation key TaCZ names a gun, ammo or attachment with (from its index, e.g. "tacz.gun.ak47.name"), so the
+     * server can send names the client can show. Null for anything else.
+     */
+    @Nullable
+    public static String nameKey(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        if (tag == null) {
+            return null;
+        }
+        resolve();
+        Method m;
+        String key;
+        if (tag.contains("GunId")) {
+            m = gunIndex;
+            key = tag.getString("GunId");
+        } else if (tag.contains("AmmoId")) {
+            m = ammoIndex;
+            key = tag.getString("AmmoId");
+        } else if (tag.contains("AttachmentId")) {
+            m = attachmentIndex;
+            key = tag.getString("AttachmentId");
+        } else {
+            return null;
+        }
+        ResourceLocation id = ResourceLocation.tryParse(key);
+        if (id == null || m == null) {
+            return null;
+        }
+        Optional<?> idx = lookup(m, id);
+        if (idx.isEmpty()) {
+            return null;
+        }
+        try {
+            Object pojo = idx.get().getClass().getMethod("getPojo").invoke(idx.get());
+            Object name = pojo.getClass().getMethod("getName").invoke(pojo);
+            return name instanceof String s && !s.isEmpty() ? s : null;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    /** A name for chat that the client shows correctly (TaCZ items are named client-side), hover shows the item. */
+    public static net.minecraft.network.chat.Component chatName(ItemStack stack) {
+        String key = nameKey(stack);
+        net.minecraft.network.chat.MutableComponent name = key != null
+                ? net.minecraft.network.chat.Component.translatable(key) : stack.getHoverName().copy();
+        ItemStack shown = stack.copyWithCount(1);
+        return net.minecraft.network.chat.Component.literal("[").append(name).append("]").withStyle(st -> st
+                .withColor(stack.getRarity().color)
+                .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_ITEM,
+                        new net.minecraft.network.chat.HoverEvent.ItemStackInfo(shown))));
+    }
+
     /** The ammo id a gun fires, or null if unknown. */
     @Nullable
     public static ResourceLocation ammoOf(ResourceLocation gunId) {

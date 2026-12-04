@@ -38,25 +38,43 @@ public final class ShopRegistry extends SimpleJsonResourceReloadListener {
     private volatile List<ShopOffer> offers = List.of();
     @Nullable
     private volatile List<ShopOffer> available;
+    @Nullable
+    private volatile List<ShopOffer> blackMarket;
 
     private ShopRegistry() {
         super(GSON, "tycoon_shop");
     }
 
-    /** Offers whose guns / ammo / attachments / blueprints exist in the installed TaCZ version. */
+    /** Offers whose guns / ammo / attachments / blueprints exist in the installed TaCZ version (not the Black Market pool). */
     public List<ShopOffer> offers() {
         List<ShopOffer> list = available;
         if (list == null) {
-            List<ShopOffer> filtered = new ArrayList<>();
-            for (ShopOffer offer : offers) {
-                if (TaczCompat.isAvailable(offer.stack())) {
-                    filtered.add(offer);
-                }
-            }
-            list = List.copyOf(filtered);
-            available = list;
+            filter();
+            list = available;
         }
         return list;
+    }
+
+    /** Everything the Black Market can pick from (see {@link BlackMarket}). */
+    public List<ShopOffer> blackMarketPool() {
+        List<ShopOffer> list = blackMarket;
+        if (list == null) {
+            filter();
+            list = blackMarket;
+        }
+        return list;
+    }
+
+    private void filter() {
+        List<ShopOffer> regular = new ArrayList<>();
+        List<ShopOffer> black = new ArrayList<>();
+        for (ShopOffer offer : offers) {
+            if (TaczCompat.isAvailable(offer.stack())) {
+                (BlackMarket.CATEGORY.equals(offer.category()) ? black : regular).add(offer);
+            }
+        }
+        blackMarket = List.copyOf(black);
+        available = List.copyOf(regular);
     }
 
     /** Every loaded offer, including ones for content that is not installed. */
@@ -67,6 +85,7 @@ public final class ShopRegistry extends SimpleJsonResourceReloadListener {
     /** Called after TaCZ reloads its gun packs. */
     public void invalidateAvailability() {
         available = null;
+        blackMarket = null;
     }
 
     @Override
@@ -114,6 +133,7 @@ public final class ShopRegistry extends SimpleJsonResourceReloadListener {
         }
         offers = List.copyOf(loaded);
         available = null;
+        blackMarket = null;
         TaczTycoon.LOGGER.info("Loaded {} tycoon shop offers", loaded.size());
     }
 }

@@ -8,8 +8,13 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-/** Client -> server: draw a blueprint at the Drafting Table. */
+/**
+ * Client -> server: draw a blueprint at the Drafting Table ({@code times} &gt; 0), make it the table's automatic job
+ * ({@code times == SET_JOB}) or clear the job ({@code times == CLEAR_JOB}).
+ */
 public record DraftPacket(int containerId, ResourceLocation recipe, int times) {
+    public static final int SET_JOB = 0;
+    public static final int CLEAR_JOB = -1;
 
     public static void encode(DraftPacket msg, FriendlyByteBuf buf) {
         buf.writeVarInt(msg.containerId);
@@ -25,7 +30,13 @@ public record DraftPacket(int containerId, ResourceLocation recipe, int times) {
         ServerPlayer player = ctx.get().getSender();
         if (player != null && player.containerMenu instanceof DraftingTableMenu menu
                 && menu.containerId == msg.containerId && menu.stillValid(player)) {
-            menu.draft(player, msg.recipe, msg.times);
+            if (msg.times == SET_JOB) {
+                menu.setJob(player, msg.recipe);
+            } else if (msg.times == CLEAR_JOB) {
+                menu.setJob(player, null);
+            } else {
+                menu.draft(player, msg.recipe, msg.times);
+            }
         }
     }
 }

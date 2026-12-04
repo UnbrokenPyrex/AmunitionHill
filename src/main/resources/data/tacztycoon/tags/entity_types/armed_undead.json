@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "tacztycoon:gunner_zombie",
+    "tacztycoon:soldier_zombie",
+    "tacztycoon:juggernaut",
+    "tacztycoon:blaze_trooper",
+    "tacztycoon:frost_raider",
+    "tacztycoon:warlord",
+    "tacztycoon:shock_trooper",
+    "tacztycoon:soul_reaper",
+    "tacztycoon:void_stalker",
+    "tacztycoon:demolisher",
+    "tacztycoon:overlord"
+  ]
+}

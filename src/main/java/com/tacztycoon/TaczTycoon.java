@@ -50,6 +50,7 @@ public class TaczTycoon {
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModEntities.ENTITY_TYPES.register(modBus);
         ModMenus.MENUS.register(modBus);
+        com.tacztycoon.registry.ModSounds.SOUNDS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);
         ModRecipes.TYPES.register(modBus);
@@ -67,6 +68,7 @@ public class TaczTycoon {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(com.tacztycoon.advancement.TycoonTrigger::register);
         // dispensers throw grenades
         event.enqueueWork(() -> ModItems.ITEMS.getEntries().forEach(entry -> {
             if (entry.get() instanceof GrenadeItem) {

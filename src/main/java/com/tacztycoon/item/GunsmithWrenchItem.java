@@ -81,14 +81,27 @@ public class GunsmithWrenchItem extends Item {
         }
         // sneak: pick the block up (it drops as an item, contents included)
         if (player != null && player.isShiftKeyDown()) {
+            level.playSound(null, pos, com.tacztycoon.registry.ModSounds.WRENCH.get(), SoundSource.BLOCKS, 1.0F, 0.8F);
             level.destroyBlock(pos, true, player);
+            return InteractionResult.CONSUME;
+        }
+        // a turret: report instead of turning it (it turns by itself)
+        if (level.getBlockEntity(pos) instanceof com.tacztycoon.turret.SentryTurretBlockEntity turret) {
+            if (player != null) {
+                player.displayClientMessage(Component.translatable("message.tacztycoon.turret_report",
+                        turret.ownerName().isEmpty() ? "-" : turret.ownerName(), turret.kills(),
+                        Component.translatable("gui.tacztycoon.turret.status." + turret.status()),
+                        String.format(java.util.Locale.ROOT, "%,d", turret.energy().getEnergyStored()),
+                        turret.redstone().label()).withStyle(ChatFormatting.GOLD), false);
+            }
+            level.playSound(null, pos, com.tacztycoon.registry.ModSounds.WRENCH.get(), SoundSource.BLOCKS, 0.6F, 1.3F);
             return InteractionResult.CONSUME;
         }
         // turn it a quarter clockwise
         if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
             level.setBlock(pos, state.setValue(BlockStateProperties.HORIZONTAL_FACING,
                     state.getValue(BlockStateProperties.HORIZONTAL_FACING).getClockWise()), Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 1.0F, 0.7F);
+            level.playSound(null, pos, com.tacztycoon.registry.ModSounds.WRENCH.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.CONSUME;
     }

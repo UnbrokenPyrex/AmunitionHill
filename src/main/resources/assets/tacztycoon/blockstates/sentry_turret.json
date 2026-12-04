@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "tacztycoon:block/sentry_turret"
+    },
+    "facing=east": {
+      "model": "tacztycoon:block/sentry_turret",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tacztycoon:block/sentry_turret",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tacztycoon:block/sentry_turret",
+      "y": 270
+    }
+  }
+}

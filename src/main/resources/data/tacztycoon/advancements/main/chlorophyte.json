@@ -1,0 +1,32 @@
+{
+  "parent": "tacztycoon:main/machine",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:chlorophyte_ingot"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.chlorophyte.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.chlorophyte.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacztycoon:chlorophyte_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

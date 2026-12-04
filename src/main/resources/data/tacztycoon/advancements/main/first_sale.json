@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/root",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:cash_bundle"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.first_sale.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.first_sale.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sell": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "sell"
+      }
+    }
+  }
+}

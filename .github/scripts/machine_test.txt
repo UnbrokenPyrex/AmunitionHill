@@ -69,3 +69,20 @@ setblock 40 121 -2 minecraft:hopper[facing=south]{Items:[{Slot:0b,id:"minecraft:
 setblock 50 121 0 tacztycoon:gunsmith_bench
 setblock 50 122 0 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:ak47",TycoonParts:{receiver:"tacztycoon:standard_receiver",barrel:"tacztycoon:standard_barrel",barrels:1,trigger:"tacztycoon:standard_trigger_group",stock:"tacztycoon:standard_stock"}}},{Slot:1b,id:"tacztycoon:military_barrel",Count:1b}]}
 setblock 50 120 0 minecraft:hopper[facing=down]
+forceload add 64 -16 95 31
+fill 54 120 4 80 120 14 minecraft:stone
+setblock 58 121 9 tacztycoon:sentry_turret[facing=east]
+data merge block 58 121 9 {Energy:50000,Items:{Items:[{Slot:0,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}},{Slot:1,id:"tacz:ammo",Count:64b,tag:{AmmoId:"tacz:9mm"}}]}}
+summon minecraft:husk 66 121 9 {NoAI:1b,Tags:["turrettest"],PersistenceRequired:1b}
+summon minecraft:husk 67 121 7 {NoAI:1b,Tags:["turrettest"],PersistenceRequired:1b}
+summon minecraft:husk 68 121 11 {NoAI:1b,Tags:["turrettest"],PersistenceRequired:1b}
+setblock 60 121 13 tacztycoon:arms_foundry
+data merge block 60 121 13 {Redstone:1b,Energy:150000,Items:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:3b},{Slot:1,id:"minecraft:coal",Count:3b}]}}
+setblock 64 121 13 tacztycoon:arms_foundry
+data merge block 64 121 13 {Redstone:1b,Energy:150000,Items:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:3b},{Slot:1,id:"minecraft:coal",Count:3b}]}}
+setblock 64 122 13 minecraft:redstone_block
+setblock 65 121 13 minecraft:comparator[facing=west]
+setblock 72 121 6 tacztycoon:drafting_table
+data merge block 72 121 6 {Job:"tacztycoon:drafting/scrap/glock_17",Inputs:{Items:[{Slot:0,id:"minecraft:paper",Count:4b},{Slot:1,id:"minecraft:blue_dye",Count:2b},{Slot:2,id:"minecraft:iron_ingot",Count:4b}]}}
+setblock 72 122 6 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:paper",Count:4b}]}
+setblock 72 120 6 minecraft:hopper[facing=down]

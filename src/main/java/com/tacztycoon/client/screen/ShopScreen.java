@@ -28,7 +28,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
     private static final int VISIBLE_ROWS = 8;
     private static final int LIST_X = 8;
     private static final int TAB_Y = 29;
-    private static final int TABS_PER_ROW = 6;
+    private static final int TABS_PER_ROW = 7;
     private static final int TAB_H = 13;
     private static final int SCROLL_W = 6;
 
@@ -221,6 +221,9 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
             List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(this.minecraft, offer.stack()));
             lines.add(Component.empty());
             lines.add(Component.translatable("gui.tacztycoon.price", Money.format(offer.priceCents())).withStyle(ChatFormatting.GREEN));
+            if ("black_market".equals(offer.category())) {
+                lines.add(Component.translatable("gui.tacztycoon.black_market_hint").withStyle(ChatFormatting.DARK_PURPLE));
+            }
             if (ClientData.rank() < offer.minRank()) {
                 lines.add(Component.translatable("gui.tacztycoon.requires_rank", Ranks.name(offer.minRank())).withStyle(ChatFormatting.RED));
             } else {

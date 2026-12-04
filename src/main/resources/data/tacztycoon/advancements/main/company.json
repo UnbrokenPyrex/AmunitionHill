@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/first_sale",
+  "display": {
+    "icon": {
+      "item": "minecraft:name_tag"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.company.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.company.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "company"
+      }
+    }
+  }
+}

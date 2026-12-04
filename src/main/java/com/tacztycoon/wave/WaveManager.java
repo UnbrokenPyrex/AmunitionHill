@@ -256,6 +256,9 @@ public final class WaveManager {
         }
 
         void begin() {
+            if (hordeNight) {
+                level.playSound(null, center, com.tacztycoon.registry.ModSounds.HORDE_SIREN.get(), SoundSource.HOSTILE, 8.0F, 1.0F);
+            }
             say(Component.translatable(hordeNight ? "message.tacztycoon.horde_night" : "message.tacztycoon.wave_begin", maxWaves)
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
             next();
@@ -435,6 +438,11 @@ public final class WaveManager {
 
         void end(boolean won, Component message) {
             say(message.copy().withStyle(won ? ChatFormatting.GOLD : ChatFormatting.RED));
+            if (won) {
+                for (ServerPlayer p : online()) {
+                    com.tacztycoon.advancement.TycoonTrigger.fire(p, hordeNight ? "horde_night" : "horde", maxWaves);
+                }
+            }
             if (!won) {
                 // the leftover horde crumbles to dust instead of roaming the world forever
                 for (UUID u : alive) {
@@ -505,7 +513,8 @@ public final class WaveManager {
             alive.add(mob.getUUID());
             level.sendParticles(ParticleTypes.LARGE_SMOKE, mob.getX(), mob.getY() + 1, mob.getZ(), 16, 0.3, 0.6, 0.3, 0.02);
             if (kind.isBoss()) {
-                level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2.0F, 0.8F);
+                level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), com.tacztycoon.registry.ModSounds.BOSS_ROAR.get(), SoundSource.HOSTILE, 3.0F,
+                        kind == EnemyKind.OVERLORD ? 0.8F : 1.0F);
                 say(Component.translatable("message.tacztycoon.boss_arrives", Component.translatable("entity.tacztycoon." + kind.id))
                         .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
             }

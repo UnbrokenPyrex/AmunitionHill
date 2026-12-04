@@ -53,6 +53,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     public static final int STATUS_SELECT = 2;
     public static final int STATUS_NO_POWER = 3;
     public static final int STATUS_BLOCKED = 4;
+    public static final int STATUS_REDSTONE = 5;
 
     private static final Map<RecipeManager, Map<MachineType, Set<Item>>> VALID_INPUTS = new WeakHashMap<>();
     private static final Map<RecipeManager, Map<MachineType, List<MachineRecipe>>> RECIPES = new WeakHashMap<>();
@@ -74,6 +75,10 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     private MachineRecipe current;
     private boolean inputsChanged = true;
     private int lastBatch;
+    private RedstoneMode redstone = RedstoneMode.IGNORED;
+    private boolean powered;
+    private final ComparatorOutput comparator = new ComparatorOutput();
+    private int soundCooldown;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -86,6 +91,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
                 case 4 -> Math.min(Short.MAX_VALUE, lastEnergyPerTick);
                 case 5 -> Math.min(Short.MAX_VALUE, energy.getMaxEnergyStored() / 1000);
                 case 6 -> Math.min(Short.MAX_VALUE, lastBatch);
+                case 7 -> redstone.ordinal();
                 default -> 0;
             };
         }
@@ -96,9 +102,11 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public int getCount() {
-            return 7;
+            return DATA_COUNT;
         }
     };
+
+    public static final int DATA_COUNT = 8;
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(ModBlockEntities.MACHINE.get(), pos, state, CAPACITY, MAX_RECEIVE);
@@ -208,6 +216,33 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
 
     public TycoonEnergyStorage energy() {
         return energy;
+    }
+
+    public RedstoneMode redstone() {
+        return redstone;
+    }
+
+    public void cycleRedstone() {
+        redstone = redstone.next();
+        setChanged();
+    }
+
+    /** Whether a redstone signal reaches the machine (multiblocks: any of their 27 blocks). */
+    protected boolean readPower(Level level) {
+        return level.hasNeighborSignal(worldPosition);
+    }
+
+    /** Comparator level: how full the inputs and the output are. */
+    public int comparatorSignal() {
+        return ComparatorOutput.of(items, 0, type.inputs() + 1);
+    }
+
+    /** Called when the comparator level changed (multiblocks also tell the comparators at their other blocks). */
+    protected void comparatorChanged(Level level) {
+    }
+
+    protected net.minecraft.sounds.SoundEvent runSound() {
+        return com.tacztycoon.registry.ModSounds.MACHINE_RUN.get();
     }
 
     /** How many crafts of this recipe the inputs and the output slot allow right now (up to {@link #parallel()}). */
@@ -352,9 +387,18 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private void tick(Level level, BlockPos pos, BlockState state) {
+        if ((level.getGameTime() + pos.asLong()) % 5L == 0L) {
+            powered = readPower(level);
+        }
+        if (comparator.tick(level, pos, state.getBlock(), this::comparatorSignal)) {
+            comparatorChanged(level);
+        }
         MachineRecipe recipe = findRecipe(level);
         boolean active = false;
-        if (recipe == null) {
+        if (!redstone.allows(powered)) {
+            status = STATUS_REDSTONE;
+            lastEnergyPerTick = 0;
+        } else if (recipe == null) {
             progress = 0;
             if (status != STATUS_SELECT) {
                 status = STATUS_IDLE;
@@ -385,6 +429,11 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
                     progress = 0;
                 }
             }
+        }
+        if (active && --soundCooldown <= 0) {
+            soundCooldown = 50 + level.getRandom().nextInt(20);
+            level.playSound(null, pos, runSound(), net.minecraft.sounds.SoundSource.BLOCKS, 0.35F,
+                    0.9F + level.getRandom().nextFloat() * 0.2F);
         }
         if (state.hasProperty(MachineBlock.LIT) && state.getValue(MachineBlock.LIT) != active) {
             level.setBlock(pos, state.setValue(MachineBlock.LIT, active), Block.UPDATE_ALL);
@@ -492,6 +541,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         tag.put("Items", items.serializeNBT());
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putFloat("Progress", progress);
+        tag.putByte("Redstone", (byte) redstone.ordinal());
         if (selected != null) {
             tag.putString("Selected", selected.toString());
         }
@@ -505,6 +555,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         }
         energy.setEnergy(tag.getInt("Energy"));
         progress = tag.getFloat("Progress");
+        redstone = RedstoneMode.byId(tag.getByte("Redstone"));
         selected = tag.contains("Selected") ? ResourceLocation.tryParse(tag.getString("Selected")) : null;
         inputsChanged = true;
     }

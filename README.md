@@ -20,7 +20,7 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 
 ## Install
 
-1. Download `tacztycoon-6.0.0.jar` (see *Download* below).
+1. Download `tacztycoon-7.0.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -135,9 +135,37 @@ The **Gunsmith Wrench** is this mod's engineer's hammer: it forms multiblocks, r
 
 **Automation everywhere:** machines and multiblocks take items and FE from pipes; the Combustion Generator takes fuel; the Shipping Crate sells whatever is piped in; and the **Gunsmith Bench** now fits parts by itself when guns and parts arrive by hopper or pipe (finished guns and the old parts come out the bottom).
 
+## Sentry Turrets
+
+The **Sentry Turret** holds one of **your** TaCZ guns and fires it through TaCZ at hostile mobs within 24 blocks: the gun's own bullets, sound and fire rate (at 75% damage), with a head that turns and tilts to aim. It never targets players. Give it a gun, ammo (loose rounds or filled ammo boxes) and FE (40 per shot); it reloads itself. Hoppers and pipes can feed it a gun and ammo and pull out spent ammo boxes, any FE cable powers it, redstone can switch it and a comparator reads its ammo. Turret kills of armed undead pay the owner half the bounty (all of it with a Defence License). The Gunsmith Wrench reports its owner, kills and status.
+
+## Redstone and automation
+
+Every Tycoon machine, multiblock, the Gunsmith Bench, the Drafting Table and the Sentry Turret has a **redstone button** in its screen: *Ignored*, *Needs a signal* or *Stops on a signal* (a multiblock listens on any of its 27 blocks). **Comparators** read how full a machine is (on a multiblock, from any of its blocks), the output of a bench or Drafting Table, and a turret's ammo.
+
+The **Drafting Table** now runs jobs: right-click a blueprint in its list to make it the automatic job. It draws one every two seconds from its **Auto in** slots (hoppers and pipes fill them) into its **Auto out** slots (pull them from below).
+
+## Delivery orders, companies and the player market
+
+* **Delivery orders.** Traders ask for a set amount of something (ammo, parts, guns, grenades, armour) by a deadline and pay a **bonus** on top of the normal price when it is complete. Everything you sell counts (Arms Dealer, Shipping Crates), or hand items in at the **Order Board**. 3 orders at a time (5 with a Contractor License); they refresh every dawn. `/tycoon orders` opens the board anywhere.
+* **Companies.** `/tycoon company create <name>` ($5,000) founds a company with a shared account; invite players, deposit, withdraw (owner), and set a **payroll share** (0-50% of every member's sales goes to the company and still counts towards their own rank). The company account shows under your balance.
+* **Player market.** Hold an item and `/tycoon market sell <price>` (or sneak-use a **Trading Post** with it). Anyone can buy it at a Trading Post or with `/tycoon market` (click twice to buy); sellers are paid even when offline, minus a 5% fee.
+
+## Endgame: licenses, the Black Market and prestige
+
+* **Business licenses** (Shopkeeper, Licenses tab; use once, permanent): Sales License Bronze/Silver/Gold (+5% on every sale each), Bounty License (+50% bounties), Logistics License (Shipping Crates pay 85% instead of 75%), Contractor License (+2 delivery orders), Defence License (turrets earn the full bounty).
+* **Black Market**: a Shopkeeper tab with six rare offers that change every in-game day (Legendary Cores and blueprints, elite guns and parts, chips, netherite, totems), one of each per player per day.
+* **Prestige**: at Arms Tycoon with $1,000,000 in cash, `/tycoon prestige` trades your cash and rank for a permanent **+10%** on every sale and a star next to your rank. Each prestige needs $1M more.
+
+## Advancements and sounds
+
+A **Tycoon advancement tree** (press L): your first sale, money milestones, ranks, prestige, machines, guns, multiblocks (all four for *Heavy Industry*), the Drafting Table job, Chlorophyte, the armed undead, hordes, the Warlord and the Overlord, turrets (and a turret with 100 kills), delivery orders, the market, companies, licenses and the Black Market.
+
+The mod has its own **sounds**: machines and multiblocks running, multiblocks forming, the wrench ratchet, turrets locking on and reloading, the cash register on every sale, rank-up and prestige fanfares, order chimes, the horde-night siren, the boss roar, and the new mobs' zaps, blinks and wails. Guns keep TaCZ's sounds.
+
 ## Tycoon Field Manual
 
-Every player gets the **Tycoon Field Manual** on their first join (or craft one: book + iron ingot). It covers everything, from money and machines to multiblock layouts (layer by layer), building guns, special guns and every enemy, with live recipes and item tooltips.
+Every player gets the **Tycoon Field Manual** on their first join (or craft one: book + iron ingot). It covers everything, from money, orders, companies and licenses to machines, redstone, multiblock layouts (layer by layer), building guns, special guns, turrets and every enemy, with live recipes and item tooltips.
 
 ## Armed undead and horde nights
 
@@ -345,6 +373,10 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 | `/tycoon` | Your balance, lifetime earnings and rank |
 | `/tycoon pay <player> <amount>` | Send money |
 | `/tycoon top` | Lifetime-earnings leaderboard |
+| `/tycoon orders` / `orders list` / `orders handin <n>` | Delivery orders: the board, a chat list, hand in from your inventory |
+| `/tycoon market` / `market sell <price>` | The player market / list the item in your hand |
+| `/tycoon company [create\|invite\|join\|leave\|kick\|deposit\|withdraw\|share\|disband\|list]` | Companies and their shared account |
+| `/tycoon prestige [confirm]` | Trade the top rank and $1M+ for a permanent sales bonus |
 | `/tycoon admin give\|take\|set\|setlifetime <player> <amount>` | Admin money tools (op) |
 | `/tycoon admin reset <player>` | Reset an account (op) |
 | `/tycoon wave start [player] [waves]` | Call a horde of armed undead on a player (op) |
@@ -357,7 +389,10 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 `removeGunSmithTableRecipes`, `convertOtherTableRecipes`, `lockGunSmithTables`, `creativeBypassLock`, `lockedBlocks`,
 `bountyPerKill`, `grenadesBreakBlocks`, `incendiaryPlacesFire`, `onlyOwnerCanPackUp`,
 `enemies.naturalSpawns`, `enemies.gunDamage`, `enemies.gunDropChance`, `enemies.bountyMultiplier`, `enemies.hordeNightInterval`,
-`enemies.hordeWaves`, `enemies.waveSizeMultiplier`, `enemies.waveRewardCash`, `enemies.overlordFromDay`, `giveManualOnJoin`.
+`enemies.hordeWaves`, `enemies.waveSizeMultiplier`, `enemies.waveRewardCash`, `enemies.overlordFromDay`, `giveManualOnJoin`,
+`economy.prestigeBonus`, `economy.prestigeCost`, `economy.blackMarketOffers`, `orders.ordersPerPlayer`, `orders.rewardMultiplier`,
+`orders.rerollCost`, `business.companyCost`, `business.membersCanWithdraw`, `business.marketFee`, `business.marketMaxListings`,
+`turrets.range`, `turrets.energyPerShot`, `turrets.damage`, `turrets.bountyRate`.
 
 `config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`.
 
@@ -381,11 +416,17 @@ Prices and shop stock are plain JSON, so a datapack can change them without touc
   ```
   `rank` is 0–4. Offers for mods that aren't installed are skipped automatically. Categories get a tab each.
 
+* `data/<any namespace>/tycoon_orders/*.json`: what traders order.
+  ```json
+  { "orders": [ { "item": "tacz:ammo", "nbt": "{AmmoId:\"tacz:9mm\"}", "min": 64, "max": 192, "rank": 0, "weight": 12 } ] }
+  ```
+  Shop offers in the category `black_market` form the Black Market's pool.
+
 Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallback unless you give them a price.
 
 ## Download
 
-Grab `tacztycoon-6.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-7.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Building from source

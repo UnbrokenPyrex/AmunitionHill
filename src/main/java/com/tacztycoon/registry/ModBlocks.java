@@ -75,6 +75,17 @@ public final class ModBlocks {
             () -> new MultiblockPartBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 12.0F)
                     .sound(SoundType.METAL).noOcclusion().noLootTable().isViewBlocking((s, l, p) -> false)));
 
+    // defence and trade
+    public static final RegistryObject<Block> SENTRY_TURRET = BLOCKS.register("sentry_turret",
+            () -> new com.tacztycoon.turret.SentryTurretBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(4.0F, 12.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()));
+    public static final RegistryObject<Block> ORDER_BOARD = BLOCKS.register("order_board",
+            () -> new com.tacztycoon.block.TradeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion(), com.tacztycoon.block.TradeBlock.Kind.ORDER_BOARD));
+    public static final RegistryObject<Block> TRADING_POST = BLOCKS.register("trading_post",
+            () -> new com.tacztycoon.block.TradeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.5F, 3.0F).sound(SoundType.WOOD).noOcclusion(), com.tacztycoon.block.TradeBlock.Kind.TRADING_POST));
+
     private static RegistryObject<Block> core(String name, MultiblockType type) {
         return BLOCKS.register(name, () -> new MultiblockCoreBlock(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.METAL).strength(5.0F, 12.0F).sound(SoundType.METAL).noOcclusion().noLootTable()

@@ -18,6 +18,7 @@ import java.util.Map;
 public class GunsmithBenchScreen extends AbstractContainerScreen<GunsmithBenchMenu> {
     private static final int PANEL_X = 176;
     private static final int PANEL_W = 128;
+    private final RedstoneButton redstone = new RedstoneButton(PANEL_X - 20, 3, GunsmithBenchMenu.REDSTONE_BUTTON);
 
     public GunsmithBenchScreen(GunsmithBenchMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -54,11 +55,12 @@ public class GunsmithBenchScreen extends AbstractContainerScreen<GunsmithBenchMe
             GuiDraw.slot(g, x + 7 + col * 18, y + GunsmithBenchMenu.INV_Y + 57);
         }
         GuiDraw.inset(g, x + PANEL_X + 3, y + 5, PANEL_W - 2, imageHeight - 10, 0xFF22262A);
+        redstone.render(g, x, y, menu.bench().redstone(), mouseX, mouseY);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        GuiDraw.fit(g, font, title, 8, 6, PANEL_X - 16, 0x404040, false);
+        GuiDraw.fit(g, font, title, 8, 6, PANEL_X - 16 - 16, 0x404040, false);
         GuiDraw.fit(g, font, Component.translatable("gui.tacztycoon.bench.gun"), GunsmithBenchMenu.GUN_X - 2, GunsmithBenchMenu.GUN_Y - 11, 30, 0x404040, false);
         GuiDraw.fit(g, font, Component.translatable("gui.tacztycoon.bench.part"), GunsmithBenchMenu.PART_X - 4, GunsmithBenchMenu.PART_Y - 11, 30, 0x404040, false);
         g.drawString(font, playerInventoryTitle, 8, inventoryLabelY, 0x404040, false);
@@ -145,6 +147,17 @@ public class GunsmithBenchScreen extends AbstractContainerScreen<GunsmithBenchMe
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBackground(g);
         super.render(g, mouseX, mouseY, partialTick);
+        if (redstone.tooltip(g, font, leftPos, topPos, menu.bench().redstone(), mouseX, mouseY)) {
+            return;
+        }
         renderTooltip(g, mouseX, mouseY);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && redstone.click(mouseX, mouseY, leftPos, topPos, menu.containerId)) {
+            return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 }

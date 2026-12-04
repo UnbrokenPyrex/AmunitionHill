@@ -34,6 +34,9 @@ public final class EnemyEvents {
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent event) {
         DamageSource src = event.getSource();
+        if (src.getEntity() instanceof com.tacztycoon.turret.SentryGunner && src.getDirectEntity() != src.getEntity()) {
+            event.setAmount((float) (event.getAmount() * TycoonConfig.COMMON.turretDamage.get()));
+        }
         if (src.getEntity() instanceof TycoonEnemy mob && src.getDirectEntity() != null && src.getDirectEntity() != mob) {
             event.setAmount((float) (event.getAmount() * TycoonConfig.COMMON.enemyGunDamage.get()));
             mob.onHit(event.getEntity(), event.getAmount());
@@ -42,6 +45,28 @@ public final class EnemyEvents {
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
+        // Sentry Turret kills: counted on the turret; armed undead pay their owner part of the bounty
+        if (event.getSource().getEntity() instanceof com.tacztycoon.turret.SentryGunner gunner && !event.getEntity().level().isClientSide) {
+            com.tacztycoon.turret.SentryTurretBlockEntity turret = gunner.turret();
+            if (turret != null) {
+                turret.onKill(event.getEntity());
+                if (event.getEntity() instanceof TycoonEnemy mob && turret.owner() != null) {
+                    net.minecraft.server.MinecraftServer server = mob.getServer();
+                    boolean full = com.tacztycoon.economy.Bank.get(server).perk(turret.owner(), com.tacztycoon.economy.Licenses.DEFENCE) > 0;
+                    double rate = full ? 1.0D : TycoonConfig.COMMON.turretBountyRate.get();
+                    double licence = com.tacztycoon.economy.Bank.get(server).perk(turret.owner(), com.tacztycoon.economy.Licenses.BOUNTY) > 0 ? 1.5D : 1.0D;
+                    long cents = Money.toCents(mob.kind().bounty * TycoonConfig.COMMON.enemyBountyMultiplier.get() * rate * licence);
+                    if (cents > 0) {
+                        EconomyService.payForGoods(server, turret.owner(), cents, 1.0D);
+                        ServerPlayer owner = server.getPlayerList().getPlayer(turret.owner());
+                        if (owner != null) {
+                            EconomyService.sync(owner);
+                        }
+                    }
+                }
+            }
+            return;
+        }
         if (!(event.getEntity() instanceof TycoonEnemy mob)) {
             return;
         }
@@ -50,6 +75,9 @@ public final class EnemyEvents {
         double mult = TycoonConfig.COMMON.enemyBountyMultiplier.get();
         if (killer == null || mult <= 0) {
             return;
+        }
+        if (com.tacztycoon.economy.Bank.get(killer.server).perk(killer.getUUID(), com.tacztycoon.economy.Licenses.BOUNTY) > 0) {
+            mult *= 1.5D;
         }
         long paid = EconomyService.payForGoods(killer.server, killer.getUUID(), Money.toCents(mob.kind().bounty * mult), 1.0D);
         if (paid > 0) {

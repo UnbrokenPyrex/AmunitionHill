@@ -1,0 +1,47 @@
+{
+  "parent": "tacztycoon:main/multiblock",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:power_coil"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.all_multiblocks.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.all_multiblocks.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "industrial_foundry": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "multiblock:industrial_foundry"
+      }
+    },
+    "precision_lathe": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "multiblock:precision_lathe"
+      }
+    },
+    "ammunition_plant": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "multiblock:ammunition_plant"
+      }
+    },
+    "assembly_line": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "multiblock:assembly_line"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

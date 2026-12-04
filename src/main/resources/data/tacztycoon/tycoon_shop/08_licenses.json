@@ -1,0 +1,40 @@
+{
+  "category": "licenses",
+  "offers": [
+    {
+      "item": "tacztycoon:sales_license_bronze",
+      "price": 25000,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:sales_license_silver",
+      "price": 100000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:sales_license_gold",
+      "price": 400000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:bounty_license",
+      "price": 60000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:logistics_license",
+      "price": 80000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:contractor_license",
+      "price": 50000,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:defence_license",
+      "price": 40000,
+      "rank": 1
+    }
+  ]
+}

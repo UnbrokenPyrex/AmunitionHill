@@ -22,8 +22,17 @@ public class BalanceHud implements IGuiOverlay {
         Font font = mc.font;
         String money = Money.compact(ClientData.balance());
         Component rank = Ranks.name(ClientData.rank());
+        if (ClientData.prestige() > 0) {
+            rank = rank.copy().append(Component.literal(" \u2605" + (ClientData.prestige() > 1 ? ClientData.prestige() : ""))
+                    .withStyle(net.minecraft.ChatFormatting.GOLD));
+        }
+        String company = ClientData.company().isEmpty() ? null
+                : ClientData.company() + ": " + Money.compact(ClientData.companyBalance());
         int w = Math.max(font.width(money) + 12, font.width(rank)) + 6;
-        int h = 22;
+        if (company != null) {
+            w = Math.max(w, font.width(company) + 6);
+        }
+        int h = company == null ? 22 : 32;
         int x;
         int y;
         switch (TycoonConfig.CLIENT.hudCorner.get()) {
@@ -51,5 +60,8 @@ public class BalanceHud implements IGuiOverlay {
         graphics.fill(x + 6, y + 4, x + 11, y + 9, 0xFFF4D36B);
         graphics.drawString(font, money, x + 15, y + 3, 0xFF7CF07C, true);
         graphics.drawString(font, rank, x + 5, y + 12, 0xFFB0B0B0, true);
+        if (company != null) {
+            graphics.drawString(font, company, x + 5, y + 22, 0xFF8FC2FF, true);
+        }
     }
 }

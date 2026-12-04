@@ -24,7 +24,8 @@ public class ShopkeeperEntity extends TycoonNpc {
     protected void openFor(ServerPlayer player) {
         EconomyService.sync(player);
         final int npcId = this.getId();
-        final List<ShopOffer> offers = ShopRegistry.INSTANCE.offers();
+        final List<ShopOffer> offers = new java.util.ArrayList<>(ShopRegistry.INSTANCE.offers());
+        offers.addAll(com.tacztycoon.economy.BlackMarket.today(player.server));
         NetworkHooks.openScreen(player,
                 new SimpleMenuProvider((containerId, inventory, p) -> new ShopMenu(containerId, inventory, npcId, offers), this.getDisplayName()),
                 buf -> {

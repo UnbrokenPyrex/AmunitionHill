@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/wrench",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:arms_machinery"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.multiblock.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.multiblock.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "multiblock"
+      }
+    }
+  }
+}

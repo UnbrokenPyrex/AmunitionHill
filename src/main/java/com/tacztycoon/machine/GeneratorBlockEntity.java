@@ -83,7 +83,15 @@ public class GeneratorBlockEntity extends BlockEntity implements MenuProvider {
         be.tick(level, pos, state);
     }
 
+    private final ComparatorOutput comparator = new ComparatorOutput();
+
+    /** Comparator level: how full the fuel slot is. */
+    public int comparatorSignal() {
+        return ComparatorOutput.of(items);
+    }
+
     private void tick(Level level, BlockPos pos, BlockState state) {
+        comparator.tick(level, pos, state.getBlock(), this::comparatorSignal);
         if (burnTime > 0) {
             burnTime--;
             energy.generate(GENERATION);

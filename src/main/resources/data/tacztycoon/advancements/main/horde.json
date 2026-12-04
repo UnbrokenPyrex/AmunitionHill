@@ -1,0 +1,38 @@
+{
+  "parent": "tacztycoon:main/first_kill",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:war_horn"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.horde.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.horde.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "night": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "horde_night"
+      }
+    },
+    "horn": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "horde"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "night",
+      "horn"
+    ]
+  ]
+}

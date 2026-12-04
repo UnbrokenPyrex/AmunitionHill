@@ -57,17 +57,23 @@ public class SellMenu extends AbstractContainerMenu {
         PriceTable table = PriceTable.server();
         long total = 0L;
         int count = 0;
+        java.util.List<ItemStack> sold = new java.util.ArrayList<>();
         for (int i = 0; i < SELL_SLOTS; i++) {
             ItemStack stack = sellContainer.getItem(i);
             long value = table.stackCents(stack);
             if (value > 0) {
                 total += value;
                 count += stack.getCount();
+                sold.add(stack.copy());
                 sellContainer.setItem(i, ItemStack.EMPTY);
             }
         }
         if (total > 0) {
             EconomyService.sellFromMenu(player, total, count);
+            com.tacztycoon.orders.Orders orders = com.tacztycoon.orders.Orders.get(player.server);
+            for (ItemStack s : sold) {
+                orders.deliver(player.server, player.getUUID(), s);
+            }
         } else {
             player.displayClientMessage(Component.translatable("message.tacztycoon.nothing_to_sell").withStyle(ChatFormatting.RED), true);
         }

@@ -1,0 +1,20 @@
+forceload add 176 184 210 230
+fill 178 -60 194 200 -55 222 minecraft:air
+fill 178 -61 194 200 -61 222 minecraft:smooth_stone
+setblock 182 -60 200 tacztycoon:order_board[facing=north]
+setblock 185 -60 200 tacztycoon:trading_post[facing=north]
+setblock 188 -60 200 tacztycoon:sentry_turret[facing=north]
+data merge block 188 -60 200 {Items:{Items:[{Slot:0,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:hk416d",GunFireMode:"AUTO",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}}]}}
+setblock 191 -60 200 tacztycoon:drafting_table[facing=north]
+data merge block 191 -60 200 {Job:"tacztycoon:drafting/scrap/glock_17",Inputs:{Items:[{Slot:0,id:"minecraft:paper",Count:30b},{Slot:1,id:"minecraft:blue_dye",Count:6b},{Slot:2,id:"minecraft:iron_ingot",Count:14b}]}}
+setblock 194 -60 200 tacztycoon:arms_foundry[facing=north]
+data merge block 194 -60 200 {Redstone:1b,Energy:150000,Items:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:40b},{Slot:1,id:"minecraft:coal",Count:40b}]}}
+setblock 195 -60 200 minecraft:comparator[facing=west]
+setblock 196 -60 200 minecraft:redstone_wire
+setblock 197 -60 200 minecraft:redstone_lamp
+setblock 194 -60 201 minecraft:lever[face=floor,powered=true]
+setblock 186 -60 212 tacztycoon:sentry_turret[facing=east]
+data merge block 186 -60 212 {Energy:50000,Items:{Items:[{Slot:0,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:ak47",GunFireMode:"AUTO",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}},{Slot:1,id:"tacz:ammo",Count:64b,tag:{AmmoId:"tacz:762x39"}},{Slot:2,id:"tacz:ammo",Count:64b,tag:{AmmoId:"tacz:762x39"}}]}}
+summon minecraft:husk 194 -60 211 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["v7target"]}
+summon minecraft:husk 195 -60 213 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["v7target"]}
+summon tacztycoon:gunner_zombie 193 -60 215 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["v7target"]}

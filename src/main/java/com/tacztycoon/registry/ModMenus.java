@@ -32,6 +32,9 @@ public final class ModMenus {
     public static final RegistryObject<MenuType<DraftingTableMenu>> DRAFTING_TABLE = MENUS.register("drafting_table",
             () -> IForgeMenuType.create(DraftingTableMenu::fromNetwork));
 
+    public static final RegistryObject<MenuType<com.tacztycoon.turret.SentryTurretMenu>> SENTRY_TURRET = MENUS.register("sentry_turret",
+            () -> IForgeMenuType.create(com.tacztycoon.turret.SentryTurretMenu::fromNetwork));
+
     private ModMenus() {
     }
 }

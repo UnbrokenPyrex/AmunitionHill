@@ -36,6 +36,7 @@ public final class CommonEvents {
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(PriceRegistry.INSTANCE);
         event.addListener(ShopRegistry.INSTANCE);
+        event.addListener(com.tacztycoon.orders.OrderRegistry.INSTANCE);
     }
 
     /** Fires for each joining player, and for everyone after /reload. */
@@ -55,15 +56,33 @@ public final class CommonEvents {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             EconomyService.onLogin(player);
+            com.tacztycoon.orders.Orders.get(player.server).refresh(player.server, player.getUUID());
             // a Tycoon Field Manual on the first visit
-            net.minecraft.nbt.CompoundTag data = player.getPersistentData();
-            if (com.tacztycoon.config.TycoonConfig.COMMON.giveManualOnJoin.get() && !data.getBoolean("tacztycoon_manual")) {
-                data.putBoolean("tacztycoon_manual", true);
+            net.minecraft.nbt.CompoundTag data = com.tacztycoon.economy.EconomyService.tycoonData(player);
+            boolean had = data.getBoolean("Manual") || player.getPersistentData().getBoolean("tacztycoon_manual");
+            if (com.tacztycoon.config.TycoonConfig.COMMON.giveManualOnJoin.get() && !had) {
+                data.putBoolean("Manual", true);
                 net.minecraft.world.item.ItemStack book = new net.minecraft.world.item.ItemStack(com.tacztycoon.registry.ModItems.TYCOON_MANUAL.get());
                 if (!player.getInventory().add(book)) {
                     player.drop(book, false);
                 }
             }
+        }
+    }
+
+    /** Delivery orders roll over at dawn; company accounts reach their members' screens once a second. */
+    @SubscribeEvent
+    public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) {
+            return;
+        }
+        net.minecraft.server.MinecraftServer server = event.getServer();
+        if (server.getTickCount() % 20 != 0) {
+            return;
+        }
+        com.tacztycoon.orders.Orders.get(server).tick(server);
+        for (com.tacztycoon.economy.Companies.Company c : com.tacztycoon.economy.Companies.get(server).takeDirty()) {
+            EconomyService.syncCompany(server, c);
         }
     }
 
@@ -82,6 +101,7 @@ public final class CommonEvents {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         TycoonCommand.register(event.getDispatcher());
+        com.tacztycoon.command.BusinessCommands.register(event.getDispatcher());
     }
 
     /** Tycoon mode: TaCZ gun smith tables are closed so guns and ammo come from the factory. */

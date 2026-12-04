@@ -71,6 +71,28 @@ public class GunsmithBenchMenu extends AbstractContainerMenu {
             addSlot(new Slot(inv, col, 8 + col * 18, INV_Y + 58));
         }
         refresh();
+        addDataSlot(new net.minecraft.world.inventory.DataSlot() {
+            @Override
+            public int get() {
+                return bench.redstone().ordinal();
+            }
+
+            @Override
+            public void set(int value) {
+                bench.setRedstone(com.tacztycoon.machine.RedstoneMode.byId(value));
+            }
+        });
+    }
+
+    public static final int REDSTONE_BUTTON = 0;
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id == REDSTONE_BUTTON) {
+            bench.setRedstone(bench.redstone().next());
+            return true;
+        }
+        return false;
     }
 
     public static GunsmithBenchMenu fromNetwork(int id, Inventory inv, FriendlyByteBuf buf) {

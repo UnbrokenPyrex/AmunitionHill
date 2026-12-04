@@ -1,0 +1,992 @@
+{
+  "orders": [
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:9mm\"}",
+      "min": 64,
+      "max": 192,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:45acp\"}",
+      "min": 64,
+      "max": 192,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:12g\"}",
+      "min": 64,
+      "max": 192,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:22wmr\"}",
+      "min": 64,
+      "max": 192,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:45_70\"}",
+      "min": 64,
+      "max": 192,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:50ae\"}",
+      "min": 64,
+      "max": 160,
+      "rank": 1,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:762x39\"}",
+      "min": 64,
+      "max": 160,
+      "rank": 1,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:556x45\"}",
+      "min": 64,
+      "max": 160,
+      "rank": 1,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:545x39\"}",
+      "min": 64,
+      "max": 160,
+      "rank": 1,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:762x54\"}",
+      "min": 64,
+      "max": 160,
+      "rank": 1,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:792x57\"}",
+      "min": 64,
+      "max": 160,
+      "rank": 1,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:57x28\"}",
+      "min": 32,
+      "max": 128,
+      "rank": 2,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:46x30\"}",
+      "min": 32,
+      "max": 128,
+      "rank": 2,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:357mag\"}",
+      "min": 32,
+      "max": 128,
+      "rank": 2,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:500mag\"}",
+      "min": 32,
+      "max": 128,
+      "rank": 2,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:58x42\"}",
+      "min": 32,
+      "max": 128,
+      "rank": 2,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:308\"}",
+      "min": 32,
+      "max": 128,
+      "rank": 2,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:30_06\"}",
+      "min": 32,
+      "max": 128,
+      "rank": 2,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:300blk\"}",
+      "min": 16,
+      "max": 64,
+      "rank": 3,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:338\"}",
+      "min": 16,
+      "max": 64,
+      "rank": 3,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:50bmg\"}",
+      "min": 16,
+      "max": 64,
+      "rank": 3,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:762x25\"}",
+      "min": 64,
+      "max": 192,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:68x51fury\"}",
+      "min": 16,
+      "max": 64,
+      "rank": 3,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:rpg_rocket\"}",
+      "min": 4,
+      "max": 16,
+      "rank": 3,
+      "weight": 12
+    },
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"tacz:40mm\"}",
+      "min": 4,
+      "max": 16,
+      "rank": 3,
+      "weight": 12
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:glock_17\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:cz75\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m1911\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:uzi\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:db_short\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:tec_9\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:taurus943\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m1897\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:springfield1873\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m1866\"}",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:p320\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:deagle\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hk_mp5a5\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:ump45\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m870\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:db_long\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:sks_tactical\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:ak47\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:type_81\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m16a1\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:b93r\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m9a4\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hk_mk23\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:rhino357\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:kar98\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:spas_12\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m1014\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:ak74m\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:svd\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:g36k\"}",
+      "min": 1,
+      "max": 3,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:vector45\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:p90\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:deagle_golden\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m4a1\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hk416d\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m16a4\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:scar_l\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:aug\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:qbz_95\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:rpk\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:mk14\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hk_g3\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m700\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:taurus500\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:timeless50\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hk_mp7a1\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:ak12\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:mk18\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:urgi\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:qr_24\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:qbz_191\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:spr15hb\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:fn_fal\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:scar_mk20\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:lonetrail\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:pkm\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:rpg7\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m320\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:scar_h\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:aa12\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m249\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:ai_awp\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m95\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:m107\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:minigun\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:fn_evolys\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hcar\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:mcx_spear_lt\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:mrad\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:hm50b\"}",
+      "min": 1,
+      "max": 2,
+      "rank": 3,
+      "weight": 4
+    },
+    {
+      "item": "tacztycoon:scrap_barrel",
+      "min": 4,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:scrap_receiver",
+      "min": 4,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:scrap_trigger_group",
+      "min": 4,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:scrap_stock",
+      "min": 4,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:standard_barrel",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:standard_receiver",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:standard_trigger_group",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:standard_stock",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:military_barrel",
+      "min": 4,
+      "max": 16,
+      "rank": 2,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:military_receiver",
+      "min": 4,
+      "max": 16,
+      "rank": 2,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:military_trigger_group",
+      "min": 4,
+      "max": 16,
+      "rank": 2,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:military_stock",
+      "min": 4,
+      "max": 16,
+      "rank": 2,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:elite_barrel",
+      "min": 4,
+      "max": 16,
+      "rank": 3,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:elite_receiver",
+      "min": 4,
+      "max": 16,
+      "rank": 3,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:elite_trigger_group",
+      "min": 4,
+      "max": 16,
+      "rank": 3,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:elite_stock",
+      "min": 4,
+      "max": 16,
+      "rank": 3,
+      "weight": 5
+    },
+    {
+      "item": "tacztycoon:gun_steel_ingot",
+      "min": 32,
+      "max": 96,
+      "weight": 6
+    },
+    {
+      "item": "tacztycoon:gun_steel_sheet",
+      "min": 32,
+      "max": 96,
+      "weight": 6
+    },
+    {
+      "item": "tacztycoon:tactical_alloy_ingot",
+      "min": 32,
+      "max": 96,
+      "rank": 1,
+      "weight": 6
+    },
+    {
+      "item": "tacztycoon:smokeless_powder",
+      "min": 32,
+      "max": 96,
+      "rank": 1,
+      "weight": 6
+    },
+    {
+      "item": "tacztycoon:pistol_casings",
+      "min": 32,
+      "max": 96,
+      "weight": 6
+    },
+    {
+      "item": "tacztycoon:rifle_casings",
+      "min": 32,
+      "max": 96,
+      "weight": 6
+    },
+    {
+      "item": "tacztycoon:frag_grenade",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacztycoon:incendiary_grenade",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacztycoon:smoke_grenade",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacztycoon:flashbang",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacztycoon:cryo_grenade",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacztycoon:shock_grenade",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 4
+    },
+    {
+      "item": "tacztycoon:tactical_helmet",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 2
+    },
+    {
+      "item": "tacztycoon:tactical_vest",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 2
+    },
+    {
+      "item": "tacztycoon:tactical_leggings",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 2
+    },
+    {
+      "item": "tacztycoon:tactical_boots",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 2
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_helmet",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 2
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_vest",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 2
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_leggings",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 2
+    },
+    {
+      "item": "tacztycoon:heavy_tactical_boots",
+      "min": 1,
+      "max": 2,
+      "rank": 2,
+      "weight": 2
+    }
+  ]
+}

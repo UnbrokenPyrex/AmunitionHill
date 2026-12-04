@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "tacztycoon:tycoon_manual"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.root.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "tacztycoon:textures/block/gunmetal_casing.png"
+  },
+  "criteria": {
+    "join": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

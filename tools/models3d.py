@@ -380,6 +380,61 @@ def paint_grate(img, x0, y0, w, h, rng):
             _px(img, x0 + x, y0 + y, pal[3] if (x % 3 == 0 or y % 3 == 0) else pal[0])
 
 
+def paint_notices(img, x0, y0, w, h, rng):
+    """Cork board with pinned order slips."""
+    cork = [hexc(c) for c in ('#7a5530', '#8f6a3c', '#a47c48', '#b8915a')]
+    for y in range(h):
+        for x in range(w):
+            _px(img, x0 + x, y0 + y, cork[rng.randrange(len(cork))])
+    papers = [hexc('#f2ecd8'), hexc('#e8dfb8'), hexc('#f6f6f0'), hexc('#d9e6f2')]
+    ink = hexc('#5a5248')
+    pins = [hexc('#d23a2a'), hexc('#2a6ad2'), hexc('#e0b030')]
+    tries = 0
+    placed = 0
+    taken = set()
+    while placed < max(2, (w * h) // 24) and tries < 60:
+        tries += 1
+        pw, ph = rng.randint(3, 5), rng.randint(4, 6)
+        if pw >= w - 1 or ph >= h - 1:
+            break
+        px, py = rng.randint(1, w - pw - 1), rng.randint(1, h - ph - 1)
+        cells = {(px + i, py + j) for i in range(pw) for j in range(ph)}
+        if cells & taken:
+            continue
+        taken |= cells
+        paper = papers[rng.randrange(len(papers))]
+        for (cx, cy) in cells:
+            _px(img, x0 + cx, y0 + cy, paper)
+        for j in range(py + 2, py + ph - 1, 1):
+            for i in range(px + 1, px + pw - 1):
+                if rng.random() < 0.7:
+                    _px(img, x0 + i, y0 + j, ink)
+        _px(img, x0 + px + pw // 2, y0 + py, pins[rng.randrange(len(pins))])
+        placed += 1
+
+
+def paint_awning(img, x0, y0, w, h, rng):
+    red, white = hexc('#b8302a'), hexc('#efe8dc')
+    shade_r, shade_w = hexc('#8c2420'), hexc('#d6cfc2')
+    for y in range(h):
+        for x in range(w):
+            stripe = (x // 2) % 2 == 0
+            c = red if stripe else white
+            if y == h - 1:
+                c = shade_r if stripe else shade_w
+            _px(img, x0 + x, y0 + y, c)
+
+
+def paint_sensor(img, x0, y0, w, h, rng, lit):
+    paint_panel(img, x0, y0, w, h, PAL['dark'], rng, rivets=False)
+    cx, cy = x0 + w // 2, y0 + h // 2
+    lens = hexc('#ff3a2a') if lit else hexc('#c02a20')
+    for dx in (-1, 0):
+        for dy in (-1, 0):
+            _px(img, cx + dx, cy + dy, lens)
+    _px(img, cx - 1, cy - 1, hexc('#ffb0a0'))
+
+
 def paint(img, mat, rect, face, rng, lit, frame):
     x0, y0, w, h = rect
     side = face not in ('up', 'down')
@@ -429,6 +484,12 @@ def paint(img, mat, rect, face, rng, lit, frame):
         paint_port(img, x0, y0, w, h, rng, mat[5:])
     elif mat == 'grate':
         paint_grate(img, x0, y0, w, h, rng)
+    elif mat == 'notices':
+        paint_notices(img, x0, y0, w, h, rng)
+    elif mat == 'awning':
+        paint_awning(img, x0, y0, w, h, rng)
+    elif mat == 'sensor':
+        paint_sensor(img, x0, y0, w, h, rng, lit)
     else:
         raise ValueError(mat)
 
@@ -665,6 +726,52 @@ DRAFTING = legs(1, 15, 2, 14, 8, 'wood') + [
     # T-square and pencil
     B((2, 10.6, 3), (3, 11, 12), 'brass', rot=(22.5, 'x', (8, 9.5, 8))),
     B((9, 10.6, 5), (13, 10.9, 5.5), 'red', rot=(22.5, 'x', (8, 9.5, 8))),
+]
+
+
+# Sentry Turret: a braced tripod and turntable (the block model), a yoke that turns ("head") and a tilting gun cradle
+# with a sensor ("cradle"); the gun itself is drawn by the block entity renderer. Front (the way it aims) is north.
+TURRET = [
+    B((1, 0, 1), (15, 1.5, 15), 'gunmetal', faces={d: 'hazard_band' for d in ('north', 'south', 'east', 'west')}),
+    B((0, 0, 6), (2, 2.5, 10), 'dark'), B((14, 0, 6), (16, 2.5, 10), 'dark'),
+    B((6, 0, 0), (10, 2.5, 2), 'dark'), B((6, 0, 14), (10, 2.5, 16), 'dark'),
+    B((4.5, 1.5, 4.5), (11.5, 8.5, 11.5), 'olive', faces={'south': 'port_energy'}),
+    B((5, 8.5, 5), (11, 9.5, 11), 'gunmetal', faces={'up': 'vent'}),
+    B((4, 9.5, 4), (12, 11, 12), 'dark'),
+    # head: turns with the target
+    B((4.5, 11, 4.5), (11.5, 12, 11.5), 'gunmetal', part='head'),
+    B((3, 11.5, 6), (4.5, 15.5, 10), 'olive', part='head'), B((11.5, 11.5, 6), (13, 15.5, 10), 'olive', part='head'),
+    B((12.5, 11.5, 9), (15.5, 14.5, 13), 'olive', faces={'east': 'hazard_band'}, part='head'),
+    B((13, 14.5, 10), (15, 15, 12), 'brass', part='head'),
+    # cradle: tilts with the gun
+    B((5, 12, 5.5), (11, 13, 10.5), 'dark', part='cradle'),
+    B((4.5, 12.5, 7), (11.5, 14.5, 9), 'gunmetal', part='cradle'),
+    B((6.5, 14.5, 3.5), (9.5, 16.5, 6.5), 'dark', faces={'north': 'sensor'}, part='cradle'),
+    B((7.5, 16.5, 5), (8.5, 18, 6), 'chrome', part='cradle'),
+]
+
+# Order Board: a cork notice board with pinned order slips, on two posts under a small roof.
+ORDER_BOARD = [
+    B((1, 0, 7), (3, 17, 9), 'wood'), B((13, 0, 7), (15, 17, 9), 'wood'),
+    B((2.5, 4, 7.5), (13.5, 15, 8.5), 'wood', faces={'north': 'notices', 'south': 'notices'}),
+    B((2, 15, 7), (14, 16, 9), 'wood'),
+    B((0.5, 16.5, 5.5), (15.5, 17.5, 10.5), 'red'),
+    B((3, 2, 6.5), (13, 3, 9.5), 'wood'),
+    B((4, 11, 6.8), (7, 14, 7.5), 'blueprint'),
+]
+
+# Trading Post: a market stall - counter with goods and a cash box, striped awning on posts.
+TRADING_POST = [
+    B((0, 0, 3), (16, 9, 14), 'wood'),
+    B((-0.5, 9, 2.5), (16.5, 10, 14.5), 'wood'),
+    B((1, 10, 4), (5, 13, 8), 'wood'), B((1.5, 13, 4.5), (4.5, 13.5, 7.5), 'tan'),
+    B((6, 10, 4), (10, 11.5, 7), 'gunmetal', faces={'up': 'brass_pile'}),
+    B((11, 10, 4.5), (15, 12.5, 8), 'red', faces={'north': 'screen'}),
+    B((2, 10, 9), (14, 11, 13), 'mat'),
+    B((0, 10, 12.5), (1.5, 21, 14), 'wood'), B((14.5, 10, 12.5), (16, 21, 14), 'wood'),
+    B((0, 10, 2.5), (1.5, 16, 4), 'wood'), B((14.5, 10, 2.5), (16, 16, 4), 'wood'),
+    B((-1, 20.5, 1), (17, 21.5, 15), 'awning', rot=(-22.5, 'x', (8, 21, 14))),
+    B((-1, 19, 0.5), (17, 21, 1.5), 'awning', rot=(-22.5, 'x', (8, 21, 14))),
 ]
 
 

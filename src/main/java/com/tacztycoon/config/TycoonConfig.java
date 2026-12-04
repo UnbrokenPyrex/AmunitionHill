@@ -50,6 +50,20 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue logEnemyShots;
         public final ForgeConfigSpec.BooleanValue giveManualOnJoin;
         public final ForgeConfigSpec.IntValue overlordFromDay;
+        public final ForgeConfigSpec.DoubleValue prestigeBonus;
+        public final ForgeConfigSpec.DoubleValue prestigeCost;
+        public final ForgeConfigSpec.IntValue blackMarketOffers;
+        public final ForgeConfigSpec.IntValue ordersPerPlayer;
+        public final ForgeConfigSpec.DoubleValue orderRewardMultiplier;
+        public final ForgeConfigSpec.DoubleValue orderRerollCost;
+        public final ForgeConfigSpec.DoubleValue companyCost;
+        public final ForgeConfigSpec.BooleanValue membersCanWithdraw;
+        public final ForgeConfigSpec.DoubleValue marketFee;
+        public final ForgeConfigSpec.IntValue marketMaxListings;
+        public final ForgeConfigSpec.DoubleValue turretRange;
+        public final ForgeConfigSpec.IntValue turretEnergyPerShot;
+        public final ForgeConfigSpec.DoubleValue turretDamage;
+        public final ForgeConfigSpec.DoubleValue turretBountyRate;
 
         Common(ForgeConfigSpec.Builder b) {
             b.comment("Money, ranks and payouts").push("economy");
@@ -63,6 +77,43 @@ public final class TycoonConfig {
                     .defineInRange("shippingCrateRate", 0.75D, 0.0D, 10.0D);
             rankThresholdMultiplier = b.comment("Multiplier on the lifetime earnings needed for each rank (5k / 40k / 200k / 1M).")
                     .defineInRange("rankThresholdMultiplier", 1.0D, 0.0D, 1000.0D);
+            prestigeBonus = b.comment("Permanent extra sell bonus per prestige level (/tycoon prestige at the top rank). 0.10 = +10% each.")
+                    .defineInRange("prestigeBonus", 0.10D, 0.0D, 10.0D);
+            prestigeCost = b.comment("Cash needed for the first prestige (dollars); each further prestige needs that much more (1x, 2x, 3x...).")
+                    .defineInRange("prestigeCost", 1_000_000.0D, 0.0D, 1.0E12D);
+            blackMarketOffers = b.comment("How many rare offers the Shopkeeper's Black Market shows each in-game day.")
+                    .defineInRange("blackMarketOffers", 6, 0, 54);
+            b.pop();
+
+            b.comment("Delivery orders (Order Board, /tycoon orders)").push("orders");
+            ordersPerPlayer = b.comment("Orders each player has at a time (a Contractor License adds 2).")
+                    .defineInRange("ordersPerPlayer", 3, 0, 7);
+            orderRewardMultiplier = b.comment("Multiplier on the bonus an order pays on top of the normal sale price.")
+                    .defineInRange("rewardMultiplier", 1.0D, 0.0D, 100.0D);
+            orderRerollCost = b.comment("Dollars to replace your untouched orders with new ones, times (rank + 1).")
+                    .defineInRange("rerollCost", 250.0D, 0.0D, 1.0E9D);
+            b.pop();
+
+            b.comment("Companies and the player market").push("business");
+            companyCost = b.comment("Dollars to found a company (/tycoon company create).")
+                    .defineInRange("companyCost", 5000.0D, 0.0D, 1.0E12D);
+            membersCanWithdraw = b.comment("Company members (not just the owner) can take money out of the company account.")
+                    .define("membersCanWithdraw", false);
+            marketFee = b.comment("Share of a player-market sale kept as a fee (taken from the seller).")
+                    .defineInRange("marketFee", 0.05D, 0.0D, 1.0D);
+            marketMaxListings = b.comment("Listings each player can have on the market at once.")
+                    .defineInRange("marketMaxListings", 18, 1, 450);
+            b.pop();
+
+            b.comment("Sentry Turrets").push("turrets");
+            turretRange = b.comment("How far a Sentry Turret looks for hostile mobs (blocks).")
+                    .defineInRange("range", 24.0D, 4.0D, 64.0D);
+            turretEnergyPerShot = b.comment("FE a Sentry Turret uses per shot (0 = no power needed).")
+                    .defineInRange("energyPerShot", 40, 0, 100000);
+            turretDamage = b.comment("Damage multiplier for bullets fired by Sentry Turrets.")
+                    .defineInRange("damage", 0.75D, 0.0D, 10.0D);
+            turretBountyRate = b.comment("Share of an armed undead's bounty the turret's owner gets for a turret kill (a Defence License makes it 1.0).")
+                    .defineInRange("bountyRate", 0.5D, 0.0D, 10.0D);
             b.pop();
 
             b.comment("Timeless and Classics Zero integration").push("tacz");
