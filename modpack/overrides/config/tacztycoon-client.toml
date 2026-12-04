@@ -1,0 +1,10 @@
+# Ammunition Hill: the balance sits in the bottom-left corner (the minimap and other mods use the top-left).
+
+[hud]
+	#Show your balance on screen.
+	showBalanceHud = true
+	#Where to draw the balance.
+	#Allowed Values: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+	hudCorner = "BOTTOM_LEFT"
+	#Show 'Sells for $X' in item tooltips.
+	showPriceTooltips = true

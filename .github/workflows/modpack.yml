@@ -163,9 +163,9 @@ jobs:
           sleep 60
           shot 01_spawn
           echo "gamemode spectator TycoonCI" | cmd
-          echo "execute as TycoonCI at @s run tp @s ~ ~60 ~ 45 25" | cmd
+          echo "execute as TycoonCI at @s run tp @s ~ ~24 ~ 45 8" | cmd
           shot 02_vista 25
-          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ 225 25" | cmd
+          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ 225 8" | cmd
           shot 03_vista2 10
           cmd < .github/scripts/modpack_showcase.txt
           sleep 25
@@ -187,6 +187,11 @@ jobs:
         run: |
           echo "===== server ====="
           grep -E "joined the game|left the game|lost connection|Disconnecting|kick|/ERROR\]|Exception|Caused by" srv/logs/latest.log | grep -v "^\s*at " | head -n 80 | cut -c1-400 || true
+          echo "===== client configs ====="
+          ls client/config | tr '\n' ' '; echo; ls client/config/xaero 2>/dev/null
+          for f in client/config/firstaid* client/config/improvedmobs* client/config/xaero/minimap* client/xaerominimap.txt client/config/xaerominimap* client/config/toughasnails/client.toml; do
+            [ -f "$f" ] || continue; echo "== $f"; grep -inE "pos|location|corner|offset|overlay|hud|difficulty|show|display" "$f" | head -n 30 | cut -c1-200
+          done
           echo "===== client ====="
           grep -iE "disconnect|lost connection|kicked|connecting to|/ERROR\]|Exception|Caused by" client/logs/latest.log | grep -v "^\s*at \|missing texture\|Unable to load model" | tail -n 80 | cut -c1-400 || true
       - name: Check
