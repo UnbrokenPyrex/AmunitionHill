@@ -64,9 +64,7 @@ lootr
 farmers-delight
 ?brewin-and-chewin
 ?delightful
-?croptopia
 cooking-for-blockheads
-?spice-of-life-carrot-edition|carrot
 ?aquaculture
 appleskin
 ?harvest-with-ease
@@ -118,7 +116,6 @@ supplementaries
 amendments
 handcrafted
 another-furniture
-?refurbished-furniture|mrcrayfishs-furniture-mod-refurbished
 chipped
 rechiseled
 decorative-blocks
@@ -148,8 +145,7 @@ open-parties-and-claims
 inventory-profiles-next
 mouse-tweaks
 controlling
-?catalogue
-?configured
+forge-config-screens
 polymorph
 crafting-tweaks
 fallingtree
