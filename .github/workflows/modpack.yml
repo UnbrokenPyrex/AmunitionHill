@@ -182,8 +182,16 @@ jobs:
           shot 08_horde
           echo "stop" | cmd
           sleep 30
+      - name: Logs
+        if: always()
+        run: |
+          echo "===== server ====="
+          grep -E "joined the game|left the game|lost connection|Disconnecting|kick|/ERROR\]|Exception|Caused by" srv/logs/latest.log | grep -v "^\s*at " | head -n 80 | cut -c1-400 || true
+          echo "===== client ====="
+          grep -iE "disconnect|lost connection|kicked|connecting to|/ERROR\]|Exception|Caused by" client/logs/latest.log | grep -v "^\s*at \|missing texture\|Unable to load model" | tail -n 80 | cut -c1-400 || true
       - name: Check
         run: |
+          if grep "TycoonCI lost connection" srv/logs/latest.log | grep -v "Server closed"; then echo "::error::the client was dropped"; exit 1; fi
           grep -iE "Mismatched|missing|Crash|Exception" client/logs/latest.log 2>/dev/null | grep -viE "missing texture|missingno|Missing model|unknown sound" | head -n 40 || true
           ls client/crash-reports 2>/dev/null && head -n 60 client/crash-reports/* || true
           grep -q "TycoonCI joined the game" srv/logs/latest.log || { echo "::error::the client could not join the server"; tail -n 80 client/console.log; exit 1; }
