@@ -611,7 +611,7 @@ public class ManualScreen extends Screen {
     /** The three layers of a multiblock frame with the given machine in the middle. */
     private record Multiblock(ItemStack core) implements Piece {
         public int height() {
-            return 62;
+            return 66;
         }
 
         public ItemStack render(GuiGraphics g, Font f, int x, int y, int mx, int my) {
@@ -645,7 +645,11 @@ public class ManualScreen extends Screen {
                     }
                 }
             }
-            g.drawString(f, Component.translatable("gui.tacztycoon.manual.front"), x, y + 54, 0x8A5A30, false);
+            g.pose().pushPose();
+            g.pose().translate(x, y + 54, 0);
+            g.pose().scale(0.75F, 0.75F, 1.0F);
+            g.drawString(f, Component.translatable("gui.tacztycoon.manual.front"), 0, 0, 0x8A5A30, false);
+            g.pose().popPose();
             return hover;
         }
     }
