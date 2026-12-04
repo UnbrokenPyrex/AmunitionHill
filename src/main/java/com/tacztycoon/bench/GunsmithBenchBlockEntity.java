@@ -76,6 +76,10 @@ public class GunsmithBenchBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    public boolean autoPending() {
+        return autoPending;
+    }
+
     /** Comparator level: how full the output buffer is (finished guns and swapped parts waiting to be pulled). */
     public int comparatorSignal() {
         return com.tacztycoon.machine.ComparatorOutput.of(output);

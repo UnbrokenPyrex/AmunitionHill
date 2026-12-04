@@ -182,6 +182,7 @@ public class Orders extends SavedData {
     private void complete(MinecraftServer server, UUID owner, Order o) {
         Bank bank = Bank.get(server);
         bank.deposit(owner, o.reward, true);
+        com.tacztycoon.economy.IncomeLog.record(server, owner, com.tacztycoon.economy.IncomeLog.Source.ORDERS, o.reward);
         Bank.Account a = bank.account(owner);
         a.ordersDone++;
         bank.setDirty();

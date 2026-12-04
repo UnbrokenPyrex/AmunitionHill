@@ -162,6 +162,7 @@ public class MarketMenu extends ServerChestMenu {
         market.remove(l);
         long fee = Math.round(l.price() * TycoonConfig.COMMON.marketFee.get());
         bank.deposit(l.seller(), l.price() - fee, false);
+        com.tacztycoon.economy.IncomeLog.record(player.server, l.seller(), com.tacztycoon.economy.IncomeLog.Source.MARKET, l.price() - fee);
         give(player, l.stack().copy());
         player.sendSystemMessage(Component.translatable("message.tacztycoon.market_bought", com.tacztycoon.compat.TaczCompat.chatName(l.stack()), l.sellerName(),
                 Money.format(l.price())).withStyle(ChatFormatting.GREEN));

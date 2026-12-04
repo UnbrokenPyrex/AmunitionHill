@@ -57,7 +57,7 @@ public final class EnemyEvents {
                     double licence = com.tacztycoon.economy.Bank.get(server).perk(turret.owner(), com.tacztycoon.economy.Licenses.BOUNTY) > 0 ? 1.5D : 1.0D;
                     long cents = Money.toCents(mob.kind().bounty * TycoonConfig.COMMON.enemyBountyMultiplier.get() * rate * licence);
                     if (cents > 0) {
-                        EconomyService.payForGoods(server, turret.owner(), cents, 1.0D);
+                        EconomyService.payForGoods(server, turret.owner(), cents, 1.0D, com.tacztycoon.economy.IncomeLog.Source.BOUNTIES);
                         ServerPlayer owner = server.getPlayerList().getPlayer(turret.owner());
                         if (owner != null) {
                             EconomyService.sync(owner);
@@ -79,7 +79,8 @@ public final class EnemyEvents {
         if (com.tacztycoon.economy.Bank.get(killer.server).perk(killer.getUUID(), com.tacztycoon.economy.Licenses.BOUNTY) > 0) {
             mult *= 1.5D;
         }
-        long paid = EconomyService.payForGoods(killer.server, killer.getUUID(), Money.toCents(mob.kind().bounty * mult), 1.0D);
+        long paid = EconomyService.payForGoods(killer.server, killer.getUUID(), Money.toCents(mob.kind().bounty * mult), 1.0D,
+                com.tacztycoon.economy.IncomeLog.Source.BOUNTIES);
         if (paid > 0) {
             killer.displayClientMessage(Component.translatable("message.tacztycoon.enemy_bounty",
                     mob.getDisplayName(), Money.format(paid)).withStyle(ChatFormatting.GOLD), true);

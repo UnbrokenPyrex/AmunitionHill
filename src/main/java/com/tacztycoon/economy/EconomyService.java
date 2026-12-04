@@ -50,6 +50,10 @@ public final class EconomyService {
      * A company's payroll share goes to the company. Returns what was paid in total.
      */
     public static long payForGoods(MinecraftServer server, UUID owner, long baseCents, double extraRate) {
+        return payForGoods(server, owner, baseCents, extraRate, IncomeLog.Source.OTHER);
+    }
+
+    public static long payForGoods(MinecraftServer server, UUID owner, long baseCents, double extraRate, IncomeLog.Source source) {
         if (baseCents <= 0) {
             return 0L;
         }
@@ -68,6 +72,7 @@ public final class EconomyService {
         }
         bank.deposit(owner, paid - toCompany, true);
         bank.addLifetime(owner, toCompany);
+        IncomeLog.record(server, owner, source, paid);
         int rankAfter = Ranks.rankFor(account.lifetime);
         ServerPlayer online = server.getPlayerList().getPlayer(owner);
         if (online != null && rankAfter > rankBefore) {
@@ -77,7 +82,7 @@ public final class EconomyService {
     }
 
     public static void sellFromMenu(ServerPlayer player, long baseCents, int itemCount) {
-        long paid = payForGoods(player.server, player.getUUID(), baseCents, 1.0D);
+        long paid = payForGoods(player.server, player.getUUID(), baseCents, 1.0D, IncomeLog.Source.SALES);
         player.displayClientMessage(Component.translatable("message.tacztycoon.sold", itemCount, Money.format(paid))
                 .withStyle(ChatFormatting.GREEN), true);
         player.level().playSound(null, player.blockPosition(), ModSounds.SALE.get(), SoundSource.PLAYERS, 0.7F, 1.0F);

@@ -396,6 +396,19 @@ jobs:
             shot 89_prestige 1.5
             xdotool key l; sleep 2; xdotool mousemove 490 116; sleep 0.3; xdotool click 1; sleep 1.5; away; shot 90_advancements
             xdotool key Escape; sleep 1
+            # 7.1: the Tycoon Tablet (overview, machines, orders) and its alerts
+            echo "tycoon admin set TycoonCI 48250" | cmd
+            echo "tycoon admin setlifetime TycoonCI 61000" | cmd
+            echo "tycoon admin claim TycoonCI 146 -61 194 200 -55 222" | cmd
+            echo "tp TycoonCI 189.5 -59 194.5 0 18" | cmd
+            echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:tycoon_tablet" | cmd
+            sleep 12
+            echo "data merge block 186 -60 212 {Energy:0}" | cmd
+            sleep 1; xdotool mousemove 640 360; xdotool click 3; sleep 3; xdotool mousemove 1270 10; sleep 0.5; shot 91_tablet_overview
+            xdotool mousemove 516 123; sleep 0.2; xdotool click 1; sleep 3; xdotool mousemove 1270 10; sleep 0.5; shot 92_tablet_machines
+            xdotool mousemove 714 123; sleep 0.2; xdotool click 1; sleep 3; xdotool mousemove 1270 10; sleep 0.5; shot 93_tablet_orders
+            xdotool key Escape; sleep 10
+            shot 94_tablet_alert
             echo "kill @e[tag=v7target]" | cmd
             echo "kill @e[tag=lineup]" | cmd
             echo "tp TycoonCI 206.5 -60 232.5 180 0" | cmd
@@ -449,6 +462,10 @@ jobs:
           grep -q "has made the advancement \[Special Delivery\]" "$LOG" || { echo "::error::handing in a delivery order did not complete it"; exit 1; }
           grep -q "has made the advancement \[Incorporated\]" "$LOG" || { echo "::error::the company advancement was not granted"; exit 1; }
           grep -q "reached Prestige 1" "$LOG" || { echo "::error::prestige failed"; exit 1; }
+          grep -q "Claimed [1-9][0-9]* Tycoon blocks for TycoonCI" "$LOG" || { echo "::error::claiming Tycoon blocks for the tablet failed"; exit 1; }
+          grep -q "has made the advancement \[Remote Management\]" "$LOG" || { echo "::error::the Tycoon Tablet never asked the server for a page"; exit 1; }
+          grep -E "\[Tablet\]" client/logs/latest.log | cut -c1-200 || true
+          grep -q "\[Tablet\] Sentry Turret at 186, -60, 212" client/logs/latest.log || { echo "::error::the tablet did not warn about the turret that lost its power"; exit 1; }
           echo "company, orders, advancements and prestige work"
       - name: Publish screenshots to the screens branch
         if: always()

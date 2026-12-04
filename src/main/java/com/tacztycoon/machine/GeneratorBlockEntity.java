@@ -85,6 +85,24 @@ public class GeneratorBlockEntity extends BlockEntity implements MenuProvider {
 
     private final ComparatorOutput comparator = new ComparatorOutput();
 
+    /** How much of the current fuel item is left, 0-1000 (0 = not burning). */
+    public int burnPermille() {
+        return burnDuration <= 0 ? 0 : burnTime * 1000 / burnDuration;
+    }
+
+    public net.minecraftforge.energy.IEnergyStorage energyStorage() {
+        return energy;
+    }
+
+    public boolean hasFuel() {
+        for (int i = 0; i < items.getSlots(); i++) {
+            if (!items.getStackInSlot(i).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Comparator level: how full the fuel slot is. */
     public int comparatorSignal() {
         return ComparatorOutput.of(items);

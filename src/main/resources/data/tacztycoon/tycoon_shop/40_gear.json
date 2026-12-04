@@ -231,6 +231,10 @@
       "price": 15
     },
     {
+      "item": "tacztycoon:tycoon_tablet",
+      "price": 1500
+    },
+    {
       "item": "tacztycoon:gunmetal_casing",
       "count": 4,
       "price": 180,

@@ -222,6 +222,25 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         return redstone;
     }
 
+    /** One of the STATUS_ constants. */
+    public int status() {
+        return status;
+    }
+
+    /** Progress of the current craft, 0-1000. */
+    public int progressPermille() {
+        return data.get(0);
+    }
+
+    /** Crafts running side by side last tick (multiblocks). */
+    public int lastBatch() {
+        return lastBatch;
+    }
+
+    public int lastEnergyPerTick() {
+        return lastEnergyPerTick;
+    }
+
     public void cycleRedstone() {
         redstone = redstone.next();
         setChanged();

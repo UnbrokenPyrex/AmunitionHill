@@ -8,7 +8,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class TycoonNetwork {
-    private static final String PROTOCOL = "4";
+    private static final String PROTOCOL = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             TaczTycoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -38,6 +38,12 @@ public final class TycoonNetwork {
         CHANNEL.messageBuilder(FillMachinePacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(FillMachinePacket::encode).decoder(FillMachinePacket::decode)
                 .consumerMainThread(FillMachinePacket::handle).add();
+        CHANNEL.messageBuilder(TabletPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(TabletPacket::encode).decoder(TabletPacket::decode)
+                .consumerMainThread(TabletPacket::handle).add();
+        CHANNEL.messageBuilder(TabletDataPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(TabletDataPacket::encode).decoder(TabletDataPacket::decode)
+                .consumerMainThread(TabletDataPacket::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object message) {
