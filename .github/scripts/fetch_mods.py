@@ -2,6 +2,7 @@
 
 Usage: fetch_mods.py <mods dir>
 Env:   TACZ_VERSION = latest (default) | oldest (oldest release >= 1.1.4) | an exact version number
+       ONLY = jei  -> just Just Enough Items (client-side extras for the client test)
 """
 import json
 import os
@@ -31,6 +32,9 @@ MODS = [
      ('https://dvs1.progwml6.com/files/maven/slimeknights/tconstruct/TConstruct/maven-metadata.xml',
       'https://dvs1.progwml6.com/files/maven/slimeknights/tconstruct/TConstruct/{v}/TConstruct-{v}.jar')),
 ]
+
+if os.environ.get('ONLY') == 'jei':
+    MODS = [('Just Enough Items', ['jei'], 'just enough items', True, None)]
 
 
 def get(url):

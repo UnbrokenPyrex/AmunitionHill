@@ -184,6 +184,8 @@ jobs:
           cd ..
           python3 .github/scripts/fetch_mods.py server/mods
           cp server/mods/*.jar client/mods/
+          # JEI on the client only: its "+" button must work through this mod's own packet
+          ONLY=jei python3 .github/scripts/fetch_mods.py client/mods
           printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:3\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
       - name: Start server, start client, build the showcase, take screenshots
         run: |
@@ -233,6 +235,21 @@ jobs:
             gui 16_gui_generator "open TycoonCI 102 100 110" 102.5
             gui 17_gui_shop "interact TycoonCI @e[tag=showshop,limit=1]" 107.5
             gui 18_gui_sell "interact TycoonCI @e[tag=showdealer,limit=1]" 111.5
+            xdotool key Escape; sleep 1
+            # JEI: the machine's arrow opens its recipes; "+" on the AK-47 assembly fills the Arms Fabricator with the parts
+            for p in military_receiver military_barrel military_trigger_group military_stock; do echo "give TycoonCI tacztycoon:$p 2" | cmd; done
+            echo "item replace entity TycoonCI hotbar.8 with tacztycoon:blueprint{Gun:\"tacz:ak47\"}" | cmd
+            gui 19_jei_machine "open TycoonCI 108 100 110" 108.5
+            xdotool mousemove 687 228; sleep 1; shot 20_jei_arrow_hover; xdotool click 1; sleep 2; away; shot 21_jei_arrow_recipes
+            xdotool key Escape; sleep 1
+            gui 22_jei_machine_again "open TycoonCI 108 100 110" 108.5
+            xdotool mousemove 855 561; sleep 0.6; xdotool key u; sleep 2; away; shot 23_jei_blueprint_uses
+            # the real "+" button: one set of parts goes in (the old inputs come back to the inventory)
+            xdotool mousemove 907 415; sleep 0.6; shot 24_jei_plus_hover; xdotool click 1; sleep 2; away; shot 25_jei_plus_filled
+            # shift + "+": as many sets as fit (2 of each part, the blueprint once)
+            xdotool mousemove 501 198; sleep 0.6; xdotool key u; sleep 2
+            xdotool mousemove 907 415; sleep 0.4; xdotool keydown shift; sleep 0.2; xdotool click 1; sleep 0.2; xdotool keyup shift
+            sleep 2; away; shot 26_jei_plus_shift_filled
             xdotool key Escape; sleep 1
             # custom guns in first person: hip and aiming down the sights (checks hands, cameras and sight lines)
             echo "gamemode creative TycoonCI" | cmd

@@ -16,6 +16,11 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
+import mezz.jei.api.gui.handlers.IGuiClickableArea;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
+import com.tacztycoon.client.screen.MachineScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceLocation;
@@ -25,7 +30,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.EnumMap;
 import java.util.Map;
 
-/** Shows every Tycoon machine recipe in JEI. Only loaded when JEI is installed. */
+/**
+ * Shows every Tycoon machine recipe in JEI, with the "+" button filling an open machine (or drawing a blueprint at the
+ * Drafting Table) and the machine's progress arrow opening its recipes. Only loaded when JEI is installed.
+ */
 @JeiPlugin
 public class TycoonJeiPlugin implements IModPlugin {
     private static final ResourceLocation UID = TaczTycoon.id("jei");
@@ -67,6 +75,32 @@ public class TycoonJeiPlugin implements IModPlugin {
             registration.addRecipes(TYPES.get(type), MachineBlockEntity.recipesFor(level.getRecipeManager(), type));
         }
         registration.addRecipes(DraftingRecipeCategory.TYPE, DraftingTableMenu.recipes(level));
+    }
+
+    @Override
+    public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
+        var helper = registration.getTransferHelper();
+        for (MachineType type : MachineType.values()) {
+            registration.addRecipeTransferHandler(new MachineTransferHandler(type, TYPES.get(type), helper), TYPES.get(type));
+        }
+        registration.addRecipeTransferHandler(new DraftingTransferHandler(DraftingRecipeCategory.TYPE, helper), DraftingRecipeCategory.TYPE);
+    }
+
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        // click a machine's progress arrow to see what it makes
+        registration.addGuiContainerHandler(MachineScreen.class, new IGuiContainerHandler<MachineScreen>() {
+            @Override
+            public java.util.List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(MachineScreen screen) {
+                return screen.extraAreas();
+            }
+
+            @Override
+            public java.util.Collection<IGuiClickableArea> getGuiClickableAreas(MachineScreen screen, double guiMouseX, double guiMouseY) {
+                return java.util.List.of(IGuiClickableArea.createBasic(MachineScreen.ARROW_X, MachineScreen.ARROW_Y, 24, 11,
+                        TYPES.get(screen.getMenu().type())));
+            }
+        });
     }
 
     @Override

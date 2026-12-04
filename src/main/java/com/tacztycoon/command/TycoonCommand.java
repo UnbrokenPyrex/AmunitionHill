@@ -39,6 +39,7 @@ import java.util.UUID;
  * /tycoon admin give|take|set|setlifetime &lt;player&gt; &lt;amount&gt; | reset &lt;player&gt;   (op level 2)
  * /tycoon admin open &lt;player&gt; &lt;pos&gt;          use a block for a player (opens its screen; for testing)
  * /tycoon admin interact &lt;player&gt; &lt;entity&gt;   talk to an NPC for a player (opens its screen; for testing)
+ * /tycoon admin fill &lt;player&gt; &lt;recipe&gt; [max]  fill the player's open machine with a recipe, like JEI's "+" (testing)
  * /tycoon wave start [player] [waves]           call a horde of armed undead on a player (op)
  * /tycoon wave stop | status                    end every horde / list them (op)
  * /tycoon wave test &lt;pos&gt; &lt;wave&gt;               spawn one wave's enemies at a spot, no players needed (op, testing)
@@ -113,7 +114,26 @@ public final class TycoonCommand {
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("target", EntityArgument.entity())
                                                 .executes(ctx -> interact(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
-                                                        EntityArgument.getEntity(ctx, "target"))))))));
+                                                        EntityArgument.getEntity(ctx, "target"))))))
+                        .then(Commands.literal("fill")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("recipe", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                                                .executes(ctx -> fill(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                                        net.minecraft.commands.arguments.ResourceLocationArgument.getId(ctx, "recipe"), false))
+                                                .then(Commands.literal("max")
+                                                        .executes(ctx -> fill(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                                                net.minecraft.commands.arguments.ResourceLocationArgument.getId(ctx, "recipe"), true))))))));
+    }
+
+    /** What JEI's "+" button does, from the server side: fill the player's open machine with a recipe (for testing). */
+    private static int fill(CommandSourceStack source, ServerPlayer player, net.minecraft.resources.ResourceLocation id, boolean max) {
+        var recipe = source.getServer().getRecipeManager().byKey(id).orElse(null);
+        boolean ok = recipe instanceof com.tacztycoon.recipe.MachineRecipe r
+                && player.containerMenu instanceof com.tacztycoon.machine.MachineMenu menu
+                && com.tacztycoon.machine.MachineFill.apply(player, menu, r, max);
+        String text = "Machine fill " + id + (ok ? ": done" : ": failed");
+        source.sendSuccess(() -> Component.literal(text), true);
+        return ok ? 1 : 0;
     }
 
     /** How many armed undead are loaded, how many have a gun drawn and how many rounds they have fired (for testing). */
