@@ -85,7 +85,7 @@ public class TradeBlock extends Block {
                 long price = Math.max(1000L, Math.round(Math.max(unit, 1000L) * 1.5D)) * held.getCount();
                 String dollars = String.format(Locale.ROOT, "%.2f", price / 100.0D);
                 String cmd = "/tycoon market sell " + dollars;
-                sp.sendSystemMessage(Component.translatable("message.tacztycoon.market_suggest", held.getDisplayName(), Money.format(price))
+                sp.sendSystemMessage(Component.translatable("message.tacztycoon.market_suggest", com.tacztycoon.compat.TaczCompat.chatName(held), Money.format(price))
                         .withStyle(st -> st.withColor(ChatFormatting.AQUA)
                                 .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, cmd))
                                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal(cmd)))));

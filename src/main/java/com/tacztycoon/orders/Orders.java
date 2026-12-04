@@ -287,7 +287,7 @@ public class Orders extends SavedData {
         }
 
         public Component title() {
-            return Component.translatable("message.tacztycoon.order_title", amount, icon().getDisplayName());
+            return Component.translatable("message.tacztycoon.order_title", amount, TaczCompat.chatName(icon()));
         }
 
         public Component client() {

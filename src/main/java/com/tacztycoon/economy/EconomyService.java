@@ -121,7 +121,7 @@ public final class EconomyService {
             TycoonTrigger.fire(player, "black_market");
         }
         player.displayClientMessage(Component.translatable("message.tacztycoon.bought",
-                offer.stack().getCount() * times, offer.stack().getHoverName(), Money.format(total)).withStyle(ChatFormatting.GREEN), true);
+                offer.stack().getCount() * times, com.tacztycoon.compat.TaczCompat.chatName(offer.stack()), Money.format(total)).withStyle(ChatFormatting.GREEN), true);
         player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.5F, 1.2F);
         sync(player);
         return true;

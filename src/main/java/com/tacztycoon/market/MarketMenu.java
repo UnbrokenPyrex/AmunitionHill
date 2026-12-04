@@ -132,7 +132,7 @@ public class MarketMenu extends ServerChestMenu {
         if (l.seller().equals(player.getUUID())) {
             market.remove(l);
             give(player, l.stack().copy());
-            player.displayClientMessage(Component.translatable("message.tacztycoon.market_cancelled", l.stack().getDisplayName())
+            player.displayClientMessage(Component.translatable("message.tacztycoon.market_cancelled", com.tacztycoon.compat.TaczCompat.chatName(l.stack()))
                     .withStyle(ChatFormatting.YELLOW), true);
             return;
         }
@@ -163,14 +163,14 @@ public class MarketMenu extends ServerChestMenu {
         long fee = Math.round(l.price() * TycoonConfig.COMMON.marketFee.get());
         bank.deposit(l.seller(), l.price() - fee, false);
         give(player, l.stack().copy());
-        player.sendSystemMessage(Component.translatable("message.tacztycoon.market_bought", l.stack().getDisplayName(), l.sellerName(),
+        player.sendSystemMessage(Component.translatable("message.tacztycoon.market_bought", com.tacztycoon.compat.TaczCompat.chatName(l.stack()), l.sellerName(),
                 Money.format(l.price())).withStyle(ChatFormatting.GREEN));
         player.level().playSound(null, player.blockPosition(), ModSounds.SALE.get(), SoundSource.PLAYERS, 0.7F, 1.2F);
         TycoonTrigger.fire(player, "market_buy");
         EconomyService.sync(player);
         ServerPlayer seller = player.server.getPlayerList().getPlayer(l.seller());
         if (seller != null) {
-            seller.sendSystemMessage(Component.translatable("message.tacztycoon.market_sold", player.getDisplayName(), l.stack().getDisplayName(),
+            seller.sendSystemMessage(Component.translatable("message.tacztycoon.market_sold", player.getDisplayName(), com.tacztycoon.compat.TaczCompat.chatName(l.stack()),
                     Money.format(l.price() - fee)).withStyle(ChatFormatting.GOLD));
             seller.level().playSound(null, seller.blockPosition(), ModSounds.SALE.get(), SoundSource.PLAYERS, 0.7F, 1.0F);
             TycoonTrigger.fire(seller, "market_sale");
@@ -196,7 +196,7 @@ public class MarketMenu extends ServerChestMenu {
         ItemStack stack = held.copy();
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         market.add(player.getUUID(), player.getGameProfile().getName(), stack, price);
-        player.sendSystemMessage(Component.translatable("message.tacztycoon.market_listed", stack.getCount(), stack.getDisplayName(),
+        player.sendSystemMessage(Component.translatable("message.tacztycoon.market_listed", stack.getCount(), com.tacztycoon.compat.TaczCompat.chatName(stack),
                 Money.format(price)).withStyle(ChatFormatting.GREEN));
         return null;
     }

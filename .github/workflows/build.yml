@@ -342,6 +342,7 @@ jobs:
               xdotool key Escape; sleep 1
             done
             # v7: Sentry Turrets, Order Board, Trading Post, redstone and comparators, the Drafting Table job
+            echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
             cmd < .github/scripts/showcase_v7.txt
             sleep 3
             echo "tp TycoonCI 189.5 -59 194.5 0 18" | cmd
@@ -393,7 +394,7 @@ jobs:
             sleep 1
             echo "execute as TycoonCI run tycoon prestige confirm" | cmd
             shot 89_prestige 1.5
-            xdotool key l; sleep 2; away; shot 90_advancements
+            xdotool key l; sleep 2; xdotool mousemove 396 116; sleep 0.3; xdotool click 1; sleep 1.5; away; shot 90_advancements
             xdotool key Escape; sleep 1
             echo "kill @e[tag=v7target]" | cmd
             echo "kill @e[tag=lineup]" | cmd
