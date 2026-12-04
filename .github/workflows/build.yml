@@ -133,6 +133,15 @@ jobs:
           echo "structures placed: $n"
           [ "$n" -ge 6 ] || { echo "::error::only $n of 6 structures could be placed"; grep -iE "place|structure" logs/latest.log | tail -n 20; exit 1; }
           grep -q "Test passed" logs/latest.log || { echo "::error::the frag grenade did not go off (armor stand still there)"; grep -i "Test failed" logs/latest.log; exit 1; }
+          echo "===== multiblocks and bench automation ====="
+          grep -E "Multiblock form at|disassembled OK|blocks restored OK" logs/latest.log | cut -c1-300 || true
+          grep -E "40, 121, 0 has the following block data" logs/latest.log | tail -n 1 | cut -c1-600 || true
+          grep -E "50, 120, 0 has the following block data" logs/latest.log | tail -n 1 | cut -c1-600 || true
+          grep -q "Multiblock form at 40, 121, -1: formed" logs/latest.log || { echo "::error::the Industrial Arms Foundry did not form"; exit 1; }
+          grep -E "40, 121, 0 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot" || { echo "::error::the multiblock made no gun steel from the hopper's iron and coal"; exit 1; }
+          grep -q "Multiblock disassembled OK" logs/latest.log || { echo "::error::breaking a part did not turn the multiblock back into its machine"; exit 1; }
+          grep -q "Multiblock blocks restored OK" logs/latest.log || { echo "::error::breaking a part did not restore the frame blocks"; exit 1; }
+          grep -E "50, 120, 0 has the following block data" logs/latest.log | tail -n 1 | grep -q "military_barrel" || { echo "::error::the Gunsmith Bench did not fit the piped-in part"; exit 1; }
           echo "===== armed undead ====="
           grep -E "wave test|Armed undead:" logs/latest.log | cut -c1-600 || true
           grep "has the following entity data" logs/latest.log | tail -n 1 | cut -c1-200 || true
@@ -294,6 +303,33 @@ jobs:
             shot 50_enemies 8
             echo "tp TycoonCI 206.9 -60 204.5 180 10" | cmd
             shot 51_enemies_close 3
+            # the new strong mobs
+            cmd < .github/scripts/showcase_enemies2.txt
+            echo "tp TycoonCI 206.7 -60 208.5 180 4" | cmd
+            shot 57_enemies_new 8
+            echo "tp TycoonCI 206.7 -60 205 180 12" | cmd
+            shot 58_enemies_new_close 3
+            echo "kill @e[tag=lineup]" | cmd
+            # multiblocks: an unformed frame and the four formed machines (the foundry running)
+            cmd < .github/scripts/showcase_multiblock.txt
+            echo "tp TycoonCI 157.5 -60 189.5 0 8" | cmd
+            shot 70_multiblocks 8
+            echo "tp TycoonCI 154 -58 194 -20 18" | cmd
+            shot 71_multiblock_close 3
+            echo "tp TycoonCI 160 -57 206 150 22" | cmd
+            shot 72_multiblock_back 3
+            echo "tp TycoonCI 152.5 -60 196.5 0 10" | cmd
+            sleep 1; echo "tycoon admin open TycoonCI 152 -59 199" | cmd; sleep 3; away; shot 73_multiblock_gui
+            xdotool key Escape; sleep 1
+            # the Field Manual: contents, multiblocks, machines, wrench, enemies
+            echo "tp TycoonCI 157.5 -60 189.5 0 -70" | cmd
+            for ch in contents multiblocks machines wrench enemies special; do
+              if [ "$ch" = contents ]; then nbt=""; else nbt="{Chapter:\"$ch\"}"; fi
+              echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:tycoon_manual$nbt" | cmd
+              sleep 1.5; xdotool click 3; sleep 2; away; shot "75_manual_$ch"
+              if [ "$ch" = multiblocks ] || [ "$ch" = enemies ]; then xdotool key Right; sleep 1; shot "76_manual_${ch}_2"; fi
+              xdotool key Escape; sleep 1
+            done
             echo "kill @e[tag=lineup]" | cmd
             echo "tp TycoonCI 206.5 -60 232.5 180 0" | cmd
             echo "gamemode survival TycoonCI" | cmd

@@ -24,7 +24,10 @@ public class TycoonManualItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.tacztycoon.client.screen.ManualScreen.open(null));
+            // a manual can be bookmarked at a chapter: {Chapter:"multiblocks"}
+            ItemStack stack = player.getItemInHand(hand);
+            String chapter = stack.hasTag() && stack.getTag().contains("Chapter") ? stack.getTag().getString("Chapter") : null;
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.tacztycoon.client.screen.ManualScreen.open(chapter));
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
     }

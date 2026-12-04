@@ -62,7 +62,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     private final TycoonEnergyStorage energy;
     private final IItemHandler automation = new AutomationHandler();
     private LazyOptional<IItemHandler> itemCap = LazyOptional.of(() -> automation);
-    private LazyOptional<IEnergyStorage> energyCap = LazyOptional.of(() -> energy);
+    private LazyOptional<IEnergyStorage> energyCap = LazyOptional.of(() -> this.energy);
 
     private float progress;
     private int recipeTime = 1;

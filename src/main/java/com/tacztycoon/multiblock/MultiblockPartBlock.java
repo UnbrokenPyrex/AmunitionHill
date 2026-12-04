@@ -49,9 +49,11 @@ public class MultiblockPartBlock extends BaseEntityBlock {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (level.getBlockEntity(pos) instanceof MultiblockPartBlockEntity part && part.core() instanceof MachineBlockEntity core
-                && player instanceof ServerPlayer sp) {
-            NetworkHooks.openScreen(sp, core, core::writeOpenData);
+        if (level.getBlockEntity(pos) instanceof MultiblockPartBlockEntity part && player instanceof ServerPlayer sp) {
+            MachineBlockEntity core = part.core();
+            if (core != null) {
+                NetworkHooks.openScreen(sp, core, core::writeOpenData);
+            }
         }
         return InteractionResult.CONSUME;
     }

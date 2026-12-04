@@ -25,3 +25,9 @@ data get entity @e[tag=wavetest,limit=1] Health
 kill @e[type=tacztycoon:gunner_zombie]
 kill @e[type=tacztycoon:soldier_zombie]
 kill @e[type=tacztycoon:juggernaut]
+data get block 40 121 0 Items
+tycoon admin form 40 121 -1 north
+setblock 39 122 -1 minecraft:air
+execute if block 40 121 0 tacztycoon:arms_foundry run say Multiblock disassembled OK
+execute if block 39 121 0 tacztycoon:arms_machinery run say Multiblock blocks restored OK
+data get block 50 120 0 Items

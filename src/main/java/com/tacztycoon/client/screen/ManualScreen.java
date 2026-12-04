@@ -152,7 +152,7 @@ public class ManualScreen extends Screen {
             chapter = -1;
             spread = 0;
             updateButtons();
-        }).bounds(left + W / 2 - 30, top + H + 4, 60, 18).build());
+        }).bounds(left + W / 2 - 28, top + H - 22, 56, 16).build());
         if (chapter >= 0) {
             layout();
         }
@@ -435,7 +435,7 @@ public class ManualScreen extends Screen {
         return mx >= x && mx < x + size && my >= y && my < y + size;
     }
 
-    private static ItemStack icon(GuiGraphics g, ItemStack s, int x, int y, int mx, int my) {
+    private static ItemStack drawIcon(GuiGraphics g, ItemStack s, int x, int y, int mx, int my) {
         g.renderItem(s, x, y);
         return over(mx, my, x, y, 16) ? s : ItemStack.EMPTY;
     }
@@ -472,7 +472,7 @@ public class ManualScreen extends Screen {
         }
 
         public ItemStack render(GuiGraphics g, Font f, int x, int y, int mx, int my) {
-            ItemStack h = icon(g, icon, x, y, mx, my);
+            ItemStack h = drawIcon(g, icon, x, y, mx, my);
             g.drawString(f, Component.literal(text).withStyle(net.minecraft.ChatFormatting.BOLD), x + 20, y + 4, HEAD, false);
             g.fill(x, y + 18, x + PW, y + 19, 0xFFB89A6A);
             return h;
@@ -509,7 +509,7 @@ public class ManualScreen extends Screen {
         public ItemStack render(GuiGraphics g, Font f, int x, int y, int mx, int my) {
             ItemStack hover = ItemStack.EMPTY;
             for (int i = 0; i < items.size(); i++) {
-                ItemStack h = icon(g, items.get(i), x + i * 18 + 1, y + 1, mx, my);
+                ItemStack h = drawIcon(g, items.get(i), x + i * 18 + 1, y + 1, mx, my);
                 if (!h.isEmpty()) {
                     hover = h;
                 }
@@ -567,7 +567,7 @@ public class ManualScreen extends Screen {
                 if (gi >= 0 && gi < grid.size()) {
                     ItemStack[] opts = grid.get(gi).getItems();
                     if (opts.length > 0) {
-                        ItemStack h = icon(g, opts[(int) (t % opts.length)], cx, cy, mx, my);
+                        ItemStack h = drawIcon(g, opts[(int) (t % opts.length)], cx, cy, mx, my);
                         if (!h.isEmpty()) {
                             hover = h;
                         }
@@ -577,7 +577,7 @@ public class ManualScreen extends Screen {
             int ax = x0 + 58;
             int ay = y0 + (machine.isEmpty() ? 19 : rows * 9 - 7);
             if (!machine.isEmpty()) {
-                ItemStack h = icon(g, machine, ax + 2, ay - 16, mx, my);
+                ItemStack h = drawIcon(g, machine, ax + 2, ay - 16, mx, my);
                 if (!h.isEmpty()) {
                     hover = h;
                 }
@@ -586,7 +586,7 @@ public class ManualScreen extends Screen {
             g.fill(ax + 16, ay + 3, ax + 18, ay + 12, 0xFF8B7A5C);
             g.fill(ax + 18, ay + 5, ax + 20, ay + 10, 0xFF8B7A5C);
             slot(g, ax + 26, ay - 1);
-            ItemStack h = icon(g, result, ax + 26, ay - 1, mx, my);
+            ItemStack h = drawIcon(g, result, ax + 26, ay - 1, mx, my);
             g.renderItemDecorations(f, result, ax + 26, ay - 1);
             return h.isEmpty() ? hover : h;
         }
