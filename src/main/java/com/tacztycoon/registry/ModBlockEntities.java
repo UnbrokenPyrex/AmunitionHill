@@ -49,6 +49,16 @@ public final class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(com.tacztycoon.multiblock.MultiblockPartBlockEntity::new,
                             ModBlocks.MULTIBLOCK_PART.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<com.tacztycoon.turret.SentryTurretBlockEntity>> SENTRY_TURRET =
+            BLOCK_ENTITIES.register("sentry_turret",
+                    () -> BlockEntityType.Builder.of(com.tacztycoon.turret.SentryTurretBlockEntity::new, ModBlocks.SENTRY_TURRET.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<com.tacztycoon.drafting.DraftingTableBlockEntity>> DRAFTING_TABLE =
+            BLOCK_ENTITIES.register("drafting_table",
+                    () -> BlockEntityType.Builder.of(com.tacztycoon.drafting.DraftingTableBlockEntity::new, ModBlocks.DRAFTING_TABLE.get()).build(null));
+
     private ModBlockEntities() {
     }
 }

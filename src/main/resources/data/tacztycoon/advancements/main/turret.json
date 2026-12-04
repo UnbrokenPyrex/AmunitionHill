@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/first_kill",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:sentry_turret"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.turret.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.turret.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "turret_placed"
+      }
+    }
+  }
+}

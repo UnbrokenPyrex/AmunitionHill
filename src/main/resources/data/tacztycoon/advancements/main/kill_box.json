@@ -1,0 +1,30 @@
+{
+  "parent": "tacztycoon:main/turret_kill",
+  "display": {
+    "icon": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.kill_box.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.kill_box.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "turret_kill",
+        "min": 100
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

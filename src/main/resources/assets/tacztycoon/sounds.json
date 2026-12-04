@@ -1,0 +1,130 @@
+{
+  "machine_run": {
+    "subtitle": "subtitles.tacztycoon.machine_run",
+    "sounds": [
+      {
+        "name": "tacztycoon:machine_run"
+      }
+    ]
+  },
+  "multiblock_run": {
+    "subtitle": "subtitles.tacztycoon.multiblock_run",
+    "sounds": [
+      {
+        "name": "tacztycoon:multiblock_run"
+      }
+    ]
+  },
+  "multiblock_form": {
+    "subtitle": "subtitles.tacztycoon.multiblock_form",
+    "sounds": [
+      {
+        "name": "tacztycoon:multiblock_form"
+      }
+    ]
+  },
+  "wrench": {
+    "subtitle": "subtitles.tacztycoon.wrench",
+    "sounds": [
+      {
+        "name": "tacztycoon:wrench"
+      }
+    ]
+  },
+  "turret_target": {
+    "subtitle": "subtitles.tacztycoon.turret_target",
+    "sounds": [
+      {
+        "name": "tacztycoon:turret_target"
+      }
+    ]
+  },
+  "turret_reload": {
+    "subtitle": "subtitles.tacztycoon.turret_reload",
+    "sounds": [
+      {
+        "name": "tacztycoon:turret_reload"
+      }
+    ]
+  },
+  "sale": {
+    "subtitle": "subtitles.tacztycoon.sale",
+    "sounds": [
+      {
+        "name": "tacztycoon:sale"
+      }
+    ]
+  },
+  "rank_up": {
+    "subtitle": "subtitles.tacztycoon.rank_up",
+    "sounds": [
+      {
+        "name": "tacztycoon:rank_up"
+      }
+    ]
+  },
+  "order_complete": {
+    "subtitle": "subtitles.tacztycoon.order_complete",
+    "sounds": [
+      {
+        "name": "tacztycoon:order_complete"
+      }
+    ]
+  },
+  "prestige": {
+    "subtitle": "subtitles.tacztycoon.prestige",
+    "sounds": [
+      {
+        "name": "tacztycoon:prestige"
+      }
+    ]
+  },
+  "horde_siren": {
+    "subtitle": "subtitles.tacztycoon.horde_siren",
+    "sounds": [
+      {
+        "name": "tacztycoon:horde_siren"
+      }
+    ]
+  },
+  "boss_roar": {
+    "subtitle": "subtitles.tacztycoon.boss_roar",
+    "sounds": [
+      {
+        "name": "tacztycoon:boss_roar"
+      }
+    ]
+  },
+  "shock_zap": {
+    "subtitle": "subtitles.tacztycoon.shock_zap",
+    "sounds": [
+      {
+        "name": "tacztycoon:shock_zap"
+      }
+    ]
+  },
+  "void_blink": {
+    "subtitle": "subtitles.tacztycoon.void_blink",
+    "sounds": [
+      {
+        "name": "tacztycoon:void_blink"
+      }
+    ]
+  },
+  "soul_wail": {
+    "subtitle": "subtitles.tacztycoon.soul_wail",
+    "sounds": [
+      {
+        "name": "tacztycoon:soul_wail"
+      }
+    ]
+  },
+  "drafting": {
+    "subtitle": "subtitles.tacztycoon.drafting",
+    "sounds": [
+      {
+        "name": "tacztycoon:drafting"
+      }
+    ]
+  }
+}

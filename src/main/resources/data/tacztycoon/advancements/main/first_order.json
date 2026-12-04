@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/first_sale",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:order_board"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.first_order.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.first_order.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "order",
+        "min": 1
+      }
+    }
+  }
+}

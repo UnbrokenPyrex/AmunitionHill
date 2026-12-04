@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/moving_up",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:sales_license_bronze"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.license.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.license.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "license"
+      }
+    }
+  }
+}

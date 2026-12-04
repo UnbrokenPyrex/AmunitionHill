@@ -43,6 +43,15 @@ public final class ModEntities {
                     .updateInterval(5)
                     .build(TaczTycoon.id("grenade").toString()));
 
+    /** A Sentry Turret's invisible gun holder (TaCZ fires guns from living entities). */
+    public static final RegistryObject<EntityType<com.tacztycoon.turret.SentryGunner>> SENTRY_GUNNER = ENTITY_TYPES.register("sentry_gunner",
+            () -> EntityType.Builder.<com.tacztycoon.turret.SentryGunner>of(com.tacztycoon.turret.SentryGunner::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .noSummon()
+                    .fireImmune()
+                    .clientTrackingRange(6)
+                    .build(TaczTycoon.id("sentry_gunner").toString()));
+
     /** The armed undead, one entity type per kind (tacztycoon:gunner_zombie, ...). */
     public static final Map<EnemyKind, RegistryObject<EntityType<TycoonEnemy>>> ENEMIES = new EnumMap<>(EnemyKind.class);
 
@@ -71,6 +80,7 @@ public final class ModEntities {
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(ARMS_DEALER.get(), TycoonNpc.createAttributes().build());
         event.put(SHOPKEEPER.get(), TycoonNpc.createAttributes().build());
+        event.put(SENTRY_GUNNER.get(), com.tacztycoon.turret.SentryGunner.attributes().build());
         for (EnemyKind kind : EnemyKind.values()) {
             event.put(enemy(kind), TycoonEnemy.attributes(kind).build());
         }

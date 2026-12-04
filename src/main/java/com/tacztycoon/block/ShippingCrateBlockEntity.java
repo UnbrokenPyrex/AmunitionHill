@@ -65,10 +65,13 @@ public class ShippingCrateBlockEntity extends BlockEntity {
             if (server == null) {
                 return stack;
             }
-            double exact = base * TycoonConfig.COMMON.shippingCrateRate.get() + carry;
+            double rate = TycoonConfig.COMMON.shippingCrateRate.get()
+                    + (com.tacztycoon.economy.Bank.get(server).perk(owner, com.tacztycoon.economy.Licenses.LOGISTICS) > 0 ? 0.10D : 0.0D);
+            double exact = base * rate + carry;
             long rounded = (long) Math.floor(exact);
             carry = exact - rounded;
             totalPaid += EconomyService.payForGoods(server, owner, rounded, 1.0D);
+            com.tacztycoon.orders.Orders.get(server).deliver(server, owner, stack);
             needsSync = true;
             setChanged();
         }
@@ -111,10 +114,11 @@ public class ShippingCrateBlockEntity extends BlockEntity {
             ServerPlayer player = server.getPlayerList().getPlayer(crate.owner);
             if (player != null) {
                 EconomyService.sync(player);
+                com.tacztycoon.advancement.TycoonTrigger.fire(player, "sell", crate.totalPaid);
             }
         }
         if (crate.soundCooldown <= 0) {
-            level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.25F, 1.5F);
+            level.playSound(null, pos, com.tacztycoon.registry.ModSounds.SALE.get(), SoundSource.BLOCKS, 0.35F, 1.1F);
             crate.soundCooldown = 60;
         }
     }

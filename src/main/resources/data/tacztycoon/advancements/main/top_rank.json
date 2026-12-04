@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/moving_up",
+  "display": {
+    "icon": {
+      "item": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.top_rank.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.top_rank.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "rank",
+        "min": 4
+      }
+    }
+  }
+}

@@ -54,6 +54,31 @@ public class MultiblockCoreBlockEntity extends MachineBlockEntity {
         return multiblock().energy;
     }
 
+    @Override
+    protected boolean readPower(Level level) {
+        for (BlockPos offset : BlockPos.betweenClosed(-1, -1, -1, 1, 1, 1)) {
+            if (level.hasNeighborSignal(worldPosition.offset(offset))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    protected void comparatorChanged(Level level) {
+        for (BlockPos offset : BlockPos.betweenClosed(-1, -1, -1, 1, 1, 1)) {
+            if (!offset.equals(BlockPos.ZERO)) {
+                BlockPos at = worldPosition.offset(offset);
+                level.updateNeighbourForOutputSignal(at, level.getBlockState(at).getBlock());
+            }
+        }
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent runSound() {
+        return com.tacztycoon.registry.ModSounds.MULTIBLOCK_RUN.get();
+    }
+
     public boolean disassembling() {
         return disassembling;
     }

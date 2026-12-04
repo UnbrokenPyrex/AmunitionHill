@@ -1,0 +1,33 @@
+{
+  "parent": "tacztycoon:main/machine",
+  "display": {
+    "icon": {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:ak47\"}"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.first_gun.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.first_gun.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

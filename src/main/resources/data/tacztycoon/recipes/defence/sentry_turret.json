@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "SFS",
+    "GCG"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:observer"
+    },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "F": {
+      "item": "tacztycoon:machine_frame"
+    },
+    "G": {
+      "item": "tacztycoon:gun_steel_ingot"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:sentry_turret"
+  }
+}

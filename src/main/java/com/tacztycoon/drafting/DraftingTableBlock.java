@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
 
 /** The Drafting Table: pick any gun from a list and draw its blueprint from paper, blue dye and a few materials. */
-public class DraftingTableBlock extends Block {
+public class DraftingTableBlock extends net.minecraft.world.level.block.BaseEntityBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 15, 16);
 
@@ -49,6 +49,44 @@ public class DraftingTableBlock extends Block {
     }
 
     @Override
+    public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
+        return net.minecraft.world.level.block.RenderShape.MODEL;
+    }
+
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new DraftingTableBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
+            Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type, com.tacztycoon.registry.ModBlockEntities.DRAFTING_TABLE.get(),
+                DraftingTableBlockEntity::serverTick);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof DraftingTableBlockEntity table ? table.comparatorSignal() : 0;
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof DraftingTableBlockEntity table) {
+            table.dropContents(level, pos);
+        }
+        super.onRemove(state, level, pos, newState, moving);
+    }
+
+    @Override
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.getItemInHand(hand).getItem() instanceof com.tacztycoon.item.GunsmithWrenchItem) {
@@ -57,10 +95,16 @@ public class DraftingTableBlock extends Block {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (player instanceof ServerPlayer sp) {
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof DraftingTableBlockEntity table) {
             NetworkHooks.openScreen(sp, new SimpleMenuProvider(
-                    (id, inv, p) -> new DraftingTableMenu(id, inv, ContainerLevelAccess.create(level, pos)),
-                    Component.translatable("block.tacztycoon.drafting_table")));
+                    (id, inv, p) -> new DraftingTableMenu(id, inv, ContainerLevelAccess.create(level, pos), table),
+                    Component.translatable("block.tacztycoon.drafting_table")), buf -> {
+                buf.writeBlockPos(pos);
+                buf.writeBoolean(table.job() != null);
+                if (table.job() != null) {
+                    buf.writeResourceLocation(table.job());
+                }
+            });
         }
         return InteractionResult.CONSUME;
     }

@@ -35,7 +35,7 @@ public class MachineMenu extends AbstractContainerMenu {
         if (!(be instanceof MachineBlockEntity machine)) {
             throw new IllegalStateException("Machine block entity missing on client");
         }
-        return new MachineMenu(containerId, inventory, machine, new SimpleContainerData(7), sel);
+        return new MachineMenu(containerId, inventory, machine, new SimpleContainerData(MachineBlockEntity.DATA_COUNT), sel);
     }
 
     public MachineMenu(int containerId, Inventory inventory, MachineBlockEntity machine, ContainerData data, @Nullable ResourceLocation selected) {
@@ -116,6 +116,21 @@ public class MachineMenu extends AbstractContainerMenu {
         int k = data.get(5);
         return k <= 0 ? MachineBlockEntity.CAPACITY : k * 1000;
     }
+
+    public RedstoneMode redstone() {
+        return RedstoneMode.byId(data.get(7));
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id == REDSTONE_BUTTON) {
+            machine.cycleRedstone();
+            return true;
+        }
+        return false;
+    }
+
+    public static final int REDSTONE_BUTTON = 0;
 
     /** How many crafts are running side by side (multiblocks). */
     public int batch() {

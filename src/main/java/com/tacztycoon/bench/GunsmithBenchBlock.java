@@ -88,6 +88,18 @@ public class GunsmithBenchBlock extends BaseEntityBlock {
 
     @Override
     @SuppressWarnings("deprecation")
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof GunsmithBenchBlockEntity bench ? bench.comparatorSignal() : 0;
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof GunsmithBenchBlockEntity bench) {
             for (int i = 0; i < bench.items().getSlots(); i++) {

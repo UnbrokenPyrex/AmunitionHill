@@ -1,0 +1,38 @@
+{
+  "parent": "tacztycoon:main/first_sale",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:trading_post"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.market.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.market.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "buy": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "market_buy"
+      }
+    },
+    "sell": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "market_sale"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "buy",
+      "sell"
+    ]
+  ]
+}

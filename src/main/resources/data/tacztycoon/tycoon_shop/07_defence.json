@@ -1,0 +1,18 @@
+{
+  "category": "business",
+  "offers": [
+    {
+      "item": "tacztycoon:order_board",
+      "price": 250
+    },
+    {
+      "item": "tacztycoon:trading_post",
+      "price": 400
+    },
+    {
+      "item": "tacztycoon:sentry_turret",
+      "price": 4500,
+      "rank": 1
+    }
+  ]
+}

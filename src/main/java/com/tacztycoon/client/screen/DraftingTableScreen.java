@@ -19,6 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -309,6 +310,35 @@ public class DraftingTableScreen extends AbstractContainerScreen<DraftingTableMe
         for (int col = 0; col < 9; col++) {
             GuiDraw.slot(g, x + DraftingTableMenu.INV_X - 1 + col * 18, y + DraftingTableMenu.INV_Y + 57);
         }
+        // the automatic job: input buffer on the left, output on the right, the job and redstone mode under them
+        for (int i = DraftingTableMenu.PLAYER_SLOTS; i < this.menu.slots.size(); i++) {
+            Slot s = this.menu.slots.get(i);
+            GuiDraw.slot(g, x + s.x - 1, y + s.y - 1);
+        }
+        GuiDraw.inset(g, x + JOB_X, y + JOB_Y, 18, 18, this.menu.job() != null ? 0xFF4C7A52 : GuiDraw.SLOT_FACE);
+        DraftingRecipe job = jobRecipe();
+        if (job != null) {
+            g.renderItem(icon(job), x + JOB_X + 1, y + JOB_Y + 1);
+        }
+        redstone.render(g, x, y, this.menu.redstone(), mouseX, mouseY);
+    }
+
+    private static final int JOB_X = DraftingTableMenu.AUTO_OUT_X - 1;
+    private static final int JOB_Y = DraftingTableMenu.INV_Y + 40;
+    private final RedstoneButton redstone = new RedstoneButton(DraftingTableMenu.AUTO_OUT_X + 19, DraftingTableMenu.INV_Y + 42,
+            DraftingTableMenu.REDSTONE_BUTTON);
+
+    @javax.annotation.Nullable
+    private DraftingRecipe jobRecipe() {
+        if (this.menu.job() == null || this.minecraft == null || this.minecraft.level == null) {
+            return null;
+        }
+        return this.minecraft.level.getRecipeManager().byKey(this.menu.job())
+                .filter(r -> r instanceof DraftingRecipe).map(r -> (DraftingRecipe) r).orElse(null);
+    }
+
+    private boolean overJob(double mx, double my) {
+        return mx >= this.leftPos + JOB_X && mx < this.leftPos + JOB_X + 18 && my >= this.topPos + JOB_Y && my < this.topPos + JOB_Y + 18;
     }
 
     @Override
@@ -318,6 +348,10 @@ public class DraftingTableScreen extends AbstractContainerScreen<DraftingTableMe
                 : Component.translatable("gui.tacztycoon.drafting.title", this.title, categoryName(this.selected));
         GuiDraw.fit(g, this.font, head, 8, 6, this.imageWidth - 16 - 92 - 6, 0x404040, false);
         g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.drafting.auto_in").getString(), DraftingTableMenu.AUTO_IN_X - 1,
+                DraftingTableMenu.INV_Y - 10, 36, 0x404040, false, 0.75F);
+        GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.drafting.auto_out").getString(), DraftingTableMenu.AUTO_OUT_X - 1,
+                DraftingTableMenu.INV_Y - 10, 36, 0x404040, false, 0.75F);
     }
 
     @Override
@@ -327,6 +361,23 @@ public class DraftingTableScreen extends AbstractContainerScreen<DraftingTableMe
         int tab = tabAt(mouseX, mouseY);
         if (tab >= 0) {
             g.renderTooltip(this.font, categoryName(this.categories.get(tab)), mouseX, mouseY);
+            return;
+        }
+        if (redstone.tooltip(g, this.font, this.leftPos, this.topPos, this.menu.redstone(), mouseX, mouseY)) {
+            return;
+        }
+        if (overJob(mouseX, mouseY)) {
+            DraftingRecipe job = jobRecipe();
+            List<Component> lines = new ArrayList<>();
+            if (job != null) {
+                lines.add(Component.translatable("gui.tacztycoon.drafting.job", name(job)).withStyle(ChatFormatting.GREEN));
+                lines.add(Component.translatable("gui.tacztycoon.drafting.job_help").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("gui.tacztycoon.drafting.job_clear").withStyle(ChatFormatting.DARK_GRAY));
+            } else {
+                lines.add(Component.translatable("gui.tacztycoon.drafting.no_job").withStyle(ChatFormatting.YELLOW));
+                lines.add(Component.translatable("gui.tacztycoon.drafting.job_how").withStyle(ChatFormatting.GRAY));
+            }
+            g.renderComponentTooltip(this.font, lines, mouseX, mouseY);
             return;
         }
         int row = rowAt(mouseX, mouseY);
@@ -346,6 +397,8 @@ public class DraftingTableScreen extends AbstractContainerScreen<DraftingTableMe
             lines.add(Component.translatable(this.affordable.getOrDefault(r, false)
                     ? "gui.tacztycoon.drafting.click" : "gui.tacztycoon.drafting.missing")
                     .withStyle(this.affordable.getOrDefault(r, false) ? ChatFormatting.AQUA : ChatFormatting.DARK_RED));
+            lines.add(Component.translatable(r.getId().equals(this.menu.job())
+                    ? "gui.tacztycoon.drafting.is_job" : "gui.tacztycoon.drafting.right_click").withStyle(ChatFormatting.DARK_GREEN));
             g.renderComponentTooltip(this.font, lines, mouseX, mouseY, r.result());
             return;
         }
@@ -356,6 +409,25 @@ public class DraftingTableScreen extends AbstractContainerScreen<DraftingTableMe
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && redstone.click(mouseX, mouseY, this.leftPos, this.topPos, this.menu.containerId)) {
+            return true;
+        }
+        if (overJob(mouseX, mouseY) && this.menu.job() != null) {
+            TycoonNetwork.sendToServer(new DraftPacket(this.menu.containerId, this.menu.job(), DraftPacket.CLEAR_JOB));
+            this.menu.setJobClient(null);
+            playClick();
+            return true;
+        }
+        if (button == 1) {
+            int row = rowAt(mouseX, mouseY);
+            if (row >= 0) {
+                DraftingRecipe r = this.visible.get(row);
+                TycoonNetwork.sendToServer(new DraftPacket(this.menu.containerId, r.getId(), DraftPacket.SET_JOB));
+                this.menu.setJobClient(r.getId());
+                playClick();
+                return true;
+            }
+        }
         if (button == 0) {
             int tab = tabAt(mouseX, mouseY);
             if (tab >= 0) {

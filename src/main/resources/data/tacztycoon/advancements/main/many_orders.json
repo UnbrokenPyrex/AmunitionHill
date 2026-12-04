@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/first_order",
+  "display": {
+    "icon": {
+      "item": "minecraft:chest_minecart"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.many_orders.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.many_orders.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "order",
+        "min": 25
+      }
+    }
+  }
+}

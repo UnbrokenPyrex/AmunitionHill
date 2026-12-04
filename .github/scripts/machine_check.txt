@@ -31,3 +31,11 @@ setblock 39 122 -1 minecraft:air
 execute if block 40 121 0 tacztycoon:arms_foundry run say Multiblock disassembled OK
 execute if block 39 121 0 tacztycoon:arms_machinery run say Multiblock blocks restored OK
 data get block 50 120 0 Items
+data get block 58 121 9 Kills
+execute unless entity @e[tag=turrettest] run say Turret test passed
+data get block 58 121 9 Items
+data get block 60 121 13 Items
+data get block 64 121 13 Items
+data get block 65 121 13 OutputSignal
+data get block 72 120 6 Items
+data get block 72 121 6 Inputs

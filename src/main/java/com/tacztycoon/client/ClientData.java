@@ -14,6 +14,9 @@ public final class ClientData {
     private static long nextThreshold = -1L;
     private static double saleMultiplier = 1.0D;
     private static boolean hasAccount;
+    private static int prestige;
+    private static String company = "";
+    private static long companyBalance;
 
     private ClientData() {
     }
@@ -25,6 +28,24 @@ public final class ClientData {
         ClientData.nextThreshold = nextThreshold;
         ClientData.saleMultiplier = saleMultiplier;
         ClientData.hasAccount = true;
+    }
+
+    public static void setExtras(int prestige, String company, long companyBalance) {
+        ClientData.prestige = prestige;
+        ClientData.company = company == null ? "" : company;
+        ClientData.companyBalance = companyBalance;
+    }
+
+    public static int prestige() {
+        return prestige;
+    }
+
+    public static String company() {
+        return company;
+    }
+
+    public static long companyBalance() {
+        return companyBalance;
     }
 
     public static void setPrices(PriceTable table) {
@@ -39,6 +60,9 @@ public final class ClientData {
         nextThreshold = -1L;
         saleMultiplier = 1.0D;
         hasAccount = false;
+        prestige = 0;
+        company = "";
+        companyBalance = 0L;
     }
 
     public static PriceTable prices() {

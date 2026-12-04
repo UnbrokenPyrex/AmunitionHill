@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "tacztycoon:block/trading_post"
+    },
+    "facing=east": {
+      "model": "tacztycoon:block/trading_post",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tacztycoon:block/trading_post",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tacztycoon:block/trading_post",
+      "y": 270
+    }
+  }
+}

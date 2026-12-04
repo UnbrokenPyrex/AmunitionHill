@@ -142,6 +142,16 @@ jobs:
           grep -q "Multiblock disassembled OK" logs/latest.log || { echo "::error::breaking a part did not turn the multiblock back into its machine"; exit 1; }
           grep -q "Multiblock blocks restored OK" logs/latest.log || { echo "::error::breaking a part did not restore the frame blocks"; exit 1; }
           grep -E "50, 120, 0 has the following block data" logs/latest.log | tail -n 1 | grep -q "military_barrel" || { echo "::error::the Gunsmith Bench did not fit the piped-in part"; exit 1; }
+          echo "===== v7: turret, redstone, comparator, drafting job, orders ====="
+          grep -E "(58, 121, 9|60, 121, 13|64, 121, 13|65, 121, 13|72, 120, 6|72, 121, 6) has the following block data|Turret test" logs/latest.log | cut -c1-400 || true
+          grep -q "Loaded [1-9][0-9]* tycoon delivery order types" logs/latest.log || { echo "::error::no delivery order types loaded"; exit 1; }
+          grep -q "Turret test passed" logs/latest.log || { echo "::error::the Sentry Turret did not kill the husks in front of it"; exit 1; }
+          grep -E "58, 121, 9 has the following block data: [1-9]" logs/latest.log || { echo "::error::the Sentry Turret counted no kills"; exit 1; }
+          if grep -E "60, 121, 13 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot"; then
+            echo "::error::a machine set to 'needs a signal' ran without one"; exit 1; fi
+          grep -E "64, 121, 13 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot" || { echo "::error::a machine set to 'needs a signal' did not run with one"; exit 1; }
+          grep -E "65, 121, 13 has the following block data: [1-9]" logs/latest.log || { echo "::error::the comparator next to a machine read nothing"; exit 1; }
+          grep -E "72, 120, 6 has the following block data" logs/latest.log | tail -n 1 | grep -q "tacztycoon:blueprint" || { echo "::error::the Drafting Table's automatic job drew no blueprint into the hopper"; exit 1; }
           echo "===== armed undead ====="
           grep -E "wave test|Armed undead:" logs/latest.log | cut -c1-600 || true
           grep "has the following entity data" logs/latest.log | tail -n 1 | cut -c1-200 || true
@@ -331,6 +341,61 @@ jobs:
               if [ "$ch" = multiblocks ]; then xdotool key Right; sleep 1; shot "76_manual_${ch}_3"; xdotool key Right; sleep 1; shot "76_manual_${ch}_4"; fi
               xdotool key Escape; sleep 1
             done
+            # v7: Sentry Turrets, Order Board, Trading Post, redstone and comparators, the Drafting Table job
+            cmd < .github/scripts/showcase_v7.txt
+            sleep 3
+            echo "tp TycoonCI 189.5 -59 194.5 0 18" | cmd
+            shot 80_v7_blocks 6
+            echo "tp TycoonCI 190.5 -58.5 205.5 0 22" | cmd
+            shot 81_turret_firing 5
+            shot 82_turret_firing2 1.2
+            echo "tp TycoonCI 186.5 -60 209.5 0 40" | cmd
+            sleep 1; echo "tycoon admin open TycoonCI 186 -60 212" | cmd; sleep 3; away; shot 83_turret_gui
+            xdotool key Escape; sleep 1
+            echo "tp TycoonCI 191.5 -60 197.5 0 30" | cmd
+            sleep 1; echo "tycoon admin open TycoonCI 191 -60 200" | cmd; sleep 3; away; shot 84_drafting_job
+            xdotool key Escape; sleep 1
+            echo "tp TycoonCI 194.5 -60 197.5 0 30" | cmd
+            sleep 1; echo "tycoon admin open TycoonCI 194 -60 200" | cmd; sleep 3
+            xdotool mousemove 864 135; sleep 1; shot 85_machine_redstone
+            xdotool key Escape; sleep 1
+            # business: a company with a payroll share, a finished delivery order, the order board, market listings
+            echo "tycoon admin set TycoonCI 50000" | cmd
+            echo "tycoon admin setlifetime TycoonCI 60000" | cmd
+            echo "execute as TycoonCI run tycoon company create Acme Arms" | cmd
+            echo "execute as TycoonCI run tycoon company deposit 12000" | cmd
+            echo "execute as TycoonCI run tycoon company share 10" | cmd
+            echo "tycoon admin orders TycoonCI force tacztycoon:gun_steel_ingot 8" | cmd
+            echo "give TycoonCI tacztycoon:gun_steel_ingot 8" | cmd
+            sleep 1
+            echo "execute as TycoonCI run tycoon orders handin 1" | cmd
+            sleep 2
+            echo "execute as TycoonCI run tycoon orders" | cmd; sleep 3; away; shot 86_orders_gui
+            xdotool key Escape; sleep 1
+            echo "item replace entity TycoonCI weapon.mainhand with minecraft:diamond 5" | cmd
+            echo "execute as TycoonCI run tycoon market sell 750" | cmd
+            echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacz:ak47\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}" | cmd
+            echo "execute as TycoonCI run tycoon market sell 2400" | cmd
+            echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:sales_license_bronze" | cmd
+            echo "execute as TycoonCI run tycoon market sell 30000" | cmd
+            sleep 1
+            echo "execute as TycoonCI run tycoon market" | cmd; sleep 3; away; shot 87_market_gui
+            xdotool key Escape; sleep 1
+            # the Shopkeeper's Black Market tab (rank 2 now)
+            echo "tp TycoonCI 107.5 100 113.5 180 30" | cmd
+            sleep 2; echo "tycoon admin interact TycoonCI @e[tag=showshop,limit=1]" | cmd; sleep 3; away; shot 88_shop_tabs
+            xdotool mousemove 994 165; sleep 0.4; xdotool click 1; sleep 1; xdotool mousemove 600 300; sleep 1; shot 88_shop_black_market
+            xdotool key Escape; sleep 1
+            # prestige: top rank and $1M+ in cash
+            echo "tp TycoonCI 189.5 -59 194.5 0 18" | cmd
+            echo "tycoon admin setlifetime TycoonCI 1500000" | cmd
+            echo "tycoon admin set TycoonCI 1100000" | cmd
+            sleep 1
+            echo "execute as TycoonCI run tycoon prestige confirm" | cmd
+            shot 89_prestige 1.5
+            xdotool key l; sleep 2; away; shot 90_advancements
+            xdotool key Escape; sleep 1
+            echo "kill @e[tag=v7target]" | cmd
             echo "kill @e[tag=lineup]" | cmd
             echo "tp TycoonCI 206.5 -60 232.5 180 0" | cmd
             echo "gamemode survival TycoonCI" | cmd
@@ -374,6 +439,16 @@ jobs:
             exit 1
           fi
           echo "client loaded all tacztycoon models and textures cleanly"
+      - name: Check the v7 business features (server log)
+        run: |
+          LOG=server/logs/latest.log
+          grep -q "TycoonCI joined the game" "$LOG" || { echo "::warning::client never joined; skipping"; exit 0; }
+          grep -E "Acme Arms|advancement|Prestige|Loaded [0-9]+ tycoon delivery" "$LOG" | cut -c1-300 || true
+          grep -q "founded the company Acme Arms" "$LOG" || { echo "::error::creating a company failed"; exit 1; }
+          grep -q "has made the advancement \[Special Delivery\]" "$LOG" || { echo "::error::handing in a delivery order did not complete it"; exit 1; }
+          grep -q "has made the advancement \[Incorporated\]" "$LOG" || { echo "::error::the company advancement was not granted"; exit 1; }
+          grep -q "reached Prestige 1" "$LOG" || { echo "::error::prestige failed"; exit 1; }
+          echo "company, orders, advancements and prestige work"
       - name: Publish screenshots to the screens branch
         if: always()
         run: |

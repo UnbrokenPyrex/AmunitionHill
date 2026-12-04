@@ -313,21 +313,34 @@ public class ManualScreen extends Screen {
         for (int i = 0; i < rows.size(); i++) {
             int[] r = rows.get(i);
             Chapter c = m.chapters.get(i);
+            int rh = rowH();
             if (i == hovered) {
-                g.fill(r[0] - 2, r[1] - 1, r[0] + PW + 2, r[1] + ROW - 1, 0x30A07040);
+                g.fill(r[0] - 2, r[1] - 1, r[0] + PW + 2, r[1] + rh - 1, 0x30A07040);
             }
+            float iconScale = rh >= ROW ? 0.75F : 0.6F;
+            float textScale = rh >= ROW ? 1.0F : 0.85F;
             g.pose().pushPose();
             g.pose().translate(r[0], r[1] - 1, 0);
-            g.pose().scale(0.75F, 0.75F, 1.0F);
+            g.pose().scale(iconScale, iconScale, 1.0F);
             g.renderItem(c.icon, 0, 0);
             g.pose().popPose();
             String label = (i + 1) + ". " + c.title;
-            if (font.width(label) > PW - 16) {
-                label = font.plainSubstrByWidth(label, PW - 16 - font.width("...")) + "...";
+            int maxW = (int) ((PW - 16) / textScale);
+            if (font.width(label) > maxW) {
+                label = font.plainSubstrByWidth(label, maxW - font.width("...")) + "...";
             }
-            g.drawString(font, label, r[0] + 15, r[1] + 2, i == hovered ? HEAD : TEXT, false);
+            g.pose().pushPose();
+            g.pose().translate(r[0] + (rh >= ROW ? 15 : 12), r[1] + (rh >= ROW ? 2 : 1), 0);
+            g.pose().scale(textScale, textScale, 1.0F);
+            g.drawString(font, label, 0, 0, i == hovered ? HEAD : TEXT, false);
+            g.pose().popPose();
         }
         return hover;
+    }
+
+    /** Row height on the contents spread: smaller rows when there are many chapters. */
+    private int rowH() {
+        return manual().chapters.size() > 18 ? 10 : ROW;
     }
 
     /** Where each chapter's row sits on the contents spread: under the intro on the left page, then the right page. */
@@ -338,13 +351,14 @@ public class ManualScreen extends Screen {
         List<int[]> rows = new ArrayList<>();
         int x = left + 14;
         int y = y0;
+        int rh = rowH();
         for (int i = 0; i < m.chapters.size(); i++) {
-            if (y + ROW > top + 12 + PH && x == left + 14) {
+            if (y + rh > top + 12 + PH && x == left + 14) {
                 x = left + W / 2 + 10;
                 y = top + 12;
             }
             rows.add(new int[]{x, y});
-            y += ROW;
+            y += rh;
         }
         return rows;
     }
@@ -353,7 +367,7 @@ public class ManualScreen extends Screen {
         List<int[]> rows = indexRows();
         for (int i = 0; i < rows.size(); i++) {
             int[] r = rows.get(i);
-            if (mx >= r[0] - 2 && mx < r[0] + PW && my >= r[1] - 1 && my < r[1] + ROW - 1) {
+            if (mx >= r[0] - 2 && mx < r[0] + PW && my >= r[1] - 1 && my < r[1] + rowH() - 1) {
                 return i;
             }
         }

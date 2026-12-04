@@ -39,6 +39,7 @@ public final class ClientModEvents {
             MenuScreens.register(ModMenus.GENERATOR.get(), GeneratorScreen::new);
             MenuScreens.register(ModMenus.GUNSMITH_BENCH.get(), GunsmithBenchScreen::new);
             MenuScreens.register(ModMenus.DRAFTING_TABLE.get(), DraftingTableScreen::new);
+            MenuScreens.register(ModMenus.SENTRY_TURRET.get(), com.tacztycoon.client.screen.SentryTurretScreen::new);
         });
     }
 
@@ -48,6 +49,8 @@ public final class ClientModEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.MACHINE.get(), MachineAnimRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GENERATOR.get(), MachineAnimRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GUNSMITH_BENCH.get(), GunsmithBenchRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SENTRY_TURRET.get(), com.tacztycoon.client.render.SentryTurretRenderer::new);
+        event.registerEntityRenderer(ModEntities.SENTRY_GUNNER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.ARMS_DEALER.get(),
                 ctx -> new TycoonNpcRenderer<ArmsDealerEntity>(ctx, TaczTycoon.id("textures/entity/arms_dealer.png")));
         event.registerEntityRenderer(ModEntities.SHOPKEEPER.get(),
@@ -61,6 +64,8 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void onRegisterModels(ModelEvent.RegisterAdditional event) {
         MachineAnimRenderer.models().forEach(event::register);
+        event.register(com.tacztycoon.client.render.SentryTurretRenderer.HEAD);
+        event.register(com.tacztycoon.client.render.SentryTurretRenderer.CRADLE);
     }
 
     @SubscribeEvent

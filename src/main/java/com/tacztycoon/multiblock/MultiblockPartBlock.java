@@ -72,6 +72,21 @@ public class MultiblockPartBlock extends BaseEntityBlock {
 
     @SuppressWarnings("deprecation")
     @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof MultiblockPartBlockEntity part && part.core() != null) {
+            return part.core().comparatorSignal();
+        }
+        return 0;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
     public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return true;
     }

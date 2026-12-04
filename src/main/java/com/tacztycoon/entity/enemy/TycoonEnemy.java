@@ -391,7 +391,7 @@ public class TycoonEnemy extends Zombie {
     }
 
     private void arc(ServerLevel level, LivingEntity target) {
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.2F, 1.6F);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(), com.tacztycoon.registry.ModSounds.SHOCK_ZAP.get(), SoundSource.HOSTILE, 1.2F, 1.0F);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(3.0D),
                 x -> x.isAlive() && !(x instanceof TycoonEnemy))) {
             e.hurt(damageSources().indirectMagic(this, this), 3.0F);
@@ -417,8 +417,8 @@ public class TycoonEnemy extends Zombie {
             double oy = getY();
             double oz = getZ();
             if (randomTeleport(x, y, z, true)) {
-                level().playSound(null, ox, oy, oz, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 1.0F);
-                playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+                level().playSound(null, ox, oy, oz, com.tacztycoon.registry.ModSounds.VOID_BLINK.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
+                playSound(com.tacztycoon.registry.ModSounds.VOID_BLINK.get(), 1.0F, 1.2F);
                 return;
             }
         }
@@ -433,7 +433,7 @@ public class TycoonEnemy extends Zombie {
             } else if (kind == EnemyKind.SOUL_REAPER && fadeCooldown <= 0) {
                 fadeCooldown = 300;
                 addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 50, 0, false, false));
-                playSound(SoundEvents.SOUL_ESCAPE, 1.5F, 0.8F);
+                playSound(com.tacztycoon.registry.ModSounds.SOUL_WAIL.get(), 1.5F, 1.0F);
             }
         }
         return hurt;

@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/first_sale",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_ingot"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.moving_up.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.moving_up.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "rank",
+        "min": 1
+      }
+    }
+  }
+}

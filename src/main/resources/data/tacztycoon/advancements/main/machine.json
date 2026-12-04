@@ -1,0 +1,76 @@
+{
+  "parent": "tacztycoon:main/root",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:arms_foundry"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.machine.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.machine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "arms_foundry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacztycoon:arms_foundry"
+            ]
+          }
+        ]
+      }
+    },
+    "rifling_lathe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacztycoon:rifling_lathe"
+            ]
+          }
+        ]
+      }
+    },
+    "cartridge_loader": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacztycoon:cartridge_loader"
+            ]
+          }
+        ]
+      }
+    },
+    "arms_fabricator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacztycoon:arms_fabricator"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "arms_foundry",
+      "rifling_lathe",
+      "cartridge_loader",
+      "arms_fabricator"
+    ]
+  ]
+}

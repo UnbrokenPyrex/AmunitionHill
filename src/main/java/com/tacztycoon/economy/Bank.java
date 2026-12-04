@@ -67,6 +67,25 @@ public class Bank extends SavedData {
         setDirty();
     }
 
+    /** Counts money towards the owner's rank without paying it to them (their company's share of a sale). */
+    public void addLifetime(UUID id, long cents) {
+        if (cents > 0) {
+            Account a = account(id);
+            a.lifetime = Money.safeAdd(a.lifetime, cents);
+            setDirty();
+        }
+    }
+
+    public int perk(UUID id, String perk) {
+        Account a = accounts.get(id);
+        return a == null ? 0 : a.perks.getOrDefault(perk, 0);
+    }
+
+    public void setPerk(UUID id, String perk, int level) {
+        account(id).perks.put(perk, level);
+        setDirty();
+    }
+
     public void reset(UUID id) {
         accounts.remove(id);
         setDirty();
@@ -88,6 +107,12 @@ public class Bank extends SavedData {
             a.balance = c.getLong("Balance");
             a.lifetime = c.getLong("Lifetime");
             a.spent = c.getLong("Spent");
+            a.prestige = c.getInt("Prestige");
+            a.ordersDone = c.getInt("OrdersDone");
+            CompoundTag perks = c.getCompound("Perks");
+            for (String k : perks.getAllKeys()) {
+                a.perks.put(k, perks.getInt(k));
+            }
             bank.accounts.put(c.getUUID("Id"), a);
         }
         return bank;
@@ -102,6 +127,11 @@ public class Bank extends SavedData {
             c.putLong("Balance", a.balance);
             c.putLong("Lifetime", a.lifetime);
             c.putLong("Spent", a.spent);
+            c.putInt("Prestige", a.prestige);
+            c.putInt("OrdersDone", a.ordersDone);
+            CompoundTag perks = new CompoundTag();
+            a.perks.forEach(perks::putInt);
+            c.put("Perks", perks);
             list.add(c);
         });
         tag.put("Accounts", list);
@@ -112,5 +142,14 @@ public class Bank extends SavedData {
         public long balance;
         public long lifetime;
         public long spent;
+        /** Times this player traded a top rank for a permanent sales bonus. */
+        public int prestige;
+        public int ordersDone;
+        /** Business licenses: perk id -> level. */
+        public final Map<String, Integer> perks = new HashMap<>();
+
+        public int perk(String id) {
+            return perks.getOrDefault(id, 0);
+        }
     }
 }

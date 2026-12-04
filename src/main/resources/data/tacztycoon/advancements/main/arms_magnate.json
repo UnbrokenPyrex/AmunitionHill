@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/pocket_money",
+  "display": {
+    "icon": {
+      "item": "minecraft:gold_ingot"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.arms_magnate.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.arms_magnate.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "lifetime",
+        "min": 100000
+      }
+    }
+  }
+}

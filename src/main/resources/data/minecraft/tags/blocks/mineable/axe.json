@@ -3,6 +3,8 @@
   "values": [
     "tacztycoon:shipping_crate",
     "tacztycoon:gunsmith_bench",
-    "tacztycoon:drafting_table"
+    "tacztycoon:drafting_table",
+    "tacztycoon:order_board",
+    "tacztycoon:trading_post"
   ]
 }

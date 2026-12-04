@@ -30,6 +30,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     public static final int ARROW_Y = 34;
 
     private List<MachineRecipe> candidates = new ArrayList<>();
+    private final RedstoneButton redstone = new RedstoneButton(176 - 20, 1, MachineMenu.REDSTONE_BUTTON);
 
     public MachineScreen(MachineMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -130,6 +131,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if (e > 0) {
             g.fillGradient(x + ENERGY_X, y + ENERGY_Y + ENERGY_H - e, x + ENERGY_X + ENERGY_W, y + ENERGY_Y + ENERGY_H, 0xFFE04040, 0xFF801818);
         }
+        redstone.render(g, x, y, this.menu.redstone(), mouseX, mouseY);
         // recipe picker
         if (showPicker()) {
             int rows = (this.candidates.size() + pickCols() - 1) / pickCols();
@@ -151,13 +153,14 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16, 0x404040, false);
+        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - 14, 0x404040, false);
         g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
         String key = switch (this.menu.status()) {
             case MachineBlockEntity.STATUS_WORKING -> "gui.tacztycoon.machine.working";
             case MachineBlockEntity.STATUS_SELECT -> "gui.tacztycoon.machine.select";
             case MachineBlockEntity.STATUS_NO_POWER -> "gui.tacztycoon.machine.no_power";
             case MachineBlockEntity.STATUS_BLOCKED -> "gui.tacztycoon.machine.blocked";
+            case MachineBlockEntity.STATUS_REDSTONE -> "gui.tacztycoon.machine.redstone";
             default -> "gui.tacztycoon.machine.idle";
         };
         int color = this.menu.status() == MachineBlockEntity.STATUS_WORKING ? 0x2E7D32
@@ -188,6 +191,9 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             g.renderComponentTooltip(this.font, lines, mouseX, mouseY, out);
             return;
         }
+        if (redstone.tooltip(g, this.font, this.leftPos, this.topPos, this.menu.redstone(), mouseX, mouseY)) {
+            return;
+        }
         int ex = this.leftPos + ENERGY_X;
         int ey = this.topPos + ENERGY_Y;
         if (mouseX >= ex && mouseX < ex + ENERGY_W && mouseY >= ey && mouseY < ey + ENERGY_H) {
@@ -207,6 +213,9 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && redstone.click(mouseX, mouseY, this.leftPos, this.topPos, this.menu.containerId)) {
+            return true;
+        }
         int idx = pickerIndexAt(mouseX, mouseY);
         if (idx >= 0) {
             MachineRecipe r = this.candidates.get(idx);

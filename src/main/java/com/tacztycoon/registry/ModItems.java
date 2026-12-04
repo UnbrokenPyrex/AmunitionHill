@@ -54,6 +54,24 @@ public final class ModItems {
     public static final RegistryObject<Item> TYCOON_MANUAL = ITEMS.register("tycoon_manual",
             () -> new com.tacztycoon.item.TycoonManualItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    public static final RegistryObject<Item> SENTRY_TURRET = ITEMS.register("sentry_turret",
+            () -> new DescribedBlockItem(ModBlocks.SENTRY_TURRET.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> ORDER_BOARD = ITEMS.register("order_board",
+            () -> new DescribedBlockItem(ModBlocks.ORDER_BOARD.get(), new Item.Properties()));
+    public static final RegistryObject<Item> TRADING_POST = ITEMS.register("trading_post",
+            () -> new DescribedBlockItem(ModBlocks.TRADING_POST.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SALES_LICENSE_BRONZE = license("sales_license_bronze", com.tacztycoon.economy.Licenses.SALES, 1, Rarity.UNCOMMON);
+    public static final RegistryObject<Item> SALES_LICENSE_SILVER = license("sales_license_silver", com.tacztycoon.economy.Licenses.SALES, 2, Rarity.RARE);
+    public static final RegistryObject<Item> SALES_LICENSE_GOLD = license("sales_license_gold", com.tacztycoon.economy.Licenses.SALES, 3, Rarity.EPIC);
+    public static final RegistryObject<Item> BOUNTY_LICENSE = license("bounty_license", com.tacztycoon.economy.Licenses.BOUNTY, 1, Rarity.RARE);
+    public static final RegistryObject<Item> LOGISTICS_LICENSE = license("logistics_license", com.tacztycoon.economy.Licenses.LOGISTICS, 1, Rarity.RARE);
+    public static final RegistryObject<Item> CONTRACTOR_LICENSE = license("contractor_license", com.tacztycoon.economy.Licenses.CONTRACTOR, 1, Rarity.RARE);
+    public static final RegistryObject<Item> DEFENCE_LICENSE = license("defence_license", com.tacztycoon.economy.Licenses.DEFENCE, 1, Rarity.RARE);
+
+    private static RegistryObject<Item> license(String name, String perk, int level, Rarity rarity) {
+        return ITEMS.register(name, () -> new com.tacztycoon.item.LicenseItem(new Item.Properties().stacksTo(1).rarity(rarity), perk, level));
+    }
+
     static {
         for (com.tacztycoon.entity.enemy.EnemyKind kind : com.tacztycoon.entity.enemy.EnemyKind.values()) {
             ITEMS.register(kind.id + "_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.ENEMIES.get(kind), kind.eggBase, kind.eggSpots,

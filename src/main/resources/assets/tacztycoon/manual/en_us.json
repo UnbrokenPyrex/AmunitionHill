@@ -140,6 +140,143 @@
       ]
     },
     {
+      "id": "orders",
+      "title": "Delivery Orders",
+      "icon": "tacztycoon:order_board",
+      "blocks": [
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:order_board"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Traders want set amounts of things by a deadline: ammo, parts, guns, grenades, armour. Each order pays a **bonus** on top of the normal price when it is complete."
+        },
+        {
+          "type": "text",
+          "text": "Everything you sell counts towards your orders: the Arms Dealer, your Shipping Crates, or clicking an order on the **Order Board** to hand in what you carry. New orders come as old ones finish, every dawn they refresh, and orders past their day expire."
+        },
+        {
+          "type": "text",
+          "text": "You have 3 orders at a time (5 with a Contractor License). **New orders** on the board swaps the ones you have not started, for a fee. **/tycoon orders** opens the board anywhere."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:order_board"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Companies and Market",
+      "icon": "tacztycoon:trading_post",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Player market"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:trading_post"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Hold an item and type **/tycoon market sell <price>** (or sneak-use a Trading Post with it) to put it up for sale. Anyone can buy it from the Trading Post or **/tycoon market**: click a listing twice to buy. Sellers are paid even when offline, minus a 5% fee. Click your own listing to take it back."
+        },
+        {
+          "type": "heading",
+          "text": "Companies"
+        },
+        {
+          "type": "text",
+          "text": "**/tycoon company create <name>** founds a company ($5,000) with a shared account. **invite** players, they **join**. Everyone can **deposit**; the owner can **withdraw**."
+        },
+        {
+          "type": "text",
+          "text": "**/tycoon company share <percent>** sets the payroll: that share of every member's sales goes into the company account (still counting towards their own rank). The account shows under your balance."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:trading_post"
+        }
+      ]
+    },
+    {
+      "id": "endgame",
+      "title": "Licenses and Prestige",
+      "icon": "tacztycoon:sales_license_gold",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Business licenses"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:sales_license_bronze",
+            "tacztycoon:sales_license_silver",
+            "tacztycoon:sales_license_gold",
+            "tacztycoon:bounty_license",
+            "tacztycoon:logistics_license",
+            "tacztycoon:contractor_license",
+            "tacztycoon:defence_license"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Sales License (Bronze)**: +5% on everything you sell, for good."
+        },
+        {
+          "type": "text",
+          "text": "**Sales License (Silver)**: Another +5% on everything you sell (needs Bronze)."
+        },
+        {
+          "type": "text",
+          "text": "**Sales License (Gold)**: Another +5% on everything you sell (needs Silver)."
+        },
+        {
+          "type": "text",
+          "text": "**Bounty License**: Armed undead bounties pay 50% more."
+        },
+        {
+          "type": "text",
+          "text": "**Logistics License**: Your Shipping Crates pay 10 points more of the price (75% becomes 85%)."
+        },
+        {
+          "type": "text",
+          "text": "**Contractor License**: Two more delivery orders at a time."
+        },
+        {
+          "type": "text",
+          "text": "**Defence License**: Your Sentry Turrets earn the full bounty for armed undead instead of half."
+        },
+        {
+          "type": "text",
+          "text": "Buy them in the Shopkeeper's Licenses tab and use them once: the perk stays on your account."
+        },
+        {
+          "type": "heading",
+          "text": "Black Market"
+        },
+        {
+          "type": "text",
+          "text": "A tab in the Shopkeeper with a few rare offers that change every dawn: Legendary Cores and blueprints, elite guns and parts, chips, netherite, totems. One of each per player per day."
+        },
+        {
+          "type": "heading",
+          "text": "Prestige"
+        },
+        {
+          "type": "text",
+          "text": "At the top rank with $1,000,000 in cash, **/tycoon prestige** trades your cash and rank for a permanent **+10%** on every sale and a star next to your rank. Each prestige needs $1M more than the last."
+        }
+      ]
+    },
+    {
       "id": "power",
       "title": "Power",
       "icon": "tacztycoon:combustion_generator",
@@ -397,6 +534,63 @@
         {
           "type": "text",
           "text": "Around a **Arms Fabricator**. Runs its recipes **2 at a time**, **3x** as fast, at 80% of the energy per craft."
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "title": "Redstone and Automation",
+      "icon": "minecraft:comparator",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every Tycoon machine, multiblock, Gunsmith Bench, Drafting Table and Sentry Turret has a **redstone button** in the top corner of its screen:"
+        },
+        {
+          "type": "text",
+          "text": "- **Ignored**: always runs."
+        },
+        {
+          "type": "text",
+          "text": "- **Needs a signal**: runs only while powered by redstone."
+        },
+        {
+          "type": "text",
+          "text": "- **Stops on a signal**: runs only while not powered."
+        },
+        {
+          "type": "text",
+          "text": "A multiblock listens to a signal at any of its 27 blocks."
+        },
+        {
+          "type": "heading",
+          "text": "Comparators"
+        },
+        {
+          "type": "text",
+          "text": "A comparator next to a machine reads how full it is (inputs and output), next to a bench or Drafting Table how full the output is, and next to a turret how much ammo it has. On a multiblock, any of its blocks works."
+        },
+        {
+          "type": "heading",
+          "text": "Drafting Table jobs"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:drafting_table"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Right-click** a blueprint in the Drafting Table list to make it the table's automatic job. It draws one every two seconds from the **Auto in** slots (hoppers and pipes fill them) into the **Auto out** slots (pull them from below). Click the job icon to clear it."
+        },
+        {
+          "type": "heading",
+          "text": "Gunsmith Bench"
+        },
+        {
+          "type": "text",
+          "text": "Pipe a gun and a part in: the bench fits the part and puts out the gun and the old part."
         }
       ]
     },
@@ -906,6 +1100,39 @@
       ]
     },
     {
+      "id": "defence",
+      "title": "Sentry Turrets",
+      "icon": "tacztycoon:sentry_turret",
+      "blocks": [
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:sentry_turret"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "A turret holds one of **your** guns and fires it through TaCZ at hostile mobs within 24 blocks: the gun's own damage, sound and fire rate, at 75% damage. It never targets players."
+        },
+        {
+          "type": "text",
+          "text": "Put a gun in the big slot and its ammo (loose rounds or filled ammo boxes) in the six slots. It reloads itself, needs 40 FE per shot, and turns to face whatever it aims at."
+        },
+        {
+          "type": "text",
+          "text": "Hoppers and pipes can feed it a gun and ammo and take out spent ammo boxes; any FE cable powers it. Redstone can switch it on or off, and a comparator reads its ammo."
+        },
+        {
+          "type": "text",
+          "text": "Turret kills of armed undead pay the owner half the bounty (all of it with a Defence License)."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:sentry_turret"
+        }
+      ]
+    },
+    {
       "id": "tips",
       "title": "Commands and Tips",
       "icon": "minecraft:command_block",
@@ -913,6 +1140,14 @@
         {
           "type": "text",
           "text": "**/tycoon balance**, **/tycoon pay <player> <amount>**, **/tycoon top**."
+        },
+        {
+          "type": "text",
+          "text": "**/tycoon orders**, **/tycoon market**, **/tycoon company**, **/tycoon prestige**."
+        },
+        {
+          "type": "text",
+          "text": "Press **L** for the Tycoon advancements: money, machines, hordes, turrets, orders and more."
         },
         {
           "type": "text",

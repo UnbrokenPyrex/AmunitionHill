@@ -2378,6 +2378,284 @@ SHOP['50_supplies'] = ('supplies', [
 ])
 
 # =====================================================================
+# 12b. DEFENCE, AUTOMATION AND BUSINESS (v7): Sentry Turret, Order Board, Trading Post, licenses, black market,
+#      delivery orders, advancements and sounds (Java: turret/, orders/, market/, economy/, advancement/)
+# =====================================================================
+LICENSES = OrderedDict([
+    # id: (name, what it does, seal colour, ribbon colour, shop price, rank)
+    ('sales_license_bronze', ('Sales License (Bronze)', '+5% on everything you sell, for good.', '#b06a2a', '#7a4418', 25000, 1)),
+    ('sales_license_silver', ('Sales License (Silver)', 'Another +5% on everything you sell (needs Bronze).', '#c8ccd4', '#5a6070', 100000, 2)),
+    ('sales_license_gold', ('Sales License (Gold)', 'Another +5% on everything you sell (needs Silver).', '#e8b830', '#a87a10', 400000, 3)),
+    ('bounty_license', ('Bounty License', 'Armed undead bounties pay 50% more.', '#c03030', '#7a1818', 60000, 2)),
+    ('logistics_license', ('Logistics License', 'Your Shipping Crates pay 10 points more of the price (75% becomes 85%).',
+                           '#3a6ad0', '#1a3a80', 80000, 2)),
+    ('contractor_license', ('Contractor License', 'Two more delivery orders at a time.', '#3a9a4a', '#1a5a2a', 50000, 1)),
+    ('defence_license', ('Defence License', 'Your Sentry Turrets earn the full bounty for armed undead instead of half.',
+                         '#6a7a3a', '#30381e', 40000, 1)),
+])
+for _lid, (_ln, _ld, *_r) in LICENSES.items():
+    LANG[f'item.tacztycoon.{_lid}'] = _ln
+    LANG[f'item.tacztycoon.{_lid}.desc'] = _ld
+
+shaped('defence/sentry_turret', [' O ', 'SFS', 'GCG'],
+       {'O': I('minecraft:observer'), 'S': GSS_, 'F': I(m('machine_frame')), 'G': GM_, 'C': I('create:cogwheel')},
+       result(m('sentry_turret')))
+shaped('business/order_board', ['PPP', 'BBB', 'S S'],
+       {'P': I('minecraft:paper'), 'B': T('minecraft:planks'), 'S': T('forge:rods/wooden')}, result(m('order_board')))
+shaped('business/trading_post', ['WWW', 'S S', 'BCB'],
+       {'W': T('minecraft:wool'), 'S': T('forge:rods/wooden'), 'B': T('minecraft:planks'), 'C': T('forge:chests/wooden')},
+       result(m('trading_post')))
+
+SHOP['07_defence'] = ('business', [offer(m('order_board'), 1, 250), offer(m('trading_post'), 1, 400),
+                                   offer(m('sentry_turret'), 1, 4500, 1)])
+SHOP['08_licenses'] = ('licenses', [offer(m(_lid), 1, _v[4], _v[5]) for _lid, _v in LICENSES.items()])
+# the Black Market pool: the Shopkeeper shows a few of these each day, one of each per player per day
+_bm = [
+    offer(m('legendary_core'), 1, 15000, 3), offer(m('overclock_chip'), 2, 3000, 1), offer(m('efficiency_chip'), 2, 2200, 1),
+    offer(m('raw_chlorophyte'), 8, 600, 1), offer(m('power_coil'), 2, 600, 1), offer(m('arms_machinery'), 4, 1400, 1),
+    offer(m('gunmetal_casing'), 20, 700, 1), offer(m('war_horn'), 1, 1500, 1),
+    offer('minecraft:totem_of_undying', 1, 3500, 2), offer('minecraft:netherite_ingot', 1, 6000, 2),
+    offer('minecraft:enchanted_golden_apple', 1, 4000, 2), offer('minecraft:elytra', 1, 18000, 3),
+    offer('minecraft:shulker_box', 1, 2500, 2), offer('minecraft:experience_bottle', 32, 600, 1),
+    offer(m('frag_grenade'), 16, round(GRENADE_PRICE['frag_grenade'] * 16 * 0.8), 1),
+]
+for _part in ('military_receiver', 'military_barrel', 'elite_receiver', 'elite_barrel'):
+    if m(_part) in COST:
+        _bm.append(offer(m(_part), 2, round(c(m(_part)) * 2 * 0.85), 2 if _part.startswith('military') else 3))
+for _gid, _mode in (('m249', 'AUTO'), ('ai_awp', 'SEMI'), ('scar_h', 'AUTO'), ('aa12', 'AUTO')):
+    if _gid in GUN_PRICE:
+        _bm.append(offer('tacz:modern_kinetic_gun', 1, round(GUN_PRICE[_gid] * 1.25 / 50) * 50, 2, gun_nbt(_gid, _mode)))
+for _g, _n, _t, _v in BLUEPRINTS:
+    if _t == 'legendary':
+        _bm.append(offer(m('blueprint'), 1, 55000, 3, blueprint_nbt(_g, _n)))
+SHOP['90_black_market'] = ('black_market', _bm)
+
+# delivery orders: what traders ask for (amounts and the rank that unlocks each)
+ORDER_POOL = []
+
+
+def order_t(itemid, lo, hi, rank=0, weight=10, nbt=None):
+    o = OrderedDict([('item', itemid)])
+    if nbt:
+        o['nbt'] = nbt
+    o['min'], o['max'] = lo, hi
+    if rank:
+        o['rank'] = rank
+    o['weight'] = weight
+    ORDER_POOL.append(o)
+
+
+_ammo_amounts = {'scrap': (64, 192), 'standard': (64, 160), 'military': (32, 128), 'elite': (16, 64)}
+for _a in GUIDE_AMMO:
+    _lo, _hi = _ammo_amounts[_a['tier']]
+    if _a['aid'] in ('rpg_rocket', '40mm'):
+        _lo, _hi = 4, 16
+    order_t('tacz:ammo', _lo, _hi, TIERS.index(_a['tier']), 12, ammo_nbt(_a['aid']))
+for _gid, _tier, _pat in GUNS:
+    order_t('tacz:modern_kinetic_gun', 1, 3 if _tier in ('scrap', 'standard') else 2, TIERS.index(_tier), 4, '{GunId:"tacz:%s"}' % _gid)
+for _iid in ITEM_ORDER:
+    _d = ITEMS[_iid]
+    if _iid.startswith('incomplete_') or m(_iid) not in COST:
+        continue
+    if _d['tier'] and _d['tier'] <= 4:
+        order_t(m(_iid), 4, 16, _d['tier'] - 1, 5)
+for _mat in ('gun_steel_ingot', 'gun_steel_sheet', 'tactical_alloy_ingot', 'smokeless_powder', 'pistol_casings', 'rifle_casings'):
+    if m(_mat) in COST:
+        order_t(m(_mat), 32, 96, 0 if 'steel' in _mat or 'casings' in _mat else 1, 6)
+for _gr in GRENADE_PRICE:
+    order_t(m(_gr), 4, 16, 1, 4)
+for _ar in ARMOR_PRICE:
+    order_t(m(_ar), 1, 2, 2, 2)
+
+ORDER_CLIENTS = ['Sergeant Reyes', 'Kowalski Security', 'The Ironclad Militia', 'Doc Halloway', 'Captain Okafor',
+                 'The Lighthouse Keepers', 'Frontier Rangers', 'Mayor Vance', 'Old Man Tibbs', 'The Night Watch',
+                 'Black Ridge Mining Co.', 'Harbor Patrol']
+for _i, _cn in enumerate(ORDER_CLIENTS):
+    LANG[f'order.tacztycoon.client.{_i}'] = _cn
+
+# advancements: id -> (parent, icon, title, description, frame, criteria)
+def ev(event, mn=None):
+    cond = OrderedDict([('event', event)])
+    if mn is not None:
+        cond['min'] = mn
+    return {'trigger': f'{MODID}:event', 'conditions': cond}
+
+
+def has(*items_):
+    return {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': list(items_)}]}}
+
+
+def killed(etype):
+    return {'trigger': 'minecraft:player_killed_entity',
+            'conditions': {'entity': [{'condition': 'minecraft:entity_properties', 'entity': 'this', 'predicate': {'type': etype}}]}}
+
+
+ADVANCEMENTS = OrderedDict([
+    ('root', (None, m('tycoon_manual'), 'TaCZ Tycoon', 'Make guns, sell guns, survive the guns pointed back at you.', 'task',
+              {'join': {'trigger': 'minecraft:tick'}})),
+    ('first_sale', ('root', m('cash_bundle'), 'Open for Business', 'Sell something to the Arms Dealer or through a Shipping Crate.',
+                    'task', {'sell': ev('sell')})),
+    ('pocket_money', ('first_sale', 'minecraft:gold_nugget', 'Pocket Money', 'Earn $1,000 in total.', 'task', {'c': ev('lifetime', 1000)})),
+    ('arms_magnate', ('pocket_money', 'minecraft:gold_ingot', 'Arms Magnate', 'Earn $100,000 in total.', 'goal', {'c': ev('lifetime', 100000)})),
+    ('millionaire', ('arms_magnate', m('cash_brick'), 'Tycoon', 'Have $1,000,000 in the bank at once.', 'challenge',
+                     {'c': ev('balance', 1000000)})),
+    ('moving_up', ('first_sale', 'minecraft:iron_ingot', 'Moving Up', 'Reach the second rank.', 'task', {'c': ev('rank', 1)})),
+    ('top_rank', ('moving_up', 'minecraft:diamond', 'Top of the Food Chain', 'Reach Arms Tycoon, the top rank.', 'goal', {'c': ev('rank', 4)})),
+    ('prestige', ('top_rank', 'minecraft:nether_star', 'Born Again', 'Trade the top rank for your first prestige star.', 'challenge',
+                  {'c': ev('prestige', 1)})),
+    ('license', ('moving_up', m('sales_license_bronze'), 'Fully Licensed', 'Register a business license.', 'task', {'c': ev('license')})),
+    ('black_market', ('moving_up', 'minecraft:ender_eye', 'Under the Counter', 'Buy something on the Black Market.', 'task',
+                      {'c': ev('black_market')})),
+    ('first_order', ('first_sale', m('order_board'), 'Special Delivery', 'Complete a delivery order.', 'task', {'c': ev('order', 1)})),
+    ('many_orders', ('first_order', 'minecraft:chest_minecart', 'Logistics Empire', 'Complete 25 delivery orders.', 'goal',
+                     {'c': ev('order', 25)})),
+    ('market', ('first_sale', m('trading_post'), 'Free Market', 'Buy or sell something on the player market.', 'task',
+                {'buy': ev('market_buy'), 'sell': ev('market_sale')})),
+    ('company', ('first_sale', 'minecraft:name_tag', 'Incorporated', 'Found or join a company.', 'task', {'c': ev('company')})),
+    ('machine', ('root', m('arms_foundry'), 'Industrial Revolution', 'Get your first Tycoon machine.', 'task',
+                 {mid: has(m(mid)) for mid in ['arms_foundry', 'rifling_lathe', 'cartridge_loader', 'arms_fabricator']})),
+    ('first_gun', ('machine', 'tacz:modern_kinetic_gun{GunId:"tacz:ak47"}', 'Locked and Loaded', 'Hold a gun.', 'task', {'c': has('tacz:modern_kinetic_gun')})),
+    ('blueprint', ('machine', m('blueprint'), 'Draftsman', 'Get a blueprint.', 'task', {'c': has(m('blueprint'))})),
+    ('auto_draft', ('blueprint', m('drafting_table'), 'Paper Pusher', 'Give a Drafting Table an automatic job.', 'task',
+                    {'c': ev('auto_draft')})),
+    ('wrench', ('machine', m('gunsmith_wrench'), 'Wrench Wielder', 'Get a Gunsmith Wrench.', 'task', {'c': has(m('gunsmith_wrench'))})),
+    ('multiblock', ('wrench', m('arms_machinery'), 'Think Bigger', 'Form a multiblock with the Gunsmith Wrench.', 'goal',
+                    {'c': ev('multiblock')})),
+    ('all_multiblocks', ('multiblock', m('power_coil'), 'Heavy Industry', 'Form every kind of multiblock.', 'challenge',
+                         {mb: ev(f'multiblock:{mb}') for mb in MULTIBLOCK_INFO})),
+    ('chlorophyte', ('machine', m('chlorophyte_ingot'), 'Green Gold', 'Get a Chlorophyte Ingot.', 'task', {'c': has(m('chlorophyte_ingot'))})),
+    ('first_kill', ('root', m('gunner_zombie_spawn_egg'), 'Undead Hunter', 'Kill one of the armed undead.', 'task',
+                    {'c': killed(f'#{MODID}:armed_undead')})),
+    ('horde', ('first_kill', m('war_horn'), 'Hold the Line', 'Survive a whole horde.', 'goal', {'night': ev('horde_night'), 'horn': ev('horde')})),
+    ('warlord', ('horde', m('warlord_spawn_egg'), 'Warlord Down', 'Kill a Warlord.', 'goal', {'c': killed(f'{MODID}:warlord')})),
+    ('overlord', ('warlord', m('overlord_spawn_egg'), 'Overlord Down', 'Kill the Overlord.', 'challenge', {'c': killed(f'{MODID}:overlord')})),
+    ('turret', ('first_kill', m('sentry_turret'), 'Sentry Mode', 'Place a Sentry Turret.', 'task', {'c': ev('turret_placed')})),
+    ('turret_kill', ('turret', 'minecraft:skeleton_skull', 'Automated Defence', 'Let a Sentry Turret make a kill.', 'task',
+                     {'c': ev('turret_kill', 1)})),
+    ('kill_box', ('turret_kill', 'minecraft:wither_skeleton_skull', 'Kill Box', 'One Sentry Turret with 100 kills.', 'challenge',
+                  {'c': ev('turret_kill', 100)})),
+])
+for _aid, (_par, _icon, _title, _desc, _frame, _crit) in ADVANCEMENTS.items():
+    LANG[f'advancements.tacztycoon.{_aid}.title'] = _title
+    LANG[f'advancements.tacztycoon.{_aid}.description'] = _desc
+# horde advancement: either kind of horde counts
+_HORDE_ANY = {'horde': [['night', 'horn']], 'market': [['buy', 'sell']],
+              'machine': [['arms_foundry', 'rifling_lathe', 'cartridge_loader', 'arms_fabricator']]}
+
+SOUND_SUBTITLES = OrderedDict([
+    ('machine_run', 'Machine works'), ('multiblock_run', 'Multiblock works'), ('multiblock_form', 'Multiblock forms'),
+    ('wrench', 'Wrench ratchets'), ('turret_target', 'Turret locks on'), ('turret_reload', 'Turret reloads'),
+    ('sale', 'Cash register rings'), ('rank_up', 'Rank up'), ('order_complete', 'Order complete'), ('prestige', 'Prestige'),
+    ('horde_siren', 'Horde siren wails'), ('boss_roar', 'Boss roars'), ('shock_zap', 'Electricity arcs'),
+    ('void_blink', 'Void Stalker blinks'), ('soul_wail', 'Soul Reaper wails'), ('drafting', 'Pencil scratches'),
+])
+for _snd, _sub in SOUND_SUBTITLES.items():
+    LANG[f'subtitles.tacztycoon.{_snd}'] = _sub
+
+LANG.update({
+    'block.tacztycoon.sentry_turret': 'Sentry Turret',
+    'block.tacztycoon.sentry_turret.desc': 'Holds one of your TaCZ guns and fires it at hostile mobs in range. Feed it ammo and FE '
+                                           'with hoppers, pipes and cables. Redstone can switch it.',
+    'entity.tacztycoon.sentry_gunner': 'Sentry Gunner',
+    'block.tacztycoon.order_board': 'Order Board',
+    'block.tacztycoon.order_board.desc': 'Your delivery orders: traders pay a bonus for set amounts by a deadline.',
+    'block.tacztycoon.trading_post': 'Trading Post',
+    'block.tacztycoon.trading_post.desc': 'The player market. Sneak-use it holding an item to put that item up for sale.',
+    'item.tacztycoon.license.use': 'Use to register it on your account.',
+    'shop.tacztycoon.category.licenses': 'Licenses', 'shop.tacztycoon.category.black_market': 'Black Market',
+    'gui.tacztycoon.black_market_hint': 'Black Market: one per day, new stock every dawn.',
+    'message.tacztycoon.black_market_sold_out': 'Sold out for today. New stock at dawn.',
+    'message.tacztycoon.license_have': 'You already hold this license.',
+    'message.tacztycoon.license_previous': 'You need the previous license first.',
+    'message.tacztycoon.license_used': 'Registered %s: %s',
+    # redstone and comparators
+    'gui.tacztycoon.redstone': 'Redstone: %s', 'gui.tacztycoon.redstone.click': 'Click to change',
+    'gui.tacztycoon.redstone.ignored': 'Ignored', 'gui.tacztycoon.redstone.ignored.desc': 'Runs whether or not it gets a signal.',
+    'gui.tacztycoon.redstone.high': 'Needs a signal', 'gui.tacztycoon.redstone.high.desc': 'Runs only while it gets a redstone signal.',
+    'gui.tacztycoon.redstone.low': 'Stops on a signal', 'gui.tacztycoon.redstone.low.desc': 'Runs only while it gets no redstone signal.',
+    'gui.tacztycoon.machine.redstone': 'Stopped by redstone',
+    # drafting table job
+    'gui.tacztycoon.drafting.auto_in': 'Auto in', 'gui.tacztycoon.drafting.auto_out': 'Auto out',
+    'gui.tacztycoon.drafting.job': 'Automatic job: %s',
+    'gui.tacztycoon.drafting.job_help': 'Drawn every 2 seconds from the Auto in slots (hoppers and pipes fill them).',
+    'gui.tacztycoon.drafting.job_clear': 'Click to clear the job',
+    'gui.tacztycoon.drafting.no_job': 'No automatic job',
+    'gui.tacztycoon.drafting.job_how': 'Right-click a blueprint in the list to make it the automatic job.',
+    'gui.tacztycoon.drafting.is_job': 'This is the automatic job',
+    'gui.tacztycoon.drafting.right_click': 'Right-click: make this the automatic job',
+    # turret
+    'gui.tacztycoon.turret.engaging': 'Engaging a target', 'gui.tacztycoon.turret.scanning': 'Scanning for hostiles',
+    'gui.tacztycoon.turret.no_gun': 'Put a gun in', 'gui.tacztycoon.turret.no_ammo': 'Out of ammo',
+    'gui.tacztycoon.turret.no_power': 'Needs power (FE)', 'gui.tacztycoon.turret.redstone': 'Stopped by redstone',
+    'gui.tacztycoon.turret.reloading': 'Reloading', 'gui.tacztycoon.turret.kills': 'Kills', 'gui.tacztycoon.turret.range': 'Range',
+    'gui.tacztycoon.turret.loaded': 'Loaded: %s / %s', 'gui.tacztycoon.turret.gun_slot': 'Gun',
+    'gui.tacztycoon.turret.gun_slot.desc': 'Any TaCZ gun. It keeps its parts and attachments.',
+    'gui.tacztycoon.turret.ammo_slot': 'Ammo for the gun (rounds or filled ammo boxes)',
+    'gui.tacztycoon.turret.status.0': 'scanning', 'gui.tacztycoon.turret.status.1': 'engaging',
+    'gui.tacztycoon.turret.status.2': 'no gun', 'gui.tacztycoon.turret.status.3': 'out of ammo',
+    'gui.tacztycoon.turret.status.4': 'no power', 'gui.tacztycoon.turret.status.5': 'off (redstone)',
+    'gui.tacztycoon.turret.status.6': 'reloading',
+    'message.tacztycoon.turret_report': 'Sentry Turret | Owner: %s | Kills: %s | %s | %s FE | Redstone: %s',
+    # orders
+    'gui.tacztycoon.orders.title': 'Delivery Orders', 'gui.tacztycoon.orders.deliver': 'Deliver %s',
+    'gui.tacztycoon.orders.from': 'For: %s', 'gui.tacztycoon.orders.progress': 'Delivered: %s / %s',
+    'gui.tacztycoon.orders.reward': 'Bonus when complete: %s', 'gui.tacztycoon.orders.due': 'Due in %s day(s)',
+    'gui.tacztycoon.orders.due_today': 'Due today!', 'gui.tacztycoon.orders.hand_in': 'Click: hand in %s from your inventory',
+    'gui.tacztycoon.orders.how': 'Sell these to the Arms Dealer or a Shipping Crate, or bring them here.',
+    'gui.tacztycoon.orders.info': 'How orders work', 'gui.tacztycoon.orders.done': 'Orders completed: %s',
+    'gui.tacztycoon.orders.slots': 'Orders at a time: %s', 'gui.tacztycoon.orders.help1': 'Everything you sell counts: Arms Dealer,',
+    'gui.tacztycoon.orders.help2': 'Shipping Crates, or handing in here.',
+    'gui.tacztycoon.orders.reroll': 'New orders', 'gui.tacztycoon.orders.reroll_cost': 'Cost: %s',
+    'gui.tacztycoon.orders.reroll_desc': 'Replaces the orders you have not started.', 'gui.tacztycoon.close': 'Close',
+    'message.tacztycoon.order_expired': 'Order expired: %s', 'message.tacztycoon.order_new': 'New order from %s: %s, bonus %s, due in %s day(s).',
+    'message.tacztycoon.order_done': 'Order complete: %s for %s. Bonus paid: %s', 'message.tacztycoon.order_title': '%s x %s',
+    'message.tacztycoon.order_nothing': 'You have none of that with you.',
+    'command.tacztycoon.orders_header': 'Your delivery orders (%s):',
+    'command.tacztycoon.orders_line': '%s. %s - %s/%s delivered, bonus %s, %s day(s) left',
+    'command.tacztycoon.no_such_order': 'No order number %s.',
+    # market
+    'gui.tacztycoon.market.title': 'Player Market', 'gui.tacztycoon.market.price': 'Price: %s', 'gui.tacztycoon.market.seller': 'Seller: %s',
+    'gui.tacztycoon.market.yours': 'Yours: click to take it back', 'gui.tacztycoon.market.confirm': 'Click again to buy',
+    'gui.tacztycoon.market.buy': 'Click to buy', 'gui.tacztycoon.market.prev': 'Previous page', 'gui.tacztycoon.market.next': 'Next page',
+    'gui.tacztycoon.market.show_all': 'Show all listings', 'gui.tacztycoon.market.show_mine': 'Show my listings',
+    'gui.tacztycoon.market.listed': 'You have %s / %s listed', 'gui.tacztycoon.market.balance': 'Balance: %s',
+    'gui.tacztycoon.market.page': 'Page %s / %s', 'gui.tacztycoon.market.help': 'How to sell',
+    'gui.tacztycoon.market.help1': 'Hold an item: /tycoon market sell <price>',
+    'gui.tacztycoon.market.help2': '(or sneak-use a Trading Post with it).',
+    'gui.tacztycoon.market.help3': 'Sellers get paid even when offline. Fee: %s%%.',
+    'message.tacztycoon.market_gone': 'Someone was faster: that listing is gone.',
+    'message.tacztycoon.market_cancelled': 'Took back %s.', 'message.tacztycoon.market_bought': 'Bought %s from %s for %s.',
+    'message.tacztycoon.market_sold': '%s bought your %s. You got %s.', 'message.tacztycoon.market_hold': 'Hold the item you want to sell.',
+    'message.tacztycoon.market_price': 'The price must be more than $0.', 'message.tacztycoon.market_full': 'You already have %s listings.',
+    'message.tacztycoon.market_listed': 'Listed %s x %s for %s.',
+    'message.tacztycoon.market_suggest': 'Sell %s on the market for %s? Click here to set the price.',
+    # companies
+    'command.tacztycoon.company_none': 'You are not in a company. /tycoon company create <name> founds one for %s.',
+    'command.tacztycoon.company_info': '%s | Account: %s | Payroll share: %s%% | Earned from shares: %s | Members: %s',
+    'command.tacztycoon.company_list': 'Companies (%s):', 'command.tacztycoon.company_already': 'You are already in a company.',
+    'command.tacztycoon.company_bad_name': 'Company names are 1-%s letters, digits, spaces and - _ & .',
+    'command.tacztycoon.company_taken': 'That name is taken.', 'command.tacztycoon.company_created': '%s founded the company %s!',
+    'command.tacztycoon.company_not_member': 'You are not in a company.',
+    'command.tacztycoon.company_not_owner': 'Only the company owner can do that.',
+    'command.tacztycoon.company_invited': 'Invited %s to %s.',
+    'command.tacztycoon.company_invite': '%s invites you to join %s. Click here to join.',
+    'command.tacztycoon.company_unknown': 'No company called %s.',
+    'command.tacztycoon.company_not_invited': 'You need an invitation to join %s.',
+    'command.tacztycoon.company_joined': '%s joined %s.', 'command.tacztycoon.company_left': 'You left %s.',
+    'command.tacztycoon.company_kicked': 'You were removed from %s.', 'command.tacztycoon.company_deposited': 'Put %s into %s.',
+    'command.tacztycoon.company_short': 'The company only has %s.', 'command.tacztycoon.company_withdrew': 'Took %s out of %s.',
+    'command.tacztycoon.company_share': '%s now pays %s%% of every member\'s sales into the company account.',
+    'command.tacztycoon.company_disbanded': '%s was disbanded.',
+    # prestige
+    'message.tacztycoon.prestige_rank': 'Prestige needs the top rank (%s).',
+    'message.tacztycoon.prestige_money': 'Prestige needs %s in cash.',
+    'message.tacztycoon.prestige_confirm': 'Prestige %s: your cash goes and your rank starts over, but you keep a permanent +%s%% '
+                                           'on every sale. Needs %s. Click here, or type /tycoon prestige confirm.',
+    'message.tacztycoon.prestige_done': '%s reached Prestige %s! %s',
+    'message.tacztycoon.prestige_title': 'Prestige %s: +%s%% on every sale',
+})
+
+# =====================================================================
 # 13. LANG
 # =====================================================================
 LANG['itemGroup.tacztycoon'] = 'TaCZ Tycoon'
@@ -2537,6 +2815,39 @@ def write_manual():
             items(m('shopkeeper_contract'), m('arms_dealer_contract')),
             text('A contract places that NPC where you use it. Only the player who hired one can pack it back up (sneak-use with '
                  'an empty hand).'))
+    chapter('orders', 'Delivery Orders', m('order_board'),
+            items(m('order_board')),
+            text('Traders want set amounts of things by a deadline: ammo, parts, guns, grenades, armour. Each order pays a '
+                 '**bonus** on top of the normal price when it is complete.'),
+            text('Everything you sell counts towards your orders: the Arms Dealer, your Shipping Crates, or clicking an order '
+                 'on the **Order Board** to hand in what you carry. New orders come as old ones finish, every dawn they '
+                 'refresh, and orders past their day expire.'),
+            text('You have 3 orders at a time (5 with a Contractor License). **New orders** on the board swaps the ones you '
+                 'have not started, for a fee. **/tycoon orders** opens the board anywhere.'),
+            recipe(m('order_board')))
+    chapter('business', 'Companies and Market', m('trading_post'),
+            head('Player market'),
+            items(m('trading_post')),
+            text('Hold an item and type **/tycoon market sell <price>** (or sneak-use a Trading Post with it) to put it up '
+                 'for sale. Anyone can buy it from the Trading Post or **/tycoon market**: click a listing twice to buy. '
+                 'Sellers are paid even when offline, minus a 5% fee. Click your own listing to take it back.'),
+            head('Companies'),
+            text('**/tycoon company create <name>** founds a company ($5,000) with a shared account. **invite** players, '
+                 'they **join**. Everyone can **deposit**; the owner can **withdraw**.'),
+            text('**/tycoon company share <percent>** sets the payroll: that share of every member\'s sales goes into the '
+                 'company account (still counting towards their own rank). The account shows under your balance.'),
+            recipe(m('trading_post')))
+    chapter('endgame', 'Licenses and Prestige', m('sales_license_gold'),
+            head('Business licenses'),
+            items(*[m(l) for l in LICENSES]),
+            *[text(f'**{v[0]}**: {v[1]}') for l, v in LICENSES.items()],
+            text('Buy them in the Shopkeeper\'s Licenses tab and use them once: the perk stays on your account.'),
+            head('Black Market'),
+            text('A tab in the Shopkeeper with a few rare offers that change every dawn: Legendary Cores and blueprints, elite '
+                 'guns and parts, chips, netherite, totems. One of each per player per day.'),
+            head('Prestige'),
+            text('At the top rank with $1,000,000 in cash, **/tycoon prestige** trades your cash and rank for a permanent '
+                 '**+10%** on every sale and a star next to your rank. Each prestige needs $1M more than the last.'))
     chapter('power', 'Power', m('combustion_generator'),
             text('Tycoon machines run on Forge Energy (FE). The **Combustion Generator** burns any furnace fuel into 60 FE/t and '
                  'pushes it into machines next to it. Any FE source works too: Mekanism, Immersive Engineering, Create addons.'),
@@ -2583,6 +2894,23 @@ def write_manual():
                       text(f'Around a **{MACHINE_INFO[base][0]}**. Runs its recipes **{par} at a time**, **{spd:g}x** as fast, at '
                            f'{round(en * 100)}% of the energy per craft.')]
     chapter('multiblocks', 'Multiblocks', m('arms_machinery'), *mb_blocks)
+    chapter('automation', 'Redstone and Automation', 'minecraft:comparator',
+            text('Every Tycoon machine, multiblock, Gunsmith Bench, Drafting Table and Sentry Turret has a **redstone button** '
+                 'in the top corner of its screen:'),
+            text('- **Ignored**: always runs.'),
+            text('- **Needs a signal**: runs only while powered by redstone.'),
+            text('- **Stops on a signal**: runs only while not powered.'),
+            text('A multiblock listens to a signal at any of its 27 blocks.'),
+            head('Comparators'),
+            text('A comparator next to a machine reads how full it is (inputs and output), next to a bench or Drafting Table '
+                 'how full the output is, and next to a turret how much ammo it has. On a multiblock, any of its blocks works.'),
+            head('Drafting Table jobs'),
+            items(m('drafting_table')),
+            text('**Right-click** a blueprint in the Drafting Table list to make it the table\'s automatic job. It draws one every '
+                 'two seconds from the **Auto in** slots (hoppers and pipes fill them) into the **Auto out** slots (pull them '
+                 'from below). Click the job icon to clear it.'),
+            head('Gunsmith Bench'),
+            text('Pipe a gun and a part in: the bench fits the part and puts out the gun and the old part.'))
     chapter('blueprints', 'Blueprints', m('blueprint'),
             text('Every gun has one blueprint. It goes into the Arms Fabricator with the parts and is never used up.'),
             head('Drafting Table'),
@@ -2654,8 +2982,20 @@ def write_manual():
                  'the horde wins.'),
             items(m('war_horn')),
             text('A **War Horn** starts a horde on you whenever you like.'))
+    chapter('defence', 'Sentry Turrets', m('sentry_turret'),
+            items(m('sentry_turret')),
+            text('A turret holds one of **your** guns and fires it through TaCZ at hostile mobs within 24 blocks: the gun\'s own '
+                 'damage, sound and fire rate, at 75% damage. It never targets players.'),
+            text('Put a gun in the big slot and its ammo (loose rounds or filled ammo boxes) in the six slots. It reloads '
+                 'itself, needs 40 FE per shot, and turns to face whatever it aims at.'),
+            text('Hoppers and pipes can feed it a gun and ammo and take out spent ammo boxes; any FE cable powers it. '
+                 'Redstone can switch it on or off, and a comparator reads its ammo.'),
+            text('Turret kills of armed undead pay the owner half the bounty (all of it with a Defence License).'),
+            recipe(m('sentry_turret')))
     chapter('tips', 'Commands and Tips', 'minecraft:command_block',
             text('**/tycoon balance**, **/tycoon pay <player> <amount>**, **/tycoon top**.'),
+            text('**/tycoon orders**, **/tycoon market**, **/tycoon company**, **/tycoon prestige**.'),
+            text('Press **L** for the Tycoon advancements: money, machines, hordes, turrets, orders and more.'),
             text('Admins: **/tycoon admin** (give, take, set, reset) and **/tycoon wave start|stop|status**.'),
             text('Everything is in tacztycoon-common.toml: prices, rank bonus, enemy damage, horde nights, natural spawns.'),
             text('Lost this book? Craft one from a book and an iron ingot, or buy it from the Shopkeeper.'),
@@ -2667,9 +3007,54 @@ def write_manual():
         ('chapters', chapters)]))
 
 
+def write_v7(write_3d, item_model, tex_dir):
+    """Sentry Turret, Order Board and Trading Post models, license icons, sounds.json, advancements, the order pool."""
+    write_3d('sentry_turret', M3.TURRET, False)
+    write_3d('order_board', M3.ORDER_BOARD, False)
+    write_3d('trading_post', M3.TRADING_POST, False)
+    for lid, (ln, ld, seal, ribbon, price, rank) in LICENSES.items():
+        TX.license_paper(seal, ribbon).save(os.path.join(tex_dir, f'{lid}.png'))
+        item_model(lid)
+    # sounds (the .ogg files come from tools/sounds.py)
+    sounds = OrderedDict()
+    for snd, sub in SOUND_SUBTITLES.items():
+        sounds[snd] = {'subtitle': f'subtitles.{MODID}.{snd}', 'sounds': [{'name': f'{MODID}:{snd}'}]}
+    write_json(os.path.join(ASSETS, 'sounds.json'), sounds)
+    missing = [snd for snd in SOUND_SUBTITLES if not os.path.exists(os.path.join(ASSETS, 'sounds', f'{snd}.ogg'))]
+    if missing:
+        raise SystemExit(f'missing sounds (run tools/sounds.py): {missing}')
+    # the armed undead as an entity tag (advancements)
+    write_json(os.path.join(DATA, 'tags/entity_types/armed_undead.json'),
+               {'replace': False, 'values': [f'{MODID}:{eid}' for eid in ENEMIES]})
+    # delivery order pool
+    write_json(os.path.join(DATA, 'tycoon_orders/default.json'), OrderedDict([('orders', ORDER_POOL)]))
+    # advancements
+    for aid, (parent, icon, title, desc, frame, crit) in ADVANCEMENTS.items():
+        adv = OrderedDict()
+        if parent:
+            adv['parent'] = f'{MODID}:main/{parent}'
+        icon_json = {'item': icon.split('{', 1)[0]}
+        if '{' in icon:
+            icon_json['nbt'] = '{' + icon.split('{', 1)[1]
+        display = OrderedDict([('icon', icon_json),
+                               ('title', {'translate': f'advancements.{MODID}.{aid}.title'}),
+                               ('description', {'translate': f'advancements.{MODID}.{aid}.description'}),
+                               ('frame', frame), ('show_toast', parent is not None), ('announce_to_chat', parent is not None),
+                               ('hidden', False)])
+        if not parent:
+            display['background'] = f'{MODID}:textures/block/gunmetal_casing.png'
+        adv['display'] = display
+        adv['criteria'] = crit
+        if aid in _HORDE_ANY:
+            adv['requirements'] = _HORDE_ANY[aid]
+        if frame == 'challenge':
+            adv['rewards'] = {'experience': 100}
+        write_json(os.path.join(DATA, f'advancements/main/{aid}.json'), adv)
+
+
 def main():
     for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags', 'worldgen', 'forge',
-                'structures', 'tags/worldgen']:
+                'structures', 'tags/worldgen', 'advancements', 'tycoon_orders', 'tags/entity_types']:
         clean(os.path.join(DATA, sub))
     for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'textures/models', 'display', 'blockstates',
                 'geo_models', 'manual']:
@@ -2776,10 +3161,12 @@ def main():
     TX.tycoon_manual().save(os.path.join(tex_dir, 'tycoon_manual.png'))
     item_model('tycoon_manual')
     write_manual()
+    write_v7(write_3d, item_model, tex_dir)
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'),
-               {'replace': False, 'values': [f'{MODID}:shipping_crate', f'{MODID}:gunsmith_bench', f'{MODID}:drafting_table']})
+               {'replace': False, 'values': [f'{MODID}:shipping_crate', f'{MODID}:gunsmith_bench', f'{MODID}:drafting_table',
+                                             f'{MODID}:order_board', f'{MODID}:trading_post']})
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/pickaxe.json'),
-               {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES]
+               {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES] + [f'{MODID}:sentry_turret']
                 + [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore', f'{MODID}:chlorophyte_block']
                 + [f'{MODID}:{b}' for b in ['gunmetal_casing', 'arms_machinery', 'power_coil', 'multiblock_part'] + list(MULTIBLOCK_INFO)]})
 

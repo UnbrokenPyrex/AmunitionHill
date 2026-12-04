@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/turret",
+  "display": {
+    "icon": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.turret_kill.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.turret_kill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "turret_kill",
+        "min": 1
+      }
+    }
+  }
+}

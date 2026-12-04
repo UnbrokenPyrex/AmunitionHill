@@ -1603,3 +1603,37 @@ def power_coil(top=False):
     for y in range(2, 14):
         img.putpixel((0, y), hexc('#22262b')); img.putpixel((15, y), hexc('#22262b'))
     return img
+
+
+def license_paper(seal, ribbon, mark='$'):
+    """A business license: a cream certificate with a border, lines of text, an emblem and a wax seal with ribbons."""
+    img = _img16()
+    paper, edge, shade, ink = '#efe6cc', '#6b5a3a', '#d8ccaa', '#8a7a5a'
+    for y in range(3, 13):
+        for x in range(1, 15):
+            _put(img, [(x, y)], paper if (x + y) % 7 else '#e6dcbe')
+    for x in range(1, 15):
+        _put(img, [(x, 2), (x, 13)], edge)
+    for y in range(2, 14):
+        _put(img, [(0, y), (15, y)], edge)
+    for x in range(2, 14):
+        _put(img, [(x, 3)], shade)
+        _put(img, [(x, 12)], shade)
+    # title bar and text lines
+    for x in range(3, 13):
+        _put(img, [(x, 5)], ribbon)
+    for y, (a, b) in ((7, (3, 11)), (9, (3, 9))):
+        for x in range(a, b):
+            if x % 3 != 2:
+                _put(img, [(x, y)], ink)
+    # emblem top-left
+    _put(img, [(2, 4)], seal)
+    # wax seal bottom right with ribbons
+    sc = [(11, 9), (12, 9), (13, 9), (10, 10), (11, 10), (12, 10), (13, 10), (14, 10), (10, 11), (11, 11), (12, 11), (13, 11),
+          (14, 11), (11, 12), (12, 12), (13, 12)]
+    _put(img, sc, seal)
+    _put(img, [(11, 10), (12, 9)], '#ffffff' if seal in ('#c8ccd4', '#e8b830') else '#ffd0b0')
+    _put(img, [(11, 13), (11, 14), (13, 13), (13, 14), (10, 15), (14, 15)], ribbon)
+    if mark == '$':
+        _put(img, [(12, 10), (12, 11)], edge)
+    return img

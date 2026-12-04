@@ -160,8 +160,13 @@ public final class MultiblockStructure {
                 }
             }
         }
-        level.playSound(null, core, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1.0F, 0.8F);
-        level.playSound(null, core, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.6F);
+        level.playSound(null, core, com.tacztycoon.registry.ModSounds.MULTIBLOCK_FORM.get(), SoundSource.BLOCKS, 1.5F, 1.0F);
+        net.minecraft.server.level.ServerPlayer nearest = level instanceof net.minecraft.server.level.ServerLevel sl
+                ? (net.minecraft.server.level.ServerPlayer) sl.getNearestPlayer(core.getX() + 0.5, core.getY() + 0.5, core.getZ() + 0.5, 8.0D, false) : null;
+        if (nearest != null && level.getBlockState(core).getBlock() instanceof MultiblockCoreBlock mb) {
+            com.tacztycoon.advancement.TycoonTrigger.fire(nearest, "multiblock:" + mb.multiblock().name().toLowerCase(java.util.Locale.ROOT));
+            com.tacztycoon.advancement.TycoonTrigger.fire(nearest, "multiblock");
+        }
         if (level instanceof ServerLevel sl) {
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, core.getX() + 0.5, core.getY() + 1.6, core.getZ() + 0.5,
                     30, 1.2, 0.6, 1.2, 0.02);
