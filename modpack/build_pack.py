@@ -8,6 +8,7 @@ Writes modpack/build/: Ammunition-Hill-<v>.mrpack, Ammunition-Hill-Server-<v>.zi
 server-mods.tsv, resolved.json. Exits non-zero if a required mod is missing or two chosen mods declare each other
 incompatible.
 """
+import io
 import json
 import os
 import re
@@ -174,6 +175,34 @@ def find_project(entry):
     return None
 
 
+CLIENT_ONLY_TESTS = ('IGNORE_ALL_VERSION', 'IGNORE_SERVER_VERSION', 'NONE')
+
+
+def check_server_side(records):
+    """Modrinth's "server: unsupported" is often wrong for Forge mods, and a mod that is missing on the server makes the
+    client disconnect ("mismatched mod list"). Such a mod is left off the server only when it is marked !client in
+    mods.txt or its own mods.toml says it does not need to be on the server (displayTest IGNORE_*)."""
+    for r in records:
+        if r['type'] != 'mod' or r['env']['server'] != 'unsupported' or r.get('client_only'):
+            continue
+        test = None
+        try:
+            req = urllib.request.Request(r['url'], headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                data = resp.read()
+            with zipfile.ZipFile(io.BytesIO(data)) as jar:
+                toml = jar.read('META-INF/mods.toml').decode('utf-8', 'replace')
+            m = re.search(r"displayTest\s*=\s*[\"'](\w+)[\"']", toml)
+            test = m.group(1) if m else 'MATCH_VERSION'
+        except Exception as e:  # noqa: BLE001
+            print(f"  could not read {r['file']}: {e}")
+        if test in CLIENT_ONLY_TESTS:
+            print(f"  client only: {r['slug']} ({test})")
+        else:
+            r['env']['server'] = 'required'
+            print(f"  server too: {r['slug']} (Modrinth says client only, its mods.toml says {test})")
+
+
 def resolve(entries):
     chosen = {}        # project id -> record
     problems = []
@@ -216,6 +245,7 @@ def resolve(entries):
             'size': primary['size'], 'env': env_of(project, entry), 'dependency': entry is None,
             'category': entry['category'] if entry else 'Libraries', 'needed_by': wanted_by,
             'needed_by_all': [wanted_by] if wanted_by else [],
+            'client_only': bool(entry and entry.get('client_only')),
             'incompatible': [], 'license': (project.get('license') or {}).get('id', ''),
         }
         chosen[project['id']] = rec
@@ -237,14 +267,16 @@ def resolve(entries):
                     queue.append((dp, None, project['slug']))
             elif kind == 'incompatible':
                 rec['incompatible'].append(pid)
+    check_server_side(chosen.values())
     # a library is needed wherever a mod that needs it runs
     by_slug = {r['slug']: r for r in chosen.values()}
-    for r in chosen.values():
-        for parent in r['needed_by_all']:
-            env = by_slug[parent]['env'] if parent in by_slug else {}
-            for side in ('client', 'server'):
-                if env.get(side) == 'required' and r['env'][side] == 'unsupported':
-                    r['env'][side] = 'required'
+    for _ in range(4):
+        for r in chosen.values():
+            for parent in r['needed_by_all']:
+                env = by_slug[parent]['env'] if parent in by_slug else {}
+                for side in ('client', 'server'):
+                    if env.get(side) == 'required' and r['env'][side] == 'unsupported':
+                        r['env'][side] = 'required'
     for r in chosen.values():
         for pid in r['incompatible']:
             if pid in chosen:
