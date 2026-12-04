@@ -88,13 +88,16 @@ public final class MachineFill {
         return new Plan(chosen, Math.max(1, sets), missing);
     }
 
-    /** What the player has to work with: main inventory plus the machine's current inputs (they get swapped out). */
+    /**
+     * What the player has to work with: the machine's current inputs (they get swapped out) plus the main inventory.
+     * Machine inputs come first so that, between equally plentiful variants, the parts already loaded are kept.
+     */
     public static List<ItemStack> pool(Inventory inv, List<ItemStack> machineInputs) {
         List<ItemStack> pool = new ArrayList<>();
-        for (ItemStack s : inv.items) {
+        for (ItemStack s : machineInputs) {
             pool.add(s.copy());
         }
-        for (ItemStack s : machineInputs) {
+        for (ItemStack s : inv.items) {
             pool.add(s.copy());
         }
         return pool;
@@ -114,8 +117,12 @@ public final class MachineFill {
         for (int i = 0; i < menu.type().inputs(); i++) {
             ItemStack s = items.getStackInSlot(i);
             if (!s.isEmpty()) {
+                ItemStack back = s.copy();
                 items.setStackInSlot(i, ItemStack.EMPTY);
-                inv.placeItemBackInInventory(s);
+                // plain add (no instant slot packets): the menu syncs the inventory once everything has moved
+                if (!inv.add(back) && !back.isEmpty()) {
+                    player.drop(back, false);
+                }
             }
         }
         List<MachineRecipe.Input> inputs = recipe.inputs();
