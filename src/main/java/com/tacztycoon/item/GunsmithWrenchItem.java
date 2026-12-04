@@ -43,7 +43,8 @@ public class GunsmithWrenchItem extends Item {
         BlockState state = level.getBlockState(pos);
         Player player = ctx.getPlayer();
         if (level.isClientSide) {
-            return isOurs(state) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+            return isOurs(state) || state.getBlock() instanceof com.tacztycoon.multiblock.MultiblockPartBlock
+                    ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
         // a formed multiblock: report
         MultiblockCoreBlockEntity core = null;

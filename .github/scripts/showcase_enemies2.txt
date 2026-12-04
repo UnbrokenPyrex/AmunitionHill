@@ -1,3 +1,5 @@
+gamerule doMobLoot false
+kill @e[type=item]
 kill @e[tag=lineup]
 summon tacztycoon:shock_trooper 200.5 -60 200.5 {NoAI:1b,Rotation:[0f,0f],Tags:["lineup"]}
 summon tacztycoon:soul_reaper 203.0 -60 200.5 {NoAI:1b,Rotation:[0f,0f],Tags:["lineup"]}

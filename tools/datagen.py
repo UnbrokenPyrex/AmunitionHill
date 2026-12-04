@@ -2482,7 +2482,7 @@ def write_manual():
     import re as _re
 
     def fmt(t):
-        return _re.sub(r'\*\*(.+?)\*\*', lambda mm: '§l' + mm.group(1) + '§r', t)
+        return t  # **bold** is kept; ManualScreen.rich() styles it
 
     def text(t):
         return {'type': 'text', 'text': fmt(t)}

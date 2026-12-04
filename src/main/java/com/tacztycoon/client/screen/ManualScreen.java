@@ -117,6 +117,18 @@ public class ManualScreen extends Screen {
         return new Manual("Tycoon Field Manual", "", "The manual could not be loaded.", List.of());
     }
 
+    /** Text with **bold** runs as a styled component (so line wrapping measures bold letters right). */
+    static Component rich(String text) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        String[] parts = text.split("\\*\\*", -1);
+        for (int i = 0; i < parts.length; i++) {
+            if (!parts[i].isEmpty()) {
+                out.append(i % 2 == 1 ? Component.literal(parts[i]).withStyle(net.minecraft.ChatFormatting.BOLD) : Component.literal(parts[i]));
+            }
+        }
+        return out;
+    }
+
     /** "namespace:item" or "namespace:item{nbt}". */
     static ItemStack stack(String spec) {
         String id = spec;
@@ -291,7 +303,7 @@ public class ManualScreen extends Screen {
             y += 10;
         }
         y += 4;
-        for (FormattedCharSequence line : font.split(Component.literal(m.intro), PW)) {
+        for (FormattedCharSequence line : font.split(rich(m.intro), PW)) {
             g.drawString(font, line, x, y, TEXT, false);
             y += 10;
         }
@@ -309,7 +321,11 @@ public class ManualScreen extends Screen {
             g.pose().scale(0.75F, 0.75F, 1.0F);
             g.renderItem(c.icon, 0, 0);
             g.pose().popPose();
-            g.drawString(font, (i + 1) + ". " + c.title, r[0] + 15, r[1] + 2, i == hovered ? HEAD : TEXT, false);
+            String label = (i + 1) + ". " + c.title;
+            if (font.width(label) > PW - 16) {
+                label = font.plainSubstrByWidth(label, PW - 16 - font.width("...")) + "...";
+            }
+            g.drawString(font, label, r[0] + 15, r[1] + 2, i == hovered ? HEAD : TEXT, false);
         }
         return hover;
     }
@@ -356,7 +372,7 @@ public class ManualScreen extends Screen {
             switch (type) {
                 case "heading" -> flat.add(new Heading(b.get("text").getAsString()));
                 case "text" -> {
-                    for (FormattedCharSequence line : font.split(Component.literal(b.get("text").getAsString()), PW)) {
+                    for (FormattedCharSequence line : font.split(rich(b.get("text").getAsString()), PW)) {
                         flat.add(new Line(line));
                     }
                     flat.add(new Gap(4));

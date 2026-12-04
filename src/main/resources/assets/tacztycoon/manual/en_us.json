@@ -18,19 +18,19 @@
         },
         {
           "type": "text",
-          "text": "1. Sell anything of value to the §lArms Dealer§r to get going."
+          "text": "1. Sell anything of value to the **Arms Dealer** to get going."
         },
         {
           "type": "text",
-          "text": "2. Buy materials, machines and blueprints from the §lShopkeeper§r."
+          "text": "2. Buy materials, machines and blueprints from the **Shopkeeper**."
         },
         {
           "type": "text",
-          "text": "3. Power your machines, make parts and ammo, assemble guns in the §lArms Fabricator§r."
+          "text": "3. Power your machines, make parts and ammo, assemble guns in the **Arms Fabricator**."
         },
         {
           "type": "text",
-          "text": "4. Sell the guns, rank up, unlock better gear, build §lmultiblocks§r to make it all faster."
+          "text": "4. Sell the guns, rank up, unlock better gear, build **multiblocks** to make it all faster."
         },
         {
           "type": "heading",
@@ -49,7 +49,7 @@
         },
         {
           "type": "text",
-          "text": "Hire the two NPCs with contracts (see Traders). Use §l/tycoon balance§r for your money and §l/tycoon top§r for the leaderboard."
+          "text": "Hire the two NPCs with contracts (see Traders). Use **/tycoon balance** for your money and **/tycoon top** for the leaderboard."
         }
       ]
     },
@@ -68,23 +68,23 @@
         },
         {
           "type": "text",
-          "text": "§l0. Street Hustler§r: from $0 earned"
+          "text": "**0. Street Hustler**: from $0 earned"
         },
         {
           "type": "text",
-          "text": "§l1. Back-Alley Gunsmith§r: from $5,000 earned"
+          "text": "**1. Back-Alley Gunsmith**: from $5,000 earned"
         },
         {
           "type": "text",
-          "text": "§l2. Arms Manufacturer§r: from $40,000 earned"
+          "text": "**2. Arms Manufacturer**: from $40,000 earned"
         },
         {
           "type": "text",
-          "text": "§l3. Defense Contractor§r: from $200,000 earned"
+          "text": "**3. Defense Contractor**: from $200,000 earned"
         },
         {
           "type": "text",
-          "text": "§l4. Arms Tycoon§r: from $1,000,000 earned"
+          "text": "**4. Arms Tycoon**: from $1,000,000 earned"
         },
         {
           "type": "heading",
@@ -124,7 +124,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The §lShopkeeper§r sells materials, machines, blueprints, attachments and gear, sorted by tab. Locked items show the rank they need. The §lArms Dealer§r buys guns, ammo, parts and materials; prices show before you sell."
+          "text": "The **Shopkeeper** sells materials, machines, blueprints, attachments and gear, sorted by tab. Locked items show the rank they need. The **Arms Dealer** buys guns, ammo, parts and materials; prices show before you sell."
         },
         {
           "type": "items",
@@ -146,7 +146,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Tycoon machines run on Forge Energy (FE). The §lCombustion Generator§r burns any furnace fuel into 60 FE/t and pushes it into machines next to it. Any FE source works too: Mekanism, Immersive Engineering, Create addons."
+          "text": "Tycoon machines run on Forge Energy (FE). The **Combustion Generator** burns any furnace fuel into 60 FE/t and pushes it into machines next to it. Any FE source works too: Mekanism, Immersive Engineering, Create addons."
         },
         {
           "type": "recipe",
@@ -232,7 +232,7 @@
         },
         {
           "type": "text",
-          "text": "Each §lOverclock Chip§r adds +50% speed (+40% power); each §lEfficiency Chip§r cuts power by 15%. Up to 4 per slot, 2 slots."
+          "text": "Each **Overclock Chip** adds +50% speed (+40% power); each **Efficiency Chip** cuts power by 15%. Up to 4 per slot, 2 slots."
         },
         {
           "type": "heading",
@@ -248,7 +248,7 @@
         },
         {
           "type": "text",
-          "text": "Click a machine's progress arrow to see what it makes. With the machine open, §l+§r on a recipe moves the ingredients in and selects it (shift-click: as many sets as fit)."
+          "text": "Click a machine's progress arrow to see what it makes. With the machine open, **+** on a recipe moves the ingredients in and selects it (shift-click: as many sets as fit)."
         }
       ]
     },
@@ -269,19 +269,19 @@
         },
         {
           "type": "text",
-          "text": "- §lForm multiblocks§r: hit the middle Arms Machinery of any side of a finished frame."
+          "text": "- **Form multiblocks**: hit the middle Arms Machinery of any side of a finished frame."
         },
         {
           "type": "text",
-          "text": "- §lStatus§r: hit a formed multiblock for its speed, energy and which block is which port."
+          "text": "- **Status**: hit a formed multiblock for its speed, energy and which block is which port."
         },
         {
           "type": "text",
-          "text": "- §lTurn§r a Tycoon machine by hitting it; §lsneak-hit§r to pick it up (contents drop)."
+          "text": "- **Turn** a Tycoon machine by hitting it; **sneak-hit** to pick it up (contents drop)."
         },
         {
           "type": "text",
-          "text": "- §lCrafting tool§r: an ingot and the wrench in a crafting grid make a sheet (gun steel, tactical alloy, iron, copper, brass, gold). Each use wears it a little."
+          "text": "- **Crafting tool**: an ingot and the wrench in a crafting grid make a sheet (gun steel, tactical alloy, iron, copper, brass, gold). Each use wears it a little."
         },
         {
           "type": "recipe",
@@ -320,7 +320,7 @@
         },
         {
           "type": "text",
-          "text": "The four §lArms Machinery§r blocks become item ports: insert ingredients and pull products there. The two §lPower Coils§r (top and bottom centre) take FE. The rest is casing."
+          "text": "The four **Arms Machinery** blocks become item ports: insert ingredients and pull products there. The two **Power Coils** (top and bottom centre) take FE. The rest is casing."
         },
         {
           "type": "text",
@@ -351,7 +351,7 @@
         },
         {
           "type": "text",
-          "text": "Around a §lArms Foundry§r. Runs its recipes §l4 at a time§r, §l2x§r as fast, at 80% of the energy per craft."
+          "text": "Around a **Arms Foundry**. Runs its recipes **4 at a time**, **2x** as fast, at 80% of the energy per craft."
         },
         {
           "type": "page"
@@ -366,7 +366,7 @@
         },
         {
           "type": "text",
-          "text": "Around a §lRifling Lathe§r. Runs its recipes §l4 at a time§r, §l2x§r as fast, at 80% of the energy per craft."
+          "text": "Around a **Rifling Lathe**. Runs its recipes **4 at a time**, **2x** as fast, at 80% of the energy per craft."
         },
         {
           "type": "page"
@@ -381,7 +381,7 @@
         },
         {
           "type": "text",
-          "text": "Around a §lCartridge Loader§r. Runs its recipes §l8 at a time§r, §l2x§r as fast, at 75% of the energy per craft."
+          "text": "Around a **Cartridge Loader**. Runs its recipes **8 at a time**, **2x** as fast, at 75% of the energy per craft."
         },
         {
           "type": "page"
@@ -396,7 +396,7 @@
         },
         {
           "type": "text",
-          "text": "Around a §lArms Fabricator§r. Runs its recipes §l2 at a time§r, §l3x§r as fast, at 80% of the energy per craft."
+          "text": "Around a **Arms Fabricator**. Runs its recipes **2 at a time**, **3x** as fast, at 80% of the energy per craft."
         }
       ]
     },
@@ -440,7 +440,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the Arms Fabricator: the blueprint plus §lany§r receiver, barrel (two for long guns), trigger group and stock. Mix grades freely; the gun remembers its parts."
+          "text": "In the Arms Fabricator: the blueprint plus **any** receiver, barrel (two for long guns), trigger group and stock. Mix grades freely; the gun remembers its parts."
         },
         {
           "type": "heading",
@@ -620,27 +620,27 @@
         },
         {
           "type": "text",
-          "text": "§lFrag Grenade§r: Bounces, then blows up after 2.5 seconds. Does not break blocks (configurable)."
+          "text": "**Frag Grenade**: Bounces, then blows up after 2.5 seconds. Does not break blocks (configurable)."
         },
         {
           "type": "text",
-          "text": "§lIncendiary Grenade§r: Bursts into flames: sets everything nearby on fire and leaves fire on the ground."
+          "text": "**Incendiary Grenade**: Bursts into flames: sets everything nearby on fire and leaves fire on the ground."
         },
         {
           "type": "text",
-          "text": "§lSmoke Grenade§r: Lays a thick smoke screen for 12 seconds. Mobs inside lose track of you."
+          "text": "**Smoke Grenade**: Lays a thick smoke screen for 12 seconds. Mobs inside lose track of you."
         },
         {
           "type": "text",
-          "text": "§lFlashbang§r: Blinds and stuns everything that can see the flash."
+          "text": "**Flashbang**: Blinds and stuns everything that can see the flash."
         },
         {
           "type": "text",
-          "text": "§lCryo Grenade§r: Flash-freezes everything within 5 blocks: frozen solid, slowed and weakened for 6 seconds."
+          "text": "**Cryo Grenade**: Flash-freezes everything within 5 blocks: frozen solid, slowed and weakened for 6 seconds."
         },
         {
           "type": "text",
-          "text": "§lShock Grenade§r: An electric burst: chain lightning to everything within 5 blocks (more if wet) and a 3-second stun."
+          "text": "**Shock Grenade**: An electric burst: chain lightning to everything within 5 blocks (more if wet) and a 3-second stun."
         }
       ]
     },
@@ -883,7 +883,7 @@
         },
         {
           "type": "text",
-          "text": "The last wave brings a boss: the §lWarlord§r, or from day 30 (and in hordes of 7+ waves) the §lOverlord§r, with grenade barrages, elite reinforcements and a shield when wounded. A boss bar counts what is left."
+          "text": "The last wave brings a boss: the **Warlord**, or from day 30 (and in hordes of 7+ waves) the **Overlord**, with grenade barrages, elite reinforcements and a shield when wounded. A boss bar counts what is left."
         },
         {
           "type": "text",
@@ -901,7 +901,7 @@
         },
         {
           "type": "text",
-          "text": "A §lWar Horn§r starts a horde on you whenever you like."
+          "text": "A **War Horn** starts a horde on you whenever you like."
         }
       ]
     },
@@ -912,11 +912,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "§l/tycoon balance§r, §l/tycoon pay <player> <amount>§r, §l/tycoon top§r."
+          "text": "**/tycoon balance**, **/tycoon pay <player> <amount>**, **/tycoon top**."
         },
         {
           "type": "text",
-          "text": "Admins: §l/tycoon admin§r (give, take, set, reset) and §l/tycoon wave start|stop|status§r."
+          "text": "Admins: **/tycoon admin** (give, take, set, reset) and **/tycoon wave start|stop|status**."
         },
         {
           "type": "text",

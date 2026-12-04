@@ -328,6 +328,7 @@ jobs:
               echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:tycoon_manual$nbt" | cmd
               sleep 1.5; xdotool click 3; sleep 2; away; shot "75_manual_$ch"
               if [ "$ch" = multiblocks ] || [ "$ch" = enemies ]; then xdotool key Right; sleep 1; shot "76_manual_${ch}_2"; fi
+              if [ "$ch" = multiblocks ]; then xdotool key Right; sleep 1; shot "76_manual_${ch}_3"; xdotool key Right; sleep 1; shot "76_manual_${ch}_4"; fi
               xdotool key Escape; sleep 1
             done
             echo "kill @e[tag=lineup]" | cmd
