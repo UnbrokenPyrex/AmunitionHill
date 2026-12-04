@@ -1,0 +1,180 @@
+# Ammunition Hill - a military survival modpack around TaCZ Tycoon (Forge 1.20.1).
+# One Modrinth project slug per line. The builder (build_pack.py) picks each mod's newest Forge 1.20.1 release and adds
+# every library the mods need. Suffixes:  @<version>  pin a version   !client  client only   !server  server only
+# Lines starting with "?" are optional: if the mod cannot be found the pack is still built.
+
+## Guns and the business (TaCZ Tycoon itself ships inside the pack)
+timeless-and-classics-zero
+jei
+
+## Tech: Create, Mekanism, Applied Energistics, power and logistics
+create
+createaddition
+create-big-cannons
+?create-steam-n-rails
+?create-connected
+?create-new-age
+?slice-and-dice
+?create-deco
+?create-enchantment-industry
+?create-central-kitchen
+?create-power-loader
+?copycats
+?create-jetpack
+mekanism
+mekanism-generators
+mekanism-tools
+mekanism-additions
+ae2
+ae2wtlib
+?applied-mekanistics
+powah
+pipez
+sophisticated-backpacks
+sophisticated-storage
+functional-storage
+
+## Military: vehicles, defence, soldiers, gear
+immersive-aircraft
+small-ships
+securitycraft
+?villager-recruits
+guard-villagers
+immersive-armors
+parcool
+?first-aid
+comforts
+simple-voice-chat
+?artifacts
+
+## Survival
+tough-as-nails
+serene-seasons
+corpse
+carry-on
+lootr
+farmers-delight
+?brewin-and-chewin
+?delightful
+croptopia
+cooking-for-blockheads
+spice-of-life-carrot-edition
+?aquaculture
+appleskin
+
+## Monsters and wildlife (the armed undead and hordes come from TaCZ Tycoon)
+alexs-mobs
+mowzies-mobs
+friends-and-foes-forge
+naturalist
+?the-graveyard-forge
+?born-in-chaos
+?improved-mobs
+
+## World: terrain and structures
+terralith
+tectonic
+?incendium
+?nullscape
+yungs-better-mineshafts
+yungs-better-dungeons
+yungs-better-strongholds
+yungs-better-desert-temples
+yungs-better-ocean-monuments
+yungs-better-witch-huts
+yungs-better-nether-fortresses
+yungs-better-jungle-temples
+yungs-bridges
+yungs-extras
+towns-and-towers
+dungeons-and-taverns
+when-dungeons-arise
+?repurposed-structures-forge
+explorify
+ct-overhaul-village
+structory
+?moogs-voyager-structures
+sparse-structures
+natures-compass
+explorers-compass
+travelers-titles
+
+## Building and decoration
+supplementaries
+amendments
+handcrafted
+another-furniture
+refurbished-furniture
+chipped
+rechiseled
+decorative-blocks
+framedblocks
+every-compat
+macaws-doors
+macaws-windows
+macaws-fences-and-walls
+macaws-roofs
+macaws-bridges
+macaws-lights-and-lamps
+macaws-trapdoors
+macaws-paintings
+macaws-furniture
+macaws-stairs
+macaws-paths-and-pavings
+double-doors
+leaves-be-gone
+
+## Quality of life
+jade
+?jade-addons-forge
+waystones
+xaeros-minimap
+xaeros-world-map
+open-parties-and-claims
+inventory-profiles-next
+mouse-tweaks
+controlling
+catalogue
+configured
+polymorph
+crafting-tweaks
+fallingtree
+?veinmining
+better-advancements
+enchantment-descriptions
+pick-up-notifier
+chunky
+packet-fixer
+netherportalfix
+?trade-cycling
+
+## Client: looks and sound
+embeddium !client
+oculus !client
+?complementary-reimagined
+entityculling !client
+immediatelyfast !client
+sound-physics-remastered !client
+ambientsounds
+3dskinlayers !client
+not-enough-animations !client
+dynamic-fps !client
+neat !client
+chat-heads !client
+toast-control !client
+?falling-leaves-forge !client
+?visuality !client
+
+## Performance
+ferritecore
+modernfix
+canary
+clumps
+fastworkbench
+fastfurnace
+memoryleakfix
+spark
+let-me-despawn
+ai-improvements
+?smooth-boot-reloaded
+?noisium

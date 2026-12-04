@@ -1,0 +1,233 @@
+name: Ammunition Hill modpack
+
+on:
+  push:
+    paths:
+      - 'modpack/**'
+      - '.github/workflows/modpack.yml'
+      - '.github/scripts/modpack_*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the latest TaCZ Tycoon jar
+        run: |
+          git fetch -q --depth=1 origin +refs/heads/builds:refs/remotes/origin/builds
+          mkdir -p tycoon && git archive origin/builds | tar -x -C tycoon
+          ls -la tycoon
+      - name: Resolve the mods on Modrinth and build the pack
+        run: TYCOON_JAR=$(ls tycoon/tacztycoon-*.jar | sort -V | tail -n 1) python3 modpack/build_pack.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modpack
+          path: modpack/build/
+
+  server-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: modpack
+          path: build
+      - name: Install the server with the pack's own script
+        run: |
+          mkdir srv && cd srv
+          unzip -q ../build/Ammunition-Hill-Server-*.zip
+          ACCEPT_EULA=yes ./install-server.sh
+          ls mods | wc -l
+      - name: Start the server and run a few commands
+        run: |
+          cd srv
+          sed -i 's/^-Xms4G/-Xms2G/; s/^-Xmx8G/-Xmx10G/' user_jvm_args.txt
+          touch cmds.txt
+          ( tail -n +1 -f cmds.txt | timeout 1500 ./run.sh nogui > console.log 2>&1 ) &
+          for i in $(seq 1 240); do
+            grep -q "Done (" logs/latest.log 2>/dev/null && break
+            if grep -q "Crash report\|---- Minecraft Crash Report ----" console.log logs/latest.log 2>/dev/null; then break; fi
+            if ! pgrep -f "forge" > /dev/null && [ $i -gt 6 ]; then break; fi
+            sleep 5
+          done
+          if grep -q "Done (" logs/latest.log 2>/dev/null; then
+            sleep 20
+            printf 'list\ntycoon top\nforge tps\n' >> cmds.txt
+            sleep 15
+            echo "stop" >> cmds.txt
+            sleep 40
+          fi
+          true
+      - name: Check
+        run: |
+          cd srv
+          echo "===== problems ====="
+          grep -iE "Missing or unsupported mandatory dependencies|requires|Mod ID: |Expected range|Actual version|Failed to load|Exception|Crash" console.log logs/latest.log 2>/dev/null | grep -v "^\s*at " | head -n 80 || true
+          ls crash-reports 2>/dev/null && head -n 80 crash-reports/* || true
+          echo "===== mod count ====="
+          grep -m1 -oE "Found [0-9]+ mods|Loading [0-9]+ mods|[0-9]+ mods? loaded" console.log logs/latest.log logs/debug.log 2>/dev/null || true
+          grep -E "Done \(|tycoon|There are [0-9]+ of" logs/latest.log | head -n 20 || true
+          grep -q "Done (" logs/latest.log || { echo "::error::the server did not start"; tail -n 80 console.log; exit 1; }
+          echo "server started with $(ls mods | wc -l) mods"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: server-logs
+          path: |
+            srv/console.log
+            srv/logs/
+            srv/crash-reports/
+          if-no-files-found: ignore
+
+  client-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: modpack
+          path: build
+      - name: Install a virtual display, screenshot tool and the portablemc launcher
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-utils imagemagick xdotool > /dev/null
+          pip install --user -q portablemc
+      - name: Install the server and the client from the pack
+        run: |
+          mkdir srv && cd srv
+          unzip -q ../build/Ammunition-Hill-Server-*.zip
+          ACCEPT_EULA=yes ./install-server.sh > install.log
+          tail -n 2 install.log
+          sed -i 's/^-Xms4G/-Xms2G/; s/^-Xmx8G/-Xmx5G/' user_jvm_args.txt
+          printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=6\nsimulation-distance=5\nallow-flight=true\n' > server.properties
+          cd ..
+          mkdir -p client/mods
+          python3 .github/scripts/modpack_client.py build/Ammunition-Hill-*.mrpack client
+          ls client/mods | wc -l
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:6\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:3\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
+      - name: Start both, join, take screenshots
+        run: |
+          set +e
+          Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
+          export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
+          cmd() { cat >> srv/cmds.txt; }
+          touch srv/cmds.txt
+          ( cd srv && tail -n +1 -f cmds.txt | timeout 3600 ./run.sh nogui > console.log 2>&1 ) &
+          for i in $(seq 1 240); do grep -q "Done (" srv/logs/latest.log 2>/dev/null && break; sleep 5; done
+          grep -q "Done (" srv/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 srv/console.log; }
+          FORGE=$(cat build/forge.txt)
+          ~/.local/bin/portablemc --main-dir "$PWD/client" start "forge::$FORGE" -u TycoonCI --resolution 1280x720 \
+              --jvm-args="-Xmx6G -Xms2G -XX:+UseG1GC" --join-server 127.0.0.1 > client/console.log 2>&1 &
+          for i in $(seq 1 300); do
+            grep -q "TycoonCI joined the game" srv/logs/latest.log 2>/dev/null && break
+            grep -q "Crash Report\|Mismatched mod\|lost connection\|Disconnected" client/console.log srv/logs/latest.log 2>/dev/null && [ $i -gt 30 ] && break
+            sleep 5
+          done
+          mkdir -p shots
+          shot() { sleep "${2:-0}"; import -window root "shots/$1.png"; }
+          if ! grep -q "TycoonCI joined the game" srv/logs/latest.log; then
+            echo "::warning::client never joined"; shot 00_failed
+            tail -n 80 client/console.log; tail -n 60 client/logs/latest.log
+            exit 0
+          fi
+          echo "client joined"
+          echo "gamerule doDaylightCycle false" | cmd
+          echo "time set 6000" | cmd
+          echo "gamerule doMobSpawning false" | cmd
+          echo "weather clear" | cmd
+          sleep 60
+          shot 01_spawn
+          echo "gamemode spectator TycoonCI" | cmd
+          echo "execute as TycoonCI at @s run tp @s ~ ~60 ~ 45 25" | cmd
+          shot 02_vista 25
+          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ 225 25" | cmd
+          shot 03_vista2 10
+          cmd < .github/scripts/modpack_showcase.txt
+          sleep 25
+          shot 04_showcase
+          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ 160 20" | cmd
+          shot 05_showcase2 8
+          echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacz:hk416d\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}" | cmd
+          shot 06_gun 4
+          xdotool key e; sleep 4; xdotool mousemove 1100 300; sleep 1; shot 07_inventory_jei
+          xdotool key Escape; sleep 2
+          echo "execute as TycoonCI at @s run locate structure #minecraft:village" | cmd
+          echo "tycoon wave start TycoonCI 1" | cmd
+          sleep 20
+          shot 08_horde
+          echo "stop" | cmd
+          sleep 30
+      - name: Check
+        run: |
+          grep -iE "Mismatched|missing|Crash|Exception" client/logs/latest.log 2>/dev/null | grep -viE "missing texture|missingno|Missing model|unknown sound" | head -n 40 || true
+          ls client/crash-reports 2>/dev/null && head -n 60 client/crash-reports/* || true
+          grep -q "TycoonCI joined the game" srv/logs/latest.log || { echo "::error::the client could not join the server"; tail -n 80 client/console.log; exit 1; }
+          echo "client with $(ls client/mods | wc -l) mods joined the server"
+      - name: Publish screenshots to the modpack-screens branch
+        if: always()
+        run: |
+          [ -d shots ] && [ "$(ls -A shots 2>/dev/null)" ] || exit 0
+          cd shots
+          git init -q -b modpack-screens
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Modpack screenshots from ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" modpack-screens
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: client-logs
+          path: |
+            client/logs/
+            client/console.log
+            client/crash-reports/
+            srv/logs/
+            srv/console.log
+            shots/
+          if-no-files-found: ignore
+
+  release:
+    needs: [build, server-test, client-test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: modpack
+          path: build
+      - name: Publish the pack as a release and to the modpack-builds branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(cat modpack/VERSION)
+          gh release delete "ammunition-hill-$V" -y --cleanup-tag || true
+          gh release create "ammunition-hill-$V" build/Ammunition-Hill-*.mrpack build/Ammunition-Hill-Server-*.zip build/MODLIST.md \
+            --title "Ammunition Hill $V (modpack)" --notes-file build/MODLIST.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/out && cp build/Ammunition-Hill-* build/MODLIST.md /tmp/out/
+          git checkout --orphan modpack-builds
+          git rm -rf . > /dev/null
+          cp /tmp/out/* .
+          git add -A
+          git commit -m "Ammunition Hill $V from ${GITHUB_SHA::7}"
+          git push -f origin modpack-builds

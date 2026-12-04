@@ -1,0 +1,33 @@
+gamemode creative TycoonCI
+execute as TycoonCI at @s run tp @s ~ ~-60 ~ 0 12
+execute as TycoonCI at @s run fill ~-9 ~ ~-2 ~9 ~8 ~16 minecraft:air
+execute as TycoonCI at @s run fill ~-9 ~-1 ~-2 ~9 ~-1 ~16 minecraft:polished_andesite
+execute as TycoonCI at @s run fill ~-9 ~-2 ~-2 ~9 ~-4 ~16 minecraft:stone
+execute as TycoonCI at @s run setblock ~-6 ~ ~7 tacztycoon:arms_foundry[facing=north]
+execute as TycoonCI at @s run setblock ~-4 ~ ~7 tacztycoon:gunsmith_bench[facing=north]
+execute as TycoonCI at @s run setblock ~-2 ~ ~7 tacztycoon:sentry_turret[facing=north]
+execute as TycoonCI at @s run setblock ~0 ~ ~7 tacztycoon:drafting_table[facing=north]
+execute as TycoonCI at @s run setblock ~2 ~ ~7 tacztycoon:trading_post[facing=north]
+execute as TycoonCI at @s run setblock ~4 ~ ~7 tacztycoon:shipping_crate[facing=north]
+execute as TycoonCI at @s run setblock ~6 ~ ~7 tacztycoon:order_board[facing=north]
+execute as TycoonCI at @s run setblock ~-7 ~ ~11 create:water_wheel[axis=x]
+execute as TycoonCI at @s run setblock ~-6 ~ ~11 create:shaft[axis=x]
+execute as TycoonCI at @s run setblock ~-5 ~ ~11 create:large_cogwheel[axis=x]
+execute as TycoonCI at @s run setblock ~-4 ~ ~11 create:andesite_casing
+execute as TycoonCI at @s run setblock ~-4 ~1 ~11 create:mechanical_press
+execute as TycoonCI at @s run setblock ~-4 ~ ~12 create:basin
+execute as TycoonCI at @s run setblock ~-3 ~ ~11 create:fluid_tank
+execute as TycoonCI at @s run setblock ~-1 ~ ~11 mekanism:metallurgic_infuser[facing=north]
+execute as TycoonCI at @s run setblock ~0 ~ ~11 mekanism:enrichment_chamber[facing=north]
+execute as TycoonCI at @s run setblock ~1 ~ ~11 mekanism:basic_energy_cube[facing=north]
+execute as TycoonCI at @s run setblock ~2 ~ ~11 mekanismgenerators:heat_generator[facing=north]
+execute as TycoonCI at @s run setblock ~4 ~ ~11 ae2:controller
+execute as TycoonCI at @s run setblock ~5 ~ ~11 ae2:drive[facing=north]
+execute as TycoonCI at @s run setblock ~6 ~ ~11 securitycraft:keypad[facing=north]
+execute as TycoonCI at @s run setblock ~7 ~ ~11 powah:energy_cell_basic
+execute as TycoonCI at @s run setblock ~-8 ~ ~14 minecraft:iron_block
+execute as TycoonCI at @s run summon immersive_aircraft:biplane ~-5 ~ ~15 {Rotation:[200f,0f]}
+execute as TycoonCI at @s run summon immersive_aircraft:gyrodyne ~5 ~ ~15 {Rotation:[160f,0f]}
+execute as TycoonCI at @s run summon guardvillagers:guard ~-1 ~ ~14 {PersistenceRequired:1b,NoAI:1b,Rotation:[180f,0f]}
+execute as TycoonCI at @s run summon securitycraft:sentry ~1 ~ ~14
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~3 ~ ~14 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
