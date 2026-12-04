@@ -143,15 +143,15 @@ jobs:
           grep -q "Multiblock blocks restored OK" logs/latest.log || { echo "::error::breaking a part did not restore the frame blocks"; exit 1; }
           grep -E "50, 120, 0 has the following block data" logs/latest.log | tail -n 1 | grep -q "military_barrel" || { echo "::error::the Gunsmith Bench did not fit the piped-in part"; exit 1; }
           echo "===== v7: turret, redstone, comparator, drafting job, orders ====="
-          grep -E "(58, 121, 9|60, 121, 13|64, 121, 13|65, 121, 13|72, 120, 6|72, 121, 6) has the following block data|Turret test" logs/latest.log | cut -c1-400 || true
+          grep -E "(44, 121, 9|46, 121, 13|50, 121, 13|51, 121, 13|58, 120, 5|58, 121, 5) has the following block data|Turret test" logs/latest.log | cut -c1-400 || true
           grep -q "Loaded [1-9][0-9]* tycoon delivery order types" logs/latest.log || { echo "::error::no delivery order types loaded"; exit 1; }
           grep -q "Turret test passed" logs/latest.log || { echo "::error::the Sentry Turret did not kill the husks in front of it"; exit 1; }
-          grep -E "58, 121, 9 has the following block data: [1-9]" logs/latest.log || { echo "::error::the Sentry Turret counted no kills"; exit 1; }
-          if grep -E "60, 121, 13 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot"; then
+          grep -E "44, 121, 9 has the following block data: [1-9]" logs/latest.log || { echo "::error::the Sentry Turret counted no kills"; exit 1; }
+          if grep -E "46, 121, 13 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot"; then
             echo "::error::a machine set to 'needs a signal' ran without one"; exit 1; fi
-          grep -E "64, 121, 13 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot" || { echo "::error::a machine set to 'needs a signal' did not run with one"; exit 1; }
-          grep -E "65, 121, 13 has the following block data: [1-9]" logs/latest.log || { echo "::error::the comparator next to a machine read nothing"; exit 1; }
-          grep -E "72, 120, 6 has the following block data" logs/latest.log | tail -n 1 | grep -q "tacztycoon:blueprint" || { echo "::error::the Drafting Table's automatic job drew no blueprint into the hopper"; exit 1; }
+          grep -E "50, 121, 13 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot" || { echo "::error::a machine set to 'needs a signal' did not run with one"; exit 1; }
+          grep -E "51, 121, 13 has the following block data: [1-9]" logs/latest.log || { echo "::error::the comparator next to a machine read nothing"; exit 1; }
+          grep -E "58, 120, 5 has the following block data" logs/latest.log | tail -n 1 | grep -q "tacztycoon:blueprint" || { echo "::error::the Drafting Table's automatic job drew no blueprint into the hopper"; exit 1; }
           echo "===== armed undead ====="
           grep -E "wave test|Armed undead:" logs/latest.log | cut -c1-600 || true
           grep "has the following entity data" logs/latest.log | tail -n 1 | cut -c1-200 || true
