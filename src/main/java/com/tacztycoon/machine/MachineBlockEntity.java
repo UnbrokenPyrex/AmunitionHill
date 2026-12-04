@@ -59,7 +59,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
 
     private final MachineType type;
     private final ItemStackHandler items;
-    private final TycoonEnergyStorage energy;
+    private TycoonEnergyStorage energy; // set in the constructor (bigger for multiblocks)
     private final IItemHandler automation = new AutomationHandler();
     private LazyOptional<IItemHandler> itemCap = LazyOptional.of(() -> automation);
     private LazyOptional<IEnergyStorage> energyCap = LazyOptional.of(() -> this.energy);
