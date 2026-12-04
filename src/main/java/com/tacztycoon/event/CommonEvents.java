@@ -55,6 +55,15 @@ public final class CommonEvents {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             EconomyService.onLogin(player);
+            // a Tycoon Field Manual on the first visit
+            net.minecraft.nbt.CompoundTag data = player.getPersistentData();
+            if (com.tacztycoon.config.TycoonConfig.COMMON.giveManualOnJoin.get() && !data.getBoolean("tacztycoon_manual")) {
+                data.putBoolean("tacztycoon_manual", true);
+                net.minecraft.world.item.ItemStack book = new net.minecraft.world.item.ItemStack(com.tacztycoon.registry.ModItems.TYCOON_MANUAL.get());
+                if (!player.getInventory().add(book)) {
+                    player.drop(book, false);
+                }
+            }
         }
     }
 

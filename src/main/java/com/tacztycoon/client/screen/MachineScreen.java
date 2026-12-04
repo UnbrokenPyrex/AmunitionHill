@@ -126,7 +126,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
         // energy bar
         GuiDraw.inset(g, x + ENERGY_X - 1, y + ENERGY_Y - 1, ENERGY_W + 2, ENERGY_H + 2, 0xFF202020);
-        int e = (int) ((long) ENERGY_H * this.menu.energy() / MachineBlockEntity.CAPACITY);
+        int e = (int) ((long) ENERGY_H * this.menu.energy() / this.menu.capacity());
         if (e > 0) {
             g.fillGradient(x + ENERGY_X, y + ENERGY_Y + ENERGY_H - e, x + ENERGY_X + ENERGY_W, y + ENERGY_Y + ENERGY_H, 0xFFE04040, 0xFF801818);
         }
@@ -164,7 +164,9 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 : this.menu.status() == MachineBlockEntity.STATUS_IDLE ? 0x606060 : 0xA03030;
         Component status = Component.translatable(key);
         if (this.menu.status() == MachineBlockEntity.STATUS_WORKING) {
-            status = Component.translatable("gui.tacztycoon.machine.working_fe", this.menu.energyPerTick());
+            status = this.menu.batch() > 1
+                    ? Component.translatable("gui.tacztycoon.machine.working_batch", this.menu.batch(), GuiDraw.fe(this.menu.energyPerTick()))
+                    : Component.translatable("gui.tacztycoon.machine.working_fe", this.menu.energyPerTick());
         }
         // between the upgrade slots and the energy bar
         GuiDraw.fit(g, this.font, status.getString(), 28, 61, ENERGY_X - 4 - 28, color, false, 0.8F);
@@ -190,7 +192,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         int ey = this.topPos + ENERGY_Y;
         if (mouseX >= ex && mouseX < ex + ENERGY_W && mouseY >= ey && mouseY < ey + ENERGY_H) {
             g.renderTooltip(this.font, Component.literal(String.format(Locale.ROOT, "%,d / %,d FE",
-                    this.menu.energy(), MachineBlockEntity.CAPACITY)), mouseX, mouseY);
+                    this.menu.energy(), this.menu.capacity())), mouseX, mouseY);
             return;
         }
         for (int i = this.menu.type().inputs() + 1; i < this.menu.type().inputs() + 1 + MachineBlockEntity.UPGRADE_SLOTS; i++) {

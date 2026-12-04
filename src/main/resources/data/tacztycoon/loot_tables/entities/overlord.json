@@ -1,0 +1,124 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacztycoon:sunforge",
+                "tacztycoon:nightfall",
+                "tacztycoon:tempest",
+                "tacztycoon:dragonbreath",
+                "tacztycoon:thunderclap",
+                "tacztycoon:ironwall",
+                "tacztycoon:starfall",
+                "tacztycoon:worldbreaker"
+              ],
+              "legendary": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:heavy_tactical_helmet",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:heavy_tactical_vest",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:heavy_tactical_leggings",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:heavy_tactical_boots",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:legendary_core",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:overclock_chip",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:cash_brick",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:war_horn",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

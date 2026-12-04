@@ -8,6 +8,14 @@
     "tacztycoon:combustion_generator",
     "tacztycoon:chlorophyte_ore",
     "tacztycoon:deepslate_chlorophyte_ore",
-    "tacztycoon:chlorophyte_block"
+    "tacztycoon:chlorophyte_block",
+    "tacztycoon:gunmetal_casing",
+    "tacztycoon:arms_machinery",
+    "tacztycoon:power_coil",
+    "tacztycoon:multiblock_part",
+    "tacztycoon:industrial_foundry",
+    "tacztycoon:precision_lathe",
+    "tacztycoon:ammunition_plant",
+    "tacztycoon:assembly_line"
   ]
 }

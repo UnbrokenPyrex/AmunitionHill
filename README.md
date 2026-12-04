@@ -20,7 +20,7 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 
 ## Install
 
-1. Download `tacztycoon-5.1.0.jar` (see *Download* below).
+1. Download `tacztycoon-6.0.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -118,11 +118,32 @@ Find one with `/locate structure tacztycoon:gun_shop` (and so on).
 
 ![Every structure, placed side by side by the CI test](https://raw.githubusercontent.com/UnbrokenPyrex/AmunitionHill/screens/21_structure_300.png)
 
+## Multiblocks and the Gunsmith Wrench
+
+Build a 3x3x3 frame around any of the four machines and hit it with the **Gunsmith Wrench** to turn it into a super machine:
+
+| Multiblock | Built around | Runs at once | Speed | Energy per craft |
+|---|---|---|---|---|
+| **Industrial Arms Foundry** | Arms Foundry | 4 | 2x | 80% |
+| **Precision Lathe Array** | Rifling Lathe | 4 | 2x | 80% |
+| **Ammunition Plant** | Cartridge Loader | 8 | 2x | 75% |
+| **Gun Assembly Line** | Arms Fabricator | 2 | 3x | 80% |
+
+The frame: top and bottom layers are **Gunmetal Casings** with a **Power Coil** in the middle; the middle layer has casings in the corners, **Arms Machinery** on the four sides and the machine in the centre. Hit the middle Arms Machinery of any side with the wrench. The four Arms Machinery blocks become **item ports** (insert ingredients, pull products: hoppers, pipes, funnels) and the two Power Coils become **power ports** (2M FE buffer, 50k FE/t). The machine keeps its items and chips; break any block to turn it back into blocks. JEI's **+** works in multiblocks too.
+
+The **Gunsmith Wrench** is this mod's engineer's hammer: it forms multiblocks, reports their status and ports, turns Tycoon machines, picks them up (sneak), and works as a crafting tool (ingot + wrench = sheet).
+
+**Automation everywhere:** machines and multiblocks take items and FE from pipes; the Combustion Generator takes fuel; the Shipping Crate sells whatever is piped in; and the **Gunsmith Bench** now fits parts by itself when guns and parts arrive by hopper or pipe (finished guns and the old parts come out the bottom).
+
+## Tycoon Field Manual
+
+Every player gets the **Tycoon Field Manual** on their first join (or craft one: book + iron ingot). It covers everything, from money and machines to multiblock layouts (layer by layer), building guns, special guns and every enemy, with live recipes and item tooltips.
+
 ## Armed undead and horde nights
 
-The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers** and **Frost Raiders** carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
+The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers**, **Frost Raiders**, **Shock Troopers** (lightning arcs), **Soul Reapers** (long-range, lifesteal, fade out), **Void Stalkers** (teleport around you) and **Demolishers** (grenade-throwing mini-bosses) carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
 
-**Horde nights:** every 7th night, at dusk, five waves come for every player in the Overworld, each bigger than the last, ending with a **Warlord** boss (320 health, a minigun or a Legendary, and reinforcements). Clearing waves pays everyone in the fight, and surviving the whole horde rolls the reward table (blueprints up to Legendary, ammo, grenades, cash). Want one now? Blow a **War Horn** ($600 at the Shopkeeper).
+**Horde nights:** every 7th night, at dusk, five waves come for every player in the Overworld, each bigger than the last, ending with a **Warlord** boss (320 health, a minigun or a Legendary, and reinforcements). From day 30 the final boss is the **Overlord**: 650 health, grenade barrages, elite reinforcements and a shield when wounded. Clearing waves pays everyone in the fight, and surviving the whole horde rolls the reward table (blueprints up to Legendary, ammo, grenades, cash). Want one now? Blow a **War Horn** ($600 at the Shopkeeper).
 
 Enemy bullets do 40% of player damage by default (`gunDamage`); natural spawns, horde frequency, wave count and size are all in the config. Full table in [GUIDE.md](GUIDE.md#armed-undead-and-horde-nights).
 
@@ -336,7 +357,7 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 `removeGunSmithTableRecipes`, `convertOtherTableRecipes`, `lockGunSmithTables`, `creativeBypassLock`, `lockedBlocks`,
 `bountyPerKill`, `grenadesBreakBlocks`, `incendiaryPlacesFire`, `onlyOwnerCanPackUp`,
 `enemies.naturalSpawns`, `enemies.gunDamage`, `enemies.gunDropChance`, `enemies.bountyMultiplier`, `enemies.hordeNightInterval`,
-`enemies.hordeWaves`, `enemies.waveSizeMultiplier`, `enemies.waveRewardCash`.
+`enemies.hordeWaves`, `enemies.waveSizeMultiplier`, `enemies.waveRewardCash`, `enemies.overlordFromDay`, `giveManualOnJoin`.
 
 `config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`.
 
@@ -364,7 +385,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-5.1.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-6.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Building from source

@@ -29,7 +29,27 @@ public enum EnemyKind {
             0x9AC8DA, 0x2E5A7A),
     WARLORD("warlord", 320, 16, 0.22, 10, 1.0, 1.45F, 2.4F, 8, 18, 25, 45, 5.0, 28.0, 500, 0, true,
             List.of("tacz:minigun", "tacztycoon:thunderclap", "tacztycoon:tempest", "tacztycoon:nightfall", "tacz:m249", "tacz:pkm"),
-            0x1A1A1E, 0xE0B040);
+            0x1A1A1E, 0xE0B040),
+    /** Storm guns; its hits stun (slowness, weakness) and every few seconds it discharges an arc into everyone near its target. */
+    SHOCK_TROOPER("shock_trooper", 44, 8, 0.27, 5, 0.2, 1.0F, 3.0F, 3, 7, 20, 45, 5.0, 22.0, 45, 10, false,
+            List.of("tacztycoon:stormcaller", "tacztycoon:tempest", "tacz:vector45", "tacz:hk416d"),
+            0x1E2A4A, 0x7FE6FF),
+    /** Soul marksman: long range, hits wither and heal it, fades out of sight when hurt. */
+    SOUL_REAPER("soul_reaper", 50, 6, 0.28, 5, 0.2, 1.0F, 1.6F, 1, 2, 25, 50, 10.0, 34.0, 50, 12, false,
+            List.of("tacztycoon:soulreaver", "tacz:svd", "tacz:m700", "tacz:deagle"),
+            0x0E1A1A, 0x4AE0D0),
+    /** Blinks around like an enderman (when hurt, or when it loses sight of you) and shoots from where you don't expect. */
+    VOID_STALKER("void_stalker", 40, 6, 0.30, 6, 0.2, 1.0F, 2.5F, 2, 4, 20, 40, 4.0, 18.0, 50, 14, false,
+            List.of("tacztycoon:nightfall", "tacz:p90", "tacz:hk_mp7a1", "tacztycoon:voidpiercer", "tacz:vector45"),
+            0x140A1E, 0xB060FF),
+    /** Mini-boss grenadier: auto shotguns at close range and a grenade every few seconds. */
+    DEMOLISHER("demolisher", 140, 14, 0.22, 9, 0.9, 1.25F, 3.5F, 2, 5, 30, 60, 4.0, 14.0, 120, 15, false,
+            List.of("tacz:aa12", "tacz:m1014", "tacz:spas_12", "tacztycoon:dragonbreath", "tacztycoon:hellhound"),
+            0x3A2A10, 0xFF6A1A),
+    /** The big boss of late horde nights: heavy guns, grenade barrages, elite reinforcements, a shield when wounded. */
+    OVERLORD("overlord", 650, 18, 0.23, 14, 1.0, 1.75F, 2.0F, 10, 24, 20, 40, 5.0, 30.0, 1500, 0, true,
+            List.of("tacz:minigun", "tacztycoon:ironwall", "tacztycoon:thunderclap", "tacz:m249", "tacz:pkm"),
+            0x0A0A0C, 0xB01818);
 
     public final String id;
     public final double health;
@@ -82,6 +102,11 @@ public enum EnemyKind {
     }
 
     public boolean isBoss() {
-        return this == WARLORD;
+        return this == WARLORD || this == OVERLORD;
+    }
+
+    /** Throws grenades at its target. */
+    public boolean grenadier() {
+        return this == DEMOLISHER || this == OVERLORD;
     }
 }

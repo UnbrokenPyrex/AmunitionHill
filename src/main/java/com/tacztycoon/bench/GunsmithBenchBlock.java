@@ -63,9 +63,19 @@ public class GunsmithBenchBlock extends BaseEntityBlock {
         return new GunsmithBenchBlockEntity(pos, state);
     }
 
+    @Nullable
+    @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state,
+            net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type, ModBlockEntities.GUNSMITH_BENCH.get(), GunsmithBenchBlockEntity::serverTick);
+    }
+
     @Override
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (player.getItemInHand(hand).getItem() instanceof com.tacztycoon.item.GunsmithWrenchItem) {
+            return InteractionResult.PASS; // the wrench turns, picks up or reports instead
+        }
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
@@ -82,6 +92,9 @@ public class GunsmithBenchBlock extends BaseEntityBlock {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof GunsmithBenchBlockEntity bench) {
             for (int i = 0; i < bench.items().getSlots(); i++) {
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), bench.items().getStackInSlot(i));
+            }
+            for (int i = 0; i < bench.output().getSlots(); i++) {
+                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), bench.output().getStackInSlot(i));
             }
         }
         super.onRemove(state, level, pos, newState, moving);

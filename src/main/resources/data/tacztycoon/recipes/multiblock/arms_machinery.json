@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "CFC",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "F": {
+      "item": "tacztycoon:machine_frame"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:arms_machinery",
+    "count": 2
+  }
+}

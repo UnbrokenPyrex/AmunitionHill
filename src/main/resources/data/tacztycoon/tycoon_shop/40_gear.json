@@ -223,6 +223,30 @@
       "rank": 1
     },
     {
+      "item": "tacztycoon:gunsmith_wrench",
+      "price": 120
+    },
+    {
+      "item": "tacztycoon:tycoon_manual",
+      "price": 15
+    },
+    {
+      "item": "tacztycoon:gunmetal_casing",
+      "count": 4,
+      "price": 180,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:arms_machinery",
+      "price": 450,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:power_coil",
+      "price": 380,
+      "rank": 2
+    },
+    {
       "item": "tacztycoon:tactical_helmet",
       "price": 150,
       "rank": 1

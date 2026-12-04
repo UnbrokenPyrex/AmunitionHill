@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "tacztycoon:warlord"
+    "tacztycoon:warlord",
+    "tacztycoon:overlord"
   ]
 }

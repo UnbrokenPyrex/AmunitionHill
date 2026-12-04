@@ -38,6 +38,19 @@ Automation: insert from any side (one item type per slot), pull results from the
 When several recipes fit the inputs (a Rifling Lathe with copper ingots, or an Arms Fabricator with the materials for a family of scopes), pick the output in the panel on the right. The machine remembers it.
 With JEI: click a machine's progress arrow to see its recipes, and press **+** on a recipe to move its ingredients from your inventory into the open machine and select it (shift-click fills as many sets as fit; a blueprint goes in once).
 
+### Multiblocks (Gunsmith Wrench)
+
+Build a 3x3x3 frame around a machine: top and bottom layers are Gunmetal Casings with a Power Coil in the centre; the middle layer has casings in the corners, Arms Machinery on the four sides and the machine in the centre. Hit the middle Arms Machinery of any side with the Gunsmith Wrench. The Arms Machinery blocks become item ports (insert ingredients, pull products) and the Power Coils power ports (2M FE buffer, 50k FE/t). Break any block to take it apart again.
+
+| Multiblock | Built around | Crafts at once | Speed | Energy per craft |
+|---|---|---|---|---|
+| **Industrial Arms Foundry** | Arms Foundry | 4 | 2x | 80% |
+| **Precision Lathe Array** | Rifling Lathe | 4 | 2x | 80% |
+| **Ammunition Plant** | Cartridge Loader | 8 | 2x | 75% |
+| **Gun Assembly Line** | Arms Fabricator | 2 | 3x | 80% |
+
+Gunsmith Wrench: forms multiblocks, reports a formed one's status and ports, turns Tycoon machines, sneak-use picks them up, and in a crafting grid turns an ingot into a sheet (gun steel, tactical alloy, iron, copper, brass, gold).
+
 ### Highlights: why the machines are worth it
 
 | Product | Machine input | Yield / note |
@@ -350,8 +363,13 @@ The dead have found the gun racks. These zombies carry real TaCZ guns (including
 | **Blaze Trooper** | Blaze Elemental Arms; fireproof, sets you alight | The Nether | $35 |
 | **Frost Raider** | Glacier, Avalanche and marksman rifles; chills and slows you | Snowy biomes from day 3 | $35 |
 | **Warlord** | Minigun or a Legendary; 320 health, boss bar, calls reinforcements | Last wave of a horde | $500 |
+| **Shock Trooper** | Storm guns; hits stun, and every few seconds it arcs lightning into everyone near its target | Overworld at night from day 10; horde waves 3+ | $45 |
+| **Soul Reaper** | Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt | The Nether, and the Overworld from day 12; horde waves 4+ | $50 |
+| **Void Stalker** | SMGs and the Voidpiercer; blinks around you like an enderman, its hits blind and mark you | The End, and the Overworld from day 14; horde waves 4+ | $50 |
+| **Demolisher** | Mini-boss: 140 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds | Overworld at night from day 15; horde waves 5+ | $120 |
+| **Overlord** | Boss: 650 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded | Last wave of late horde nights (day 30+) and of 7+ wave hordes | $1500 |
 
-**Horde nights.** Every 7th night (config `hordeNightInterval`), at dusk, waves of armed undead come for every player in the Overworld: 5 waves (config `hordeWaves`), each bigger and tougher than the last, with Juggernauts from wave 3, elemental troopers from wave 4 and a **Warlord** boss in the last wave. A boss bar counts what is left. Each wave cleared pays $100 x the wave number to everyone in the fight, and seeing the whole horde through gives each player a roll on the horde reward table (blueprints up to Legendary, ammo, grenades, cash, sometimes a War Horn). You can't sleep through a horde night. If everyone dies or runs more than 160 blocks away for 30 seconds, the horde wins and the rest of it crumbles to dust.
+**Horde nights.** Every 7th night (config `hordeNightInterval`), at dusk, waves of armed undead come for every player in the Overworld: 5 waves (config `hordeWaves`), each bigger and tougher than the last, with Juggernauts from wave 3, elemental troopers from wave 3-4, Demolishers from wave 5 and a **Warlord** boss in the last wave (the **Overlord** from day 30, and in hordes of 7+ waves). A boss bar counts what is left. Each wave cleared pays $100 x the wave number to everyone in the fight, and seeing the whole horde through gives each player a roll on the horde reward table (blueprints up to Legendary, ammo, grenades, cash, sometimes a War Horn). You can't sleep through a horde night. If everyone dies or runs more than 160 blocks away for 30 seconds, the horde wins and the rest of it crumbles to dust.
 
 **War Horn** ($600 at the Shopkeeper, rank 1, or from horde rewards): blow it to start a horde on yourself (and anyone within 48 blocks) whenever you like.
 

@@ -48,6 +48,8 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.DoubleValue waveSizeMultiplier;
         public final ForgeConfigSpec.DoubleValue waveRewardCash;
         public final ForgeConfigSpec.BooleanValue logEnemyShots;
+        public final ForgeConfigSpec.BooleanValue giveManualOnJoin;
+        public final ForgeConfigSpec.IntValue overlordFromDay;
 
         Common(ForgeConfigSpec.Builder b) {
             b.comment("Money, ranks and payouts").push("economy");
@@ -101,6 +103,9 @@ public final class TycoonConfig {
                     .define("onlyOwnerCanPackUp", true);
             b.pop();
 
+            giveManualOnJoin = b.comment("Give every player a Tycoon Field Manual (the in-game guide) the first time they join.")
+                    .define("giveManualOnJoin", true);
+
             b.comment("Armed undead and zombie waves").push("enemies");
             enemyNaturalSpawns = b.comment("Gunner zombies, soldiers, juggernauts, blaze troopers and frost raiders spawn at night like other monsters.",
                             "Off: they only come in waves (horde nights, War Horns, /tycoon wave).")
@@ -119,6 +124,9 @@ public final class TycoonConfig {
                     .defineInRange("waveSizeMultiplier", 1.0D, 0.1D, 10.0D);
             waveRewardCash = b.comment("Dollars per player for clearing a wave, times the wave number (wave 3 pays 3x).")
                     .defineInRange("waveRewardCash", 100.0D, 0.0D, 1.0E6D);
+            overlordFromDay = b.comment("From this in-game day on, horde nights end with the Overlord instead of the Warlord",
+                            "(hordes of 7+ waves always do). -1 = never.")
+                    .defineInRange("overlordFromDay", 30, -1, 100000);
             logEnemyShots = b.comment("Log the first shot of each armed enemy (for testing).")
                     .define("logEnemyShots", false);
             b.pop();

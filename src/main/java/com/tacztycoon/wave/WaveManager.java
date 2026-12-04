@@ -266,7 +266,7 @@ public final class WaveManager {
             queue.clear();
             queue.addAll(plan(wave, Math.max(1, players.size()), level.getRandom()));
             if (wave == maxWaves && maxWaves >= 3) {
-                queue.add(EnemyKind.WARLORD);
+                queue.add(boss());
             }
             total = queue.size();
             killed = 0;
@@ -280,24 +280,48 @@ public final class WaveManager {
             updateBar();
         }
 
+        /** The last wave's boss: the Overlord on long hordes and on late horde nights, otherwise the Warlord. */
+        EnemyKind boss() {
+            long day = level.getDayTime() / 24000L;
+            int from = TycoonConfig.COMMON.overlordFromDay.get();
+            boolean overlord = maxWaves >= 7 || (hordeNight && from >= 0 && day >= from);
+            return overlord ? EnemyKind.OVERLORD : EnemyKind.WARLORD;
+        }
+
+        /** How likely each enemy is in a given wave: gunners early, elites and specialists later. */
+        static int weight(EnemyKind k, int wave) {
+            return switch (k) {
+                case GUNNER -> Math.max(10, 60 - 8 * wave);
+                case SOLDIER -> wave >= 2 ? 15 + 4 * wave : 0;
+                case JUGGERNAUT -> wave >= 3 ? 3 * wave : 0;
+                case BLAZE_TROOPER, FROST_RAIDER -> wave >= 4 ? 6 : 0;
+                case SHOCK_TROOPER -> wave >= 3 ? 4 + wave : 0;
+                case SOUL_REAPER, VOID_STALKER -> wave >= 4 ? 3 + wave : 0;
+                case DEMOLISHER -> wave >= 5 ? 2 + wave / 2 : 0;
+                case WARLORD, OVERLORD -> 0;
+            };
+        }
+
         /** What a wave is made of: more and tougher enemies as it goes on, and with more players. */
         static List<EnemyKind> plan(int wave, int players, RandomSource random) {
             double size = TycoonConfig.COMMON.waveSizeMultiplier.get() * (1.0D + 0.5D * (players - 1));
             int count = (int) Math.round((4 + wave * 2.5D) * size);
+            int total = 0;
+            for (EnemyKind k : EnemyKind.values()) {
+                total += weight(k, wave);
+            }
             List<EnemyKind> out = new ArrayList<>();
             for (int i = 0; i < count; i++) {
-                float r = random.nextFloat();
-                EnemyKind k;
-                if (wave >= 3 && r < 0.06F * (wave - 2)) {
-                    k = EnemyKind.JUGGERNAUT;
-                } else if (wave >= 4 && r < 0.06F * (wave - 2) + 0.12F) {
-                    k = random.nextBoolean() ? EnemyKind.BLAZE_TROOPER : EnemyKind.FROST_RAIDER;
-                } else if (wave >= 2 && r < 0.65F) {
-                    k = random.nextFloat() < 0.25F * wave ? EnemyKind.SOLDIER : EnemyKind.GUNNER;
-                } else {
-                    k = EnemyKind.GUNNER;
+                int r = random.nextInt(Math.max(1, total));
+                EnemyKind pick = EnemyKind.GUNNER;
+                for (EnemyKind k : EnemyKind.values()) {
+                    r -= weight(k, wave);
+                    if (r < 0) {
+                        pick = k;
+                        break;
+                    }
                 }
-                out.add(k);
+                out.add(pick);
             }
             return out;
         }
@@ -443,7 +467,7 @@ public final class WaveManager {
 
         @Nullable
         TycoonEnemy spawnOne(EnemyKind kind, BlockPos around) {
-            BlockPos pos = findSpot(level, around, level.getRandom(), kind == EnemyKind.WARLORD ? 14 : 16, 30);
+            BlockPos pos = findSpot(level, around, level.getRandom(), kind.isBoss() ? 14 : 16, 30);
             if (pos == null) {
                 return null;
             }
@@ -482,7 +506,8 @@ public final class WaveManager {
             level.sendParticles(ParticleTypes.LARGE_SMOKE, mob.getX(), mob.getY() + 1, mob.getZ(), 16, 0.3, 0.6, 0.3, 0.02);
             if (kind.isBoss()) {
                 level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2.0F, 0.8F);
-                say(Component.translatable("message.tacztycoon.warlord_arrives").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+                say(Component.translatable("message.tacztycoon.boss_arrives", Component.translatable("entity.tacztycoon." + kind.id))
+                        .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
             }
             return mob;
         }

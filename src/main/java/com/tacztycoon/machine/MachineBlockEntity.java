@@ -59,10 +59,10 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
 
     private final MachineType type;
     private final ItemStackHandler items;
-    private final TycoonEnergyStorage energy = new TycoonEnergyStorage(CAPACITY, MAX_RECEIVE, 0, this::setChanged);
+    private TycoonEnergyStorage energy; // set in the constructor (bigger for multiblocks)
     private final IItemHandler automation = new AutomationHandler();
     private LazyOptional<IItemHandler> itemCap = LazyOptional.of(() -> automation);
-    private LazyOptional<IEnergyStorage> energyCap = LazyOptional.of(() -> energy);
+    private LazyOptional<IEnergyStorage> energyCap = LazyOptional.of(() -> this.energy);
 
     private float progress;
     private int recipeTime = 1;
@@ -73,6 +73,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     @Nullable
     private MachineRecipe current;
     private boolean inputsChanged = true;
+    private int lastBatch;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -83,6 +84,8 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
                 case 2 -> energy.getEnergyStored() >> 15;
                 case 3 -> status;
                 case 4 -> Math.min(Short.MAX_VALUE, lastEnergyPerTick);
+                case 5 -> Math.min(Short.MAX_VALUE, energy.getMaxEnergyStored() / 1000);
+                case 6 -> Math.min(Short.MAX_VALUE, lastBatch);
                 default -> 0;
             };
         }
@@ -93,13 +96,20 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public int getCount() {
-            return 5;
+            return 7;
         }
     };
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.MACHINE.get(), pos, state);
+        this(ModBlockEntities.MACHINE.get(), pos, state, CAPACITY, MAX_RECEIVE);
+    }
+
+    /** For bigger machines built on this one (the multiblocks): their own block entity type and energy buffer. */
+    protected MachineBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> beType, BlockPos pos, BlockState state,
+                                 int capacity, int maxReceive) {
+        super(beType, pos, state);
         this.type = state.getBlock() instanceof MachineBlock mb && mb.machineType() != null ? mb.machineType() : MachineType.ARMS_FOUNDRY;
+        this.energy = new TycoonEnergyStorage(capacity, maxReceive, 0, this::setChanged);
         this.items = new ItemStackHandler(type.inputs() + 1 + UPGRADE_SLOTS) {
             @Override
             protected void onContentsChanged(int slot) {
@@ -178,7 +188,49 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public float speed() {
-        return 1.0F + 0.5F * countUpgrade("overclock_chip");
+        return (1.0F + 0.5F * countUpgrade("overclock_chip")) * speedBonus();
+    }
+
+    /** Multiblocks: how many crafts run side by side. */
+    public int parallel() {
+        return 1;
+    }
+
+    /** Multiblocks: speed on top of overclock chips. */
+    public float speedBonus() {
+        return 1.0F;
+    }
+
+    /** Multiblocks: energy per craft, as a share of a single machine's. */
+    public double energyFactor() {
+        return 1.0D;
+    }
+
+    public TycoonEnergyStorage energy() {
+        return energy;
+    }
+
+    /** How many crafts of this recipe the inputs and the output slot allow right now (up to {@link #parallel()}). */
+    private int batch(MachineRecipe recipe) {
+        int n = parallel();
+        if (n <= 1) {
+            return 1;
+        }
+        MachineRecipe.Group[] groups = recipe.assign(inputStacks());
+        if (groups == null) {
+            return 1;
+        }
+        for (int i = 0; i < groups.length; i++) {
+            MachineRecipe.Input in = recipe.inputs().get(i);
+            if (in.consume()) {
+                n = Math.min(n, groups[i].total / Math.max(1, in.count()));
+            }
+        }
+        ItemStack result = recipe.result();
+        ItemStack out = items.getStackInSlot(outputSlot());
+        int room = out.isEmpty() ? result.getMaxStackSize() : out.getMaxStackSize() - out.getCount();
+        n = Math.min(n, room / Math.max(1, result.getCount()));
+        return Math.max(1, n);
     }
 
     public int energyPerTick(MachineRecipe recipe) {
@@ -311,8 +363,10 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         } else if (!canOutput(recipe.result())) {
             status = STATUS_BLOCKED;
         } else {
-            int cost = energyPerTick(recipe);
+            int batch = batch(recipe);
+            int cost = (int) Math.ceil(energyPerTick(recipe) * batch * energyFactor());
             lastEnergyPerTick = cost;
+            lastBatch = batch;
             recipeTime = recipe.time();
             if (energy.getEnergyStored() < cost) {
                 status = STATUS_NO_POWER;
@@ -322,12 +376,17 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
                 status = STATUS_WORKING;
                 active = true;
                 if (progress >= recipe.time()) {
-                    craft(recipe);
+                    for (int i = 0; i < batch; i++) {
+                        if (i > 0 && !(recipe.matches(inputStacks()) && canOutput(recipe.result()))) {
+                            break;
+                        }
+                        craft(recipe);
+                    }
                     progress = 0;
                 }
             }
         }
-        if (state.getValue(MachineBlock.LIT) != active) {
+        if (state.hasProperty(MachineBlock.LIT) && state.getValue(MachineBlock.LIT) != active) {
             level.setBlock(pos, state.setValue(MachineBlock.LIT, active), Block.UPDATE_ALL);
         }
     }

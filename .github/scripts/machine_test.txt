@@ -54,3 +54,18 @@ forceload add 176 176 264 264
 fill 185 150 185 255 150 255 minecraft:stone
 summon minecraft:iron_golem 220 151 220 {Tags:["wavetest"],PersistenceRequired:1b}
 tycoon wave test 220 151 220 3
+forceload add 32 -16 63 15
+fill 39 120 -1 41 122 1 tacztycoon:gunmetal_casing
+setblock 40 120 0 tacztycoon:power_coil
+setblock 40 122 0 tacztycoon:power_coil
+setblock 39 121 0 tacztycoon:arms_machinery
+setblock 41 121 0 tacztycoon:arms_machinery
+setblock 40 121 1 tacztycoon:arms_machinery
+setblock 40 121 -1 tacztycoon:arms_machinery
+setblock 40 121 0 tacztycoon:arms_foundry[facing=north]
+tycoon admin form 40 121 -1 north
+data merge block 40 121 0 {Energy:1500000}
+setblock 40 121 -2 minecraft:hopper[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_ingot",Count:32b},{Slot:1b,id:"minecraft:coal",Count:32b}]}
+setblock 50 121 0 tacztycoon:gunsmith_bench
+setblock 50 122 0 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:ak47",TycoonParts:{receiver:"tacztycoon:standard_receiver",barrel:"tacztycoon:standard_barrel",barrels:1,trigger:"tacztycoon:standard_trigger_group",stock:"tacztycoon:standard_stock"}}},{Slot:1b,id:"tacztycoon:military_barrel",Count:1b}]}
+setblock 50 120 0 minecraft:hopper[facing=down]

@@ -1247,6 +1247,16 @@ def enemy_skin(kind):
                              eye='#0a1a2a', glow='#7fe6ff', cloth='hood', band='#f4f6f6'),
         'warlord': dict(skin='#3f5a3a', dark='#25361f', shirt='#1a1a1e', shirt2='#2a2a30', pants='#1a1a1e', boots='#0c0c0e',
                         eye='#000000', glow='#ff2020', cloth='cap', band='#e0b040', sash='#8a1a1a'),
+        'shock_trooper': dict(skin='#5f7f86', dark='#3c5560', shirt='#1e2a4a', shirt2='#2c3c66', pants='#1e2a4a', boots='#0e121c',
+                              eye='#000000', glow='#7fe6ff', cloth='helmet', band='#2c3c66', vest='#141c30', stripe='#7fe6ff'),
+        'soul_reaper': dict(skin='#2e403c', dark='#18241f', shirt='#0e1a1a', shirt2='#162828', pants='#0e1a1a', boots='#060a0a',
+                            eye='#000000', glow='#4ae0d0', cloth='hood', band='#142222'),
+        'void_stalker': dict(skin='#3c2e4c', dark='#21182c', shirt='#140a1e', shirt2='#24143a', pants='#140a1e', boots='#08040c',
+                             eye='#000000', glow='#c070ff', cloth='mask', band='#24143a'),
+        'demolisher': dict(skin='#5a6a4a', dark='#3a4630', shirt='#3a2a10', shirt2='#5a4218', pants='#3a2a10', boots='#141008',
+                           eye='#000000', glow='#ff6a1a', cloth='visor', band='#e0a020', vest='#2a2a2a'),
+        'overlord': dict(skin='#2c322a', dark='#161a14', shirt='#0a0a0c', shirt2='#1a1a20', pants='#0a0a0c', boots='#040406',
+                         eye='#000000', glow='#ff2020', cloth='cap', band='#b01818', sash='#b01818'),
     }[kind]
     C = {k: rgb(v) for k, v in S.items() if isinstance(v, str) and v.startswith('#')}
 
@@ -1282,7 +1292,7 @@ def enemy_skin(kind):
         for _ in range(7):                                       # torn shirt shows rotten skin
             px[bx + rng.randrange(8), by_ + rng.randrange(9)] = jit(C['skin'], 10)
         rect(bx + 3, by_ + 1, 2, 7, C['shirt2'], 4)              # button placket
-    if kind in ('soldier_zombie', 'juggernaut', 'warlord'):
+    if kind in ('soldier_zombie', 'juggernaut', 'warlord', 'shock_trooper', 'demolisher', 'overlord'):
         vest = C['vest'] if 'vest' in C else C['shirt2']
         rect(bx, by_ + 1, 8, 8, vest, 5)
         for x0 in (bx + 1, bx + 5):                              # mag pouches
@@ -1290,11 +1300,25 @@ def enemy_skin(kind):
         rect(32, by_ + 1, 8, 8, vest, 5)                         # back panel
         for xx in (bx + 1, bx + 6):                              # shoulder straps
             rect(xx, by_, 1, 1, vest, 0)
-    if kind == 'juggernaut':
+    if kind == 'shock_trooper':
+        for yy in range(by_ + 1, by_ + 9):                     # glowing conduit down the vest
+            px[bx + 3, yy] = C['stripe']; px[bx + 4, yy] = C['stripe']
+    if kind == 'demolisher':
+        for x in range(8):                                      # hazard stripes and a grenade belt
+            px[bx + x, by_ + 8] = rgb('#e0a020') if (x // 2) % 2 else rgb('#141008')
+        for x in (bx + 1, bx + 3, bx + 5):
+            px[x, by_ + 6] = rgb('#4b5e32'); px[x, by_ + 7] = rgb('#2f3d1f')
+    if kind == 'soul_reaper':
+        for _ in range(10):                                     # tattered robe with soul light showing through
+            px[bx + rng.randrange(8), by_ + rng.randrange(12)] = jit(C['glow'], 30)
+    if kind == 'void_stalker':
+        for _ in range(8):
+            px[bx + rng.randrange(8), by_ + rng.randrange(12)] = jit(C['glow'], 25)
+    if kind in ('juggernaut', 'demolisher'):
         for yy in range(by_ + 1, by_ + 9, 2):                    # plate rivets
             px[bx + 1, yy] = (150, 156, 166, 255); px[bx + 6, yy] = (150, 156, 166, 255)
         rect(bx, by_ + 9, 8, 1, C['band'], 0)                    # red stripe
-    if kind == 'warlord':
+    if kind in ('warlord', 'overlord'):
         rect(bx, by_, 8, 12, C['shirt'], 4)
         for i in range(8):                                       # red sash, shoulder to hip
             px[bx + i, by_ + 1 + i] = C['sash']; px[bx + i, by_ + 2 + i] = C['sash']
@@ -1332,10 +1356,10 @@ def enemy_skin(kind):
         else:
             rect(x, y, w, h - 3, C['shirt'], 6)
         rect(x, y + h - 3, w, 3, C['skin'], 10)
-        if kind == 'juggernaut':
+        if kind in ('juggernaut', 'demolisher', 'overlord'):
             rect(x, y, w, 4, C['shirt2'], 4)              # pauldron
             px[x + 1, y + 1] = (150, 156, 166, 255)
-        if kind == 'warlord' and face in ('front', 'right', 'left', 'back'):
+        if kind in ('warlord', 'overlord') and face in ('front', 'right', 'left', 'back'):
             rect(x, y, w, 1, C['band'], 0)                # epaulette fringe
         if kind == 'blaze_trooper':
             for _ in range(3):
@@ -1358,7 +1382,7 @@ def enemy_skin(kind):
             rect(x, y + h - 4, w, 4, C['boots'], 4)
         if kind == 'gunner_zombie' and face == 'front':
             px[x + 1, y + 3] = jit(C['skin'], 8); px[x + 2, y + 4] = jit(C['skin'], 8)   # torn knee
-        if kind == 'juggernaut' and face == 'front':
+        if kind in ('juggernaut', 'demolisher') and face == 'front':
             rect(x, y + 2, w, 3, C['shirt2'], 3)          # knee plate
     part('leg', leg)
     part('leg_l', leg)
@@ -1441,3 +1465,141 @@ def war_horn():
     cv = Canvas()
     cv.ascii(WAR_HORN_ROWS)
     return cv
+
+
+# ------------------------------------------------------------------------------------------------ v6: wrench, manual, multiblock blocks
+def _img16():
+    return Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+
+
+def _put(img, pts, col):
+    for x, y in pts:
+        if 0 <= x < 16 and 0 <= y < 16:
+            img.putpixel((x, y), hexc(col))
+
+
+def gunsmith_wrench():
+    """Open-end wrench on the diagonal: steel head top-right with its jaw, red rubber grip bottom-left."""
+    import math as _m
+    img = _img16()
+    fill = {}
+    ax, ay, bx, by = 2.5, 13.5, 10.5, 5.5
+    for y in range(16):
+        for x in range(16):
+            px_, py_ = x + 0.5, y + 0.5
+            vx, vy = bx - ax, by - ay
+            t = max(0.0, min(1.0, ((px_ - ax) * vx + (py_ - ay) * vy) / (vx * vx + vy * vy)))
+            d = _m.hypot(px_ - (ax + t * vx), py_ - (ay + t * vy))
+            if d <= 1.15:
+                fill[(x, y)] = ('grip' if t < 0.5 else 'steel', (px_ - ax - t * vx) - (py_ - ay - t * vy))
+            hd = _m.hypot(px_ - 12.0, py_ - 4.0)
+            jaw = (px_ - 12.0) + (4.0 - py_) > 0.8 and abs((px_ - 12.0) - (4.0 - py_)) < 1.6
+            if hd <= 3.2 and not jaw:
+                fill[(x, y)] = ('steel', (px_ - 12.0) - (py_ - 4.0))
+    cols = {'grip': ['#5a0e0a', '#8a1a14', '#c23a2a'], 'steel': ['#3c424a', '#7a838e', '#c8d0da']}
+    for (x, y), (kind, side) in fill.items():
+        c = cols[kind]
+        img.putpixel((x, y), hexc(c[2] if side < -0.6 else c[0] if side > 0.6 else c[1]))
+    for y in range(16):
+        for x in range(16):
+            if (x, y) in fill:
+                continue
+            if any((x + dx, y + dy) in fill for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                img.putpixel((x, y), hexc('#121417'))
+    for x, y in ((6, 9), (7, 8)):          # grip ridges
+        if (x, y) in fill:
+            img.putpixel((x, y), hexc('#3a0806'))
+    return img
+
+
+def tycoon_manual():
+    """Field manual: olive cover, gold crosshair emblem, page edges."""
+    img = _img16()
+    for y in range(2, 15):
+        for x in range(2, 14):
+            _put(img, [(x, y)], '#3e4729' if (x + y) % 5 else '#2a311c')
+    for x in range(2, 14):
+        _put(img, [(x, 1), (x, 15)], '#14160c')
+    for y in range(1, 16):
+        _put(img, [(1, y), (14, y)], '#14160c')
+    for y in range(2, 15):
+        _put(img, [(13, y)], '#e8dcc0' if y % 2 else '#cfc2a4')     # page edges
+        _put(img, [(2, y)], '#56613a')                                # spine highlight
+    for x in range(3, 13):
+        _put(img, [(x, 2)], '#727f4d')
+    # crosshair emblem
+    gold = '#e0b040'
+    _put(img, [(6, 6), (7, 6), (8, 6), (5, 7), (9, 7), (5, 8), (9, 8), (5, 9), (9, 9), (6, 10), (7, 10), (8, 10)], gold)
+    _put(img, [(7, 4), (7, 5), (7, 11), (7, 12), (3, 8), (4, 8), (10, 8), (11, 8)], gold)
+    _put(img, [(7, 8)], '#ff4a3a')
+    # title strip
+    for x in range(4, 11):
+        _put(img, [(x, 13)], '#a8801f')
+    return img
+
+
+def _plate(img, base, rng, rivets=True):
+    o, d, m, l, hi = [hexc(c) for c in base]
+    for y in range(16):
+        for x in range(16):
+            r = rng.random()
+            img.putpixel((x, y), d if r < 0.08 else l if r > 0.94 else m)
+    for i in range(16):
+        img.putpixel((i, 0), l); img.putpixel((0, i), l)
+        img.putpixel((i, 15), o); img.putpixel((15, i), o)
+    if rivets:
+        for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+            img.putpixel((x, y), hi)
+            img.putpixel((x, y + 1), o)
+
+
+def gunmetal_casing():
+    import random as _r
+    img = _img16()
+    _plate(img, ['#121417', '#22262b', '#33383f', '#4a5059', '#6b737d'], _r.Random(11))
+    for x in range(3, 13):                     # cross brace
+        img.putpixel((x, x), hexc('#1c1f23')); img.putpixel((x, 15 - x), hexc('#1c1f23'))
+        img.putpixel((x, x - 1 if x > 3 else x), hexc('#4a5059'))
+    return img
+
+
+def arms_machinery():
+    import random as _r
+    img = _img16()
+    _plate(img, ['#161a0e', '#2a311c', '#3e4729', '#56613a', '#727f4d'], _r.Random(12))
+    # window onto a gear
+    for y in range(4, 12):
+        for x in range(4, 12):
+            img.putpixel((x, y), hexc('#0c0e10'))
+    gear = hexc('#a8801f')
+    for x, y in [(7, 5), (8, 5), (6, 6), (9, 6), (5, 7), (10, 7), (5, 8), (10, 8), (6, 9), (9, 9), (7, 10), (8, 10),
+                 (7, 4), (8, 4), (4, 7), (4, 8), (11, 7), (11, 8), (7, 11), (8, 11)]:
+        if 4 <= x < 12 and 4 <= y < 12:
+            img.putpixel((x, y), gear)
+    img.putpixel((7, 7), hexc('#f2d67a')); img.putpixel((8, 8), hexc('#6e4e12'))
+    for x in range(3, 13):                     # hazard stripe at the bottom
+        img.putpixel((x, 13), hexc('#e0b030') if (x // 2) % 2 else hexc('#14160c'))
+    return img
+
+
+def power_coil(top=False):
+    import random as _r
+    img = _img16()
+    if top:
+        _plate(img, ['#08090b', '#121417', '#1c1f23', '#282c31', '#3a3f45'], _r.Random(13), rivets=False)
+        for y in range(5, 11):
+            for x in range(5, 11):
+                img.putpixel((x, y), hexc('#a82a18'))
+        for x, y in [(8, 5), (7, 6), (7, 7), (8, 7), (9, 7), (8, 8), (7, 9), (7, 10)]:
+            img.putpixel((x, y), hexc('#ffe14a'))
+        return img
+    for y in range(16):
+        for x in range(16):
+            band = y % 3
+            img.putpixel((x, y), hexc('#d47a45') if band == 0 else hexc('#a8552a') if band == 1 else hexc('#6e3417'))
+    for x in range(16):
+        for y in (0, 1, 14, 15):
+            img.putpixel((x, y), hexc('#22262b') if y in (1, 14) else hexc('#121417'))
+    for y in range(2, 14):
+        img.putpixel((0, y), hexc('#22262b')); img.putpixel((15, y), hexc('#22262b'))
+    return img

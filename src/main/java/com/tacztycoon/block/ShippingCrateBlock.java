@@ -46,6 +46,9 @@ public class ShippingCrateBlock extends BaseEntityBlock {
     @SuppressWarnings("deprecation")
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (player.getItemInHand(hand).getItem() instanceof com.tacztycoon.item.GunsmithWrenchItem) {
+            return InteractionResult.PASS; // the wrench turns, picks up or reports instead
+        }
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }

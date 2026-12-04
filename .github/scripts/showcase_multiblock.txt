@@ -1,0 +1,49 @@
+forceload add 140 184 180 216
+fill 140 -60 195 175 -55 205 minecraft:air
+kill @e[type=item]
+fill 146 -60 199 148 -58 201 tacztycoon:gunmetal_casing
+setblock 147 -60 200 tacztycoon:power_coil
+setblock 147 -58 200 tacztycoon:power_coil
+setblock 146 -59 200 tacztycoon:arms_machinery
+setblock 148 -59 200 tacztycoon:arms_machinery
+setblock 147 -59 199 tacztycoon:arms_machinery
+setblock 147 -59 201 tacztycoon:arms_machinery
+setblock 147 -59 200 tacztycoon:arms_foundry[facing=north]
+fill 151 -60 199 153 -58 201 tacztycoon:gunmetal_casing
+setblock 152 -60 200 tacztycoon:power_coil
+setblock 152 -58 200 tacztycoon:power_coil
+setblock 151 -59 200 tacztycoon:arms_machinery
+setblock 153 -59 200 tacztycoon:arms_machinery
+setblock 152 -59 199 tacztycoon:arms_machinery
+setblock 152 -59 201 tacztycoon:arms_machinery
+setblock 152 -59 200 tacztycoon:arms_foundry[facing=north]
+tycoon admin form 152 -59 199 north
+fill 156 -60 199 158 -58 201 tacztycoon:gunmetal_casing
+setblock 157 -60 200 tacztycoon:power_coil
+setblock 157 -58 200 tacztycoon:power_coil
+setblock 156 -59 200 tacztycoon:arms_machinery
+setblock 158 -59 200 tacztycoon:arms_machinery
+setblock 157 -59 199 tacztycoon:arms_machinery
+setblock 157 -59 201 tacztycoon:arms_machinery
+setblock 157 -59 200 tacztycoon:rifling_lathe[facing=north]
+tycoon admin form 157 -59 199 north
+fill 161 -60 199 163 -58 201 tacztycoon:gunmetal_casing
+setblock 162 -60 200 tacztycoon:power_coil
+setblock 162 -58 200 tacztycoon:power_coil
+setblock 161 -59 200 tacztycoon:arms_machinery
+setblock 163 -59 200 tacztycoon:arms_machinery
+setblock 162 -59 199 tacztycoon:arms_machinery
+setblock 162 -59 201 tacztycoon:arms_machinery
+setblock 162 -59 200 tacztycoon:cartridge_loader[facing=north]
+tycoon admin form 162 -59 199 north
+fill 166 -60 199 168 -58 201 tacztycoon:gunmetal_casing
+setblock 167 -60 200 tacztycoon:power_coil
+setblock 167 -58 200 tacztycoon:power_coil
+setblock 166 -59 200 tacztycoon:arms_machinery
+setblock 168 -59 200 tacztycoon:arms_machinery
+setblock 167 -59 199 tacztycoon:arms_machinery
+setblock 167 -59 201 tacztycoon:arms_machinery
+setblock 167 -59 200 tacztycoon:arms_fabricator[facing=north]
+tycoon admin form 167 -59 199 north
+data merge block 152 -59 200 {Energy:1500000,Items:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b},{Slot:1,id:"minecraft:coal",Count:64b}]}}
+data merge block 162 -59 200 {Energy:1500000}

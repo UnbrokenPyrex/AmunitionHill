@@ -39,6 +39,7 @@ import java.util.UUID;
  * /tycoon admin give|take|set|setlifetime &lt;player&gt; &lt;amount&gt; | reset &lt;player&gt;   (op level 2)
  * /tycoon admin open &lt;player&gt; &lt;pos&gt;          use a block for a player (opens its screen; for testing)
  * /tycoon admin interact &lt;player&gt; &lt;entity&gt;   talk to an NPC for a player (opens its screen; for testing)
+ * /tycoon admin form &lt;pos&gt; &lt;face&gt;            form a multiblock as the wrench would (testing)
  * /tycoon admin fill &lt;player&gt; &lt;recipe&gt; [max]  fill the player's open machine with a recipe, like JEI's "+" (testing)
  * /tycoon wave start [player] [waves]           call a horde of armed undead on a player (op)
  * /tycoon wave stop | status                    end every horde / list them (op)
@@ -115,6 +116,11 @@ public final class TycoonCommand {
                                         .then(Commands.argument("target", EntityArgument.entity())
                                                 .executes(ctx -> interact(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                                         EntityArgument.getEntity(ctx, "target"))))))
+                        .then(Commands.literal("form")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .then(Commands.argument("face", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                .executes(ctx -> form(ctx.getSource(), BlockPosArgument.getLoadedBlockPos(ctx, "pos"),
+                                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "face"))))))
                         .then(Commands.literal("fill")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("recipe", net.minecraft.commands.arguments.ResourceLocationArgument.id())
@@ -123,6 +129,16 @@ public final class TycoonCommand {
                                                 .then(Commands.literal("max")
                                                         .executes(ctx -> fill(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                                                 net.minecraft.commands.arguments.ResourceLocationArgument.getId(ctx, "recipe"), true))))))));
+    }
+
+    /** What the Gunsmith Wrench does to the middle Arms Machinery block of a frame (for testing). */
+    private static int form(CommandSourceStack source, net.minecraft.core.BlockPos pos, String face) {
+        net.minecraft.core.Direction dir = net.minecraft.core.Direction.byName(face);
+        Component problem = dir == null ? Component.literal("bad face " + face)
+                : com.tacztycoon.multiblock.MultiblockStructure.tryForm(source.getLevel(), pos, dir);
+        String text = "Multiblock form at " + pos.toShortString() + ": " + (problem == null ? "formed" : problem.getString());
+        source.sendSuccess(() -> Component.literal(text), true);
+        return problem == null ? 1 : 0;
     }
 
     /** What JEI's "+" button does, from the server side: fill the player's open machine with a recipe (for testing). */
