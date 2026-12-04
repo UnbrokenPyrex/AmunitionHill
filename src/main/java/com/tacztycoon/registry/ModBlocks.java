@@ -7,6 +7,9 @@ import com.tacztycoon.block.ChlorophyteOreBlock;
 import com.tacztycoon.block.ShippingCrateBlock;
 import com.tacztycoon.machine.MachineBlock;
 import com.tacztycoon.machine.MachineType;
+import com.tacztycoon.multiblock.MultiblockCoreBlock;
+import com.tacztycoon.multiblock.MultiblockPartBlock;
+import com.tacztycoon.multiblock.MultiblockType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -53,6 +56,31 @@ public final class ModBlocks {
                     .mapColor(MapColor.EMERALD).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL)));
     public static final RegistryObject<LiquidBlock> MOLTEN_CHLOROPHYTE = BLOCKS.register("molten_chlorophyte",
             () -> new LiquidBlock(ModFluids.MOLTEN_CHLOROPHYTE, BlockBehaviour.Properties.copy(Blocks.LAVA).noLootTable()));
+
+    // multiblock building blocks and the formed pieces
+    public static final RegistryObject<Block> GUNMETAL_CASING = BLOCKS.register("gunmetal_casing",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops()
+                    .strength(5.0F, 9.0F).sound(SoundType.METAL)));
+    public static final RegistryObject<Block> ARMS_MACHINERY = BLOCKS.register("arms_machinery",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).requiresCorrectToolForDrops()
+                    .strength(5.0F, 9.0F).sound(SoundType.METAL)));
+    public static final RegistryObject<Block> POWER_COIL = BLOCKS.register("power_coil",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).requiresCorrectToolForDrops()
+                    .strength(5.0F, 9.0F).sound(SoundType.METAL).lightLevel(s -> 4)));
+    public static final RegistryObject<Block> INDUSTRIAL_FOUNDRY = core("industrial_foundry", MultiblockType.INDUSTRIAL_FOUNDRY);
+    public static final RegistryObject<Block> PRECISION_LATHE = core("precision_lathe", MultiblockType.PRECISION_LATHE);
+    public static final RegistryObject<Block> AMMUNITION_PLANT = core("ammunition_plant", MultiblockType.AMMUNITION_PLANT);
+    public static final RegistryObject<Block> ASSEMBLY_LINE = core("assembly_line", MultiblockType.ASSEMBLY_LINE);
+    public static final RegistryObject<Block> MULTIBLOCK_PART = BLOCKS.register("multiblock_part",
+            () -> new MultiblockPartBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 12.0F)
+                    .sound(SoundType.METAL).noOcclusion().noLootTable().isViewBlocking((s, l, p) -> false)));
+
+    private static RegistryObject<Block> core(String name, MultiblockType type) {
+        return BLOCKS.register(name, () -> new MultiblockCoreBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL).strength(5.0F, 12.0F).sound(SoundType.METAL).noOcclusion().noLootTable()
+                .isViewBlocking((s, l, p) -> false)
+                .lightLevel(state -> state.getValue(MachineBlock.LIT) ? 10 : 0), type));
+    }
 
     private static RegistryObject<Block> machine(String name, MachineType type) {
         return BLOCKS.register(name, () -> new MachineBlock(BlockBehaviour.Properties.of()

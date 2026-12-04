@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "tacztycoon:chlorophyte_block"
+    "tacztycoon:chlorophyte_block",
+    "tacztycoon:gunmetal_casing",
+    "tacztycoon:arms_machinery",
+    "tacztycoon:power_coil"
   ]
 }

@@ -61,6 +61,11 @@ public class TycoonEnemy extends Zombie {
     private UUID wave;
     private int shots;
     private int summonCooldown = 200;
+    private int grenadeCooldown = 100;
+    private int abilityCooldown = 120;
+    private int shieldCooldown;
+    private int unseen;
+    private int fadeCooldown;
     @Nullable
     private final ServerBossEvent bossBar;
 
@@ -70,7 +75,8 @@ public class TycoonEnemy extends Zombie {
         this.xpReward = kind.isBoss() ? 80 : 8 + (int) (kind.bounty / 6);
         this.bossBar = kind.isBoss()
                 ? (ServerBossEvent) new ServerBossEvent(Component.translatable("entity.tacztycoon." + kind.id),
-                BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10).setDarkenScreen(true)
+                kind == EnemyKind.OVERLORD ? BossEvent.BossBarColor.PURPLE : BossEvent.BossBarColor.RED,
+                BossEvent.BossBarOverlay.NOTCHED_10).setDarkenScreen(true)
                 : null;
         this.setCanPickUpLoot(false);
     }
@@ -79,7 +85,8 @@ public class TycoonEnemy extends Zombie {
         return Zombie.createAttributes()
                 .add(Attributes.MAX_HEALTH, kind.health)
                 .add(Attributes.ARMOR, kind.armor)
-                .add(Attributes.ARMOR_TOUGHNESS, kind.isBoss() ? 6.0D : kind == EnemyKind.JUGGERNAUT ? 4.0D : 0.0D)
+                .add(Attributes.ARMOR_TOUGHNESS, kind == EnemyKind.OVERLORD ? 8.0D : kind.isBoss() || kind == EnemyKind.DEMOLISHER ? 6.0D
+                        : kind == EnemyKind.JUGGERNAUT ? 4.0D : 0.0D)
                 .add(Attributes.MOVEMENT_SPEED, kind.speed)
                 .add(Attributes.ATTACK_DAMAGE, kind.meleeDamage)
                 .add(Attributes.FOLLOW_RANGE, Math.max(40.0D, kind.maxRange + 16.0D))
@@ -186,7 +193,7 @@ public class TycoonEnemy extends Zombie {
         ResourceLocation gun = EnemyGuns.usable() ? EnemyGuns.pick(kind.guns, random) : null;
         ItemStack stack = gun == null ? ItemStack.EMPTY : EnemyGuns.gunStack(gun);
         if (stack.isEmpty()) {
-            stack = new ItemStack(kind == EnemyKind.JUGGERNAUT || kind.isBoss() ? Items.IRON_AXE : Items.IRON_SWORD);
+            stack = new ItemStack(kind == EnemyKind.JUGGERNAUT || kind == EnemyKind.DEMOLISHER || kind.isBoss() ? Items.IRON_AXE : Items.IRON_SWORD);
         }
         setItemSlot(EquipmentSlot.MAINHAND, stack);
         float gunDrop = (float) (double) TycoonConfig.COMMON.enemyGunDropChance.get();
@@ -200,14 +207,15 @@ public class TycoonEnemy extends Zombie {
                     gear(EquipmentSlot.CHEST, "minecraft:leather_chestplate", Items.LEATHER_CHESTPLATE);
                 }
             }
-            case SOLDIER, FROST_RAIDER -> {
+            case SOLDIER, FROST_RAIDER, SHOCK_TROOPER -> {
                 gear(EquipmentSlot.HEAD, "tacztycoon:tactical_helmet", Items.IRON_HELMET);
                 gear(EquipmentSlot.CHEST, "tacztycoon:tactical_vest", Items.CHAINMAIL_CHESTPLATE);
             }
-            case JUGGERNAUT, WARLORD -> {
+            case SOUL_REAPER, VOID_STALKER -> gear(EquipmentSlot.HEAD, "tacztycoon:tactical_helmet", Items.LEATHER_HELMET);
+            case JUGGERNAUT, WARLORD, DEMOLISHER, OVERLORD -> {
                 gear(EquipmentSlot.HEAD, "tacztycoon:heavy_tactical_helmet", Items.NETHERITE_HELMET);
                 gear(EquipmentSlot.CHEST, "tacztycoon:heavy_tactical_vest", Items.NETHERITE_CHESTPLATE);
-                if (kind == EnemyKind.JUGGERNAUT) {
+                if (kind == EnemyKind.JUGGERNAUT || kind == EnemyKind.DEMOLISHER) {
                     gear(EquipmentSlot.LEGS, "tacztycoon:heavy_tactical_leggings", Items.CHAINMAIL_LEGGINGS);
                     gear(EquipmentSlot.FEET, "tacztycoon:heavy_tactical_boots", Items.CHAINMAIL_BOOTS);
                 }
@@ -292,6 +300,19 @@ public class TycoonEnemy extends Zombie {
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, getX(), getY() + getBbHeight() * 0.6D, getZ(),
                     1, 0.25D, 0.4D, 0.25D, 0.01D);
         }
+        if (level() instanceof ServerLevel sl && tickCount % 5 == 0) {
+            net.minecraft.core.particles.ParticleOptions p = switch (kind) {
+                case SHOCK_TROOPER -> net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK;
+                case SOUL_REAPER -> net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME;
+                case VOID_STALKER -> net.minecraft.core.particles.ParticleTypes.PORTAL;
+                case OVERLORD -> net.minecraft.core.particles.ParticleTypes.SMOKE;
+                default -> null;
+            };
+            if (p != null) {
+                sl.sendParticles(p, getX(), getY() + getBbHeight() * 0.6D, getZ(), kind == EnemyKind.VOID_STALKER ? 3 : 1,
+                        0.3D, 0.5D, 0.3D, 0.01D);
+            }
+        }
         if (kind == EnemyKind.FROST_RAIDER && tickCount % 6 == 0 && level() instanceof ServerLevel sl) {
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, getX(), getY() + getBbHeight() * 0.6D, getZ(),
                     1, 0.3D, 0.4D, 0.3D, 0.0D);
@@ -301,18 +322,124 @@ public class TycoonEnemy extends Zombie {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (!(level() instanceof ServerLevel sl)) {
+            return;
+        }
+        if (fadeCooldown > 0) {
+            fadeCooldown--;
+        }
+        LivingEntity target = getTarget();
         if (bossBar != null) {
             bossBar.setProgress(getHealth() / getMaxHealth());
-            // the Warlord calls up gunners now and then
-            LivingEntity target = getTarget();
-            if (target != null && --summonCooldown <= 0 && level() instanceof ServerLevel sl) {
-                summonCooldown = 300 + getRandom().nextInt(200);
-                callReinforcements(sl, getHealth() < getMaxHealth() * 0.5F ? 3 : 2);
+            // bosses call up reinforcements now and then (more when wounded)
+            if (target != null && --summonCooldown <= 0) {
+                boolean overlord = kind == EnemyKind.OVERLORD;
+                summonCooldown = (overlord ? 400 : 300) + getRandom().nextInt(200);
+                int n = getHealth() < getMaxHealth() * 0.5F ? 3 : 2;
+                callReinforcements(sl, n, overlord
+                        ? new EnemyKind[]{EnemyKind.SOLDIER, EnemyKind.JUGGERNAUT, EnemyKind.DEMOLISHER, EnemyKind.SHOCK_TROOPER}
+                        : new EnemyKind[]{EnemyKind.GUNNER, EnemyKind.SOLDIER});
+            }
+        }
+        if (target == null || !target.isAlive()) {
+            unseen = 0;
+            return;
+        }
+        boolean sees = getSensing().hasLineOfSight(target);
+        double dist = distanceTo(target);
+        // grenadiers lob grenades (the Overlord three at once)
+        if (kind.grenadier() && --grenadeCooldown <= 0 && sees && dist > 5.0D && dist < 22.0D) {
+            grenadeCooldown = (kind == EnemyKind.OVERLORD ? 200 : 110) + getRandom().nextInt(60);
+            for (int i = 0; i < (kind == EnemyKind.OVERLORD ? 3 : 1); i++) {
+                throwGrenade(sl, target, i);
+            }
+        }
+        // shock troopers discharge an arc into everyone near their target
+        if (kind == EnemyKind.SHOCK_TROOPER && --abilityCooldown <= 0 && sees && dist < 14.0D) {
+            abilityCooldown = 160 + getRandom().nextInt(80);
+            arc(sl, target);
+        }
+        // void stalkers blink to a new angle when they lose sight of you
+        unseen = sees ? 0 : unseen + 1;
+        if (kind == EnemyKind.VOID_STALKER && (unseen > 60 || (dist < 3.0D && getRandom().nextInt(40) == 0))) {
+            unseen = 0;
+            blinkNear(target);
+        }
+        // the Overlord raises a shield when badly hurt
+        if (kind == EnemyKind.OVERLORD && --shieldCooldown <= 0 && getHealth() < getMaxHealth() * 0.5F) {
+            shieldCooldown = 500;
+            addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1));
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANTED_HIT, getX(), getY() + 1.5, getZ(), 60, 1.0, 1.2, 1.0, 0.2);
+            sl.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 2.0F, 0.6F);
+        }
+    }
+
+    private void throwGrenade(ServerLevel level, LivingEntity target, int i) {
+        String[] kinds = {"frag_grenade", "shock_grenade", "cryo_grenade", "incendiary_grenade"};
+        String which = kind == EnemyKind.OVERLORD ? kinds[(i + getRandom().nextInt(4)) % 4] : kinds[getRandom().nextInt(3)];
+        net.minecraft.world.item.Item item = ModItems.byName(which);
+        com.tacztycoon.entity.GrenadeEntity g = new com.tacztycoon.entity.GrenadeEntity(level, this);
+        g.setItem(new ItemStack(item));
+        double dx = target.getX() - getX() + (i == 0 ? 0 : getRandom().triangle(0, 3.0));
+        double dz = target.getZ() - getZ() + (i == 0 ? 0 : getRandom().triangle(0, 3.0));
+        double flat = Math.sqrt(dx * dx + dz * dz);
+        double dy = target.getY() - g.getY() + flat * 0.25D;
+        g.shoot(dx, dy, dz, (float) Math.min(1.4D, 0.55D + flat * 0.045D), 4.0F);
+        level.addFreshEntity(g);
+        swing(net.minecraft.world.InteractionHand.OFF_HAND);
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.WITCH_THROW, SoundSource.HOSTILE, 1.0F, 0.6F);
+    }
+
+    private void arc(ServerLevel level, LivingEntity target) {
+        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.2F, 1.6F);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(3.0D),
+                x -> x.isAlive() && !(x instanceof TycoonEnemy))) {
+            e.hurt(damageSources().indirectMagic(this, this), 3.0F);
+            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 2), this);
+            // a crackling line from the trooper to each victim
+            net.minecraft.world.phys.Vec3 a = getEyePosition();
+            net.minecraft.world.phys.Vec3 b = e.position().add(0, e.getBbHeight() * 0.5D, 0);
+            for (int k = 0; k <= 12; k++) {
+                net.minecraft.world.phys.Vec3 p = a.lerp(b, k / 12.0D);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0);
             }
         }
     }
 
-    private void callReinforcements(ServerLevel level, int count) {
+    private void blinkNear(LivingEntity target) {
+        for (int i = 0; i < 16; i++) {
+            double a = getRandom().nextDouble() * Math.PI * 2;
+            double r = 4.0D + getRandom().nextDouble() * 6.0D;
+            double x = target.getX() + Math.cos(a) * r;
+            double z = target.getZ() + Math.sin(a) * r;
+            double y = target.getY() + getRandom().nextInt(5) - 2;
+            double ox = getX();
+            double oy = getY();
+            double oz = getZ();
+            if (randomTeleport(x, y, z, true)) {
+                level().playSound(null, ox, oy, oz, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 1.0F);
+                playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        if (hurt && !level().isClientSide && isAlive()) {
+            if (kind == EnemyKind.VOID_STALKER && getRandom().nextFloat() < 0.5F && getTarget() != null) {
+                blinkNear(getTarget());
+            } else if (kind == EnemyKind.SOUL_REAPER && fadeCooldown <= 0) {
+                fadeCooldown = 300;
+                addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 50, 0, false, false));
+                playSound(SoundEvents.SOUL_ESCAPE, 1.5F, 0.8F);
+            }
+        }
+        return hurt;
+    }
+
+    private void callReinforcements(ServerLevel level, int count, EnemyKind[] kinds) {
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.HOSTILE, 1.5F, 0.7F);
         for (int i = 0; i < count; i++) {
             double a = getRandom().nextDouble() * Math.PI * 2;
@@ -322,8 +449,7 @@ public class TycoonEnemy extends Zombie {
             if (Math.abs(y - getY()) > 6) {
                 y = (int) Math.floor(getY());
             }
-            EntityType<? extends TycoonEnemy> type = com.tacztycoon.registry.ModEntities.enemy(
-                    getRandom().nextBoolean() ? EnemyKind.GUNNER : EnemyKind.SOLDIER);
+            EntityType<? extends TycoonEnemy> type = com.tacztycoon.registry.ModEntities.enemy(kinds[getRandom().nextInt(kinds.length)]);
             TycoonEnemy minion = type.create(level);
             if (minion == null) {
                 continue;
@@ -371,14 +497,23 @@ public class TycoonEnemy extends Zombie {
     public boolean doHurtTarget(Entity target) {
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity living) {
-            onHit(living);
+            onHit(living, (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
         }
         return hit;
     }
 
     /** Elemental troopers' hits burn or chill (bullets go through EnemyEvents). */
-    public void onHit(LivingEntity target) {
-        if (kind == EnemyKind.BLAZE_TROOPER) {
+    public void onHit(LivingEntity target, float damage) {
+        if (kind == EnemyKind.SHOCK_TROOPER) {
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), this);
+            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), this);
+        } else if (kind == EnemyKind.SOUL_REAPER) {
+            target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 1), this);
+            heal(damage * 0.5F);
+        } else if (kind == EnemyKind.VOID_STALKER) {
+            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), this);
+            target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0), this);
+        } else if (kind == EnemyKind.BLAZE_TROOPER) {
             target.setSecondsOnFire(3);
         } else if (kind == EnemyKind.FROST_RAIDER) {
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), this);

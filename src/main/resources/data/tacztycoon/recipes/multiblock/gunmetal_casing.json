@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "S S",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "tacztycoon:gun_steel_ingot"
+    },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:gunmetal_casing",
+    "count": 4
+  }
+}

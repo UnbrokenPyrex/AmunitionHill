@@ -36,6 +36,19 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("gunsmith_bench",
                     () -> BlockEntityType.Builder.of(GunsmithBenchBlockEntity::new, ModBlocks.GUNSMITH_BENCH.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<com.tacztycoon.multiblock.MultiblockCoreBlockEntity>> MULTIBLOCK_CORE =
+            BLOCK_ENTITIES.register("multiblock_core",
+                    () -> BlockEntityType.Builder.of(com.tacztycoon.multiblock.MultiblockCoreBlockEntity::new,
+                            ModBlocks.INDUSTRIAL_FOUNDRY.get(), ModBlocks.PRECISION_LATHE.get(),
+                            ModBlocks.AMMUNITION_PLANT.get(), ModBlocks.ASSEMBLY_LINE.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<com.tacztycoon.multiblock.MultiblockPartBlockEntity>> MULTIBLOCK_PART =
+            BLOCK_ENTITIES.register("multiblock_part",
+                    () -> BlockEntityType.Builder.of(com.tacztycoon.multiblock.MultiblockPartBlockEntity::new,
+                            ModBlocks.MULTIBLOCK_PART.get()).build(null));
+
     private ModBlockEntities() {
     }
 }

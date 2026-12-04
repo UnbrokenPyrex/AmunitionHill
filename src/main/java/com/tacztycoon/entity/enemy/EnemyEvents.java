@@ -36,7 +36,7 @@ public final class EnemyEvents {
         DamageSource src = event.getSource();
         if (src.getEntity() instanceof TycoonEnemy mob && src.getDirectEntity() != null && src.getDirectEntity() != mob) {
             event.setAmount((float) (event.getAmount() * TycoonConfig.COMMON.enemyGunDamage.get()));
-            mob.onHit(event.getEntity());
+            mob.onHit(event.getEntity(), event.getAmount());
         }
     }
 

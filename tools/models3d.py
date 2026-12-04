@@ -343,6 +343,43 @@ def paint_blueprint_roll(img, x0, y0, w, h, rng):
         _px(img, x0 + x, y0 + h // 2, hexc('#e8f1ff'))
 
 
+def paint_port(img, x0, y0, w, h, rng, kind):
+    """Item port (blue, in/out chevrons) or power port (red, lightning bolt) plates on the multiblocks."""
+    base = shades('#0e2a4a', '#174676', '#2265a8', '#3a86cf', '#8cc4f2') if kind == 'item' else \
+        shades('#3a0e08', '#6e1a10', '#a82a18', '#d8482a', '#ffb070')
+    o, d, m, l, hi = base
+    for y in range(h):
+        for x in range(w):
+            _px(img, x0 + x, y0 + y, d if rng.random() < 0.08 else m)
+    for x in range(w):
+        _px(img, x0 + x, y0, (0, 0, 0, 255)); _px(img, x0 + x, y0 + h - 1, (0, 0, 0, 255))
+        _px(img, x0 + x, y0 + 1, l); _px(img, x0 + x, y0 + h - 2, o)
+    for y in range(h):
+        _px(img, x0, y0 + y, (0, 0, 0, 255)); _px(img, x0 + w - 1, y0 + y, (0, 0, 0, 255))
+        _px(img, x0 + 1, y0 + y, l); _px(img, x0 + w - 2, y0 + y, o)
+    cx, cy = x0 + w // 2, y0 + h // 2
+    sym = hexc('#f2f6fa') if kind == 'item' else hexc('#ffe14a')
+    if kind == 'item':
+        # two chevrons: in (left, pointing in) and out (right, pointing out)
+        for i in range(-3, 4):
+            _px(img, cx - 4 + abs(i), cy + i, sym)
+            _px(img, cx + 2 + 3 - abs(i), cy + i, sym)
+    else:
+        for i, (dx, dy) in enumerate([(2, -5), (1, -4), (1, -3), (0, -2), (-1, -1), (0, -1), (1, -1), (2, -1), (1, 0),
+                                      (0, 1), (0, 2), (-1, 3), (-2, 4), (-1, 2)]):
+            _px(img, cx + dx, cy + dy, sym)
+    for rx, ry in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3)):
+        if w > 6 and h > 6:
+            _px(img, x0 + rx, y0 + ry, hi)
+
+
+def paint_grate(img, x0, y0, w, h, rng):
+    pal = PAL['dark']
+    for y in range(h):
+        for x in range(w):
+            _px(img, x0 + x, y0 + y, pal[3] if (x % 3 == 0 or y % 3 == 0) else pal[0])
+
+
 def paint(img, mat, rect, face, rng, lit, frame):
     x0, y0, w, h = rect
     side = face not in ('up', 'down')
@@ -388,6 +425,10 @@ def paint(img, mat, rect, face, rng, lit, frame):
         paint_blueprint(img, x0, y0, w, h, rng)
     elif mat == 'blueprint_roll':
         paint_blueprint_roll(img, x0, y0, w, h, rng)
+    elif mat in ('port_item', 'port_energy'):
+        paint_port(img, x0, y0, w, h, rng, mat[5:])
+    elif mat == 'grate':
+        paint_grate(img, x0, y0, w, h, rng)
     else:
         raise ValueError(mat)
 
@@ -410,7 +451,7 @@ def pack(boxes):
             if w <= 0 or h <= 0:
                 continue
             faces.append((bi, d, max(1, math.ceil(w - 1e-6)), max(1, math.ceil(h - 1e-6))))
-    for size in (64, 128, 256):
+    for size in (64, 128, 256, 512):
         rects = {}
         x = y = row_h = 0
         ok = True
@@ -425,7 +466,7 @@ def pack(boxes):
             row_h = max(row_h, h)
         if ok:
             return size, rects
-    raise ValueError('model too big for a 256 atlas')
+    raise ValueError('model too big for a 512 atlas')
 
 
 def build(name, boxes, animated_glow=True):
@@ -624,6 +665,95 @@ DRAFTING = legs(1, 15, 2, 14, 8, 'wood') + [
     # T-square and pencil
     B((2, 10.6, 3), (3, 11, 12), 'brass', rot=(22.5, 'x', (8, 9.5, 8))),
     B((9, 10.6, 5), (13, 10.9, 5.5), 'red', rot=(22.5, 'x', (8, 9.5, 8))),
+]
+
+
+# ------------------------------------------------------------------------------------------------- multiblocks
+# 3x3x3 machines drawn by the core block in the middle: model space runs -16..32 on every axis (the vanilla limit).
+# Ports sit where the formed structure has them: item ports in the middle of each side (the Arms Machinery spots),
+# power ports on the top and bottom centre (the Power Coils).
+def multiblock_frame(wall='olive', trim='gunmetal'):
+    side_faces = {d: 'hazard_band' for d in ('north', 'south', 'east', 'west')}
+    boxes = [
+        # base: plinth with a hazard band, underside with the bottom power port
+        B((-15.5, -15, -15.5), (31.5, -12, 31.5), trim, faces=side_faces),
+        B((-15.5, -16, -15.5), (31.5, -15, 0), 'dark'), B((-15.5, -16, 16), (31.5, -15, 31.5), 'dark'),
+        B((-15.5, -16, 0), (0, -15, 16), 'dark'), B((16, -16, 0), (31.5, -15, 16), 'dark'),
+        B((0, -16, 0), (16, -15, 16), 'dark', faces={'down': 'port_energy'}),
+        # roof deck (machinery sits on it) with the top power port in the middle
+        B((-15.5, 24, -15.5), (31.5, 27, 31.5), trim),
+        B((-12, 27, -12), (28, 28, 0), 'grate'), B((-12, 27, 16), (28, 28, 28), 'grate'),
+        B((-12, 27, 0), (0, 28, 16), 'grate'), B((16, 27, 0), (28, 28, 16), 'grate'),
+        B((0, 27, 0), (16, 28, 16), 'dark', faces={'up': 'port_energy'}),
+    ]
+    # corner towers and railings
+    for x0 in (-16, 28):
+        for z0 in (-16, 28):
+            boxes.append(B((x0, -12, z0), (x0 + 4, 32, z0 + 4), trim, faces={'up': 'vent'}))
+    boxes += [B((-12, 30, -15), (28, 31, -14), 'chrome'), B((-12, 30, 30), (28, 31, 31), 'chrome'),
+              B((-15, 30, -12), (-14, 31, 28), 'chrome'), B((30, 30, -12), (31, 31, 28), 'chrome')]
+    # walls (inset) with an item port plate in the middle of each side
+    boxes += [
+        B((-12, -12, -15), (28, 24, -12), wall),
+        B((-12, -12, 28), (28, 24, 31), wall),
+        B((-15, -12, -12), (-12, 24, 28), wall),
+        B((28, -12, -12), (31, 24, 28), wall),
+        B((1, 1, -16), (15, 15, -15), 'port_item', skip=('south',)),
+        B((1, 1, 31), (15, 15, 32), 'port_item', skip=('north',)),
+        B((-16, 1, 1), (-15, 15, 15), 'port_item', skip=('east',)),
+        B((31, 1, 1), (32, 15, 15), 'port_item', skip=('west',)),
+    ]
+    return boxes
+
+
+def front(x1, y1, x2, y2, mat, **kw):
+    """A plate on the front wall (z = -16)."""
+    return B((x1, y1, -16), (x2, y2, -15), mat, skip=('south',), **kw)
+
+
+MULTIBLOCKS = OrderedDict()
+
+MULTIBLOCKS['industrial_foundry'] = multiblock_frame('brick', 'gunmetal') + [
+    # furnace doors, gauges and a status screen on the front; chimney and crucible on the roof; copper feed pipes
+    front(-10, -10, -1, 0, 'gunmetal', faces={'north': 'fire_door'}), front(17, -10, 26, 0, 'gunmetal', faces={'north': 'fire_door'}),
+    front(-10, 17, -4, 23, 'gauge'), front(20, 17, 26, 23, 'gauge'),
+    front(2, 17, 14, 23, 'dark', faces={'north': 'screen'}),
+    front(-6, 3, -3, 5, 'lamp_amber'), front(19, 3, 22, 5, 'lamp_amber'),
+    B((-11, 28, 17), (-3, 32, 25), 'brick', faces={'up': 'vent'}),
+    B((18, 28, -10), (26, 31, -2), 'ceramic', faces={'up': 'molten'}),
+    B((-16, 18, -8), (-15, 20, 24), 'copper', skip=('east',)), B((31, 18, -8), (32, 20, 24), 'copper', skip=('west',)),
+]
+
+MULTIBLOCKS['precision_lathe'] = multiblock_frame('olive', 'gunmetal') + [
+    # long bed window, vents, status lamps; gantry rails and a coil housing on the roof
+    front(-11, 17, 27, 23, 'dark', faces={'north': 'screen'}),
+    front(-11, -8, -2, -1, 'gunmetal', faces={'north': 'vent'}), front(18, -8, 27, -1, 'gunmetal', faces={'north': 'vent'}),
+    front(-8, 3, -5, 5, 'lamp_green'), front(21, 3, 24, 5, 'lamp_red'),
+    B((-11, 28, -9), (27, 30, -7), 'chrome'), B((-11, 28, 23), (27, 30, 25), 'chrome'),
+    B((17, 28, -7), (23, 31, 23), 'gunmetal', faces={'up': 'tslot'}),
+    B((-11, 28, 3), (-4, 32, 13), 'copper', faces={'north': 'coil', 'south': 'coil', 'east': 'coil', 'west': 'coil'}),
+]
+
+MULTIBLOCKS['ammunition_plant'] = multiblock_frame('tan', 'gunmetal') + [
+    # roof hoppers of brass and powder, a belt window, ammo crates, brass feed lines
+    B((-11, 28, -11), (-2, 32, -2), 'gunmetal', faces={'up': 'brass_pile'}),
+    B((18, 28, -11), (27, 32, -2), 'gunmetal', faces={'up': 'glass_powder'}),
+    B((18, 28, 18), (27, 32, 27), 'gunmetal', faces={'up': 'brass_pile'}),
+    front(-11, 17, 27, 23, 'dark', faces={'north': 'screen'}),
+    front(-11, -9, -1, -1, 'brass'), front(17, -9, 27, -1, 'brass'),
+    front(-8, 3, -5, 5, 'lamp_green'), front(21, 3, 24, 5, 'lamp_amber'),
+    B((-16, -12, 20), (-15, 22, 24), 'brass', skip=('east',)), B((31, -12, 20), (32, 22, 24), 'brass', skip=('west',)),
+]
+
+MULTIBLOCKS['assembly_line'] = multiblock_frame('olive', 'dark') + [
+    # twin control screens and a hazard rail on the front; a robot arm and parts racks on the roof
+    front(-11, 17, -1, 23, 'dark', faces={'north': 'screen'}), front(17, 17, 27, 23, 'dark', faces={'north': 'screen'}),
+    front(-11, -9, 27, -6, 'gunmetal', faces={'north': 'hazard_band'}),
+    front(-8, 3, -5, 5, 'lamp_green'), front(21, 3, 24, 5, 'lamp_green'),
+    B((18, 28, 18), (26, 30, 26), 'gunmetal'), B((21, 30, 21), (23, 32, 23), 'chrome'),
+    B((-11, 28, -10), (13, 30, -6), 'chrome'),
+    B((-11, 28, 19), (11, 31, 26), 'red'),
+    B((-11, 28, 3), (-4, 32, 13), 'gunmetal', faces={'up': 'vent'}),
 ]
 
 

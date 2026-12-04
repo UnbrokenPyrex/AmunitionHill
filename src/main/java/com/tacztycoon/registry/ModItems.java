@@ -43,6 +43,17 @@ public final class ModItems {
             () -> new net.minecraft.world.item.BlockItem(ModBlocks.CHLOROPHYTE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> BLUEPRINT = ITEMS.register("blueprint",
             () -> new BlueprintItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> GUNMETAL_CASING = ITEMS.register("gunmetal_casing",
+            () -> new DescribedBlockItem(ModBlocks.GUNMETAL_CASING.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ARMS_MACHINERY = ITEMS.register("arms_machinery",
+            () -> new DescribedBlockItem(ModBlocks.ARMS_MACHINERY.get(), new Item.Properties()));
+    public static final RegistryObject<Item> POWER_COIL = ITEMS.register("power_coil",
+            () -> new DescribedBlockItem(ModBlocks.POWER_COIL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> GUNSMITH_WRENCH = ITEMS.register("gunsmith_wrench",
+            () -> new com.tacztycoon.item.GunsmithWrenchItem(new Item.Properties().durability(512).rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> TYCOON_MANUAL = ITEMS.register("tycoon_manual",
+            () -> new com.tacztycoon.item.TycoonManualItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     static {
         for (com.tacztycoon.entity.enemy.EnemyKind kind : com.tacztycoon.entity.enemy.EnemyKind.values()) {
             ITEMS.register(kind.id + "_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.ENEMIES.get(kind), kind.eggBase, kind.eggSpots,

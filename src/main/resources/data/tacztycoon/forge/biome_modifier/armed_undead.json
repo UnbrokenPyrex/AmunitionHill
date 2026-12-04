@@ -28,6 +28,30 @@
       "weight": 2,
       "minCount": 1,
       "maxCount": 1
+    },
+    {
+      "type": "tacztycoon:shock_trooper",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "tacztycoon:soul_reaper",
+      "weight": 3,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "tacztycoon:void_stalker",
+      "weight": 3,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "tacztycoon:demolisher",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 1
     }
   ]
 }

@@ -35,7 +35,7 @@ public class MachineMenu extends AbstractContainerMenu {
         if (!(be instanceof MachineBlockEntity machine)) {
             throw new IllegalStateException("Machine block entity missing on client");
         }
-        return new MachineMenu(containerId, inventory, machine, new SimpleContainerData(5), sel);
+        return new MachineMenu(containerId, inventory, machine, new SimpleContainerData(7), sel);
     }
 
     public MachineMenu(int containerId, Inventory inventory, MachineBlockEntity machine, ContainerData data, @Nullable ResourceLocation selected) {
@@ -109,6 +109,17 @@ public class MachineMenu extends AbstractContainerMenu {
 
     public int energyPerTick() {
         return data.get(4);
+    }
+
+    /** Energy buffer size (synced in kFE). */
+    public int capacity() {
+        int k = data.get(5);
+        return k <= 0 ? MachineBlockEntity.CAPACITY : k * 1000;
+    }
+
+    /** How many crafts are running side by side (multiblocks). */
+    public int batch() {
+        return Math.max(1, data.get(6));
     }
 
     @Override

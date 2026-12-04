@@ -2030,6 +2030,68 @@ loot('arms_vault_armory',
              + [lt_empty(2)]))
 
 # =====================================================================
+# 10l. MULTIBLOCKS, THE GUNSMITH WRENCH AND THE FIELD MANUAL (Java: multiblock/, item/GunsmithWrenchItem, client/screen/ManualScreen)
+# =====================================================================
+MULTIBLOCK_INFO = OrderedDict([
+    # id: (name, base machine, parallel, speed, energy share)
+    ('industrial_foundry', ('Industrial Arms Foundry', 'arms_foundry', 4, 2.0, 0.8)),
+    ('precision_lathe', ('Precision Lathe Array', 'rifling_lathe', 4, 2.0, 0.8)),
+    ('ammunition_plant', ('Ammunition Plant', 'cartridge_loader', 8, 2.0, 0.75)),
+    ('assembly_line', ('Gun Assembly Line', 'arms_fabricator', 2, 3.0, 0.8)),
+])
+for _mb, (_n, _base, _par, _spd, _en) in MULTIBLOCK_INFO.items():
+    LANG[f'block.tacztycoon.{_mb}'] = _n
+    LANG[f'block.tacztycoon.{_mb}.desc'] = (f'Formed multiblock: runs {MACHINE_INFO[_base][0]} recipes {_par} at a time, '
+                                           f'{_spd:g}x as fast, {round(_en * 100)}% energy per craft, 2M FE buffer.')
+LANG.update({
+    'block.tacztycoon.gunmetal_casing': 'Gunmetal Casing',
+    'block.tacztycoon.gunmetal_casing.desc': 'Structural block for Tycoon multiblocks (20 per machine).',
+    'block.tacztycoon.arms_machinery': 'Arms Machinery',
+    'block.tacztycoon.arms_machinery.desc': 'Goes on the four sides of a multiblock\'s middle layer. Once formed these are the item ports.',
+    'block.tacztycoon.power_coil': 'Power Coil',
+    'block.tacztycoon.power_coil.desc': 'Top and bottom centre of a multiblock. Once formed these take FE.',
+    'block.tacztycoon.multiblock_part': 'Multiblock Part',
+    'item.tacztycoon.gunsmith_wrench': 'Gunsmith Wrench',
+    'item.tacztycoon.gunsmith_wrench.line1': 'Hit the middle Arms Machinery of a finished frame to form a multiblock.',
+    'item.tacztycoon.gunsmith_wrench.line2': 'Hit a formed multiblock for its status and which ports are where.',
+    'item.tacztycoon.gunsmith_wrench.line3': 'Turns Tycoon machines; sneak-use to pick one up (contents drop).',
+    'item.tacztycoon.gunsmith_wrench.line4': 'Crafting tool: ingot + wrench = sheet (wears the wrench a little).',
+    'item.tacztycoon.tycoon_manual': 'Tycoon Field Manual',
+    'item.tacztycoon.tycoon_manual.desc': 'Everything about the Tycoon Edition: money, machines, multiblocks, guns, enemies.',
+    'gui.tacztycoon.manual.contents': 'Contents',
+    'gui.tacztycoon.manual.layer_top': 'Top', 'gui.tacztycoon.manual.layer_middle': 'Middle',
+    'gui.tacztycoon.manual.layer_bottom': 'Bottom',
+    'gui.tacztycoon.manual.front': 'Wrench any side\'s middle block',
+    'gui.tacztycoon.machine.working_batch': 'Working x%s (%s/t)',
+    'message.tacztycoon.multiblock.side': 'Hit the side of the middle Arms Machinery block, not its top.',
+    'message.tacztycoon.multiblock.no_machine': 'No Tycoon machine behind this block: the middle of the frame must be an Arms '
+                                                'Foundry, Rifling Lathe, Cartridge Loader or Arms Fabricator.',
+    'message.tacztycoon.multiblock.missing': 'Needs %s at %s %s %s',
+    'message.tacztycoon.multiblock.formed': '%s upgraded into a multiblock!',
+    'message.tacztycoon.multiblock.info': '%s: %s crafts at a time, %s%% speed, %s%% energy per craft, %s / %s. This block: %s',
+    'message.tacztycoon.multiblock.port_items': 'item port (insert ingredients, pull products)',
+    'message.tacztycoon.multiblock.port_energy': 'power port (FE in)',
+    'message.tacztycoon.multiblock.port_none': 'casing (no port)',
+})
+GM_ = I(m('gun_steel_ingot'))
+GSS_ = I(m('gun_steel_sheet'))
+shaped('multiblock/gunmetal_casing', ['GSG', 'S S', 'GSG'], {'G': GM_, 'S': GSS_}, result(m('gunmetal_casing'), 4))
+shaped('multiblock/arms_machinery', ['SCS', 'CFC', 'SCS'],
+       {'S': GSS_, 'C': I('create:cogwheel'), 'F': I(m('machine_frame'))}, result(m('arms_machinery'), 2))
+shaped('multiblock/power_coil', ['CCC', 'CRC', 'SSS'],
+       {'C': T('forge:ingots/copper'), 'R': T('forge:storage_blocks/redstone'), 'S': GSS_}, result(m('power_coil')))
+shaped('tools/gunsmith_wrench', [' GG', ' IG', 'I  '], {'G': GM_, 'I': T('forge:ingots/iron')}, result(m('gunsmith_wrench')))
+shapeless('tools/tycoon_manual', [I('minecraft:book'), T('forge:ingots/iron')], result(m('tycoon_manual')))
+# the wrench as a hammer: ingot -> sheet by hand
+WRENCH_ = I(m('gunsmith_wrench'))
+shapeless('tools/wrench_gun_steel_sheet', [WRENCH_, GM_], result(m('gun_steel_sheet')))
+shapeless('tools/wrench_tactical_alloy_sheet', [WRENCH_, I(m('tactical_alloy_ingot'))], result(m('tactical_alloy_sheet')))
+shapeless('tools/wrench_iron_sheet', [WRENCH_, T('forge:ingots/iron')], result('create:iron_sheet'))
+shapeless('tools/wrench_copper_sheet', [WRENCH_, T('forge:ingots/copper')], result('create:copper_sheet'))
+shapeless('tools/wrench_brass_sheet', [WRENCH_, T('forge:ingots/brass')], result('create:brass_sheet'))
+shapeless('tools/wrench_golden_sheet', [WRENCH_, T('forge:ingots/gold')], result('create:golden_sheet'))
+
+# =====================================================================
 # 10m. ARMED UNDEAD AND ZOMBIE WAVES (entities in entity/enemy, waves in wave/WaveManager)
 # =====================================================================
 ENEMIES = OrderedDict([
@@ -2040,6 +2102,16 @@ ENEMIES = OrderedDict([
     ('blaze_trooper', ('Blaze Trooper', 'Blaze Elemental Arms; fireproof, sets you alight', 'The Nether', 35)),
     ('frost_raider', ('Frost Raider', 'Glacier, Avalanche and marksman rifles; chills and slows you', 'Snowy biomes from day 3', 35)),
     ('warlord', ('Warlord', 'Minigun or a Legendary; 320 health, boss bar, calls reinforcements', 'Last wave of a horde', 500)),
+    ('shock_trooper', ('Shock Trooper', 'Storm guns; hits stun, and every few seconds it arcs lightning into everyone near its target',
+                       'Overworld at night from day 10; horde waves 3+', 45)),
+    ('soul_reaper', ('Soul Reaper', 'Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt',
+                     'The Nether, and the Overworld from day 12; horde waves 4+', 50)),
+    ('void_stalker', ('Void Stalker', 'SMGs and the Voidpiercer; blinks around you like an enderman, its hits blind and mark you',
+                      'The End, and the Overworld from day 14; horde waves 4+', 50)),
+    ('demolisher', ('Demolisher', 'Mini-boss: 140 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds',
+                    'Overworld at night from day 15; horde waves 5+', 120)),
+    ('overlord', ('Overlord', 'Boss: 650 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded',
+                  'Last wave of late horde nights (day 30+) and of 7+ wave hordes', 1500)),
 ])
 for eid, (ename, *_r) in ENEMIES.items():
     LANG[f'entity.tacztycoon.{eid}'] = ename
@@ -2059,7 +2131,7 @@ LANG.update({
     'message.tacztycoon.wave_victory': 'Victory! You held off all %s waves.',
     'message.tacztycoon.wave_failed': 'The horde overran you at wave %s/%s.',
     'message.tacztycoon.wave_stopped': 'The horde has been called off.',
-    'message.tacztycoon.warlord_arrives': 'A Warlord has joined the fight!',
+    'message.tacztycoon.boss_arrives': '%s has joined the fight!',
     'message.tacztycoon.enemy_bounty': '%s bounty: %s',
     'message.tacztycoon.no_sleep_horde': "You can't sleep on a horde night.",
     'message.tacztycoon.war_horn_survival': 'The horde only answers players in Survival or Adventure.',
@@ -2111,6 +2183,30 @@ lt_entity('frost_raider', FLESH,
           lt_pool(1, [lt_item('minecraft:packed_ice', 1, (0, 2), fns=[looting()]), lt_item('minecraft:snowball', 1, (1, 4))]),
           lt_pool_if(elem_parts('cryo'), chance(0.06)),
           lt_pool_if([lt_bp(ELEM_GUNS['cryo'], 1)], chance(0.02)))
+lt_entity('shock_trooper', FLESH,
+          lt_pool(1, [lt_item('minecraft:redstone', 1, (1, 3), fns=[looting()]), lt_item('minecraft:copper_ingot', 1, (1, 2))]),
+          lt_pool_if(elem_parts('storm'), chance(0.08)),
+          lt_pool_if([lt_bp(ELEM_GUNS['storm'], 1)], chance(0.03)))
+lt_entity('soul_reaper', FLESH,
+          lt_pool(1, [lt_item('minecraft:soul_sand', 1, (0, 2), fns=[looting()]), lt_item('minecraft:bone', 1, (1, 3))]),
+          lt_pool_if(elem_parts('soul'), chance(0.08)),
+          lt_pool_if([lt_bp(ELEM_GUNS['soul'], 1)], chance(0.03)))
+lt_entity('void_stalker', FLESH,
+          lt_pool(1, [lt_item('minecraft:ender_pearl', 1, (0, 1), fns=[looting()])]),
+          lt_pool_if(elem_parts('ender'), chance(0.08)),
+          lt_pool_if([lt_bp(ELEM_GUNS['ender'], 1)], chance(0.03)))
+lt_entity('demolisher', FLESH,
+          lt_pool((1, 3), [lt_item(m('frag_grenade'), 3), lt_item(m('shock_grenade'), 2), lt_item(m('cryo_grenade'), 2),
+                           lt_item(m('incendiary_grenade'), 2)]),
+          lt_pool_if(parts('elite', 2, 1) + [lt_item(m('tactical_alloy_ingot'), 2, (2, 4))], chance(0.5)),
+          lt_pool_if([lt_bp(TIER_GUNS['elite'] + ARMS_GUNS['elite'], 1)], chance(0.1)),
+          lt_pool(1, [lt_item(CASH_BUNDLE, 1, (1, 3))]))
+lt_entity('overlord',
+          lt_pool(1, [lt_bp(LEGEND_GUNS, 1, True)]),
+          lt_pool((2, 3), [lt_item(m(f'heavy_tactical_{p_}'), 1) for p_ in ('helmet', 'vest', 'leggings', 'boots')]
+                  + [lt_item(m('legendary_core'), 2), lt_item(m('overclock_chip'), 2, (2, 4))]),
+          lt_pool(1, [lt_item(CASH_BRICK, 1, (3, 6))]),
+          lt_pool(1, [lt_item(m('war_horn'), 1, (1, 2))]))
 lt_entity('warlord',
           lt_pool(1, [lt_bp(LEGEND_GUNS, 1, True), lt_bp(TIER_GUNS['elite'] + ARMS_GUNS['elite'], 3)]),
           lt_pool((1, 2), [lt_item(m(f'heavy_tactical_{p_}'), 1) for p_ in ('helmet', 'vest', 'leggings', 'boots')]
@@ -2247,6 +2343,8 @@ SHOP['40_gear'] = ('gear', [
     offer(m('incendiary_grenade'), 4, 160, 2), offer(m('cryo_grenade'), 4, 200, 2), offer(m('shock_grenade'), 4, 220, 2),
     offer(m('drafting_table'), 1, 250),
     offer(m('war_horn'), 1, 600, 1),
+    offer(m('gunsmith_wrench'), 1, 120), offer(m('tycoon_manual'), 1, 15),
+    offer(m('gunmetal_casing'), 4, 180, 2), offer(m('arms_machinery'), 1, 450, 2), offer(m('power_coil'), 1, 380, 2),
     offer(m('tactical_helmet'), 1, 150, 1), offer(m('tactical_vest'), 1, 250, 1), offer(m('tactical_leggings'), 1, 220, 1),
     offer(m('tactical_boots'), 1, 130, 1),
     offer(m('heavy_tactical_helmet'), 1, 1800, 3), offer(m('heavy_tactical_vest'), 1, 2600, 3),
@@ -2379,12 +2477,202 @@ def guard_shop_prices():
 
 GUARDED = guard_shop_prices()
 
+def write_manual():
+    """The in-game Tycoon Field Manual (assets/tacztycoon/manual/en_us.json), read by client/screen/ManualScreen."""
+    import re as _re
+
+    def fmt(t):
+        return _re.sub(r'\*\*(.+?)\*\*', lambda mm: '§l' + mm.group(1) + '§r', t)
+
+    def text(t):
+        return {'type': 'text', 'text': fmt(t)}
+
+    def head(t):
+        return {'type': 'heading', 'text': t}
+
+    def items(*ids):
+        return {'type': 'items', 'items': list(ids)}
+
+    def recipe(i):
+        return {'type': 'recipe', 'item': i}
+
+    def gun(gid):
+        return f'tacz:modern_kinetic_gun{{GunId:"{gid}"}}'
+
+    page = {'type': 'page'}
+    chapters = []
+
+    def chapter(cid, title, icon, *blocks):
+        chapters.append({'id': cid, 'title': title, 'icon': icon, 'blocks': list(blocks)})
+
+    chapter('start', 'Getting Started', m('tycoon_manual'),
+            text('This is a gun business. You make money, spend it on machines and blueprints, turn cheap materials into '
+                 'guns and ammo, and sell them for more. Your balance and rank sit in the top-left corner.'),
+            head('The loop'),
+            text('1. Sell anything of value to the **Arms Dealer** to get going.'),
+            text('2. Buy materials, machines and blueprints from the **Shopkeeper**.'),
+            text('3. Power your machines, make parts and ammo, assemble guns in the **Arms Fabricator**.'),
+            text('4. Sell the guns, rank up, unlock better gear, build **multiblocks** to make it all faster.'),
+            head('First purchases'),
+            items(m('combustion_generator'), m('arms_foundry'), m('rifling_lathe'), m('cartridge_loader'), m('drafting_table'),
+                  m('gunsmith_wrench')),
+            text('Hire the two NPCs with contracts (see Traders). Use **/tycoon balance** for your money and **/tycoon top** '
+                 'for the leaderboard.'))
+    chapter('money', 'Money and Ranks', m('cash_bundle'),
+            text('Every player has a bank balance. Selling raises your lifetime earnings, and those decide your rank. '
+                 f'Each rank adds a {5}% bonus to everything you sell and unlocks more of the shop.'),
+            head('Ranks'),
+            *[text(f'**{i}. {r}**: from ${RANK_THRESHOLDS[i]:,} earned') for i, r in enumerate(RANKS)],
+            head('Cash'),
+            items(m('cash_bundle'), m('cash_brick')),
+            text('Cash Bundles ($100) and Cash Bricks ($1,000) drop from enemies and loot chests. Use one to bank it '
+                 '(sneak-use banks the whole stack).'),
+            head('Shipping Crate'),
+            items(m('shipping_crate')),
+            text('Feed it with hoppers, funnels or belts. Everything sellable is shipped to the Arms Dealer at 75% of the '
+                 'price and paid to whoever placed it: an automatic sales line.'))
+    chapter('traders', 'Traders', m('shopkeeper_contract'),
+            text('The **Shopkeeper** sells materials, machines, blueprints, attachments and gear, sorted by tab. Locked items '
+                 'show the rank they need. The **Arms Dealer** buys guns, ammo, parts and materials; prices show before you sell.'),
+            items(m('shopkeeper_contract'), m('arms_dealer_contract')),
+            text('A contract places that NPC where you use it. Only the player who hired one can pack it back up (sneak-use with '
+                 'an empty hand).'))
+    chapter('power', 'Power', m('combustion_generator'),
+            text('Tycoon machines run on Forge Energy (FE). The **Combustion Generator** burns any furnace fuel into 60 FE/t and '
+                 'pushes it into machines next to it. Any FE source works too: Mekanism, Immersive Engineering, Create addons.'),
+            recipe(m('combustion_generator')),
+            text('Machines hold 200k FE and take up to 4,000 FE/t. Multiblocks hold 2M FE and take 50,000 FE/t through their '
+                 'Power Coils.'))
+    chapter('machines', 'Machines', m('arms_fabricator'),
+            *[x for mid, (n, d) in MACHINE_INFO.items() if mid != 'combustion_generator'
+              for x in (head(n), items(m(mid)), text(d))],
+            head('Upgrades'),
+            items(m('overclock_chip'), m('efficiency_chip')),
+            text('Each **Overclock Chip** adds +50% speed (+40% power); each **Efficiency Chip** cuts power by 15%. '
+                 'Up to 4 per slot, 2 slots.'),
+            head('Automation'),
+            text('Insert from any side (one item type per slot) and pull results from the output slot: hoppers, Create '
+                 'funnels and Mekanism pipes all work. FE goes in from any side. When several recipes fit, pick one in the '
+                 'panel on the right; the machine remembers it.'),
+            head('JEI'),
+            text('Click a machine\'s progress arrow to see what it makes. With the machine open, **+** on a recipe moves the '
+                 'ingredients in and selects it (shift-click: as many sets as fit).'))
+    chapter('wrench', 'The Gunsmith Wrench', m('gunsmith_wrench'),
+            items(m('gunsmith_wrench')),
+            text('The engineer\'s tool of this mod.'),
+            text('- **Form multiblocks**: hit the middle Arms Machinery of any side of a finished frame.'),
+            text('- **Status**: hit a formed multiblock for its speed, energy and which block is which port.'),
+            text('- **Turn** a Tycoon machine by hitting it; **sneak-hit** to pick it up (contents drop).'),
+            text('- **Crafting tool**: an ingot and the wrench in a crafting grid make a sheet (gun steel, tactical alloy, '
+                 'iron, copper, brass, gold). Each use wears it a little.'),
+            recipe(m('gunsmith_wrench')))
+    mb_blocks = [text('Build a 3x3x3 frame around one of the four machines, then hit the middle Arms Machinery of any side '
+                      'with the Gunsmith Wrench. The frame turns into one big machine that runs the same recipes several at a '
+                      'time and faster, keeps the old machine\'s items, and has its own 2M FE buffer. Chips still work.'),
+                 head('Building blocks'),
+                 items(m('gunmetal_casing'), m('arms_machinery'), m('power_coil')),
+                 text('20 Gunmetal Casings, 4 Arms Machinery and 2 Power Coils per machine.'),
+                 head('Ports (automation)'),
+                 text('The four **Arms Machinery** blocks become item ports: insert ingredients and pull products there. The two '
+                      '**Power Coils** (top and bottom centre) take FE. The rest is casing.'),
+                 text('Use any side of the machine like its normal screen. Break any block to turn it all back into blocks '
+                      '(nothing is lost).'),
+                 recipe(m('gunmetal_casing')), recipe(m('arms_machinery')), recipe(m('power_coil'))]
+    for mb, (n, base, par, spd, en) in MULTIBLOCK_INFO.items():
+        mb_blocks += [page, head(n), {'type': 'multiblock', 'core': m(base)},
+                      text(f'Around a **{MACHINE_INFO[base][0]}**. Runs its recipes **{par} at a time**, **{spd:g}x** as fast, at '
+                           f'{round(en * 100)}% of the energy per craft.')]
+    chapter('multiblocks', 'Multiblocks', m('arms_machinery'), *mb_blocks)
+    chapter('blueprints', 'Blueprints', m('blueprint'),
+            text('Every gun has one blueprint. It goes into the Arms Fabricator with the parts and is never used up.'),
+            head('Drafting Table'),
+            items(m('drafting_table')),
+            text('Draws any blueprint from paper, blue dye and a few materials. Pick a tab or search, click a gun.'),
+            text('Scrap: 4 paper, 1 dye, 2 iron. Standard: 6 paper, 1 dye, 2 gun steel. Military: 8 paper, 2 dye, 2 polymer, '
+                 '1 gold. Elite: 8 paper, 2 dye, 2 alloy sheets, 1 diamond. Legendary: a Legendary Core and signature items.'),
+            text('Other sources: the Shopkeeper, reverse-engineering a gun you own in the Arms Fabricator, and loot chests.'))
+    chapter('guns', 'Building Guns', m('military_receiver'),
+            text('In the Arms Fabricator: the blueprint plus **any** receiver, barrel (two for long guns), trigger group and '
+                 'stock. Mix grades freely; the gun remembers its parts.'),
+            head('Grades'),
+            items(m('scrap_receiver'), m('standard_receiver'), m('military_receiver'), m('elite_receiver')),
+            text('Scrap x0.90 damage, Standard x1.00, Military-Grade x1.10, Elite x1.20. Receiver and barrel count most. '
+                 'Tinkers metal parts count as Standard to Elite; Chlorophyte as Elite.'),
+            head('Selling'),
+            text('The Arms Dealer pays 1.5x the parts\' value + $30 + 8% of the gun\'s list price. Better parts, better money.'),
+            recipe(m('standard_receiver')))
+    chapter('bench', 'Gunsmith Bench and Traits', m('gunsmith_bench'),
+            items(m('gunsmith_bench')),
+            text('Put a gun in the left slot and a part in the middle: the result swaps that part in (the old one comes back). '
+                 'Upgrade a gun without rebuilding it.'),
+            head('Material traits'),
+            text('Tinkers\' metal parts (cobalt, manyullyn, hepatizon, queen\'s slime...) and elemental parts add traits that '
+                 'stack up to level IV: fire, frost, chain lightning, soul drain, void marks and more. Hover a gun to see them.'),
+            items(m('blaze_gun_barrel'), m('cryo_gun_barrel'), m('storm_gun_barrel'), m('soul_gun_barrel'), m('ender_gun_barrel')))
+    chapter('special', 'Special Guns', gun(f'{CUSTOM_NS}:{LEGENDARY[0]["id"]}'),
+            head('Tycoon Arms'),
+            text('Original factory-line guns with their own models and tuned stats.'),
+            items(*[gun(f'{CUSTOM_NS}:{a["id"]}') for a in TYCOON_ARMS]),
+            head('Elemental Arms'),
+            text('Built-in elements: blaze, cryo, storm, soul and ender.'),
+            items(*[gun(f'{CUSTOM_NS}:{a["id"]}') for a in ELEMENTAL_ARMS]),
+            head('Legendary'),
+            text('Rank 4 blueprints, a Legendary Core and signature items. Much stronger, with special effects.'),
+            items(*[gun(f'{CUSTOM_NS}:{a["id"]}') for a in LEGENDARY]))
+    chapter('ammo', 'Ammo and Grenades', m('bullet_556x45'),
+            text('Casings (Rifling Lathe) + bullet heads (Rifling Lathe) + powder (Arms Foundry) go into the Cartridge Loader. '
+                 'Nitro Propellant gives the most rounds per batch. The Ammunition Plant multiblock loads 8 batches at once.'),
+            items(m('pistol_casings'), m('rifle_casings'), m('heavy_casings'), m('shotgun_hulls'), m('smokeless_powder'),
+                  m('nitro_propellant')),
+            head('Grenades'),
+            items(*[m(g) for g in GRENADES]),
+            *[text(f'**{v[0]}**: {v[-1]}') for g, v in GRENADES.items()])
+    chapter('armor', 'Tactical Armour', m('tactical_vest'),
+            items(*[m(f'{st}_{pc}') for st in ARMOR_SETS for pc in ARMOR_PIECES]),
+            text('Tactical armour cuts bullet damage by 6% per piece and blast damage by 3%; Heavy Tactical by 10% and 6%. '
+                 'A full heavy set shrugs off 40% of every bullet.'))
+    chapter('chlorophyte', 'Chlorophyte', m('chlorophyte_ingot'),
+            items(m('chlorophyte_ore'), m('raw_chlorophyte'), m('chlorophyte_ingot')),
+            text('Found deep under jungles; below y=32 it slowly spreads into mud and moss. Chlorophyte parts count as Elite.'))
+    chapter('structures', 'Structures and Loot', m('war_horn'),
+            text('Gun shops, military bunkers, smuggler camps, Nether forges, frozen outposts and buried arms vaults hold '
+                 'loot chests with blueprints, parts, ammo and cash. Treasure maps in those chests lead to buried arms vaults.'),
+            items(m('blueprint'), m('cash_bundle'), m('frag_grenade'), m('war_horn')))
+    chapter('enemies', 'Armed Undead', m('soldier_zombie_spawn_egg'),
+            text('The dead carry real guns. They keep their distance, strafe, fire in bursts, reload, and club you up close. '
+                 'Every kill pays a bounty; they drop rounds, sometimes their gun, parts and blueprints.'),
+            *[x for eid, (en, carries, where, bounty) in ENEMIES.items()
+              for x in (head(en), items(m(f'{eid}_spawn_egg')), text(f'{carries}. {where}. Bounty ${bounty}.'))])
+    chapter('hordes', 'Horde Nights', m('war_horn'),
+            text('Every 7th night, at dusk, waves of armed undead come for every player in the Overworld, each bigger than the '
+                 'last. Shock Troopers join from wave 3, Soul Reapers and Void Stalkers from wave 4, Demolishers from wave 5.'),
+            text('The last wave brings a boss: the **Warlord**, or from day 30 (and in hordes of 7+ waves) the **Overlord**, '
+                 'with grenade barrages, elite reinforcements and a shield when wounded. A boss bar counts what is left.'),
+            text('Each wave you clear pays $100 x the wave number. Survive the whole horde for a roll on the reward table: '
+                 'blueprints up to Legendary, ammo, grenades, cash.'),
+            text('You can\'t sleep through a horde night. If everyone dies or runs more than 160 blocks away for 30 seconds, '
+                 'the horde wins.'),
+            items(m('war_horn')),
+            text('A **War Horn** starts a horde on you whenever you like.'))
+    chapter('tips', 'Commands and Tips', 'minecraft:command_block',
+            text('**/tycoon balance**, **/tycoon pay <player> <amount>**, **/tycoon top**.'),
+            text('Admins: **/tycoon admin** (give, take, set, reset) and **/tycoon wave start|stop|status**.'),
+            text('Everything is in tacztycoon-common.toml: prices, rank bonus, enemy damage, horde nights, natural spawns.'),
+            text('Lost this book? Craft one from a book and an iron ingot, or buy it from the Shopkeeper.'),
+            recipe(m('tycoon_manual')))
+    os.makedirs(os.path.join(ASSETS, 'manual'), exist_ok=True)
+    write_json(os.path.join(ASSETS, 'manual/en_us.json'), OrderedDict([
+        ('title', 'Field Manual'), ('subtitle', 'TaCZ Tycoon Edition'),
+        ('intro', 'Make guns, sell guns, survive the guns pointed back at you. Pick a chapter.'),
+        ('chapters', chapters)]))
+
+
 def main():
     for sub in ['recipes', 'tycoon_prices', 'tycoon_shop', 'loot_tables', 'index', 'data', 'tacz_tags', 'worldgen', 'forge',
                 'structures', 'tags/worldgen']:
         clean(os.path.join(DATA, sub))
     for sub in ['models', 'textures/item', 'textures/block', 'textures/entity', 'textures/gun', 'textures/models', 'display', 'blockstates',
-                'geo_models']:
+                'geo_models', 'manual']:
         clean(os.path.join(ASSETS, sub))
 
     tex_dir = os.path.join(ASSETS, 'textures/item')
@@ -2427,22 +2715,29 @@ def main():
     mdir = os.path.join(bdir, 'machines')
     os.makedirs(mdir, exist_ok=True)
 
-    def write_3d(mid, boxes, lit_variants):
+    def write_3d(mid, boxes, lit_variants, core=False):
         M3.validate(boxes)
         res = M3.build(mid, boxes)
         tex_off = f'{MODID}:block/machines/{mid}'
         res['off'].save(os.path.join(mdir, f'{mid}.png'))
-        write_json(os.path.join(ASSETS, f'models/block/{mid}.json'), res['model'](lambda b: not b.part, tex_off))
+
+        def mdl(*a, **kw):
+            j = res['model'](*a, **kw)
+            if core:
+                j['ambientocclusion'] = False
+            return j
+        write_json(os.path.join(ASSETS, f'models/block/{mid}.json'), mdl(lambda b: not b.part, tex_off))
         if lit_variants:
             tex_on = tex_off
             if res['on'] is not None:
                 tex_on = f'{MODID}:block/machines/{mid}_on'
                 res['on'].save(os.path.join(mdir, f'{mid}_on.png'))
                 write_json(os.path.join(mdir, f'{mid}_on.png.mcmeta'), {'animation': {'frametime': 3}})
-            write_json(os.path.join(ASSETS, f'models/block/{mid}_on.json'), res['model'](lambda b: not b.part, tex_on, glow=True))
+            write_json(os.path.join(ASSETS, f'models/block/{mid}_on.json'), mdl(lambda b: not b.part, tex_on, glow=True))
         for part in res['parts']:
             write_json(os.path.join(ASSETS, f'models/block/{mid}_{part}.json'), res['model'](lambda b, p=part: b.part == p, tex_off))
-        write_json(os.path.join(ASSETS, f'models/item/{mid}.json'), res['model'](lambda b: True, tex_off, parent='minecraft:block/block'))
+        if not core:
+            write_json(os.path.join(ASSETS, f'models/item/{mid}.json'), res['model'](lambda b: True, tex_off, parent='minecraft:block/block'))
         variants = OrderedDict()
         for facing, y in [('north', 0), ('east', 90), ('south', 180), ('west', 270)]:
             for lit in (('false', 'true') if lit_variants else (None,)):
@@ -2451,17 +2746,42 @@ def main():
                     v['y'] = y
                 variants[f'facing={facing}' + (f',lit={lit}' if lit else '')] = v
         write_json(os.path.join(ASSETS, f'blockstates/{mid}.json'), {'variants': variants})
-        self_drop(mid)
+        if not core:
+            self_drop(mid)
 
     for mid in MACHINES:
         write_3d(mid, M3.MACHINES[mid], True)
     write_3d('gunsmith_bench', M3.BENCH, False)
     write_3d('drafting_table', M3.DRAFTING, False)
+    # formed multiblocks (drawn whole by the core block), their building blocks and the invisible parts
+    for mb in MULTIBLOCK_INFO:
+        write_3d(mb, M3.MULTIBLOCKS[mb], True, core=True)
+    TX.gunmetal_casing().save(os.path.join(bdir, 'gunmetal_casing.png'))
+    TX.arms_machinery().save(os.path.join(bdir, 'arms_machinery.png'))
+    TX.power_coil().save(os.path.join(bdir, 'power_coil_side.png'))
+    TX.power_coil(True).save(os.path.join(bdir, 'power_coil_top.png'))
+    for b, model in [('gunmetal_casing', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{MODID}:block/gunmetal_casing'}}),
+                     ('arms_machinery', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{MODID}:block/arms_machinery'}}),
+                     ('power_coil', {'parent': 'minecraft:block/cube_column',
+                                     'textures': {'side': f'{MODID}:block/power_coil_side', 'end': f'{MODID}:block/power_coil_top'}})]:
+        write_json(os.path.join(ASSETS, f'models/block/{b}.json'), model)
+        write_json(os.path.join(ASSETS, f'blockstates/{b}.json'), {'variants': {'': {'model': f'{MODID}:block/{b}'}}})
+        write_json(os.path.join(ASSETS, f'models/item/{b}.json'), {'parent': f'{MODID}:block/{b}'})
+        self_drop(b)
+    write_json(os.path.join(ASSETS, 'models/block/multiblock_part.json'), {'textures': {'particle': f'{MODID}:block/gunmetal_casing'}})
+    write_json(os.path.join(ASSETS, 'blockstates/multiblock_part.json'), {'variants': {'': {'model': f'{MODID}:block/multiblock_part'}}})
+    TX.gunsmith_wrench().save(os.path.join(tex_dir, 'gunsmith_wrench.png'))
+    write_json(os.path.join(ASSETS, 'models/item/gunsmith_wrench.json'),
+               {'parent': 'minecraft:item/handheld', 'textures': {'layer0': f'{MODID}:item/gunsmith_wrench'}})
+    TX.tycoon_manual().save(os.path.join(tex_dir, 'tycoon_manual.png'))
+    item_model('tycoon_manual')
+    write_manual()
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'),
                {'replace': False, 'values': [f'{MODID}:shipping_crate', f'{MODID}:gunsmith_bench', f'{MODID}:drafting_table']})
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/pickaxe.json'),
                {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES]
-                + [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore', f'{MODID}:chlorophyte_block']})
+                + [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore', f'{MODID}:chlorophyte_block']
+                + [f'{MODID}:{b}' for b in ['gunmetal_casing', 'arms_machinery', 'power_coil', 'multiblock_part'] + list(MULTIBLOCK_INFO)]})
 
     # chlorophyte blocks, fluid, worldgen and tags
     TX.chlorophyte_ore().save(os.path.join(bdir, 'chlorophyte_ore.png'))
@@ -2505,12 +2825,18 @@ def main():
     spawner = lambda eid, w, lo, hi: OrderedDict([('type', f'{MODID}:{eid}'), ('weight', w), ('minCount', lo), ('maxCount', hi)])  # noqa: E731
     write_json(os.path.join(DATA, 'forge/biome_modifier/armed_undead.json'), {
         'type': 'forge:add_spawns', 'biomes': overworld,
-        'spawners': [spawner('gunner_zombie', 28, 1, 3), spawner('soldier_zombie', 12, 1, 3), spawner('juggernaut', 2, 1, 1)]})
+        'spawners': [spawner('gunner_zombie', 28, 1, 3), spawner('soldier_zombie', 12, 1, 3), spawner('juggernaut', 2, 1, 1),
+                     spawner('shock_trooper', 5, 1, 2), spawner('soul_reaper', 3, 1, 1), spawner('void_stalker', 3, 1, 2),
+                     spawner('demolisher', 2, 1, 1)]})
     write_json(os.path.join(DATA, 'forge/biome_modifier/frost_raiders.json'), {
         'type': 'forge:add_spawns', 'biomes': '#forge:is_snowy', 'spawners': [spawner('frost_raider', 18, 1, 3)]})
     write_json(os.path.join(DATA, 'forge/biome_modifier/blaze_troopers.json'), {
-        'type': 'forge:add_spawns', 'biomes': '#minecraft:is_nether', 'spawners': [spawner('blaze_trooper', 6, 1, 2)]})
-    write_json(os.path.join(RES, 'data/forge/tags/entity_types/bosses.json'), {'replace': False, 'values': [f'{MODID}:warlord']})
+        'type': 'forge:add_spawns', 'biomes': '#minecraft:is_nether', 'spawners': [spawner('blaze_trooper', 6, 1, 2),
+                                                                                 spawner('soul_reaper', 4, 1, 2)]})
+    write_json(os.path.join(DATA, 'forge/biome_modifier/void_stalkers.json'), {
+        'type': 'forge:add_spawns', 'biomes': '#minecraft:is_end', 'spawners': [spawner('void_stalker', 8, 1, 3)]})
+    write_json(os.path.join(RES, 'data/forge/tags/entity_types/bosses.json'), {'replace': False,
+                                                                                'values': [f'{MODID}:warlord', f'{MODID}:overlord']})
     for eid in ENEMIES:
         write_json(os.path.join(ASSETS, f'models/item/{eid}_spawn_egg.json'), {'parent': 'minecraft:item/template_spawn_egg'})
     os.makedirs(os.path.join(ASSETS, 'textures/entity/enemy'), exist_ok=True)
@@ -2533,7 +2859,8 @@ def main():
     tag('forge/tags/items/raw_materials', ['#forge:raw_materials/chlorophyte'])
     tag('forge/tags/fluids/molten_chlorophyte', [f'{MODID}:molten_chlorophyte', f'{MODID}:flowing_molten_chlorophyte'])
     tag('minecraft/tags/blocks/needs_diamond_tool', ore_ids)
-    tag('minecraft/tags/blocks/needs_iron_tool', [f'{MODID}:chlorophyte_block'])
+    tag('minecraft/tags/blocks/needs_iron_tool', [f'{MODID}:chlorophyte_block', f'{MODID}:gunmetal_casing', f'{MODID}:arms_machinery',
+                                                  f'{MODID}:power_coil'])
     metals = list(TINKER_METALS) + ['chlorophyte'] + list(ELEMENTS)
     for slot_, suffix in [('receiver', 'receiver'), ('barrel', 'barrel'), ('trigger', 'trigger_group'), ('stock', 'stock')]:
         values = [m(f'{t}_{suffix}') for t in TIERS]
@@ -2640,6 +2967,16 @@ def write_guide():
             'When several recipes fit the inputs (a Rifling Lathe with copper ingots, or an Arms Fabricator with the materials for a family of scopes), pick the output in the panel on the right. The machine remembers it.',
             'With JEI: click a machine\'s progress arrow to see its recipes, and press **+** on a recipe to move its ingredients from your '
             'inventory into the open machine and select it (shift-click fills as many sets as fit; a blueprint goes in once).\n',
+            '### Multiblocks (Gunsmith Wrench)\n',
+            'Build a 3x3x3 frame around a machine: top and bottom layers are Gunmetal Casings with a Power Coil in the centre; the '
+            'middle layer has casings in the corners, Arms Machinery on the four sides and the machine in the centre. Hit the middle '
+            'Arms Machinery of any side with the Gunsmith Wrench. The Arms Machinery blocks become item ports (insert ingredients, '
+            'pull products) and the Power Coils power ports (2M FE buffer, 50k FE/t). Break any block to take it apart again.\n',
+            '| Multiblock | Built around | Crafts at once | Speed | Energy per craft |', '|---|---|---|---|---|']
+    for mb, (n, base, par, spd, en) in MULTIBLOCK_INFO.items():
+        out.append(f'| **{n}** | {MACHINE_INFO[base][0]} | {par} | {spd:g}x | {round(en * 100)}% |')
+    out += ['\nGunsmith Wrench: forms multiblocks, reports a formed one\'s status and ports, turns Tycoon machines, sneak-use picks '
+            'them up, and in a crafting grid turns an ingot into a sheet (gun steel, tactical alloy, iron, copper, brass, gold).\n',
             '### Highlights: why the machines are worth it\n', '| Product | Machine input | Yield / note |', '|---|---|---|']
     for mtype in ['arms_foundry', 'rifling_lathe']:
         for prod, inp, note in GUIDE_MACHINE.get(mtype, []):
@@ -2770,7 +3107,8 @@ def write_guide():
     out += ['',
             '**Horde nights.** Every 7th night (config `hordeNightInterval`), at dusk, waves of armed undead come for every player in the '
             'Overworld: 5 waves (config `hordeWaves`), each bigger and tougher than the last, with Juggernauts from wave 3, elemental '
-            'troopers from wave 4 and a **Warlord** boss in the last wave. A boss bar counts what is left. Each wave cleared pays $100 x the '
+            'troopers from wave 3-4, Demolishers from wave 5 and a **Warlord** boss in the last wave (the **Overlord** from day 30, '
+            'and in hordes of 7+ waves). A boss bar counts what is left. Each wave cleared pays $100 x the '
             'wave number to everyone in the fight, and seeing the whole horde through gives each player a roll on the horde reward table '
             '(blueprints up to Legendary, ammo, grenades, cash, sometimes a War Horn). You can\'t sleep through a horde night. If everyone '
             'dies or runs more than 160 blocks away for 30 seconds, the horde wins and the rest of it crumbles to dust.\n',

@@ -1,0 +1,936 @@
+{
+  "title": "Field Manual",
+  "subtitle": "TaCZ Tycoon Edition",
+  "intro": "Make guns, sell guns, survive the guns pointed back at you. Pick a chapter.",
+  "chapters": [
+    {
+      "id": "start",
+      "title": "Getting Started",
+      "icon": "tacztycoon:tycoon_manual",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This is a gun business. You make money, spend it on machines and blueprints, turn cheap materials into guns and ammo, and sell them for more. Your balance and rank sit in the top-left corner."
+        },
+        {
+          "type": "heading",
+          "text": "The loop"
+        },
+        {
+          "type": "text",
+          "text": "1. Sell anything of value to the §lArms Dealer§r to get going."
+        },
+        {
+          "type": "text",
+          "text": "2. Buy materials, machines and blueprints from the §lShopkeeper§r."
+        },
+        {
+          "type": "text",
+          "text": "3. Power your machines, make parts and ammo, assemble guns in the §lArms Fabricator§r."
+        },
+        {
+          "type": "text",
+          "text": "4. Sell the guns, rank up, unlock better gear, build §lmultiblocks§r to make it all faster."
+        },
+        {
+          "type": "heading",
+          "text": "First purchases"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:combustion_generator",
+            "tacztycoon:arms_foundry",
+            "tacztycoon:rifling_lathe",
+            "tacztycoon:cartridge_loader",
+            "tacztycoon:drafting_table",
+            "tacztycoon:gunsmith_wrench"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Hire the two NPCs with contracts (see Traders). Use §l/tycoon balance§r for your money and §l/tycoon top§r for the leaderboard."
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Money and Ranks",
+      "icon": "tacztycoon:cash_bundle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every player has a bank balance. Selling raises your lifetime earnings, and those decide your rank. Each rank adds a 5% bonus to everything you sell and unlocks more of the shop."
+        },
+        {
+          "type": "heading",
+          "text": "Ranks"
+        },
+        {
+          "type": "text",
+          "text": "§l0. Street Hustler§r: from $0 earned"
+        },
+        {
+          "type": "text",
+          "text": "§l1. Back-Alley Gunsmith§r: from $5,000 earned"
+        },
+        {
+          "type": "text",
+          "text": "§l2. Arms Manufacturer§r: from $40,000 earned"
+        },
+        {
+          "type": "text",
+          "text": "§l3. Defense Contractor§r: from $200,000 earned"
+        },
+        {
+          "type": "text",
+          "text": "§l4. Arms Tycoon§r: from $1,000,000 earned"
+        },
+        {
+          "type": "heading",
+          "text": "Cash"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:cash_bundle",
+            "tacztycoon:cash_brick"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Cash Bundles ($100) and Cash Bricks ($1,000) drop from enemies and loot chests. Use one to bank it (sneak-use banks the whole stack)."
+        },
+        {
+          "type": "heading",
+          "text": "Shipping Crate"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:shipping_crate"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Feed it with hoppers, funnels or belts. Everything sellable is shipped to the Arms Dealer at 75% of the price and paid to whoever placed it: an automatic sales line."
+        }
+      ]
+    },
+    {
+      "id": "traders",
+      "title": "Traders",
+      "icon": "tacztycoon:shopkeeper_contract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The §lShopkeeper§r sells materials, machines, blueprints, attachments and gear, sorted by tab. Locked items show the rank they need. The §lArms Dealer§r buys guns, ammo, parts and materials; prices show before you sell."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:shopkeeper_contract",
+            "tacztycoon:arms_dealer_contract"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "A contract places that NPC where you use it. Only the player who hired one can pack it back up (sneak-use with an empty hand)."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power",
+      "icon": "tacztycoon:combustion_generator",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tycoon machines run on Forge Energy (FE). The §lCombustion Generator§r burns any furnace fuel into 60 FE/t and pushes it into machines next to it. Any FE source works too: Mekanism, Immersive Engineering, Create addons."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:combustion_generator"
+        },
+        {
+          "type": "text",
+          "text": "Machines hold 200k FE and take up to 4,000 FE/t. Multiblocks hold 2M FE and take 50,000 FE/t through their Power Coils."
+        }
+      ]
+    },
+    {
+      "id": "machines",
+      "title": "Machines",
+      "icon": "tacztycoon:arms_fabricator",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Arms Foundry"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:arms_foundry"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Smelts gun steel, polymer, tactical alloy, smokeless powder and brass at better ratios than any other route."
+        },
+        {
+          "type": "heading",
+          "text": "Rifling Lathe"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:rifling_lathe"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Turns barrels, casings, bullet heads and springs. Pick the output when several fit."
+        },
+        {
+          "type": "heading",
+          "text": "Cartridge Loader"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:cartridge_loader"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Loads casings, bullet heads and powder into the most rounds per batch. Nitro Propellant gives the best yield."
+        },
+        {
+          "type": "heading",
+          "text": "Arms Fabricator"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:arms_fabricator"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Assembles guns from parts plus a blueprint, crafts attachments, parts, chips, and legendary weapons."
+        },
+        {
+          "type": "heading",
+          "text": "Upgrades"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:overclock_chip",
+            "tacztycoon:efficiency_chip"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Each §lOverclock Chip§r adds +50% speed (+40% power); each §lEfficiency Chip§r cuts power by 15%. Up to 4 per slot, 2 slots."
+        },
+        {
+          "type": "heading",
+          "text": "Automation"
+        },
+        {
+          "type": "text",
+          "text": "Insert from any side (one item type per slot) and pull results from the output slot: hoppers, Create funnels and Mekanism pipes all work. FE goes in from any side. When several recipes fit, pick one in the panel on the right; the machine remembers it."
+        },
+        {
+          "type": "heading",
+          "text": "JEI"
+        },
+        {
+          "type": "text",
+          "text": "Click a machine's progress arrow to see what it makes. With the machine open, §l+§r on a recipe moves the ingredients in and selects it (shift-click: as many sets as fit)."
+        }
+      ]
+    },
+    {
+      "id": "wrench",
+      "title": "The Gunsmith Wrench",
+      "icon": "tacztycoon:gunsmith_wrench",
+      "blocks": [
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:gunsmith_wrench"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The engineer's tool of this mod."
+        },
+        {
+          "type": "text",
+          "text": "- §lForm multiblocks§r: hit the middle Arms Machinery of any side of a finished frame."
+        },
+        {
+          "type": "text",
+          "text": "- §lStatus§r: hit a formed multiblock for its speed, energy and which block is which port."
+        },
+        {
+          "type": "text",
+          "text": "- §lTurn§r a Tycoon machine by hitting it; §lsneak-hit§r to pick it up (contents drop)."
+        },
+        {
+          "type": "text",
+          "text": "- §lCrafting tool§r: an ingot and the wrench in a crafting grid make a sheet (gun steel, tactical alloy, iron, copper, brass, gold). Each use wears it a little."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:gunsmith_wrench"
+        }
+      ]
+    },
+    {
+      "id": "multiblocks",
+      "title": "Multiblocks",
+      "icon": "tacztycoon:arms_machinery",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Build a 3x3x3 frame around one of the four machines, then hit the middle Arms Machinery of any side with the Gunsmith Wrench. The frame turns into one big machine that runs the same recipes several at a time and faster, keeps the old machine's items, and has its own 2M FE buffer. Chips still work."
+        },
+        {
+          "type": "heading",
+          "text": "Building blocks"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:gunmetal_casing",
+            "tacztycoon:arms_machinery",
+            "tacztycoon:power_coil"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "20 Gunmetal Casings, 4 Arms Machinery and 2 Power Coils per machine."
+        },
+        {
+          "type": "heading",
+          "text": "Ports (automation)"
+        },
+        {
+          "type": "text",
+          "text": "The four §lArms Machinery§r blocks become item ports: insert ingredients and pull products there. The two §lPower Coils§r (top and bottom centre) take FE. The rest is casing."
+        },
+        {
+          "type": "text",
+          "text": "Use any side of the machine like its normal screen. Break any block to turn it all back into blocks (nothing is lost)."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:gunmetal_casing"
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:arms_machinery"
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:power_coil"
+        },
+        {
+          "type": "page"
+        },
+        {
+          "type": "heading",
+          "text": "Industrial Arms Foundry"
+        },
+        {
+          "type": "multiblock",
+          "core": "tacztycoon:arms_foundry"
+        },
+        {
+          "type": "text",
+          "text": "Around a §lArms Foundry§r. Runs its recipes §l4 at a time§r, §l2x§r as fast, at 80% of the energy per craft."
+        },
+        {
+          "type": "page"
+        },
+        {
+          "type": "heading",
+          "text": "Precision Lathe Array"
+        },
+        {
+          "type": "multiblock",
+          "core": "tacztycoon:rifling_lathe"
+        },
+        {
+          "type": "text",
+          "text": "Around a §lRifling Lathe§r. Runs its recipes §l4 at a time§r, §l2x§r as fast, at 80% of the energy per craft."
+        },
+        {
+          "type": "page"
+        },
+        {
+          "type": "heading",
+          "text": "Ammunition Plant"
+        },
+        {
+          "type": "multiblock",
+          "core": "tacztycoon:cartridge_loader"
+        },
+        {
+          "type": "text",
+          "text": "Around a §lCartridge Loader§r. Runs its recipes §l8 at a time§r, §l2x§r as fast, at 75% of the energy per craft."
+        },
+        {
+          "type": "page"
+        },
+        {
+          "type": "heading",
+          "text": "Gun Assembly Line"
+        },
+        {
+          "type": "multiblock",
+          "core": "tacztycoon:arms_fabricator"
+        },
+        {
+          "type": "text",
+          "text": "Around a §lArms Fabricator§r. Runs its recipes §l2 at a time§r, §l3x§r as fast, at 80% of the energy per craft."
+        }
+      ]
+    },
+    {
+      "id": "blueprints",
+      "title": "Blueprints",
+      "icon": "tacztycoon:blueprint",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every gun has one blueprint. It goes into the Arms Fabricator with the parts and is never used up."
+        },
+        {
+          "type": "heading",
+          "text": "Drafting Table"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:drafting_table"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Draws any blueprint from paper, blue dye and a few materials. Pick a tab or search, click a gun."
+        },
+        {
+          "type": "text",
+          "text": "Scrap: 4 paper, 1 dye, 2 iron. Standard: 6 paper, 1 dye, 2 gun steel. Military: 8 paper, 2 dye, 2 polymer, 1 gold. Elite: 8 paper, 2 dye, 2 alloy sheets, 1 diamond. Legendary: a Legendary Core and signature items."
+        },
+        {
+          "type": "text",
+          "text": "Other sources: the Shopkeeper, reverse-engineering a gun you own in the Arms Fabricator, and loot chests."
+        }
+      ]
+    },
+    {
+      "id": "guns",
+      "title": "Building Guns",
+      "icon": "tacztycoon:military_receiver",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the Arms Fabricator: the blueprint plus §lany§r receiver, barrel (two for long guns), trigger group and stock. Mix grades freely; the gun remembers its parts."
+        },
+        {
+          "type": "heading",
+          "text": "Grades"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:scrap_receiver",
+            "tacztycoon:standard_receiver",
+            "tacztycoon:military_receiver",
+            "tacztycoon:elite_receiver"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Scrap x0.90 damage, Standard x1.00, Military-Grade x1.10, Elite x1.20. Receiver and barrel count most. Tinkers metal parts count as Standard to Elite; Chlorophyte as Elite."
+        },
+        {
+          "type": "heading",
+          "text": "Selling"
+        },
+        {
+          "type": "text",
+          "text": "The Arms Dealer pays 1.5x the parts' value + $30 + 8% of the gun's list price. Better parts, better money."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:standard_receiver"
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "title": "Gunsmith Bench and Traits",
+      "icon": "tacztycoon:gunsmith_bench",
+      "blocks": [
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:gunsmith_bench"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Put a gun in the left slot and a part in the middle: the result swaps that part in (the old one comes back). Upgrade a gun without rebuilding it."
+        },
+        {
+          "type": "heading",
+          "text": "Material traits"
+        },
+        {
+          "type": "text",
+          "text": "Tinkers' metal parts (cobalt, manyullyn, hepatizon, queen's slime...) and elemental parts add traits that stack up to level IV: fire, frost, chain lightning, soul drain, void marks and more. Hover a gun to see them."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:blaze_gun_barrel",
+            "tacztycoon:cryo_gun_barrel",
+            "tacztycoon:storm_gun_barrel",
+            "tacztycoon:soul_gun_barrel",
+            "tacztycoon:ender_gun_barrel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special",
+      "title": "Special Guns",
+      "icon": "tacz:modern_kinetic_gun{GunId:\"tacztycoon:sunforge\"}",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Tycoon Arms"
+        },
+        {
+          "type": "text",
+          "text": "Original factory-line guns with their own models and tuned stats."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:rustbucket\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:hornet\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:marshal\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:bulldog\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:homesteader\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:vanguard\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:viper\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:longbow\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:thumper\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:warden\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:reaper\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:goliath\"}"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Elemental Arms"
+        },
+        {
+          "type": "text",
+          "text": "Built-in elements: blaze, cryo, storm, soul and ender."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:ember\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:hellhound\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:blaze_thrower\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:magma_mortar\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:glacier\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:avalanche\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:stormcaller\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:soulreaver\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:voidpiercer\"}"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Legendary"
+        },
+        {
+          "type": "text",
+          "text": "Rank 4 blueprints, a Legendary Core and signature items. Much stronger, with special effects."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:sunforge\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:nightfall\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:tempest\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:dragonbreath\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:thunderclap\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:ironwall\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:starfall\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:worldbreaker\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ammo",
+      "title": "Ammo and Grenades",
+      "icon": "tacztycoon:bullet_556x45",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Casings (Rifling Lathe) + bullet heads (Rifling Lathe) + powder (Arms Foundry) go into the Cartridge Loader. Nitro Propellant gives the most rounds per batch. The Ammunition Plant multiblock loads 8 batches at once."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:pistol_casings",
+            "tacztycoon:rifle_casings",
+            "tacztycoon:heavy_casings",
+            "tacztycoon:shotgun_hulls",
+            "tacztycoon:smokeless_powder",
+            "tacztycoon:nitro_propellant"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Grenades"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:frag_grenade",
+            "tacztycoon:incendiary_grenade",
+            "tacztycoon:smoke_grenade",
+            "tacztycoon:flashbang",
+            "tacztycoon:cryo_grenade",
+            "tacztycoon:shock_grenade"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "§lFrag Grenade§r: Bounces, then blows up after 2.5 seconds. Does not break blocks (configurable)."
+        },
+        {
+          "type": "text",
+          "text": "§lIncendiary Grenade§r: Bursts into flames: sets everything nearby on fire and leaves fire on the ground."
+        },
+        {
+          "type": "text",
+          "text": "§lSmoke Grenade§r: Lays a thick smoke screen for 12 seconds. Mobs inside lose track of you."
+        },
+        {
+          "type": "text",
+          "text": "§lFlashbang§r: Blinds and stuns everything that can see the flash."
+        },
+        {
+          "type": "text",
+          "text": "§lCryo Grenade§r: Flash-freezes everything within 5 blocks: frozen solid, slowed and weakened for 6 seconds."
+        },
+        {
+          "type": "text",
+          "text": "§lShock Grenade§r: An electric burst: chain lightning to everything within 5 blocks (more if wet) and a 3-second stun."
+        }
+      ]
+    },
+    {
+      "id": "armor",
+      "title": "Tactical Armour",
+      "icon": "tacztycoon:tactical_vest",
+      "blocks": [
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:tactical_helmet",
+            "tacztycoon:tactical_vest",
+            "tacztycoon:tactical_leggings",
+            "tacztycoon:tactical_boots",
+            "tacztycoon:heavy_tactical_helmet",
+            "tacztycoon:heavy_tactical_vest",
+            "tacztycoon:heavy_tactical_leggings",
+            "tacztycoon:heavy_tactical_boots"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Tactical armour cuts bullet damage by 6% per piece and blast damage by 3%; Heavy Tactical by 10% and 6%. A full heavy set shrugs off 40% of every bullet."
+        }
+      ]
+    },
+    {
+      "id": "chlorophyte",
+      "title": "Chlorophyte",
+      "icon": "tacztycoon:chlorophyte_ingot",
+      "blocks": [
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:chlorophyte_ore",
+            "tacztycoon:raw_chlorophyte",
+            "tacztycoon:chlorophyte_ingot"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Found deep under jungles; below y=32 it slowly spreads into mud and moss. Chlorophyte parts count as Elite."
+        }
+      ]
+    },
+    {
+      "id": "structures",
+      "title": "Structures and Loot",
+      "icon": "tacztycoon:war_horn",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gun shops, military bunkers, smuggler camps, Nether forges, frozen outposts and buried arms vaults hold loot chests with blueprints, parts, ammo and cash. Treasure maps in those chests lead to buried arms vaults."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:blueprint",
+            "tacztycoon:cash_bundle",
+            "tacztycoon:frag_grenade",
+            "tacztycoon:war_horn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enemies",
+      "title": "Armed Undead",
+      "icon": "tacztycoon:soldier_zombie_spawn_egg",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The dead carry real guns. They keep their distance, strafe, fire in bursts, reload, and club you up close. Every kill pays a bounty; they drop rounds, sometimes their gun, parts and blueprints."
+        },
+        {
+          "type": "heading",
+          "text": "Gunner Zombie"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:gunner_zombie_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Pistols, SMGs and shotguns (Scrap and Standard). Overworld at night. Bounty $15."
+        },
+        {
+          "type": "heading",
+          "text": "Zombie Soldier"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:soldier_zombie_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Assault rifles in tactical armour; better aim. Overworld at night from day 3. Bounty $25."
+        },
+        {
+          "type": "heading",
+          "text": "Juggernaut"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:juggernaut_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "LMGs and auto shotguns, heavy armour, 90 health, shrugs off knockback. Overworld at night from day 8. Bounty $60."
+        },
+        {
+          "type": "heading",
+          "text": "Blaze Trooper"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:blaze_trooper_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Blaze Elemental Arms; fireproof, sets you alight. The Nether. Bounty $35."
+        },
+        {
+          "type": "heading",
+          "text": "Frost Raider"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:frost_raider_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Glacier, Avalanche and marksman rifles; chills and slows you. Snowy biomes from day 3. Bounty $35."
+        },
+        {
+          "type": "heading",
+          "text": "Warlord"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:warlord_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Minigun or a Legendary; 320 health, boss bar, calls reinforcements. Last wave of a horde. Bounty $500."
+        },
+        {
+          "type": "heading",
+          "text": "Shock Trooper"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:shock_trooper_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Storm guns; hits stun, and every few seconds it arcs lightning into everyone near its target. Overworld at night from day 10; horde waves 3+. Bounty $45."
+        },
+        {
+          "type": "heading",
+          "text": "Soul Reaper"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:soul_reaper_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt. The Nether, and the Overworld from day 12; horde waves 4+. Bounty $50."
+        },
+        {
+          "type": "heading",
+          "text": "Void Stalker"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:void_stalker_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "SMGs and the Voidpiercer; blinks around you like an enderman, its hits blind and mark you. The End, and the Overworld from day 14; horde waves 4+. Bounty $50."
+        },
+        {
+          "type": "heading",
+          "text": "Demolisher"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:demolisher_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Mini-boss: 140 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds. Overworld at night from day 15; horde waves 5+. Bounty $120."
+        },
+        {
+          "type": "heading",
+          "text": "Overlord"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:overlord_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Boss: 650 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded. Last wave of late horde nights (day 30+) and of 7+ wave hordes. Bounty $1500."
+        }
+      ]
+    },
+    {
+      "id": "hordes",
+      "title": "Horde Nights",
+      "icon": "tacztycoon:war_horn",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every 7th night, at dusk, waves of armed undead come for every player in the Overworld, each bigger than the last. Shock Troopers join from wave 3, Soul Reapers and Void Stalkers from wave 4, Demolishers from wave 5."
+        },
+        {
+          "type": "text",
+          "text": "The last wave brings a boss: the §lWarlord§r, or from day 30 (and in hordes of 7+ waves) the §lOverlord§r, with grenade barrages, elite reinforcements and a shield when wounded. A boss bar counts what is left."
+        },
+        {
+          "type": "text",
+          "text": "Each wave you clear pays $100 x the wave number. Survive the whole horde for a roll on the reward table: blueprints up to Legendary, ammo, grenades, cash."
+        },
+        {
+          "type": "text",
+          "text": "You can't sleep through a horde night. If everyone dies or runs more than 160 blocks away for 30 seconds, the horde wins."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:war_horn"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "A §lWar Horn§r starts a horde on you whenever you like."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Commands and Tips",
+      "icon": "minecraft:command_block",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "§l/tycoon balance§r, §l/tycoon pay <player> <amount>§r, §l/tycoon top§r."
+        },
+        {
+          "type": "text",
+          "text": "Admins: §l/tycoon admin§r (give, take, set, reset) and §l/tycoon wave start|stop|status§r."
+        },
+        {
+          "type": "text",
+          "text": "Everything is in tacztycoon-common.toml: prices, rank bonus, enemy damage, horde nights, natural spawns."
+        },
+        {
+          "type": "text",
+          "text": "Lost this book? Craft one from a book and an iron ingot, or buy it from the Shopkeeper."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:tycoon_manual"
+        }
+      ]
+    }
+  ]
+}
