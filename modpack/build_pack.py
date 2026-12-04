@@ -123,7 +123,9 @@ def _ts(date):
 def env_of(project, entry):
     def norm(v):  # launchers may ask about "optional" files, so anything a side can run is required there
         return 'unsupported' if v == 'unsupported' else 'required'
-    client, server = norm(project.get('client_side')), norm(project.get('server_side'))
+    # The client gets every mod: singleplayer runs a server inside the game, so world generation and other
+    # "server" mods are needed there too (and Modrinth's side info is often wrong for Forge mods).
+    client, server = 'required', norm(project.get('server_side'))
     if project.get('project_type') == 'shader':
         client, server = 'required', 'unsupported'
     if entry and entry.get('client_only'):
@@ -188,6 +190,8 @@ def resolve(entries):
     while queue:
         project, entry, wanted_by = queue.pop(0)
         if project['id'] in chosen:
+            if wanted_by and wanted_by not in chosen[project['id']]['needed_by_all']:
+                chosen[project['id']]['needed_by_all'].append(wanted_by)
             if entry and chosen[project['id']]['dependency']:
                 chosen[project['id']].update({'dependency': False, 'category': entry['category']})
             continue
@@ -211,6 +215,7 @@ def resolve(entries):
             'url': primary['url'], 'sha1': primary['hashes']['sha1'], 'sha512': primary['hashes']['sha512'],
             'size': primary['size'], 'env': env_of(project, entry), 'dependency': entry is None,
             'category': entry['category'] if entry else 'Libraries', 'needed_by': wanted_by,
+            'needed_by_all': [wanted_by] if wanted_by else [],
             'incompatible': [], 'license': (project.get('license') or {}).get('id', ''),
         }
         chosen[project['id']] = rec
@@ -223,19 +228,22 @@ def resolve(entries):
             if not pid:
                 continue
             kind = dep.get('dependency_type')
-            if kind == 'required' and pid not in chosen:
+            if kind == 'required' and pid in chosen:
+                if project['slug'] not in chosen[pid]['needed_by_all']:
+                    chosen[pid]['needed_by_all'].append(project['slug'])
+            elif kind == 'required':
                 dp = api(f'/project/{pid}')
                 if dp:
                     queue.append((dp, None, project['slug']))
             elif kind == 'incompatible':
                 rec['incompatible'].append(pid)
-    # mods may need each other's side: a library is needed wherever a mod that needs it runs
+    # a library is needed wherever a mod that needs it runs
     by_slug = {r['slug']: r for r in chosen.values()}
     for r in chosen.values():
-        if r['needed_by'] and r['needed_by'] in by_slug:
-            parent = by_slug[r['needed_by']]['env']
+        for parent in r['needed_by_all']:
+            env = by_slug[parent]['env'] if parent in by_slug else {}
             for side in ('client', 'server'):
-                if parent[side] == 'required' and r['env'][side] == 'unsupported':
+                if env.get(side) == 'required' and r['env'][side] == 'unsupported':
                     r['env'][side] = 'required'
     for r in chosen.values():
         for pid in r['incompatible']:

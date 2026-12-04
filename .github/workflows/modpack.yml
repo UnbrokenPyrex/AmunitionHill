@@ -132,6 +132,8 @@ jobs:
           ( cd srv && tail -n +1 -f cmds.txt | timeout 3600 ./run.sh nogui > console.log 2>&1 ) &
           for i in $(seq 1 240); do grep -q "Done (" srv/logs/latest.log 2>/dev/null && break; sleep 5; done
           grep -q "Done (" srv/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 srv/console.log; }
+          mkdir -p shots
+          shot() { sleep "${2:-0}"; import -window root "shots/$1.png"; }
           FORGE=$(cat build/forge.txt)
           ~/.local/bin/portablemc --main-dir "$PWD/client" start "forge::$FORGE" -u TycoonCI --resolution 1280x720 \
               --jvm-arg=-Xmx6G --jvm-arg=-Xms2G --jvm-arg=-XX:+UseG1GC --join-server 127.0.0.1 > client/console.log 2>&1 &
@@ -139,15 +141,15 @@ jobs:
           for i in $(seq 1 300); do
             grep -q "TycoonCI joined the game" srv/logs/latest.log 2>/dev/null && break
             kill -0 $PMC 2>/dev/null || { echo "the client stopped"; break; }
+            grep -q "Mod Loading has failed\|Minecraft Crash Report\|Crash report saved" client/console.log 2>/dev/null && { echo "the client crashed"; sleep 5; shot 00_crash; break; }
             grep -q "lost connection\|Disconnected" srv/logs/latest.log 2>/dev/null && { echo "the client was disconnected"; sleep 10; break; }
             sleep 5
           done
           echo "waited $((i * 5)) s"
-          mkdir -p shots
-          shot() { sleep "${2:-0}"; import -window root "shots/$1.png"; }
           if ! grep -q "TycoonCI joined the game" srv/logs/latest.log; then
             echo "::warning::client never joined"; shot 00_failed
-            tail -n 80 client/console.log; tail -n 60 client/logs/latest.log
+            grep -E "Failure message|Mod ID: |Currently, |Caused by|Exception|Mixin apply|mixin.*failed|Description:" client/console.log | grep -v "^\s*at " | sort | uniq -c | sort -rn | head -n 40
+            tail -n 40 client/console.log
             exit 0
           fi
           echo "client joined"
