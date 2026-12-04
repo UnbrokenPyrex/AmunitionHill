@@ -70,7 +70,7 @@ The **Drafting Table** (crafting table + paper + 2 blue dye + planks, or $250 fr
 | Tycoon Arms / Elemental Arms | its tier's cost + 1 of its signature item |
 | Legendary | 8 paper, 2 blue dye, a Legendary Core + its signature items |
 
-JEI shows every drafting recipe.
+JEI shows every drafting recipe; with the Drafting Table open, its **+** button draws the blueprint (shift-click: as many as you can afford, up to 16).
 
 ## Elemental weapons and parts
 
@@ -144,7 +144,7 @@ All four run on **Forge Energy**: use the *Combustion Generator* (burns any furn
 * **Automation:** insert from any side, pull from the output slot (hoppers, Create funnels, Mekanism transporters).
 * **Blueprints** are never used up. Draw any of them at the **Drafting Table** (below), buy them from the Shopkeeper, find them in structures, or reverse-engineer a gun you own: Fabricator + the gun + 8 paper + blue dye (you keep the gun).
 * **Picking an output:** attachments of the same family and tier share materials. Load them and click the one you want in the panel on the right; the machine remembers it.
-* **JEI** shows every machine recipe when it's installed.
+* **JEI** shows every machine recipe when it's installed. With a machine open, a recipe's **+** button moves the ingredients from your inventory into the machine and selects that recipe (shift-click: as many sets as fit). Clicking a machine's progress arrow opens its recipes. JEI only needs to be installed on the client.
 
 ### More efficient than the regular way
 

@@ -26,8 +26,8 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     private static final int ENERGY_Y = 17;
     private static final int ENERGY_W = 10;
     private static final int ENERGY_H = 54;
-    private static final int ARROW_X = 92;
-    private static final int ARROW_Y = 34;
+    public static final int ARROW_X = 92;
+    public static final int ARROW_Y = 34;
 
     private List<MachineRecipe> candidates = new ArrayList<>();
 
@@ -54,6 +54,15 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     private boolean showPicker() {
         return this.candidates.size() > 1;
+    }
+
+    /** The recipe picker beside the GUI, so JEI keeps its item list clear of it. */
+    public List<net.minecraft.client.renderer.Rect2i> extraAreas() {
+        if (!showPicker()) {
+            return List.of();
+        }
+        int rows = (this.candidates.size() + pickCols() - 1) / pickCols();
+        return List.of(new net.minecraft.client.renderer.Rect2i(pickerX(), pickerY(), pickCols() * 18 + 8, 20 + rows * 18));
     }
 
     private int pickerX() {

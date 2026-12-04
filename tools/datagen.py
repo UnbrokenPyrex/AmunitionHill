@@ -2637,7 +2637,9 @@ def write_guide():
         out.append(f'| **{name}** | {desc} |')
     out += ['\nUpgrades: each **Overclock Chip** adds +50% speed (+40% power); each **Efficiency Chip** cuts power by 15%. Up to 4 per slot, 2 slots.',
             'Automation: insert from any side (one item type per slot), pull results from the output slot (hoppers, Create funnels, Mekanism pipes). Machines accept FE from any side.',
-            'When several recipes fit the inputs (a Rifling Lathe with copper ingots, or an Arms Fabricator with the materials for a family of scopes), pick the output in the panel on the right. The machine remembers it.\n',
+            'When several recipes fit the inputs (a Rifling Lathe with copper ingots, or an Arms Fabricator with the materials for a family of scopes), pick the output in the panel on the right. The machine remembers it.',
+            'With JEI: click a machine\'s progress arrow to see its recipes, and press **+** on a recipe to move its ingredients from your '
+            'inventory into the open machine and select it (shift-click fills as many sets as fit; a blueprint goes in once).\n',
             '### Highlights: why the machines are worth it\n', '| Product | Machine input | Yield / note |', '|---|---|---|']
     for mtype in ['arms_foundry', 'rifling_lathe']:
         for prod, inp, note in GUIDE_MACHINE.get(mtype, []):
@@ -2717,7 +2719,8 @@ def write_guide():
     out += ['\n## Drafting Table: craft any blueprint\n',
             'The **Drafting Table** (crafting table + paper + 2 blue dye + planks, or $250 from the Shopkeeper) draws blueprints without '
             'needing the gun. Open it, pick a tab (Scrap, Standard, Military-Grade, Elite, Tycoon Arms, Elemental Arms, Legendary) or search '
-            'by name, and click a gun: the materials come out of your inventory. Red cost icons are the ones you are missing.\n',
+            'by name, and click a gun: the materials come out of your inventory. Red cost icons are the ones you are missing. With JEI '
+            'installed, the **+** button on a drafting recipe draws it too (shift-click: as many as you can afford, up to 16).\n',
             '| Blueprint | Cost |', '|---|---|',
             '| Scrap gun | 4 paper, 1 blue dye, 2 iron ingots |',
             '| Standard gun | 6 paper, 1 blue dye, 2 gun steel ingots |',
