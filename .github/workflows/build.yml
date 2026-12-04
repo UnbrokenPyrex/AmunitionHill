@@ -394,7 +394,7 @@ jobs:
             sleep 1
             echo "execute as TycoonCI run tycoon prestige confirm" | cmd
             shot 89_prestige 1.5
-            xdotool key l; sleep 2; xdotool mousemove 396 116; sleep 0.3; xdotool click 1; sleep 1.5; away; shot 90_advancements
+            xdotool key l; sleep 2; xdotool mousemove 490 116; sleep 0.3; xdotool click 1; sleep 1.5; away; shot 90_advancements
             xdotool key Escape; sleep 1
             echo "kill @e[tag=v7target]" | cmd
             echo "kill @e[tag=lineup]" | cmd
