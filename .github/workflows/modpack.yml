@@ -134,12 +134,15 @@ jobs:
           grep -q "Done (" srv/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 srv/console.log; }
           FORGE=$(cat build/forge.txt)
           ~/.local/bin/portablemc --main-dir "$PWD/client" start "forge::$FORGE" -u TycoonCI --resolution 1280x720 \
-              --jvm-args="-Xmx6G -Xms2G -XX:+UseG1GC" --join-server 127.0.0.1 > client/console.log 2>&1 &
+              --jvm-arg=-Xmx6G --jvm-arg=-Xms2G --jvm-arg=-XX:+UseG1GC --join-server 127.0.0.1 > client/console.log 2>&1 &
+          PMC=$!
           for i in $(seq 1 300); do
             grep -q "TycoonCI joined the game" srv/logs/latest.log 2>/dev/null && break
-            grep -q "Crash Report\|Mismatched mod\|lost connection\|Disconnected" client/console.log srv/logs/latest.log 2>/dev/null && [ $i -gt 30 ] && break
+            kill -0 $PMC 2>/dev/null || { echo "the client stopped"; break; }
+            grep -q "lost connection\|Disconnected" srv/logs/latest.log 2>/dev/null && { echo "the client was disconnected"; sleep 10; break; }
             sleep 5
           done
+          echo "waited $((i * 5)) s"
           mkdir -p shots
           shot() { sleep "${2:-0}"; import -window root "shots/$1.png"; }
           if ! grep -q "TycoonCI joined the game" srv/logs/latest.log; then
