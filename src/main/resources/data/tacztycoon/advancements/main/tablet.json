@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/machine",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:tycoon_tablet"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.tablet.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.tablet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "tablet"
+      }
+    }
+  }
+}

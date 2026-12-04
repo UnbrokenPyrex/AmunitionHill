@@ -70,6 +70,10 @@ public class GunsmithWrenchItem extends Item {
                             level.getBlockState(pos.relative(ctx.getClickedFace().getOpposite())).getBlock().getName())
                             .withStyle(ChatFormatting.GREEN), true);
                     ctx.getItemInHand().hurtAndBreak(1, player, p -> p.broadcastBreakEvent(ctx.getHand()));
+                    if (level.getServer() != null) {
+                        com.tacztycoon.tablet.MachineIndex.get(level.getServer())
+                                .claim(level, pos.relative(ctx.getClickedFace().getOpposite()), player.getUUID());
+                    }
                 } else {
                     player.displayClientMessage(problem.copy().withStyle(ChatFormatting.RED), true);
                 }

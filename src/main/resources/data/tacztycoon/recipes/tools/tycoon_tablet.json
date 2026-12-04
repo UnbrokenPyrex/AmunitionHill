@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "SRS",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "P": {
+      "tag": "forge:glass_panes"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "G": {
+      "tag": "forge:ingots/gold"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:tycoon_tablet"
+  }
+}

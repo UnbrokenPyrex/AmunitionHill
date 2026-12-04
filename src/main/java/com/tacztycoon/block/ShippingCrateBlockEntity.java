@@ -45,6 +45,15 @@ public class ShippingCrateBlockEntity extends BlockEntity {
         super(ModBlockEntities.SHIPPING_CRATE.get(), pos, state);
     }
 
+    public long totalPaid() {
+        return totalPaid;
+    }
+
+    @javax.annotation.Nullable
+    public UUID owner() {
+        return owner;
+    }
+
     public void setOwner(UUID owner, String name) {
         this.owner = owner;
         this.ownerName = name == null ? "" : name;
@@ -70,7 +79,7 @@ public class ShippingCrateBlockEntity extends BlockEntity {
             double exact = base * rate + carry;
             long rounded = (long) Math.floor(exact);
             carry = exact - rounded;
-            totalPaid += EconomyService.payForGoods(server, owner, rounded, 1.0D);
+            totalPaid += EconomyService.payForGoods(server, owner, rounded, 1.0D, com.tacztycoon.economy.IncomeLog.Source.CRATES);
             com.tacztycoon.orders.Orders.get(server).deliver(server, owner, stack);
             needsSync = true;
             setChanged();

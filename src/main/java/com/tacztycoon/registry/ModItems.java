@@ -51,6 +51,8 @@ public final class ModItems {
             () -> new DescribedBlockItem(ModBlocks.POWER_COIL.get(), new Item.Properties()));
     public static final RegistryObject<Item> GUNSMITH_WRENCH = ITEMS.register("gunsmith_wrench",
             () -> new com.tacztycoon.item.GunsmithWrenchItem(new Item.Properties().durability(512).rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> TYCOON_TABLET = ITEMS.register("tycoon_tablet",
+            () -> new com.tacztycoon.item.TycoonTabletItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> TYCOON_MANUAL = ITEMS.register("tycoon_manual",
             () -> new com.tacztycoon.item.TycoonManualItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 

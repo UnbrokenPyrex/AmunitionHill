@@ -267,6 +267,9 @@ public final class TycoonCommand {
     private static int open(CommandSourceStack source, ServerPlayer player, BlockPos pos) {
         player.closeContainer();
         BlockState state = player.serverLevel().getBlockState(pos);
+        if (com.tacztycoon.tablet.MachineIndex.tracked(state)) {
+            com.tacztycoon.tablet.MachineIndex.get(player.server).claim(player.serverLevel(), pos, player.getUUID());
+        }
         InteractionResult r = state.use(player.serverLevel(), player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
         source.sendSuccess(() -> Component.literal("Used " + state.getBlock().getName().getString() + " for "

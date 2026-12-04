@@ -401,7 +401,7 @@ public final class WaveManager {
             double perWave = TycoonConfig.COMMON.waveRewardCash.get();
             long cents = Money.toCents(perWave * wave);
             for (ServerPlayer p : online) {
-                long paid = EconomyService.payForGoods(p.server, p.getUUID(), cents, 1.0D);
+                long paid = EconomyService.payForGoods(p.server, p.getUUID(), cents, 1.0D, com.tacztycoon.economy.IncomeLog.Source.BOUNTIES);
                 p.sendSystemMessage(Component.translatable("message.tacztycoon.wave_cleared", wave, maxWaves, Money.format(paid))
                         .withStyle(ChatFormatting.GOLD));
                 EconomyService.sync(p);

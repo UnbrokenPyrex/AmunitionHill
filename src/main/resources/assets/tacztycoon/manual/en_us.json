@@ -595,6 +595,47 @@
       ]
     },
     {
+      "id": "tablet",
+      "title": "Tycoon Tablet",
+      "icon": "tacztycoon:tycoon_tablet",
+      "blocks": [
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:tycoon_tablet"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Your business in your pocket. Use it anywhere:"
+        },
+        {
+          "type": "text",
+          "text": "- **Overview**: balance, rank progress, sales bonus, company account, income for the last 7 days and 24 hours, and today's money by source (sales, crates, orders, bounties, market)."
+        },
+        {
+          "type": "text",
+          "text": "- **Machines**: every machine, multiblock, generator, bench, Drafting Table, turret and Shipping Crate you own, with what it is doing, its power, progress, where it is and how far. Problems first; filter for problems or turrets."
+        },
+        {
+          "type": "text",
+          "text": "- **Orders**: your delivery orders, progress and deadlines."
+        },
+        {
+          "type": "text",
+          "text": "Everything you place is yours. Blocks placed before you had a tablet join the list the first time you open them."
+        },
+        {
+          "type": "text",
+          "text": "Carry a tablet and it warns you in chat when a machine runs out of power or fills its output, when a turret runs out of ammo, and about orders due today. The **bell** in the corner turns alerts off."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:tycoon_tablet"
+        }
+      ]
+    },
+    {
       "id": "blueprints",
       "title": "Blueprints",
       "icon": "tacztycoon:blueprint",

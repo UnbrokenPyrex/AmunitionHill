@@ -1637,3 +1637,37 @@ def license_paper(seal, ribbon, mark='$'):
     if mark == '$':
         _put(img, [(12, 10), (12, 11)], edge)
     return img
+
+
+def tycoon_tablet():
+    """The Tycoon Tablet: a dark slate with a lit screen showing a rising green graph and a gold coin."""
+    img = _img16()
+    body, edge, hi = '#2a2f37', '#16191e', '#4a525e'
+    for y in range(1, 15):
+        for x in range(2, 14):
+            _put(img, [(x, y)], body)
+    for x in range(3, 13):
+        _put(img, [(x, 0)], edge)
+        _put(img, [(x, 15)], edge)
+    for y in range(1, 15):
+        _put(img, [(1, y)], edge)
+        _put(img, [(14, y)], edge)
+    _put(img, [(2, 1), (13, 1), (2, 14), (13, 14)], edge)
+    for x in range(3, 13):
+        _put(img, [(x, 1)], hi)
+    # screen
+    for y in range(3, 12):
+        for x in range(3, 13):
+            _put(img, [(x, y)], '#0f2a3f' if y < 7 else '#123247')
+    # grid line and rising graph
+    for x in range(3, 13):
+        _put(img, [(x, 9)], '#1c4560')
+    graph = [(3, 10), (4, 10), (5, 9), (6, 9), (7, 8), (8, 8), (9, 6), (10, 7), (11, 5), (12, 4)]
+    _put(img, graph, '#5bd46a')
+    _put(img, [(12, 4), (11, 5)], '#a8f0b0')
+    # gold coin top-left of the screen
+    _put(img, [(4, 4), (5, 4), (4, 5), (5, 5)], '#e8b830')
+    _put(img, [(4, 4)], '#fff0a0')
+    # home button
+    _put(img, [(7, 13), (8, 13)], '#5a6270')
+    return img

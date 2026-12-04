@@ -20,7 +20,7 @@ gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorop
 
 ## Install
 
-1. Download `tacztycoon-7.0.0.jar` (see *Download* below).
+1. Download `tacztycoon-7.1.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -156,6 +156,16 @@ The **Drafting Table** now runs jobs: right-click a blueprint in its list to mak
 * **Business licenses** (Shopkeeper, Licenses tab; use once, permanent): Sales License Bronze/Silver/Gold (+5% on every sale each), Bounty License (+50% bounties), Logistics License (Shipping Crates pay 85% instead of 75%), Contractor License (+2 delivery orders), Defence License (turrets earn the full bounty).
 * **Black Market**: a Shopkeeper tab with six rare offers that change every in-game day (Legendary Cores and blueprints, elite guns and parts, chips, netherite, totems), one of each per player per day.
 * **Prestige**: at Arms Tycoon with $1,000,000 in cash, `/tycoon prestige` trades your cash and rank for a permanent **+10%** on every sale and a star next to your rank. Each prestige needs $1M more.
+
+## Tycoon Tablet
+
+The **Tycoon Tablet** (craft it from gun steel sheets, glass, redstone and gold, or buy it for $1,500) is your business in your pocket:
+
+* **Overview**: balance, rank progress, sales bonus, company account, income for the last 7 days and the last 24 in-game hours, and today's money by source (sales, Shipping Crates, orders, bounties, market).
+* **Machines**: every machine, multiblock, generator, Gunsmith Bench, Drafting Table, Sentry Turret and Shipping Crate you own, with what it is doing (working, idle, no power, output full, out of ammo...), its power and progress, its coordinates and how far away it is. Problems are listed first; filter for problems or turrets.
+* **Orders**: your delivery orders with progress and deadlines.
+
+Everything you place is yours; blocks placed before 7.1 join your list the first time you open them (`/tycoon admin claim <player> <from> <to>` hands a whole area to a player). Carrying a tablet warns you in chat when one of your machines runs out of power or fills its output, when a turret runs out of ammo or power, and about orders due today; the bell in the tablet turns the alerts off.
 
 ## Advancements and sounds
 
@@ -377,6 +387,7 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 | `/tycoon market` / `market sell <price>` | The player market / list the item in your hand |
 | `/tycoon company [create\|invite\|join\|leave\|kick\|deposit\|withdraw\|share\|disband\|list]` | Companies and their shared account |
 | `/tycoon prestige [confirm]` | Trade the top rank and $1M+ for a permanent sales bonus |
+| `/tycoon admin claim <player> <from> <to>` | (op) Give a player every Tycoon block in an area, for their Tycoon Tablet |
 | `/tycoon admin give\|take\|set\|setlifetime <player> <amount>` | Admin money tools (op) |
 | `/tycoon admin reset <player>` | Reset an account (op) |
 | `/tycoon wave start [player] [waves]` | Call a horde of armed undead on a player (op) |
@@ -426,7 +437,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-7.0.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-7.1.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Building from source

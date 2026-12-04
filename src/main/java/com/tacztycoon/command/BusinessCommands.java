@@ -97,6 +97,13 @@ public final class BusinessCommands {
                                                                 .executes(ctx -> forceOrder(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                                                         net.minecraft.commands.arguments.ResourceLocationArgument.getId(ctx, "item"),
                                                                         IntegerArgumentType.getInteger(ctx, "amount"))))))))
+                        .then(Commands.literal("claim")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("from", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                                                .then(Commands.argument("to", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                                                        .executes(ctx -> claim(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                                                net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "from"),
+                                                                net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "to")))))))
                         .then(Commands.literal("perk")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("perk", StringArgumentType.word())
@@ -170,6 +177,27 @@ public final class BusinessCommands {
         Orders.Order o = Orders.get(p.server).force(p.server, p.getUUID(), item, amount);
         src.sendSuccess(() -> Component.literal("Order set: " + amount + " x " + itemId + " for " + Money.format(o.reward)), true);
         return 1;
+    }
+
+    /** Makes a player the owner of every Tycoon block in a box (it then shows on their Tycoon Tablet). */
+    private static int claim(CommandSourceStack src, ServerPlayer p, net.minecraft.core.BlockPos from, net.minecraft.core.BlockPos to) {
+        long volume = (long) (Math.abs(from.getX() - to.getX()) + 1) * (Math.abs(from.getY() - to.getY()) + 1) * (Math.abs(from.getZ() - to.getZ()) + 1);
+        if (volume > 262144L) {
+            src.sendFailure(Component.literal("Too big (" + volume + " blocks, max 262144)"));
+            return 0;
+        }
+        var level = src.getLevel();
+        var index = com.tacztycoon.tablet.MachineIndex.get(src.getServer());
+        int n = 0;
+        for (net.minecraft.core.BlockPos pos : net.minecraft.core.BlockPos.betweenClosed(from, to)) {
+            if (com.tacztycoon.tablet.MachineIndex.tracked(level.getBlockState(pos))) {
+                index.set(level, pos, p.getUUID());
+                n++;
+            }
+        }
+        int count = n;
+        src.sendSuccess(() -> Component.literal("Claimed " + count + " Tycoon blocks for " + p.getGameProfile().getName()), true);
+        return count;
     }
 
     // ------------------------------------------------------------------ companies

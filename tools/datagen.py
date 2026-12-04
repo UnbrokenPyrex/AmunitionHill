@@ -2056,6 +2056,10 @@ LANG.update({
     'item.tacztycoon.gunsmith_wrench.line2': 'Hit a formed multiblock for its status and which ports are where.',
     'item.tacztycoon.gunsmith_wrench.line3': 'Turns Tycoon machines; sneak-use to pick one up (contents drop).',
     'item.tacztycoon.gunsmith_wrench.line4': 'Crafting tool: ingot + wrench = sheet (wears the wrench a little).',
+    'item.tacztycoon.tycoon_tablet': 'Tycoon Tablet',
+    'item.tacztycoon.tycoon_tablet.desc': 'Your money, income, machines, turrets and orders, from anywhere. Warns you when something stops.',
+    'item.tacztycoon.tycoon_tablet.alerts_on': 'Alerts: on (bell in the tablet)',
+    'item.tacztycoon.tycoon_tablet.alerts_off': 'Alerts: off (bell in the tablet)',
     'item.tacztycoon.tycoon_manual': 'Tycoon Field Manual',
     'item.tacztycoon.tycoon_manual.desc': 'Everything about the Tycoon Edition: money, machines, multiblocks, guns, enemies.',
     'gui.tacztycoon.manual.contents': 'Contents',
@@ -2082,6 +2086,8 @@ shaped('multiblock/power_coil', ['CCC', 'CRC', 'SSS'],
        {'C': T('forge:ingots/copper'), 'R': T('forge:storage_blocks/redstone'), 'S': GSS_}, result(m('power_coil')))
 shaped('tools/gunsmith_wrench', [' GG', ' IG', 'I  '], {'G': GM_, 'I': T('forge:ingots/iron')}, result(m('gunsmith_wrench')))
 shapeless('tools/tycoon_manual', [I('minecraft:book'), T('forge:ingots/iron')], result(m('tycoon_manual')))
+shaped('tools/tycoon_tablet', ['SPS', 'SRS', 'SGS'],
+       {'S': GSS_, 'P': T('forge:glass_panes'), 'R': T('forge:dusts/redstone'), 'G': T('forge:ingots/gold')}, result(m('tycoon_tablet')))
 # the wrench as a hammer: ingot -> sheet by hand
 WRENCH_ = I(m('gunsmith_wrench'))
 shapeless('tools/wrench_gun_steel_sheet', [WRENCH_, GM_], result(m('gun_steel_sheet')))
@@ -2343,7 +2349,7 @@ SHOP['40_gear'] = ('gear', [
     offer(m('incendiary_grenade'), 4, 160, 2), offer(m('cryo_grenade'), 4, 200, 2), offer(m('shock_grenade'), 4, 220, 2),
     offer(m('drafting_table'), 1, 250),
     offer(m('war_horn'), 1, 600, 1),
-    offer(m('gunsmith_wrench'), 1, 120), offer(m('tycoon_manual'), 1, 15),
+    offer(m('gunsmith_wrench'), 1, 120), offer(m('tycoon_manual'), 1, 15), offer(m('tycoon_tablet'), 1, 1500),
     offer(m('gunmetal_casing'), 4, 180, 2), offer(m('arms_machinery'), 1, 450, 2), offer(m('power_coil'), 1, 380, 2),
     offer(m('tactical_helmet'), 1, 150, 1), offer(m('tactical_vest'), 1, 250, 1), offer(m('tactical_leggings'), 1, 220, 1),
     offer(m('tactical_boots'), 1, 130, 1),
@@ -2518,6 +2524,8 @@ ADVANCEMENTS = OrderedDict([
     ('blueprint', ('machine', m('blueprint'), 'Draftsman', 'Get a blueprint.', 'task', {'c': has(m('blueprint'))})),
     ('auto_draft', ('blueprint', m('drafting_table'), 'Paper Pusher', 'Give a Drafting Table an automatic job.', 'task',
                     {'c': ev('auto_draft')})),
+    ('tablet', ('machine', m('tycoon_tablet'), 'Remote Management', 'Check on your business with a Tycoon Tablet.', 'task',
+                {'c': ev('tablet')})),
     ('wrench', ('machine', m('gunsmith_wrench'), 'Wrench Wielder', 'Get a Gunsmith Wrench.', 'task', {'c': has(m('gunsmith_wrench'))})),
     ('multiblock', ('wrench', m('arms_machinery'), 'Think Bigger', 'Form a multiblock with the Gunsmith Wrench.', 'goal',
                     {'c': ev('multiblock')})),
@@ -2653,6 +2661,49 @@ LANG.update({
                                            'on every sale. Needs %s. Click here, or type /tycoon prestige confirm.',
     'message.tacztycoon.prestige_done': '%s reached Prestige %s! %s',
     'message.tacztycoon.prestige_title': 'Prestige %s: +%s%% on every sale',
+})
+
+# =====================================================================
+# 12c. TYCOON TABLET (7.1): lang for the tablet screen and its alerts (Java: tablet/, client/screen/TabletScreen)
+# =====================================================================
+TABLET_STATES = ['Working', 'Idle', 'No power', 'Output full', 'Pick a recipe', 'Off (redstone)', 'Not loaded', 'Out of ammo',
+                 'No gun', 'Engaging', 'Reloading', 'No fuel', 'Needs materials']
+for _i, _st in enumerate(TABLET_STATES):
+    LANG[f'gui.tacztycoon.tablet.state.{_i}'] = _st
+for _i, _src in enumerate(['Sales', 'Crates', 'Orders', 'Bounties', 'Market', 'Other']):
+    LANG[f'gui.tacztycoon.tablet.source.{_i}'] = _src
+LANG.update({
+    'gui.tacztycoon.tablet.tab.overview': 'Overview', 'gui.tacztycoon.tablet.tab.machines': 'Machines',
+    'gui.tacztycoon.tablet.tab.orders': 'Orders', 'gui.tacztycoon.tablet.loading': 'Connecting...',
+    'gui.tacztycoon.tablet.clock': 'Day %s  %s', 'gui.tacztycoon.tablet.balance': 'BALANCE',
+    'gui.tacztycoon.tablet.to_next': '%s to %s', 'gui.tacztycoon.tablet.top_rank': 'Top rank reached',
+    'gui.tacztycoon.tablet.sales': 'Every sale pays x%s', 'gui.tacztycoon.tablet.company': 'COMPANY',
+    'gui.tacztycoon.tablet.no_company': 'No company (/tycoon company)', 'gui.tacztycoon.tablet.machines_card': 'MACHINES',
+    'gui.tacztycoon.tablet.machines_sum': '%s owned, %s busy', 'gui.tacztycoon.tablet.machines_problems': ', %s need you',
+    'gui.tacztycoon.tablet.week': 'LAST 7 DAYS', 'gui.tacztycoon.tablet.today': 'Today',
+    'gui.tacztycoon.tablet.hours': 'LAST 24 HOURS', 'gui.tacztycoon.tablet.today_total': 'Earned today: %s',
+    'gui.tacztycoon.tablet.filter.all': 'All %s', 'gui.tacztycoon.tablet.filter.problems': 'Problems %s',
+    'gui.tacztycoon.tablet.filter.turrets': 'Turrets %s', 'gui.tacztycoon.tablet.busy_count': '%s busy',
+    'gui.tacztycoon.tablet.empty_machines': 'No machines yet.', 'gui.tacztycoon.tablet.empty_filter': 'Nothing here.',
+    'gui.tacztycoon.tablet.empty_machines2': 'Every machine, multiblock, bench, Drafting Table, turret and Shipping Crate you place shows up '
+                                             'here. Open older ones once to add them.',
+    'gui.tacztycoon.tablet.batch': 'x%s at once, %s FE/t', 'gui.tacztycoon.tablet.fe_t': '%s FE/t',
+    'gui.tacztycoon.tablet.burning': 'burning fuel', 'gui.tacztycoon.tablet.turret': '%s kills, %s rounds left',
+    'gui.tacztycoon.tablet.no_job': 'no automatic job', 'gui.tacztycoon.tablet.job': '%s drawn:',
+    'gui.tacztycoon.tablet.crate': 'paid %s so far', 'gui.tacztycoon.tablet.unloaded': 'chunk not loaded',
+    'gui.tacztycoon.tablet.unloaded_name': 'Tycoon machine', 'gui.tacztycoon.tablet.not_ticking': 'chunk not running',
+    'gui.tacztycoon.tablet.coords': '%s, %s, %s', 'gui.tacztycoon.tablet.here': 'here',
+    'gui.tacztycoon.tablet.energy_tip': 'Energy: %s%%', 'gui.tacztycoon.tablet.progress_tip': 'Progress: %s%%',
+    'gui.tacztycoon.tablet.order_line': '%s x %s', 'gui.tacztycoon.tablet.order_for': 'For %s, bonus %s',
+    'gui.tacztycoon.tablet.due': 'Due in %s day(s)', 'gui.tacztycoon.tablet.due_today': 'Due today!',
+    'gui.tacztycoon.tablet.no_orders': 'No orders right now.',
+    'gui.tacztycoon.tablet.orders_footer': 'Completed: %s   Orders at a time: %s   Sell anywhere or hand in at an Order Board',
+    'gui.tacztycoon.tablet.alerts_on': 'Alerts on: carrying this tablet, you hear when a machine stops or a turret runs dry, '
+                                       'and about orders due today. Click to turn off.',
+    'gui.tacztycoon.tablet.alerts_off': 'Alerts off. Click to turn them on.',
+    'message.tacztycoon.tablet_alerts_on': 'Tablet alerts on', 'message.tacztycoon.tablet_alerts_off': 'Tablet alerts off',
+    'message.tacztycoon.tablet_alert': '[Tablet] %s at %s, %s, %s: %s',
+    'message.tacztycoon.tablet_order_due': '[Tablet] Order due today: %s (%s/%s delivered)',
 })
 
 # =====================================================================
@@ -2911,6 +2962,18 @@ def write_manual():
                  'from below). Click the job icon to clear it.'),
             head('Gunsmith Bench'),
             text('Pipe a gun and a part in: the bench fits the part and puts out the gun and the old part.'))
+    chapter('tablet', 'Tycoon Tablet', m('tycoon_tablet'),
+            items(m('tycoon_tablet')),
+            text('Your business in your pocket. Use it anywhere:'),
+            text('- **Overview**: balance, rank progress, sales bonus, company account, income for the last 7 days and 24 hours, '
+                 'and today\'s money by source (sales, crates, orders, bounties, market).'),
+            text('- **Machines**: every machine, multiblock, generator, bench, Drafting Table, turret and Shipping Crate you own, '
+                 'with what it is doing, its power, progress, where it is and how far. Problems first; filter for problems or turrets.'),
+            text('- **Orders**: your delivery orders, progress and deadlines.'),
+            text('Everything you place is yours. Blocks placed before you had a tablet join the list the first time you open them.'),
+            text('Carry a tablet and it warns you in chat when a machine runs out of power or fills its output, when a turret runs '
+                 'out of ammo, and about orders due today. The **bell** in the corner turns alerts off.'),
+            recipe(m('tycoon_tablet')))
     chapter('blueprints', 'Blueprints', m('blueprint'),
             text('Every gun has one blueprint. It goes into the Arms Fabricator with the parts and is never used up.'),
             head('Drafting Table'),
@@ -3160,6 +3223,8 @@ def main():
                {'parent': 'minecraft:item/handheld', 'textures': {'layer0': f'{MODID}:item/gunsmith_wrench'}})
     TX.tycoon_manual().save(os.path.join(tex_dir, 'tycoon_manual.png'))
     item_model('tycoon_manual')
+    TX.tycoon_tablet().save(os.path.join(tex_dir, 'tycoon_tablet.png'))
+    item_model('tycoon_tablet')
     write_manual()
     write_v7(write_3d, item_model, tex_dir)
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'),
