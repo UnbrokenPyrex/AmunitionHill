@@ -2,6 +2,7 @@
 # One Modrinth project slug per line. The builder (build_pack.py) picks each mod's newest Forge 1.20.1 release and adds
 # every library the mods need. Suffixes:  @<version>  pin a version   !client  client only   !server  server only
 # Lines starting with "?" are optional: if the mod cannot be found the pack is still built.
+# "a|b" means: try slug a, then b. A name that is not a slug is also looked up with Modrinth search.
 
 ## Guns and the business (TaCZ Tycoon itself ships inside the pack)
 timeless-and-classics-zero
@@ -26,26 +27,33 @@ mekanism-generators
 mekanism-tools
 mekanism-additions
 ae2
-ae2wtlib
+ae2wtlib|applied-energistics-2-wireless-terminals|ae2-wireless-terminals
 ?applied-mekanistics
 powah
 pipez
 sophisticated-backpacks
 sophisticated-storage
 functional-storage
+?storagedrawers|storage-drawers
+?chunkloaders|chunk-loaders
+?create-ore-excavation
+?pneumaticcraft-repressurized
+?immersive-engineering
+?tinkers-construct
 
 ## Military: vehicles, defence, soldiers, gear
 immersive-aircraft
 small-ships
-securitycraft
+security-craft|securitycraft
 ?villager-recruits
 guard-villagers
 immersive-armors
 parcool
-?first-aid
+?first-aid|first-aid-forge
 comforts
 simple-voice-chat
 ?artifacts
+?shoulder-surfing-reloaded !client
 
 ## Survival
 tough-as-nails
@@ -56,11 +64,13 @@ lootr
 farmers-delight
 ?brewin-and-chewin
 ?delightful
-croptopia
+?croptopia
 cooking-for-blockheads
-spice-of-life-carrot-edition
+?spice-of-life-carrot-edition|carrot
 ?aquaculture
 appleskin
+?harvest-with-ease
+?easy-villagers
 
 ## Monsters and wildlife (the armed undead and hordes come from TaCZ Tycoon)
 alexs-mobs
@@ -68,12 +78,15 @@ mowzies-mobs
 friends-and-foes-forge
 naturalist
 ?the-graveyard-forge
-?born-in-chaos
+?born-in-chaos|born-in-chaos-forge
 ?improved-mobs
+?alexs-caves
 
 ## World: terrain and structures
 terralith
 tectonic
+biomes-o-plenty
+?regions-unexplored
 ?incendium
 ?nullscape
 yungs-better-mineshafts
@@ -94,17 +107,18 @@ explorify
 ct-overhaul-village
 structory
 ?moogs-voyager-structures
-sparse-structures
+sparsestructures
 natures-compass
 explorers-compass
 travelers-titles
+?yungs-better-end-island
 
 ## Building and decoration
 supplementaries
 amendments
 handcrafted
 another-furniture
-refurbished-furniture
+?refurbished-furniture|mrcrayfishs-furniture-mod-refurbished
 chipped
 rechiseled
 decorative-blocks
@@ -134,12 +148,12 @@ open-parties-and-claims
 inventory-profiles-next
 mouse-tweaks
 controlling
-catalogue
-configured
+?catalogue
+?configured
 polymorph
 crafting-tweaks
 fallingtree
-?veinmining
+?veinmining|vein-mining
 better-advancements
 enchantment-descriptions
 pick-up-notifier
@@ -147,6 +161,9 @@ chunky
 packet-fixer
 netherportalfix
 ?trade-cycling
+patchouli
+?just-enough-resources-jer
+kubejs
 
 ## Client: looks and sound
 embeddium !client
@@ -162,11 +179,13 @@ dynamic-fps !client
 neat !client
 chat-heads !client
 toast-control !client
-?falling-leaves-forge !client
-?visuality !client
+?fallingleaves|falling-leaves-forge !client
+?visuality|visuality-forge !client
+?betterf3 !client
+?ding !client
 
 ## Performance
-ferritecore
+ferrite-core|ferritecore
 modernfix
 canary
 clumps
@@ -174,7 +193,9 @@ fastworkbench
 fastfurnace
 memoryleakfix
 spark
-let-me-despawn
+?let-me-despawn|lmd
 ai-improvements
 ?smooth-boot-reloaded
 ?noisium
+attributefix
+?saturn

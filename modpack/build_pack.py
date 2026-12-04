@@ -84,8 +84,9 @@ def read_list():
             pin = None
             if '@' in slug:
                 slug, pin = slug.split('@', 1)
+            names = slug.split('|')        # "a|b": try a, then b (Modrinth slugs are not always the obvious name)
             flags = {p for p in parts[1:] if p.startswith('!')}
-            entries.append({'slug': slug, 'pin': pin, 'optional': optional, 'category': category,
+            entries.append({'slug': names[0], 'names': names, 'pin': pin, 'optional': optional, 'category': category,
                             'client_only': '!client' in flags, 'server_only': '!server' in flags})
     return entries
 
@@ -132,15 +133,56 @@ def env_of(project, entry):
     return {'client': client, 'server': server}
 
 
+def _norm(text):
+    text = re.sub(r'[^a-z0-9]', '', (text or '').lower())
+    return re.sub(r'(forge|mod)$', '', text)
+
+
+def _has_forge_version(project):
+    return bool(api(f"/project/{project['id']}/version",
+                    {'game_versions': json.dumps([MC]), 'loaders': json.dumps(['forge'])}))
+
+
+def suggestions(entry):
+    facets = json.dumps([['categories:forge'], [f'versions:{MC}']])
+    seen, hits = set(), []
+    for name in entry['names']:
+        res = api('/search', {'query': name.replace('-', ' '), 'facets': facets, 'limit': 5}) or {}
+        for h in res.get('hits', []):
+            if h['slug'] not in seen:
+                seen.add(h['slug'])
+                hits.append(h)
+    return hits
+
+
+def find_project(entry):
+    """The project for a list entry: by slug (or one of its alternatives) if it has a Forge 1.20.1 build, otherwise the
+    search hit whose slug or title is the same name (ignoring spaces, dashes and a trailing "forge")."""
+    for name in entry['names']:
+        project = api(f'/project/{name}')
+        if project and (project.get('project_type') != 'mod' or _has_forge_version(project)):
+            return project
+    wanted = {_norm(n) for n in entry['names']}
+    for hit in suggestions(entry):
+        if (_norm(hit['slug']) in wanted or _norm(hit['title']) in wanted) and hit.get('downloads', 0) >= 20000:
+            project = api(f"/project/{hit['project_id']}")
+            if project:
+                print(f"  ({entry['slug']} is {project['slug']} on Modrinth)")
+                return project
+    return None
+
+
 def resolve(entries):
     chosen = {}        # project id -> record
     problems = []
     queue = []
     for e in entries:
-        project = api(f"/project/{e['slug']}")
+        project = find_project(e)
         if not project:
-            (problems if not e['optional'] else []).append(f"not on Modrinth: {e['slug']}")
+            (problems if not e['optional'] else []).append(f"not on Modrinth for Forge {MC}: {e['slug']}")
             print(('  skip (optional, not found): ' if e['optional'] else '  MISSING: ') + e['slug'])
+            for hit in suggestions(e):
+                print(f"      did you mean {hit['slug']} ({hit['title']}, {hit['downloads']} downloads)?")
             continue
         queue.append((project, e, None))
     while queue:
