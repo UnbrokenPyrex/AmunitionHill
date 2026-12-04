@@ -115,13 +115,13 @@ jobs:
           unzip -q ../build/Ammunition-Hill-Server-*.zip
           ACCEPT_EULA=yes ./install-server.sh > install.log
           tail -n 2 install.log
-          sed -i 's/^-Xms4G/-Xms2G/; s/^-Xmx8G/-Xmx5G/' user_jvm_args.txt
+          sed -i 's/^-Xms4G/-Xms2G/; s/^-Xmx8G/-Xmx4G/' user_jvm_args.txt
           printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=6\nsimulation-distance=5\nallow-flight=true\n' > server.properties
           cd ..
           mkdir -p client/mods
           python3 .github/scripts/modpack_client.py build/Ammunition-Hill-*.mrpack client
           ls client/mods | wc -l
-          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:6\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:3\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:6\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
       - name: Start both, join, take screenshots
         run: |
           set +e
@@ -136,7 +136,7 @@ jobs:
           shot() { sleep "${2:-0}"; import -window root "shots/$1.png"; }
           FORGE=$(cat build/forge.txt)
           ~/.local/bin/portablemc --main-dir "$PWD/client" start "forge::$FORGE" -u TycoonCI --resolution 1280x720 \
-              --jvm-arg=-Xmx6G --jvm-arg=-Xms2G --jvm-arg=-XX:+UseG1GC --join-server 127.0.0.1 > client/console.log 2>&1 &
+              --jvm-arg=-Xmx8G --jvm-arg=-Xms2G --jvm-arg=-XX:+UseG1GC --join-server 127.0.0.1 > client/console.log 2>&1 &
           PMC=$!
           for i in $(seq 1 300); do
             grep -q "TycoonCI joined the game" srv/logs/latest.log 2>/dev/null && break
