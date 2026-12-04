@@ -74,7 +74,6 @@ appleskin
 alexs-mobs
 mowzies-mobs
 friends-and-foes-forge
-naturalist
 ?the-graveyard-forge
 ?born-in-chaos|born-in-chaos-forge
 ?improved-mobs
