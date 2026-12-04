@@ -1,0 +1,4 @@
+# Ammunition Hill: the difficulty readout goes to the bottom-right corner (the minimap is top-left).
+[general]
+	"Show Difficulty" = true
+	"Difficulty location" = "BOTTOMRIGHT"
