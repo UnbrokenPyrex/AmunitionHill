@@ -244,9 +244,12 @@ jobs:
             xdotool key Escape; sleep 1
             gui 22_jei_machine_again "open TycoonCI 108 100 110" 108.5
             xdotool mousemove 855 561; sleep 0.6; xdotool key u; sleep 2; away; shot 23_jei_blueprint_uses
-            echo "tycoon admin fill TycoonCI tacztycoon:machines/arms_fabricator/assembly/ak47 max" | cmd
-            xdotool key Escape; sleep 1
-            gui 24_jei_filled "open TycoonCI 108 100 110" 108.5
+            # the real "+" button: one set of parts goes in (the old inputs come back to the inventory)
+            xdotool mousemove 907 415; sleep 0.6; shot 24_jei_plus_hover; xdotool click 1; sleep 2; away; shot 25_jei_plus_filled
+            # shift + "+": as many sets as fit (2 of each part, the blueprint once)
+            xdotool mousemove 501 198; sleep 0.6; xdotool key u; sleep 2
+            xdotool mousemove 907 415; sleep 0.4; xdotool keydown shift; sleep 0.2; xdotool click 1; sleep 0.2; xdotool keyup shift
+            sleep 2; away; shot 26_jei_plus_shift_filled
             xdotool key Escape; sleep 1
             # custom guns in first person: hip and aiming down the sights (checks hands, cameras and sight lines)
             echo "gamemode creative TycoonCI" | cmd
