@@ -110,20 +110,8 @@ def pick_version(project, pin=None):
         return None
     order = {'release': 0, 'beta': 0, 'alpha': 1}   # many big mods (JEI, Create addons) publish only as beta
 
-    def newer_mc(v):
-        # A build named for a newer Minecraft ("...-mc1.20.4") that also claims 1.20.1 is usually made for the newer
-        # one; prefer a build named for 1.20.1. Multi-version builds without a Minecraft version in the name are fine.
-        name = v.get('version_number', '')
-        if MC in name:
-            return False
-        named = re.findall(r'(?<![\d.])1\.(2[01])(?:\.(\d+))?(?![\d])', name)   # 1.20.2 ... 1.21.x
-        return any((int(a), int(b or 0)) > (20, 1) for a, b in named)
-    found.sort(key=lambda v: (order.get(v.get('version_type'), 3), newer_mc(v), -_ts(v.get('date_published', ''))))
+    found.sort(key=lambda v: (order.get(v.get('version_type'), 3), -_ts(v.get('date_published', ''))))
     return found[0]
-
-
-def _mc_key(version):
-    return tuple(int(x) for x in version.split('.')) + (0,) * (3 - len(version.split('.')))
 
 
 def _ts(date):
