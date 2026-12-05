@@ -69,8 +69,6 @@ additional-enchanted-miner|quarryplus
 ?cyclic
 flib
 ?create-diesel-generators|createdieselgenerators
-?create-vintage-improvements|vintage-improvements
-?create-dreams-and-desires|create-dreams-desires
 ?create-mechanical-extruder|mechanical-extruder
 ?create-sifting
 ?mekanism-weapons|mekaweapons

@@ -16,7 +16,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **More tech**: Mystical Agriculture (with AgrAdditions), Industrial Foregoing, Ender IO, Cyclic, Integrated Dynamics,
   CC: Tweaked computers with Advanced Peripherals, ExtendedAE and Applied Flux, Modular Routers, Tom's Storage, Solar
   Flux, Ad Astra (rockets and other planets), Mekanism Weapons, Hostile Neural Networks, Iron Jetpacks, Iron Furnaces, and
-  more Create: Diesel Generators, Vintage Improvements, Dreams & Desires, Sifting, Mechanical Extruder, Bells & Whistles.
+  more Create: Diesel Generators, Sifting, Mechanical Extruder, Bells & Whistles.
 - **Digging**: QuarryPlus quarries, Create Ore Excavation drills, the Immersive Engineering Excavator, the Mekanism
   Digital Miner, Just Hammers (3x3 and 5x5 mining tools) and Vein Mining.
 - **Military**: Immersive Aircraft, Small Ships, SecurityCraft, Guard Villagers, Villager Recruits, Immersive Armors,
