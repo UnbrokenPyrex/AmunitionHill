@@ -4,7 +4,7 @@ A military survival modpack for Minecraft 1.20.1 (Forge), built around **TaCZ Ty
 Mekanism production lines, sell them through orders, companies and the player market, and hold your base against armed
 undead hordes with Sentry Turrets, SecurityCraft defences, Create Big Cannons, guards, aircraft and boats.
 
-About 200 mods. The full list with versions is in `MODLIST.md` next to each release.
+About 250 mods. The full list with versions is in `MODLIST.md` next to each release.
 
 ## What is in it
 
@@ -13,9 +13,15 @@ About 200 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **Tech**: Create and its addons (Crafts & Additions, Big Cannons, Steam 'n' Rails, Connected, New Age, Slice & Dice,
   Enchantment Industry, Copycats+, Jetpack...), Mekanism with Generators, Tools and Additions, Applied Energistics 2,
   Powah, Pipez, Immersive Engineering, PneumaticCraft, Sophisticated Backpacks and Storage, Functional Storage.
+- **More tech**: Mystical Agriculture (with AgrAdditions), Industrial Foregoing, Ender IO, Cyclic, Integrated Dynamics,
+  CC: Tweaked computers with Advanced Peripherals, ExtendedAE and Applied Flux, Modular Routers, Tom's Storage, Solar
+  Flux, Ad Astra (rockets and other planets), Mekanism Weapons, Hostile Neural Networks, Iron Jetpacks, Iron Furnaces, and
+  more Create: Diesel Generators, Sifting, Mechanical Extruder, Bells & Whistles.
+- **Digging**: QuarryPlus quarries, Create Ore Excavation drills, the Immersive Engineering Excavator, the Mekanism
+  Digital Miner, Just Hammers (3x3 and 5x5 mining tools) and Vein Mining.
 - **Military**: Immersive Aircraft, Small Ships, SecurityCraft, Guard Villagers, Villager Recruits, Immersive Armors,
   ParCool, First Aid, Simple Voice Chat.
-- **Survival**: Tough As Nails (temperature and thirst), Serene Seasons, Corpse, Carry On, Lootr, Farmer's Delight and
+- **Survival**: Serene Seasons, Corpse, Carry On, Lootr, Farmer's Delight and
   friends, Alex's Mobs, Mowzie's Mobs, Born in Chaos and more monsters.
 - **World**: Terralith, Tectonic, Biomes O' Plenty, YUNG's structures, Towns and Towers, When Dungeons Arise, ChoiceTheorem's
   villages, Dungeons and Taverns and more.

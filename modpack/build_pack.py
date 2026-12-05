@@ -109,6 +109,7 @@ def pick_version(project, pin=None):
     if not found:
         return None
     order = {'release': 0, 'beta': 0, 'alpha': 1}   # many big mods (JEI, Create addons) publish only as beta
+
     found.sort(key=lambda v: (order.get(v.get('version_type'), 3), -_ts(v.get('date_published', ''))))
     return found[0]
 

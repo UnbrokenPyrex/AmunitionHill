@@ -41,6 +41,48 @@ functional-storage
 ?immersive-engineering
 ?tinkers-construct
 
+## More tech: farming, automation, computers, power, mining machines
+mysticalagriculture|mystical-agriculture
+?mysticalagradditions|mystical-agradditions
+?industrial-foregoing
+additional-enchanted-miner|quarryplus
+?just-hammers
+?iron-furnaces
+?bellsandwhistles
+?create-contraption-terminals
+?create-utilities
+?rechiseled-create
+?interiors
+?moving-elevators
+?man-of-many-planes
+?enderio|ender-io
+?cc-tweaked
+?advanced-peripherals
+?extendedae|extended-ae
+?applied-flux
+?modular-routers
+?integrated-dynamics
+?integrated-terminals
+?integrated-tunnels
+?solar-flux-reborn|solarflux
+?toms-storage|toms-simple-storage
+?cyclic
+flib
+?create-diesel-generators|createdieselgenerators
+?create-mechanical-extruder|mechanical-extruder
+?create-sifting
+?mekanism-weapons|mekaweapons
+?hostile-neural-networks
+?ad-astra
+?immersive-petroleum
+?immersive-posts
+?elevatorid|elevator-mod
+?entangled
+?item-collectors
+?simple-magnets
+?trashcans|trash-cans
+?iron-jetpacks
+
 ## Military: vehicles, defence, soldiers, gear
 immersive-aircraft
 small-ships
@@ -55,7 +97,6 @@ simple-voice-chat
 ?artifacts
 
 ## Survival
-tough-as-nails
 serene-seasons
 corpse
 carry-on
