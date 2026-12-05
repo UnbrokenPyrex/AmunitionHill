@@ -440,6 +440,14 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 Grab `tacztycoon-7.1.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
+## Ammunition Hill modpack
+
+Want everything set up for you? **Ammunition Hill** is a military survival modpack of about 200 mods built around
+TaCZ Tycoon: Create, Mekanism, Applied Energistics, Immersive Engineering, SecurityCraft, Immersive Aircraft, Create Big
+Cannons, Tough As Nails, Serene Seasons, new terrain and structures, and the usual quality-of-life and performance mods.
+Download `Ammunition-Hill-<version>.mrpack` (Modrinth App, Prism Launcher, ATLauncher) and the ready-to-run server pack
+from the **Releases** page or the `modpack-builds` branch. Details are in [`modpack/README.md`](modpack/README.md).
+
 ## Building from source
 
 The jar has to be compiled with Gradle, which downloads Minecraft and Forge.

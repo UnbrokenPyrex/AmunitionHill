@@ -2,6 +2,10 @@ name: Build mod jar
 
 on:
   push:
+    paths-ignore:
+      - 'modpack/**'
+      - '.github/workflows/modpack.yml'
+      - '.github/scripts/modpack_*'
   workflow_dispatch:
 
 permissions:
