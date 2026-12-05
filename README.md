@@ -442,9 +442,9 @@ Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots re
 
 ## Ammunition Hill modpack
 
-Want everything set up for you? **Ammunition Hill** is a military survival modpack of about 200 mods built around
+Want everything set up for you? **Ammunition Hill** is a military survival modpack of about 250 mods built around
 TaCZ Tycoon: Create, Mekanism, Applied Energistics, Immersive Engineering, SecurityCraft, Immersive Aircraft, Create Big
-Cannons, Tough As Nails, Serene Seasons, new terrain and structures, and the usual quality-of-life and performance mods.
+Cannons, Mystical Agriculture, Industrial Foregoing, quarries and excavators, Serene Seasons, new terrain and structures, and the usual quality-of-life and performance mods.
 Download `Ammunition-Hill-<version>.mrpack` (Modrinth App, Prism Launcher, ATLauncher) and the ready-to-run server pack
 from the **Releases** page or the `modpack-builds` branch. Details are in [`modpack/README.md`](modpack/README.md).
 
