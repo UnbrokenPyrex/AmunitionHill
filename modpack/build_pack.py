@@ -109,8 +109,15 @@ def pick_version(project, pin=None):
     if not found:
         return None
     order = {'release': 0, 'beta': 0, 'alpha': 1}   # many big mods (JEI, Create addons) publish only as beta
-    found.sort(key=lambda v: (order.get(v.get('version_type'), 3), -_ts(v.get('date_published', ''))))
+
+    def newer_mc(v):  # a build that also claims 1.20.2+ is usually made for those; prefer one made for 1.20.1
+        return any(_mc_key(g) > _mc_key(MC) for g in v.get('game_versions', []) if re.match(r'^\d+\.\d+(\.\d+)?$', g))
+    found.sort(key=lambda v: (order.get(v.get('version_type'), 3), newer_mc(v), -_ts(v.get('date_published', ''))))
     return found[0]
+
+
+def _mc_key(version):
+    return tuple(int(x) for x in version.split('.')) + (0,) * (3 - len(version.split('.')))
 
 
 def _ts(date):

@@ -13,9 +13,12 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **Tech**: Create and its addons (Crafts & Additions, Big Cannons, Steam 'n' Rails, Connected, New Age, Slice & Dice,
   Enchantment Industry, Copycats+, Jetpack...), Mekanism with Generators, Tools and Additions, Applied Energistics 2,
   Powah, Pipez, Immersive Engineering, PneumaticCraft, Sophisticated Backpacks and Storage, Functional Storage.
-- **More tech**: Mystical Agriculture, Industrial Foregoing, QuarryPlus and Create Ore Excavation (quarries and
-  excavators), Mining Gadgets, Ender IO, Flux Networks, CC: Tweaked computers with Advanced Peripherals, MEGA Cells and
-  ExtendedAE, Integrated Dynamics, Bigger Reactors, Create Diesel Generators and more.
+- **More tech**: Mystical Agriculture (with AgrAdditions), Industrial Foregoing, Ender IO, Cyclic, Integrated Dynamics,
+  CC: Tweaked computers with Advanced Peripherals, ExtendedAE and Applied Flux, Modular Routers, Tom's Storage, Solar
+  Flux, Ad Astra (rockets and other planets), Mekanism Weapons, Hostile Neural Networks, Iron Jetpacks, Iron Furnaces, and
+  more Create: Diesel Generators, Vintage Improvements, Dreams & Desires, Sifting, Mechanical Extruder, Bells & Whistles.
+- **Digging**: QuarryPlus quarries, Create Ore Excavation drills, the Immersive Engineering Excavator, the Mekanism
+  Digital Miner, Just Hammers (3x3 and 5x5 mining tools) and Vein Mining.
 - **Military**: Immersive Aircraft, Small Ships, SecurityCraft, Guard Villagers, Villager Recruits, Immersive Armors,
   ParCool, First Aid, Simple Voice Chat.
 - **Survival**: Serene Seasons, Corpse, Carry On, Lootr, Farmer's Delight and
