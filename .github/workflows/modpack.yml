@@ -267,7 +267,8 @@ jobs:
           mkdir -p /tmp/out && cp build/Ammunition-Hill-* build/MODLIST.md /tmp/out/
           git checkout --orphan modpack-builds
           git rm -rf . > /dev/null
+          rm -rf build
           cp /tmp/out/* .
-          git add -A
+          git add Ammunition-Hill-* MODLIST.md
           git commit -m "Ammunition Hill $V from ${GITHUB_SHA::7}"
           git push -f origin modpack-builds
