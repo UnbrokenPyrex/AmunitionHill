@@ -1,4 +1,8 @@
-# Ammunition Hill: the difficulty readout goes to the bottom-right corner (the minimap is top-left).
-[general]
+# Ammunition Hill: the difficulty readout goes to the top-right, under the status icon (the minimap is top-left).
+[gui]
+	"Gui X" = 5
+	"Gui Y" = 30
+	"Difficulty color" = "DARK_PURPLE"
+	"Text Scale" = 1.0
 	"Show Difficulty" = true
-	"Difficulty location" = "BOTTOMRIGHT"
+	"Difficulty location" = "TOPRIGHT"
