@@ -116,7 +116,7 @@ def pick_version(project, pin=None):
         name = v.get('version_number', '')
         if MC in name:
             return False
-        named = re.findall(r'(?<![\d.])1\.(2\d)(?:\.(\d+))?(?![\d])', name)
+        named = re.findall(r'(?<![\d.])1\.(2[01])(?:\.(\d+))?(?![\d])', name)   # 1.20.2 ... 1.21.x
         return any((int(a), int(b or 0)) > (20, 1) for a, b in named)
     found.sort(key=lambda v: (order.get(v.get('version_type'), 3), newer_mc(v), -_ts(v.get('date_published', ''))))
     return found[0]
