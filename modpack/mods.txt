@@ -67,6 +67,7 @@ additional-enchanted-miner|quarryplus
 ?solar-flux-reborn|solarflux
 ?toms-storage|toms-simple-storage
 ?cyclic
+flib
 ?create-diesel-generators|createdieselgenerators
 ?create-vintage-improvements|vintage-improvements
 ?create-dreams-and-desires|create-dreams-desires
