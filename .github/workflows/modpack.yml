@@ -124,7 +124,7 @@ jobs:
           mkdir -p client/mods
           python3 .github/scripts/modpack_client.py build/Ammunition-Hill-*.mrpack client
           ls client/mods | wc -l
-          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:6\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:5\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:20\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
       - name: Start both, join, take screenshots
         run: |
           set +e
@@ -132,7 +132,7 @@ jobs:
           export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
           cmd() { cat >> srv/cmds.txt; }
           touch srv/cmds.txt
-          ( cd srv && tail -n +1 -f cmds.txt | timeout 3600 ./run.sh nogui > console.log 2>&1 ) &
+          ( cd srv && tail -n +1 -f cmds.txt | timeout 3600 nice -n 15 ./run.sh nogui > console.log 2>&1 ) &
           for i in $(seq 1 240); do grep -q "Done (" srv/logs/latest.log 2>/dev/null && break; sleep 5; done
           grep -q "Done (" srv/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 srv/console.log; }
           mkdir -p shots

@@ -19,7 +19,7 @@ About 200 mods. The full list with versions is in `MODLIST.md` next to each rele
   friends, Alex's Mobs, Mowzie's Mobs, Born in Chaos and more monsters.
 - **World**: Terralith, Tectonic, Biomes O' Plenty, YUNG's structures, Towns and Towers, When Dungeons Arise, ChoiceTheorem's
   villages, Dungeons and Taverns and more.
-- **Building**: Supplementaries, Handcrafted, Macaw's, Chipped, Rechiseled, FramedBlocks and more.
+- **Building**: Supplementaries, Handcrafted, Macaw's, Rechiseled, FramedBlocks and more.
 - **Quality of life**: JEI, Jade, Waystones, Xaero's maps, Open Parties and Claims (claims and chunk loading for teams),
   Inventory Profiles Next, FallingTree, Chunky.
 - **Looks and speed**: Embeddium, Oculus (shaders, with Complementary Reimagined included), Entity Culling,
