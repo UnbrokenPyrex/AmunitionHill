@@ -403,7 +403,11 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 `enemies.hordeWaves`, `enemies.waveSizeMultiplier`, `enemies.waveRewardCash`, `enemies.overlordFromDay`, `giveManualOnJoin`,
 `economy.prestigeBonus`, `economy.prestigeCost`, `economy.blackMarketOffers`, `orders.ordersPerPlayer`, `orders.rewardMultiplier`,
 `orders.rerollCost`, `business.companyCost`, `business.membersCanWithdraw`, `business.marketFee`, `business.marketMaxListings`,
-`turrets.range`, `turrets.energyPerShot`, `turrets.damage`, `turrets.bountyRate`.
+`turrets.range`, `turrets.energyPerShot`, `turrets.damage`, `turrets.bountyRate`, `hardcore.forceHardcore`.
+
+`hardcore.forceHardcore` (off by default) is for hardcore modpacks: the Create New World screen stays on Hardcore, and
+any world that is not Hardcore plays by its rules anyway (difficulty locked to Hard, a player who dies becomes a
+spectator). The Ammunition Hill - Last Stand modpack turns it on.
 
 `config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`.
 

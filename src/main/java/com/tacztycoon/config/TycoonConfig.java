@@ -64,6 +64,7 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.IntValue turretEnergyPerShot;
         public final ForgeConfigSpec.DoubleValue turretDamage;
         public final ForgeConfigSpec.DoubleValue turretBountyRate;
+        public final ForgeConfigSpec.BooleanValue forceHardcore;
 
         Common(ForgeConfigSpec.Builder b) {
             b.comment("Money, ranks and payouts").push("economy");
@@ -180,6 +181,13 @@ public final class TycoonConfig {
                     .defineInRange("overlordFromDay", 30, -1, 100000);
             logEnemyShots = b.comment("Log the first shot of each armed enemy (for testing).")
                     .define("logEnemyShots", false);
+            b.pop();
+
+            b.comment("Hardcore-only play, for modpacks").push("hardcore");
+            forceHardcore = b.comment("New worlds can only be created in Hardcore. Worlds that are not Hardcore (older saves,",
+                            "servers without hardcore=true) play by the same rules: difficulty is locked to Hard and a",
+                            "player who dies becomes a spectator.")
+                    .define("forceHardcore", false);
             b.pop();
         }
     }
