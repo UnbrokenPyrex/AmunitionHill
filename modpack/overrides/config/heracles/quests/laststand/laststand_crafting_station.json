@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tconstruct:crafting_station"
+    },
+    "title": "Crafting Station",
+    "subtitle": "Tinkers' workbench",
+    "description": [
+      "A crafting table that keeps its items and reaches into chests next to it."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          80,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_logs"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tconstruct:crafting_station",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 2
+    }
+  }
+}

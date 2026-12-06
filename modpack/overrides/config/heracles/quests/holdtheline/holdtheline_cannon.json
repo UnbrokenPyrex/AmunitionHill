@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "createbigcannons:cannon_mount"
+    },
+    "title": "Big Guns",
+    "subtitle": "Create Big Cannons",
+    "description": [
+      "A cannon on a mount, powered by Create, turns a horde into a crater."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          200,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_horde"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "createbigcannons:cannon_mount",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 15
+    }
+  }
+}

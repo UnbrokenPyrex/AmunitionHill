@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:blueprint"
+    },
+    "title": "Draftsman",
+    "subtitle": "Blueprints",
+    "description": [
+      "Blueprints unlock better guns at the bench. The Drafting Table copies them for you."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          160,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_machine"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/blueprint"
+      ]
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:paper",
+        "count": 16
+      }
+    }
+  }
+}

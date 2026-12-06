@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "computercraft:computer_normal"
+    },
+    "title": "Computers",
+    "subtitle": "CC: Tweaked",
+    "description": [
+      "Program your base: turret controllers, alarms, auto-crafting, anything Lua can do."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          120,
+          200
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_iron_seeds"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "computercraft:computer_normal",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 10
+    }
+  }
+}

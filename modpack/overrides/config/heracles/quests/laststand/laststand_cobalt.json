@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tconstruct:cobalt_ingot"
+    },
+    "title": "Cobalt",
+    "subtitle": "Fast and light",
+    "description": [
+      "Cobalt makes fast tools. Your smeltery needs a better heater to melt it."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          400,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_nether"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tconstruct:cobalt_ingot",
+      "amount": 8
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 10
+    }
+  }
+}

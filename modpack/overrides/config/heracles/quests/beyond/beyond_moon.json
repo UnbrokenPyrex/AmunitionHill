@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "ad_astra:moon_stone"
+    },
+    "title": "The Moon",
+    "subtitle": "Small step",
+    "description": [
+      "Land on the Moon. Bring oxygen."
+    ],
+    "groups": {
+      "Beyond": {
+        "position": [
+          40,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "beyond_rocket"
+  ],
+  "tasks": {
+    "dimension1": {
+      "type": "heracles:changed_dimension",
+      "to": "ad_astra:moon"
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 5000"
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 25
+    }
+  }
+}

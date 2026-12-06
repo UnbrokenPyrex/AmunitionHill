@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "mekanism:ingot_steel"
+    },
+    "title": "Steel",
+    "subtitle": "Gun steel starts here",
+    "description": [
+      "Make a stack of steel."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          40,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_infuser"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "mekanism:ingot_steel",
+      "amount": 32
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 8
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "mekanism:enrichment_chamber"
+    },
+    "title": "Ore Doubling",
+    "subtitle": "More from every ore",
+    "description": [
+      "The Enrichment Chamber doubles ore. Later machines triple and quadruple it."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          80,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_steel"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "mekanism:enrichment_chamber",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 8
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:soldier_zombie_spawn_egg"
+    },
+    "title": "Thin the Herd",
+    "subtitle": "25 armed undead",
+    "description": [
+      "Every kill pays a bounty."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          80,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_armor"
+  ],
+  "tasks": {
+    "kill1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "tacztycoon:gunner_zombie"
+      },
+      "amount": 25
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 1000"
+    }
+  }
+}

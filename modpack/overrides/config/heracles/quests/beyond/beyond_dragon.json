@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "minecraft:dragon_head"
+    },
+    "title": "Free the End",
+    "subtitle": "Kill the dragon",
+    "description": [
+      "Kill the Ender Dragon."
+    ],
+    "groups": {
+      "Beyond": {
+        "position": [
+          40,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "beyond_the_end"
+  ],
+  "tasks": {
+    "kill1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:ender_dragon"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 10000"
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 30
+    }
+  }
+}

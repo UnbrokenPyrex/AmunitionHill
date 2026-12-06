@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "mysticalagriculture:iron_seeds"
+    },
+    "title": "Growing Metal",
+    "subtitle": "Resource crops",
+    "description": [
+      "Grow iron instead of mining it."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          40,
+          200
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_inferium"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "mysticalagriculture:iron_seeds",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 10
+    }
+  }
+}

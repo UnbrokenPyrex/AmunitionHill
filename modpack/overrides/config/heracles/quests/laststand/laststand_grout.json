@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tconstruct:grout"
+    },
+    "title": "Grout",
+    "subtitle": "Smeltery bricks",
+    "description": [
+      "Mix sand, gravel and clay into grout and fire it into seared bricks."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          280,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_first_pickaxe"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tconstruct:grout",
+      "amount": 32
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:clay_ball",
+        "count": 16
+      }
+    }
+  }
+}

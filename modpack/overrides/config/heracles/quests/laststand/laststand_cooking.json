@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "farmersdelight:cooking_pot"
+    },
+    "title": "Farmer's Kitchen",
+    "subtitle": "Eat well",
+    "description": [
+      "Cooked meals fill you up and give you buffs. Hungry soldiers lose fights."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          240,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_shelter"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "farmersdelight:cooking_pot",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:wheat_seeds",
+        "count": 16
+      }
+    }
+  }
+}

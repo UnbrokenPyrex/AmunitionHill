@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:sentry_turret"
+    },
+    "title": "Automated Defence",
+    "subtitle": "Let it work",
+    "description": [
+      "Let a turret make a kill on its own."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          160,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_turret"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/turret_kill"
+      ]
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 10
+    }
+  }
+}

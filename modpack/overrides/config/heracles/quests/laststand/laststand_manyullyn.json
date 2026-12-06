@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tconstruct:manyullyn_ingot"
+    },
+    "title": "Manyullyn",
+    "subtitle": "The good stuff",
+    "description": [
+      "Alloy cobalt with quartz-infused metal in a foundry for the strongest Tinkers tools."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          440,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_cobalt"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tconstruct:manyullyn_ingot",
+      "amount": 4
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 20
+    }
+  }
+}

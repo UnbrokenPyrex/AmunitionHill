@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:trading_post"
+    },
+    "title": "Incorporated",
+    "subtitle": "Companies and markets",
+    "description": [
+      "Found a company with friends and trade with other players at the Trading Post."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          240,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_orders",
+    "gunsandbusiness_tablet"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/company"
+      ]
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 2500"
+    }
+  }
+}

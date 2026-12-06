@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:war_horn"
+    },
+    "title": "Hold the Line",
+    "subtitle": "Survive a horde",
+    "description": [
+      "Horde nights come every few days. Be home before dark, with walls, turrets and ammo."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          160,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_turret"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/horde"
+      ]
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 2500"
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 15
+    }
+  }
+}

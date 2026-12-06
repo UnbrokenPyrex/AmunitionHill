@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:tycoon_manual"
+    },
+    "title": "Field Manual",
+    "subtitle": "Your new job",
+    "description": [
+      "You started with the Tycoon Field Manual. It explains every machine, the shop and the hordes.",
+      "Guns are not crafted at the vanilla table: you build them, and you sell them."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          0,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tacztycoon:tycoon_manual",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 100"
+    }
+  }
+}

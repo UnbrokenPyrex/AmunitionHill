@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "sophisticatedbackpacks:backpack"
+    },
+    "title": "Pack Mule",
+    "subtitle": "More pockets",
+    "description": [
+      "A backpack carries what your inventory cannot."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          240,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_first_aid"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "sophisticatedbackpacks:backpack",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 3
+    }
+  }
+}

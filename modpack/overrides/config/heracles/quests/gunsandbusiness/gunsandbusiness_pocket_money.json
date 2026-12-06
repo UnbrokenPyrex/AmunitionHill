@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:cash_bundle"
+    },
+    "title": "Pocket Money",
+    "subtitle": "$1,000 earned",
+    "description": [
+      "Earn $1,000 in total. Your rank rises as you earn, and every rank sells for more."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          120,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_first_sale"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/pocket_money"
+      ]
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 500"
+    }
+  }
+}

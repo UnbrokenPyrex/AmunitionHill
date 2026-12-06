@@ -1,0 +1,5 @@
+# Ammunition Hill - Last Stand: hardcore only. New worlds are Hardcore; any other world gets Hard difficulty (locked)
+# and a player who dies becomes a spectator.
+
+[hardcore]
+	forceHardcore = true

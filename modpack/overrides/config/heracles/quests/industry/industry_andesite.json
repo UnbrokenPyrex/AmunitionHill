@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "create:andesite_alloy"
+    },
+    "title": "Andesite Alloy",
+    "subtitle": "Create begins",
+    "description": [
+      "Andesite alloy is the base of every Create machine."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "create:andesite_alloy",
+      "amount": 16
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 3
+    }
+  }
+}

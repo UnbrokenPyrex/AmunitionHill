@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:frag_grenade"
+    },
+    "title": "Fire in the Hole",
+    "subtitle": "Grenades",
+    "description": [
+      "Frag, incendiary, cryo, shock, smoke and flashbangs. Hordes bunch up; grenades love that."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          40,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_first_kill"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tacztycoon:frag_grenade",
+      "amount": 8
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tacztycoon:smoke_grenade",
+        "count": 2
+      }
+    }
+  }
+}

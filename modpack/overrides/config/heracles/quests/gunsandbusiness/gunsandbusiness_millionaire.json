@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:cash_brick"
+    },
+    "title": "Arms Tycoon",
+    "subtitle": "$1,000,000 in the bank",
+    "description": [
+      "Hold a million dollars at once. Then think about prestige."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          320,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_company"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/millionaire"
+      ]
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 50
+    }
+  }
+}

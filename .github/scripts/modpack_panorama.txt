@@ -1,0 +1,211 @@
+gamemode spectator TycoonCI
+time set 12950
+weather clear
+kill @e[type=!minecraft:player]
+execute as TycoonCI at @s run tp @s ~70 ~ ~
+#wait 25
+execute as TycoonCI at @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+#wait 5
+execute as TycoonCI at @s run fill ~-44 ~0 ~-44 ~44 ~40 ~-37 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~-36 ~44 ~40 ~-29 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~-28 ~44 ~40 ~-21 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~-20 ~44 ~40 ~-13 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~-12 ~44 ~40 ~-5 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~-4 ~44 ~40 ~3 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~4 ~44 ~40 ~11 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~12 ~44 ~40 ~19 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~20 ~44 ~40 ~27 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~28 ~44 ~40 ~35 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~36 ~44 ~40 ~43 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~0 ~44 ~44 ~40 ~44 minecraft:air
+execute as TycoonCI at @s run fill ~-44 ~-1 ~-44 ~44 ~-1 ~44 minecraft:grass_block
+execute as TycoonCI at @s run fill ~-44 ~-5 ~-44 ~44 ~-2 ~44 minecraft:dirt
+execute as TycoonCI at @s run fill ~-26 ~-1 ~-1 ~-22 ~-1 ~3 minecraft:podzol replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-6 ~-1 ~14 ~-4 ~-1 ~16 minecraft:podzol replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~26 ~-1 ~-13 ~28 ~-1 ~-11 minecraft:podzol replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-21 ~-1 ~-23 ~-19 ~-1 ~-21 minecraft:gravel replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-15 ~-1 ~-21 ~-11 ~-1 ~-17 minecraft:gravel replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~6 ~-1 ~-12 ~8 ~-1 ~-10 minecraft:rooted_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-6 ~-1 ~16 ~0 ~-1 ~22 minecraft:coarse_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~12 ~-1 ~13 ~16 ~-1 ~17 minecraft:gravel replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-25 ~-1 ~-19 ~-23 ~-1 ~-17 minecraft:coarse_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~21 ~-1 ~14 ~25 ~-1 ~18 minecraft:rooted_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-29 ~-1 ~25 ~-25 ~-1 ~29 minecraft:rooted_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~14 ~-1 ~-28 ~20 ~-1 ~-22 minecraft:podzol replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-21 ~-1 ~14 ~-15 ~-1 ~20 minecraft:podzol replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-16 ~-1 ~21 ~-12 ~-1 ~25 minecraft:coarse_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~17 ~-1 ~-24 ~23 ~-1 ~-18 minecraft:gravel replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~13 ~-1 ~-7 ~17 ~-1 ~-3 minecraft:coarse_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-5 ~-1 ~-14 ~-1 ~-1 ~-10 minecraft:rooted_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-16 ~-1 ~0 ~-10 ~-1 ~6 minecraft:rooted_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~3 ~-1 ~-14 ~9 ~-1 ~-8 minecraft:coarse_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~17 ~-1 ~-26 ~23 ~-1 ~-20 minecraft:gravel replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~21 ~-1 ~-14 ~27 ~-1 ~-8 minecraft:gravel replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~0 ~-1 ~-28 ~2 ~-1 ~-26 minecraft:podzol replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~14 ~-1 ~-19 ~16 ~-1 ~-17 minecraft:coarse_dirt replace minecraft:grass_block
+execute as TycoonCI at @s run fill ~-8 ~-1 ~-27 ~-6 ~-1 ~-25 minecraft:air
+execute as TycoonCI at @s run setblock ~-7 ~-2 ~-26 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~-7 ~-1 ~-26 minecraft:fire
+execute as TycoonCI at @s run fill ~-14 ~-1 ~19 ~-12 ~-1 ~21 minecraft:air
+execute as TycoonCI at @s run setblock ~-13 ~-2 ~20 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~-13 ~-1 ~20 minecraft:fire
+execute as TycoonCI at @s run fill ~10 ~-1 ~-20 ~12 ~-1 ~-18 minecraft:air
+execute as TycoonCI at @s run setblock ~11 ~-2 ~-19 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~11 ~-1 ~-19 minecraft:fire
+execute as TycoonCI at @s run fill ~1 ~-1 ~25 ~3 ~-1 ~27 minecraft:air
+execute as TycoonCI at @s run setblock ~2 ~-2 ~26 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~2 ~-1 ~26 minecraft:fire
+execute as TycoonCI at @s run fill ~-14 ~-1 ~0 ~-12 ~-1 ~2 minecraft:air
+execute as TycoonCI at @s run setblock ~-13 ~-2 ~1 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~-13 ~-1 ~1 minecraft:fire
+execute as TycoonCI at @s run fill ~-24 ~-1 ~18 ~-22 ~-1 ~20 minecraft:air
+execute as TycoonCI at @s run setblock ~-23 ~-2 ~19 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~-23 ~-1 ~19 minecraft:fire
+execute as TycoonCI at @s run fill ~-20 ~-1 ~-26 ~-18 ~-1 ~-24 minecraft:air
+execute as TycoonCI at @s run setblock ~-19 ~-2 ~-25 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~-19 ~-1 ~-25 minecraft:fire
+execute as TycoonCI at @s run fill ~14 ~-1 ~11 ~16 ~-1 ~13 minecraft:air
+execute as TycoonCI at @s run setblock ~15 ~-2 ~12 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~15 ~-1 ~12 minecraft:fire
+execute as TycoonCI at @s run fill ~19 ~-1 ~14 ~21 ~-1 ~16 minecraft:air
+execute as TycoonCI at @s run setblock ~20 ~-2 ~15 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~20 ~-1 ~15 minecraft:fire
+execute as TycoonCI at @s run fill ~15 ~-1 ~-14 ~17 ~-1 ~-12 minecraft:air
+execute as TycoonCI at @s run setblock ~16 ~-2 ~-13 minecraft:magma_block
+execute as TycoonCI at @s run setblock ~16 ~-1 ~-13 minecraft:fire
+execute as TycoonCI at @s run fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 minecraft:packed_mud
+execute as TycoonCI at @s run fill ~-8 ~0 ~-8 ~8 ~3 ~-8 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~-8 ~4 ~-8 ~8 ~4 ~-8 minecraft:stone_brick_wall
+execute as TycoonCI at @s run fill ~-8 ~0 ~8 ~-2 ~3 ~8 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~-8 ~4 ~8 ~-2 ~4 ~8 minecraft:stone_brick_wall
+execute as TycoonCI at @s run fill ~2 ~0 ~8 ~8 ~3 ~8 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~2 ~4 ~8 ~8 ~4 ~8 minecraft:stone_brick_wall
+execute as TycoonCI at @s run fill ~-8 ~0 ~-8 ~-8 ~3 ~8 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~-8 ~4 ~-8 ~-8 ~4 ~8 minecraft:stone_brick_wall
+execute as TycoonCI at @s run fill ~8 ~0 ~-8 ~8 ~3 ~8 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~8 ~4 ~-8 ~8 ~4 ~8 minecraft:stone_brick_wall
+execute as TycoonCI at @s run fill ~-8 ~1 ~-8 ~8 ~1 ~8 minecraft:cracked_stone_bricks replace minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~-8 ~2 ~-8 ~-8 ~2 ~8 minecraft:mossy_stone_bricks replace minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~-1 ~3 ~8 ~1 ~3 ~8 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~-1 ~0 ~8 ~1 ~2 ~8 minecraft:air
+execute as TycoonCI at @s run fill ~-1 ~4 ~8 ~1 ~4 ~8 minecraft:stone_brick_wall
+execute as TycoonCI at @s run fill ~-7 ~3 ~-7 ~7 ~3 ~-7 minecraft:spruce_slab[type=bottom]
+execute as TycoonCI at @s run fill ~-7 ~3 ~7 ~7 ~3 ~7 minecraft:spruce_slab[type=bottom]
+execute as TycoonCI at @s run fill ~-7 ~3 ~-7 ~-7 ~3 ~7 minecraft:spruce_slab[type=bottom]
+execute as TycoonCI at @s run fill ~7 ~3 ~-7 ~7 ~3 ~7 minecraft:spruce_slab[type=bottom]
+execute as TycoonCI at @s run fill ~-9 ~0 ~-9 ~-7 ~6 ~-7 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~-9 ~7 ~-9 ~-7 ~7 ~-7 minecraft:stone_brick_wall
+execute as TycoonCI at @s run setblock ~-8 ~7 ~-8 tacztycoon:sentry_turret
+execute as TycoonCI at @s run setblock ~-9 ~8 ~-9 minecraft:lantern
+execute as TycoonCI at @s run setblock ~-7 ~8 ~-7 minecraft:lantern
+execute as TycoonCI at @s run setblock ~-7 ~8 ~-9 minecraft:red_banner
+execute as TycoonCI at @s run fill ~7 ~0 ~-9 ~9 ~6 ~-7 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~7 ~7 ~-9 ~9 ~7 ~-7 minecraft:stone_brick_wall
+execute as TycoonCI at @s run setblock ~8 ~7 ~-8 tacztycoon:sentry_turret
+execute as TycoonCI at @s run setblock ~7 ~8 ~-9 minecraft:lantern
+execute as TycoonCI at @s run setblock ~9 ~8 ~-7 minecraft:lantern
+execute as TycoonCI at @s run setblock ~9 ~8 ~-9 minecraft:red_banner
+execute as TycoonCI at @s run fill ~-9 ~0 ~7 ~-7 ~6 ~9 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~-9 ~7 ~7 ~-7 ~7 ~9 minecraft:stone_brick_wall
+execute as TycoonCI at @s run setblock ~-8 ~7 ~8 tacztycoon:sentry_turret
+execute as TycoonCI at @s run setblock ~-9 ~8 ~7 minecraft:lantern
+execute as TycoonCI at @s run setblock ~-7 ~8 ~9 minecraft:lantern
+execute as TycoonCI at @s run setblock ~-7 ~8 ~7 minecraft:red_banner
+execute as TycoonCI at @s run fill ~7 ~0 ~7 ~9 ~6 ~9 minecraft:stone_bricks
+execute as TycoonCI at @s run fill ~7 ~7 ~7 ~9 ~7 ~9 minecraft:stone_brick_wall
+execute as TycoonCI at @s run setblock ~8 ~7 ~8 tacztycoon:sentry_turret
+execute as TycoonCI at @s run setblock ~7 ~8 ~7 minecraft:lantern
+execute as TycoonCI at @s run setblock ~9 ~8 ~9 minecraft:lantern
+execute as TycoonCI at @s run setblock ~9 ~8 ~7 minecraft:red_banner
+execute as TycoonCI at @s run fill ~-1 ~0 ~-1 ~1 ~7 ~1 minecraft:polished_andesite
+execute as TycoonCI at @s run fill ~-1 ~8 ~-1 ~1 ~8 ~1 minecraft:iron_bars
+execute as TycoonCI at @s run setblock ~0 ~8 ~0 minecraft:air
+execute as TycoonCI at @s run fill ~-6 ~0 ~-6 ~-4 ~1 ~-3 minecraft:white_wool
+execute as TycoonCI at @s run fill ~-6 ~2 ~-6 ~-4 ~2 ~-3 minecraft:green_carpet
+execute as TycoonCI at @s run fill ~4 ~0 ~-6 ~6 ~1 ~-3 minecraft:white_wool
+execute as TycoonCI at @s run fill ~4 ~2 ~-6 ~6 ~2 ~-3 minecraft:green_carpet
+execute as TycoonCI at @s run setblock ~-6 ~0 ~3 minecraft:chest
+execute as TycoonCI at @s run setblock ~-5 ~0 ~3 minecraft:spruce_planks
+execute as TycoonCI at @s run setblock ~-6 ~0 ~4 minecraft:spruce_planks
+execute as TycoonCI at @s run setblock ~5 ~0 ~2 minecraft:chest
+execute as TycoonCI at @s run setblock ~6 ~0 ~2 minecraft:chest
+execute as TycoonCI at @s run setblock ~6 ~0 ~3 minecraft:chest
+execute as TycoonCI at @s run setblock ~-3 ~0 ~-6 minecraft:chest
+execute as TycoonCI at @s run setblock ~3 ~0 ~6 minecraft:barrel[facing=up]
+execute as TycoonCI at @s run setblock ~-6 ~1 ~3 minecraft:barrel[facing=up]
+execute as TycoonCI at @s run setblock ~-3 ~0 ~3 minecraft:campfire[lit=true]
+execute as TycoonCI at @s run setblock ~3 ~0 ~-3 minecraft:campfire[lit=true]
+execute as TycoonCI at @s run setblock ~0 ~0 ~5 minecraft:campfire[lit=true]
+execute as TycoonCI at @s run setblock ~0 ~0 ~-5 createbigcannons:cannon_mount
+execute as TycoonCI at @s run setblock ~-7 ~0 ~0 minecraft:lantern
+execute as TycoonCI at @s run setblock ~7 ~0 ~0 minecraft:lantern
+execute as TycoonCI at @s run setblock ~0 ~0 ~-7 minecraft:lantern
+execute as TycoonCI at @s run setblock ~-4 ~0 ~7 minecraft:lantern
+execute as TycoonCI at @s run setblock ~4 ~0 ~7 minecraft:lantern
+execute as TycoonCI at @s run summon immersive_aircraft:biplane ~4 ~0 ~3 {Rotation:[200f,0f]}
+execute as TycoonCI at @s run fill ~-4 ~0 ~11 ~4 ~0 ~11 minecraft:mud_brick_slab[type=bottom]
+execute as TycoonCI at @s run fill ~-5 ~0 ~10 ~-5 ~0 ~10 minecraft:mud_brick_slab[type=bottom]
+execute as TycoonCI at @s run fill ~5 ~0 ~10 ~5 ~0 ~10 minecraft:mud_brick_slab[type=bottom]
+execute as TycoonCI at @s run setblock ~-12 ~0 ~-9 minecraft:cobweb
+execute as TycoonCI at @s run summon guardvillagers:guard ~-8 ~4 ~-3 {NoAI:1b,PersistenceRequired:1b,Rotation:[110f,0f]}
+execute as TycoonCI at @s run summon guardvillagers:guard ~8 ~4 ~3 {NoAI:1b,PersistenceRequired:1b,Rotation:[290f,0f]}
+execute as TycoonCI at @s run summon guardvillagers:guard ~-3 ~4 ~-8 {NoAI:1b,PersistenceRequired:1b,Rotation:[159f,0f]}
+execute as TycoonCI at @s run summon guardvillagers:guard ~3 ~4 ~8 {NoAI:1b,PersistenceRequired:1b,Rotation:[339f,0f]}
+execute as TycoonCI at @s run summon guardvillagers:guard ~-8 ~4 ~4 {NoAI:1b,PersistenceRequired:1b,Rotation:[63f,0f]}
+execute as TycoonCI at @s run summon guardvillagers:guard ~8 ~4 ~-4 {NoAI:1b,PersistenceRequired:1b,Rotation:[243f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:shock_trooper ~6 ~0 ~12 {NoAI:1b,PersistenceRequired:1b,Rotation:[153f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:demolisher ~-14 ~0 ~9 {NoAI:1b,PersistenceRequired:1b,Rotation:[237f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:void_stalker ~12 ~0 ~-13 {NoAI:1b,PersistenceRequired:1b,Rotation:[42f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~16 ~0 ~-17 {NoAI:1b,PersistenceRequired:1b,Rotation:[43f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~-16 ~0 ~10 {NoAI:1b,PersistenceRequired:1b,Rotation:[237f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~14 ~0 ~20 {NoAI:1b,PersistenceRequired:1b,Rotation:[145f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~-23 ~0 ~4 {NoAI:1b,PersistenceRequired:1b,Rotation:[260f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~2 ~0 ~-23 {NoAI:1b,PersistenceRequired:1b,Rotation:[4f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~18 ~0 ~-16 {NoAI:1b,PersistenceRequired:1b,Rotation:[48f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~-13 ~0 ~5 {NoAI:1b,PersistenceRequired:1b,Rotation:[248f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:frost_raider ~-8 ~0 ~22 {NoAI:1b,PersistenceRequired:1b,Rotation:[199f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~-19 ~0 ~14 {NoAI:1b,PersistenceRequired:1b,Rotation:[233f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~-23 ~0 ~-1 {NoAI:1b,PersistenceRequired:1b,Rotation:[272f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:shock_trooper ~-8 ~0 ~24 {NoAI:1b,PersistenceRequired:1b,Rotation:[198f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~15 ~0 ~-21 {NoAI:1b,PersistenceRequired:1b,Rotation:[35f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~6 ~0 ~-16 {NoAI:1b,PersistenceRequired:1b,Rotation:[20f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~10 ~0 ~-23 {NoAI:1b,PersistenceRequired:1b,Rotation:[23f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:shock_trooper ~-13 ~0 ~-13 {NoAI:1b,PersistenceRequired:1b,Rotation:[315f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:blaze_trooper ~-20 ~0 ~16 {NoAI:1b,PersistenceRequired:1b,Rotation:[231f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~21 ~0 ~-10 {NoAI:1b,PersistenceRequired:1b,Rotation:[64f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:juggernaut ~-25 ~0 ~-2 {NoAI:1b,PersistenceRequired:1b,Rotation:[274f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~-21 ~0 ~-7 {NoAI:1b,PersistenceRequired:1b,Rotation:[288f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:demolisher ~-10 ~0 ~-18 {NoAI:1b,PersistenceRequired:1b,Rotation:[330f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~8 ~0 ~-22 {NoAI:1b,PersistenceRequired:1b,Rotation:[19f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~-5 ~0 ~12 {NoAI:1b,PersistenceRequired:1b,Rotation:[202f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~-9 ~0 ~23 {NoAI:1b,PersistenceRequired:1b,Rotation:[201f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~6 ~0 ~-18 {NoAI:1b,PersistenceRequired:1b,Rotation:[18f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~3 ~0 ~18 {NoAI:1b,PersistenceRequired:1b,Rotation:[170f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~23 ~0 ~-4 {NoAI:1b,PersistenceRequired:1b,Rotation:[80f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:shock_trooper ~5 ~0 ~13 {NoAI:1b,PersistenceRequired:1b,Rotation:[158f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~24 ~0 ~9 {NoAI:1b,PersistenceRequired:1b,Rotation:[110f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~-15 ~0 ~-19 {NoAI:1b,PersistenceRequired:1b,Rotation:[321f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~-1 ~0 ~17 {NoAI:1b,PersistenceRequired:1b,Rotation:[183f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~-4 ~0 ~14 {NoAI:1b,PersistenceRequired:1b,Rotation:[195f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:warlord ~0 ~0 ~22 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute as TycoonCI at @s run setblock ~27 ~-1 ~27 minecraft:netherrack
+execute as TycoonCI at @s run setblock ~27 ~0 ~27 minecraft:fire
+execute as TycoonCI at @s run setblock ~-3 ~-1 ~-19 minecraft:netherrack
+execute as TycoonCI at @s run setblock ~-3 ~0 ~-19 minecraft:fire
+execute as TycoonCI at @s run setblock ~-1 ~-1 ~12 minecraft:netherrack
+execute as TycoonCI at @s run setblock ~-1 ~0 ~12 minecraft:fire
+execute as TycoonCI at @s run setblock ~-2 ~-1 ~-21 minecraft:netherrack
+execute as TycoonCI at @s run setblock ~-2 ~0 ~-21 minecraft:fire
+execute as TycoonCI at @s run setblock ~-2 ~-1 ~-21 minecraft:netherrack
+execute as TycoonCI at @s run setblock ~-2 ~0 ~-21 minecraft:fire
+execute as TycoonCI at @s run setblock ~-24 ~-1 ~21 minecraft:netherrack
+execute as TycoonCI at @s run setblock ~-24 ~0 ~21 minecraft:fire
+execute as TycoonCI at @s run setblock ~8 ~-1 ~18 minecraft:netherrack
+execute as TycoonCI at @s run setblock ~8 ~0 ~18 minecraft:fire
+execute as TycoonCI at @s run setblock ~-5 ~-1 ~-21 minecraft:netherrack
+execute as TycoonCI at @s run setblock ~-5 ~0 ~-21 minecraft:fire
+execute as TycoonCI at @s run setblock ~24 ~-1 ~8 minecraft:netherrack
+execute as TycoonCI at @s run setblock ~24 ~0 ~8 minecraft:fire
+#wait 10
+execute as TycoonCI at @s run tp @s ~ ~9 ~ 0 0

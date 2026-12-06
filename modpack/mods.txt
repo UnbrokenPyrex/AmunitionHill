@@ -1,4 +1,4 @@
-# Ammunition Hill - a military survival modpack around TaCZ Tycoon (Forge 1.20.1).
+# Ammunition Hill - Last Stand: a hardcore military survival modpack around TaCZ Tycoon (Forge 1.20.1).
 # One Modrinth project slug per line. The builder (build_pack.py) picks each mod's newest Forge 1.20.1 release and adds
 # every library the mods need. Suffixes:  @<version>  pin a version   !client  client only   !server  server only
 # Lines starting with "?" are optional: if the mod cannot be found the pack is still built.
@@ -12,7 +12,7 @@ jei
 create
 createaddition
 create-big-cannons
-?create-steam-n-rails
+?create-steam-n-rails@1.7.3+forge-mc1.20.1
 ?create-connected
 ?create-new-age
 ?slice-and-dice
@@ -24,7 +24,6 @@ create-big-cannons
 ?create-jetpack
 mekanism
 mekanism-generators
-mekanism-tools
 mekanism-additions
 ae2
 ae2wtlib|applied-energistics-2-wireless-terminals|ae2-wireless-terminals
@@ -39,14 +38,13 @@ functional-storage
 ?create-ore-excavation
 ?pneumaticcraft-repressurized
 ?immersive-engineering
-?tinkers-construct
+tinkers-construct
 
 ## More tech: farming, automation, computers, power, mining machines
 mysticalagriculture|mystical-agriculture
 ?mysticalagradditions|mystical-agradditions
 ?industrial-foregoing
 additional-enchanted-miner|quarryplus
-?just-hammers
 ?iron-furnaces
 ?bellsandwhistles
 ?create-contraption-terminals
@@ -197,6 +195,7 @@ netherportalfix
 patchouli
 ?just-enough-resources-jer
 kubejs
+odyssey-quests|heracles
 
 ## Client: looks and sound
 embeddium !client
@@ -216,6 +215,7 @@ toast-control !client
 ?visuality|visuality-forge !client
 ?betterf3 !client
 ?ding !client
+default-options
 
 ## Performance
 ferrite-core|ferritecore

@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:sales_license_bronze"
+    },
+    "title": "Fully Licensed",
+    "subtitle": "Paperwork",
+    "description": [
+      "A business license raises what you earn on a kind of goods."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          160,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_pocket_money"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/license"
+      ]
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 10
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tconstruct:pickaxe"
+    },
+    "title": "Your First Pickaxe",
+    "subtitle": "Built, not crafted",
+    "description": [
+      "Pick head + tool binding + tool handle at the Tinker Station.",
+      "Read the Materials and You book (Tinkers) to see what each material does."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          160,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_part_builder",
+    "laststand_tinker_station"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tconstruct:pickaxe",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cooked_beef",
+        "count": 6
+      }
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 5
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "minecraft:oak_log"
+    },
+    "title": "Timber",
+    "subtitle": "Punch a tree. Carefully.",
+    "description": [
+      "Gather logs. Without an axe this is slow, but it is the only way to start."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          40,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_welcome"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "#minecraft:logs",
+      "amount": 16
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:apple",
+        "count": 4
+      }
+    }
+  }
+}

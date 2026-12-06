@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "heracles:quest_book"
+    },
+    "title": "One Life",
+    "subtitle": "Read this first",
+    "description": [
+      "Welcome to Ammunition Hill - Last Stand.",
+      "",
+      "This is a hardcore pack: you have one life. When you die, you can only watch.",
+      "The dead walk with rifles, and every few nights a horde comes for your base.",
+      "",
+      "Normal tools cannot be crafted. Every pickaxe, axe, shovel, hoe and sword is built with",
+      "Tinkers' Construct, from parts you choose.",
+      "",
+      "Press U at any time to open this book. Tick the box to begin."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          0,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "check": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bread",
+        "count": 8
+      }
+    },
+    "item2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:torch",
+        "count": 16
+      }
+    }
+  }
+}

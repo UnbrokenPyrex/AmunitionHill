@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "create:water_wheel"
+    },
+    "title": "Rotational Power",
+    "subtitle": "Water wheels",
+    "description": [
+      "Water wheels and windmills turn shafts; shafts turn everything else."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          40,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_andesite"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "create:water_wheel",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:shaft",
+        "count": 16
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tconstruct:part_builder"
+    },
+    "title": "Part Builder",
+    "subtitle": "Heads, bindings, handles",
+    "description": [
+      "Pick a part, put in a pattern and the material: planks, cobblestone or flint to begin with.",
+      "Flint makes a sharp, cheap pickaxe head."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          120,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_patterns"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tconstruct:part_builder",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:flint",
+        "count": 6
+      }
+    }
+  }
+}

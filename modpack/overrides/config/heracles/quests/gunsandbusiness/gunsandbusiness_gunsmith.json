@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:gunsmith_bench"
+    },
+    "title": "Gunsmith Bench",
+    "subtitle": "Build a gun",
+    "description": [
+      "Receivers, barrels, triggers and stocks go together at the Gunsmith Bench."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          40,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_manual"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tacztycoon:gunsmith_bench",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 5
+    }
+  }
+}

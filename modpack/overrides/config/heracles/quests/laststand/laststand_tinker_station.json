@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tconstruct:tinker_station"
+    },
+    "title": "Tinker Station",
+    "subtitle": "Where tools are put together",
+    "description": [
+      "Put the parts together here, repair tools with their material, and add modifiers later."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          120,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_crafting_station"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tconstruct:tinker_station",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 3
+    }
+  }
+}

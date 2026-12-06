@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "immersive_aircraft:biplane"
+    },
+    "title": "Air Support",
+    "subtitle": "Take to the sky",
+    "description": [
+      "A biplane gets you over the horde, and home again."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          200,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_turret_kill"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "immersive_aircraft:biplane",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 15
+    }
+  }
+}

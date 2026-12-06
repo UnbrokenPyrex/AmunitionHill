@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:tactical_vest"
+    },
+    "title": "Body Armor",
+    "subtitle": "Stop the bullets",
+    "description": [
+      "Tactical armor cuts bullet damage. Heavy armor cuts more but slows you down."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          40,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_first_kill"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tacztycoon:tactical_vest",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 5
+    }
+  }
+}
