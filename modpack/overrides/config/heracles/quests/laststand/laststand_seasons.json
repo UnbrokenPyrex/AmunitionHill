@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "sereneseasons:calendar"
+    },
+    "title": "Winter Is Coming",
+    "subtitle": "Seasons",
+    "description": [
+      "Crops only grow in their seasons, and almost nothing grows in winter. Store food before the snow,",
+      "or grow it in a greenhouse (glass all around, the crop under it). The calendar shows the season."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          280,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_cooking"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "sereneseasons:calendar",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bread",
+        "count": 16
+      }
+    }
+  }
+}

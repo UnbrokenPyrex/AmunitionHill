@@ -1,0 +1,10 @@
+# Ammunition Hill - Last Stand: mobs get tougher over time, but block breaking and chest stealing wait until the
+# difficulty has grown a little, and the stat bonuses stop at a fair ceiling (armed undead already hit hard).
+[ai]
+	"Difficulty Break AI" = 8.0
+	"Difficulty Steal AI" = 15.0
+[attributes]
+	"Max Health Increase" = 2.5
+	"Max Damage Increase" = 1.5
+	"Max Projectile Damage" = 1.5
+	"Max Explosion Damage" = 1.25
