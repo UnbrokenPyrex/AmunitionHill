@@ -215,6 +215,7 @@ toast-control !client
 ?visuality|visuality-forge !client
 ?betterf3 !client
 ?ding !client
+default-options
 
 ## Performance
 ferrite-core|ferritecore

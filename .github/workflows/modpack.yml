@@ -146,11 +146,25 @@ jobs:
           mkdir -p client/mods
           python3 .github/scripts/modpack_client.py build/Ammunition-Hill-*.mrpack client
           ls client/mods | wc -l
-          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:5\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:20\nfov:0.5\nfovEffectScale:0.0\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
+          mkdir -p client/kubejs/client_scripts
+          cat > client/kubejs/client_scripts/ci_keys.js <<'JS'
+          // CI only: list key bindings that share a key
+          ClientEvents.loggedIn(event => {
+            const byKey = {}
+            Client.options.keyMappings.forEach(k => {
+              const key = k.saveString()
+              if (key == 'key.keyboard.unknown') return
+              if (!byKey[key]) byKey[key] = []
+              byKey[key].push(k.getName())
+            })
+            Object.keys(byKey).forEach(key => console.info('[keys] ' + key + ' = ' + byKey[key].join(', ')))
+          })
+          JS
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:5\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:20\nfov:0.5\nfovEffectScale:0.0\npauseOnLostFocus:false\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
       - name: Start both, join, take screenshots
         run: |
           set +e
-          Xvfb :99 -screen 0 1280x1024x24 > /dev/null 2>&1 &
+          Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
           export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
           cmd() { cat >> srv/cmds.txt; }
           touch srv/cmds.txt
@@ -158,7 +172,7 @@ jobs:
           for i in $(seq 1 240); do grep -q "Done (" srv/logs/latest.log 2>/dev/null && break; sleep 5; done
           grep -q "Done (" srv/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 srv/console.log; }
           mkdir -p shots
-          shot() { sleep "${2:-0}"; import -window root -crop 1280x720+0+0 +repage "shots/$1.png"; }
+          shot() { sleep "${2:-0}"; import -window root "shots/$1.png"; }
           FORGE=$(cat build/forge.txt)
           # A software-rendered client on a shared 4-core runner can freeze long enough on its first join
           # (JEI building its recipe index) to time out; a real PC does not. Rejoin up to two more times.
@@ -230,14 +244,14 @@ jobs:
             case "$line" in "#wait "*) sleep "${line#\#wait }" ;; *) echo "$line" | cmd ;; esac
           done < .github/scripts/modpack_panorama.txt
           sleep 40
-          WID=$(xdotool search --name "Minecraft" | head -n 1)
-          xdotool key F1; xdotool windowsize "$WID" 1024 1024; sleep 10
+          # the field of view is 90 degrees vertically, so the middle 720x720 of the 1280x720 window is one cube face
+          xdotool key F1; sleep 3
           n=0
           for rot in "0 0" "90 0" "180 0" "270 0" "0 -90" "0 90"; do
             echo "execute as TycoonCI at @s run tp @s ~ ~ ~ $rot" | cmd; sleep 6
-            import -window root -crop 1024x1024+0+0 +repage "shots/panorama_$n.png"; n=$((n + 1))
+            import -window root -crop 720x720+280+0 +repage "shots/panorama_$n.png"; n=$((n + 1))
           done
-          xdotool windowsize "$WID" 1280 720; sleep 6; xdotool key F1; sleep 2
+          xdotool key F1; sleep 2
           # hardcore: this test server is not a Hardcore world, so TaCZ Tycoon applies the rules itself
           echo "gamemode survival TycoonCI" | cmd
           sleep 2; echo "kill TycoonCI" | cmd
@@ -263,6 +277,8 @@ jobs:
           for f in client/config/improvedmobs/client.toml client/config/packetfixer.properties; do
             [ -f "$f" ] || continue; echo "== $f"; head -n 40 "$f" | cut -c1-200
           done
+          echo "===== key bindings that share a key ====="
+          grep -h "\[keys\]" client/logs/kubejs/client.log client/logs/latest.log 2>/dev/null | sed 's/.*\[keys\] //' | sort -u | grep "," || true
           echo "===== client ====="
           grep -iE "disconnect|lost connection|kicked|connecting to|/ERROR\]|Exception|Caused by" client/logs/latest.log | grep -v "^\s*at \|missing texture\|Unable to load model" | tail -n 80 | cut -c1-400 || true
       - name: Check
