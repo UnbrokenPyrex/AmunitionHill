@@ -113,8 +113,9 @@ jobs:
         run: |
           cd srv
           ls config | tr '\n' ' '; echo
-          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/hardcorerevival*.toml config/firstaid-server.toml; do
-            [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
+          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/firstaid-common.toml config/waystones-common.toml srv-world-firstaid; do
+            [ "$f" = srv-world-firstaid ] && f=$(ls world/serverconfig/firstaid-server.toml 2>/dev/null)
+            [ -n "$f" ] && [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
           done
           echo "server started with $(ls mods | wc -l) mods"
       - uses: actions/upload-artifact@v4
@@ -251,28 +252,35 @@ jobs:
           echo "item replace entity TycoonCI weapon.mainhand with heracles:quest_book" | cmd
           sleep 3; xdotool key u; sleep 8; shot 09_quests
           xdotool key Escape; sleep 2; xdotool key j; sleep 1
-          # the title screen panorama: build the outpost scene, then six 90-degree pictures from its middle tower
-          while IFS= read -r line; do
+          # the title screen panorama (only when modpack/art/CAPTURE_PANORAMA exists): build the outpost scene, then six
+          # 90-degree pictures from its middle tower
+          [ -f modpack/art/CAPTURE_PANORAMA ] && while IFS= read -r line; do
             case "$line" in "#wait "*) sleep "${line#\#wait }" ;; *) echo "$line" | cmd ;; esac
           done < .github/scripts/modpack_panorama.txt
-          sleep 40
-          # the field of view is 90 degrees vertically, so the middle 720x720 of the 1280x720 window is one cube face
-          xdotool key F1; sleep 3
-          n=0
-          for rot in "0 0" "90 0" "180 0" "270 0" "0 -90" "0 90"; do
-            echo "execute as TycoonCI at @s run tp @s ~ ~ ~ $rot" | cmd; sleep 6
-            import -window root -crop 720x720+280+0 +repage "shots/panorama_$n.png"; n=$((n + 1))
-          done
-          xdotool key F1; sleep 2
+          if [ -f modpack/art/CAPTURE_PANORAMA ]; then
+            sleep 40
+            # the field of view is 90 degrees vertically, so the middle 720x720 of the 1280x720 window is one cube face
+            xdotool key F1; sleep 3
+            n=0
+            for rot in "0 0" "90 0" "180 0" "270 0" "0 -90" "0 90"; do
+              echo "execute as TycoonCI at @s run tp @s ~ ~ ~ $rot" | cmd; sleep 6
+              import -window root -crop 720x720+280+0 +repage "shots/panorama_$n.png"; n=$((n + 1))
+            done
+            xdotool key F1; sleep 2
+            echo "execute as TycoonCI at @s run tp @s ~3 ~-9 ~3 0 10" | cmd
+          fi
           # a quest in the book
-          echo "execute as TycoonCI at @s run tp @s ~3 ~-9 ~3 0 10" | cmd
           xdotool key u; sleep 6; xdotool mousemove 636 658; sleep 1; xdotool click 1; sleep 5; shot 09b_quest
+          xdotool key Escape; sleep 3
           # nobody sleeps through a horde night: day 6 is the first one; try a bed at dusk
-          echo "gamemode survival TycoonCI" | cmd
+          echo "gamemode creative TycoonCI" | cmd
           echo "time set 156600" | cmd
-          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ 0 45" | cmd
-          echo "execute as TycoonCI at @s run fill ~-1 ~ ~1 ~1 ~1 ~3 minecraft:air" | cmd
-          echo "execute as TycoonCI at @s run fill ~-1 ~-1 ~1 ~1 ~-1 ~3 minecraft:stone" | cmd
+          echo "kill @e[type=!minecraft:player]" | cmd
+          echo "execute as TycoonCI at @s run tp @s ~ 200 ~ 0 45" | cmd
+          sleep 2
+          echo "execute as TycoonCI at @s run fill ~-3 ~-1 ~-3 ~3 ~-1 ~5 minecraft:stone" | cmd
+          echo "execute as TycoonCI at @s run fill ~-3 ~ ~-3 ~3 ~3 ~5 minecraft:air" | cmd
+          echo "gamemode survival TycoonCI" | cmd
           echo "execute as TycoonCI at @s run setblock ~ ~ ~2 minecraft:red_bed[facing=south,part=head]" | cmd
           echo "execute as TycoonCI at @s run setblock ~ ~ ~1 minecraft:red_bed[facing=south,part=foot]" | cmd
           sleep 4; xdotool click 3; sleep 3; shot 09c_no_sleep

@@ -23,8 +23,8 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   a Warlord from the second, the Overlord from day 35. You can't sleep through a horde night.
 - **Co-op revives.** In multiplayer you are knocked out before you die (Hardcore Revival): a teammate has a minute to
   revive you. Alone, nobody comes.
-- **Earned, not found.** Chests, mob loot, fishing and piglin trades no longer hand out pickaxes, axes, shovels, hoes
-  or swords. Quarries are built with Mekanism steel and Create brass, so automated digging comes after your first
+- **Earned, not found.** Chests, mob drops, fishing, piglin trades, villagers and wandering traders no longer hand out
+  pickaxes, axes, shovels, hoes or swords. Quarries are built with Mekanism steel and Create brass, so automated digging comes after your first
   factories.
 - **Keys without clashes.** Out of the box, keys that several mods wanted are moved so the gun keys (R reload, G fire
   mode, V melee and zoom, Z attachments) and the quest book (U) work: Villager Recruits uses `;` (commands), `'`
@@ -86,7 +86,9 @@ the server mods, then start it with `run.bat` / `./run.sh`. Open port 25565 TCP 
 
 - The quest book is written in `quests.py` (it writes `overrides/config/heracles/`), the tool rules and the welcome gift
   are KubeJS scripts in `overrides/kubejs/`, and the title screen (logo, splashes, panorama) is a resource pack in
-  `overrides/kubejs/assets/` made by `art/make_title.py` and an in-game scene built by `art/panorama_scene.py`.
+  `overrides/kubejs/assets/` made by `art/make_title.py` and an in-game scene built by `art/panorama_scene.py`
+  (to take the panorama again, add an empty file `art/CAPTURE_PANORAMA`; the pictures land on `modpack-screens`).
+- `BALANCE.md` explains the progression and danger curve and where each setting lives.
 
 - `mods.txt` is the list: one Modrinth project per line, grouped by section. `build_pack.py` finds each mod's newest
   Forge 1.20.1 build on Modrinth and adds every library the mods need, then writes the `.mrpack`, the server pack and

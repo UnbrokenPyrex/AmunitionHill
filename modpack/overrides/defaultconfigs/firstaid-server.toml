@@ -1,0 +1,10 @@
+# Ammunition Hill - Last Stand: armed undead aim at you, so the head and body get a little more health, random damage
+# avoids finishing you through a single body part when it can, and wounds slowly heal on their own (at half speed).
+["Damage System"]
+	maxHealthHead = 6
+	maxHealthBody = 8
+["External Healing"]
+	allowNaturalRegeneration = true
+	naturalRegenMultiplier = 0.5
+[misc]
+	useFriendlyRandomDistribution = true
