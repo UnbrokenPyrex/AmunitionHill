@@ -267,7 +267,16 @@ jobs:
           # a quest in the book
           echo "execute as TycoonCI at @s run tp @s ~3 ~-9 ~3 0 10" | cmd
           xdotool key u; sleep 6; xdotool mousemove 636 658; sleep 1; xdotool click 1; sleep 5; shot 09b_quest
-          # hardcore: this test server is not a Hardcore world, so TaCZ Tycoon applies the rules itself
+          # nobody sleeps through a horde night: day 6 is the first one; try a bed at dusk
+          echo "gamemode survival TycoonCI" | cmd
+          echo "time set 156600" | cmd
+          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ 0 45" | cmd
+          echo "execute as TycoonCI at @s run fill ~-1 ~ ~1 ~1 ~1 ~3 minecraft:air" | cmd
+          echo "execute as TycoonCI at @s run fill ~-1 ~-1 ~1 ~1 ~-1 ~3 minecraft:stone" | cmd
+          echo "execute as TycoonCI at @s run setblock ~ ~ ~2 minecraft:red_bed[facing=south,part=head]" | cmd
+          echo "execute as TycoonCI at @s run setblock ~ ~ ~1 minecraft:red_bed[facing=south,part=foot]" | cmd
+          sleep 4; xdotool click 3; sleep 3; shot 09c_no_sleep
+                    # hardcore: this test server is not a Hardcore world, so TaCZ Tycoon applies the rules itself
           echo "say Last Stand test: death check" | cmd
           echo "gamemode survival TycoonCI" | cmd
           sleep 2; echo "kill TycoonCI" | cmd
@@ -313,6 +322,7 @@ jobs:
           grep -q "TycoonCI has the following entity data: 3" srv/logs/latest.log || { echo "::error::the player is not a spectator after dying"; exit 1; }
           grep -hq "gave TycoonCI the quest book" srv/logs/latest.log srv/logs/kubejs/server.log 2>/dev/null || { echo "::error::no quest book on first join"; exit 1; }
           grep -q "Create World screen locked to Hardcore" client/logs/latest.log || echo "::warning::the Create World screen was not reached"
+          grep -q "TycoonCI cannot sleep, the horde is coming" srv/logs/latest.log || { echo "::error::a bed worked on a horde night"; exit 1; }
       - name: Publish screenshots to the modpack-screens branch
         if: always()
         run: |

@@ -1,0 +1,5 @@
+# Ammunition Hill - Last Stand: knocked out players have a minute to be revived by a teammate. Playing alone
+# (singleplayer, or the only player online), there is no knockout: death is immediate, as in Hardcore.
+ticksUntilDeath = 1200
+disableInSingleplayer = true
+disableInLonelyMultiplayer = true
