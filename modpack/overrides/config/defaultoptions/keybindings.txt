@@ -15,3 +15,6 @@ key_key.voice_chat:key.keyboard.f6:NONE
 key_key.voice_chat_group:key.keyboard.period:NONE
 key_key.mute_microphone:key.keyboard.unknown:NONE
 key_keybinds.show_wounds:key.keyboard.equal:NONE
+key_key.parcool.dodge:key.keyboard.left.alt:NONE
+key_key.parcool.breakfall:key.keyboard.left.alt:NONE
+key_key.parcool.horizontal_wall_run:key.keyboard.left.alt:NONE

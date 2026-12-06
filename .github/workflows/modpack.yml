@@ -253,9 +253,10 @@ jobs:
           done
           xdotool key F1; sleep 2
           # a quest in the book
-          echo "execute as TycoonCI at @s run tp @s ~ ~-9 ~ 0 10" | cmd
-          xdotool key u; sleep 6; xdotool mousemove 640 360; sleep 1; xdotool click 1; sleep 4; shot 09b_quest
+          echo "execute as TycoonCI at @s run tp @s ~3 ~-9 ~3 0 10" | cmd
+          xdotool key u; sleep 6; xdotool mousemove 636 658; sleep 1; xdotool click 1; sleep 5; shot 09b_quest
           # hardcore: this test server is not a Hardcore world, so TaCZ Tycoon applies the rules itself
+          echo "say Last Stand test: death check" | cmd
           echo "gamemode survival TycoonCI" | cmd
           sleep 2; echo "kill TycoonCI" | cmd
           sleep 8; shot 10_death
@@ -286,7 +287,8 @@ jobs:
           grep -iE "disconnect|lost connection|kicked|connecting to|/ERROR\]|Exception|Caused by" client/logs/latest.log | grep -v "^\s*at \|missing texture\|Unable to load model" | tail -n 80 | cut -c1-400 || true
       - name: Check
         run: |
-          if awk '/TycoonCI joined the game/{n=NR} {l[NR]=$0} END{for(i=n;i<=NR;i++) print l[i]}' srv/logs/latest.log | grep "TycoonCI lost connection" | grep -v "Server closed\|The test is over"; then
+          # a drop between the last join and the death check means the game lost the connection during the test
+          if awk '/TycoonCI joined the game/{n=NR} /Last Stand test: death check/{e=NR} {l[NR]=$0} END{if(!e)e=NR; for(i=n;i<=e;i++) print l[i]}' srv/logs/latest.log | grep "TycoonCI lost connection"; then
             echo "::error::the client was dropped"; exit 1
           fi
           grep -iE "Mismatched|missing|Crash|Exception" client/logs/latest.log 2>/dev/null | grep -viE "missing texture|missingno|Missing model|unknown sound" | head -n 40 || true

@@ -235,6 +235,20 @@ CHAPTERS = [
 ]
 
 
+TUTORIAL = """<h2>Last Stand</h2>
+<p>You have one life. When you die in Last Stand you can only watch, so read the quests before you take risks.</p>
+<p>The quests are split into chapters: Last Stand (staying alive and Tinkers' tools), Guns and Business, Hold the Line,
+Industry and Beyond. Finish a quest to unlock the ones after it, and claim its rewards in the quest window.</p>
+<hr/>
+<hint color="red" icon="tacztycoon:frag_grenade" title="Remember:">
+    <p>Normal tools cannot be crafted. Build every tool with Tinkers' Construct. The dead carry guns, and a horde comes
+    every few nights.</p>
+</hint>
+<hr/>
+<p>Press U to open this book at any time. Good luck, soldier.</p>
+"""
+
+
 def item_icon(item):
     return {'type': 'heracles:item', 'item': item}
 
@@ -317,6 +331,8 @@ def build():
             for r in q.get('rewards', []):
                 if r[0] == 'item':
                     used['items'].add(r[1])
+    with open(os.path.join(OUT, 'tutorial.html'), 'w', encoding='utf-8') as fh:
+        fh.write(TUTORIAL)
     with open(os.path.join(OUT, 'groups.txt'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(name for name, _ in CHAPTERS) + '\n')
     with open(os.path.join(HERE, 'quest-ids.json'), 'w', encoding='utf-8') as fh:

@@ -20,7 +20,8 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **Keys without clashes.** Out of the box, keys that several mods wanted are moved so the gun keys (R reload, G fire
   mode, V melee and zoom, Z attachments) and the quest book (U) work: Villager Recruits uses `;` (commands), `'`
   (team) and `,` (map), Simple Voice Chat's menu is F6 and its group menu `.`, First Aid's wounds screen is `=`,
-  PneumaticCraft's armor options `\`, Create Jetpack's toggle `[`, and the Open Parties and Claims party screen `-`.
+  PneumaticCraft's armor options `\`, Create Jetpack's toggle `[`, the Open Parties and Claims party screen `-`, and
+  ParCool's dodge, breakfall and wall run Left Alt.
   A few that are rarely needed (Curios, Xaero's waypoint keys, Oculus' shader keys, voice mute) start unbound. They are
   only defaults (config/defaultoptions/keybindings.txt): change them any time in Controls.
 
