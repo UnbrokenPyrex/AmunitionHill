@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:arms_foundry"
+    },
+    "title": "Industrial Revolution",
+    "subtitle": "Your first machine",
+    "description": [
+      "Tycoon machines turn metal into gun parts, casings and ammunition. Power them with FE."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          120,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_first_gun"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/machine"
+      ]
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 8
+    }
+  }
+}

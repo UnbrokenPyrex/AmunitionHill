@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "create:brass_ingot"
+    },
+    "title": "Brass",
+    "subtitle": "Mixer and basin",
+    "description": [
+      "Mix copper and zinc in a heated basin for brass: casings, ammunition and logistics."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          120,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_press"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "create:brass_ingot",
+      "amount": 16
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 8
+    }
+  }
+}

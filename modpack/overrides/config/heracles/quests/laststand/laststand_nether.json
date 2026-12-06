@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "minecraft:obsidian"
+    },
+    "title": "Into the Nether",
+    "subtitle": "Hot, and armed",
+    "description": [
+      "Cobalt only grows in the Nether. Bring fire resistance and a good bow."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          360,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_smeltery"
+  ],
+  "tasks": {
+    "dimension1": {
+      "type": "heracles:changed_dimension",
+      "to": "minecraft:the_nether"
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:golden_carrot",
+        "count": 8
+      }
+    }
+  }
+}

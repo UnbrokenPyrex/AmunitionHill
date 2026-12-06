@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "minecraft:white_bed"
+    },
+    "title": "Shelter",
+    "subtitle": "Before the first night",
+    "description": [
+      "Dig in or build walls, light the area and sleep through the night if you can.",
+      "Armed undead can shoot through open doors and windows."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          200,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_first_pickaxe"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "minecraft:white_bed",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lantern",
+        "count": 4
+      }
+    }
+  }
+}

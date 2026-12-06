@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "create:mechanical_press"
+    },
+    "title": "Mechanical Press",
+    "subtitle": "Plates and sheets",
+    "description": [
+      "The press makes the metal sheets that gun parts and machines need."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          80,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_water_wheel"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "create:mechanical_press",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 5
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "waystones:waystone"
+    },
+    "title": "Waystones",
+    "subtitle": "Fast travel",
+    "description": [
+      "Activate waystones you find and craft your own to move between bases."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          360,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_smeltery"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "waystones:waystone",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:ender_pearl",
+        "count": 4
+      }
+    }
+  }
+}

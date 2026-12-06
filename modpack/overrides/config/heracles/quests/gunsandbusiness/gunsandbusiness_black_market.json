@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:legendary_core"
+    },
+    "title": "Under the Counter",
+    "subtitle": "No questions",
+    "description": [
+      "The Black Market sells what no license covers. Prices are steep."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          280,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_company"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/black_market"
+      ]
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 15
+    }
+  }
+}

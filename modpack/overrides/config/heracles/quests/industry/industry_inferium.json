@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "mysticalagriculture:inferium_essence"
+    },
+    "title": "Inferium",
+    "subtitle": "Mystical Agriculture",
+    "description": [
+      "Inferium essence grows from mob kills and Inferium crops. It is the start of resource farming."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          0,
+          200
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "mysticalagriculture:inferium_essence",
+      "amount": 64
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 5
+    }
+  }
+}

@@ -25,10 +25,10 @@ OUT = os.path.join(HERE, 'build')
 API = 'https://api.modrinth.com/v2'
 HEADERS = {'User-Agent': 'UnbrokenPyrex/AmunitionHill-modpack (github actions)'}
 MC = '1.20.1'
-NAME = 'Ammunition Hill'
-SLUG = 'Ammunition-Hill'
-SUMMARY = ('Military survival around TaCZ Tycoon: build guns in Create and Mekanism factories, sell them, defend your base '
-           'from armed undead hordes with turrets, soldiers and aircraft.')
+NAME = 'Ammunition Hill - Last Stand'
+SLUG = 'Ammunition-Hill-Last-Stand'
+SUMMARY = ('Hardcore military survival around TaCZ Tycoon: one life, Tinkers-only tools, armed undead hordes. Build guns '
+           'in Create and Mekanism factories, sell them, and hold your base with turrets, cannons and aircraft.')
 _last_call = [0.0]
 
 
@@ -309,10 +309,11 @@ def mrpack(records, forge, version, tycoon):
     return path
 
 
-def add_tree(z, root, prefix):
+def add_tree(z, root, prefix, skip=()):
     if not os.path.isdir(root):
         return
-    for base, _dirs, names in os.walk(root):
+    for base, dirs, names in os.walk(root):
+        dirs[:] = [d for d in dirs if os.path.relpath(os.path.join(base, d), root).replace(os.sep, '/') not in skip]
         for n in names:
             full = os.path.join(base, n)
             z.write(full, prefix + '/' + os.path.relpath(full, root).replace(os.sep, '/'))
@@ -335,7 +336,8 @@ def server_pack(records, forge, version, tycoon):
         z.write(os.path.join(OUT, 'server-mods.tsv'), 'server-mods.tsv')
         if tycoon:
             z.write(tycoon, f'mods/{os.path.basename(tycoon)}')
-        add_tree(z, os.path.join(HERE, 'overrides', 'config'), 'config')
+        for folder in ('config', 'kubejs', 'defaultconfigs'):   # what a server needs from the overrides
+            add_tree(z, os.path.join(HERE, 'overrides', folder), folder, skip=('assets', 'client_scripts'))
     return path, len(server)
 
 
@@ -372,6 +374,8 @@ def modlist(records, forge, version, tycoon):
 
 
 def main():
+    import quests
+    print(f'{quests.build()} quests written')
     version = os.environ.get('PACK_VERSION') or open(os.path.join(HERE, 'VERSION')).read().strip()
     tycoon = os.environ.get('TYCOON_JAR')
     if tycoon and not os.path.exists(tycoon):

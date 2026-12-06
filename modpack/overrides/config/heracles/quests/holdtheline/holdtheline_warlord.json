@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:warlord_spawn_egg"
+    },
+    "title": "Warlord Down",
+    "subtitle": "The horde boss",
+    "description": [
+      "The last wave of a horde night brings a Warlord. Kill it."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          240,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_horde"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/warlord"
+      ]
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 5000"
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 25
+    }
+  }
+}

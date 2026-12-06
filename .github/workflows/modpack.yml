@@ -46,7 +46,7 @@ jobs:
       - name: Install the server with the pack's own script
         run: |
           mkdir srv && cd srv
-          unzip -q ../build/Ammunition-Hill-Server-*.zip
+          unzip -q ../build/Ammunition-Hill-*Server-*.zip
           ACCEPT_EULA=yes ./install-server.sh
           ACCEPT_EULA=yes ./install-server.sh | tail -n 3   # a second run must keep every mod and download nothing
           want=$(( $(grep -c . server-mods.tsv) + 1 )); have=$(ls mods/*.jar | wc -l)
@@ -67,7 +67,15 @@ jobs:
           if grep -q "Done (" logs/latest.log 2>/dev/null; then
             sleep 20
             printf 'list\ntycoon top\nforge tps\n' >> cmds.txt
-            sleep 15
+            # every item, entity and dimension the quest book names must exist
+            python3 - >> cmds.txt <<'PY'
+          import json
+          ids = json.load(open('../modpack/quest-ids.json'))
+          for i in ids['items']: print(f'give @p {i}')
+          for e in ids['entities']: print(f'execute positioned 0 -200 0 run summon {e}')
+          for d in ids['dimensions']: print(f'execute in {d} run say dimension {d} ok')
+          PY
+            sleep 25
             echo "stop" >> cmds.txt
             sleep 40
           fi
@@ -82,6 +90,20 @@ jobs:
           grep -m1 -oE "Found [0-9]+ mods|Loading [0-9]+ mods|[0-9]+ mods? loaded" console.log logs/latest.log logs/debug.log 2>/dev/null || true
           grep -E "Done \(|tycoon|There are [0-9]+ of" logs/latest.log | head -n 20 || true
           grep -q "Done (" logs/latest.log || { echo "::error::the server did not start"; tail -n 80 console.log; exit 1; }
+          echo "===== Last Stand ====="
+          grep -h "\[Last Stand\]" logs/latest.log logs/kubejs/server.log 2>/dev/null | cut -c1-200 || true
+          grep -hq "removed the recipes of every tool" logs/latest.log logs/kubejs/server.log 2>/dev/null \
+            || { echo "::error::the KubeJS tool script did not run"; grep -ih "error" logs/kubejs/*.log | head -n 20; exit 1; }
+          if grep -h "Error in\|Error occurred\|ScriptRuntimeException\|EvaluatorException" logs/kubejs/*.log 2>/dev/null | head -n 20 | grep .; then
+            echo "::error::KubeJS script errors"; exit 1; fi
+          echo "===== quests ====="
+          grep -E "Loading quests|Failed to load quest|quest" logs/latest.log | grep -i "heracles\|quest" | head -n 10 | cut -c1-250 || true
+          if grep -q "Failed to load quest" logs/latest.log; then echo "::error::a quest did not load"; exit 1; fi
+          if grep -E "Unknown item|Can't find element|Unknown dimension|Incorrect argument" logs/latest.log console.log | sort -u | grep .; then
+            echo "::error::the quest book names something that is not in the game"; exit 1; fi
+          echo "quest book: $(find config/heracles/quests -name '*.json' | wc -l) quests, every item, entity and dimension exists"
+          grep -q "\[Last Stand\] Hardcore rules are on: difficulty Hard (locked), death is final$" logs/latest.log \
+            || { echo "::error::the server is not running hardcore"; exit 1; }
           echo "server started with $(ls mods | wc -l) mods"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -115,7 +137,7 @@ jobs:
       - name: Install the server and the client from the pack
         run: |
           mkdir srv && cd srv
-          unzip -q ../build/Ammunition-Hill-Server-*.zip
+          unzip -q ../build/Ammunition-Hill-*Server-*.zip
           ACCEPT_EULA=yes ./install-server.sh > install.log
           tail -n 2 install.log
           sed -i 's/^-Xms4G/-Xms2G/; s/^-Xmx8G/-Xmx4G/' user_jvm_args.txt
@@ -124,11 +146,11 @@ jobs:
           mkdir -p client/mods
           python3 .github/scripts/modpack_client.py build/Ammunition-Hill-*.mrpack client
           ls client/mods | wc -l
-          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:5\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:20\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:5\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:20\nfov:0.5\nfovEffectScale:0.0\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
       - name: Start both, join, take screenshots
         run: |
           set +e
-          Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
+          Xvfb :99 -screen 0 1280x1024x24 > /dev/null 2>&1 &
           export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
           cmd() { cat >> srv/cmds.txt; }
           touch srv/cmds.txt
@@ -136,7 +158,7 @@ jobs:
           for i in $(seq 1 240); do grep -q "Done (" srv/logs/latest.log 2>/dev/null && break; sleep 5; done
           grep -q "Done (" srv/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 srv/console.log; }
           mkdir -p shots
-          shot() { sleep "${2:-0}"; import -window root "shots/$1.png"; }
+          shot() { sleep "${2:-0}"; import -window root -crop 1280x720+0+0 +repage "shots/$1.png"; }
           FORGE=$(cat build/forge.txt)
           # A software-rendered client on a shared 4-core runner can freeze long enough on its first join
           # (JEI building its recipe index) to time out; a real PC does not. Rejoin up to two more times.
@@ -197,6 +219,38 @@ jobs:
           echo "tycoon wave start TycoonCI 1" | cmd
           sleep 20
           shot 08_horde
+          # the quest book (U)
+          echo "gamemode creative TycoonCI" | cmd
+          echo "item replace entity TycoonCI weapon.mainhand with heracles:quest_book" | cmd
+          sleep 3; xdotool key u; sleep 8; shot 09_quests
+          xdotool mousemove 400 300; sleep 1; xdotool click 1; sleep 4; shot 09b_quest
+          xdotool key Escape; sleep 1; xdotool key Escape; sleep 2
+          # the title screen panorama: build the outpost scene, then six 90-degree pictures from its middle tower
+          while IFS= read -r line; do
+            case "$line" in "#wait "*) sleep "${line#\#wait }" ;; *) echo "$line" | cmd ;; esac
+          done < .github/scripts/modpack_panorama.txt
+          sleep 40
+          WID=$(xdotool search --name "Minecraft" | head -n 1)
+          xdotool key F1; xdotool windowsize "$WID" 1024 1024; sleep 10
+          n=0
+          for rot in "0 0" "90 0" "180 0" "270 0" "0 -90" "0 90"; do
+            echo "execute as TycoonCI at @s run tp @s ~ ~ ~ $rot" | cmd; sleep 6
+            import -window root -crop 1024x1024+0+0 +repage "shots/panorama_$n.png"; n=$((n + 1))
+          done
+          xdotool windowsize "$WID" 1280 720; sleep 6; xdotool key F1; sleep 2
+          # hardcore: this test server is not a Hardcore world, so TaCZ Tycoon applies the rules itself
+          echo "gamemode survival TycoonCI" | cmd
+          sleep 2; echo "kill TycoonCI" | cmd
+          sleep 8; shot 10_death
+          xdotool key Tab; sleep 1; xdotool key Return; sleep 8; shot 11_after_death
+          echo "data get entity TycoonCI playerGameType" | cmd
+          sleep 3
+          # back to the title screen, then Singleplayer, which opens Create New World when there are no worlds
+          echo "kick TycoonCI The test is over" | cmd
+          sleep 10; xdotool key Tab; sleep 1; xdotool key Return; sleep 6; xdotool key Escape; sleep 10
+          shot 12_title
+          xdotool key Tab; sleep 1; xdotool key Return; sleep 12
+          shot 13_create_world
           echo "stop" | cmd
           sleep 30
       - name: Logs
@@ -220,6 +274,12 @@ jobs:
           ls client/crash-reports 2>/dev/null && head -n 60 client/crash-reports/* || true
           grep -q "TycoonCI joined the game" srv/logs/latest.log || { echo "::error::the client could not join the server"; tail -n 80 client/console.log; exit 1; }
           echo "client with $(ls client/mods | wc -l) mods joined the server"
+          echo "===== Last Stand ====="
+          grep -h "\[Last Stand\]\|has the following entity data" srv/logs/latest.log srv/logs/kubejs/server.log client/logs/latest.log 2>/dev/null | cut -c1-200
+          grep -q "TycoonCI died and is now a spectator" srv/logs/latest.log || { echo "::error::death did not make the player a spectator"; exit 1; }
+          grep -q "TycoonCI has the following entity data: 3" srv/logs/latest.log || { echo "::error::the player is not a spectator after dying"; exit 1; }
+          grep -hq "gave TycoonCI the quest book" srv/logs/latest.log srv/logs/kubejs/server.log 2>/dev/null || { echo "::error::no quest book on first join"; exit 1; }
+          grep -q "Create World screen locked to Hardcore" client/logs/latest.log || echo "::warning::the Create World screen was not reached"
       - name: Publish screenshots to the modpack-screens branch
         if: always()
         run: |
@@ -259,9 +319,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(cat modpack/VERSION)
-          gh release delete "ammunition-hill-$V" -y --cleanup-tag || true
-          gh release create "ammunition-hill-$V" build/Ammunition-Hill-*.mrpack build/Ammunition-Hill-Server-*.zip build/MODLIST.md \
-            --title "Ammunition Hill $V (modpack)" --notes-file build/MODLIST.md
+          gh release delete "ammunition-hill-last-stand-$V" -y --cleanup-tag || true
+          gh release create "ammunition-hill-last-stand-$V" build/Ammunition-Hill-*.mrpack build/Ammunition-Hill-*Server-*.zip build/MODLIST.md \
+            --title "Ammunition Hill - Last Stand $V (modpack)" --notes-file build/MODLIST.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p /tmp/out && cp build/Ammunition-Hill-* build/MODLIST.md /tmp/out/
@@ -270,5 +330,5 @@ jobs:
           rm -rf build
           cp /tmp/out/* .
           git add Ammunition-Hill-* MODLIST.md
-          git commit -m "Ammunition Hill $V from ${GITHUB_SHA::7}"
+          git commit -m "Ammunition Hill - Last Stand $V from ${GITHUB_SHA::7}"
           git push -f origin modpack-builds

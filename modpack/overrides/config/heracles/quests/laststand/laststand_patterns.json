@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tconstruct:pattern"
+    },
+    "title": "Patterns",
+    "subtitle": "Blank templates",
+    "description": [
+      "Patterns are cut into tool part shapes at the Part Builder."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          80,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_logs"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tconstruct:pattern",
+      "amount": 8
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tconstruct:pattern",
+        "count": 8
+      }
+    }
+  }
+}

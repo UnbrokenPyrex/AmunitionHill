@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "mekanism:metallurgic_infuser"
+    },
+    "title": "Metallurgic Infuser",
+    "subtitle": "Mekanism",
+    "description": [
+      "Infuse iron with carbon for steel, the backbone of Mekanism and military-grade parts."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          0,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "mekanism:metallurgic_infuser",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:coal",
+        "count": 16
+      }
+    }
+  }
+}

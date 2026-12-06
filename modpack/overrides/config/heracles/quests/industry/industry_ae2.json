@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "ae2:controller"
+    },
+    "title": "Digital Storage",
+    "subtitle": "Applied Energistics 2",
+    "description": [
+      "An ME network stores, sorts and autocrafts everything."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          200,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_quarry"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "ae2:controller",
+      "amount": 1
+    },
+    "item2": {
+      "type": "heracles:item",
+      "item": "ae2:drive",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 20
+    }
+  }
+}

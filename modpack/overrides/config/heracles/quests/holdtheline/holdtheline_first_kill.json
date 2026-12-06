@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:gunner_zombie_spawn_egg"
+    },
+    "title": "Undead Hunter",
+    "subtitle": "They shoot back",
+    "description": [
+      "Armed undead keep their distance and fire. Use cover, close in fast, or out-range them."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          0,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/first_kill"
+      ]
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "firstaid:bandage",
+        "count": 4
+      }
+    }
+  }
+}

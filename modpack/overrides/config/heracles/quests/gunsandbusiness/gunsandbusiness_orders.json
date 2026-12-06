@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:order_board"
+    },
+    "title": "Special Delivery",
+    "subtitle": "Contracts",
+    "description": [
+      "The Order Board posts delivery contracts that pay well above shop prices."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          200,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_license"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/first_order"
+      ]
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 1500"
+    }
+  }
+}

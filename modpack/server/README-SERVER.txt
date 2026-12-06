@@ -9,6 +9,10 @@
 4. Start the server: run.bat (Windows) or ./run.sh (Linux / macOS). The first start takes a few minutes.
    Memory is set in user_jvm_args.txt (8 GB by default).
 
+Last Stand is hardcore: server.properties comes with hardcore=true and difficulty=hard, so a player who dies can only
+spectate. Keep it that way, or the TaCZ Tycoon config (config/tacztycoon-common.toml, hardcore.forceHardcore) still
+locks the difficulty to Hard and turns dead players into spectators.
+
 Ports to open on your router for friends outside your network:
   25565 TCP  (Minecraft)
   24454 UDP  (Simple Voice Chat)

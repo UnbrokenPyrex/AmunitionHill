@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:shipping_crate"
+    },
+    "title": "Open for Business",
+    "subtitle": "Sell something",
+    "description": [
+      "Sell to an Arms Dealer or drop goods into a Shipping Crate. The night collection pays you."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          80,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_manual"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/first_sale"
+      ]
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 200"
+    }
+  }
+}

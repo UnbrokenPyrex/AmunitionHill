@@ -1,10 +1,22 @@
-# Ammunition Hill (modpack)
+# Ammunition Hill - Last Stand (modpack)
 
-A military survival modpack for Minecraft 1.20.1 (Forge), built around **TaCZ Tycoon**. Build your guns on Create and
-Mekanism production lines, sell them through orders, companies and the player market, and hold your base against armed
-undead hordes with Sentry Turrets, SecurityCraft defences, Create Big Cannons, guards, aircraft and boats.
+A **hardcore** military survival modpack for Minecraft 1.20.1 (Forge), built around **TaCZ Tycoon**. Build your guns on
+Create and Mekanism production lines, sell them through orders, companies and the player market, and hold your base
+against armed undead hordes with Sentry Turrets, SecurityCraft defences, Create Big Cannons, guards, aircraft and boats.
 
 About 250 mods. The full list with versions is in `MODLIST.md` next to each release.
+
+## The Last Stand rules
+
+- **One life.** Worlds can only be created in Hardcore (the Create New World screen stays on it). Servers ship with
+  `hardcore=true`, and any world that is not Hardcore plays by the same rules anyway: difficulty locked to Hard, and a
+  player who dies comes back only as a spectator.
+- **Tinkers' tools only.** No pickaxe, axe, shovel, hoe or sword can be crafted except with Tinkers' Construct: you
+  build them from parts at the Part Builder and Tinker Station, and make better ones in the Smeltery. Other mods' tools
+  are removed from crafting and hidden in JEI.
+- **A quest book** (Odyssey Quests) walks you through it, in five chapters: Last Stand (surviving and Tinkers), Guns and
+  Business (TaCZ Tycoon), Hold the Line (defence and hordes), Industry (Create, Mekanism, quarries, AE2, Mystical
+  Agriculture) and Beyond (the End and space). New players get the book; press **U** to open it.
 
 ## What is in it
 
@@ -35,7 +47,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 
 You need a launcher that installs Modrinth packs: the **Modrinth App**, **Prism Launcher** or **ATLauncher**.
 
-1. Download `Ammunition-Hill-<version>.mrpack` from the release.
+1. Download `Ammunition-Hill-Last-Stand-<version>.mrpack` from the release.
 2. Modrinth App: *Add instance → From file*. Prism Launcher: *Add Instance → Import → choose the file*.
    ATLauncher: *Instances → Import*.
 3. Give the game **8 GB of memory** (6 GB at the very least): in Prism *Edit → Settings → Java*, in the Modrinth App
@@ -46,11 +58,15 @@ Shaders are off by default. Turn them on in *Options → Video Settings → Shad
 
 ## Hosting a server
 
-Download `Ammunition-Hill-Server-<version>.zip`, unzip it, then read `README-SERVER.txt` inside. In short:
+Download `Ammunition-Hill-Last-Stand-Server-<version>.zip`, unzip it, then read `README-SERVER.txt` inside. In short:
 install Java 17, run `install-server.bat` (Windows) or `./install-server.sh` (Linux/macOS) to install Forge and download
 the server mods, then start it with `run.bat` / `./run.sh`. Open port 25565 TCP (game) and 24454 UDP (voice chat).
 
 ## How the pack is made
+
+- The quest book is written in `quests.py` (it writes `overrides/config/heracles/`), the tool rules and the welcome gift
+  are KubeJS scripts in `overrides/kubejs/`, and the title screen (logo, splashes, panorama) is a resource pack in
+  `overrides/kubejs/assets/` made by `art/make_title.py` and an in-game scene built by `art/panorama_scene.py`.
 
 - `mods.txt` is the list: one Modrinth project per line, grouped by section. `build_pack.py` finds each mod's newest
   Forge 1.20.1 build on Modrinth and adds every library the mods need, then writes the `.mrpack`, the server pack and

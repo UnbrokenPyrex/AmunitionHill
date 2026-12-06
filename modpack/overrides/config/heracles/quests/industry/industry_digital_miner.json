@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "mekanism:digital_miner"
+    },
+    "title": "Digital Miner",
+    "subtitle": "Only the ores",
+    "description": [
+      "Filters for exactly the ores you want and leaves the rest in the ground."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          200,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_quarry"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "mekanism:digital_miner",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 20
+    }
+  }
+}

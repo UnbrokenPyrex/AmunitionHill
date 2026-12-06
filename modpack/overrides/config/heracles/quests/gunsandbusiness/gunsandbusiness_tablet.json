@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:tycoon_tablet"
+    },
+    "title": "Remote Management",
+    "subtitle": "The Tycoon Tablet",
+    "description": [
+      "See income, machines, orders and alerts from anywhere."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          200,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_multiblock"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/tablet"
+      ]
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 10
+    }
+  }
+}

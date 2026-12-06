@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "ad_astra:tier_1_rocket"
+    },
+    "title": "Escape Velocity",
+    "subtitle": "Ad Astra",
+    "description": [
+      "Build a Tier 1 rocket and fuel it. The Moon has resources the Overworld does not."
+    ],
+    "groups": {
+      "Beyond": {
+        "position": [
+          0,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "ad_astra:tier_1_rocket",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 20
+    }
+  }
+}

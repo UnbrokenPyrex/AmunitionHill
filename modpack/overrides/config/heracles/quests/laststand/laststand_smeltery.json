@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tconstruct:smeltery_controller"
+    },
+    "title": "The Smeltery",
+    "subtitle": "Metal tools",
+    "description": [
+      "Build the smeltery: a ring of seared bricks around a hollow, the controller in the wall, a",
+      "tank and a drain with a faucet over a casting table. Melt ore for double the metal and cast",
+      "tool parts from iron, copper and the alloys you mix."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          320,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_grout"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tconstruct:smeltery_controller",
+      "amount": 1
+    },
+    "item2": {
+      "type": "heracles:item",
+      "item": "tconstruct:seared_faucet",
+      "amount": 1
+    },
+    "item3": {
+      "type": "heracles:item",
+      "item": "tconstruct:seared_table",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_ingot",
+        "count": 8
+      }
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 8
+    }
+  }
+}

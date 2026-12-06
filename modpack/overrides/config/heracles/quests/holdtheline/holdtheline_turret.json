@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:sentry_turret"
+    },
+    "title": "Sentry Mode",
+    "subtitle": "Automated defence",
+    "description": [
+      "Sentry Turrets fire your ammunition at anything hostile in range. Feed them power and rounds."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          120,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_kills",
+    "holdtheline_security"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/turret"
+      ]
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tacztycoon:rifle_casings",
+        "count": 64
+      }
+    }
+  }
+}

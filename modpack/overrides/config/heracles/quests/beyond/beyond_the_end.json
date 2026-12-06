@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "minecraft:ender_eye"
+    },
+    "title": "The End",
+    "subtitle": "Dragon country",
+    "description": [
+      "One life, one dragon. Take your best gun."
+    ],
+    "groups": {
+      "Beyond": {
+        "position": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "dimension1": {
+      "type": "heracles:changed_dimension",
+      "to": "minecraft:the_end"
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 20
+    }
+  }
+}

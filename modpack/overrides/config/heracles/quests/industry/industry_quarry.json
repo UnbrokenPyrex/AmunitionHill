@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "quarryplus:quarry"
+    },
+    "title": "The Quarry",
+    "subtitle": "Let the machine dig",
+    "description": [
+      "QuarryPlus quarries dig out a whole area for you. The Create Ore Excavation drill, the",
+      "Immersive Engineering Excavator and Mekanism's Digital Miner are other ways to dig at scale."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          160,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_brass",
+    "industry_ore_processing"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "quarryplus:quarry",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 15
+    }
+  }
+}

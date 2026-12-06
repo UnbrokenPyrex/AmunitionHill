@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:gunsmith_wrench"
+    },
+    "title": "Think Bigger",
+    "subtitle": "Multiblocks",
+    "description": [
+      "Build an Arms Machinery frame around a machine and hit it with the Gunsmith Wrench."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          160,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_machine"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/multiblock"
+      ]
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 1000"
+    }
+  }
+}

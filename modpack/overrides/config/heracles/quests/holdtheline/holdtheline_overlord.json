@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:overlord_spawn_egg"
+    },
+    "title": "Last Stand",
+    "subtitle": "The Overlord",
+    "description": [
+      "From day 30, horde nights end with the Overlord. Survive it, and you have won Last Stand."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          280,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_warlord"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/overlord"
+      ]
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 25000"
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 50
+    }
+  }
+}

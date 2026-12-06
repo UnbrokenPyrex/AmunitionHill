@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "securitycraft:keypad"
+    },
+    "title": "Lock Down",
+    "subtitle": "SecurityCraft",
+    "description": [
+      "Reinforced blocks cannot be broken by mobs. Keypads, mines and lasers keep your base yours."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          80,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_grenades"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "securitycraft:keypad",
+      "amount": 1
+    },
+    "item2": {
+      "type": "heracles:item",
+      "item": "securitycraft:mine",
+      "amount": 4
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 8
+    }
+  }
+}

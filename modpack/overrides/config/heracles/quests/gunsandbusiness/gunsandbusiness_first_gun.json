@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:scrap_receiver"
+    },
+    "title": "Locked and Loaded",
+    "subtitle": "Hold a gun",
+    "description": [
+      "Scrap parts make a rough first gun. Better parts come from machines."
+    ],
+    "groups": {
+      "Guns and Business": {
+        "position": [
+          80,
+          40
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "gunsandbusiness_gunsmith"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/first_gun"
+      ]
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tacztycoon:pistol_casings",
+        "count": 32
+      }
+    }
+  }
+}
