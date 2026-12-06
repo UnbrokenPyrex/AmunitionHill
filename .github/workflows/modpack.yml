@@ -113,7 +113,7 @@ jobs:
         run: |
           cd srv
           ls config | tr '\n' ' '; echo
-          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/hardcorerevival*.toml config/firstaid-server.toml; do
+          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/firstaid-common.toml config/waystones-common.toml config/tacztycoon-common.toml; do
             [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
           done
           echo "server started with $(ls mods | wc -l) mods"
