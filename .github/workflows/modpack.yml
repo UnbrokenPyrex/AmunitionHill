@@ -161,7 +161,6 @@ jobs:
           })
           JS
           printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:5\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:20\nfov:0.5\nfovEffectScale:0.0\npauseOnLostFocus:false\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
-          cat modpack/overrides/config/defaultoptions/options.txt >> client/options.txt
           sed -i 's/"Show Difficulty" = true/"Show Difficulty" = false/' client/config/improvedmobs/client.toml
       - name: Start both, join, take screenshots
         run: |

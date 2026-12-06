@@ -1,0 +1,17 @@
+key_key.recruits.command_screen_key:key.keyboard.semicolon:NONE
+key_key.recruits.team_screen_key:key.keyboard.apostrophe:NONE
+key_key.recruits.map_screen_key:key.keyboard.comma:NONE
+key_key.corpse.death_history:key.keyboard.unknown:NONE
+key_pneumaticcraft.armor.options:key.keyboard.backslash:NONE
+key_gui.xaero_waypoints_key:key.keyboard.unknown:NONE
+key_gui.xaero_new_waypoint:key.keyboard.unknown:NONE
+key_gui.xaero_enlarge_map:key.keyboard.unknown:NONE
+key_gui.xaero_pac_key_open_party_screen:key.keyboard.minus:NONE
+key_iris.keybind.reload:key.keyboard.unknown:NONE
+key_iris.keybind.shaderPackSelection:key.keyboard.unknown:NONE
+key_key.curios.open.desc:key.keyboard.unknown:NONE
+key_key.jetpack.toggle_active.description:key.keyboard.left.bracket:NONE
+key_key.voice_chat:key.keyboard.f6:NONE
+key_key.voice_chat_group:key.keyboard.period:NONE
+key_key.mute_microphone:key.keyboard.unknown:NONE
+key_keybinds.show_wounds:key.keyboard.equal:NONE
