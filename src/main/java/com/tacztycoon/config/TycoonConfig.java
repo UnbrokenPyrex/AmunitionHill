@@ -70,6 +70,7 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.DoubleValue turretDamage;
         public final ForgeConfigSpec.DoubleValue turretBountyRate;
         public final ForgeConfigSpec.BooleanValue forceHardcore;
+        public final ForgeConfigSpec.BooleanValue noReadyMadeTools;
 
         Common(ForgeConfigSpec.Builder b) {
             b.comment("Money, ranks and payouts").push("economy");
@@ -207,6 +208,9 @@ public final class TycoonConfig {
                             "servers without hardcore=true) play by the same rules: difficulty is locked to Hard and a",
                             "player who dies becomes a spectator.")
                     .define("forceHardcore", false);
+            noReadyMadeTools = b.comment("Villagers and wandering traders never sell pickaxes, axes, shovels, hoes or swords, and mobs",
+                            "never drop them (for packs where every tool is built, for example with Tinkers' Construct).")
+                    .define("noReadyMadeTools", false);
             b.pop();
         }
     }

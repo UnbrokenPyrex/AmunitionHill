@@ -405,7 +405,7 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 `orders.rerollCost`, `business.companyCost`, `business.membersCanWithdraw`, `business.marketFee`, `business.marketMaxListings`,
 `turrets.range`, `turrets.energyPerShot`, `turrets.damage`, `turrets.bountyRate`, `hardcore.forceHardcore`,
 `enemies.armedUndeadFromDay`, `enemies.armedUndeadRampDays`, `enemies.enemyDayScale`, `enemies.hordeStartWaves`,
-`enemies.noSleepOnHordeNights`.
+`enemies.noSleepOnHordeNights`, `hardcore.noReadyMadeTools`.
 
 The difficulty curve is adjustable: `armedUndeadFromDay` keeps the first nights free of armed undead,
 `armedUndeadRampDays` brings them in gradually, `enemyDayScale` pushes the tougher kinds later, and `hordeStartWaves`
@@ -415,6 +415,9 @@ for its Warlord). Nobody can sleep through a horde night (`noSleepOnHordeNights`
 `hardcore.forceHardcore` (off by default) is for hardcore modpacks: the Create New World screen stays on Hardcore, and
 any world that is not Hardcore plays by its rules anyway (difficulty locked to Hard, a player who dies becomes a
 spectator). The Ammunition Hill - Last Stand modpack turns it on.
+`hardcore.noReadyMadeTools` (off by default) stops villagers and wandering traders selling pickaxes, axes, shovels,
+hoes and swords and stops mobs dropping them, for packs where every tool is built (Tinkers' Construct tools are never
+affected).
 
 `config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`.
 
