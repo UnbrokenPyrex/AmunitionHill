@@ -152,15 +152,17 @@ jobs:
           ClientEvents.loggedIn(event => {
             const byKey = {}
             Client.options.keyMappings.forEach(k => {
-              const key = k.saveString()
-              if (key == 'key.keyboard.unknown') return
+              const key = k.saveString() + '+' + k.getKeyModifier()
+              if (k.saveString() == 'key.keyboard.unknown') return
               if (!byKey[key]) byKey[key] = []
-              byKey[key].push(k.getName())
+              byKey[key].push(k.getName() + '[' + k.getKeyConflictContext() + ']')
             })
             Object.keys(byKey).forEach(key => console.info('[keys] ' + key + ' = ' + byKey[key].join(', ')))
           })
           JS
           printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:5\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:20\nfov:0.5\nfovEffectScale:0.0\npauseOnLostFocus:false\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
+          cat modpack/overrides/config/defaultoptions/options.txt >> client/options.txt
+          sed -i 's/"Show Difficulty" = true/"Show Difficulty" = false/' client/config/improvedmobs/client.toml
       - name: Start both, join, take screenshots
         run: |
           set +e
@@ -237,8 +239,7 @@ jobs:
           echo "gamemode creative TycoonCI" | cmd
           echo "item replace entity TycoonCI weapon.mainhand with heracles:quest_book" | cmd
           sleep 3; xdotool key u; sleep 8; shot 09_quests
-          xdotool mousemove 400 300; sleep 1; xdotool click 1; sleep 4; shot 09b_quest
-          xdotool key Escape; sleep 1; xdotool key Escape; sleep 2
+          xdotool key Escape; sleep 2; xdotool key j; sleep 1
           # the title screen panorama: build the outpost scene, then six 90-degree pictures from its middle tower
           while IFS= read -r line; do
             case "$line" in "#wait "*) sleep "${line#\#wait }" ;; *) echo "$line" | cmd ;; esac
@@ -252,6 +253,9 @@ jobs:
             import -window root -crop 720x720+280+0 +repage "shots/panorama_$n.png"; n=$((n + 1))
           done
           xdotool key F1; sleep 2
+          # a quest in the book
+          echo "execute as TycoonCI at @s run tp @s ~ ~-9 ~ 0 10" | cmd
+          xdotool key u; sleep 6; xdotool mousemove 640 360; sleep 1; xdotool click 1; sleep 4; shot 09b_quest
           # hardcore: this test server is not a Hardcore world, so TaCZ Tycoon applies the rules itself
           echo "gamemode survival TycoonCI" | cmd
           sleep 2; echo "kill TycoonCI" | cmd
@@ -278,12 +282,12 @@ jobs:
             [ -f "$f" ] || continue; echo "== $f"; head -n 40 "$f" | cut -c1-200
           done
           echo "===== key bindings that share a key ====="
-          grep -h "\[keys\]" client/logs/kubejs/client.log client/logs/latest.log 2>/dev/null | sed 's/.*\[keys\] //' | sort -u | grep "," || true
+          grep -h "\[keys\]" client/logs/kubejs/client.log client/logs/latest.log 2>/dev/null | sed 's/.*\[keys\] //' | sort -u | grep "," | cut -c1-600 || true
           echo "===== client ====="
           grep -iE "disconnect|lost connection|kicked|connecting to|/ERROR\]|Exception|Caused by" client/logs/latest.log | grep -v "^\s*at \|missing texture\|Unable to load model" | tail -n 80 | cut -c1-400 || true
       - name: Check
         run: |
-          if awk '/TycoonCI joined the game/{n=NR} {l[NR]=$0} END{for(i=n;i<=NR;i++) print l[i]}' srv/logs/latest.log | grep "TycoonCI lost connection" | grep -v "Server closed"; then
+          if awk '/TycoonCI joined the game/{n=NR} {l[NR]=$0} END{for(i=n;i<=NR;i++) print l[i]}' srv/logs/latest.log | grep "TycoonCI lost connection" | grep -v "Server closed\|The test is over"; then
             echo "::error::the client was dropped"; exit 1
           fi
           grep -iE "Mismatched|missing|Crash|Exception" client/logs/latest.log 2>/dev/null | grep -viE "missing texture|missingno|Missing model|unknown sound" | head -n 40 || true
