@@ -1848,6 +1848,7 @@ for cid, (cname, cents, rar) in CASH.items():
 LANG.update({
     'tooltip.tacztycoon.cash_value': 'Worth %s', 'tooltip.tacztycoon.cash_use': 'Right-click to bank it (sneak: the whole stack).',
     'message.tacztycoon.cash_deposited': 'Banked %s',
+    'message.tacztycoon.horde_no_sleep': 'You cannot sleep tonight: the horde is coming.',
     'message.tacztycoon.hardcore.dead': 'You died. In Last Stand there is only one life: you can still watch as a spectator.',
     'screen.tacztycoon.hardcore_only': 'Last Stand: Hardcore only - one life',
 })

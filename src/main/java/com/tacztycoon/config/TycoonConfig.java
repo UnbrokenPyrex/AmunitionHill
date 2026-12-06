@@ -45,6 +45,11 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.DoubleValue enemyBountyMultiplier;
         public final ForgeConfigSpec.IntValue hordeNightInterval;
         public final ForgeConfigSpec.IntValue hordeWaves;
+        public final ForgeConfigSpec.IntValue hordeStartWaves;
+        public final ForgeConfigSpec.IntValue armedUndeadFromDay;
+        public final ForgeConfigSpec.IntValue armedUndeadRampDays;
+        public final ForgeConfigSpec.DoubleValue enemyDayScale;
+        public final ForgeConfigSpec.BooleanValue noSleepOnHordeNights;
         public final ForgeConfigSpec.DoubleValue waveSizeMultiplier;
         public final ForgeConfigSpec.DoubleValue waveRewardCash;
         public final ForgeConfigSpec.BooleanValue logEnemyShots;
@@ -162,6 +167,14 @@ public final class TycoonConfig {
             enemyNaturalSpawns = b.comment("Gunner zombies, soldiers, juggernauts, blaze troopers and frost raiders spawn at night like other monsters.",
                             "Off: they only come in waves (horde nights, War Horns, /tycoon wave).")
                     .define("naturalSpawns", true);
+            armedUndeadFromDay = b.comment("No armed undead spawn naturally before this in-game day (day 0 is the first day).")
+                    .defineInRange("armedUndeadFromDay", 0, 0, 100000);
+            armedUndeadRampDays = b.comment("Over this many days after armedUndeadFromDay, natural armed undead grow from a quarter",
+                            "of their usual numbers to all of them. 0 = all of them at once.")
+                    .defineInRange("armedUndeadRampDays", 0, 0, 1000);
+            enemyDayScale = b.comment("Multiplier for the day each kind first appears naturally (soldiers day 3, juggernauts day 8,",
+                            "shock troopers 10, soul reapers 12, void stalkers 14, demolishers 15). 2.0 = twice as late.")
+                    .defineInRange("enemyDayScale", 1.0D, 0.0D, 100.0D);
             enemyGunDamage = b.comment("Damage multiplier for bullets fired by enemies (TaCZ guns are tuned for players: 1.0 is brutal).")
                     .defineInRange("gunDamage", 0.4D, 0.0D, 10.0D);
             enemyGunDropChance = b.comment("Chance an enemy drops its gun when killed by a player (the Warlord: 8x).")
@@ -170,8 +183,14 @@ public final class TycoonConfig {
                     .defineInRange("bountyMultiplier", 1.0D, 0.0D, 1000.0D);
             hordeNightInterval = b.comment("Every Nth night is a horde night: waves come for every player in the Overworld at dusk. 0 = never.")
                     .defineInRange("hordeNightInterval", 7, 0, 1000);
-            hordeWaves = b.comment("Waves in a horde night or War Horn horde; the last one brings a Warlord (3 waves or more).")
+            hordeWaves = b.comment("Waves in a horde night or War Horn horde; the last one brings a Warlord (3 waves or more;",
+                            "on horde nights 4 or more).")
                     .defineInRange("hordeWaves", 5, 1, 20);
+            hordeStartWaves = b.comment("If above 0: the first horde night has this many waves and each later one adds a wave,",
+                            "up to hordeWaves. 0 = every horde night has hordeWaves waves.")
+                    .defineInRange("hordeStartWaves", 0, 0, 20);
+            noSleepOnHordeNights = b.comment("Players cannot sleep through a horde night (from dusk) or during a wave.")
+                    .define("noSleepOnHordeNights", true);
             waveSizeMultiplier = b.comment("Multiplier for the number of enemies in each wave.")
                     .defineInRange("waveSizeMultiplier", 1.0D, 0.1D, 10.0D);
             waveRewardCash = b.comment("Dollars per player for clearing a wave, times the wave number (wave 3 pays 3x).")

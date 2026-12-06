@@ -174,9 +174,55 @@ public final class WaveManager {
         } else if (tod == 13000L) {
             for (ServerPlayer p : level.players()) {
                 if (fighting(p) && waveOf(p) == null) {
-                    start(p, TycoonConfig.COMMON.hordeWaves.get(), true);
+                    start(p, hordeNightWaves(day), true);
                 }
             }
+        }
+    }
+
+    /** Waves on the horde night that falls on this day: rising from hordeStartWaves by one per horde night. */
+    public static int hordeNightWaves(long day) {
+        int max = TycoonConfig.COMMON.hordeWaves.get();
+        int startWaves = TycoonConfig.COMMON.hordeStartWaves.get();
+        int every = Math.max(1, TycoonConfig.COMMON.hordeNightInterval.get());
+        if (startWaves <= 0) {
+            return max;
+        }
+        long nth = (day + 1) / every;   // 1 for the first horde night
+        return (int) Math.max(1, Math.min(max, startWaves + Math.max(0, nth - 1)));
+    }
+
+    /** True from dusk on a horde night until the next morning. */
+    public static boolean isHordeNight(net.minecraft.world.level.Level level) {
+        int every = TycoonConfig.COMMON.hordeNightInterval.get();
+        if (every <= 0) {
+            return false;
+        }
+        long time = level.getDayTime();
+        long day = time / 24000L;
+        long tod = time % 24000L;
+        return day >= 1 && (day + 1) % every == 0 && tod >= 12000L;
+    }
+
+    @SubscribeEvent
+    public static void onServerStarted(net.minecraftforge.event.server.ServerStartedEvent event) {
+        int every = TycoonConfig.COMMON.hordeNightInterval.get();
+        int from = TycoonConfig.COMMON.armedUndeadFromDay.get();
+        TaczTycoon.LOGGER.info("TaCZ Tycoon danger curve: armed undead from day {} (all of them from day {}), kinds appear {}x later,"
+                        + " horde nights every {} days with {} to {} waves", from, from + TycoonConfig.COMMON.armedUndeadRampDays.get(),
+                TycoonConfig.COMMON.enemyDayScale.get(), every, hordeNightWaves(every - 1), TycoonConfig.COMMON.hordeWaves.get());
+    }
+
+    @SubscribeEvent
+    public static void onSleep(net.minecraftforge.event.entity.player.PlayerSleepInBedEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !TycoonConfig.COMMON.noSleepOnHordeNights.get()) {
+            return;
+        }
+        if (waveOf(player) != null || (player.level().dimension() == net.minecraft.world.level.Level.OVERWORLD
+                && isHordeNight(player.level()))) {
+            event.setResult(net.minecraft.world.entity.player.Player.BedSleepingProblem.OTHER_PROBLEM);
+            player.displayClientMessage(Component.translatable("message.tacztycoon.horde_no_sleep").withStyle(ChatFormatting.RED), true);
+            TaczTycoon.LOGGER.info("TaCZ Tycoon: {} cannot sleep, the horde is coming", player.getGameProfile().getName());
         }
     }
 
@@ -268,7 +314,7 @@ public final class WaveManager {
             wave++;
             queue.clear();
             queue.addAll(plan(wave, Math.max(1, players.size()), level.getRandom()));
-            if (wave == maxWaves && maxWaves >= 3) {
+            if (wave == maxWaves && maxWaves >= (hordeNight ? 4 : 3)) {
                 queue.add(boss());
             }
             total = queue.size();
