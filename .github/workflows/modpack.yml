@@ -113,8 +113,9 @@ jobs:
         run: |
           cd srv
           ls config | tr '\n' ' '; echo
-          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/firstaid-common.toml config/waystones-common.toml config/tacztycoon-common.toml; do
-            [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
+          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/firstaid-common.toml config/waystones-common.toml srv-world-firstaid; do
+            [ "$f" = srv-world-firstaid ] && f=$(ls world/serverconfig/firstaid-server.toml 2>/dev/null)
+            [ -n "$f" ] && [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
           done
           echo "server started with $(ls mods | wc -l) mods"
       - uses: actions/upload-artifact@v4
@@ -267,6 +268,7 @@ jobs:
           # a quest in the book
           echo "execute as TycoonCI at @s run tp @s ~3 ~-9 ~3 0 10" | cmd
           xdotool key u; sleep 6; xdotool mousemove 636 658; sleep 1; xdotool click 1; sleep 5; shot 09b_quest
+          xdotool key Escape; sleep 3
           # nobody sleeps through a horde night: day 6 is the first one; try a bed at dusk
           echo "gamemode survival TycoonCI" | cmd
           echo "time set 156600" | cmd

@@ -1,0 +1,9 @@
+# Ammunition Hill - Last Stand: teleporting costs experience (up to 3 levels by distance, 3 more between dimensions),
+# so fast travel is a choice, not a free escape.
+[xpCost]
+	waystoneXpCostMultiplier = 1.0
+	warpStoneXpCostMultiplier = 1.0
+	sharestoneXpCostMultiplier = 1.0
+	portstoneXpCostMultiplier = 1.0
+	warpPlateXpCostMultiplier = 1.0
+	inventoryButtonXpCostMultiplier = 1.0
