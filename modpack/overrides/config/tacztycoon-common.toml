@@ -6,6 +6,7 @@
 
 [hardcore]
 	forceHardcore = true
+	noReadyMadeTools = true
 
 [enemies]
 	armedUndeadFromDay = 2
