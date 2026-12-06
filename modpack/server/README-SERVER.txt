@@ -7,7 +7,7 @@
    This installs Forge (@FORGE@) and downloads the server's mods from Modrinth (a few minutes the first time),
    and asks you to accept the Minecraft EULA.
 4. Start the server: run.bat (Windows) or ./run.sh (Linux / macOS). The first start takes a few minutes.
-   Memory is set in user_jvm_args.txt (8 GB by default).
+   Memory is set in user_jvm_args.txt (10 GB by default; 12 GB for a busy server).
 
 Last Stand is hardcore: server.properties comes with hardcore=true and difficulty=hard, so a player who dies can only
 spectate. Keep it that way, or the TaCZ Tycoon config (config/tacztycoon-common.toml, hardcore.forceHardcore) still

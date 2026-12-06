@@ -17,6 +17,15 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **A quest book** (Odyssey Quests) walks you through it, in five chapters: Last Stand (surviving and Tinkers), Guns and
   Business (TaCZ Tycoon), Hold the Line (defence and hordes), Industry (Create, Mekanism, quarries, AE2, Mystical
   Agriculture) and Beyond (the End and space). New players get the book; press **U** to open it.
+- **A danger curve, not a wall.** The first two nights bring only ordinary monsters. Armed undead appear from night 3
+  and reach full numbers by night 8; tougher kinds come later (soldiers around day 5, juggernauts around day 12,
+  demolishers around day 22). Every 7th night is a horde night: 3 waves the first time, one more each time up to 6,
+  a Warlord from the second, the Overlord from day 35. You can't sleep through a horde night.
+- **Co-op revives.** In multiplayer you are knocked out before you die (Hardcore Revival): a teammate has a minute to
+  revive you. Alone, nobody comes.
+- **Earned, not found.** Chests, mob loot, fishing and piglin trades no longer hand out pickaxes, axes, shovels, hoes
+  or swords. Quarries are built with Mekanism steel and Create brass, so automated digging comes after your first
+  factories.
 - **Keys without clashes.** Out of the box, keys that several mods wanted are moved so the gun keys (R reload, G fire
   mode, V melee and zoom, Z attachments) and the quest book (U) work: Villager Recruits uses `;` (commands), `'`
   (team) and `,` (map), Simple Voice Chat's menu is F6 and its group menu `.`, First Aid's wounds screen is `=`,
@@ -57,8 +66,12 @@ You need a launcher that installs Modrinth packs: the **Modrinth App**, **Prism 
 1. Download `Ammunition-Hill-Last-Stand-<version>.mrpack` from the release.
 2. Modrinth App: *Add instance → From file*. Prism Launcher: *Add Instance → Import → choose the file*.
    ATLauncher: *Instances → Import*.
-3. Give the game **8 GB of memory** (6 GB at the very least): in Prism *Edit → Settings → Java*, in the Modrinth App
-   *Instance settings → Java and memory*. Java 17 is used for 1.20.1 (the launchers install it for you).
+3. Give the game **10 GB of memory** (8 GB at the least, 12 GB at most; more than 12 makes garbage collection slower,
+   not faster): in Prism *Edit → Settings → Java*, in the Modrinth App *Instance settings → Java and memory*. Java 17
+   is used for 1.20.1 (the launchers install it for you). Optional Java arguments that help big packs:
+   `-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions
+   -XX:+DisableExplicitGC -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M
+   -XX:G1ReservePercent=20`
 4. Start it. The first start takes a few minutes.
 
 Shaders are off by default. Turn them on in *Options → Video Settings → Shader Packs* and pick Complementary Reimagined.

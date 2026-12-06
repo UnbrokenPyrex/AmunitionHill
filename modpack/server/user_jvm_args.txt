@@ -1,6 +1,6 @@
-# Memory for the @PACK@ server: 6-8 GB for a few players, more for many.
--Xms4G
--Xmx8G
+# Memory for the @PACK@ server: 10 GB is right for a few players; 12 GB for a busy server.
+-Xms6G
+-Xmx10G
 -XX:+UseG1GC
 -XX:+ParallelRefProcEnabled
 -XX:MaxGCPauseMillis=200

@@ -55,7 +55,7 @@ jobs:
       - name: Start the server and run a few commands
         run: |
           cd srv
-          sed -i 's/^-Xms4G/-Xms2G/; s/^-Xmx8G/-Xmx10G/' user_jvm_args.txt
+          sed -i 's/^-Xms6G/-Xms2G/' user_jvm_args.txt
           touch cmds.txt
           ( tail -n +1 -f cmds.txt | timeout 1500 ./run.sh nogui > console.log 2>&1 ) &
           for i in $(seq 1 240); do
@@ -104,6 +104,18 @@ jobs:
           echo "quest book: $(find config/heracles/quests -name '*.json' | wc -l) quests, every item, entity and dimension exists"
           grep -q "\[Last Stand\] Hardcore rules are on: difficulty Hard (locked), death is final$" logs/latest.log \
             || { echo "::error::the server is not running hardcore"; exit 1; }
+          for line in "quarries need steel and brass" "tools removed from loot"; do
+            grep -hq "$line" logs/latest.log logs/kubejs/server.log 2>/dev/null || { echo "::error::KubeJS did not log: $line"; exit 1; }
+          done
+          grep -h "danger curve" logs/latest.log | cut -c1-260 || true
+      - name: Settings to tune
+        if: always()
+        run: |
+          cd srv
+          ls config | tr '\n' ' '; echo
+          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/hardcorerevival*.toml config/firstaid-server.toml; do
+            [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
+          done
           echo "server started with $(ls mods | wc -l) mods"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -140,7 +152,7 @@ jobs:
           unzip -q ../build/Ammunition-Hill-*Server-*.zip
           ACCEPT_EULA=yes ./install-server.sh > install.log
           tail -n 2 install.log
-          sed -i 's/^-Xms4G/-Xms2G/; s/^-Xmx8G/-Xmx4G/' user_jvm_args.txt
+          sed -i 's/^-Xms6G/-Xms2G/; s/^-Xmx10G/-Xmx4G/' user_jvm_args.txt
           printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=6\nsimulation-distance=5\nallow-flight=true\n' > server.properties
           cd ..
           mkdir -p client/mods

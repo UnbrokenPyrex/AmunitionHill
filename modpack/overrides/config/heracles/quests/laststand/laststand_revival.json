@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "minecraft:totem_of_undying"
+    },
+    "title": "Down, Not Out",
+    "subtitle": "Playing with friends",
+    "description": [
+      "In multiplayer, a player who loses all their health is knocked out first, not killed. A teammate",
+      "can revive them by holding use on them before the timer runs out. Alone, nobody comes.",
+      "A Totem of Undying still saves you once."
+    ],
+    "groups": {
+      "Last Stand": {
+        "position": [
+          80,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "laststand_first_nights"
+  ],
+  "tasks": {
+    "check": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "firstaid:bandage",
+        "count": 2
+      }
+    }
+  }
+}

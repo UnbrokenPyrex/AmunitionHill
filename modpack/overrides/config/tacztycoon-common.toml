@@ -1,5 +1,18 @@
-# Ammunition Hill - Last Stand: hardcore only. New worlds are Hardcore; any other world gets Hard difficulty (locked)
-# and a player who dies becomes a spectator.
+# Ammunition Hill - Last Stand: hardcore only, and a danger curve that starts gentle and keeps rising.
+#  - the first two nights have no armed undead; from night 3 they come in, at full strength by night 8
+#  - tougher kinds arrive 1.5x later than usual (soldiers ~day 5, juggernauts ~day 12, demolishers ~day 22)
+#  - horde nights every 7 days: 3 waves the first time (no boss), then one more wave each time up to 6 (with a Warlord),
+#    the Overlord from day 35; nobody sleeps through a horde night
 
 [hardcore]
 	forceHardcore = true
+
+[enemies]
+	armedUndeadFromDay = 2
+	armedUndeadRampDays = 6
+	enemyDayScale = 1.5
+	hordeNightInterval = 7
+	hordeStartWaves = 3
+	hordeWaves = 6
+	overlordFromDay = 35
+	noSleepOnHordeNights = true
