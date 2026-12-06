@@ -35,7 +35,8 @@ def face_center(x, z):
     return (math.degrees(math.atan2(x, -z)) + 360) % 360
 
 
-R = 30   # flattened radius
+R = 30   # battlefield radius (patches, craters, fires)
+CLEAR = 44   # cleared and flattened radius, high enough to remove trees around the outpost
 W = 8    # wall "radius"
 
 cmds += ['gamemode spectator TycoonCI', 'time set 12950', 'weather clear', 'kill @e[type=!minecraft:player]']
@@ -44,10 +45,10 @@ cmds.append('#wait 25')
 cmds.append('execute as TycoonCI at @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~')
 cmds.append('#wait 5')
 # ground: clear above, grass on top, dirt below; scarred battlefield patches
-for x1, x2 in ((-R, 0), (1, R)):
-    fill(x1, 0, -R, x2, 14, R, 'minecraft:air')
-    fill(x1, -1, -R, x2, -1, R, 'minecraft:grass_block')
-    fill(x1, -5, -R, x2, -2, R, 'minecraft:dirt')
+for z1 in range(-CLEAR, CLEAR + 1, 8):   # fill can change 32768 blocks at most
+    fill(-CLEAR, 0, z1, CLEAR, 40, min(z1 + 7, CLEAR), 'minecraft:air')
+fill(-CLEAR, -1, -CLEAR, CLEAR, -1, CLEAR, 'minecraft:grass_block')
+fill(-CLEAR, -5, -CLEAR, CLEAR, -2, CLEAR, 'minecraft:dirt')
 for _ in range(26):
     x, z = rnd.randint(-R + 3, R - 3), rnd.randint(-R + 3, R - 3)
     if max(abs(x), abs(z)) <= W + 1:
