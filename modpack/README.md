@@ -86,7 +86,9 @@ the server mods, then start it with `run.bat` / `./run.sh`. Open port 25565 TCP 
 
 - The quest book is written in `quests.py` (it writes `overrides/config/heracles/`), the tool rules and the welcome gift
   are KubeJS scripts in `overrides/kubejs/`, and the title screen (logo, splashes, panorama) is a resource pack in
-  `overrides/kubejs/assets/` made by `art/make_title.py` and an in-game scene built by `art/panorama_scene.py`.
+  `overrides/kubejs/assets/` made by `art/make_title.py` and an in-game scene built by `art/panorama_scene.py`
+  (to take the panorama again, add an empty file `art/CAPTURE_PANORAMA`; the pictures land on `modpack-screens`).
+- `BALANCE.md` explains the progression and danger curve and where each setting lives.
 
 - `mods.txt` is the list: one Modrinth project per line, grouped by section. `build_pack.py` finds each mod's newest
   Forge 1.20.1 build on Modrinth and adds every library the mods need, then writes the `.mrpack`, the server pack and
