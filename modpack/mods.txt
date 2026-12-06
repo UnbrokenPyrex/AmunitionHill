@@ -12,7 +12,7 @@ jei
 create
 createaddition
 create-big-cannons
-?create-steam-n-rails
+?create-steam-n-rails@1.7.3+forge-mc1.20.1
 ?create-connected
 ?create-new-age
 ?slice-and-dice
