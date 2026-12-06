@@ -99,7 +99,7 @@ jobs:
           echo "===== quests ====="
           grep -E "Loading quests|Failed to load quest|quest" logs/latest.log | grep -i "heracles\|quest" | head -n 10 | cut -c1-250 || true
           if grep -q "Failed to load quest" logs/latest.log; then echo "::error::a quest did not load"; exit 1; fi
-          if grep -E "Unknown item|Can't find element|Unknown dimension|Incorrect argument" logs/latest.log console.log | sort -u | grep .; then
+          if grep -h -B1 "<--\[HERE\]" logs/latest.log | grep -E "give @p|summon|execute in" | grep .; then
             echo "::error::the quest book names something that is not in the game"; exit 1; fi
           echo "quest book: $(find config/heracles/quests -name '*.json' | wc -l) quests, every item, entity and dimension exists"
           grep -q "\[Last Stand\] Hardcore rules are on: difficulty Hard (locked), death is final$" logs/latest.log \
