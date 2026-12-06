@@ -245,7 +245,13 @@ public class TycoonEnemy extends Zombie {
                 return false;
             }
             long day = level.getLevel().getDayTime() / 24000L;
-            if (day < kind.minDay) {
+            int from = TycoonConfig.COMMON.armedUndeadFromDay.get();
+            long first = Math.max(from, Math.round(kind.minDay * TycoonConfig.COMMON.enemyDayScale.get()));
+            if (day < first) {
+                return false;
+            }
+            int ramp = TycoonConfig.COMMON.armedUndeadRampDays.get();
+            if (ramp > 0 && day < from + ramp && random.nextDouble() >= 0.25D + 0.75D * (day - from) / ramp) {
                 return false;
             }
         }
