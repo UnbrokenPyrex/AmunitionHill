@@ -107,6 +107,17 @@ public class TycoonEnemy extends Zombie {
             public boolean canUse() {
                 return !TycoonEnemy.this.hasGun() && super.canUse();
             }
+
+            @Override
+            protected void checkAndPerformAttack(LivingEntity enemy, double distToSqr) {
+                // no claws through iron bars or fences: the blow needs a clear path
+                if (TycoonEnemy.this.level().clip(new net.minecraft.world.level.ClipContext(TycoonEnemy.this.getEyePosition(),
+                        enemy.position().add(0, enemy.getBbHeight() * 0.6D, 0), net.minecraft.world.level.ClipContext.Block.OUTLINE,
+                        net.minecraft.world.level.ClipContext.Fluid.NONE, TycoonEnemy.this)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) {
+                    return;
+                }
+                super.checkAndPerformAttack(enemy, distToSqr);
+            }
         });
         this.goalSelector.addGoal(6, new MoveThroughVillageGoal(this, 1.0D, true, 4, this::canBreakDoors));
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0D));
@@ -400,6 +411,12 @@ public class TycoonEnemy extends Zombie {
         level.playSound(null, target.getX(), target.getY(), target.getZ(), com.tacztycoon.registry.ModSounds.SHOCK_ZAP.get(), SoundSource.HOSTILE, 1.2F, 1.0F);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(3.0D),
                 x -> x.isAlive() && !(x instanceof TycoonEnemy))) {
+            // the arc needs a clear path to each victim: walls, bars and fences stop it
+            if (level.clip(new net.minecraft.world.level.ClipContext(getEyePosition(), e.position().add(0, e.getBbHeight() * 0.5D, 0),
+                    net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, this))
+                    .getType() != net.minecraft.world.phys.HitResult.Type.MISS) {
+                continue;
+            }
             e.hurt(damageSources().indirectMagic(this, this), 3.0F);
             e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 2), this);
             // a crackling line from the trooper to each victim

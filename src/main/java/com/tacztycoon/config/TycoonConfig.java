@@ -46,6 +46,7 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.IntValue hordeNightInterval;
         public final ForgeConfigSpec.IntValue hordeWaves;
         public final ForgeConfigSpec.IntValue hordeStartWaves;
+        public final ForgeConfigSpec.IntValue hordeFirstNight;
         public final ForgeConfigSpec.IntValue armedUndeadFromDay;
         public final ForgeConfigSpec.IntValue armedUndeadRampDays;
         public final ForgeConfigSpec.DoubleValue enemyDayScale;
@@ -187,6 +188,9 @@ public final class TycoonConfig {
             hordeWaves = b.comment("Waves in a horde night or War Horn horde; the last one brings a Warlord (3 waves or more;",
                             "on horde nights 4 or more).")
                     .defineInRange("hordeWaves", 5, 1, 20);
+            hordeFirstNight = b.comment("The night of the first horde (night 1 is the first night). After it, one every hordeNightInterval",
+                            "nights. 0 = the same as hordeNightInterval.")
+                    .defineInRange("hordeFirstNight", 0, 0, 100000);
             hordeStartWaves = b.comment("If above 0: the first horde night has this many waves and each later one adds a wave,",
                             "up to hordeWaves. 0 = every horde night has hordeWaves waves.")
                     .defineInRange("hordeStartWaves", 0, 0, 20);

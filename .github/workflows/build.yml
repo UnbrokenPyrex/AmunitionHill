@@ -150,6 +150,10 @@ jobs:
           grep -E "(44, 121, 9|46, 121, 13|50, 121, 13|51, 121, 13|58, 120, 5|58, 121, 5) has the following block data|Turret test" logs/latest.log | cut -c1-400 || true
           grep -q "Loaded [1-9][0-9]* tycoon delivery order types" logs/latest.log || { echo "::error::no delivery order types loaded"; exit 1; }
           grep -q "Turret test passed" logs/latest.log || { echo "::error::the Sentry Turret did not kill the husks in front of it"; exit 1; }
+          grep "Cover test" logs/latest.log || true
+          grep -q "Cover test: sealed room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager in a sealed room"; exit 1; }
+          grep -q "Cover test: barred room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager behind iron bars"; exit 1; }
+          grep -q "Cover test: open ground hit" logs/latest.log || echo "::warning::the armed undead did not hit the villager in the open (the cover test proves less)"
           grep -E "44, 121, 9 has the following block data: [1-9]" logs/latest.log || { echo "::error::the Sentry Turret counted no kills"; exit 1; }
           if grep -E "46, 121, 13 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot"; then
             echo "::error::a machine set to 'needs a signal' ran without one"; exit 1; fi

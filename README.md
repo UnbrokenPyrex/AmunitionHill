@@ -179,7 +179,7 @@ Every player gets the **Tycoon Field Manual** on their first join (or craft one:
 
 ## Armed undead and horde nights
 
-The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers**, **Frost Raiders**, **Shock Troopers** (lightning arcs), **Soul Reapers** (long-range, lifesteal, fade out), **Void Stalkers** (teleport around you) and **Demolishers** (grenade-throwing mini-bosses) carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
+The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers**, **Frost Raiders**, **Shock Troopers** (lightning arcs), **Soul Reapers** (long-range, lifesteal, fade out), **Void Stalkers** (teleport around you) and **Demolishers** (grenade-throwing mini-bosses) carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. They only fire when they have a clear shot: solid walls, glass, iron bars, fences and leaves all stop them, so a wall with **iron bars or fence windows** makes a firing slot that your bullets pass through but theirs don't. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
 
 **Horde nights:** every 7th night, at dusk, five waves come for every player in the Overworld, each bigger than the last, ending with a **Warlord** boss (320 health, a minigun or a Legendary, and reinforcements). From day 30 the final boss is the **Overlord**: 650 health, grenade barrages, elite reinforcements and a shield when wounded. Clearing waves pays everyone in the fight, and surviving the whole horde rolls the reward table (blueprints up to Legendary, ammo, grenades, cash). Want one now? Blow a **War Horn** ($600 at the Shopkeeper).
 
@@ -405,12 +405,12 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 `orders.rerollCost`, `business.companyCost`, `business.membersCanWithdraw`, `business.marketFee`, `business.marketMaxListings`,
 `turrets.range`, `turrets.energyPerShot`, `turrets.damage`, `turrets.bountyRate`, `hardcore.forceHardcore`,
 `enemies.armedUndeadFromDay`, `enemies.armedUndeadRampDays`, `enemies.enemyDayScale`, `enemies.hordeStartWaves`,
-`enemies.noSleepOnHordeNights`, `hardcore.noReadyMadeTools`.
+`enemies.noSleepOnHordeNights`, `enemies.hordeFirstNight`, `hardcore.noReadyMadeTools`.
 
 The difficulty curve is adjustable: `armedUndeadFromDay` keeps the first nights free of armed undead,
 `armedUndeadRampDays` brings them in gradually, `enemyDayScale` pushes the tougher kinds later, and `hordeStartWaves`
 makes horde nights grow (first one small, one more wave each time, up to `hordeWaves`; a horde night needs 4 waves
-for its Warlord). Nobody can sleep through a horde night (`noSleepOnHordeNights`, on by default).
+for its Warlord). `hordeFirstNight` delays the first horde (for example 14: hordes on nights 14, 21, 28 ...). Nobody can sleep through a horde night (`noSleepOnHordeNights`, on by default).
 
 `hardcore.forceHardcore` (off by default) is for hardcore modpacks: the Create New World screen stays on Hardcore, and
 any world that is not Hardcore plays by its rules anyway (difficulty locked to Hard, a player who dies becomes a

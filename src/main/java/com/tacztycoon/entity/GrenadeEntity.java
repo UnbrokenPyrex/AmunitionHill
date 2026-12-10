@@ -196,7 +196,7 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                 level.playSound(null, getX(), getY(), getZ(), SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 1.2F, 0.6F);
                 level.playSound(null, getX(), getY(), getZ(), SoundEvents.POWDER_SNOW_PLACE, SoundSource.NEUTRAL, 1.0F, 0.5F);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5.0))) {
-                    if (e.distanceToSqr(this) > 25.0 || spared(e)) {
+                    if (e.distanceToSqr(this) > 25.0 || spared(e) || behindWall(e)) {
                         continue;
                     }
                     e.hurt(damageSources().freeze(), 4.0F);
@@ -215,7 +215,7 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                 level.playSound(null, getX(), getY(), getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.NEUTRAL, 1.0F, 1.6F);
                 Vec3 at = position().add(0, 0.3, 0);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5.0))) {
-                    if (e.distanceToSqr(this) > 25.0 || spared(e)) {
+                    if (e.distanceToSqr(this) > 25.0 || spared(e) || behindWall(e)) {
                         continue;
                     }
                     Vec3 to = e.position().add(0, e.getBbHeight() * 0.6, 0);
@@ -244,6 +244,13 @@ public class GrenadeEntity extends ThrowableItemProjectile {
     }
 
     /** The thrower's own pets, allies and (unless the config says otherwise) other players are spared area effects. */
+    /** True when a solid wall stands between the blast and this entity: the frost and the arcs do not go through it. */
+    private boolean behindWall(LivingEntity e) {
+        return level().clip(new net.minecraft.world.level.ClipContext(position().add(0, 0.3, 0), e.position().add(0, e.getBbHeight() * 0.6, 0),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this))
+                .getType() != net.minecraft.world.phys.HitResult.Type.MISS;
+    }
+
     private boolean spared(LivingEntity e) {
         Entity owner = getOwner();
         if (owner == null) {
