@@ -39,3 +39,7 @@ data get block 50 121 13 Items
 data get block 51 121 13 OutputSignal
 data get block 58 120 5 Items
 data get block 58 121 5 Inputs
+execute as @e[tag=covera] if data entity @s {Health:20.0f} run say Cover test: sealed room unhurt
+execute as @e[tag=coverb] if data entity @s {Health:20.0f} run say Cover test: barred room unhurt
+execute as @e[tag=coverc] unless data entity @s {Health:20.0f} run say Cover test: open ground hit
+execute unless entity @e[tag=coverc] run say Cover test: open ground hit

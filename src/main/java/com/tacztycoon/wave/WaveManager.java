@@ -164,7 +164,7 @@ public final class WaveManager {
         long time = level.getDayTime();
         long day = time / 24000L;
         long tod = time % 24000L;
-        if (day < 1 || (day + 1) % every != 0) {
+        if (hordeNumber(day) < 1) {
             return;
         }
         if (tod == 1000L) {
@@ -188,8 +188,25 @@ public final class WaveManager {
         if (startWaves <= 0) {
             return max;
         }
-        long nth = (day + 1) / every;   // 1 for the first horde night
-        return (int) Math.max(1, Math.min(max, startWaves + Math.max(0, nth - 1)));
+        long nth = Math.max(1, hordeNumber(day));   // 1 for the first horde night
+        return (int) Math.max(1, Math.min(max, startWaves + nth - 1));
+    }
+
+    /** The night of the first horde (1-based). */
+    public static int firstHordeNight() {
+        int first = TycoonConfig.COMMON.hordeFirstNight.get();
+        return first > 0 ? first : Math.max(1, TycoonConfig.COMMON.hordeNightInterval.get());
+    }
+
+    /** Which horde night falls on this day (1 = the first), or 0 if this day's night is not a horde night. */
+    public static long hordeNumber(long day) {
+        int every = TycoonConfig.COMMON.hordeNightInterval.get();
+        long night = day + 1;
+        int first = firstHordeNight();
+        if (every <= 0 || night < Math.max(2, first) || (night - first) % every != 0) {
+            return 0;
+        }
+        return (night - first) / every + 1;
     }
 
     /** True from dusk on a horde night until the next morning. */
@@ -199,9 +216,7 @@ public final class WaveManager {
             return false;
         }
         long time = level.getDayTime();
-        long day = time / 24000L;
-        long tod = time % 24000L;
-        return day >= 1 && (day + 1) % every == 0 && tod >= 12000L;
+        return hordeNumber(time / 24000L) > 0 && time % 24000L >= 12000L;
     }
 
     @SubscribeEvent
@@ -209,8 +224,9 @@ public final class WaveManager {
         int every = TycoonConfig.COMMON.hordeNightInterval.get();
         int from = TycoonConfig.COMMON.armedUndeadFromDay.get();
         TaczTycoon.LOGGER.info("TaCZ Tycoon danger curve: armed undead from day {} (all of them from day {}), kinds appear {}x later,"
-                        + " horde nights every {} days with {} to {} waves", from, from + TycoonConfig.COMMON.armedUndeadRampDays.get(),
-                TycoonConfig.COMMON.enemyDayScale.get(), every, hordeNightWaves(every - 1), TycoonConfig.COMMON.hordeWaves.get());
+                        + " first horde on night {}, then every {} nights, with {} to {} waves", from,
+                from + TycoonConfig.COMMON.armedUndeadRampDays.get(), TycoonConfig.COMMON.enemyDayScale.get(), firstHordeNight(), every,
+                hordeNightWaves(firstHordeNight() - 1L), TycoonConfig.COMMON.hordeWaves.get());
     }
 
     @SubscribeEvent

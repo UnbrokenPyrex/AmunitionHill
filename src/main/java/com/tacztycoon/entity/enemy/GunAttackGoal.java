@@ -63,6 +63,24 @@ public class GunAttackGoal extends Goal {
         return true;
     }
 
+    /** Where to aim for a clear shot (the chest, else the head), or null when no shot gets through without hitting a block. */
+    @javax.annotation.Nullable
+    private Vec3 clearShot(LivingEntity target) {
+        Vec3 from = mob.getEyePosition();
+        Vec3 chest = target.position().add(0, target.getBbHeight() * 0.6D, 0);
+        if (clear(from, chest)) {
+            return chest;
+        }
+        Vec3 head = target.getEyePosition();
+        return clear(from, head) ? head : null;
+    }
+
+    private boolean clear(Vec3 from, Vec3 to) {
+        // OUTLINE: the full shape of every block, so bars, fences, panes and leaves count as cover
+        return mob.level().clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.OUTLINE,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, mob)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+    }
+
     private int burst() {
         EnemyKind k = mob.kind();
         return k.burstMin + mob.getRandom().nextInt(k.burstMax - k.burstMin + 1);
@@ -76,7 +94,10 @@ public class GunAttackGoal extends Goal {
         }
         EnemyKind k = mob.kind();
         double dist = mob.distanceTo(target);
-        boolean sees = mob.getSensing().hasLineOfSight(target);
+        // a shot needs a clear line from the muzzle to the target: seeing the target through iron bars, fences or leaves
+        // (which TaCZ bullets fly through) is not enough, so walls with bars or fence windows protect the defenders
+        Vec3 aim = mob.getSensing().hasLineOfSight(target) ? clearShot(target) : null;
+        boolean sees = aim != null;
         seeTime = sees ? Math.min(seeTime + 1, 100) : Math.max(seeTime - 1, -60);
         mob.getLookControl().setLookAt(target, 30.0F, 30.0F);
 
@@ -105,7 +126,7 @@ public class GunAttackGoal extends Goal {
         if (meleeCooldown > 0) {
             meleeCooldown--;
         }
-        if (dist < 2.2D + mob.getBbWidth() / 2 && meleeCooldown == 0) {
+        if (dist < 2.2D + mob.getBbWidth() / 2 && meleeCooldown == 0 && aim != null) {
             mob.swing(InteractionHand.MAIN_HAND);
             mob.doHurtTarget(target);
             meleeCooldown = 20;
@@ -128,9 +149,9 @@ public class GunAttackGoal extends Goal {
             pause--;
             return;
         }
-        // aim at the chest, with this kind's own aim error
+        // aim at the chest (or the head when only the head shows), with this kind's own aim error
         Vec3 from = mob.getEyePosition();
-        Vec3 to = target.position().add(0, target.getBbHeight() * 0.6D, 0).add(target.getDeltaMovement().scale(dist / 30.0D));
+        Vec3 to = aim.add(target.getDeltaMovement().scale(dist / 30.0D));
         Vec3 d = to.subtract(from);
         double flat = Math.sqrt(d.x * d.x + d.z * d.z);
         float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0F;

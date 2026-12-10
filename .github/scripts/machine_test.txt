@@ -85,3 +85,16 @@ setblock 58 121 5 tacztycoon:drafting_table
 data merge block 58 121 5 {Job:"tacztycoon:drafting/scrap/glock_17",Inputs:{Items:[{Slot:0,id:"minecraft:paper",Count:4b},{Slot:1,id:"minecraft:blue_dye",Count:2b},{Slot:2,id:"minecraft:iron_ingot",Count:4b}]}}
 setblock 58 122 5 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:paper",Count:4b}]}
 setblock 58 120 5 minecraft:hopper[facing=down]
+forceload add 296 296 344 316
+fill 298 149 298 340 149 316 minecraft:stone
+fill 298 150 298 340 156 316 minecraft:air
+fill 298 157 298 340 157 316 minecraft:stone
+fill 304 150 304 306 153 306 minecraft:stone_bricks hollow
+fill 318 150 304 320 153 306 minecraft:stone_bricks hollow
+fill 319 151 306 319 152 306 minecraft:iron_bars
+summon minecraft:villager 305 151 305 {NoAI:1b,PersistenceRequired:1b,Tags:["covera"]}
+summon minecraft:villager 319 151 305 {NoAI:1b,PersistenceRequired:1b,Tags:["coverb"]}
+summon minecraft:villager 333 150 305 {NoAI:1b,PersistenceRequired:1b,Tags:["coverc"]}
+summon tacztycoon:gunner_zombie 305 150 312 {PersistenceRequired:1b}
+summon tacztycoon:gunner_zombie 319 150 312 {PersistenceRequired:1b}
+summon tacztycoon:gunner_zombie 333 150 312 {PersistenceRequired:1b}
