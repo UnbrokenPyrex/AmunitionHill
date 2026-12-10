@@ -108,13 +108,14 @@ jobs:
             grep -hq "$line" logs/latest.log logs/kubejs/server.log 2>/dev/null || { echo "::error::KubeJS did not log: $line"; exit 1; }
           done
           grep -h "danger curve" logs/latest.log | cut -c1-260 || true
+          grep -q "first horde on night 14" logs/latest.log || { echo "::error::the first horde night is not night 14"; exit 1; }
       - name: Settings to tune
         if: always()
         run: |
           cd srv
           ls config | tr '\n' ' '; echo
-          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/firstaid-common.toml config/waystones-common.toml srv-world-firstaid; do
-            [ "$f" = srv-world-firstaid ] && f=$(ls world/serverconfig/firstaid-server.toml 2>/dev/null)
+          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/waystones-common.toml config/veinmining-server.toml srv-world-vein; do
+            [ "$f" = srv-world-vein ] && f=$(ls world/serverconfig/veinmining-server.toml 2>/dev/null || true)
             [ -n "$f" ] && [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
           done
           echo "server started with $(ls mods | wc -l) mods"
@@ -272,9 +273,9 @@ jobs:
           # a quest in the book
           xdotool key u; sleep 6; xdotool mousemove 636 658; sleep 1; xdotool click 1; sleep 5; shot 09b_quest
           xdotool key Escape; sleep 3
-          # nobody sleeps through a horde night: day 6 is the first one; try a bed at dusk
+          # nobody sleeps through a horde night: night 14 (day 13) is the first one; try a bed at dusk
           echo "gamemode creative TycoonCI" | cmd
-          echo "time set 156600" | cmd
+          echo "time set 324600" | cmd
           echo "kill @e[type=!minecraft:player]" | cmd
           echo "execute as TycoonCI at @s run tp @s ~ 200 ~ 0 45" | cmd
           sleep 2
@@ -331,6 +332,11 @@ jobs:
           grep -hq "gave TycoonCI the quest book" srv/logs/latest.log srv/logs/kubejs/server.log 2>/dev/null || { echo "::error::no quest book on first join"; exit 1; }
           grep -q "Create World screen locked to Hardcore" client/logs/latest.log || echo "::warning::the Create World screen was not reached"
           grep -q "TycoonCI cannot sleep, the horde is coming" srv/logs/latest.log || { echo "::error::a bed worked on a horde night"; exit 1; }
+          echo "===== keys shared by more than one binding ====="
+          grep -h "\[keys\]" client/logs/latest.log client/console.log 2>/dev/null | grep ", " | sed 's/.*\[keys\]/[keys]/' | sort -u | cut -c1-250 || true
+          grep -h "\[keys\] key.keyboard.grave.accent" client/logs/latest.log client/console.log 2>/dev/null | sed 's/.*\[keys\]/[keys]/' | sort -u | head -n 2
+          grep -hq "\[keys\] key.keyboard.grave.accent+NONE = key.veinmining.activate.desc\[[A-Za-z_]*\]$" client/logs/latest.log client/console.log 2>/dev/null \
+            || echo "::warning::Vein Mining is not alone on the \` key"
       - name: Publish screenshots to the modpack-screens branch
         if: always()
         run: |

@@ -19,8 +19,10 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   Agriculture) and Beyond (the End and space). New players get the book; press **U** to open it.
 - **A danger curve, not a wall.** The first two nights bring only ordinary monsters. Armed undead appear from night 3
   and reach full numbers by night 8; tougher kinds come later (soldiers around day 5, juggernauts around day 12,
-  demolishers around day 22). Every 7th night is a horde night: 3 waves the first time, one more each time up to 6,
-  a Warlord from the second, the Overlord from day 35. You can't sleep through a horde night.
+  demolishers around day 22). The first horde comes on night 14, then every 7th night: 3 waves the first time, one
+  more each time up to 6, a Warlord from the second, the Overlord from night 42. You can't sleep through a horde night.
+- **Firing slots.** Armed undead never shoot through iron bars, fences or leaves, but your TaCZ bullets do: build bars
+  or fence windows into your walls and shoot out from behind them.
 - **Co-op revives.** In multiplayer you are knocked out before you die (Hardcore Revival): a teammate has a minute to
   revive you. Alone, nobody comes.
 - **Earned, not found.** Chests, mob drops, fishing, piglin trades, villagers and wandering traders no longer hand out
@@ -28,7 +30,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   factories.
 - **Keys without clashes.** Out of the box, keys that several mods wanted are moved so the gun keys (R reload, G fire
   mode, V melee and zoom, Z attachments) and the quest book (U) work: Villager Recruits uses `;` (commands), `'`
-  (team) and `,` (map), Simple Voice Chat's menu is F6 and its group menu `.`, First Aid's wounds screen is `=`,
+  (team) and `,` (map), Simple Voice Chat's menu is F6 and its group menu `.`, Vein Mining is held on `` ` ``,
   PneumaticCraft's armor options `\`, Create Jetpack's toggle `[`, the Open Parties and Claims party screen `-`, and
   ParCool's dodge, breakfall and wall run Left Alt.
   A few that are rarely needed (Curios, Xaero's waypoint keys, Oculus' shader keys, voice mute) start unbound. They are
@@ -46,9 +48,9 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   Flux, Ad Astra (rockets and other planets), Mekanism Weapons, Hostile Neural Networks, Iron Jetpacks, Iron Furnaces, and
   more Create: Diesel Generators, Sifting, Mechanical Extruder, Bells & Whistles.
 - **Digging**: QuarryPlus quarries, Create Ore Excavation drills, the Immersive Engineering Excavator, the Mekanism
-  Digital Miner, Just Hammers (3x3 and 5x5 mining tools) and Vein Mining.
+  Digital Miner, and Vein Mining (hold `` ` `` while breaking an ore or log; works with every tool).
 - **Military**: Immersive Aircraft, Small Ships, SecurityCraft, Guard Villagers, Villager Recruits, Immersive Armors,
-  ParCool, First Aid, Simple Voice Chat.
+  ParCool, Simple Voice Chat.
 - **Survival**: Serene Seasons, Corpse, Carry On, Lootr, Farmer's Delight and
   friends, Alex's Mobs, Mowzie's Mobs, Born in Chaos and more monsters.
 - **World**: Terralith, Tectonic, Biomes O' Plenty, YUNG's structures, Towns and Towers, When Dungeons Arise, ChoiceTheorem's

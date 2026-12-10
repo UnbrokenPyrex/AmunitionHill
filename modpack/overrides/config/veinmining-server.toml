@@ -1,0 +1,14 @@
+# Ammunition Hill - Last Stand: vein mining works on every tool (Tinkers' tools take no enchantments).
+# Hold the Vein Mining key (` by default, Options > Controls) while you break an ore or a log.
+requiredDestroySpeed = 1.0
+requireCorrectTool = true
+maxBlocksBase = 64
+maxBlocksPerLevel = 50
+diagonalMining = true
+limitedByDurability = true
+relocateDrops = true
+preventToolDestruction = true
+addToolDamage = true
+toolDamageMultiplier = 1
+addExhaustion = true
+exhaustionMultiplier = 1.0

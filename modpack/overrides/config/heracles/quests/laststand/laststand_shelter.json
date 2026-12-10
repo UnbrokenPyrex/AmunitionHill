@@ -8,7 +8,8 @@
     "subtitle": "Before the first night",
     "description": [
       "Dig in or build walls, light the area and sleep through the night if you can.",
-      "Armed undead can shoot through open doors and windows."
+      "Armed undead shoot through open doors and windows, but not through iron bars or fences:",
+      "use those as firing slots. Your bullets go through them, theirs do not."
     ],
     "groups": {
       "Last Stand": {

@@ -7,11 +7,11 @@ How the pack is meant to play, and which setting controls each part, so it can b
 | When | The threat | What you should be building | Gates |
 |---|---|---|---|
 | Days 0-2 | Ordinary monsters only | Shelter, Tinkers' flint and stone tools, food, a bed | Every tool comes from Tinkers' Construct |
-| Days 2-7 | Armed undead arrive: a quarter of the usual numbers on night 3, all of them by night 8. Soldiers from about day 5 | Smeltery, iron tools and armour, a scrap gun at the Gunsmith Bench, first sales | Guns are built, not crafted at a table |
-| Day 7 (first horde) | 3 waves, no boss. You cannot sleep it away | Walls, light, a choke point, spare ammo, bandages | |
-| Weeks 2-3 | Hordes of 4 then 5 waves with a Warlord at the end. Mobs now break doors and glass and later steal from chests | Create (andesite, then brass), Mekanism steel, Tycoon machines, Sentry Turrets, licenses, orders | Turrets need power and ammunition |
-| Weeks 3-5 | 6-wave hordes. Juggernauts from about day 12, shock troopers about day 15, soul reapers about day 18, void stalkers and demolishers about day 21-22 | Quarries, AE2, Mystical Agriculture resource crops, aircraft, Create Big Cannons, SecurityCraft | Quarries need Mekanism steel and Create brass |
-| Day 35 on | Horde nights end with the Overlord | Ad Astra, the End, prestige, the million | |
+| Days 2-13 | Armed undead arrive: a quarter of the usual numbers on night 3, all of them by night 8. Soldiers from about day 5, juggernauts from about day 12 | Smeltery, iron tools and armour, a scrap gun at the Gunsmith Bench, first sales, then walls with iron-bar firing slots | Guns are built, not crafted at a table |
+| Night 14 (first horde) | 3 waves, no boss. You cannot sleep it away | Walls with bars or fence windows to shoot through, light, a choke point, spare ammo and food | |
+| Nights 21 and 28 | Hordes of 4 then 5 waves with a Warlord at the end. Shock troopers about day 15, soul reapers about day 18, void stalkers and demolishers about day 21-22. Mobs now break doors and glass and later steal from chests | Create (andesite, then brass), Mekanism steel, Tycoon machines, Sentry Turrets, licenses, orders | Turrets need power and ammunition |
+| Night 35 | 6-wave hordes from now on | Quarries, AE2, Mystical Agriculture resource crops, aircraft, Create Big Cannons, SecurityCraft | Quarries need Mekanism steel and Create brass |
+| Night 42 on | Horde nights end with the Overlord | Ad Astra, the End, prestige, the million | |
 
 ## Danger and relief
 
@@ -19,9 +19,12 @@ How the pack is meant to play, and which setting controls each part, so it can b
   (Hardcore Revival). Alone there is no knockout. A Totem of Undying still saves you once.
 - **Mobs grow with time** (Improved Mobs): stat bonuses are capped (health up to +250%, melee +150%, projectiles +150%),
   block breaking starts at difficulty 8 and chest stealing at 15, and sleeping through nights raises difficulty.
-- **Body parts** (First Aid): head 6 and body 8 health (the default is 4 and 6), wounds heal slowly on their own at
-  half speed, and random damage avoids finishing you through one body part when it can. Headshots still hurt: keep
-  bandages and plasters on you.
+- **Cover works both ways.** Armed undead only fire with a clear shot: solid walls, glass, iron bars, fences and leaves
+  all stop them. TaCZ bullets fly through iron bars, fences, fence gates and leaves, so those make firing slots that
+  only the defenders can use.
+- **Health comes from food.** There are no bandages: regeneration needs a full hunger bar, so carry cooked food.
+- **Vein Mining** works on any tool: hold ` while breaking an ore or a log (up to 64 blocks, costing durability and
+  hunger for each one).
 - **Seasons** (Serene Seasons): almost nothing grows in winter, so store food or build greenhouses.
 - **Fast travel costs XP** (Waystones), so escaping a bad night has a price.
 - **No ready-made tools**: chests, mob drops, fishing, piglins, villagers and wandering traders never give pickaxes,
@@ -35,7 +38,7 @@ How the pack is meant to play, and which setting controls each part, so it can b
 | Mob difficulty growth | `overrides/config/improvedmobs/common.toml` |
 | Revives | `overrides/config/hardcorerevival-common.toml` |
 | Waystone XP costs | `overrides/config/waystones-common.toml` |
-| Body-part health and healing (copied into each new world) | `overrides/defaultconfigs/firstaid-server.toml` |
+| Vein mining (any tool, 64 blocks, the ` key) | `overrides/config/veinmining-server.toml` (also in `overrides/defaultconfigs/`), `overrides/config/veinmining-client.toml` |
 | Tool recipes, JEI hiding, quarry gate, welcome gift | `overrides/kubejs/server_scripts/`, `overrides/kubejs/client_scripts/` |
 | Tools removed from loot | `overrides/kubejs/server_scripts/last_stand_loot.js` |
 | Quest book | `quests.py` (writes `overrides/config/heracles/`) |

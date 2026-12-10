@@ -2,13 +2,13 @@
   "display": {
     "icon": {
       "type": "heracles:item",
-      "item": "firstaid:bandage"
+      "item": "minecraft:cooked_beef"
     },
-    "title": "First Aid",
-    "subtitle": "Patch yourself up",
+    "title": "Field Rations",
+    "subtitle": "Heal up",
     "description": [
-      "Damage hits body parts. A broken leg slows you, a hurt arm makes you miss.",
-      "Bandages and plasters heal a body part; keep some on you at all times."
+      "Health only comes back when you are well fed. Keep a stack of cooked food on you at all times,",
+      "and eat before a fight, not during it. Cook 8 steaks to start."
     ],
     "groups": {
       "Last Stand": {
@@ -28,16 +28,16 @@
   "tasks": {
     "item1": {
       "type": "heracles:item",
-      "item": "firstaid:bandage",
-      "amount": 4
+      "item": "minecraft:cooked_beef",
+      "amount": 8
     }
   },
   "rewards": {
     "item1": {
       "type": "heracles:item",
       "item": {
-        "id": "firstaid:plaster",
-        "count": 4
+        "id": "minecraft:golden_apple",
+        "count": 1
       }
     }
   }
