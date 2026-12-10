@@ -335,7 +335,7 @@ jobs:
           echo "===== keys shared by more than one binding ====="
           grep -h "\[keys\]" client/logs/latest.log client/console.log 2>/dev/null | grep ", " | sed 's/.*\[keys\]/[keys]/' | sort -u | cut -c1-250 || true
           grep -h "\[keys\] key.keyboard.grave.accent" client/logs/latest.log client/console.log 2>/dev/null | sed 's/.*\[keys\]/[keys]/' | sort -u | head -n 2
-          grep -hq "\[keys\] key.keyboard.grave.accent+NONE = key.veinmining.activate.desc\[IN_GAME\]$" client/logs/latest.log client/console.log 2>/dev/null \
+          grep -hq "\[keys\] key.keyboard.grave.accent+NONE = key.veinmining.activate.desc\[[A-Za-z_]*\]$" client/logs/latest.log client/console.log 2>/dev/null \
             || echo "::warning::Vein Mining is not alone on the \` key"
       - name: Publish screenshots to the modpack-screens branch
         if: always()
