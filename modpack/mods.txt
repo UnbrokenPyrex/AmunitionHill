@@ -88,7 +88,6 @@ security-craft|securitycraft
 guard-villagers
 immersive-armors
 parcool
-?first-aid|first-aid-forge
 comforts
 simple-voice-chat
 ?artifacts
@@ -184,7 +183,7 @@ forge-config-screens
 polymorph
 crafting-tweaks
 fallingtree
-?veinmining|vein-mining
+vein-mining|veinmining
 better-advancements
 enchantment-descriptions
 pick-up-notifier

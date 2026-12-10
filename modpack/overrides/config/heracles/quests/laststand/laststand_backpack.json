@@ -22,7 +22,7 @@
     "unlockNotification": true
   },
   "dependencies": [
-    "laststand_first_aid"
+    "laststand_rations"
   ],
   "tasks": {
     "item1": {

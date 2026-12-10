@@ -34,8 +34,8 @@
     "item1": {
       "type": "heracles:item",
       "item": {
-        "id": "firstaid:bandage",
-        "count": 4
+        "id": "minecraft:golden_apple",
+        "count": 1
       }
     }
   }

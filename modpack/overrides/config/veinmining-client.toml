@@ -1,0 +1,4 @@
+# Hold the Vein Mining key (` by default) to vein mine.
+activationState = "HOLD_KEY_DOWN"
+activationStateWithoutEnchantment = "HOLD_KEY_DOWN"
+enableEnchantmentWarnings = false
