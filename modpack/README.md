@@ -50,7 +50,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **Digging**: QuarryPlus quarries, Create Ore Excavation drills, the Immersive Engineering Excavator, the Mekanism
   Digital Miner, and Vein Mining (hold `` ` `` while breaking an ore or log; works with every tool).
 - **Military**: Immersive Aircraft, Small Ships, SecurityCraft, Guard Villagers, Villager Recruits, Immersive Armors,
-  ParCool, Simple Voice Chat.
+  ParCool, Simple Voice Chat, Essential (host your world for friends).
 - **Survival**: Serene Seasons, Corpse, Carry On, Lootr, Farmer's Delight and
   friends, Alex's Mobs, Mowzie's Mobs, Born in Chaos and more monsters.
 - **World**: Terralith, Tectonic, Biomes O' Plenty, YUNG's structures, Towns and Towers, When Dungeons Arise, ChoiceTheorem's
@@ -77,6 +77,14 @@ You need a launcher that installs Modrinth packs: the **Modrinth App**, **Prism 
 4. Start it. The first start takes a few minutes.
 
 Shaders are off by default. Turn them on in *Options → Video Settings → Shader Packs* and pick Complementary Reimagined.
+
+## Playing with friends (no server needed)
+
+The pack includes Essential. Open your world, press **Esc** and choose **Host World** (or **Invite**) to let your
+friends in over the internet: no server, no port forwarding, no cost. Your friends need the same pack version and an
+Essential friend request from you (the Essential menu on the title screen). The world stays hardcore for everyone,
+knocked-out friends can be revived, and Simple Voice Chat works through it. The world is only online while the host
+is playing; for a world that is always on, host a server instead.
 
 ## Hosting a server
 

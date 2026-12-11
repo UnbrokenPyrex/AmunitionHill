@@ -15,6 +15,9 @@
       "Normal tools cannot be crafted. Every pickaxe, axe, shovel, hoe and sword is built with",
       "Tinkers' Construct, from parts you choose.",
       "",
+      "Playing with friends? Open your world, press Esc and use Essential to host it and invite them.",
+      "They need the same pack version. If a friend goes down, you have a minute to revive them.",
+      "",
       "Press U at any time to open this book. Tick the box to begin."
     ],
     "groups": {
