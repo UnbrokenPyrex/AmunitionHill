@@ -18,3 +18,4 @@ key_key.parcool.dodge:key.keyboard.left.alt:NONE
 key_key.parcool.breakfall:key.keyboard.left.alt:NONE
 key_key.parcool.horizontal_wall_run:key.keyboard.left.alt:NONE
 key_key.veinmining.activate.desc:key.keyboard.grave.accent:NONE
+key_keybind.name.ESSENTIAL_FRIENDS:key.keyboard.unknown:NONE

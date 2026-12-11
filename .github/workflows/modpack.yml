@@ -297,7 +297,7 @@ jobs:
           echo "kick TycoonCI The test is over" | cmd
           sleep 10; xdotool key Tab; sleep 1; xdotool key Return; sleep 6; xdotool key Escape; sleep 10
           shot 12_title
-          xdotool key Tab; sleep 1; xdotool key Return; sleep 12
+          xdotool key Tab; sleep 1; xdotool key Return; sleep 25
           shot 13_create_world
           echo "stop" | cmd
           sleep 30
