@@ -90,6 +90,8 @@ immersive-armors
 parcool
 comforts
 simple-voice-chat
+# play with friends without a server: host your world from the pause menu
+essential !client
 ?artifacts
 
 ## Survival
