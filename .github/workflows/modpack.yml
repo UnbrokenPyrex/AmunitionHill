@@ -277,7 +277,8 @@ jobs:
           # (an Invulnerable villager can't be targeted, so make it bulletproof with Resistance V instead)
           echo "execute as TycoonCI at @s run summon minecraft:villager ~3 ~ ~5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"lasertarget\"]}" | cmd
           echo "effect give @e[tag=lasertarget] minecraft:resistance 60 4 true" | cmd
-          echo "execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~-3 ~ ~16 {PersistenceRequired:1b}" | cmd
+          # no NBT: the zombie gets its gun the normal way (finalizeSpawn), as natural and horde spawns do
+          echo "execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~-3 ~ ~16" | cmd
           sleep 1.5
           for n in 1 2 3 4 5 6 7 8; do shot "08b_laser_$n" 0.45; done
           echo "kill @e[type=!minecraft:player]" | cmd
