@@ -56,6 +56,22 @@ jobs:
         run: |
           cd srv
           sed -i 's/^-Xms6G/-Xms2G/' user_jvm_args.txt
+          # CI only: report which gun parts from other mods' metals got their Arms Fabricator recipe
+          mkdir -p kubejs/server_scripts
+          cat > kubejs/server_scripts/ci_parts.js <<'JS'
+          ServerEvents.recipes(event => {
+            const metals = ['copper', 'tin', 'lead', 'zinc', 'nickel', 'aluminum', 'bronze', 'constantan', 'silver', 'osmium', 'uranium',
+              'brass', 'electrum', 'refined_glowstone', 'dark_steel', 'energetic_alloy', 'desh', 'refined_obsidian']
+            const have = [], missing = []
+            metals.forEach(m => {
+              let n = 0
+              try { n = event.countRecipes({ output: 'tacztycoon:' + m + '_gun_barrel' }) } catch (err) { n = -1 }
+              ;(n > 0 ? have : missing).push(m + ':' + n)
+            })
+            console.info('[parts] with recipes: ' + have.join(' '))
+            console.info('[parts] without: ' + missing.join(' '))
+          })
+          JS
           touch cmds.txt
           ( tail -n +1 -f cmds.txt | timeout 1500 ./run.sh nogui > console.log 2>&1 ) &
           for i in $(seq 1 240); do
@@ -92,6 +108,7 @@ jobs:
           grep -q "Done (" logs/latest.log || { echo "::error::the server did not start"; tail -n 80 console.log; exit 1; }
           echo "===== Last Stand ====="
           grep -h "\[Last Stand\]" logs/latest.log logs/kubejs/server.log 2>/dev/null | cut -c1-200 || true
+          grep -h "\[parts\]" logs/latest.log logs/kubejs/server.log 2>/dev/null | sed 's/.*\[parts\]/[parts]/' | sort -u || true
           grep -hq "removed the recipes of every tool" logs/latest.log logs/kubejs/server.log 2>/dev/null \
             || { echo "::error::the KubeJS tool script did not run"; grep -ih "error" logs/kubejs/*.log | head -n 20; exit 1; }
           if grep -h "Error in\|Error occurred\|ScriptRuntimeException\|EvaluatorException" logs/kubejs/*.log 2>/dev/null | head -n 20 | grep .; then
