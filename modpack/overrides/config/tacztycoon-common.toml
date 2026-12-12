@@ -14,6 +14,8 @@
 	enemyDayScale = 1.5
 	hordeNightInterval = 7
 	hordeFirstNight = 14
+	#How long the armed undead aim (red laser, rising whine) before each burst; the aim locks with a flash 0.4 s before the shot
+	aimTimeScale = 1.0
 	hordeStartWaves = 3
 	hordeWaves = 6
 	overlordFromDay = 41

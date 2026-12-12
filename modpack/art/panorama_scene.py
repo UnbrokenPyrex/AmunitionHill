@@ -118,7 +118,7 @@ for x, z in ((-W, -3), (W, 3), (-3, -W), (3, W), (-W, 4), (W, -4)):
     summon('guardvillagers:guard', x, 4, z, '{NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]}' % int((face_center(x, z) + 180) % 360))
 # the horde: armed undead in a loose ring, facing the walls
 kinds = ['tacztycoon:gunner_zombie'] * 6 + ['tacztycoon:soldier_zombie'] * 4 + ['tacztycoon:demolisher', 'tacztycoon:juggernaut',
-         'tacztycoon:blaze_trooper', 'tacztycoon:frost_raider', 'tacztycoon:shock_trooper', 'tacztycoon:void_stalker']
+         'tacztycoon:blaze_trooper', 'tacztycoon:frost_raider', 'tacztycoon:shock_trooper', 'tacztycoon:soul_reaper']
 for i in range(34):
     a = rnd.uniform(0, 2 * math.pi)
     d = rnd.uniform(13, 27)

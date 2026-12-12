@@ -21,6 +21,8 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   and reach full numbers by night 8; tougher kinds come later (soldiers around day 5, juggernauts around day 12,
   demolishers around day 22). The first horde comes on night 14, then every 7th night: 3 waves the first time, one
   more each time up to 6, a Warlord from the second, the Overlord from night 42. You can't sleep through a horde night.
+- **Dodge the shots.** Every enemy burst is announced by a red laser and a rising whine; when the gun flashes, move or
+  duck: the burst goes where you were.
 - **Firing slots.** Armed undead never shoot through iron bars, fences or leaves, but your TaCZ bullets do: build bars
   or fence windows into your walls and shoot out from behind them.
 - **Co-op revives.** In multiplayer you are knocked out before you die (Hardcore Revival): a teammate has a minute to
