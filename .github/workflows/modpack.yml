@@ -262,6 +262,8 @@ jobs:
           xdotool key e; sleep 4; xdotool mousemove 1100 300; sleep 1; shot 07_inventory_jei
           xdotool key Escape; sleep 2
           echo "execute as TycoonCI at @s run locate structure #minecraft:village" | cmd
+          # random test worlds can put pillagers next to spawn: keep the test player alive until the death test
+          echo "effect give TycoonCI minecraft:resistance 120 4 true" | cmd
           echo "tycoon wave start TycoonCI 1" | cmd
           sleep 20
           shot 08_horde
