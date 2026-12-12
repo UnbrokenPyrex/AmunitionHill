@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tacztycoon:item/aluminum_gun_trigger"
+  }
+}

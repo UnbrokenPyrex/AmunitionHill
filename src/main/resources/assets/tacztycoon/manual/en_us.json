@@ -1065,20 +1065,6 @@
         },
         {
           "type": "heading",
-          "text": "Void Stalker"
-        },
-        {
-          "type": "items",
-          "items": [
-            "tacztycoon:void_stalker_spawn_egg"
-          ]
-        },
-        {
-          "type": "text",
-          "text": "SMGs and the Voidpiercer; blinks around you like an enderman, its hits blind and mark you. The End, and the Overworld from day 14; horde waves 4+. Bounty $50."
-        },
-        {
-          "type": "heading",
           "text": "Demolisher"
         },
         {
@@ -1114,7 +1100,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Every 7th night, at dusk, waves of armed undead come for every player in the Overworld, each bigger than the last. Shock Troopers join from wave 3, Soul Reapers and Void Stalkers from wave 4, Demolishers from wave 5."
+          "text": "On horde nights (every 7th night by default; the first can come later), at dusk, waves of armed undead come for every player in the Overworld, each bigger than the last. Shock Troopers join from wave 3, Soul Reapers from wave 4, Demolishers from wave 5."
         },
         {
           "type": "text",

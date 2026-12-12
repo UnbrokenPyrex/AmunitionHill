@@ -331,11 +331,38 @@ def drafting():
     return finish(x, 0.6)
 
 
+def enemy_aim():
+    """An armed undead raises its gun: a click, then a rising whine (the warning to take cover or move)."""
+    d = 0.55
+    n = int(SR * d)
+    tt = t(d)
+    click = bp(noise(int(SR * 0.03), 180), 1500, 6000) * decay(int(SR * 0.03), 0.006)
+    f = 420 * (3.2 ** (tt / d))
+    whine = osc(f, d) + osc(f * 2, d) * 0.35 + osc(f * 3, d, 'square') * 0.06
+    whine *= env(n, 0.06, 0.05) * (0.35 + 0.65 * tt / d)
+    x = np.zeros(n)
+    place(x, click * 1.2, 0.0)
+    x += whine * 0.6
+    return finish(x, 0.8)
+
+
+def enemy_lock():
+    """The aim locks: a sharp double chirp, right before the shot."""
+    d = 0.32
+    x = np.zeros(int(SR * d))
+    for f, at, dur in [(3100, 0.0, 0.05), (4200, 0.07, 0.09)]:
+        k = int(SR * dur)
+        beep = (osc(f, dur, 'square') * 0.4 + osc(f, dur) * 0.6) * env(k, 0.002, 0.03)
+        place(x, beep, at)
+    return finish(lp(x, 9000), 0.85)
+
+
 SOUNDS = {
     'machine_run': machine_run, 'multiblock_run': multiblock_run, 'multiblock_form': multiblock_form,
     'wrench': wrench, 'turret_target': turret_target, 'turret_reload': turret_reload, 'sale': sale, 'rank_up': rank_up,
     'order_complete': order_complete, 'prestige': prestige, 'horde_siren': horde_siren, 'boss_roar': boss_roar,
     'shock_zap': shock_zap, 'void_blink': void_blink, 'soul_wail': soul_wail, 'drafting': drafting,
+    'enemy_aim': enemy_aim, 'enemy_lock': enemy_lock,
 }
 
 

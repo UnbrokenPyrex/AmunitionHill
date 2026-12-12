@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/refined_glowstone"
+      }
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "tacztycoon:trigger_cast"
+  },
+  "cooling_time": 70,
+  "fluid": {
+    "amount": 90,
+    "tag": "tconstruct:molten_refined_glowstone"
+  },
+  "result": "tacztycoon:refined_glowstone_gun_trigger"
+}

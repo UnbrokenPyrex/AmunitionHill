@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/brass"
+      }
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:brass_gun_receiver"
+  },
+  "result": {
+    "amount": 270,
+    "tag": "tconstruct:molten_brass"
+  },
+  "temperature": 605,
+  "time": 130
+}

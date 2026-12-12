@@ -179,9 +179,9 @@ Every player gets the **Tycoon Field Manual** on their first join (or craft one:
 
 ## Armed undead and horde nights
 
-The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers**, **Frost Raiders**, **Shock Troopers** (lightning arcs), **Soul Reapers** (long-range, lifesteal, fade out), **Void Stalkers** (teleport around you) and **Demolishers** (grenade-throwing mini-bosses) carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. They only fire when they have a clear shot: solid walls, glass, iron bars, fences and leaves all stop them, so a wall with **iron bars or fence windows** makes a firing slot that your bullets pass through but theirs don't. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
+The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers**, **Frost Raiders**, **Shock Troopers** (lightning arcs), **Soul Reapers** (long-range, lifesteal, fade out) and **Demolishers** (grenade-throwing mini-bosses) carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Every burst is **telegraphed**: the shooter stops, a red laser runs from its gun to you and a rising whine plays; 0.4 s before the shot the aim locks with a muzzle flash and a chirp, and the burst goes where you were at the lock (then follows you only slowly). Step aside at the flash, keep moving, or break line of sight while it aims, and it misses; stand still and it doesn't. Shock Troopers charge their arc for a second and mark where it will strike with a ring of sparks, and enemy grenades mark their blast area on the ground. `enemies.aimTimeScale` makes the aim longer or shorter. They only fire when they have a clear shot: solid walls, glass, iron bars, fences and leaves all stop them, so a wall with **iron bars or fence windows** makes a firing slot that your bullets pass through but theirs don't. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
 
-**Horde nights:** every 7th night, at dusk, five waves come for every player in the Overworld, each bigger than the last, ending with a **Warlord** boss (320 health, a minigun or a Legendary, and reinforcements). From day 30 the final boss is the **Overlord**: 650 health, grenade barrages, elite reinforcements and a shield when wounded. Clearing waves pays everyone in the fight, and surviving the whole horde rolls the reward table (blueprints up to Legendary, ammo, grenades, cash). Want one now? Blow a **War Horn** ($600 at the Shopkeeper).
+**Horde nights:** every 7th night by default (`hordeFirstNight` can make the first one later), at dusk, five waves come for every player in the Overworld, each bigger than the last, ending with a **Warlord** boss (320 health, a minigun or a Legendary, and reinforcements). From day 30 the final boss is the **Overlord**: 650 health, grenade barrages, elite reinforcements and a shield when wounded. Clearing waves pays everyone in the fight, and surviving the whole horde rolls the reward table (blueprints up to Legendary, ammo, grenades, cash). Want one now? Blow a **War Horn** ($600 at the Shopkeeper).
 
 Enemy bullets do 40% of player damage by default (`gunDamage`); natural spawns, horde frequency, wave count and size are all in the config. Full table in [GUIDE.md](GUIDE.md#armed-undead-and-horde-nights).
 
@@ -322,6 +322,31 @@ With **Tinkers' Construct** installed, forge gun parts from Tinkers metals and f
 | Amethyst Bronze | **Crystalline** | +8% damage per level against armoured targets. |
 | Netherite | **Infernal** | Targets burn for 2 seconds per level, and you get Fire Resistance. |
 
+## Gun parts from other mods' metals
+
+Copper, and the metals of Create, Mekanism, Immersive Engineering, Ender IO and Ad Astra, make gun parts too, with traits of their own. Build them in the **Arms Fabricator** (Standard Barrel + 2 ingots, Standard Receiver + 3, Standard Trigger Group + 1), or cast them in the Tinkers smeltery where Tinkers has the molten metal. A metal's recipes only show up when some installed mod makes that metal. Common metals are Standard grade, the rarer ones Military, Refined Obsidian Elite.
+
+| Metal | Trait | Effect |
+|---|---|---|
+| Copper | **Conductive** | Each hit jumps to the nearest other enemy within 5 blocks for 15% of its damage per level. |
+| Tin | **Shrapnel** | Hits spray shrapnel: 1 damage per level to other enemies within 2 blocks of the target. |
+| Lead | **Heavy Rounds** | +4% damage per level, and hits slow the target. |
+| Zinc | **Galvanized** | While you hold this gun, bullets and arrows hurt you 6% less per level. |
+| Nickel | **Magnetic** | Drops and experience from your kills come straight to you. |
+| Aluminum | **Featherweight** | While you hold this gun you jump higher (Jump Boost, stronger at higher levels). |
+| Bronze | **Bulwark** | Kills give you Resistance for 2 seconds per level. |
+| Constantan | **Thermocouple** | +8% damage per level against burning or freezing targets. |
+| Silver | **Blessed** | +10% damage per level against the undead. |
+| Osmium | **Suppressing** | Hits pin down the armed undead: they lose their aim and cannot aim again for 0.5 s per level. |
+| Uranium | **Radioactive** | Hits build radiation on the target; the 5th hit within 3 seconds bursts for 4 damage per level. |
+| Brass | **Clockwork** | Every 4th hit on the same target deals +25% damage per level. |
+| Electrum | **Overcharge** | Every 8th hit calls down lightning for 4 extra damage (II: every 7th for 6, III: 6th for 8, IV: 5th for 10). |
+| Refined Glowstone | **Radiant** | Hits make the target glow through walls for 5 s per level, and give you Night Vision. |
+| Dark Steel | **Nightstalker** | +8% damage per level at night. |
+| Energetic Alloy | **Adrenaline** | Kills give you Speed II and Haste II for 3 seconds per level. |
+| Desh | **Low Gravity** | Hits lift the target off the ground (Levitation, 0.5 s per level). |
+| Refined Obsidian | **Obsidian Will** | +5% damage per level, and while you hold this gun you take 4% less damage per level. |
+
 ## Chlorophyte
 
 A living green metal from deep under the jungle, with gun parts of its own.
@@ -405,7 +430,7 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 `orders.rerollCost`, `business.companyCost`, `business.membersCanWithdraw`, `business.marketFee`, `business.marketMaxListings`,
 `turrets.range`, `turrets.energyPerShot`, `turrets.damage`, `turrets.bountyRate`, `hardcore.forceHardcore`,
 `enemies.armedUndeadFromDay`, `enemies.armedUndeadRampDays`, `enemies.enemyDayScale`, `enemies.hordeStartWaves`,
-`enemies.noSleepOnHordeNights`, `enemies.hordeFirstNight`, `hardcore.noReadyMadeTools`.
+`enemies.noSleepOnHordeNights`, `enemies.hordeFirstNight`, `enemies.aimTimeScale`, `hardcore.noReadyMadeTools`.
 
 The difficulty curve is adjustable: `armedUndeadFromDay` keeps the first nights free of armed undead,
 `armedUndeadRampDays` brings them in gradually, `enemyDayScale` pushes the tougher kinds later, and `hordeStartWaves`

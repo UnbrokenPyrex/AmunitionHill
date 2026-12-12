@@ -121,6 +121,14 @@ public class GrenadeEntity extends ThrowableItemProjectile {
             return;
         }
         age++;
+        // an enemy's grenade marks its blast area on the ground while the fuse burns: get out of the ring
+        if (getOwner() instanceof com.tacztycoon.entity.enemy.TycoonEnemy && age % 4 == 0 && age > 6) {
+            com.tacztycoon.entity.enemy.Telegraph.ring((ServerLevel) level(), position(), switch (kind()) {
+                case FRAG -> 4.5D;
+                case INCENDIARY -> 4.0D;
+                default -> 5.0D;
+            }, new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1.0F, 0.35F, 0.1F), 0.9F));
+        }
         if (age >= kind().fuse) {
             detonate(kind());
         }

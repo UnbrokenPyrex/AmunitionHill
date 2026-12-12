@@ -47,6 +47,7 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.IntValue hordeWaves;
         public final ForgeConfigSpec.IntValue hordeStartWaves;
         public final ForgeConfigSpec.IntValue hordeFirstNight;
+        public final ForgeConfigSpec.DoubleValue aimTimeScale;
         public final ForgeConfigSpec.IntValue armedUndeadFromDay;
         public final ForgeConfigSpec.IntValue armedUndeadRampDays;
         public final ForgeConfigSpec.DoubleValue enemyDayScale;
@@ -175,7 +176,7 @@ public final class TycoonConfig {
                             "of their usual numbers to all of them. 0 = all of them at once.")
                     .defineInRange("armedUndeadRampDays", 0, 0, 1000);
             enemyDayScale = b.comment("Multiplier for the day each kind first appears naturally (soldiers day 3, juggernauts day 8,",
-                            "shock troopers 10, soul reapers 12, void stalkers 14, demolishers 15). 2.0 = twice as late.")
+                            "shock troopers 10, soul reapers 12, demolishers 15). 2.0 = twice as late.")
                     .defineInRange("enemyDayScale", 1.0D, 0.0D, 100.0D);
             enemyGunDamage = b.comment("Damage multiplier for bullets fired by enemies (TaCZ guns are tuned for players: 1.0 is brutal).")
                     .defineInRange("gunDamage", 0.4D, 0.0D, 10.0D);
@@ -188,6 +189,10 @@ public final class TycoonConfig {
             hordeWaves = b.comment("Waves in a horde night or War Horn horde; the last one brings a Warlord (3 waves or more;",
                             "on horde nights 4 or more).")
                     .defineInRange("hordeWaves", 5, 1, 20);
+            aimTimeScale = b.comment("How long the armed undead aim before each burst (their red laser and rising whine), as a multiple",
+                            "of each kind's own time. The aim locks with a flash and a chirp 0.4 s before the shot, and the burst",
+                            "goes where you were at the lock: move or take cover to dodge it. 1.0 = normal, 2.0 = twice as long.")
+                    .defineInRange("aimTimeScale", 1.0D, 0.25D, 4.0D);
             hordeFirstNight = b.comment("The night of the first horde (night 1 is the first night). After it, one every hordeNightInterval",
                             "nights. 0 = the same as hordeNightInterval.")
                     .defineInRange("hordeFirstNight", 0, 0, 100000);

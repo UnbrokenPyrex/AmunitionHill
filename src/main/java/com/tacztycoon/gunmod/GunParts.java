@@ -32,15 +32,27 @@ public final class GunParts {
     public static final List<String> TRAIT_SLOTS = List.of("barrel", "receiver", "trigger");
     /** Elemental part sets (Arms Fabricator, no other mod needed). */
     public static final List<String> ELEMENTS = List.of("blaze", "cryo", "storm", "soul", "ender");
-    public static final List<String> MATERIALS = List.of("cobalt", "manyullyn", "hepatizon", "queens_slime", "slimesteel",
-            "pig_iron", "rose_gold", "amethyst_bronze", "netherite", "chlorophyte", "blaze", "cryo", "storm", "soul", "ender");
+    /** Tinkers' Construct metals: their parts are only cast in the smeltery or built from Tinkers ingots. */
+    public static final List<String> TINKERS = List.of("cobalt", "manyullyn", "hepatizon", "queens_slime", "slimesteel",
+            "pig_iron", "rose_gold", "amethyst_bronze", "netherite");
+    /** Metals from other mods (and vanilla copper): built in the Arms Fabricator, or cast where Tinkers has the metal. */
+    public static final List<String> COMPAT = List.of("copper", "tin", "lead", "zinc", "nickel", "aluminum", "bronze", "constantan",
+            "silver", "osmium", "uranium", "brass", "electrum", "refined_glowstone", "dark_steel", "energetic_alloy", "desh",
+            "refined_obsidian");
+    public static final List<String> MATERIALS = java.util.stream.Stream.of(TINKERS, COMPAT,
+            List.of("chlorophyte", "blaze", "cryo", "storm", "soul", "ender")).flatMap(List::stream).toList();
     public static final String[] QUALITY = {"scrap", "standard", "military", "elite"};
     /** Highest level a trait can reach (parts + a weapon's built-in element). */
     public static final int MAX_LEVEL = 4;
     private static final Map<String, Integer> MATERIAL_GRADE = Map.ofEntries(Map.entry("cobalt", 3), Map.entry("manyullyn", 4),
             Map.entry("hepatizon", 4), Map.entry("queens_slime", 4), Map.entry("slimesteel", 3), Map.entry("pig_iron", 2),
             Map.entry("rose_gold", 2), Map.entry("amethyst_bronze", 3), Map.entry("netherite", 4), Map.entry("chlorophyte", 4),
-            Map.entry("blaze", 3), Map.entry("cryo", 3), Map.entry("storm", 3), Map.entry("soul", 3), Map.entry("ender", 3));
+            Map.entry("blaze", 3), Map.entry("cryo", 3), Map.entry("storm", 3), Map.entry("soul", 3), Map.entry("ender", 3),
+            // other mods' metals: common metals are Standard grade, the rarer ones Military, Refined Obsidian Elite
+            Map.entry("copper", 2), Map.entry("tin", 2), Map.entry("lead", 2), Map.entry("zinc", 2), Map.entry("nickel", 2),
+            Map.entry("aluminum", 2), Map.entry("bronze", 2), Map.entry("constantan", 2), Map.entry("silver", 3), Map.entry("osmium", 3),
+            Map.entry("uranium", 3), Map.entry("brass", 3), Map.entry("electrum", 3), Map.entry("refined_glowstone", 3),
+            Map.entry("dark_steel", 3), Map.entry("energetic_alloy", 3), Map.entry("desh", 3), Map.entry("refined_obsidian", 4));
     /** Elemental Arms: guns with an element built in (gun id -> element, level), on top of whatever parts they have. */
     private static final Map<String, Map.Entry<String, Integer>> INTRINSIC = Map.ofEntries(
             Map.entry("tacztycoon:ember", Map.entry("blaze", 1)),
@@ -174,7 +186,9 @@ public final class GunParts {
             case "storm" -> 0xFFE45A;
             case "soul" -> 0x4FE3E0;
             case "ender" -> 0xC77DFF;
-            case "chlorophyte" -> 0x7CE08A;
+            case "chlorophyte", "uranium" -> 0x7CE08A;
+            case "copper", "electrum" -> 0xFFB070;
+            case "osmium", "silver" -> 0xBCE0EA;
             default -> 0xF0C850;
         };
     }

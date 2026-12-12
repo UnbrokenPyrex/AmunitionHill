@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/osmium"
+      }
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "tacztycoon:barrel_cast"
+  },
+  "cooling_time": 100,
+  "fluid": {
+    "amount": 180,
+    "tag": "tconstruct:molten_osmium"
+  },
+  "result": "tacztycoon:osmium_gun_barrel"
+}

@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/refined_glowstone"
+      }
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:refined_glowstone_gun_barrel"
+  },
+  "result": {
+    "amount": 180,
+    "tag": "tconstruct:molten_refined_glowstone"
+  },
+  "temperature": 1125,
+  "time": 100
+}

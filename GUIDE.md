@@ -365,7 +365,6 @@ The dead have found the gun racks. These zombies carry real TaCZ guns (including
 | **Warlord** | Minigun or a Legendary; 320 health, boss bar, calls reinforcements | Last wave of a horde | $500 |
 | **Shock Trooper** | Storm guns; hits stun, and every few seconds it arcs lightning into everyone near its target | Overworld at night from day 10; horde waves 3+ | $45 |
 | **Soul Reaper** | Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt | The Nether, and the Overworld from day 12; horde waves 4+ | $50 |
-| **Void Stalker** | SMGs and the Voidpiercer; blinks around you like an enderman, its hits blind and mark you | The End, and the Overworld from day 14; horde waves 4+ | $50 |
 | **Demolisher** | Mini-boss: 140 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds | Overworld at night from day 15; horde waves 5+ | $120 |
 | **Overlord** | Boss: 650 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded | Last wave of late horde nights (day 30+) and of 7+ wave hordes | $1500 |
 
@@ -415,6 +414,24 @@ With Tinkers' Construct installed, cast gun parts from Tinkers metals. Build the
 | Rose Gold | **Midas** | Hostile kills pay $1 per level. |
 | Amethyst Bronze | **Crystalline** | +8% damage per level against armoured targets. |
 | Netherite | **Infernal** | Targets burn for 2 seconds per level, and you get Fire Resistance. |
+| Copper | **Conductive** | Each hit jumps to the nearest other enemy within 5 blocks for 15% of its damage per level. |
+| Tin | **Shrapnel** | Hits spray shrapnel: 1 damage per level to other enemies within 2 blocks of the target. |
+| Lead | **Heavy Rounds** | +4% damage per level, and hits slow the target. |
+| Zinc | **Galvanized** | While you hold this gun, bullets and arrows hurt you 6% less per level. |
+| Nickel | **Magnetic** | Drops and experience from your kills come straight to you. |
+| Aluminum | **Featherweight** | While you hold this gun you jump higher (Jump Boost, stronger at higher levels). |
+| Bronze | **Bulwark** | Kills give you Resistance for 2 seconds per level. |
+| Constantan | **Thermocouple** | +8% damage per level against burning or freezing targets. |
+| Silver | **Blessed** | +10% damage per level against the undead. |
+| Osmium | **Suppressing** | Hits pin down the armed undead: they lose their aim and cannot aim again for 0.5 s per level. |
+| Uranium | **Radioactive** | Hits build radiation on the target; the 5th hit within 3 seconds bursts for 4 damage per level. |
+| Brass | **Clockwork** | Every 4th hit on the same target deals +25% damage per level. |
+| Electrum | **Overcharge** | Every 8th hit calls down lightning for 4 extra damage (II: every 7th for 6, III: 6th for 8, IV: 5th for 10). |
+| Refined Glowstone | **Radiant** | Hits make the target glow through walls for 5 s per level, and give you Night Vision. |
+| Dark Steel | **Nightstalker** | +8% damage per level at night. |
+| Energetic Alloy | **Adrenaline** | Kills give you Speed II and Haste II for 3 seconds per level. |
+| Desh | **Low Gravity** | Hits lift the target off the ground (Levitation, 0.5 s per level). |
+| Refined Obsidian | **Obsidian Will** | +5% damage per level, and while you hold this gun you take 4% less damage per level. |
 | Chlorophyte | **Jungle's Wrath** | Hits burst into poison spores (up to 2.5 blocks wide) and jungle vines slow the target. +10% damage per level inside jungle biomes, and holding the gun in open daylight heals you 1 HP every 4 seconds per level (Photosynthesis). |
 | Blaze | **Blazing** | Sets targets on fire (2 s + 2 s per level). Burning targets take +6% damage per level. At level III every hit bursts into a ring of fire that ignites mobs nearby. |
 | Cryo | **Deep Freeze** | Freezes targets (like powder snow: slower, then frozen solid) and slows them. Frozen-solid targets shatter for +15% damage per level. |

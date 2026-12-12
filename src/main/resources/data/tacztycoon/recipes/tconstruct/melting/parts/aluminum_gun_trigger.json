@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/aluminum"
+      }
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:aluminum_gun_trigger"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "tconstruct:molten_aluminum"
+  },
+  "temperature": 425,
+  "time": 70
+}

@@ -1,0 +1,31 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/desh"
+      }
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_receiver"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/desh"
+      },
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:desh_gun_receiver"
+  },
+  "time": 200,
+  "energy_per_tick": 60
+}

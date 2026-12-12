@@ -156,7 +156,7 @@ execute as TycoonCI at @s run summon guardvillagers:guard ~-8 ~4 ~4 {NoAI:1b,Per
 execute as TycoonCI at @s run summon guardvillagers:guard ~8 ~4 ~-4 {NoAI:1b,PersistenceRequired:1b,Rotation:[243f,0f]}
 execute as TycoonCI at @s run summon tacztycoon:shock_trooper ~6 ~0 ~12 {NoAI:1b,PersistenceRequired:1b,Rotation:[153f,0f]}
 execute as TycoonCI at @s run summon tacztycoon:demolisher ~-14 ~0 ~9 {NoAI:1b,PersistenceRequired:1b,Rotation:[237f,0f]}
-execute as TycoonCI at @s run summon tacztycoon:void_stalker ~12 ~0 ~-13 {NoAI:1b,PersistenceRequired:1b,Rotation:[42f,0f]}
+execute as TycoonCI at @s run summon tacztycoon:soul_reaper ~12 ~0 ~-13 {NoAI:1b,PersistenceRequired:1b,Rotation:[42f,0f]}
 execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~16 ~0 ~-17 {NoAI:1b,PersistenceRequired:1b,Rotation:[43f,0f]}
 execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~-16 ~0 ~10 {NoAI:1b,PersistenceRequired:1b,Rotation:[237f,0f]}
 execute as TycoonCI at @s run summon tacztycoon:gunner_zombie ~14 ~0 ~20 {NoAI:1b,PersistenceRequired:1b,Rotation:[145f,0f]}
