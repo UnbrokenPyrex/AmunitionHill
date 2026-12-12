@@ -29,7 +29,8 @@ public final class ModCreativeTabs {
                     if (path.startsWith("incomplete_") || path.equals("blueprint")) {
                         return;
                     }
-                    boolean tinkersOnly = path.endsWith("_cast") || (entry.get() instanceof TinkeredPartItem part && !"chlorophyte".equals(part.material()));
+                    boolean tinkersOnly = path.endsWith("_cast") || (entry.get() instanceof TinkeredPartItem part
+                            && com.tacztycoon.gunmod.GunParts.TINKERS.contains(part.material()));
                     if (tinkersOnly && !ModList.get().isLoaded("tconstruct")) {
                         return; // Tinkers' Construct casts and parts
                     }

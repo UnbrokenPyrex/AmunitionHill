@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/brass"
+      }
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "tacztycoon:receiver_cast"
+  },
+  "cooling_time": 130,
+  "fluid": {
+    "amount": 270,
+    "tag": "tconstruct:molten_brass"
+  },
+  "result": "tacztycoon:brass_gun_receiver"
+}

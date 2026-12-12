@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/refined_obsidian"
+      }
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:refined_obsidian_gun_barrel"
+  },
+  "result": {
+    "amount": 180,
+    "tag": "tconstruct:molten_refined_obsidian"
+  },
+  "temperature": 1775,
+  "time": 100
+}

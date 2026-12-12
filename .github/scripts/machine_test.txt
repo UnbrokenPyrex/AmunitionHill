@@ -42,6 +42,8 @@ loot insert 19 120 0 loot tacztycoon:chests/gun_shop
 setblock 19 121 0 minecraft:chest
 loot insert 19 121 0 loot tacztycoon:chests/arms_vault
 setblock 21 120 0 minecraft:chest
+setblock 23 121 0 tacztycoon:arms_fabricator
+data merge block 23 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"minecraft:copper_ingot",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
 loot insert 21 120 0 loot tacztycoon:chests/nether_forge
 forceload add 992 992 1180 1040
 place structure tacztycoon:gun_shop 1000 100 1000

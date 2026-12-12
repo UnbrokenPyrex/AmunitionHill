@@ -38,10 +38,6 @@ public enum EnemyKind {
     SOUL_REAPER("soul_reaper", 50, 6, 0.28, 5, 0.2, 1.0F, 1.6F, 1, 2, 25, 50, 10.0, 34.0, 50, 12, false,
             List.of("tacztycoon:soulreaver", "tacz:svd", "tacz:m700", "tacz:deagle"),
             0x0E1A1A, 0x4AE0D0),
-    /** Blinks around like an enderman (when hurt, or when it loses sight of you) and shoots from where you don't expect. */
-    VOID_STALKER("void_stalker", 40, 6, 0.30, 6, 0.2, 1.0F, 2.5F, 2, 4, 20, 40, 4.0, 18.0, 50, 14, false,
-            List.of("tacztycoon:nightfall", "tacz:p90", "tacz:hk_mp7a1", "tacztycoon:voidpiercer", "tacz:vector45"),
-            0x140A1E, 0xB060FF),
     /** Mini-boss grenadier: auto shotguns at close range and a grenade every few seconds. */
     DEMOLISHER("demolisher", 140, 14, 0.22, 9, 0.9, 1.25F, 3.5F, 2, 5, 30, 60, 4.0, 14.0, 120, 15, false,
             List.of("tacz:aa12", "tacz:m1014", "tacz:spas_12", "tacztycoon:dragonbreath", "tacztycoon:hellhound"),
@@ -99,6 +95,17 @@ public enum EnemyKind {
         this.guns = guns;
         this.eggBase = eggBase;
         this.eggSpots = eggSpots;
+    }
+
+    /** Ticks this kind aims before each burst (times enemies.aimTimeScale); the aim locks for the last part of it. */
+    public int windup() {
+        return switch (this) {
+            case SOUL_REAPER -> 34;
+            case FROST_RAIDER -> 28;
+            case JUGGERNAUT, OVERLORD -> 24;
+            case WARLORD, DEMOLISHER -> 20;
+            default -> 18;
+        };
     }
 
     public boolean isBoss() {

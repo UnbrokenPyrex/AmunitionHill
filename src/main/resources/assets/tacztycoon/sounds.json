@@ -126,5 +126,21 @@
         "name": "tacztycoon:drafting"
       }
     ]
+  },
+  "enemy_aim": {
+    "subtitle": "subtitles.tacztycoon.enemy_aim",
+    "sounds": [
+      {
+        "name": "tacztycoon:enemy_aim"
+      }
+    ]
+  },
+  "enemy_lock": {
+    "subtitle": "subtitles.tacztycoon.enemy_lock",
+    "sounds": [
+      {
+        "name": "tacztycoon:enemy_lock"
+      }
+    ]
   }
 }

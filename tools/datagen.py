@@ -1619,6 +1619,74 @@ for mat, (mname, trait, tdesc, tpal, temp, icost) in TINKER_METALS.items():
                 extra_conditions=[{'type': 'forge:mod_loaded', 'modid': TIC}, tag_present(f'forge:ingots/{mat}')])
 
 # =====================================================================
+# 10e2. GUN PARTS FROM OTHER MODS' METALS: Create, Mekanism, Immersive Engineering, Ender IO, Ad Astra (and vanilla copper).
+# Each recipe only loads when the metal exists (its forge:ingots tag has items); Tinkers casting only where Tinkers has
+# the molten metal. The traits are in GunEnchantEvents; grades in GunParts.
+# =====================================================================
+COMPAT_METALS = OrderedDict([
+    # id: (name, trait, description, palette, smeltery temperature or None (no Tinkers fluid), rarity)
+    ('copper', ('Copper', 'Conductive', 'Each hit jumps to the nearest other enemy within 5 blocks for 15% of its damage per level.',
+                TPAL('#2a1206', '#7a3a16', '#b8642c', '#e08a48', '#ffc08a'), 500, 'UNCOMMON')),
+    ('tin', ('Tin', 'Shrapnel', 'Hits spray shrapnel: 1 damage per level to other enemies within 2 blocks of the target.',
+             TPAL('#141a26', '#3e4c66', '#6e82a4', '#a0b4d0', '#dce8fa'), 225, 'UNCOMMON')),
+    ('lead', ('Lead', 'Heavy Rounds', '+4% damage per level, and hits slow the target.',
+              TPAL('#0e0e18', '#2e2e44', '#4a4a68', '#6a6a8e', '#9a9ac0'), 330, 'UNCOMMON')),
+    ('zinc', ('Zinc', 'Galvanized', 'While you hold this gun, bullets and arrows hurt you 6% less per level.',
+              TPAL('#14181a', '#3c4a4c', '#6a7e80', '#98aeb0', '#d0e4e4'), 420, 'UNCOMMON')),
+    ('nickel', ('Nickel', 'Magnetic', 'Drops and experience from your kills come straight to you.',
+                TPAL('#1e1c10', '#5a5638', '#8e8a62', '#bab690', '#eeeac8'), 950, 'UNCOMMON')),
+    ('aluminum', ('Aluminum', 'Featherweight', 'While you hold this gun you jump higher (Jump Boost, stronger at higher levels).',
+                  TPAL('#1c1e22', '#5a5e66', '#9298a2', '#c4cad2', '#f2f6fa'), 425, 'UNCOMMON')),
+    ('bronze', ('Bronze', 'Bulwark', 'Kills give you Resistance for 2 seconds per level.',
+                TPAL('#1e1206', '#5e3c14', '#9a6426', '#c89040', '#f4c878'), 700, 'UNCOMMON')),
+    ('constantan', ('Constantan', 'Thermocouple', '+8% damage per level against burning or freezing targets.',
+                    TPAL('#200a0a', '#6a2a2a', '#a8504a', '#d88078', '#ffc0b8'), 920, 'UNCOMMON')),
+    ('silver', ('Silver', 'Blessed', '+10% damage per level against the undead.',
+                TPAL('#1a1c20', '#5c6270', '#9ea6b8', '#d2d8e6', '#ffffff'), 790, 'RARE')),
+    ('osmium', ('Osmium', 'Suppressing', 'Hits pin down the armed undead: they lose their aim and cannot aim again for 0.5 s per level.',
+                TPAL('#0c1618', '#2e4a52', '#557a86', '#80a8b4', '#bce0ea'), 1275, 'RARE')),
+    ('uranium', ('Uranium', 'Radioactive', 'Hits build radiation on the target; the 5th hit within 3 seconds bursts for 4 damage per level.',
+                 TPAL('#0a1606', '#244a14', '#3e7a22', '#62b034', '#b4f070'), 830, 'RARE')),
+    ('brass', ('Brass', 'Clockwork', 'Every 4th hit on the same target deals +25% damage per level.',
+               TPAL('#201806', '#6a5014', '#b08a28', '#dcb848', '#fff090'), 605, 'RARE')),
+    ('electrum', ('Electrum', 'Overcharge', 'Every 8th hit calls down lightning for 4 extra damage (II: every 7th for 6, III: 6th for 8, IV: 5th for 10).',
+                  TPAL('#1a1c06', '#5c6410', '#a0ac28', '#d0dc58', '#f6ffb0'), 760, 'RARE')),
+    ('refined_glowstone', ('Refined Glowstone', 'Radiant', 'Hits make the target glow through walls for 5 s per level, and give you Night Vision.',
+                           TPAL('#2a1600', '#8a5400', '#e09a00', '#ffd020', '#ffffa0'), 1125, 'RARE')),
+    ('dark_steel', ('Dark Steel', 'Nightstalker', '+8% damage per level at night.',
+                    TPAL('#08080a', '#1e1e24', '#34343c', '#4e4e58', '#7a7a88'), None, 'RARE')),
+    ('energetic_alloy', ('Energetic Alloy', 'Adrenaline', 'Kills give you Speed II and Haste II for 3 seconds per level.',
+                         TPAL('#240600', '#7a1e00', '#d04a08', '#ff8020', '#ffd060'), None, 'RARE')),
+    ('desh', ('Desh', 'Low Gravity', 'Hits lift the target off the ground (Levitation, 0.5 s per level).',
+              TPAL('#1a0604', '#5a1a10', '#94321e', '#c45434', '#f09070'), None, 'RARE')),
+    ('refined_obsidian', ('Refined Obsidian', 'Obsidian Will', '+5% damage per level, and while you hold this gun you take 4% less damage per level.',
+                          TPAL('#0c0614', '#2e1a44', '#4e3070', '#7a50a0', '#b890e0'), 1775, 'EPIC')),
+])
+for mat, (mname, trait, tdesc, tpal, temp, rarity) in COMPAT_METALS.items():
+    LANG[f'material.{MODID}.{mat}'] = mname
+    LANG[f'trait.{MODID}.{mat}'] = trait
+    LANG[f'trait.{MODID}.{mat}.desc'] = tdesc
+    GUIDE_TRAITS.append((mname, trait, tdesc))
+    ingot = f'forge:ingots/{mat}'
+    for slot, (slabel, cast, mb, std, sprite) in PART_SLOTS.items():
+        pid = f'{mat}_gun_{slot}'
+        item(pid, f'{mname} Gun {slabel}', rarity=rarity, stack=16,
+             tex=(lambda f=sprite, p=tpal: f().render(p)),
+             java=f'new TinkeredPartItem(PROPS, "{mat}", "{slot}")')
+        if temp is not None:
+            add_recipe(f'tconstruct/casting/parts/{pid}', OrderedDict([
+                ('type', f'{TIC}:casting_table'), ('cast', I(m(cast))), ('cooling_time', 40 + mb // 3),
+                ('fluid', OrderedDict([('amount', mb), ('tag', f'{TIC}:molten_{mat}')])), ('result', m(pid))]),
+                extra_conditions=[tag_present(ingot)])
+            add_recipe(f'tconstruct/melting/parts/{pid}', OrderedDict([
+                ('type', f'{TIC}:melting'), ('ingredient', I(m(pid))),
+                ('result', OrderedDict([('amount', mb), ('tag', f'{TIC}:molten_{mat}')])),
+                ('temperature', temp), ('time', 40 + mb // 3)]),
+                extra_conditions=[tag_present(ingot)])
+        machine(f'tinkered_parts/{pid}', FAB, [(I(m(std)), 1), (T(ingot), mb // 90)], result(m(pid)), 200, 60,
+                extra_conditions=[tag_present(ingot)])
+
+# =====================================================================
 # 10f. TACTICAL ARMOUR
 # =====================================================================
 ARMOR_SETS = OrderedDict([
@@ -2115,8 +2183,6 @@ ENEMIES = OrderedDict([
                        'Overworld at night from day 10; horde waves 3+', 45)),
     ('soul_reaper', ('Soul Reaper', 'Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt',
                      'The Nether, and the Overworld from day 12; horde waves 4+', 50)),
-    ('void_stalker', ('Void Stalker', 'SMGs and the Voidpiercer; blinks around you like an enderman, its hits blind and mark you',
-                      'The End, and the Overworld from day 14; horde waves 4+', 50)),
     ('demolisher', ('Demolisher', 'Mini-boss: 140 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds',
                     'Overworld at night from day 15; horde waves 5+', 120)),
     ('overlord', ('Overlord', 'Boss: 650 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded',
@@ -2200,10 +2266,6 @@ lt_entity('soul_reaper', FLESH,
           lt_pool(1, [lt_item('minecraft:soul_sand', 1, (0, 2), fns=[looting()]), lt_item('minecraft:bone', 1, (1, 3))]),
           lt_pool_if(elem_parts('soul'), chance(0.08)),
           lt_pool_if([lt_bp(ELEM_GUNS['soul'], 1)], chance(0.03)))
-lt_entity('void_stalker', FLESH,
-          lt_pool(1, [lt_item('minecraft:ender_pearl', 1, (0, 1), fns=[looting()])]),
-          lt_pool_if(elem_parts('ender'), chance(0.08)),
-          lt_pool_if([lt_bp(ELEM_GUNS['ender'], 1)], chance(0.03)))
 lt_entity('demolisher', FLESH,
           lt_pool((1, 3), [lt_item(m('frag_grenade'), 3), lt_item(m('shock_grenade'), 2), lt_item(m('cryo_grenade'), 2),
                            lt_item(m('incendiary_grenade'), 2)]),
@@ -2558,7 +2620,8 @@ SOUND_SUBTITLES = OrderedDict([
     ('wrench', 'Wrench ratchets'), ('turret_target', 'Turret locks on'), ('turret_reload', 'Turret reloads'),
     ('sale', 'Cash register rings'), ('rank_up', 'Rank up'), ('order_complete', 'Order complete'), ('prestige', 'Prestige'),
     ('horde_siren', 'Horde siren wails'), ('boss_roar', 'Boss roars'), ('shock_zap', 'Electricity arcs'),
-    ('void_blink', 'Void Stalker blinks'), ('soul_wail', 'Soul Reaper wails'), ('drafting', 'Pencil scratches'),
+    ('void_blink', 'Something blinks'), ('soul_wail', 'Soul Reaper wails'), ('drafting', 'Pencil scratches'),
+    ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'),
 ])
 for _snd, _sub in SOUND_SUBTITLES.items():
     LANG[f'subtitles.tacztycoon.{_snd}'] = _sub
@@ -3038,8 +3101,9 @@ def write_manual():
             *[x for eid, (en, carries, where, bounty) in ENEMIES.items()
               for x in (head(en), items(m(f'{eid}_spawn_egg')), text(f'{carries}. {where}. Bounty ${bounty}.'))])
     chapter('hordes', 'Horde Nights', m('war_horn'),
-            text('Every 7th night, at dusk, waves of armed undead come for every player in the Overworld, each bigger than the '
-                 'last. Shock Troopers join from wave 3, Soul Reapers and Void Stalkers from wave 4, Demolishers from wave 5.'),
+            text('On horde nights (every 7th night by default; the first can come later), at dusk, waves of armed undead come '
+                 'for every player in the Overworld, each bigger than the last. Shock Troopers join from wave 3, Soul Reapers '
+                 'from wave 4, Demolishers from wave 5.'),
             text('The last wave brings a boss: the **Warlord**, or from day 30 (and in hordes of 7+ waves) the **Overlord**, '
                  'with grenade barrages, elite reinforcements and a shield when wounded. A boss bar counts what is left.'),
             text('Each wave you clear pays $100 x the wave number. Survive the whole horde for a roll on the reward table: '
@@ -3281,15 +3345,13 @@ def main():
     write_json(os.path.join(DATA, 'forge/biome_modifier/armed_undead.json'), {
         'type': 'forge:add_spawns', 'biomes': overworld,
         'spawners': [spawner('gunner_zombie', 28, 1, 3), spawner('soldier_zombie', 12, 1, 3), spawner('juggernaut', 2, 1, 1),
-                     spawner('shock_trooper', 5, 1, 2), spawner('soul_reaper', 3, 1, 1), spawner('void_stalker', 3, 1, 2),
+                     spawner('shock_trooper', 5, 1, 2), spawner('soul_reaper', 3, 1, 1),
                      spawner('demolisher', 2, 1, 1)]})
     write_json(os.path.join(DATA, 'forge/biome_modifier/frost_raiders.json'), {
         'type': 'forge:add_spawns', 'biomes': '#forge:is_snowy', 'spawners': [spawner('frost_raider', 18, 1, 3)]})
     write_json(os.path.join(DATA, 'forge/biome_modifier/blaze_troopers.json'), {
         'type': 'forge:add_spawns', 'biomes': '#minecraft:is_nether', 'spawners': [spawner('blaze_trooper', 6, 1, 2),
                                                                                  spawner('soul_reaper', 4, 1, 2)]})
-    write_json(os.path.join(DATA, 'forge/biome_modifier/void_stalkers.json'), {
-        'type': 'forge:add_spawns', 'biomes': '#minecraft:is_end', 'spawners': [spawner('void_stalker', 8, 1, 3)]})
     write_json(os.path.join(RES, 'data/forge/tags/entity_types/bosses.json'), {'replace': False,
                                                                                 'values': [f'{MODID}:warlord', f'{MODID}:overlord']})
     for eid in ENEMIES:
@@ -3316,7 +3378,7 @@ def main():
     tag('minecraft/tags/blocks/needs_diamond_tool', ore_ids)
     tag('minecraft/tags/blocks/needs_iron_tool', [f'{MODID}:chlorophyte_block', f'{MODID}:gunmetal_casing', f'{MODID}:arms_machinery',
                                                   f'{MODID}:power_coil'])
-    metals = list(TINKER_METALS) + ['chlorophyte'] + list(ELEMENTS)
+    metals = list(TINKER_METALS) + list(COMPAT_METALS) + ['chlorophyte'] + list(ELEMENTS)
     for slot_, suffix in [('receiver', 'receiver'), ('barrel', 'barrel'), ('trigger', 'trigger_group'), ('stock', 'stock')]:
         values = [m(f'{t}_{suffix}') for t in TIERS]
         if slot_ != 'stock':

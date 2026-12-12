@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/tin"
+      }
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:tin_gun_trigger"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "tconstruct:molten_tin"
+  },
+  "temperature": 225,
+  "time": 70
+}

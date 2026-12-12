@@ -361,7 +361,7 @@ public final class WaveManager {
                 case JUGGERNAUT -> wave >= 3 ? 3 * wave : 0;
                 case BLAZE_TROOPER, FROST_RAIDER -> wave >= 4 ? 6 : 0;
                 case SHOCK_TROOPER -> wave >= 3 ? 4 + wave : 0;
-                case SOUL_REAPER, VOID_STALKER -> wave >= 4 ? 3 + wave : 0;
+                case SOUL_REAPER -> wave >= 4 ? 3 + wave : 0;
                 case DEMOLISHER -> wave >= 5 ? 2 + wave / 2 : 0;
                 case WARLORD, OVERLORD -> 0;
             };

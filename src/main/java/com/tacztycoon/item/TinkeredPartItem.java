@@ -10,7 +10,10 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 import java.util.List;
 
-/** A gun part cast from a Tinkers' Construct metal. Put it on a TaCZ gun in an anvil to give the gun the metal's trait. */
+/**
+ * A gun part made of a metal with a trait: a Tinkers' Construct metal, another mod's metal (copper, osmium, brass ...),
+ * Chlorophyte or an element. Fit it to a TaCZ gun to give the gun the metal's trait.
+ */
 public class TinkeredPartItem extends Item {
     private final String material;
     private final String slot;

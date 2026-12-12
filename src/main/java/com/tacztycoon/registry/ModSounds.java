@@ -26,6 +26,8 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> VOID_BLINK = reg("void_blink");
     public static final RegistryObject<SoundEvent> SOUL_WAIL = reg("soul_wail");
     public static final RegistryObject<SoundEvent> DRAFTING = reg("drafting");
+    public static final RegistryObject<SoundEvent> ENEMY_AIM = reg("enemy_aim");
+    public static final RegistryObject<SoundEvent> ENEMY_LOCK = reg("enemy_lock");
 
     private ModSounds() {
     }

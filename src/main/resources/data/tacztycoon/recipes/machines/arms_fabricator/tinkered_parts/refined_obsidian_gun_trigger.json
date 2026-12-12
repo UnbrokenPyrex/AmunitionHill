@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/refined_obsidian"
+      }
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:standard_trigger_group"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/refined_obsidian"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:refined_obsidian_gun_trigger"
+  },
+  "time": 200,
+  "energy_per_tick": 60
+}

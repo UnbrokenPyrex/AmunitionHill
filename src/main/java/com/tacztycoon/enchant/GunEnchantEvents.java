@@ -60,6 +60,12 @@ public final class GunEnchantEvents {
     private static final Map<Entity, Long> FIRE_BURST = new WeakHashMap<>();
     /** Manyullyn "Insatiable": shooter -> {target id, stacks, last hit tick}. */
     private static final Map<Entity, long[]> INSATIABLE = new WeakHashMap<>();
+    /** Brass "Clockwork": shooter -> {target id, hits, last hit tick}. */
+    private static final Map<Entity, long[]> CLOCKWORK = new WeakHashMap<>();
+    /** Uranium "Radioactive": target -> {stacks, last hit tick}. */
+    private static final Map<Entity, long[]> RADIATION = new WeakHashMap<>();
+    /** Electrum "Overcharge": shooter -> hits counted so far. */
+    private static final Map<Entity, int[]> OVERCHARGE = new WeakHashMap<>();
 
     private GunEnchantEvents() {
     }
@@ -175,9 +181,84 @@ public final class GunEnchantEvents {
         if (ender > 0 && mark != null && mark > now) {
             mult += 0.10F * ender; // Void Mark
         }
+        // other mods' metals
+        int lead = GunParts.level(parts, "lead");
+        if (lead > 0) {
+            mult += 0.04F * lead; // Heavy Rounds
+        }
+        int silver = GunParts.level(parts, "silver");
+        if (silver > 0 && target.isInvertedHealAndHarm()) {
+            mult += 0.10F * silver; // Blessed
+        }
+        int constantan = GunParts.level(parts, "constantan");
+        if (constantan > 0 && (target.isOnFire() || target.getTicksFrozen() > 0)) {
+            mult += 0.08F * constantan; // Thermocouple
+        }
+        int darkSteel = GunParts.level(parts, "dark_steel");
+        if (darkSteel > 0 && shooter.level().isNight()) {
+            mult += 0.08F * darkSteel; // Nightstalker
+        }
+        int obsidian = GunParts.level(parts, "refined_obsidian");
+        if (obsidian > 0) {
+            mult += 0.05F * obsidian; // Obsidian Will
+        }
+        int brass = GunParts.level(parts, "brass");
+        if (brass > 0) {
+            // Clockwork: every 4th hit on the same target
+            long[] state = CLOCKWORK.get(shooter);
+            long hits = state != null && state[0] == target.getId() && now - state[2] <= 100 ? state[1] : 0;
+            if (firstPartThisTick) {
+                hits++;
+                CLOCKWORK.put(shooter, new long[]{target.getId(), hits, now});
+                if (hits % 4 == 0 && target.level() instanceof ServerLevel sl) {
+                    sl.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.6), target.getZ(), 12, 0.3, 0.4, 0.3, 0.2);
+                    sl.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.4F, 1.8F);
+                }
+            }
+            if (hits > 0 && hits % 4 == 0) {
+                mult += 0.25F * brass;
+            }
+        }
+        float flat = 0.0F;
+        int uranium = GunParts.level(parts, "uranium");
+        if (uranium > 0 && firstPartThisTick) {
+            // Radioactive: the 5th hit within 3 seconds bursts
+            long[] r = RADIATION.get(target);
+            long stacks = r != null && now - r[1] <= 60 ? r[0] + 1 : 1;
+            if (stacks >= 5) {
+                stacks = 0;
+                flat += 4.0F * uranium;
+                if (target.level() instanceof ServerLevel sl) {
+                    sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.45F, 1.0F, 0.2F), 1.2F),
+                            target.getX(), target.getY(0.5), target.getZ(), 30, 0.5, 0.6, 0.5, 0.0);
+                    sl.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.PLAYERS, 0.8F, 1.6F);
+                }
+            } else if (target.level() instanceof ServerLevel sl) {
+                sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.45F, 1.0F, 0.2F), 0.7F),
+                        target.getX(), target.getY(0.6), target.getZ(), (int) stacks * 2, 0.3, 0.4, 0.3, 0.0);
+            }
+            RADIATION.put(target, new long[]{stacks, now});
+        }
+        int electrum = GunParts.level(parts, "electrum");
+        if (electrum > 0 && firstPartThisTick) {
+            // Overcharge: every 8th hit (7th at II, 6th at III, 5th at IV) calls down lightning
+            int[] count = OVERCHARGE.computeIfAbsent(shooter, k -> new int[1]);
+            if (++count[0] >= 9 - electrum) {
+                count[0] = 0;
+                flat += 2.0F + 2.0F * electrum;
+                if (target.level() instanceof ServerLevel sl) {
+                    LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(sl);
+                    if (bolt != null) {
+                        bolt.moveTo(target.position());
+                        bolt.setVisualOnly(true);
+                        sl.addFreshEntity(bolt);
+                    }
+                }
+            }
+        }
         // part quality: scrap x0.9 ... elite x1.2
         mult *= GunParts.damageMultiplier(gun);
-        float amount = event.getAmount() * mult;
+        float amount = event.getAmount() * mult + flat;
         event.setAmount(amount);
 
         int hepatizon = GunParts.level(parts, "hepatizon");
@@ -202,6 +283,54 @@ public final class GunEnchantEvents {
                         continue;
                     }
                     e.addEffect(new MobEffectInstance(MobEffects.POISON, 40 + 20 * chlorophyte, chlorophyte - 1), shooter);
+                }
+            }
+        }
+        if (lead > 0) {
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0), shooter);
+        }
+        int osmium = GunParts.level(parts, "osmium");
+        if (osmium > 0 && target instanceof com.tacztycoon.entity.enemy.TycoonEnemy enemy) {
+            enemy.suppress(10 * osmium); // Suppressing: the armed undead lose their aim
+        }
+        int desh = GunParts.level(parts, "desh");
+        if (desh > 0 && firstPartThisTick) {
+            target.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 10 * desh, 0), shooter);
+        }
+        int glowstone = GunParts.level(parts, "refined_glowstone");
+        if (glowstone > 0) {
+            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100 * glowstone, 0), shooter);
+            shooter.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, false));
+        }
+        if (firstPartThisTick && target.level() instanceof ServerLevel sl) {
+            int copper = GunParts.level(parts, "copper");
+            if (copper > 0) {
+                // Conductive: the hit jumps to the nearest other enemy
+                LivingEntity next = null;
+                double best = 25.0D;
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(5.0D))) {
+                    if (e == target || !e.isAlive() || friendly(shooter, e) || !(e instanceof Enemy)) {
+                        continue;
+                    }
+                    double d = e.distanceToSqr(target);
+                    if (d < best) {
+                        best = d;
+                        next = e;
+                    }
+                }
+                if (next != null) {
+                    next.hurt(shooter.damageSources().indirectMagic(shooter, shooter), amount * 0.15F * copper);
+                    arc(sl, target.position().add(0, target.getBbHeight() * 0.5, 0), next.position().add(0, next.getBbHeight() * 0.5, 0));
+                }
+            }
+            int tin = GunParts.level(parts, "tin");
+            if (tin > 0) {
+                // Shrapnel: splash damage around the target
+                sl.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.5), target.getZ(), 10, 0.6, 0.4, 0.6, 0.3);
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(2.0D))) {
+                    if (e != target && e.isAlive() && !friendly(shooter, e)) {
+                        e.hurt(shooter.damageSources().indirectMagic(shooter, shooter), 1.0F * tin);
+                    }
                 }
             }
         }
@@ -363,7 +492,12 @@ public final class GunEnchantEvents {
         if (!TaczCompat.isGun(gun) || !GunParts.hasParts(gun)) {
             return;
         }
-        int chlorophyte = GunParts.level(GunParts.levels(gun), "chlorophyte");
+        Map<String, Integer> held = GunParts.levels(gun);
+        int aluminum = GunParts.level(held, "aluminum");
+        if (aluminum > 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.JUMP, 100, aluminum - 1, true, false)); // Featherweight
+        }
+        int chlorophyte = GunParts.level(held, "chlorophyte");
         Level level = player.level();
         if (chlorophyte > 0 && level.isDay() && !level.isRainingAt(player.blockPosition())
                 && level.canSeeSky(player.blockPosition().above()) && player.getHealth() < player.getMaxHealth()) {
@@ -401,6 +535,15 @@ public final class GunEnchantEvents {
         if (pigIron > 0 && shooter instanceof Player p) {
             p.getFoodData().eat(2 * pigIron, 0.5F);
         }
+        int bronzeKill = GunParts.level(parts, "bronze");
+        if (bronzeKill > 0) {
+            shooter.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40 * bronzeKill, 0, true, true)); // Bulwark
+        }
+        int energetic = GunParts.level(parts, "energetic_alloy");
+        if (energetic > 0) {
+            shooter.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60 * energetic, 1, true, true)); // Adrenaline
+            shooter.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 60 * energetic, 1, true, true));
+        }
         if (!(shooter instanceof ServerPlayer player)) {
             return;
         }
@@ -436,6 +579,61 @@ public final class GunEnchantEvents {
                         .withStyle(ChatFormatting.GOLD), true);
                 EconomyService.sync(player);
             }
+        }
+    }
+
+    /** Zinc "Galvanized" and Refined Obsidian "Obsidian Will": the gun in your hand protects you. */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onHolderHurt(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof Player holder) || holder.level().isClientSide) {
+            return;
+        }
+        ItemStack held = holder.getMainHandItem();
+        if (!TaczCompat.isGun(held) || !GunParts.hasParts(held)) {
+            return;
+        }
+        Map<String, Integer> parts = GunParts.levels(held);
+        float factor = 1.0F;
+        int zinc = GunParts.level(parts, "zinc");
+        if (zinc > 0 && (isBullet(event.getSource()) || event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE))) {
+            factor -= 0.06F * zinc;
+        }
+        int obsidian = GunParts.level(parts, "refined_obsidian");
+        if (obsidian > 0) {
+            factor -= 0.04F * obsidian;
+        }
+        if (factor < 1.0F) {
+            event.setAmount(event.getAmount() * Math.max(0.5F, factor));
+        }
+    }
+
+    /** Nickel "Magnetic": drops from your kills land at your feet... */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onDrops(net.minecraftforge.event.entity.living.LivingDropsEvent event) {
+        ItemStack gun = firedGun(event.getSource());
+        if (gun == null || !(event.getSource().getEntity() instanceof LivingEntity shooter)
+                || GunParts.level(GunParts.levels(gun), "nickel") <= 0 || shooter.level() != event.getEntity().level()) {
+            return;
+        }
+        for (net.minecraft.world.entity.item.ItemEntity drop : event.getDrops()) {
+            drop.setPos(shooter.getX(), shooter.getY() + 0.25D, shooter.getZ());
+            drop.setDeltaMovement(Vec3.ZERO);
+            drop.setNoPickUpDelay();
+        }
+    }
+
+    /** ...and their experience goes straight to you. */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onXp(net.minecraftforge.event.entity.living.LivingExperienceDropEvent event) {
+        Player player = event.getAttackingPlayer();
+        DamageSource last = event.getEntity().getLastDamageSource();
+        if (player == null || last == null || player.level().isClientSide || event.getDroppedExperience() <= 0) {
+            return;
+        }
+        ItemStack gun = firedGun(last);
+        if (gun != null && last.getEntity() == player && GunParts.level(GunParts.levels(gun), "nickel") > 0) {
+            player.giveExperiencePoints(event.getDroppedExperience());
+            event.setDroppedExperience(0);
         }
     }
 

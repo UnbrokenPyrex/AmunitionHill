@@ -65,6 +65,12 @@ public class TycoonEnemy extends Zombie {
     private int abilityCooldown = 120;
     private int shieldCooldown;
     private int unseen;
+    /** Ticks this enemy is pinned down and cannot aim (Osmium gun parts). */
+    private int suppressed;
+    /** Shock trooper arc: ticks of charging left (-1 = not charging) and where it will strike. */
+    private int arcCharge = -1;
+    @Nullable
+    private net.minecraft.world.phys.Vec3 arcSpot;
     private int fadeCooldown;
     @Nullable
     private final ServerBossEvent bossBar;
@@ -222,7 +228,7 @@ public class TycoonEnemy extends Zombie {
                 gear(EquipmentSlot.HEAD, "tacztycoon:tactical_helmet", Items.IRON_HELMET);
                 gear(EquipmentSlot.CHEST, "tacztycoon:tactical_vest", Items.CHAINMAIL_CHESTPLATE);
             }
-            case SOUL_REAPER, VOID_STALKER -> gear(EquipmentSlot.HEAD, "tacztycoon:tactical_helmet", Items.LEATHER_HELMET);
+            case SOUL_REAPER -> gear(EquipmentSlot.HEAD, "tacztycoon:tactical_helmet", Items.LEATHER_HELMET);
             case JUGGERNAUT, WARLORD, DEMOLISHER, OVERLORD -> {
                 gear(EquipmentSlot.HEAD, "tacztycoon:heavy_tactical_helmet", Items.NETHERITE_HELMET);
                 gear(EquipmentSlot.CHEST, "tacztycoon:heavy_tactical_vest", Items.NETHERITE_CHESTPLATE);
@@ -321,12 +327,11 @@ public class TycoonEnemy extends Zombie {
             net.minecraft.core.particles.ParticleOptions p = switch (kind) {
                 case SHOCK_TROOPER -> net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK;
                 case SOUL_REAPER -> net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME;
-                case VOID_STALKER -> net.minecraft.core.particles.ParticleTypes.PORTAL;
                 case OVERLORD -> net.minecraft.core.particles.ParticleTypes.SMOKE;
                 default -> null;
             };
             if (p != null) {
-                sl.sendParticles(p, getX(), getY() + getBbHeight() * 0.6D, getZ(), kind == EnemyKind.VOID_STALKER ? 3 : 1,
+                sl.sendParticles(p, getX(), getY() + getBbHeight() * 0.6D, getZ(), 1,
                         0.3D, 0.5D, 0.3D, 0.01D);
             }
         }
@@ -344,6 +349,12 @@ public class TycoonEnemy extends Zombie {
         }
         if (fadeCooldown > 0) {
             fadeCooldown--;
+        }
+        if (suppressed > 0) {
+            suppressed--;
+            if (tickCount % 4 == 0) {
+                sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, getX(), getEyeY(), getZ(), 2, 0.2, 0.1, 0.2, 0.01);
+            }
         }
         LivingEntity target = getTarget();
         if (bossBar != null) {
@@ -371,16 +382,24 @@ public class TycoonEnemy extends Zombie {
                 throwGrenade(sl, target, i);
             }
         }
-        // shock troopers discharge an arc into everyone near their target
-        if (kind == EnemyKind.SHOCK_TROOPER && --abilityCooldown <= 0 && sees && dist < 14.0D) {
-            abilityCooldown = 160 + getRandom().nextInt(80);
-            arc(sl, target);
-        }
-        // void stalkers blink to a new angle when they lose sight of you
-        unseen = sees ? 0 : unseen + 1;
-        if (kind == EnemyKind.VOID_STALKER && (unseen > 60 || (dist < 3.0D && getRandom().nextInt(40) == 0))) {
-            unseen = 0;
-            blinkNear(target);
+        // shock troopers charge up for a second (sparks, a crackling ring on the ground where you stood), then discharge
+        // an arc into everyone still inside the ring
+        if (kind == EnemyKind.SHOCK_TROOPER) {
+            if (arcCharge >= 0 && arcSpot != null) {
+                if (arcCharge % 2 == 0) {
+                    Telegraph.ring(sl, arcSpot, ARC_RADIUS, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK);
+                }
+                sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, getX(), getY() + 1.0D, getZ(), 3, 0.4, 0.6, 0.4, 0.05);
+                if (--arcCharge < 0) {
+                    arc(sl, arcSpot);
+                    arcSpot = null;
+                }
+            } else if (--abilityCooldown <= 0 && sees && dist < 14.0D) {
+                abilityCooldown = 160 + getRandom().nextInt(80);
+                arcCharge = 24;
+                arcSpot = target.position();
+                sl.playSound(null, getX(), getEyeY(), getZ(), com.tacztycoon.registry.ModSounds.ENEMY_AIM.get(), SoundSource.HOSTILE, 1.5F, 0.6F);
+            }
         }
         // the Overlord raises a shield when badly hurt
         if (kind == EnemyKind.OVERLORD && --shieldCooldown <= 0 && getHealth() < getMaxHealth() * 0.5F) {
@@ -407,10 +426,23 @@ public class TycoonEnemy extends Zombie {
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.WITCH_THROW, SoundSource.HOSTILE, 1.0F, 0.6F);
     }
 
-    private void arc(ServerLevel level, LivingEntity target) {
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), com.tacztycoon.registry.ModSounds.SHOCK_ZAP.get(), SoundSource.HOSTILE, 1.2F, 1.0F);
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(3.0D),
-                x -> x.isAlive() && !(x instanceof TycoonEnemy))) {
+    private static final double ARC_RADIUS = 3.0D;
+
+    /** Pins this enemy down: it loses its aim and cannot start a new one for a while. */
+    public void suppress(int ticks) {
+        suppressed = Math.max(suppressed, ticks);
+    }
+
+    public int suppressed() {
+        return suppressed;
+    }
+
+    private void arc(ServerLevel level, net.minecraft.world.phys.Vec3 spot) {
+        level.playSound(null, spot.x, spot.y, spot.z, com.tacztycoon.registry.ModSounds.SHOCK_ZAP.get(), SoundSource.HOSTILE, 1.2F, 1.0F);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class,
+                new net.minecraft.world.phys.AABB(spot, spot).inflate(ARC_RADIUS, 2.0D, ARC_RADIUS),
+                x -> x.isAlive() && !(x instanceof TycoonEnemy)
+                        && (x.getX() - spot.x) * (x.getX() - spot.x) + (x.getZ() - spot.z) * (x.getZ() - spot.z) <= ARC_RADIUS * ARC_RADIUS)) {
             // the arc needs a clear path to each victim: walls, bars and fences stop it
             if (level.clip(new net.minecraft.world.level.ClipContext(getEyePosition(), e.position().add(0, e.getBbHeight() * 0.5D, 0),
                     net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, this))
@@ -429,31 +461,11 @@ public class TycoonEnemy extends Zombie {
         }
     }
 
-    private void blinkNear(LivingEntity target) {
-        for (int i = 0; i < 16; i++) {
-            double a = getRandom().nextDouble() * Math.PI * 2;
-            double r = 4.0D + getRandom().nextDouble() * 6.0D;
-            double x = target.getX() + Math.cos(a) * r;
-            double z = target.getZ() + Math.sin(a) * r;
-            double y = target.getY() + getRandom().nextInt(5) - 2;
-            double ox = getX();
-            double oy = getY();
-            double oz = getZ();
-            if (randomTeleport(x, y, z, true)) {
-                level().playSound(null, ox, oy, oz, com.tacztycoon.registry.ModSounds.VOID_BLINK.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
-                playSound(com.tacztycoon.registry.ModSounds.VOID_BLINK.get(), 1.0F, 1.2F);
-                return;
-            }
-        }
-    }
-
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide && isAlive()) {
-            if (kind == EnemyKind.VOID_STALKER && getRandom().nextFloat() < 0.5F && getTarget() != null) {
-                blinkNear(getTarget());
-            } else if (kind == EnemyKind.SOUL_REAPER && fadeCooldown <= 0) {
+            if (kind == EnemyKind.SOUL_REAPER && fadeCooldown <= 0) {
                 fadeCooldown = 300;
                 addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 50, 0, false, false));
                 playSound(com.tacztycoon.registry.ModSounds.SOUL_WAIL.get(), 1.5F, 1.0F);
@@ -533,9 +545,6 @@ public class TycoonEnemy extends Zombie {
         } else if (kind == EnemyKind.SOUL_REAPER) {
             target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 1), this);
             heal(damage * 0.5F);
-        } else if (kind == EnemyKind.VOID_STALKER) {
-            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), this);
-            target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0), this);
         } else if (kind == EnemyKind.BLAZE_TROOPER) {
             target.setSecondsOnFire(3);
         } else if (kind == EnemyKind.FROST_RAIDER) {

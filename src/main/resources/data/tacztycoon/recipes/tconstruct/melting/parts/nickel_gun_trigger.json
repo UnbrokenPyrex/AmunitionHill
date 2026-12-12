@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/nickel"
+      }
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:nickel_gun_trigger"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "tconstruct:molten_nickel"
+  },
+  "temperature": 950,
+  "time": 70
+}

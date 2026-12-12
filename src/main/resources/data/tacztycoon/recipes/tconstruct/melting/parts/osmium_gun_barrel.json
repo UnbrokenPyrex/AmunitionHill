@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/osmium"
+      }
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:osmium_gun_barrel"
+  },
+  "result": {
+    "amount": 180,
+    "tag": "tconstruct:molten_osmium"
+  },
+  "temperature": 1275,
+  "time": 100
+}

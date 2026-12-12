@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/uranium"
+      }
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tacztycoon:uranium_gun_trigger"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "tconstruct:molten_uranium"
+  },
+  "temperature": 830,
+  "time": 70
+}
