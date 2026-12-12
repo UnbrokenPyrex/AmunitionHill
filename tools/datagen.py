@@ -3145,6 +3145,18 @@ def write_v7(write_3d, item_model, tex_dir):
     for lid, (ln, ld, seal, ribbon, price, rank) in LICENSES.items():
         TX.license_paper(seal, ribbon).save(os.path.join(tex_dir, f'{lid}.png'))
         item_model(lid)
+    # warning particles (the armed undead's aim laser, danger rings): one soft white dot, tinted in code
+    pdir = os.path.join(ASSETS, 'textures/particle')
+    os.makedirs(pdir, exist_ok=True)
+    dot = Image.new('RGBA', (8, 8), (0, 0, 0, 0))
+    for y in range(8):
+        for x in range(8):
+            d = math.hypot(x - 3.5, y - 3.5) / 3.6
+            if d < 1.0:
+                dot.putpixel((x, y), (255, 255, 255, int(255 * min(1.0, (1.0 - d) * 1.8))))
+    dot.save(os.path.join(pdir, 'warning_dot.png'))
+    for ptype in ('aim_laser', 'aim_lock', 'danger_ring'):
+        write_json(os.path.join(ASSETS, f'particles/{ptype}.json'), {'textures': [f'{MODID}:warning_dot']})
     # sounds (the .ogg files come from tools/sounds.py)
     sounds = OrderedDict()
     for snd, sub in SOUND_SUBTITLES.items():
