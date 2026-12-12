@@ -265,6 +265,18 @@ jobs:
           echo "tycoon wave start TycoonCI 1" | cmd
           sleep 20
           shot 08_horde
+          # shot warnings: an armed zombie aims at a villager on a sky platform; its red laser should show
+          echo "gamemode creative TycoonCI" | cmd
+          echo "kill @e[type=!minecraft:player]" | cmd
+          echo "execute as TycoonCI at @s run tp @s ~ 200 ~ 0 12" | cmd
+          sleep 2
+          echo "execute as TycoonCI at @s run fill ~-8 ~-1 ~-3 ~8 ~-1 ~22 minecraft:stone" | cmd
+          echo "execute as TycoonCI at @s run fill ~-8 ~ ~-3 ~8 ~4 ~22 minecraft:air" | cmd
+          echo "execute as TycoonCI at @s run summon minecraft:villager ~3 ~ ~5 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}" | cmd
+          echo "execute as TycoonCI at @s run summon tacztycoon:soldier_zombie ~-3 ~ ~16 {PersistenceRequired:1b}" | cmd
+          sleep 1
+          for n in 1 2 3 4 5 6 7 8; do shot "08b_laser_$n" 0.45; done
+          echo "kill @e[type=!minecraft:player]" | cmd
           # the quest book (U)
           echo "gamemode creative TycoonCI" | cmd
           echo "item replace entity TycoonCI weapon.mainhand with heracles:quest_book" | cmd
