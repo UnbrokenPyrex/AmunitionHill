@@ -69,6 +69,13 @@ public final class ClientModEvents {
     }
 
     @SubscribeEvent
+    public static void onRegisterParticles(net.minecraftforge.client.event.RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(com.tacztycoon.registry.ModParticles.AIM_LASER.get(), com.tacztycoon.client.particle.WarningParticle.Laser::new);
+        event.registerSpriteSet(com.tacztycoon.registry.ModParticles.AIM_LOCK.get(), com.tacztycoon.client.particle.WarningParticle.Lock::new);
+        event.registerSpriteSet(com.tacztycoon.registry.ModParticles.DANGER_RING.get(), com.tacztycoon.client.particle.WarningParticle.Ring::new);
+    }
+
+    @SubscribeEvent
     public static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
         event.registerAboveAll("balance", new BalanceHud());
     }

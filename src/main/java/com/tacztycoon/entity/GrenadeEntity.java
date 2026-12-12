@@ -127,7 +127,7 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                 case FRAG -> 4.5D;
                 case INCENDIARY -> 4.0D;
                 default -> 5.0D;
-            }, new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1.0F, 0.35F, 0.1F), 0.9F));
+            });
         }
         if (age >= kind().fuse) {
             detonate(kind());

@@ -51,6 +51,7 @@ public class TaczTycoon {
         ModEntities.ENTITY_TYPES.register(modBus);
         ModMenus.MENUS.register(modBus);
         com.tacztycoon.registry.ModSounds.SOUNDS.register(modBus);
+        com.tacztycoon.registry.ModParticles.PARTICLES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);
         ModRecipes.TYPES.register(modBus);
