@@ -387,7 +387,8 @@ public class TycoonEnemy extends Zombie {
         if (kind == EnemyKind.SHOCK_TROOPER) {
             if (arcCharge >= 0 && arcSpot != null) {
                 if (arcCharge % 2 == 0) {
-                    Telegraph.ring(sl, arcSpot, ARC_RADIUS, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK);
+                    Telegraph.ring(sl, arcSpot, ARC_RADIUS);
+                    Telegraph.ring(sl, arcSpot, ARC_RADIUS * 0.5D, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK);
                 }
                 sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, getX(), getY() + 1.0D, getZ(), 3, 0.4, 0.6, 0.4, 0.05);
                 if (--arcCharge < 0) {
