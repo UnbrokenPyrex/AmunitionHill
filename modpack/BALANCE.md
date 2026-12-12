@@ -9,7 +9,7 @@ How the pack is meant to play, and which setting controls each part, so it can b
 | Days 0-2 | Ordinary monsters only | Shelter, Tinkers' flint and stone tools, food, a bed | Every tool comes from Tinkers' Construct |
 | Days 2-13 | Armed undead arrive: a quarter of the usual numbers on night 3, all of them by night 8. Soldiers from about day 5, juggernauts from about day 12 | Smeltery, iron tools and armour, a scrap gun at the Gunsmith Bench, first sales, then walls with iron-bar firing slots | Guns are built, not crafted at a table |
 | Night 14 (first horde) | 3 waves, no boss. You cannot sleep it away | Walls with bars or fence windows to shoot through, light, a choke point, spare ammo and food | |
-| Nights 21 and 28 | Hordes of 4 then 5 waves with a Warlord at the end. Shock troopers about day 15, soul reapers about day 18, void stalkers and demolishers about day 21-22. Mobs now break doors and glass and later steal from chests | Create (andesite, then brass), Mekanism steel, Tycoon machines, Sentry Turrets, licenses, orders | Turrets need power and ammunition |
+| Nights 21 and 28 | Hordes of 4 then 5 waves with a Warlord at the end. Shock troopers about day 15, soul reapers about day 18, demolishers about day 22. Mobs now break doors and glass and later steal from chests | Create (andesite, then brass), Mekanism steel, Tycoon machines, Sentry Turrets, licenses, orders | Turrets need power and ammunition |
 | Night 35 | 6-wave hordes from now on | Quarries, AE2, Mystical Agriculture resource crops, aircraft, Create Big Cannons, SecurityCraft | Quarries need Mekanism steel and Create brass |
 | Night 42 on | Horde nights end with the Overlord | Ad Astra, the End, prestige, the million | |
 
@@ -19,6 +19,13 @@ How the pack is meant to play, and which setting controls each part, so it can b
   (Hardcore Revival). Alone there is no knockout. A Totem of Undying still saves you once.
 - **Mobs grow with time** (Improved Mobs): stat bonuses are capped (health up to +250%, melee +150%, projectiles +150%),
   block breaking starts at difficulty 8 and chest stealing at 15, and sleeping through nights raises difficulty.
+- **Dodging is a skill.** Armed undead aim before every burst (a red laser and a rising whine); 0.4 s before the shot
+  the aim locks with a flash and a chirp, and the burst goes where you were. Moving at the flash or ducking into cover
+  beats it. Shock Trooper arcs and enemy grenades mark the ground they will hit.
+- **Gun parts with traits** come from copper and the other mods' metals as well as Tinkers': Standard Barrel + 2 ingots
+  in the Arms Fabricator. Copper, tin, lead, zinc, nickel, aluminum, bronze and constantan are Standard grade; silver,
+  osmium, uranium, brass, electrum, refined glowstone, dark steel, energetic alloy and desh Military; refined obsidian
+  Elite.
 - **Cover works both ways.** Armed undead only fire with a clear shot: solid walls, glass, iron bars, fences and leaves
   all stop them. TaCZ bullets fly through iron bars, fences, fence gates and leaves, so those make firing slots that
   only the defenders can use.
