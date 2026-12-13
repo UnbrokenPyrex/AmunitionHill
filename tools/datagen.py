@@ -3569,8 +3569,10 @@ def main():
     for eid in ENEMIES:
         write_json(os.path.join(ASSETS, f'models/item/{eid}_spawn_egg.json'), {'parent': 'minecraft:item/template_spawn_egg'})
     os.makedirs(os.path.join(ASSETS, 'textures/entity/enemy'), exist_ok=True)
-    for eid in ENEMIES:
-        TX.enemy_skin(eid).save(os.path.join(ASSETS, f'textures/entity/enemy/{eid}.png'))
+    # 128x128 skins, the 3D gear textures and the gear model (tools/enemy_art.py)
+    import enemy_art as EA
+    assert set(ENEMIES) <= set(EA.KINDS), set(ENEMIES) - set(EA.KINDS)
+    EA.write()
     write_json(os.path.join(DATA, 'forge/biome_modifier/chlorophyte_ore.json'), {
         'type': 'forge:add_features', 'biomes': '#minecraft:is_jungle', 'features': f'{MODID}:chlorophyte_ore', 'step': 'underground_ores'})
     tag = lambda rel, values: write_json(os.path.join(RES, 'data', rel + '.json'), {'replace': False, 'values': values})

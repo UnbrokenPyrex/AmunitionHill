@@ -67,6 +67,11 @@ public final class ClientModEvents {
     }
 
     @SubscribeEvent
+    public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(com.tacztycoon.client.render.EnemyGear.LAYER, com.tacztycoon.client.render.EnemyGear::createLayer);
+    }
+
+    @SubscribeEvent
     public static void onRegisterModels(ModelEvent.RegisterAdditional event) {
         MachineAnimRenderer.models().forEach(event::register);
         event.register(com.tacztycoon.client.render.SentryTurretRenderer.HEAD);

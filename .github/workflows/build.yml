@@ -461,14 +461,15 @@ jobs:
             echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
             echo "tp TycoonCI 248.5 -60 250.5 0 0" | cmd
             sleep 2
+            echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
             echo "tycoon wave vehicle 248 -60 250 technical" | cmd
-            sleep 1
-            echo "execute as TycoonCI at @s run tp @s ~ ~ ~ facing entity @e[type=tacztycoon:technical,limit=1]" | cmd
-            sleep 4; shot 100_zombie_technical
-            echo "execute as TycoonCI at @s run tp @s ~ ~ ~ facing entity @e[type=tacztycoon:technical,limit=1]" | cmd
-            sleep 2; shot 101_zombie_technical_aim 0
+            for k in 0 1 2; do
+              sleep 2
+              echo "execute as TycoonCI at @s run tp @s ~ ~ ~ facing entity @e[type=tacztycoon:technical,limit=1]" | cmd
+              shot "10${k}_zombie_technical" 0.4
+            done
             echo "damage @e[type=tacztycoon:technical,limit=1] 2000 minecraft:explosion by TycoonCI" | cmd
-            sleep 2; shot 102_zombie_technical_wrecked
+            sleep 2; shot 103_zombie_technical_wrecked
             echo "kill @e[type=tacztycoon:technical]" | cmd
             echo "kill @e[type=item,distance=..40]" | cmd
             echo "gamemode creative TycoonCI" | cmd

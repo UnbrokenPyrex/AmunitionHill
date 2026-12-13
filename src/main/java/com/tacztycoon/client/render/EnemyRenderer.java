@@ -20,6 +20,7 @@ public class EnemyRenderer extends HumanoidMobRenderer<Zombie, EnemyModel> {
         super(ctx, new EnemyModel(ctx.bakeLayer(ModelLayers.ZOMBIE)), 0.5F * kind.scale);
         this.addLayer(new HumanoidArmorLayer<>(this, new HumanoidModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE_INNER_ARMOR)),
                 new HumanoidModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE_OUTER_ARMOR)), ctx.getModelManager()));
+        this.addLayer(new EnemyGearLayer(this, ctx.bakeLayer(EnemyGear.LAYER), kind));
         this.texture = TaczTycoon.id("textures/entity/enemy/" + kind.id + ".png");
         this.scale = kind.scale;
     }
