@@ -71,4 +71,12 @@ public class WarningParticle extends TextureSheetParticle {
             return new WarningParticle(level, x, y, z, sprites, 1.0F, 0.55F, 0.1F, 0.12F, 6, 0.95F);
         }
     }
+
+    /** Vehicle machine-gun tracers: short-lived bright yellow dots along the shot. */
+    public record Tracer(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
+        @Override
+        public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double dx, double dy, double dz) {
+            return new WarningParticle(level, x, y, z, sprites, 1.0F, 0.85F, 0.35F, 0.07F, 2, 0.95F);
+        }
+    }
 }

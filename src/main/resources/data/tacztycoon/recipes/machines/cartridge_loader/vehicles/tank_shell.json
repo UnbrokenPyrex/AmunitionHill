@@ -1,0 +1,29 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "cartridge_loader",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/brass"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:tank_shell",
+    "count": 2
+  },
+  "time": 80,
+  "energy_per_tick": 30
+}

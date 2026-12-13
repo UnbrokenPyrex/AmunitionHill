@@ -315,5 +315,23 @@ public final class GeneratedItems {
         items.register("cash_bundle", () -> new CashItem(new Item.Properties().rarity(Rarity.UNCOMMON), 10000L));
         items.register("cash_brick", () -> new CashItem(new Item.Properties().rarity(Rarity.RARE), 100000L));
         items.register("war_horn", () -> new WarHornItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(16)));
+        items.register("technical_kit", () -> new com.tacztycoon.vehicle.VehicleKitItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(1), com.tacztycoon.vehicle.VehicleType.TECHNICAL));
+        items.register("utility_truck_kit", () -> new com.tacztycoon.vehicle.VehicleKitItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1), com.tacztycoon.vehicle.VehicleType.UTILITY_TRUCK));
+        items.register("apc_kit", () -> new com.tacztycoon.vehicle.VehicleKitItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1), com.tacztycoon.vehicle.VehicleType.APC));
+        items.register("battle_tank_kit", () -> new com.tacztycoon.vehicle.VehicleKitItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1), com.tacztycoon.vehicle.VehicleType.BATTLE_TANK));
+        items.register("armour_plate", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON), 0, true));
+        items.register("diesel_engine", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), 0, true));
+        items.register("track_assembly", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, true));
+        items.register("offroad_wheel", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("turret_ring", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON), 0, true));
+        items.register("tank_cannon", () -> new TycoonItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16), 0, true));
+        items.register("autocannon", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(16), 0, true));
+        items.register("heavy_mg", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON), 0, true));
+        items.register("fire_control_computer", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, true));
+        items.register("tank_shell", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), 0, true));
+        items.register("autocannon_rounds", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON), 0, true));
+        items.register("hmg_belt", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON), 0, true));
+        items.register("vehicle_repair_kit", () -> new TycoonItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), 0, true));
+        items.register("fuel_canister", () -> new TycoonItem(new Item.Properties().rarity(Rarity.COMMON).stacksTo(16), 0, true));
     }
 }

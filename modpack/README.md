@@ -44,7 +44,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   market, turrets, hordes, the Tycoon Tablet).
 - **Tech**: Create and its addons (Crafts & Additions, Big Cannons, Steam 'n' Rails, Connected, New Age, Slice & Dice,
   Enchantment Industry, Copycats+, Jetpack...), Mekanism with Generators, Tools and Additions, Applied Energistics 2,
-  Powah, Pipez, Immersive Engineering, PneumaticCraft, Sophisticated Backpacks and Storage, Functional Storage.
+  Powah, Extreme Reactors (build-to-size reactors and turbines), Pipez, Immersive Engineering, PneumaticCraft, Sophisticated Backpacks and Storage, Functional Storage.
 - **More tech**: Mystical Agriculture (with AgrAdditions), Industrial Foregoing, Ender IO, Cyclic, Integrated Dynamics,
   CC: Tweaked computers with Advanced Peripherals, ExtendedAE and Applied Flux, Modular Routers, Tom's Storage, Solar
   Flux, Ad Astra (rockets and other planets), Mekanism Weapons, Hostile Neural Networks, Iron Jetpacks, Iron Furnaces, and

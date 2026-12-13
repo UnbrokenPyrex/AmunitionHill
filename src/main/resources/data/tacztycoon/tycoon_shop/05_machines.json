@@ -45,6 +45,11 @@
       "item": "tacztycoon:legendary_core",
       "price": 20000,
       "rank": 4
+    },
+    {
+      "item": "tacztycoon:vehicle_bay",
+      "price": 9000,
+      "rank": 2
     }
   ]
 }

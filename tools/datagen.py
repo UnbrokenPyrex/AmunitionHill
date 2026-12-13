@@ -384,7 +384,7 @@ def machine(path, mtype, inputs, res, time=100, ept=None, extra_conditions=None,
             raise SystemExit(f'machine input clash: {path} vs {other}')
     else:
         MACHINE_SIGS[sig] = path
-    max_inputs = {'arms_foundry': 3, 'rifling_lathe': 2, 'cartridge_loader': 3, 'arms_fabricator': 6}[mtype]
+    max_inputs = {'arms_foundry': 3, 'rifling_lathe': 2, 'cartridge_loader': 3, 'arms_fabricator': 6, 'vehicle_bay': 9}[mtype]
     assert len(norm) <= max_inputs, (path, len(norm))
     obj = OrderedDict([('type', 'tacztycoon:machining'), ('machine', mtype)])
     ins = []
@@ -1399,13 +1399,14 @@ machine('efficiency_chip', FAB, [(I('minecraft:redstone_block'), 1), (I('minecra
 # =====================================================================
 # 10. MACHINES & BUSINESS ITEMS (crafting)
 # =====================================================================
-MACHINES = ['arms_foundry', 'rifling_lathe', 'cartridge_loader', 'arms_fabricator', 'combustion_generator']
+MACHINES = ['arms_foundry', 'rifling_lathe', 'cartridge_loader', 'arms_fabricator', 'combustion_generator', 'vehicle_bay']
 MACHINE_INFO = {
     'arms_foundry': ('Arms Foundry', 'Smelts gun steel, polymer, tactical alloy, smokeless powder and brass at better ratios than any other route.'),
     'rifling_lathe': ('Rifling Lathe', 'Turns barrels, casings, bullet heads and springs. Pick the output when several fit.'),
     'cartridge_loader': ('Cartridge Loader', 'Loads casings, bullet heads and powder into the most rounds per batch. Nitro Propellant gives the best yield.'),
     'arms_fabricator': ('Arms Fabricator', 'Assembles guns from parts plus a blueprint, crafts attachments, parts, chips, and legendary weapons.'),
     'combustion_generator': ('Combustion Generator', 'Burns furnace fuel into Forge Energy (60 FE/t) and feeds adjacent machines. Mekanism power works too.'),
+    'vehicle_bay': ('Vehicle Bay', 'Builds vehicle kits (technicals, utility trucks, APCs and battle tanks) from engines, armour plate, wheels or tracks and weapons. Cheaper than buying them.'),
 }
 shaped('business/machine_frame', ['SIS', 'I I', 'SIS'], {'S': GS, 'I': T('forge:ingots/iron')}, result(m('machine_frame')))
 setcost(m('machine_frame'), 4 * c(m('gun_steel_sheet')) + 4 * c('forge:ingots/iron'))
@@ -2294,6 +2295,175 @@ LOOT_TABLES['gameplay/horde_reward'] = OrderedDict([('type', 'minecraft:gift'), 
 ])])
 
 # =====================================================================
+# 10n. ARMOURED VEHICLES: technical, utility truck, APC and battle tank (Java: vehicle/, client/vehicle/; models from
+# tools/vehicle_models.py, exported by tools/build_vehicles.py; item icons rendered by tools/vehicle_icons.py)
+# =====================================================================
+import vehicle_icons as VI  # noqa: E402
+
+BAY = 'vehicle_bay'
+VEHICLES = OrderedDict([
+    # id: (name, rarity, shop price, rank, description)
+    ('technical', ('Technical', 'UNCOMMON', 12000, 1,
+                   'A pickup with a heavy machine gun bolted in the bed. Fast and cheap, but the crew sit in the open. '
+                   'Armour 150. Seats a driver, a gunner and one more.')),
+    ('utility_truck', ('Utility Truck', 'RARE', 30000, 2,
+                       'An armoured 4x4 with a ring-mounted heavy machine gun. Stops rifle fire; the gunner sticks out of the roof. '
+                       'Armour 240. Seats 5.')),
+    ('apc', ('APC', 'RARE', 70000, 3,
+             'An 8-wheeled armoured personnel carrier with a 30 mm autocannon and a coaxial MG. Swims across rivers. '
+             'Armour 480. Seats a driver, a gunner and six in the back.')),
+    ('battle_tank', ('Battle Tank', 'EPIC', 150000, 4,
+                     'A main battle tank: a 120 mm cannon, a coaxial MG and a commander\'s heavy MG. Bullets barely scratch it. '
+                     'Armour 900. Seats a driver, a gunner and a commander.')),
+])
+VEHICLE_PRICE = {}
+for vid_, (vname, vrar, _vp, _vr, vdesc) in VEHICLES.items():
+    item(f'{vid_}_kit', f'{vname} Kit', rarity=vrar, stack=1, desc=vdesc, tex=(lambda v=vid_: VI.kit_icon(v)),
+         java=f'new com.tacztycoon.vehicle.VehicleKitItem(PROPS, com.tacztycoon.vehicle.VehicleType.{vid_.upper()})')
+    LANG[f'entity.tacztycoon.{vid_}'] = vname
+LANG[f'entity.tacztycoon.vehicle_shell'] = 'Shell'
+
+VEHICLE_PARTS = OrderedDict([
+    ('armour_plate', ('Armour Plate', 'UNCOMMON', 'Bolted-on steel armour for vehicles.')),
+    ('diesel_engine', ('Diesel Engine', 'UNCOMMON', 'Six cylinders and a turbo. Every vehicle needs one; the tank needs two.')),
+    ('track_assembly', ('Track Assembly', 'RARE', 'A run of track shoes with a drive sprocket. A tank takes two.')),
+    ('offroad_wheel', ('Off-Road Wheel', 'COMMON', 'A big knobbly tyre on a steel rim.')),
+    ('turret_ring', ('Turret Ring', 'UNCOMMON', 'The geared bearing a turret turns on.')),
+    ('tank_cannon', ('Tank Cannon', 'EPIC', 'A 120 mm smoothbore gun with its breech and recoil system.')),
+    ('autocannon', ('Autocannon', 'RARE', 'A belt-fed 30 mm cannon for an APC turret.')),
+    ('heavy_mg', ('Heavy Machine Gun', 'UNCOMMON', 'A .50 calibre machine gun for vehicle mounts.')),
+    ('fire_control_computer', ('Fire Control Computer', 'RARE', 'Rangefinder, sight and ballistic computer for turreted vehicles.')),
+])
+for pid_, (pname, prar, pdesc) in VEHICLE_PARTS.items():
+    item(pid_, pname, rarity=prar, desc=pdesc, stack=16 if pid_ in ('tank_cannon', 'autocannon', 'diesel_engine') else 64,
+         tex=(lambda p=pid_: VI.part_icon(p)))
+VEHICLE_SUPPLIES = OrderedDict([
+    ('tank_shell', ('Tank Shell', 'UNCOMMON', 16, 'Main-gun ammunition: right-click a tank with it to load (sneak: the whole stack). '
+                                                'Explodes on impact; does extra damage to vehicles.')),
+    ('autocannon_rounds', ('Autocannon Rounds', 'UNCOMMON', 64, '10 rounds of 30 mm for an APC. Right-click the APC to load.')),
+    ('hmg_belt', ('Heavy MG Belt', 'COMMON', 64, '50 rounds for any vehicle machine gun. Right-click the vehicle to load.')),
+    ('vehicle_repair_kit', ('Vehicle Repair Kit', 'UNCOMMON', 16, 'Right-click a vehicle to repair a quarter of its armour.')),
+    ('fuel_canister', ('Fuel Canister', 'COMMON', 16, 'A jerry can of fuel: right-click a vehicle to refuel it (1000). '
+                                                    'Diesel, gasoline and biodiesel buckets from other mods work too.')),
+])
+for sid_, (sname, srar, sstack, sdesc) in VEHICLE_SUPPLIES.items():
+    item(sid_, sname, rarity=srar, desc=sdesc, stack=sstack, tex=(lambda p=sid_: VI.part_icon(p)))
+
+# parts: Arms Fabricator (Create and Mekanism give cheaper routes)
+IRON_BLOCK = T('forge:storage_blocks/iron')
+setcost('minecraft:piston', 10.0)
+setcost('forge:storage_blocks/iron', 9 * c('forge:ingots/iron'))
+setcost('minecraft:smithing_table', 14.0)
+setcost('minecraft:anvil', 190.0)
+setcost('minecraft:chain', 8.0)
+setcost('minecraft:dried_kelp_block', 4.5)
+setcost('forge:dyes/black', 1.0)
+setcost('forge:glass_panes', 0.4)
+setcost('minecraft:blast_furnace', 40.0)
+setcost('minecraft:comparator', 12.0)
+setcost('minecraft:observer', 8.0)
+setcost('create:fluid_tank', 10.0)
+setcost(m('military_barrel'), COST.get(m('military_barrel'), 90.0))
+VPART_RECIPES = [
+    # (item, count, inputs, time, energy/tick, extra conditions)
+    ('armour_plate', 1, [(GS, 4), (T('forge:obsidian'), 1), (T('forge:ingots/iron'), 2)], 160, 80),
+    ('armour_plate', 2, [(T('forge:ingots/steel'), 6), (T('forge:obsidian'), 1), (GS, 2)], 160, 80),
+    ('diesel_engine', 1, [(IRON_BLOCK, 1), (GS, 4), (I('minecraft:piston'), 2), (T('forge:dusts/redstone'), 4),
+                          (I('minecraft:blast_furnace'), 1)], 300, 100),
+    ('diesel_engine', 1, [(PM, 1), (GS, 3), (I('create:fluid_tank'), 1), (I('minecraft:piston'), 2)], 240, 80),
+    ('track_assembly', 1, [(GS, 3), (I('minecraft:chain'), 6), (T('forge:ingots/iron'), 4), (I('minecraft:dried_kelp_block'), 2)], 240, 80),
+    ('offroad_wheel', 2, [(I('minecraft:dried_kelp_block'), 3), (T('forge:ingots/iron'), 2), (T('forge:dyes/black'), 1)], 100, 40),
+    ('turret_ring', 1, [(IRON_BLOCK, 1), (GS, 4), (T('forge:dusts/redstone'), 2)], 200, 80),
+    ('tank_cannon', 1, [(I(m('military_barrel')), 2), (AS, 4), (IRON_BLOCK, 1)], 400, 140),
+    ('autocannon', 1, [(I(m('military_barrel')), 1), (I(m('military_receiver')), 1), (GS, 4)], 300, 120),
+    ('heavy_mg', 1, [(I(m('standard_barrel')), 2), (I(m('standard_receiver')), 1), (GS, 3)], 200, 80),
+    ('fire_control_computer', 1, [(I(m('optic_lens')), 2), (T('forge:dusts/redstone'), 6), (T('forge:ingots/gold'), 2),
+                                  (I('minecraft:comparator'), 1), (I('minecraft:observer'), 1)], 240, 100),
+    ('fire_control_computer', 1, [(T('forge:circuits/advanced'), 2), (I(m('optic_lens')), 2), (T('forge:ingots/gold'), 1)], 200, 100),
+]
+_seen_vp = {}
+for vp_, n_, ins_, time_, ept_ in VPART_RECIPES:
+    k_ = _seen_vp.get(vp_, 0)
+    _seen_vp[vp_] = k_ + 1
+    conds_ = [tag_present('forge:ingots/steel')] if any(json.dumps(i[0]) == json.dumps(T('forge:ingots/steel')) for i in ins_) else None
+    if any(json.dumps(i[0]) == json.dumps(T('forge:circuits/advanced')) for i in ins_):
+        conds_ = [tag_present('forge:circuits/advanced')]
+    machine(f'vehicles/{vp_}' + (f'_{k_ + 1}' if k_ else ''), FAB, ins_, result(m(vp_), n_), time_, ept_, conds_)
+    if not k_:
+        setcost(m(vp_), round(sum(c(i[0]['item'] if 'item' in i[0] else i[0]['tag']) * i[1] for i in ins_) / n_, 2))
+# ammunition: Cartridge Loader
+for am_, n_, ins_ in [
+    ('tank_shell', 2, [(GS, 2), (T('forge:gunpowder'), 6), (T('forge:ingots/brass'), 1)]),
+    ('autocannon_rounds', 2, [(T('forge:ingots/iron'), 2), (T('forge:gunpowder'), 3), (T('forge:ingots/brass'), 1)]),
+    ('hmg_belt', 1, [(T('forge:nuggets/iron'), 8), (T('forge:gunpowder'), 2), (T('forge:ingots/copper'), 2)]),
+]:
+    machine(f'vehicles/{am_}', LOADER, ins_, result(m(am_), n_), 80, 30)
+    setcost(m(am_), round(sum(c(i[0]['item'] if 'item' in i[0] else i[0]['tag']) * i[1] for i in ins_) / n_, 2))
+shaped('vehicles/vehicle_repair_kit', ['SIS', 'IAI', 'SIS'], {'S': GS, 'I': T('forge:ingots/iron'), 'A': I(m('armour_plate'))},
+       result(m('vehicle_repair_kit'), 2))
+setcost(m('vehicle_repair_kit'), round((4 * c(m('gun_steel_sheet')) + 4 * c('forge:ingots/iron') + c(m('armour_plate'))) / 2, 2))
+shaped('vehicles/fuel_canister', [' I ', 'IBI', 'III'], {'I': T('forge:ingots/iron'), 'B': T(f'{MODID}:fuel_buckets')},
+       result(m('fuel_canister')))
+shaped('vehicles/fuel_canister_from_coal', ['IBI', 'IKI', 'III'],
+       {'I': T('forge:ingots/iron'), 'B': I('minecraft:blaze_powder'), 'K': I('minecraft:coal_block')}, result(m('fuel_canister')))
+setcost(m('fuel_canister'), 7 * c('forge:ingots/iron') + 7.5 + 18)
+shaped('business/vehicle_bay', ['ISI', 'AFA', 'ISI'],
+       {'I': IRON_BLOCK, 'S': I('minecraft:smithing_table'), 'A': I('minecraft:anvil'), 'F': I(m('machine_frame'))},
+       result(m('vehicle_bay')))
+# kits: Vehicle Bay
+P_ = lambda k: I(m(k))  # noqa: E731
+KIT_RECIPES = OrderedDict([
+    ('technical', ([(P_('offroad_wheel'), 4), (P_('diesel_engine'), 1), (P_('heavy_mg'), 1), (GS, 8), (T('forge:glass_panes'), 2),
+                    (I('minecraft:chest'), 1)], 1200, 120)),
+    ('utility_truck', ([(P_('offroad_wheel'), 4), (P_('diesel_engine'), 1), (P_('heavy_mg'), 1), (P_('armour_plate'), 4),
+                        (P_('turret_ring'), 1), (GS, 8), (T('forge:glass_panes'), 4)], 2000, 140)),
+    ('apc', ([(P_('offroad_wheel'), 8), (P_('diesel_engine'), 1), (P_('armour_plate'), 10), (P_('turret_ring'), 1),
+              (P_('autocannon'), 1), (P_('fire_control_computer'), 1), (P_('heavy_mg'), 1)], 3200, 160)),
+    ('battle_tank', ([(P_('track_assembly'), 2), (P_('diesel_engine'), 2), (P_('armour_plate'), 16), (P_('turret_ring'), 1),
+                      (P_('tank_cannon'), 1), (P_('fire_control_computer'), 1), (P_('heavy_mg'), 2)], 4800, 200)),
+])
+setcost('minecraft:chest', 6.0)
+GUIDE_VEHICLES = []
+for vid_, (ins_, time_, ept_) in KIT_RECIPES.items():
+    machine(f'vehicles/{vid_}_kit', BAY, ins_, result(m(f'{vid_}_kit')), time_, ept_)
+    cost_ = round(sum(c(i[0]['item'] if 'item' in i[0] else i[0]['tag']) * i[1] for i in ins_), 2)
+    setcost(m(f'{vid_}_kit'), cost_)
+    VEHICLE_PRICE[f'{vid_}_kit'] = round(cost_ * 1.15, 2)
+    GUIDE_VEHICLES.append((VEHICLES[vid_][0], cost_, VEHICLES[vid_][2], VEHICLES[vid_][3]))
+for k_ in list(VEHICLE_PARTS) + list(VEHICLE_SUPPLIES):
+    VEHICLE_PRICE[k_] = round(c(m(k_)) * 1.1, 2)
+VEHICLE_TAGS = {
+    'fuel_buckets': [{'id': i_, 'required': False} for i_ in [
+        'createdieselgenerators:diesel_bucket', 'createdieselgenerators:gasoline_bucket', 'createdieselgenerators:biodiesel_bucket',
+        'createdieselgenerators:ethanol_bucket', 'immersivepetroleum:diesel_bucket', 'immersivepetroleum:diesel_sulfur_bucket',
+        'immersivepetroleum:gasoline_bucket', 'immersiveengineering:biodiesel_bucket', 'pneumaticcraft:diesel_bucket',
+        'pneumaticcraft:gasoline_bucket', 'pneumaticcraft:biodiesel_bucket', 'pneumaticcraft:kerosene_bucket', 'ad_astra:fuel_bucket']],
+    'vehicle_fuel': [f'#{MODID}:fuel_buckets', m('fuel_canister')],
+}
+LANG.update({
+    'message.tacztycoon.vehicle_seat': 'Seat: %s',
+    'message.tacztycoon.vehicle_no_ammo': 'Out of ammo: load %s',
+    'message.tacztycoon.vehicle_full': 'The fuel tank is full',
+    'message.tacztycoon.vehicle_fuel': 'Fuel: %s / %s',
+    'message.tacztycoon.vehicle_repaired': 'Armour: %s / %s',
+    'message.tacztycoon.vehicle_loaded': '%s: %s rounds',
+    'message.tacztycoon.vehicle_no_room': 'No room to deploy it here',
+    'vehicle.tacztycoon.seat.driver': 'Driver', 'vehicle.tacztycoon.seat.gunner': 'Gunner',
+    'vehicle.tacztycoon.seat.commander': 'Commander', 'vehicle.tacztycoon.seat.passenger': 'Passenger',
+    'vehicle.tacztycoon.weapon.cannon': '120 mm Cannon', 'vehicle.tacztycoon.weapon.coax': 'Coaxial MG',
+    'vehicle.tacztycoon.weapon.cmg': "Commander's MG", 'vehicle.tacztycoon.weapon.hmg': 'Heavy MG',
+    'vehicle.tacztycoon.weapon.autocannon': '30 mm Autocannon',
+    'tooltip.tacztycoon.vehicle_state': 'Armour %s / %s, fuel %s / %s',
+    'tooltip.tacztycoon.vehicle_deploy': 'Use on the ground to deploy. Sneak-use an empty hand on it to pack it up again.',
+    'hud.tacztycoon.vehicle_armour': 'Armour %s / %s', 'hud.tacztycoon.vehicle_fuel': 'Fuel %s / %s',
+    'hud.tacztycoon.vehicle_fuel_off': 'No fuel needed',
+    'hud.tacztycoon.vehicle_keys': '%s: switch seat   Shift: get out',
+    'key.tacztycoon.switch_seat': 'Switch vehicle seat', 'key.categories.tacztycoon': 'TaCZ Tycoon',
+    'message.tacztycoon.enemy_vehicle': 'A zombie %s joins the horde!',
+    'message.tacztycoon.vehicle_bounty': 'Wrecked a zombie %s: +%s',
+})
+
+# =====================================================================
 # 11. PRICES
 # =====================================================================
 price_entries = []
@@ -2306,7 +2476,7 @@ for aid, price in ATTACH_PRICE.items():
     price_entries.append(OrderedDict([('item', 'tacz:attachment'), ('nbt', '{AttachmentId:"tacz:%s"}' % aid), ('price', price)]))
 for aid_, p_ in [('raw_chlorophyte', 25.0), ('chlorophyte_ingot', 35.0), ('chlorophyte_nugget', 3.5), ('chlorophyte_block', 315.0)]:
     price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
-for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()) + list(ELEM_PART_PRICE.items()):
+for aid_, p_ in list(ARMOR_PRICE.items()) + list(GRENADE_PRICE.items()) + list(ELEM_PART_PRICE.items()) + list(VEHICLE_PRICE.items()):
     price_entries.append(OrderedDict([('item', m(aid_)), ('price', p_)]))
 price_entries.append(OrderedDict([('item', 'tacz:modern_kinetic_gun'), ('price', 50)]))
 price_entries.append(OrderedDict([('item', 'tacz:ammo'), ('price', 0.25)]))
@@ -2349,6 +2519,7 @@ SHOP['05_machines'] = ('machines', [
     offer(m('machine_frame'), 1, 350, 1), offer(m('combustion_generator'), 1, 650, 1), offer(m('arms_foundry'), 1, 2200, 1),
     offer(m('rifling_lathe'), 1, 2700, 1), offer(m('cartridge_loader'), 1, 2700, 1), offer(m('arms_fabricator'), 1, 6500, 2),
     offer(m('efficiency_chip'), 1, 1500, 2), offer(m('overclock_chip'), 1, 2000, 2), offer(m('legendary_core'), 1, 20000, 4),
+    offer(m('vehicle_bay'), 1, 9000, 2),
 ])
 SHOP['06_blueprints'] = ('blueprints', [
     offer(m('blueprint'), 1, (BLUEPRINT_PRICE[t][0] * (1 if g.startswith('tacz:') else 2)) if t != 'legendary' else 75000,
@@ -2479,6 +2650,10 @@ shaped('business/trading_post', ['WWW', 'S S', 'BCB'],
 
 SHOP['07_defence'] = ('business', [offer(m('order_board'), 1, 250), offer(m('trading_post'), 1, 400),
                                    offer(m('sentry_turret'), 1, 4500, 1)])
+SHOP['09_vehicles'] = ('vehicles', [offer(m(f'{_v}_kit'), 1, _d[2], _d[3]) for _v, _d in VEHICLES.items()] + [
+    offer(m('fuel_canister'), 4, 120, 1), offer(m('vehicle_repair_kit'), 1, 400, 1), offer(m('hmg_belt'), 4, 90, 1),
+    offer(m('autocannon_rounds'), 8, 240, 3), offer(m('tank_shell'), 4, 320, 4),
+])
 SHOP['08_licenses'] = ('licenses', [offer(m(_lid), 1, _v[4], _v[5]) for _lid, _v in LICENSES.items()])
 # the Black Market pool: the Shopkeeper shows a few of these each day, one of each per player per day
 _bm = [
@@ -2622,6 +2797,8 @@ SOUND_SUBTITLES = OrderedDict([
     ('horde_siren', 'Horde siren wails'), ('boss_roar', 'Boss roars'), ('shock_zap', 'Electricity arcs'),
     ('void_blink', 'Something blinks'), ('soul_wail', 'Soul Reaper wails'), ('drafting', 'Pencil scratches'),
     ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'),
+    ('engine_diesel', 'Engine runs'), ('engine_tank', 'Tank engine rumbles'), ('tank_cannon', 'Tank cannon fires'),
+    ('autocannon', 'Autocannon fires'), ('vehicle_mg', 'Heavy machine gun fires'),
 ])
 for _snd, _sub in SOUND_SUBTITLES.items():
     LANG[f'subtitles.tacztycoon.{_snd}'] = _sub
@@ -2807,7 +2984,7 @@ RANK_THRESHOLDS = [0, 5000, 40000, 200000, 1000000]   # keep in sync with Ranks.
 for i, r in enumerate(RANKS):
     LANG[f'tacztycoon.rank.{i}'] = r
 for cat, label in [('all', 'All'), ('business', 'Business'), ('machines', 'Machines'), ('blueprints', 'Blueprints'),
-                   ('materials', 'Materials'), ('create', 'Create'), ('mekanism', 'Mekanism'), ('gear', 'Gear'), ('supplies', 'Supplies'),
+                   ('materials', 'Materials'), ('create', 'Create'), ('mekanism', 'Mekanism'), ('gear', 'Gear'), ('vehicles', 'Vehicles'), ('supplies', 'Supplies'),
                    ('immersive', 'Immersive'), ('tinkers', 'Tinkers'), ('enchanting', 'Enchants')]:
     LANG[f'shop.tacztycoon.category.{cat}'] = label
 LANG.update({
@@ -3122,6 +3299,29 @@ def write_manual():
                  'Redstone can switch it on or off, and a comparator reads its ammo.'),
             text('Turret kills of armed undead pay the owner half the bounty (all of it with a Defence License).'),
             recipe(m('sentry_turret')))
+    chapter('vehicles', 'Armoured Vehicles', m('battle_tank_kit'),
+            items(*[m(f'{v}_kit') for v in VEHICLES]),
+            text('Buy a kit from the Shopkeeper or build one in a **Vehicle Bay**. Use the kit on the ground to deploy it; '
+                 'sneak-use an empty hand on the vehicle to pack it back up (armour, fuel and ammo are kept).'),
+            *[text(f'**{v[0]}**: {v[-1]}') for v in VEHICLES.values()],
+            head('Driving and fighting'),
+            text('Right-click to get in. WASD drives, Space brakes, Shift gets out, and the *Switch vehicle seat* key (X) moves '
+                 'you to the next free seat. The gunner aims with the mouse: left click fires the main gun, right click the '
+                 'coaxial MG. With no gunner aboard, the driver works the guns. The tank commander mans the roof MG.'),
+            text('Crew in armoured seats are safe from bullets and blasts; the vehicle takes the hits. Technical crews and the '
+                 'utility truck gunner are exposed. Vehicles run mobs over.'),
+            head('Fuel, ammo and repairs'),
+            items(m('fuel_canister'), m('tank_shell'), m('autocannon_rounds'), m('hmg_belt'), m('vehicle_repair_kit')),
+            text('Right-click a vehicle with fuel (Fuel Canisters, or diesel, gasoline and biodiesel buckets from other mods), '
+                 'ammo (sneak to load the stack) or a repair kit. Crew also reload from their own inventory.'),
+            head('Building'),
+            items(m('vehicle_bay'), *[m(p) for p in VEHICLE_PARTS]),
+            text('The Arms Fabricator makes the parts; the Vehicle Bay puts them together.'),
+            recipe(m('vehicle_bay')),
+            head('Zombie vehicles'),
+            text('From horde night 21 zombie crews bring technicals, a week later utility trucks, then APCs, and finally a '
+                 'tank on the last wave. They aim with the same red laser as the armed undead, so you can see each shot '
+                 'coming. Kill the gunner of a light vehicle to silence it. Wrecks drop vehicle parts and ammo.'))
     chapter('tips', 'Commands and Tips', 'minecraft:command_block',
             text('**/tycoon balance**, **/tycoon pay <player> <amount>**, **/tycoon top**.'),
             text('**/tycoon orders**, **/tycoon market**, **/tycoon company**, **/tycoon prestige**.'),
@@ -3155,7 +3355,7 @@ def write_v7(write_3d, item_model, tex_dir):
             if d < 1.0:
                 dot.putpixel((x, y), (255, 255, 255, int(255 * min(1.0, (1.0 - d) * 1.8))))
     dot.save(os.path.join(pdir, 'warning_dot.png'))
-    for ptype in ('aim_laser', 'aim_lock', 'danger_ring'):
+    for ptype in ('aim_laser', 'aim_lock', 'danger_ring', 'tracer'):
         write_json(os.path.join(ASSETS, f'particles/{ptype}.json'), {'textures': [f'{MODID}:warning_dot']})
     # sounds (the .ogg files come from tools/sounds.py)
     sounds = OrderedDict()
@@ -3420,6 +3620,8 @@ def main():
     ST.write(RES, write_json)
     for path, obj in LOOT_TABLES.items():
         write_json(os.path.join(DATA, f'loot_tables/{path}.json'), obj)
+    for tname, vals in VEHICLE_TAGS.items():
+        write_json(os.path.join(DATA, f'tags/items/{tname}.json'), {'replace': False, 'values': vals})
 
     write_json(os.path.join(ASSETS, 'lang/en_us.json'), LANG)
     for path, obj in RECIPES.items():
@@ -3696,6 +3898,25 @@ def write_guide():
         out.append(f'| **{gname}** | {gdesc} | {money(cost)} | {money(best)} |')
     out.append('\nRecipe: iron nugget (the pin) on top, gun steel sheets around the filler: gunpowder (frag), blaze powder (incendiary), '
                'coal or charcoal (smoke), glowstone dust (flashbang). The Cartridge Loader takes a sheet, 2 filler and a nugget for 4 grenades.\n')
+
+    out += ['\n## Armoured vehicles\n',
+            'Four vehicles: buy a kit from the Shopkeeper (Vehicles tab) or build it far cheaper in a **Vehicle Bay** from parts made in the '
+            'Arms Fabricator (armour plate, diesel engines, wheels or tracks, turret rings, guns, fire control). Use a kit on the ground to '
+            'deploy it; sneak-use an empty hand on the vehicle to pack it back into its kit (armour, fuel and ammo are kept).\n',
+            '- **Drive**: right-click to get in (the first free seat). WASD drives, Space brakes, Shift gets out. '
+            'Press the *Switch vehicle seat* key (X by default) to move to the next free seat.',
+            '- **Fight**: the gunner (or the driver while the gunner seat is empty) aims with the mouse: left click fires the main gun, '
+            'right click the coaxial MG. The tank commander works the roof MG. Crew in armoured seats are safe from bullets and blasts.',
+            '- **Fuel**: right-click with a Fuel Canister or a diesel, gasoline or biodiesel bucket from Create Diesel Generators, Immersive '
+            'Petroleum, PneumaticCraft or Immersive Engineering. `vehicles.fuelUse = 0` turns fuel off.',
+            '- **Ammo and repairs**: right-click with Tank Shells, Autocannon Rounds or Heavy MG Belts to load (sneak: the whole stack); the '
+            'crew also reload from their own inventory. A Vehicle Repair Kit restores a quarter of the armour.',
+            '- **Zombie vehicles**: from horde night 21 (`vehicles.enemyVehiclesFromNight`) zombie crews bring technicals, then utility trucks, '
+            'APCs and on the last wave a tank. They telegraph every shot with the red laser like the armed undead. Wreck them for parts.\n',
+            '| Vehicle | Build cost (Vehicle Bay) | Shop price | Shop rank |', '|---|---|---|---|']
+    for vname, vcost, vprice, vrank in GUIDE_VEHICLES:
+        out.append(f'| **{vname}** | {money(vcost)} | {money(vprice)} | {RANKS[vrank]} |')
+    out.append('')
 
     out += ['## Ammunition\n',
             'Rounds per batch (one casing batch + one bullet-head batch + one powder) by route. "Old table" is what the TaCZ Gun Smith Table used to charge per round, for comparison.\n',

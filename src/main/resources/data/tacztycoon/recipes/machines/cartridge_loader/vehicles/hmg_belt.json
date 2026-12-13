@@ -1,0 +1,29 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "cartridge_loader",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/iron"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:hmg_belt"
+  },
+  "time": 80,
+  "energy_per_tick": 30
+}

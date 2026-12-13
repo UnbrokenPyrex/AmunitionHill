@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/steel"
+      }
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/steel"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:obsidian"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:armour_plate",
+    "count": 2
+  },
+  "time": 160,
+  "energy_per_tick": 80
+}

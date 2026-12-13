@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "B": {
+      "tag": "tacztycoon:fuel_buckets"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:fuel_canister"
+  }
+}

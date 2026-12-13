@@ -1,0 +1,35 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:chain"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:dried_kelp_block"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:track_assembly"
+  },
+  "time": 240,
+  "energy_per_tick": 80
+}

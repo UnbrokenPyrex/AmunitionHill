@@ -1,0 +1,72 @@
+{
+ "texture": "tacztycoon:textures/vehicle/technical.png",
+ "zombie_texture": "tacztycoon:textures/vehicle/technical_zombie.png",
+ "parts": [
+  {
+   "name": "hull",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": null
+  },
+  {
+   "name": "turret",
+   "pivot": [
+    0.0,
+    0.68,
+    -1.55
+   ],
+   "parent": "hull"
+  },
+  {
+   "name": "gun",
+   "pivot": [
+    0.0,
+    1.7600000000000002,
+    -1.55
+   ],
+   "parent": "turret"
+  }
+ ],
+ "wheels": [
+  {
+   "mesh": "wheel",
+   "x": -0.82,
+   "y": 0.38,
+   "z": 1.5,
+   "r": 0.38,
+   "side": -1,
+   "steer": true
+  },
+  {
+   "mesh": "wheel",
+   "x": 0.82,
+   "y": 0.38,
+   "z": 1.5,
+   "r": 0.38,
+   "side": 1,
+   "steer": true
+  },
+  {
+   "mesh": "wheel",
+   "x": -0.82,
+   "y": 0.38,
+   "z": -1.5,
+   "r": 0.38,
+   "side": -1,
+   "steer": false
+  },
+  {
+   "mesh": "wheel",
+   "x": 0.82,
+   "y": 0.38,
+   "z": -1.5,
+   "r": 0.38,
+   "side": 1,
+   "steer": false
+  }
+ ],
+ "track": null
+}

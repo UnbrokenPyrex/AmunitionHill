@@ -31,6 +31,7 @@ public final class ModItems {
     public static final RegistryObject<Item> CARTRIDGE_LOADER = blockItem("cartridge_loader", ModBlocks.CARTRIDGE_LOADER);
     public static final RegistryObject<Item> ARMS_FABRICATOR = blockItem("arms_fabricator", ModBlocks.ARMS_FABRICATOR);
     public static final RegistryObject<Item> COMBUSTION_GENERATOR = blockItem("combustion_generator", ModBlocks.COMBUSTION_GENERATOR);
+    public static final RegistryObject<Item> VEHICLE_BAY = blockItem("vehicle_bay", ModBlocks.VEHICLE_BAY);
     public static final RegistryObject<Item> GUNSMITH_BENCH = ITEMS.register("gunsmith_bench",
             () -> new DescribedBlockItem(ModBlocks.GUNSMITH_BENCH.get(), new Item.Properties()));
     public static final RegistryObject<Item> DRAFTING_TABLE = ITEMS.register("drafting_table",

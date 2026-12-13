@@ -1,0 +1,50 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "vehicle_bay",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:offroad_wheel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:diesel_engine"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:heavy_mg"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:armour_plate"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:turret_ring"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:glass_panes"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:utility_truck_kit"
+  },
+  "time": 2000,
+  "energy_per_tick": 140
+}

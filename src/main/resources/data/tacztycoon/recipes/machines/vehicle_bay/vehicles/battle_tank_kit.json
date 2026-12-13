@@ -1,0 +1,50 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "vehicle_bay",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:track_assembly"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:diesel_engine"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:armour_plate"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:turret_ring"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tank_cannon"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:fire_control_computer"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:heavy_mg"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:battle_tank_kit"
+  },
+  "time": 4800,
+  "energy_per_tick": 200
+}

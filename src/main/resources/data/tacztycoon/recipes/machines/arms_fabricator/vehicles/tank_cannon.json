@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:military_barrel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_alloy_sheet"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:storage_blocks/iron"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:tank_cannon"
+  },
+  "time": 400,
+  "energy_per_tick": 140
+}

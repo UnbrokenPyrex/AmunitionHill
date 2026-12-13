@@ -1,0 +1,48 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "vehicle_bay",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:offroad_wheel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:diesel_engine"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:armour_plate"
+      },
+      "count": 10
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:turret_ring"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:autocannon"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:fire_control_computer"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:heavy_mg"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:apc_kit"
+  },
+  "time": 3200,
+  "energy_per_tick": 160
+}

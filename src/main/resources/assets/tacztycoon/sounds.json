@@ -142,5 +142,45 @@
         "name": "tacztycoon:enemy_lock"
       }
     ]
+  },
+  "engine_diesel": {
+    "subtitle": "subtitles.tacztycoon.engine_diesel",
+    "sounds": [
+      {
+        "name": "tacztycoon:engine_diesel"
+      }
+    ]
+  },
+  "engine_tank": {
+    "subtitle": "subtitles.tacztycoon.engine_tank",
+    "sounds": [
+      {
+        "name": "tacztycoon:engine_tank"
+      }
+    ]
+  },
+  "tank_cannon": {
+    "subtitle": "subtitles.tacztycoon.tank_cannon",
+    "sounds": [
+      {
+        "name": "tacztycoon:tank_cannon"
+      }
+    ]
+  },
+  "autocannon": {
+    "subtitle": "subtitles.tacztycoon.autocannon",
+    "sounds": [
+      {
+        "name": "tacztycoon:autocannon"
+      }
+    ]
+  },
+  "vehicle_mg": {
+    "subtitle": "subtitles.tacztycoon.vehicle_mg",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle_mg"
+      }
+    ]
   }
 }

@@ -42,7 +42,8 @@ public class MachineAnimRenderer<T extends BlockEntity> implements BlockEntityRe
             "arms_fabricator", List.of(FAB_HEAD, new Anim("arms_fabricator_bit", Kind.SPIN, 'y', 8, 0, 7, 40, 0, FAB_HEAD)),
             "cartridge_loader", List.of(new Anim("cartridge_loader_ram", Kind.PRESS, 'y', 0, 0, 0, -2.5F, 30),
                     new Anim("cartridge_loader_plate", Kind.STEP, 'y', 10, 0, 8, 90, 30)),
-            "combustion_generator", List.of(new Anim("combustion_generator_flywheel", Kind.SPIN, 'x', 12, 7, 8, 18, 0)));
+            "combustion_generator", List.of(new Anim("combustion_generator_flywheel", Kind.SPIN, 'x', 12, 7, 8, 18, 0)),
+            "vehicle_bay", List.of(new Anim("vehicle_bay_hoist", Kind.SLIDE, 'x', 0, 0, 0, 3.5F, 120)));
 
     public MachineAnimRenderer(BlockEntityRendererProvider.Context ctx) {
     }

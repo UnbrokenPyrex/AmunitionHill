@@ -420,6 +420,51 @@ jobs:
             shot 94_tablet_alert
             echo "kill @e[tag=v7target]" | cmd
             echo "kill @e[tag=lineup]" | cmd
+            # ---- armoured vehicles: a line-up, close-ups, driving, firing and a zombie technical
+            echo "gamemode creative TycoonCI" | cmd
+            echo "tp TycoonCI 248.5 -56 243.5 0 12" | cmd
+            sleep 4
+            for v in "technical 236.5" "utility_truck 243.5" "apc 251.5" "battle_tank 261.5"; do
+              set -- $v
+              echo "summon tacztycoon:$1 $2 -60 262.5 {Tags:[\"vshow\"],Rotation:[0f,0f]}" | cmd
+            done
+            shot 95_vehicles_line 6
+            n=0
+            for v in "technical 236.5" "utility_truck 243.5" "apc 251.5" "battle_tank 261.5"; do
+              set -- $v
+              d=$([ "$1" = battle_tank ] && echo 8 || echo 6)
+              echo "tp TycoonCI $(python3 -c "print($2 + $d * 0.62)") -57.5 $(python3 -c "print(262.5 + $d)") 148 18" | cmd
+              shot "96_vehicle_${n}_$1" 3
+              n=$((n + 1))
+            done
+            echo "tp TycoonCI 261.5 -59 252.5 0 0" | cmd
+            sleep 2
+            echo "ride TycoonCI mount @e[type=tacztycoon:battle_tank,limit=1]" | cmd
+            sleep 2; away; shot 97_tank_driver
+            echo "data get entity @e[type=tacztycoon:battle_tank,limit=1] Pos" | cmd
+            xdotool keydown w; sleep 2.5; xdotool keyup w
+            xdotool keydown a; sleep 1.0; xdotool keyup a
+            sleep 1
+            echo "data get entity @e[type=tacztycoon:battle_tank,limit=1] Pos" | cmd
+            xdotool key F5; sleep 1; xdotool key F5; sleep 1.5; shot 98_tank_third_person
+            xdotool mousedown 1; sleep 0.25; xdotool mouseup 1; sleep 0.15; shot 99_tank_fire
+            sleep 1; shot 99_tank_fire_after 0.6
+            xdotool key F5; sleep 0.5
+            echo "ride TycoonCI dismount" | cmd
+            sleep 1
+            echo "kill @e[tag=vshow]" | cmd
+            echo "gamemode survival TycoonCI" | cmd
+            echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
+            echo "tp TycoonCI 248.5 -60 250.5 0 0" | cmd
+            sleep 2
+            echo "tycoon wave vehicle 248 -60 250 technical" | cmd
+            sleep 5; shot 100_zombie_technical
+            sleep 2; shot 101_zombie_technical_aim 0
+            echo "damage @e[type=tacztycoon:technical,limit=1] 2000 minecraft:explosion by TycoonCI" | cmd
+            sleep 2; shot 102_zombie_technical_wrecked
+            echo "kill @e[type=tacztycoon:technical]" | cmd
+            echo "kill @e[type=item,distance=..40]" | cmd
+            echo "gamemode creative TycoonCI" | cmd
             echo "tp TycoonCI 206.5 -60 232.5 180 0" | cmd
             echo "gamemode survival TycoonCI" | cmd
             echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
@@ -462,6 +507,15 @@ jobs:
             exit 1
           fi
           echo "client loaded all tacztycoon models and textures cleanly"
+      - name: Check the vehicles (server log)
+        run: |
+          LOG=server/logs/latest.log
+          grep -q "TycoonCI joined the game" "$LOG" || { echo "::warning::client never joined; skipping"; exit 0; }
+          grep -E "zombie technical|has the following entity data: \[" "$LOG" | cut -c1-200 || true
+          grep -q "a zombie technical joins" "$LOG" || { echo "::error::the zombie technical did not spawn"; exit 1; }
+          grep -q "zombie technical destroyed" "$LOG" || { echo "::error::the zombie technical was not destroyed (no wreck)"; exit 1; }
+          POS=$(grep -o "has the following entity data: \[[^]]*\]" "$LOG" | tail -n 2 | sort -u | wc -l)
+          [ "$POS" = 2 ] || echo "::warning::the tank did not move when driven"
       - name: Check the v7 business features (server log)
         run: |
           LOG=server/logs/latest.log

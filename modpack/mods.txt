@@ -29,6 +29,8 @@ ae2
 ae2wtlib|applied-energistics-2-wireless-terminals|ae2-wireless-terminals
 ?applied-mekanistics
 powah
+# huge multiblock reactors and turbines, built to any size
+extreme-reactors
 pipez
 sophisticated-backpacks
 sophisticated-storage

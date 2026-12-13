@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IBI",
+    "IKI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "K": {
+      "item": "minecraft:coal_block"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:fuel_canister"
+  }
+}
