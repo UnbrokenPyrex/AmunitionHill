@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image
 
 import geo as G
+import paint as P
 
 PPU = 4          # texture pixels per model unit
 TEX_W = 512      # atlas width (also the model's texture_width, so UVs are pixels)
@@ -354,9 +355,11 @@ class Model:
                 plan.append((r, mat, face, (du, dv)))
             cube['uv'] = uv
         H = atlas.height()
-        img = np.zeros((H, TEX_W, 4), np.uint8)
+        # painted at P.HD x the UV resolution: TaCZ maps UVs by texture_width, so the extra pixels are finer detail
+        img = np.zeros((H * P.HD, TEX_W * P.HD, 4), np.uint8)
         for r, mat, face, dims in plan:
-            paint_face(img, r, mat, face, self.pal, self.rng, dims)
+            hd = tuple(v * P.HD for v in r)
+            P.paint_face(img, hd, mat, face, self.pal, self.rng, dims, getattr(self, 'label', ''))
         tex = Image.fromarray(img, 'RGBA')
         geo = {
             'format_version': '1.12.0',
@@ -389,16 +392,21 @@ def icon_include(bones):
     return inc
 
 
+def _uv_scale(geo, tex):
+    return tex.size[0] / geo['minecraft:geometry'][0]['description']['texture_width']
+
+
 def slot_icon(geo, tex):
     bones = geo['minecraft:geometry'][0]['bones']
     img = G.render(bones, tex, G.view_matrix(-90, 18, -28), (64, 64), include=icon_include(bones), margin=0.03,
-                   ambient=0.7, light=(0.3, 0.9, 0.5), supersample=4)
+                   ambient=0.7, light=(0.3, 0.9, 0.5), supersample=4, uv_scale=_uv_scale(geo, tex))
     return outline(img)
 
 
 def hud_icon(geo, tex, size=(384, 128)):
     bones = geo['minecraft:geometry'][0]['bones']
-    img = G.render(bones, tex, G.view_matrix(90, 0, 0), size, include=icon_include(bones), margin=0.04, supersample=2)
+    img = G.render(bones, tex, G.view_matrix(90, 0, 0), size, include=icon_include(bones), margin=0.04, supersample=2,
+                   uv_scale=_uv_scale(geo, tex))
     a = np.asarray(img).copy()
     mask = a[..., 3] > 40
     a[..., :3] = 235

@@ -458,6 +458,18 @@ def build_long(m, L, spec, kind):
     gh = spec.get('grip_h', 3.4 if kind != 'smg' else 3.0)
     pistol_grip(m, L, gz, rb + 0.05, 1.25, gh, furn)
     trigger_guard(m, L, gz - 2.0 if not bullpup else gz - 2.2, gz - 0.4, rb, 1.1)
+    # small controls: pins, mag and bolt release, selector, forward assist, sling points
+    for pz in (zr0 + 0.55, min(zr1 - 0.6, mz1 + 1.4)):
+        for sx in (-1, 1):
+            m.box(sx * (rw / 2) - 0.12, split - 0.42, pz - 0.14, sx * (rw / 2) + 0.12, split - 0.18, pz + 0.14, 'steel')
+    m.box(rw / 2 - 0.02, rb + 0.22, mz1 + 0.05, rw / 2 + 0.14, rb + 0.55, mz1 + 0.5, 'dark')            # mag release
+    m.box(-rw / 2 - 0.14, split - 0.38, mz1 + 0.25, -rw / 2 + 0.02, split + 0.08, mz1 + 0.85, 'steel')  # bolt release
+    sz = (gz - 0.9) if not bullpup else (gz + 0.6)
+    m.box(-rw / 2 - 0.12, rb + 0.3, sz - 0.45, -rw / 2 + 0.02, rb + 0.55, sz + 0.25, 'dark')            # selector
+    m.box(-rw / 2 - 0.16, rb + 0.36, sz - 0.12, -rw / 2 - 0.1, rb + 0.49, sz + 0.12, 'steel')
+    if kind == 'rifle' and not bullpup:
+        m.box(rw / 2 - 0.05, by - 0.05, ez + 1.05, rw / 2 + 0.32, by + 0.3, ez + 1.6, 'steel')         # forward assist
+    m.box(-0.15, by - 0.1 - hh / 2 - 0.38, zh0 + 0.55, 0.15, by - 0.1 - hh / 2 + 0.02, zh0 + 0.85, 'metal')  # sling swivel
     # stock
     if not bullpup:
         st = spec.get('stock', 'solid')
@@ -525,6 +537,17 @@ def build_pistol(m, L, spec):
           rot=[spec.get('grip_angle', 14), 0, 0], pivot=piv)
     # trigger guard, trigger, hammer
     trigger_guard(m, L, mz0 - 1.9, mz0 - 0.1, frame_bot + 0.05, 1.0)
+    # slide stop, takedown lever, mag release, safety, front serrations, ejection port
+    m.box(-0.67, frame_top - 0.32, mz0 - 0.7, -0.53, frame_top - 0.06, mz0 + 0.9, 'dark')
+    m.box(-0.66, frame_top - 0.5, zm + 1.5, -0.53, frame_top - 0.2, zm + 1.9, 'steel')
+    m.box(0.53, frame_bot + 0.12, mz0 - 0.55, 0.67, frame_bot + 0.48, mz0 - 0.15, 'dark')
+    m.box(-sw / 2 - 0.12, slide_bot - 0.1, back - 1.0, -sw / 2 + 0.02, slide_bot + 0.22, back - 0.45, 'steel')
+    for i in range(3):
+        z = zm + 0.75 + i * 0.3
+        m.box(-sw / 2 - 0.03, slide_bot + 0.25, z, sw / 2 + 0.03, slide_top - 0.2, z + 0.1, 'dark', bone=slide_bone)
+    if not spec.get('slide_cut'):
+        m.box(sw / 2 - 0.02, by - 0.15, zm + (back - zm) * 0.38, sw / 2 + 0.03, slide_top - 0.15, zm + (back - zm) * 0.58, 'dark',
+              bone=slide_bone)
     hb = L.find('hammer') or None
     m.box(-0.15, slide_top - 0.6, back - 0.1, 0.15, slide_top + 0.05, back + 0.35, 'dark', **({'bone': hb} if hb else {}))
     ctx = dict(by=by, zr0=zm + (back - zm) * 0.3, zr1=back - 0.3, zh0=zm + 0.6, top=slide_top, bot=frame_bot)
@@ -616,6 +639,7 @@ def build_rocket(m, L, spec):
 def build(gid, spec, skeleton):
     L = Layout(skeleton)
     m = Model(skeleton['_base'], skeleton, palette_for(spec), gid)
+    m.label = spec.get('label', 'TYCOON ARMS ' + gid.upper().replace('_', ' '))
     kind = ARCHETYPE[skeleton['_base']]
     if kind == 'pistol':
         build_pistol(m, L, spec)
