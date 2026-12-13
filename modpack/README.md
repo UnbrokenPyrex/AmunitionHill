@@ -21,6 +21,8 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   and reach full numbers by night 8; tougher kinds come later (soldiers around day 5, juggernauts around day 12,
   demolishers around day 22). The first horde comes on night 14, then every 7th night: 3 waves the first time, one
   more each time up to 6, a Warlord from the second, the Overlord from night 42. You can't sleep through a horde night.
+- **Armoured vehicles.** Buy or build a technical, a utility truck, an APC or a battle tank. From night 21 the dead
+  bring vehicles of their own to the hordes.
 - **Dodge the shots.** Every enemy burst is announced by a red laser and a rising whine; when the gun flashes, move or
   duck: the burst goes where you were.
 - **Firing slots.** Armed undead never shoot through iron bars, fences or leaves, but your TaCZ bullets do: build bars
@@ -41,7 +43,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 ## What is in it
 
 - **Guns and the business**: Timeless and Classics Zero with TaCZ Tycoon (machines, blueprints, orders, companies,
-  market, turrets, hordes, the Tycoon Tablet).
+  market, turrets, hordes, the Tycoon Tablet, and armoured vehicles: technicals, utility trucks, APCs and tanks).
 - **Tech**: Create and its addons (Crafts & Additions, Big Cannons, Steam 'n' Rails, Connected, New Age, Slice & Dice,
   Enchantment Industry, Copycats+, Jetpack...), Mekanism with Generators, Tools and Additions, Applied Energistics 2,
   Powah, Extreme Reactors (build-to-size reactors and turbines), Pipez, Immersive Engineering, PneumaticCraft, Sophisticated Backpacks and Storage, Functional Storage.

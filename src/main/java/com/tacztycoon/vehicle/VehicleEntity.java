@@ -144,6 +144,7 @@ public class VehicleEntity extends Entity {
         setMaxUpStep(type.step);
         if (!level.isClientSide) {
             setHealth(type.maxHealth);
+            setFuel(Math.min(type.fuelCapacity, FUEL_PER_ITEM)); // a summoned vehicle starts with a little fuel
         }
     }
 
@@ -235,6 +236,10 @@ public class VehicleEntity extends Entity {
 
     public double speed() {
         return speed;
+    }
+
+    private boolean creativeDriver() {
+        return getControllingPassenger() instanceof Player p && p.getAbilities().instabuild;
     }
 
     public boolean needsFuel() {
@@ -526,7 +531,7 @@ public class VehicleEntity extends Entity {
 
     /** Throttle -1..1, steer -1 (right) .. 1 (left), brake. */
     void drive(float throttle, float steer, boolean brake) {
-        if (needsFuel() && getFuel() <= 0) {
+        if (needsFuel() && getFuel() <= 0 && !creativeDriver()) {
             throttle = 0.0F;
         }
         double target = throttle > 0 ? type.maxSpeed * throttle : (throttle < 0 ? type.maxSpeed * 0.45D * throttle : 0.0D);
@@ -630,7 +635,7 @@ public class VehicleEntity extends Entity {
             aimFromCrew();
             fireFromCrew();
             // fuel: driving burns it, idling with a driver a little
-            if (needsFuel() && getControllingPassenger() != null) {
+            if (needsFuel() && getControllingPassenger() != null && !creativeDriver()) {
                 double rate = TycoonConfig.COMMON.vehicleFuelUse.get();
                 fuelUsed += type.fuelPerTick * rate * (moved > 0.02D ? Math.min(1.0D, moved / type.maxSpeed) + 0.1D : 0.08D);
                 if (fuelUsed >= 1.0D) {

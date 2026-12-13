@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:battle_tank_kit"
+    },
+    "title": "Heavy Armour",
+    "subtitle": "A battle tank",
+    "description": [
+      "A 120 mm cannon, two machine guns and armour that shrugs off bullets. Bring a gunner and a commander."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          240,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_convoy"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tacztycoon:battle_tank_kit",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tacztycoon:tank_shell",
+        "count": 8
+      }
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 30
+    }
+  }
+}

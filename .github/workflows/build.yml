@@ -234,6 +234,8 @@ jobs:
           done
           if ! grep -q "TycoonCI joined the game" server/logs/latest.log; then
             echo "::warning::client never joined"; tail -n 60 client/console.log; tail -n 40 client/logs/latest.log
+            for f in client/crash-reports/*.txt; do [ -f "$f" ] && { echo "===== $f"; head -n 90 "$f"; }; done
+            grep -n -B2 -A30 "Exception\|Caused by" client/logs/latest.log | head -n 150
           else
             echo "client joined"
             mkdir -p shots
@@ -446,10 +448,10 @@ jobs:
             xdotool keydown a; sleep 1.0; xdotool keyup a
             sleep 1
             echo "data get entity @e[type=tacztycoon:battle_tank,limit=1] Pos" | cmd
-            xdotool key F5; sleep 1; xdotool key F5; sleep 1.5; shot 98_tank_third_person
+            xdotool key F5; sleep 1.5; shot 98_tank_third_person
             xdotool mousedown 1; sleep 0.25; xdotool mouseup 1; sleep 0.15; shot 99_tank_fire
             sleep 1; shot 99_tank_fire_after 0.6
-            xdotool key F5; sleep 0.5
+            xdotool key F5; sleep 0.3; xdotool key F5; sleep 0.5
             echo "ride TycoonCI dismount" | cmd
             sleep 1
             echo "kill @e[tag=vshow]" | cmd

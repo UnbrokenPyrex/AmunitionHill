@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "bigreactors:basic_reactorcontroller"
+    },
+    "title": "Critical Mass",
+    "subtitle": "Build a reactor",
+    "description": [
+      "Extreme Reactors are multiblocks you build to any size: casing, a controller, fuel rods and a power tap.",
+      "Bigger and better-cooled reactors make more power from the same fuel. Pair a reactor with a turbine for",
+      "even more. The Extreme Book explains every part."
+    ],
+    "groups": {
+      "Industry": {
+        "position": [
+          160,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "industry_yellorium"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "bigreactors:basic_reactorcontroller",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 20
+    }
+  }
+}
