@@ -50,6 +50,9 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.IntValue hordeNightInterval;
         public final ForgeConfigSpec.IntValue hordeWaves;
         public final ForgeConfigSpec.IntValue hordeStartWaves;
+        public final ForgeConfigSpec.IntValue hordeWaveEvery;
+        public final ForgeConfigSpec.DoubleValue hordeStartSize;
+        public final ForgeConfigSpec.BooleanValue resetOtherModScaling;
         public final ForgeConfigSpec.IntValue hordeFirstNight;
         public final ForgeConfigSpec.DoubleValue aimTimeScale;
         public final ForgeConfigSpec.IntValue armedUndeadFromDay;
@@ -213,9 +216,17 @@ public final class TycoonConfig {
             hordeFirstNight = b.comment("The night of the first horde (night 1 is the first night). After it, one every hordeNightInterval",
                             "nights. 0 = the same as hordeNightInterval.")
                     .defineInRange("hordeFirstNight", 0, 0, 100000);
-            hordeStartWaves = b.comment("If above 0: the first horde night has this many waves and each later one adds a wave,",
-                            "up to hordeWaves. 0 = every horde night has hordeWaves waves.")
-                    .defineInRange("hordeStartWaves", 0, 0, 20);
+            hordeStartWaves = b.comment("If above 0: the first horde night has this many waves and later ones add a wave (one every",
+                            "hordeWaveEvery horde nights), up to hordeWaves. 0 = every horde night has hordeWaves waves.")
+                    .defineInRange("hordeStartWaves", 2, 0, 20);
+            hordeWaveEvery = b.comment("How many horde nights it takes to add a wave (with hordeStartWaves). 1 = one more every horde night.")
+                    .defineInRange("hordeWaveEvery", 2, 1, 100);
+            hordeStartSize = b.comment("Waves on the first horde night are this big (a share of full size); each later horde night adds",
+                            "10% until they are full size. 1.0 = full size from the start.")
+                    .defineInRange("hordeStartSize", 0.6D, 0.1D, 1.0D);
+            resetOtherModScaling = b.comment("Take other mods' time-based stat bonuses (Improved Mobs and the like) off the armed undead,",
+                            "so they follow this mod's horde curve: a little more health per horde night survived, and per wave.")
+                    .define("resetOtherModScaling", true);
             noSleepOnHordeNights = b.comment("Players cannot sleep through a horde night (from dusk) or during a wave.")
                     .define("noSleepOnHordeNights", true);
             waveSizeMultiplier = b.comment("Multiplier for the number of enemies in each wave.")
@@ -224,7 +235,7 @@ public final class TycoonConfig {
                     .defineInRange("waveRewardCash", 100.0D, 0.0D, 1.0E6D);
             overlordFromDay = b.comment("From this in-game day on, horde nights end with the Overlord instead of the Warlord",
                             "(hordes of 7+ waves always do). -1 = never.")
-                    .defineInRange("overlordFromDay", 30, -1, 100000);
+                    .defineInRange("overlordFromDay", 55, -1, 100000);
             logEnemyShots = b.comment("Log the first shot of each armed enemy (for testing).")
                     .define("logEnemyShots", false);
             b.pop();

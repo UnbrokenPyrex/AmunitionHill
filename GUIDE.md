@@ -360,16 +360,16 @@ The dead have found the gun racks. These zombies carry real TaCZ guns (including
 |---|---|---|---|
 | **Gunner Zombie** | Pistols, SMGs and shotguns (Scrap and Standard) | Overworld at night | $15 |
 | **Zombie Soldier** | Assault rifles in tactical armour; better aim | Overworld at night from day 3 | $25 |
-| **Juggernaut** | LMGs and auto shotguns, heavy armour, 90 health, shrugs off knockback | Overworld at night from day 8 | $60 |
+| **Juggernaut** | LMGs and auto shotguns, heavy helmet and vest, 70 health, shrugs off knockback | Overworld at night from day 8 | $60 |
 | **Blaze Trooper** | Blaze Elemental Arms; fireproof, sets you alight | The Nether | $35 |
 | **Frost Raider** | Glacier, Avalanche and marksman rifles; chills and slows you | Snowy biomes from day 3 | $35 |
-| **Warlord** | Minigun or a Legendary; 320 health, boss bar, calls reinforcements | Last wave of a horde | $500 |
-| **Shock Trooper** | Storm guns; hits stun, and every few seconds it arcs lightning into everyone near its target | Overworld at night from day 10; horde waves 3+ | $45 |
-| **Soul Reaper** | Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt | The Nether, and the Overworld from day 12; horde waves 4+ | $50 |
-| **Demolisher** | Mini-boss: 140 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds | Overworld at night from day 15; horde waves 5+ | $120 |
-| **Overlord** | Boss: 650 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded | Last wave of late horde nights (day 30+) and of 7+ wave hordes | $1500 |
+| **Warlord** | Minigun or a Legendary; 200 health, boss bar, calls reinforcements | Last wave of a horde | $500 |
+| **Shock Trooper** | Storm guns; hits stun, and every few seconds it arcs lightning into everyone near its target | Overworld at night from day 10; hordes from the 2nd horde night | $45 |
+| **Soul Reaper** | Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt | The Nether, and the Overworld from day 12; hordes from the 3rd horde night | $50 |
+| **Demolisher** | Mini-boss: 95 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds | Overworld at night from day 15; hordes from the 5th horde night | $120 |
+| **Overlord** | Boss: 360 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded | Last wave of late horde nights (day 55+) and of 7+ wave hordes | $1500 |
 
-**Horde nights.** Every 7th night (config `hordeNightInterval`), at dusk, waves of armed undead come for every player in the Overworld: 5 waves (config `hordeWaves`), each bigger and tougher than the last, with Juggernauts from wave 3, elemental troopers from wave 3-4, Demolishers from wave 5 and a **Warlord** boss in the last wave (the **Overlord** from day 30, and in hordes of 7+ waves). A boss bar counts what is left. Each wave cleared pays $100 x the wave number to everyone in the fight, and seeing the whole horde through gives each player a roll on the horde reward table (blueprints up to Legendary, ammo, grenades, cash, sometimes a War Horn). You can't sleep through a horde night. If everyone dies or runs more than 160 blocks away for 30 seconds, the horde wins and the rest of it crumbles to dust.
+**Horde nights.** Every 7th night (config `hordeNightInterval`), at dusk, waves of armed undead come for every player in the Overworld, each wave bigger and tougher than the last. Hordes ramp up slowly: 2 waves at 60% size the first time, then 10% bigger each horde night and one more wave every second horde night, up to 5 (configs `hordeStartWaves`, `hordeWaveEvery`, `hordeStartSize`, `hordeWaves`). Shock Troopers join from the 2nd horde night, Juggernauts and Soul Reapers from the 3rd, elemental troopers from the 4th, Demolishers from the 5th. A horde of 4+ waves ends with a **Warlord** boss (the **Overlord** from day 55, config `overlordFromDay`, and in hordes of 7+ waves). Later waves and later horde nights add a little health (at most +60%). A boss bar counts what is left. Each wave cleared pays $100 x the wave number to everyone in the fight, and seeing the whole horde through gives each player a roll on the horde reward table (blueprints up to Legendary, ammo, grenades, cash, sometimes a War Horn). You can't sleep through a horde night. If everyone dies or runs more than 160 blocks away for 30 seconds, the horde wins and the rest of it crumbles to dust.
 
 **War Horn** ($600 at the Shopkeeper, rank 1, or from horde rewards): blow it to start a horde on yourself (and anyone within 48 blocks) whenever you like.
 

@@ -19,10 +19,11 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   Agriculture) and Beyond (the End and space). New players get the book; press **U** to open it.
 - **A danger curve, not a wall.** The first two nights bring only ordinary monsters. Armed undead appear from night 3
   and reach full numbers by night 8; tougher kinds come later (soldiers around day 5, juggernauts around day 12,
-  demolishers around day 22). The first horde comes on night 14, then every 7th night: 3 waves the first time, one
-  more each time up to 6, a Warlord from the second, the Overlord from night 42. You can't sleep through a horde night.
-- **Armoured vehicles.** Buy or build a technical, a utility truck, an APC or a battle tank. From night 21 the dead
-  bring vehicles of their own to the hordes.
+  demolishers around day 22). The first horde comes on night 14, then every 7th night, and hordes ramp up slowly:
+  2 small waves on nights 14 and 21, a wave more every second horde night up to 6, the first Warlord on night 42 and
+  the Overlord from night 63. You can't sleep through a horde night.
+- **Armoured vehicles.** Buy or build a technical, a utility truck, an APC or a battle tank. The dead
+  bring vehicles of their own to the hordes from night 35.
 - **Dodge the shots.** Every enemy burst is announced by a red laser and a rising whine; when the gun flashes, move or
   duck: the burst goes where you were.
 - **Firing slots.** Armed undead never shoot through iron bars, fences or leaves, but your TaCZ bullets do: build bars

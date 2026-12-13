@@ -28,6 +28,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MoveThroughVillageGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
@@ -91,8 +92,9 @@ public class TycoonEnemy extends Zombie {
         return Zombie.createAttributes()
                 .add(Attributes.MAX_HEALTH, kind.health)
                 .add(Attributes.ARMOR, kind.armor)
-                .add(Attributes.ARMOR_TOUGHNESS, kind == EnemyKind.OVERLORD ? 8.0D : kind.isBoss() || kind == EnemyKind.DEMOLISHER ? 6.0D
-                        : kind == EnemyKind.JUGGERNAUT ? 4.0D : 0.0D)
+                // the heavy kinds also wear heavy tactical armour (armour points, toughness and bullet resistance of its own),
+                // so their own armour stays modest: stacked together it used to soak three quarters of every bullet
+                .add(Attributes.ARMOR_TOUGHNESS, kind.isBoss() ? 2.0D : 0.0D)
                 .add(Attributes.MOVEMENT_SPEED, kind.speed)
                 .add(Attributes.ATTACK_DAMAGE, kind.meleeDamage)
                 .add(Attributes.FOLLOW_RANGE, Math.max(40.0D, kind.maxRange + 16.0D))
@@ -232,10 +234,7 @@ public class TycoonEnemy extends Zombie {
             case JUGGERNAUT, WARLORD, DEMOLISHER, OVERLORD -> {
                 gear(EquipmentSlot.HEAD, "tacztycoon:heavy_tactical_helmet", Items.NETHERITE_HELMET);
                 gear(EquipmentSlot.CHEST, "tacztycoon:heavy_tactical_vest", Items.NETHERITE_CHESTPLATE);
-                if (kind == EnemyKind.JUGGERNAUT || kind == EnemyKind.DEMOLISHER) {
-                    gear(EquipmentSlot.LEGS, "tacztycoon:heavy_tactical_leggings", Items.CHAINMAIL_LEGGINGS);
-                    gear(EquipmentSlot.FEET, "tacztycoon:heavy_tactical_boots", Items.CHAINMAIL_BOOTS);
-                }
+                // helmet and vest only: a full heavy set (40% bullet resistance on top of the armour) made them bullet sponges
             }
             case BLAZE_TROOPER -> gear(EquipmentSlot.HEAD, "tacztycoon:tactical_helmet", Items.GOLDEN_HELMET);
         }
@@ -312,6 +311,9 @@ public class TycoonEnemy extends Zombie {
         if (level().isClientSide) {
             return;
         }
+        if (tickCount == 2 || tickCount == 40) {
+            settleStats();
+        }
         // arm (summoned with NBT, so finalizeSpawn didn't run) and draw; retry now and then if TaCZ wasn't ready
         if (!drawn && (tickCount == 3 || tickCount % 60 == 0)) {
             if (getMainHandItem().isEmpty()) {
@@ -363,10 +365,10 @@ public class TycoonEnemy extends Zombie {
             if (target != null && --summonCooldown <= 0) {
                 boolean overlord = kind == EnemyKind.OVERLORD;
                 summonCooldown = (overlord ? 400 : 300) + getRandom().nextInt(200);
-                int n = getHealth() < getMaxHealth() * 0.5F ? 3 : 2;
+                int n = (getHealth() < getMaxHealth() * 0.5F ? 2 : 1) + (overlord ? 1 : 0);
                 callReinforcements(sl, n, overlord
-                        ? new EnemyKind[]{EnemyKind.SOLDIER, EnemyKind.JUGGERNAUT, EnemyKind.DEMOLISHER, EnemyKind.SHOCK_TROOPER}
-                        : new EnemyKind[]{EnemyKind.GUNNER, EnemyKind.SOLDIER});
+                        ? new EnemyKind[]{EnemyKind.SOLDIER, EnemyKind.SOLDIER, EnemyKind.SHOCK_TROOPER, EnemyKind.JUGGERNAUT}
+                        : new EnemyKind[]{EnemyKind.GUNNER, EnemyKind.GUNNER, EnemyKind.SOLDIER});
             }
         }
         if (target == null || !target.isAlive()) {
@@ -405,7 +407,7 @@ public class TycoonEnemy extends Zombie {
         // the Overlord raises a shield when badly hurt
         if (kind == EnemyKind.OVERLORD && --shieldCooldown <= 0 && getHealth() < getMaxHealth() * 0.5F) {
             shieldCooldown = 500;
-            addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1));
+            addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 0));
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANTED_HIT, getX(), getY() + 1.5, getZ(), 60, 1.0, 1.2, 1.0, 0.2);
             sl.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 2.0F, 0.6F);
         }
@@ -473,6 +475,60 @@ public class TycoonEnemy extends Zombie {
             }
         }
         return hurt;
+    }
+
+    /** Our own stat modifiers (wave and horde growth); anything else on these attributes came from another mod. */
+    public static final UUID WAVE_BOOST = UUID.fromString("8d3b8c2e-6f0b-4a8e-9a55-3c1f7b0e2a11");
+    public static final UUID LEVEL_BOOST = UUID.fromString("2f6c1a90-4b7e-4d3c-8e21-7a5d9c3b1e44");
+    private static final java.util.concurrent.atomic.AtomicInteger STRIP_LOGS = new java.util.concurrent.atomic.AtomicInteger();
+    private static final net.minecraft.world.entity.ai.attributes.Attribute[] SCALED = {Attributes.MAX_HEALTH, Attributes.ATTACK_DAMAGE,
+            Attributes.MOVEMENT_SPEED, Attributes.KNOCKBACK_RESISTANCE, Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS};
+
+    /**
+     * Keeps the armed undead on this mod's own difficulty curve: other mods' time-based stat bonuses (Improved Mobs and the
+     * like) are taken off, and armed undead outside a wave grow a little with each horde night that has passed instead.
+     */
+    private void settleStats() {
+        boolean wasFull = getHealth() >= getMaxHealth() - 0.01F;
+        if (TycoonConfig.COMMON.resetOtherModScaling.get()) {
+            // keep ours, the worn armour's and held weapon's, and active potion effects'; the rest is other mods' scaling
+            java.util.Set<UUID> keep = new java.util.HashSet<>();
+            keep.add(WAVE_BOOST);
+            keep.add(LEVEL_BOOST);
+            for (EquipmentSlot slot : EquipmentSlot.values()) {
+                getItemBySlot(slot).getAttributeModifiers(slot).values().forEach(m -> keep.add(m.getId()));
+            }
+            for (MobEffectInstance effect : getActiveEffects()) {
+                effect.getEffect().getAttributeModifiers().values().forEach(m -> keep.add(m.getId()));
+            }
+            int removed = 0;
+            for (net.minecraft.world.entity.ai.attributes.Attribute attr : SCALED) {
+                net.minecraft.world.entity.ai.attributes.AttributeInstance inst = getAttribute(attr);
+                if (inst == null) {
+                    continue;
+                }
+                for (AttributeModifier mod : new java.util.ArrayList<>(inst.getModifiers())) {
+                    if (!keep.contains(mod.getId())) {
+                        inst.removeModifier(mod.getId());
+                        removed++;
+                    }
+                }
+            }
+            if (removed > 0 && (TycoonConfig.COMMON.logEnemyShots.get() || STRIP_LOGS.getAndIncrement() < 3)) {
+                com.tacztycoon.TaczTycoon.LOGGER.info("TaCZ Tycoon: took {} stat bonuses from other mods off a {} ({} max health now)",
+                        removed, kind.id, getMaxHealth());
+            }
+        }
+        net.minecraft.world.entity.ai.attributes.AttributeInstance hp = getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null && wave == null && hp.getModifier(LEVEL_BOOST) == null && hp.getModifier(WAVE_BOOST) == null) {
+            double grow = com.tacztycoon.wave.WaveManager.levelBoost(level().getDayTime() / 24000L);
+            if (grow > 0) {
+                hp.addPermanentModifier(new AttributeModifier(LEVEL_BOOST, "Horde level", grow, AttributeModifier.Operation.MULTIPLY_BASE));
+            }
+        }
+        if (wasFull || getHealth() > getMaxHealth()) {
+            setHealth(getMaxHealth());
+        }
     }
 
     private void callReinforcements(ServerLevel level, int count, EnemyKind[] kinds) {

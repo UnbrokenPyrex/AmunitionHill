@@ -97,14 +97,15 @@ public final class WaveManager {
     public static int test(ServerLevel level, BlockPos pos, int wave) {
         Wave w = new Wave(UUID.randomUUID(), level, pos, wave, false);
         w.wave = wave;
-        List<EnemyKind> plan = Wave.plan(wave, 1, level.getRandom());
+        List<EnemyKind> plan = Wave.plan(wave, w.tier, 1, level.getRandom());
         int n = 0;
         for (EnemyKind k : plan) {
             if (w.spawnOne(k, pos) != null) {
                 n++;
             }
         }
-        TaczTycoon.LOGGER.info("TaCZ Tycoon wave test: spawned {} of {} enemies for wave {} ({})", n, plan.size(), wave, plan);
+        TaczTycoon.LOGGER.info("TaCZ Tycoon wave test: spawned {} of {} enemies for wave {} at horde level {} ({})", n, plan.size(), wave,
+                w.tier, plan);
         return n;
     }
 
@@ -195,16 +196,45 @@ public final class WaveManager {
         }
     }
 
-    /** Waves on the horde night that falls on this day: rising from hordeStartWaves by one per horde night. */
+    /**
+     * Waves on the horde night that falls on this day: hordeStartWaves the first time, then one more every hordeWaveEvery
+     * horde nights, up to hordeWaves.
+     */
     public static int hordeNightWaves(long day) {
         int max = TycoonConfig.COMMON.hordeWaves.get();
         int startWaves = TycoonConfig.COMMON.hordeStartWaves.get();
-        int every = Math.max(1, TycoonConfig.COMMON.hordeNightInterval.get());
         if (startWaves <= 0) {
             return max;
         }
         long nth = Math.max(1, hordeNumber(day));   // 1 for the first horde night
-        return (int) Math.max(1, Math.min(max, startWaves + nth - 1));
+        long step = Math.max(1, TycoonConfig.COMMON.hordeWaveEvery.get());
+        return (int) Math.max(1, Math.min(max, startWaves + (nth - 1) / step));
+    }
+
+    /** How many horde nights came before this day (the night that ends this day not counted). */
+    public static int hordesPassed(long day) {
+        int every = TycoonConfig.COMMON.hordeNightInterval.get();
+        int first = firstHordeNight();
+        if (every <= 0 || day < first) {
+            return 0;
+        }
+        return (int) Math.min(1000, (day - first) / every + 1);
+    }
+
+    /** The horde level of waves started on this day: the horde night's number on a horde night, else the hordes so far. */
+    public static int hordeLevel(long day, boolean hordeNight) {
+        long n = hordeNight ? hordeNumber(day) : 0;
+        return (int) Math.max(1, n > 0 ? n : hordesPassed(day));
+    }
+
+    /** Extra health for armed undead outside waves: a little more for every horde night survived. */
+    public static double levelBoost(long day) {
+        return Math.min(0.4D, 0.04D * hordesPassed(day));
+    }
+
+    /** How big waves are at a horde level: hordeStartSize at the first, growing 10% a horde night to full size. */
+    public static double levelSize(int tier) {
+        return Math.min(1.0D, TycoonConfig.COMMON.hordeStartSize.get() + 0.1D * Math.max(0, tier - 1));
     }
 
     /** The night of the first horde (1-based). */
@@ -239,9 +269,9 @@ public final class WaveManager {
         int every = TycoonConfig.COMMON.hordeNightInterval.get();
         int from = TycoonConfig.COMMON.armedUndeadFromDay.get();
         TaczTycoon.LOGGER.info("TaCZ Tycoon danger curve: armed undead from day {} (all of them from day {}), kinds appear {}x later,"
-                        + " first horde on night {}, then every {} nights, with {} to {} waves", from,
+                        + " first horde on night {}, then every {} nights, with {} to {} waves (one more every {} horde nights)", from,
                 from + TycoonConfig.COMMON.armedUndeadRampDays.get(), TycoonConfig.COMMON.enemyDayScale.get(), firstHordeNight(), every,
-                hordeNightWaves(firstHordeNight() - 1L), TycoonConfig.COMMON.hordeWaves.get());
+                hordeNightWaves(firstHordeNight() - 1L), TycoonConfig.COMMON.hordeWaves.get(), TycoonConfig.COMMON.hordeWaveEvery.get());
     }
 
     @SubscribeEvent
@@ -282,6 +312,8 @@ public final class WaveManager {
         final BlockPos center;
         final int maxWaves;
         final boolean hordeNight;
+        /** The horde level: 1 on the first horde night, 2 on the second and so on; decides which kinds come and how many. */
+        final int tier;
         final Set<UUID> players = new HashSet<>();
         final Set<UUID> alive = new HashSet<>();
         final ServerBossEvent bar;
@@ -303,6 +335,7 @@ public final class WaveManager {
             this.center = center;
             this.maxWaves = maxWaves;
             this.hordeNight = hordeNight;
+            this.tier = hordeLevel(level.getDayTime() / 24000L, hordeNight);
             this.bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
         }
 
@@ -346,7 +379,7 @@ public final class WaveManager {
         void next() {
             wave++;
             queue.clear();
-            queue.addAll(plan(wave, Math.max(1, players.size()), level.getRandom()));
+            queue.addAll(plan(wave, tier, Math.max(1, players.size()), level.getRandom()));
             if (wave == maxWaves && maxWaves >= (hordeNight ? 4 : 3)) {
                 queue.add(boss());
             }
@@ -402,34 +435,38 @@ public final class WaveManager {
             return overlord ? EnemyKind.OVERLORD : EnemyKind.WARLORD;
         }
 
-        /** How likely each enemy is in a given wave: gunners early, elites and specialists later. */
-        static int weight(EnemyKind k, int wave) {
+        /**
+         * How likely each enemy is in a wave: gunners early, elites and specialists in later waves, and the heavy kinds only once
+         * a few horde nights have passed (shock troopers from the 2nd, juggernauts and soul reapers from the 3rd, blaze and frost
+         * troopers from the 4th, demolishers from the 5th).
+         */
+        static int weight(EnemyKind k, int wave, int tier) {
             return switch (k) {
-                case GUNNER -> Math.max(10, 60 - 8 * wave);
-                case SOLDIER -> wave >= 2 ? 15 + 4 * wave : 0;
-                case JUGGERNAUT -> wave >= 3 ? 3 * wave : 0;
-                case BLAZE_TROOPER, FROST_RAIDER -> wave >= 4 ? 6 : 0;
-                case SHOCK_TROOPER -> wave >= 3 ? 4 + wave : 0;
-                case SOUL_REAPER -> wave >= 4 ? 3 + wave : 0;
-                case DEMOLISHER -> wave >= 5 ? 2 + wave / 2 : 0;
+                case GUNNER -> Math.max(12, 60 - 8 * wave);
+                case SOLDIER -> wave >= 2 || tier >= 2 ? 12 + 3 * wave : 0;
+                case SHOCK_TROOPER -> tier >= 2 && wave >= 2 ? 2 + wave : 0;
+                case JUGGERNAUT -> tier >= 3 && wave >= 3 ? 2 * wave - 2 : 0;
+                case SOUL_REAPER -> tier >= 3 && wave >= 3 ? 1 + wave : 0;
+                case BLAZE_TROOPER, FROST_RAIDER -> tier >= 4 && wave >= 3 ? 5 : 0;
+                case DEMOLISHER -> tier >= 5 && wave >= 4 ? 1 + wave / 2 : 0;
                 case WARLORD, OVERLORD -> 0;
             };
         }
 
-        /** What a wave is made of: more and tougher enemies as it goes on, and with more players. */
-        static List<EnemyKind> plan(int wave, int players, RandomSource random) {
-            double size = TycoonConfig.COMMON.waveSizeMultiplier.get() * (1.0D + 0.5D * (players - 1));
-            int count = (int) Math.round((4 + wave * 2.5D) * size);
+        /** What a wave is made of: more and tougher enemies as it goes on, on later horde nights, and with more players. */
+        static List<EnemyKind> plan(int wave, int tier, int players, RandomSource random) {
+            double size = TycoonConfig.COMMON.waveSizeMultiplier.get() * (1.0D + 0.5D * (players - 1)) * levelSize(tier);
+            int count = Math.max(2, (int) Math.round((4 + wave * 2.0D) * size));
             int total = 0;
             for (EnemyKind k : EnemyKind.values()) {
-                total += weight(k, wave);
+                total += weight(k, wave, tier);
             }
             List<EnemyKind> out = new ArrayList<>();
             for (int i = 0; i < count; i++) {
                 int r = random.nextInt(Math.max(1, total));
                 EnemyKind pick = EnemyKind.GUNNER;
                 for (EnemyKind k : EnemyKind.values()) {
-                    r -= weight(k, wave);
+                    r -= weight(k, wave, tier);
                     if (r < 0) {
                         pick = k;
                         break;
@@ -661,11 +698,15 @@ public final class WaveManager {
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
             mob.setWave(id);
             mob.setPersistenceRequired();
-            // later waves hit harder
-            double boost = 0.12D * Math.max(0, wave - 1) + 0.25D * Math.max(0, players.size() - 1);
+            // later waves and later horde nights are a little tougher (bosses half as much: they are tough already)
+            double boost = Math.min(0.6D, 0.05D * Math.max(0, wave - 1) + 0.04D * Math.max(0, tier - 1));
+            if (kind.isBoss()) {
+                boost *= 0.5D;
+            }
+            boost += 0.2D * Math.max(0, players.size() - 1);
             if (boost > 0 && mob.getAttribute(Attributes.MAX_HEALTH) != null) {
-                mob.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(UUID.fromString(
-                        "8d3b8c2e-6f0b-4a8e-9a55-3c1f7b0e2a11"), "Horde wave", boost, AttributeModifier.Operation.MULTIPLY_BASE));
+                mob.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(TycoonEnemy.WAVE_BOOST,
+                        "Horde wave", boost, AttributeModifier.Operation.MULTIPLY_BASE));
                 mob.setHealth(mob.getMaxHealth());
             }
             ServerPlayer target = null;

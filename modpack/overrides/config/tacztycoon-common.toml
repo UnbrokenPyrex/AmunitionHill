@@ -1,8 +1,10 @@
 # Ammunition Hill - Last Stand: hardcore only, and a danger curve that starts gentle and keeps rising.
 #  - the first two nights have no armed undead; from night 3 they come in, at full strength by night 8
 #  - tougher kinds arrive 1.5x later than usual (soldiers ~day 5, juggernauts ~day 12, demolishers ~day 22)
-#  - the first horde comes on night 14, then every 7th night (21, 28, 35 ...): 3 waves the first time (no boss), then
-#    one more wave each time up to 6 (with a Warlord), the Overlord from night 42; nobody sleeps through a horde night
+#  - the first horde comes on night 14, then every 7th night (21, 28, 35 ...), and hordes grow slowly: 2 small waves on
+#    nights 14 and 21, 3 on 28 and 35, 4 on 42 and 49 (the first Warlord), 5 on 56 and 63 (the Overlord from 63), 6 from 70;
+#    waves start at 60% size and grow 10% a horde night; juggernauts from the 3rd horde, demolishers from the 5th
+#  - zombie vehicles from night 35 (technicals; trucks +7, APCs +14, a tank +21); nobody sleeps through a horde night
 
 [hardcore]
 	forceHardcore = true
@@ -16,7 +18,13 @@
 	hordeFirstNight = 14
 	#How long the armed undead aim (red laser, rising whine) before each burst; the aim locks with a flash 0.4 s before the shot
 	aimTimeScale = 1.0
-	hordeStartWaves = 3
+	hordeStartWaves = 2
+	hordeWaveEvery = 2
+	hordeStartSize = 0.6
 	hordeWaves = 6
-	overlordFromDay = 41
+	overlordFromDay = 62
+	resetOtherModScaling = true
 	noSleepOnHordeNights = true
+
+[vehicles]
+	enemyVehiclesFromNight = 35
