@@ -755,8 +755,28 @@ def _material(f, P, edge, cols, cscale, seed, zombie, wh, gx, gy):
         base = base + band[:, None] * 70
         base = np.where((edge < 1)[:, None], hexrgb('#111111'), base)
         if zombie:
-            crack = noise3(P, 0.04, seed + 70) > 0.72
-            base = np.where(crack[:, None], hexrgb('#d0d8d8'), base)
+            # grime creeping up from the bottom, and one bullet impact with spider-web cracks per pane
+            grime = np.clip((t - 0.45) * 1.6 + (noise3(P, 0.08, seed + 71) - 0.5) * 0.6, 0, 1)
+            base = _mix(base, np.tile(hexrgb('#4a3e2c'), (n, 1)), grime * 0.75)
+            W, H = max(wh[0], 1), max(wh[1], 1)
+            c = f.pts[0] * 7.31 + f.pts[2] * 3.17
+            h = math.sin(float(c[0] * 12.9898 + c[1] * 78.233 + c[2] * 37.719 + seed)) * 43758.5453
+            r1, r2 = h - math.floor(h), (h * 7.13) - math.floor(h * 7.13)
+            if r1 < 0.75 and W > 8 and H > 6:
+                ix, iy = W * (0.25 + 0.5 * r1), H * (0.25 + 0.4 * r2)
+                dx, dy = gx - ix, gy - iy
+                rad = np.sqrt(dx * dx + dy * dy)
+                ang = np.arctan2(dy, dx)
+                spokes = 7
+                k = (ang / (2 * np.pi) * spokes + r2 * 3) % 1.0
+                wob = (noise3(P, 0.05, seed + 72) - 0.5) * 0.18
+                reach = min(W, H) * (0.45 + 0.4 * r1)
+                spoke = (np.abs(k - 0.5 + wob) * rad < 0.55) & (rad < reach)
+                ring = (np.abs(rad - reach * 0.35) < 0.5) | (np.abs(rad - reach * 0.7) < 0.5)
+                ring &= noise3(P, 0.06, seed + 73) > 0.35
+                cracks = (spoke | ring) & (rad > 1.2)
+                base = np.where(cracks[:, None], hexrgb('#c8d2d2'), base)
+                base = np.where((rad < 1.3)[:, None], hexrgb('#0a0c0c'), base)
         return base
     if mat == 'lens':
         r2 = ((gx - wh[0] / 2) ** 2 + (gy - wh[1] / 2) ** 2) / max(1, (min(wh) / 2) ** 2)
