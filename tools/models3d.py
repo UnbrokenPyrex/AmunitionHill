@@ -14,9 +14,11 @@ import random
 import zlib
 from collections import OrderedDict
 
+import numpy as np
 from PIL import Image
 
 FRAMES = 8
+HD = 2  # texture pixels per model pixel: block-model UVs are normalised, so the extra pixels are finer detail
 
 
 def hexc(s):
@@ -69,7 +71,86 @@ def _px(img, x, y, c):
         img.putpixel((x, y), c)
 
 
+def _np_rng(rng):
+    return np.random.default_rng(rng.randrange(1 << 30))
+
+
+def _smooth(nr, w, h, cell):
+    gw, gh = max(2, w // max(1, cell) + 2), max(2, h // max(1, cell) + 2)
+    g = Image.fromarray((nr.random((gh, gw)) * 255).astype(np.uint8), 'L').resize((w + cell, h + cell), Image.BICUBIC)
+    return np.asarray(g, np.float32)[:h, :w] / 255.0
+
+
+def _ramp(pal, t):
+    r = np.array([c[:3] for c in pal], np.float32)
+    t = np.clip(t, 0, 1) * (len(r) - 1)
+    i = np.clip(t.astype(int), 0, len(r) - 2)
+    f = (t - i)[..., None]
+    return r[i] * (1 - f) + r[i + 1] * f
+
+
+def _put(img, x0, y0, a):
+    img.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA'), (x0, y0))
+
+
 def paint_panel(img, x0, y0, w, h, pal, rng, rivets=True, seams=False, side=True):
+    """Painted steel plate: mottled paint lit from above, a bevelled edge, rivets, panel seams, chipped edges showing
+    bare metal, grime and rain streaks low down, and now and then a stencilled label."""
+    if w < 2 or h < 2:
+        return paint_panel_px(img, x0, y0, w, h, pal, rng, rivets, seams, side)
+    nr = _np_rng(rng)
+    yy = np.linspace(0, 1, h)[:, None] * np.ones((1, w), np.float32)
+    lit = (0.62 - 0.22 * yy) if side else np.full((h, w), 0.6, np.float32)
+    t = lit + (_smooth(nr, w, h, max(3, min(w, h) // 2)) - 0.5) * 0.16 + (nr.random((h, w)) - 0.5) * 0.08
+    a = np.zeros((h, w, 4), np.float32)
+    a[..., 3] = 255
+    a[..., :3] = _ramp(pal, t)
+    o, d, m, l, hi = (np.array(c[:3], np.float32) for c in pal)
+    e = HD
+    if w > 2 * e and h > 2 * e:
+        a[:e, :, :3] = l if side else m
+        a[:, :e, :3] = l * 0.9 + m * 0.1
+        a[-e:, :, :3] = d
+        a[:, -e:, :3] = d
+        a[:e, :e, :3] = hi
+    if seams and w >= 12 * HD:
+        for sx in range(8 * HD, w - 2 * HD, 8 * HD):
+            a[e:-e, sx, :3] = d
+            a[e:-e, sx + 1, :3] = l
+    if rivets and w >= 6 * HD and h >= 6 * HD:
+        for rx, ry in ((2 * e, 2 * e), (w - 2 * e - 2, 2 * e), (2 * e, h - 2 * e - 2), (w - 2 * e - 2, h - 2 * e - 2)):
+            a[ry:ry + 2, rx:rx + 2, :3] = l
+            a[ry, rx, :3] = hi
+            a[ry + 1, rx + 1, :3] = o
+            if ry + 2 < h:
+                a[ry + 2, rx:rx + 2, :3] *= 0.7
+    # chipped edges
+    ys, xs = np.mgrid[0:h, 0:w]
+    dist = np.minimum(np.minimum(xs, w - 1 - xs), np.minimum(ys, h - 1 - ys)).astype(np.float32)
+    chip = (nr.random((h, w)) < np.clip(1 - dist / (2.0 * HD), 0, 1) * 0.045) & (dist >= e)
+    a[chip, :3] = l * 0.55 + np.array(PAL['chrome'][2][:3], np.float32) * 0.45
+    if side:
+        # grime low down and rain streaks
+        g = np.clip((yy - 0.5) * 2.0, 0, 1) * (0.5 + _smooth(nr, w, h, 3 * HD))
+        a[..., :3] *= (1 - np.clip(g, 0, 1) * 0.35)[..., None]
+        if h >= 6 * HD and w > 2 * e + 1:
+            for _ in range(max(1, w // (6 * HD))):
+                sx = int(nr.integers(e, w - e))
+                ln = int(nr.integers(h // 4, h))
+                a[e:min(h - e, e + ln), sx, :3] *= 0.82
+        # a stencilled label on big plates
+        if w >= 12 * HD and h >= 8 * HD and nr.random() < 0.35:
+            lw, lh = min(w // 2, 7 * HD), 3 * HD
+            lx, ly = int(nr.integers(2 * e, w - lw - 2 * e)), int(nr.integers(2 * e, h - lh - 2 * e))
+            col = np.array([220, 200, 120] if nr.random() < 0.5 else [215, 215, 205], np.float32)
+            a[ly:ly + lh, lx:lx + lw, :3] = a[ly:ly + lh, lx:lx + lw, :3] * 0.25 + col * 0.75
+            for k in range(lx + 1, lx + lw - 1, 2):
+                if nr.random() < 0.7:
+                    a[ly + 1:ly + lh - 1, k, :3] *= 0.45
+    _put(img, x0, y0, a)
+
+
+def paint_panel_px(img, x0, y0, w, h, pal, rng, rivets=True, seams=False, side=True):
     o, d, m, l, hi = pal
     for y in range(h):
         for x in range(w):
@@ -96,6 +177,24 @@ def paint_panel(img, x0, y0, w, h, pal, rng, rivets=True, seams=False, side=True
 
 
 def paint_metal(img, x0, y0, w, h, pal, rng, horizontal=True):
+    """Polished round stock: a bright specular band along the long axis, soft falloff, faint tarnish."""
+    if w < 2 or h < 2:
+        return paint_metal_px(img, x0, y0, w, h, pal, rng, horizontal)
+    nr = _np_rng(rng)
+    across = h if horizontal else w
+    t = (np.arange(across) / max(1, across - 1)).astype(np.float32)
+    band = np.abs(t - 0.32)
+    prof = np.clip(1.0 - band * 1.9, 0, 1) ** 1.6 * 0.85 + 0.12
+    prof = prof + np.exp(-((t - 0.32) / 0.07) ** 2) * 0.25
+    v = prof[:, None] * np.ones((1, w)) if horizontal else prof[None, :] * np.ones((h, 1))
+    v = v + (nr.random((h, w)) - 0.5) * 0.05 - (_smooth(nr, w, h, 3 * HD) > 0.75) * 0.12
+    a = np.zeros((h, w, 4), np.float32)
+    a[..., 3] = 255
+    a[..., :3] = _ramp(pal, v)
+    _put(img, x0, y0, a)
+
+
+def paint_metal_px(img, x0, y0, w, h, pal, rng, horizontal=True):
     """Polished round stock: a bright stripe along the long axis."""
     o, d, m, l, hi = pal
     across = h if horizontal else w
@@ -139,27 +238,31 @@ def paint_brick(img, x0, y0, w, h, pal, rng):
 
 
 def paint_noise(img, x0, y0, w, h, pal, rng):
-    o, d, m, l, hi = pal
-    for y in range(h):
-        for x in range(w):
-            r = rng.random()
-            _px(img, x0 + x, y0 + y, d if r < 0.3 else l if r > 0.9 else m)
+    if w < 1 or h < 1:
+        return
+    nr = _np_rng(rng)
+    t = 0.5 + (_smooth(nr, w, h, 2 * HD) - 0.5) * 0.3 + (nr.random((h, w)) - 0.5) * 0.35
+    a = np.zeros((h, w, 4), np.float32)
+    a[..., 3] = 255
+    a[..., :3] = _ramp(pal, t)
+    _put(img, x0, y0, a)
 
 
 def paint_hazard_band(img, x0, y0, w, h, rng, base='olive'):
     paint_panel(img, x0, y0, w, h, PAL[base], rng, rivets=False, seams=True)
     yellow, black = hexc('#e0b020'), hexc('#161616')
-    for y in range(max(0, h - 2), h):
+    for y in range(max(0, h - 2 * HD), h):
         for x in range(w):
-            _px(img, x0 + x, y0 + y, yellow if ((x + y) // 2) % 2 == 0 else black)
+            _px(img, x0 + x, y0 + y, yellow if ((x + y) // (2 * HD)) % 2 == 0 else black)
 
 
 def paint_vent(img, x0, y0, w, h, rng):
     paint_panel(img, x0, y0, w, h, PAL['gunmetal'], rng, rivets=False)
     if w >= 3 and h >= 3:
-        for y in range(1, h - 1):
-            for x in range(1, w - 1):
-                _px(img, x0 + x, y0 + y, PAL['dark'][0] if y % 2 else PAL['gunmetal'][3])
+        for y in range(HD, h - HD):
+            for x in range(HD, w - HD):
+                k = y % (2 * HD)
+                _px(img, x0 + x, y0 + y, PAL['dark'][0] if k >= HD else PAL['gunmetal'][3] if k == 0 else PAL['gunmetal'][2])
 
 
 def paint_screen(img, x0, y0, w, h, rng, lit, frame):
@@ -536,18 +639,18 @@ def build(name, boxes, animated_glow=True):
     has_glow = any(_face_mat(b, d) in GLOWING for b in boxes for d in DIRS)
 
     def texture(lit, frame):
-        img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+        img = Image.new('RGBA', (size * HD, size * HD), (0, 0, 0, 0))
         for (bi, d), rect in rects.items():
             rng = random.Random(zlib.crc32(f'{name}/{bi}/{d}'.encode()))
-            paint(img, _face_mat(boxes[bi], d), rect, d, rng, lit, frame)
+            paint(img, _face_mat(boxes[bi], d), tuple(v * HD for v in rect), d, rng, lit, frame)
         return img
 
     off = texture(False, 0)
     on = None
     if has_glow:
-        strip = Image.new('RGBA', (size, size * FRAMES))
+        strip = Image.new('RGBA', (size * HD, size * HD * FRAMES))
         for f in range(FRAMES):
-            strip.paste(texture(True, f), (0, f * size))
+            strip.paste(texture(True, f), (0, f * size * HD))
         on = strip
 
     def element(bi, tex_key, glow):
@@ -719,6 +822,55 @@ MACHINES['vehicle_bay'] = [
     B((11, 8.5, 12.5), (14.5, 9.5, 13.5), 'gunmetal'),
     B((10.5, 7.2, 12.6), (11.5, 9.5, 13.4), 'copper'),
     B((13.5, 9, 12.5), (14.5, 10, 13.5), 'lamp_green'),
+]
+
+# ---- extra detail: pipes, cables, bands, bolts and plates on top of the base shapes
+MACHINES['arms_foundry'] += [
+    B((0.7, 2.6, 1.7), (15.3, 3.4, 15.3), 'gunmetal', skip=('down',)),          # steel bands round the brickwork
+    B((0.7, 7.6, 1.7), (15.3, 8.4, 15.3), 'gunmetal', skip=('down',)),
+    B((7.2, 13.2, 5.3), (8.8, 13.8, 6.0), 'ceramic'),                           # crucible pour spout
+    B((11.5, 16, 12.5), (13.5, 16.4, 14.5), 'dark'),                            # stack cap
+    B((1.5, 10.2, 0.5), (3.0, 11.0, 1.0), 'brass'),                             # nameplate
+    B((14.2, 1.0, 3.0), (15.6, 2.0, 7.0), 'copper', rot=(22.5, 'x', (14.9, 1.5, 5.0))),  # gas feed
+]
+MACHINES['rifling_lathe'] += [
+    B((12.6, 9.0, 11.3), (13.1, 13.5, 11.8), 'copper'),                         # coolant line and nozzle
+    B((11.0, 13.0, 11.3), (13.1, 13.5, 11.8), 'copper'),
+    B((10.8, 11.8, 11.0), (11.3, 13.5, 11.8), 'brass'),
+    B((5.5, 8.0, 3.2), (15.5, 8.3, 3.6), 'chrome'),                             # lead screw
+    B((0.2, 5.2, 2.8), (1.0, 6.0, 13.2), 'rubber'),                             # cable along the bed
+    B((1.2, 9.2, 13.2), (3.0, 13.0, 13.6), 'notices'),                          # spec sheet on the motor housing
+]
+MACHINES['arms_fabricator'] += [
+    B((14.1, 4.0, 2.6), (14.6, 8.0, 3.1), 'rubber'),                            # cable up the screen arm
+    B((2.5, 4.0, 15.0), (13.5, 4.6, 15.6), 'rubber'),                           # cable tray at the back
+    B((11.0, 4.0, 11.5), (12.0, 12.0, 12.5), 'chrome'),                         # guide rail and coolant pipe
+    B((4.5, 13.0, 10.2), (5.0, 15.5, 10.7), 'copper'),
+    B((1.2, 1.5, 0.6), (4.0, 3.5, 0.9), 'brass'),                               # nameplate
+    B((12.0, 1.5, 0.6), (14.5, 3.5, 0.9), 'hazard_band'),
+]
+MACHINES['cartridge_loader'] += [
+    B((12.6, 12.0, 6.4), (13.2, 16.0, 7.0), 'brass'),                           # primer feed tube
+    B((12.4, 15.6, 6.2), (13.4, 16.2, 7.2), 'chrome'),
+    B((2.5, 5.0, 2.0), (7.5, 5.4, 6.0), 'chrome'),                              # case tray rim
+    B((9.0, 2.0, 14.0), (13.0, 3.0, 15.0), 'dark'),
+    B((1.5, 1.2, 0.6), (4.5, 1.8, 0.9), 'brass'),                               # nameplate
+]
+MACHINES['combustion_generator'] += [
+    B((4.2, 16.0, 9.2), (5.8, 16.6, 10.8), 'dark'),                             # exhaust cap
+    B((9.5, 4.0, 13.0), (10.2, 9.5, 13.7), 'copper'),                           # fuel line
+    B((10.2, 9.0, 13.0), (13.0, 9.7, 13.7), 'copper'),
+    B((2.5, 8.5, 2.6), (5.5, 9.5, 2.9), 'brass'),                               # nameplate
+    B((14.0, 9.0, 9.0), (14.5, 11.0, 9.5), 'rubber'),                           # output cable
+    B((14.0, 11.0, 9.0), (16.0, 11.5, 9.5), 'rubber'),
+]
+MACHINES['vehicle_bay'] += [
+    B((0.3, 14.3, 7.4), (0.7, 15.7, 8.6), 'chrome'),                            # gantry pulleys and cable
+    B((15.3, 14.3, 7.4), (15.7, 15.7, 8.6), 'chrome'),
+    B((1.0, 15.0, 7.8), (15.0, 15.2, 8.2), 'dark'),
+    B((3.0, 1.5, 0.3), (6.0, 3.0, 0.6), 'hazard_band'),                         # floor warning plates
+    B((10.0, 1.5, 0.3), (13.0, 3.0, 0.6), 'hazard_band'),
+    B((13.8, 5.0, 14.2), (14.2, 10.0, 14.6), 'rubber'),                         # welder hose
 ]
 
 BENCH = legs(1, 15, 1, 15, 10, 'gunmetal') + [
