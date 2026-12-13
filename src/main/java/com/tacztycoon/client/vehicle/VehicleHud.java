@@ -24,9 +24,10 @@ public class VehicleHud implements IGuiOverlay {
         Font font = mc.font;
         int w = 150;
         List<VehicleGeometry.Weapon> weapons = v.weapons();
-        int h = 46 + weapons.size() * 10;
+        int h = 52 + weapons.size() * 10;
+        // top right, clear of the hotbar, hearts and food
         int x = sw - w - 6;
-        int y = sh - h - 6;
+        int y = 6;
         g.fill(x, y, x + w, y + h, 0xA0101410);
         g.fill(x, y, x + 2, y + h, v.isZombie() ? 0xFFB03030 : 0xFF6B8F3A);
         g.drawString(font, Component.translatable("entity.tacztycoon." + v.type().id), x + 6, y + 4, 0xFFE8E0C8, false);
@@ -36,29 +37,29 @@ public class VehicleHud implements IGuiOverlay {
         g.drawString(font, seatName, x + w - 4 - font.width(seatName), y + 4, 0xFFAAAAAA, false);
         // armour and fuel bars
         float hp = v.getHealth() / v.type().maxHealth;
-        bar(g, x + 6, y + 16, w - 12, hp, hp > 0.5F ? 0xFF5FB04A : hp > 0.25F ? 0xFFE0B23A : 0xFFD04030);
+        bar(g, x + 6, y + 15, w - 12, hp, hp > 0.5F ? 0xFF5FB04A : hp > 0.25F ? 0xFFE0B23A : 0xFFD04030);
         g.drawString(font, Component.translatable("hud.tacztycoon.vehicle_armour", Math.round(v.getHealth()), Math.round(v.type().maxHealth)),
-                x + 8, y + 15, 0xFFFFFFFF, false);
+                x + 8, y + 16, 0xFFFFFFFF, false);
         if (v.needsFuel()) {
             float fuel = v.getFuel() / (float) v.type().fuelCapacity;
-            bar(g, x + 6, y + 28, w - 12, fuel, fuel > 0.15F ? 0xFF4A7FB0 : 0xFFD04030);
+            bar(g, x + 6, y + 26, w - 12, fuel, fuel > 0.15F ? 0xFF4A7FB0 : 0xFFD04030);
             g.drawString(font, Component.translatable("hud.tacztycoon.vehicle_fuel", v.getFuel(), v.type().fuelCapacity),
                     x + 8, y + 27, 0xFFFFFFFF, false);
         } else {
             g.drawString(font, Component.translatable("hud.tacztycoon.vehicle_fuel_off"), x + 8, y + 27, 0xFF888888, false);
         }
         double kmh = Math.hypot(v.getX() - v.xo, v.getZ() - v.zo) * 20.0D * 3.6D;
-        String spd = Math.round(kmh) + " km/h";
-        g.drawString(font, spd, x + w - 6 - font.width(spd), y + 27 + 10, 0xFFE8E0C8, false);
-        int ly = y + 40;
+        g.drawString(font, Component.translatable("hud.tacztycoon.vehicle_speed", Math.round(kmh)), x + 6, y + 39, 0xFFE8E0C8, false);
+        int ly = y + 51;
         for (int i = 0; i < weapons.size(); i++) {
             VehicleGeometry.Weapon wp = weapons.get(i);
             VehicleType.Gun gun = VehicleType.Gun.of(wp.kind());
             Component name = Component.translatable(VehicleClient.weaponKey(wp));
             int ammo = v.ammo(i);
-            int color = ammo > 0 ? 0xFFE8E0C8 : 0xFFD04030;
+            boolean free = mc.player.getAbilities().instabuild || v.isZombie();
+            int color = ammo > 0 || free ? 0xFFE8E0C8 : 0xFFD04030;
             g.drawString(font, name, x + 6, ly, color, false);
-            String a = ammo + " / " + VehicleEntity.ammoCap(gun);
+            String a = free ? "\u221e" : ammo + " / " + VehicleEntity.ammoCap(gun);
             g.drawString(font, a, x + w - 6 - font.width(a), ly, color, false);
             if (i == 0 && gun == VehicleType.Gun.CANNON && v.reload() > 0) {
                 float r = 1.0F - v.reload() / (float) gun.cooldown;
@@ -68,8 +69,8 @@ public class VehicleHud implements IGuiOverlay {
         }
         if (VehicleClient.crewsWeapon(mc.player, v) || v.getControllingPassenger() == mc.player) {
             Component hint = Component.translatable("hud.tacztycoon.vehicle_keys", VehicleClient.SWITCH_SEAT.getTranslatedKeyMessage())
-                    .withStyle(ChatFormatting.DARK_GRAY);
-            g.drawString(font, hint, sw - 6 - font.width(hint), y - 10, 0xFF888888, true);
+                    .withStyle(ChatFormatting.GRAY);
+            g.drawString(font, hint, sw - 6 - font.width(hint), y + h + 3, 0xFFAAAAAA, true);
         }
         // a simple gun sight for the gunner
         if (VehicleClient.crewsWeapon(mc.player, v) && mc.options.getCameraType().isFirstPerson()) {

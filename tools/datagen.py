@@ -2456,7 +2456,7 @@ LANG.update({
     'tooltip.tacztycoon.vehicle_state': 'Armour %s / %s, fuel %s / %s',
     'tooltip.tacztycoon.vehicle_deploy': 'Use on the ground to deploy. Sneak-use an empty hand on it to pack it up again.',
     'hud.tacztycoon.vehicle_armour': 'Armour %s / %s', 'hud.tacztycoon.vehicle_fuel': 'Fuel %s / %s',
-    'hud.tacztycoon.vehicle_fuel_off': 'No fuel needed',
+    'hud.tacztycoon.vehicle_fuel_off': 'No fuel needed', 'hud.tacztycoon.vehicle_speed': '%s km/h',
     'hud.tacztycoon.vehicle_keys': '%s: switch seat   Shift: get out',
     'key.tacztycoon.switch_seat': 'Switch vehicle seat', 'key.categories.tacztycoon': 'TaCZ Tycoon',
     'message.tacztycoon.enemy_vehicle': 'A zombie %s joins the horde!',

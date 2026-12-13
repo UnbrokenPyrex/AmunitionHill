@@ -284,8 +284,9 @@ def build_tank():
         rl.add(box(-0.07, -0.04, -0.07, 0.07, 0.04, -0.06, 'redlens'))
         hull.add(at(rl, x=sx * 1.3, y=1.42, z=-3.5))
     # --- driver's position: hatch and three periscopes on the glacis
-    hull.add(at(hatch(0.26, P), x=0.0, y=1.63, z=2.55))
-    for dx in (-0.22, 0.0, 0.22):
+    # (on the right of the gun, as on most tanks, so the driver's view is not straight down the barrel)
+    hull.add(at(hatch(0.26, P), x=-0.52, y=1.63, z=2.55))
+    for dx in (-0.74, -0.52, -0.3):
         hull.add(at(periscope(0.16, P), x=dx, y=1.6, z=2.88, rx=-14))
     # driver's vision bump and glacis bolts
     hull.add(bolt_row((-1.3, 1.53, 2.4), (1.3, 1.53, 2.4), 12, (0, 1, 0)))
@@ -457,7 +458,7 @@ def build_tank():
                          'roller': roller},
         'wheels': wheels,
         'track': {'link': track_link(0.62, 0.3), 'pitch': 0.3, 'x': 1.32, 'path': path},
-        'seats': [('driver', 'hull', (0.0, 0.38, 2.45), True), ('gunner', 'turret', (0.72, 1.15, -0.45), True),
+        'seats': [('driver', 'hull', (-0.52, 0.36, 2.45), True), ('gunner', 'turret', (0.72, 1.15, -0.45), True),
                   ('commander', 'turret', (-0.72, 1.33, -0.45), True)],
         'weapons': [('cannon', 'cannon', 'gun', (0.0, T0 + 0.36, 0.1 + 1.55 + 4.6)),
                     ('coax', 'mg', 'gun', (0.22, T0 + 0.34, 0.1 + 1.55 + 0.32)),

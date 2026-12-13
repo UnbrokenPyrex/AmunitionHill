@@ -462,7 +462,10 @@ jobs:
             echo "tp TycoonCI 248.5 -60 250.5 0 0" | cmd
             sleep 2
             echo "tycoon wave vehicle 248 -60 250 technical" | cmd
-            sleep 5; shot 100_zombie_technical
+            sleep 1
+            echo "execute as TycoonCI at @s run tp @s ~ ~ ~ facing entity @e[type=tacztycoon:technical,limit=1]" | cmd
+            sleep 4; shot 100_zombie_technical
+            echo "execute as TycoonCI at @s run tp @s ~ ~ ~ facing entity @e[type=tacztycoon:technical,limit=1]" | cmd
             sleep 2; shot 101_zombie_technical_aim 0
             echo "damage @e[type=tacztycoon:technical,limit=1] 2000 minecraft:explosion by TycoonCI" | cmd
             sleep 2; shot 102_zombie_technical_wrecked

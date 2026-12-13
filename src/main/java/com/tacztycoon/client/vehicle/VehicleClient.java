@@ -130,6 +130,28 @@ public final class VehicleClient {
             }
         }
 
+        /**
+         * Third person in a vehicle: pull the camera further back and up than the vanilla 4 blocks, so it sits behind
+         * the vehicle instead of inside its hull. Camera#move and #getMaxZoom are protected: reached by reflection.
+         */
+        @SubscribeEvent
+        public static void onCamera(net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles event) {
+            net.minecraft.client.Camera cam = event.getCamera();
+            Minecraft mc = Minecraft.getInstance();
+            if (!cam.isDetached() || mc.player == null || !(mc.player.getVehicle() instanceof VehicleEntity v) || !CameraAccess.ok()) {
+                return;
+            }
+            double want = switch (v.type()) {
+                case BATTLE_TANK -> 10.0D;
+                case APC -> 9.0D;
+                case UTILITY_TRUCK -> 7.0D;
+                default -> 6.5D;
+            };
+            double up = v.type() == VehicleType.BATTLE_TANK || v.type() == VehicleType.APC ? 1.6D : 1.1D;
+            CameraAccess.move(cam, 0.0D, up, 0.0D);
+            CameraAccess.move(cam, -CameraAccess.maxZoom(cam, want - 4.0D), 0.0D, 0.0D);
+        }
+
         /** Crew at a gun fire it with the mouse; they don't swing at blocks or use items. */
         @SubscribeEvent
         public static void onInteract(InputEvent.InteractionKeyMappingTriggered event) {
@@ -174,6 +196,45 @@ public final class VehicleClient {
             this.z = v.getZ();
             this.pitch = (float) (0.8D + rel * 0.55D);
             this.volume = (float) (0.55D + rel * 0.6D) * (v.type() == VehicleType.BATTLE_TANK ? 1.4F : 1.0F);
+        }
+    }
+
+    /** Reflection into Camera's protected move / getMaxZoom (SRG names; remapped in a dev environment). */
+    static final class CameraAccess {
+        private static java.lang.reflect.Method move;
+        private static java.lang.reflect.Method zoom;
+        private static boolean failed;
+
+        static boolean ok() {
+            if (move == null && !failed) {
+                try {
+                    move = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findMethod(net.minecraft.client.Camera.class, "m_90568_",
+                            double.class, double.class, double.class);
+                    zoom = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findMethod(net.minecraft.client.Camera.class, "m_90566_",
+                            double.class);
+                } catch (RuntimeException e) {
+                    failed = true;
+                    TaczTycoon.LOGGER.info("TaCZ Tycoon: vehicle camera distance not available ({})", e.toString());
+                }
+            }
+            return !failed && move != null && zoom != null;
+        }
+
+        static void move(net.minecraft.client.Camera cam, double z, double y, double x) {
+            try {
+                move.invoke(cam, z, y, x);
+            } catch (ReflectiveOperationException e) {
+                failed = true;
+            }
+        }
+
+        static double maxZoom(net.minecraft.client.Camera cam, double d) {
+            try {
+                return (double) zoom.invoke(cam, d);
+            } catch (ReflectiveOperationException e) {
+                failed = true;
+                return 0.0D;
+            }
         }
     }
 
