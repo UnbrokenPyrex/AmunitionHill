@@ -214,6 +214,8 @@ jobs:
           cp server/mods/*.jar client/mods/
           # JEI on the client only: its "+" button must work through this mod's own packet
           ONLY=jei python3 .github/scripts/fetch_mods.py client/mods
+          # JEI's config library has a network channel, so the server needs it too
+          cp client/mods/mezz_config*.jar server/mods/ 2>/dev/null || true
           printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:3\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
       - name: Start server, start client, build the showcase, take screenshots
         run: |
