@@ -40,12 +40,17 @@ public final class ClientModEvents {
             MenuScreens.register(ModMenus.GUNSMITH_BENCH.get(), GunsmithBenchScreen::new);
             MenuScreens.register(ModMenus.DRAFTING_TABLE.get(), DraftingTableScreen::new);
             MenuScreens.register(ModMenus.SENTRY_TURRET.get(), com.tacztycoon.client.screen.SentryTurretScreen::new);
+            com.tacztycoon.client.vehicle.VehicleClient.init();
         });
     }
 
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.GRENADE.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.SHELL.get(), ThrownItemRenderer::new);
+        for (var vt : ModEntities.VEHICLES.values()) {
+            event.registerEntityRenderer(vt.get(), com.tacztycoon.client.vehicle.VehicleRenderer::new);
+        }
         event.registerBlockEntityRenderer(ModBlockEntities.MACHINE.get(), MachineAnimRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GENERATOR.get(), MachineAnimRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GUNSMITH_BENCH.get(), GunsmithBenchRenderer::new);
@@ -62,6 +67,11 @@ public final class ClientModEvents {
     }
 
     @SubscribeEvent
+    public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(com.tacztycoon.client.render.EnemyGear.LAYER, com.tacztycoon.client.render.EnemyGear::createLayer);
+    }
+
+    @SubscribeEvent
     public static void onRegisterModels(ModelEvent.RegisterAdditional event) {
         MachineAnimRenderer.models().forEach(event::register);
         event.register(com.tacztycoon.client.render.SentryTurretRenderer.HEAD);
@@ -73,10 +83,17 @@ public final class ClientModEvents {
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.AIM_LASER.get(), com.tacztycoon.client.particle.WarningParticle.Laser::new);
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.AIM_LOCK.get(), com.tacztycoon.client.particle.WarningParticle.Lock::new);
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.DANGER_RING.get(), com.tacztycoon.client.particle.WarningParticle.Ring::new);
+        event.registerSpriteSet(com.tacztycoon.registry.ModParticles.TRACER.get(), com.tacztycoon.client.particle.WarningParticle.Tracer::new);
     }
 
     @SubscribeEvent
     public static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
         event.registerAboveAll("balance", new BalanceHud());
+        event.registerAboveAll("vehicle", new com.tacztycoon.client.vehicle.VehicleHud());
+    }
+
+    @SubscribeEvent
+    public static void onReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(com.tacztycoon.client.vehicle.VehicleModels.INSTANCE);
     }
 }

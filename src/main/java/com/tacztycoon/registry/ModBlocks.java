@@ -36,6 +36,7 @@ public final class ModBlocks {
     public static final RegistryObject<Block> CARTRIDGE_LOADER = machine("cartridge_loader", MachineType.CARTRIDGE_LOADER);
     public static final RegistryObject<Block> ARMS_FABRICATOR = machine("arms_fabricator", MachineType.ARMS_FABRICATOR);
     public static final RegistryObject<Block> COMBUSTION_GENERATOR = machine("combustion_generator", null);
+    public static final RegistryObject<Block> VEHICLE_BAY = machine("vehicle_bay", MachineType.VEHICLE_BAY);
 
     public static final RegistryObject<Block> GUNSMITH_BENCH = BLOCKS.register("gunsmith_bench",
             () -> new GunsmithBenchBlock(BlockBehaviour.Properties.of()

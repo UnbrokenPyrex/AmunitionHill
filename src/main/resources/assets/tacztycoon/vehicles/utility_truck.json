@@ -1,0 +1,72 @@
+{
+ "texture": "tacztycoon:textures/vehicle/utility_truck.png",
+ "zombie_texture": "tacztycoon:textures/vehicle/utility_truck_zombie.png",
+ "parts": [
+  {
+   "name": "hull",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": null
+  },
+  {
+   "name": "turret",
+   "pivot": [
+    0.0,
+    1.92,
+    -0.25
+   ],
+   "parent": "hull"
+  },
+  {
+   "name": "gun",
+   "pivot": [
+    0.0,
+    2.6399999999999997,
+    -0.25
+   ],
+   "parent": "turret"
+  }
+ ],
+ "wheels": [
+  {
+   "mesh": "wheel",
+   "x": -0.9,
+   "y": 0.46,
+   "z": 1.62,
+   "r": 0.46,
+   "side": -1,
+   "steer": true
+  },
+  {
+   "mesh": "wheel",
+   "x": 0.9,
+   "y": 0.46,
+   "z": 1.62,
+   "r": 0.46,
+   "side": 1,
+   "steer": true
+  },
+  {
+   "mesh": "wheel",
+   "x": -0.9,
+   "y": 0.46,
+   "z": -1.58,
+   "r": 0.46,
+   "side": -1,
+   "steer": false
+  },
+  {
+   "mesh": "wheel",
+   "x": 0.9,
+   "y": 0.46,
+   "z": -1.58,
+   "r": 0.46,
+   "side": 1,
+   "steer": false
+  }
+ ],
+ "track": null
+}

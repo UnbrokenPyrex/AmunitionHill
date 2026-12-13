@@ -34,7 +34,7 @@ public class MachineRecipeCategory implements IRecipeCategory<MachineRecipe> {
     public MachineRecipeCategory(IGuiHelper gui, MachineType machine, RecipeType<MachineRecipe> type, ItemStack iconStack) {
         this.machine = machine;
         this.type = type;
-        this.height = machine.inputs() > 3 ? 48 : 30;
+        this.height = machine.inputs() > 6 ? 56 : machine.inputs() > 3 ? 48 : 30;
         this.background = gui.createBlankDrawable(WIDTH, height);
         this.icon = gui.createDrawableItemStack(iconStack);
         this.slot = gui.getSlotDrawable();
@@ -78,7 +78,7 @@ public class MachineRecipeCategory implements IRecipeCategory<MachineRecipe> {
                     .setBackground(slot, -1, -1)
                     .addItemStacks(stacks);
         }
-        int outY = machine.inputs() > 3 ? 10 : 1;
+        int outY = machine.inputs() > 6 ? 19 : machine.inputs() > 3 ? 10 : 1;
         builder.addSlot(RecipeIngredientRole.OUTPUT, 96, outY)
                 .setBackground(slot, -1, -1)
                 .addItemStack(recipe.result());
@@ -86,7 +86,7 @@ public class MachineRecipeCategory implements IRecipeCategory<MachineRecipe> {
 
     @Override
     public void draw(MachineRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics g, double mouseX, double mouseY) {
-        int ay = machine.inputs() > 3 ? 14 : 5;
+        int ay = machine.inputs() > 6 ? 23 : machine.inputs() > 3 ? 14 : 5;
         g.fill(62, ay + 3, 84, ay + 7, 0xFF8B8B8B);
         g.fill(84, ay, 86, ay + 10, 0xFF8B8B8B);
         g.fill(86, ay + 2, 88, ay + 8, 0xFF8B8B8B);

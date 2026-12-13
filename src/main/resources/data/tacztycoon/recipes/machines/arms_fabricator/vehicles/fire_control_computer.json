@@ -1,0 +1,39 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:optic_lens"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/redstone"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/gold"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:comparator"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:observer"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:fire_control_computer"
+  },
+  "time": 240,
+  "energy_per_tick": 100
+}

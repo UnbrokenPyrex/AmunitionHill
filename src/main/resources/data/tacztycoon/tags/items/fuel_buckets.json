@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "createdieselgenerators:diesel_bucket",
+      "required": false
+    },
+    {
+      "id": "createdieselgenerators:gasoline_bucket",
+      "required": false
+    },
+    {
+      "id": "createdieselgenerators:biodiesel_bucket",
+      "required": false
+    },
+    {
+      "id": "createdieselgenerators:ethanol_bucket",
+      "required": false
+    },
+    {
+      "id": "immersivepetroleum:diesel_bucket",
+      "required": false
+    },
+    {
+      "id": "immersivepetroleum:diesel_sulfur_bucket",
+      "required": false
+    },
+    {
+      "id": "immersivepetroleum:gasoline_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:biodiesel_bucket",
+      "required": false
+    },
+    {
+      "id": "pneumaticcraft:diesel_bucket",
+      "required": false
+    },
+    {
+      "id": "pneumaticcraft:gasoline_bucket",
+      "required": false
+    },
+    {
+      "id": "pneumaticcraft:biodiesel_bucket",
+      "required": false
+    },
+    {
+      "id": "pneumaticcraft:kerosene_bucket",
+      "required": false
+    },
+    {
+      "id": "ad_astra:fuel_bucket",
+      "required": false
+    }
+  ]
+}

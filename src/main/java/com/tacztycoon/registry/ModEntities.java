@@ -52,6 +52,34 @@ public final class ModEntities {
                     .clientTrackingRange(6)
                     .build(TaczTycoon.id("sentry_gunner").toString()));
 
+    /** A tank shell or autocannon round. */
+    public static final RegistryObject<EntityType<com.tacztycoon.vehicle.ShellEntity>> SHELL = ENTITY_TYPES.register("vehicle_shell",
+            () -> EntityType.Builder.<com.tacztycoon.vehicle.ShellEntity>of(com.tacztycoon.vehicle.ShellEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build(TaczTycoon.id("vehicle_shell").toString()));
+
+    /** The armoured vehicles, one entity type each (tacztycoon:battle_tank, ...). */
+    public static final Map<com.tacztycoon.vehicle.VehicleType, RegistryObject<EntityType<com.tacztycoon.vehicle.VehicleEntity>>> VEHICLES =
+            new EnumMap<>(com.tacztycoon.vehicle.VehicleType.class);
+
+    static {
+        for (com.tacztycoon.vehicle.VehicleType vt : com.tacztycoon.vehicle.VehicleType.values()) {
+            VEHICLES.put(vt, ENTITY_TYPES.register(vt.id, () -> EntityType.Builder.<com.tacztycoon.vehicle.VehicleEntity>of(
+                            (type, level) -> new com.tacztycoon.vehicle.VehicleEntity(type, level, vt), MobCategory.MISC)
+                    .sized(vt.width, vt.height)
+                    .clientTrackingRange(12)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .build(TaczTycoon.id(vt.id).toString())));
+        }
+    }
+
+    public static EntityType<com.tacztycoon.vehicle.VehicleEntity> vehicle(com.tacztycoon.vehicle.VehicleType type) {
+        return VEHICLES.get(type).get();
+    }
+
     /** The armed undead, one entity type per kind (tacztycoon:gunner_zombie, ...). */
     public static final Map<EnemyKind, RegistryObject<EntityType<TycoonEnemy>>> ENEMIES = new EnumMap<>(EnemyKind.class);
 

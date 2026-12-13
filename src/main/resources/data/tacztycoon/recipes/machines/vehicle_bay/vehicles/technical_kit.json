@@ -1,0 +1,44 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "vehicle_bay",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:offroad_wheel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:diesel_engine"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:heavy_mg"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:glass_panes"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:chest"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:technical_kit"
+  },
+  "time": 1200,
+  "energy_per_tick": 120
+}

@@ -1,0 +1,39 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:storage_blocks/iron"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:piston"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/redstone"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blast_furnace"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:diesel_engine"
+  },
+  "time": 300,
+  "energy_per_tick": 100
+}

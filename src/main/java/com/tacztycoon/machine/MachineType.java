@@ -7,7 +7,9 @@ public enum MachineType {
     ARMS_FOUNDRY("arms_foundry", 40, new int[][]{{34, 30}, {52, 30}, {70, 30}}),
     RIFLING_LATHE("rifling_lathe", 30, new int[][]{{43, 30}, {61, 30}}),
     CARTRIDGE_LOADER("cartridge_loader", 20, new int[][]{{34, 30}, {52, 30}, {70, 30}}),
-    ARMS_FABRICATOR("arms_fabricator", 60, new int[][]{{34, 21}, {52, 21}, {70, 21}, {34, 39}, {52, 39}, {70, 39}});
+    ARMS_FABRICATOR("arms_fabricator", 60, new int[][]{{34, 21}, {52, 21}, {70, 21}, {34, 39}, {52, 39}, {70, 39}}),
+    /** Builds vehicle kits from engines, armour plate, wheels or tracks and weapons: a 3x3 grid. */
+    VEHICLE_BAY("vehicle_bay", 120, new int[][]{{34, 16}, {52, 16}, {70, 16}, {34, 34}, {52, 34}, {70, 34}, {34, 52}, {52, 52}, {70, 52}});
 
     public static final int OUTPUT_X = 124;
     public static final int OUTPUT_Y = 30;

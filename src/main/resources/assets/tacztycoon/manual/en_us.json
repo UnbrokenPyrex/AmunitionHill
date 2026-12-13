@@ -358,6 +358,20 @@
         },
         {
           "type": "heading",
+          "text": "Vehicle Bay"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:vehicle_bay"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Builds vehicle kits (technicals, utility trucks, APCs and battle tanks) from engines, armour plate, wheels or tracks and weapons. Cheaper than buying them."
+        },
+        {
+          "type": "heading",
           "text": "Upgrades"
         },
         {
@@ -1156,6 +1170,107 @@
         {
           "type": "recipe",
           "item": "tacztycoon:sentry_turret"
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "title": "Armoured Vehicles",
+      "icon": "tacztycoon:battle_tank_kit",
+      "blocks": [
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:technical_kit",
+            "tacztycoon:utility_truck_kit",
+            "tacztycoon:apc_kit",
+            "tacztycoon:battle_tank_kit"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Buy a kit from the Shopkeeper or build one in a **Vehicle Bay**. Use the kit on the ground to deploy it; sneak-use an empty hand on the vehicle to pack it back up (armour, fuel and ammo are kept)."
+        },
+        {
+          "type": "text",
+          "text": "**Technical**: A pickup with a heavy machine gun bolted in the bed. Fast and cheap, but the crew sit in the open. Armour 150. Seats a driver, a gunner and one more."
+        },
+        {
+          "type": "text",
+          "text": "**Utility Truck**: An armoured 4x4 with a ring-mounted heavy machine gun. Stops rifle fire; the gunner sticks out of the roof. Armour 240. Seats 5."
+        },
+        {
+          "type": "text",
+          "text": "**APC**: An 8-wheeled armoured personnel carrier with a 30 mm autocannon and a coaxial MG. Swims across rivers. Armour 480. Seats a driver, a gunner and six in the back."
+        },
+        {
+          "type": "text",
+          "text": "**Battle Tank**: A main battle tank: a 120 mm cannon, a coaxial MG and a commander's heavy MG. Bullets barely scratch it. Armour 900. Seats a driver, a gunner and a commander."
+        },
+        {
+          "type": "heading",
+          "text": "Driving and fighting"
+        },
+        {
+          "type": "text",
+          "text": "Right-click to get in. WASD drives, Space brakes, Shift gets out, and the *Switch vehicle seat* key (X) moves you to the next free seat. The gunner aims with the mouse: left click fires the main gun, right click the coaxial MG. With no gunner aboard, the driver works the guns. The tank commander mans the roof MG."
+        },
+        {
+          "type": "text",
+          "text": "Crew in armoured seats are safe from bullets and blasts; the vehicle takes the hits. Technical crews and the utility truck gunner are exposed. Vehicles run mobs over."
+        },
+        {
+          "type": "heading",
+          "text": "Fuel, ammo and repairs"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:fuel_canister",
+            "tacztycoon:tank_shell",
+            "tacztycoon:autocannon_rounds",
+            "tacztycoon:hmg_belt",
+            "tacztycoon:vehicle_repair_kit"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Right-click a vehicle with fuel (Fuel Canisters, or diesel, gasoline and biodiesel buckets from other mods), ammo (sneak to load the stack) or a repair kit. Crew also reload from their own inventory."
+        },
+        {
+          "type": "heading",
+          "text": "Building"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:vehicle_bay",
+            "tacztycoon:armour_plate",
+            "tacztycoon:diesel_engine",
+            "tacztycoon:track_assembly",
+            "tacztycoon:offroad_wheel",
+            "tacztycoon:turret_ring",
+            "tacztycoon:tank_cannon",
+            "tacztycoon:autocannon",
+            "tacztycoon:heavy_mg",
+            "tacztycoon:fire_control_computer"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The Arms Fabricator makes the parts; the Vehicle Bay puts them together."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:vehicle_bay"
+        },
+        {
+          "type": "heading",
+          "text": "Zombie vehicles"
+        },
+        {
+          "type": "text",
+          "text": "From horde night 21 zombie crews bring technicals, a week later utility trucks, then APCs, and finally a tank on the last wave. They aim with the same red laser as the armed undead, so you can see each shot coming. Kill the gunner of a light vehicle to silence it. Wrecks drop vehicle parts and ammo."
         }
       ]
     },

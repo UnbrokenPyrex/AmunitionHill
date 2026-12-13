@@ -1,0 +1,39 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "create:precision_mechanism"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "create:fluid_tank"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:piston"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:diesel_engine"
+  },
+  "time": 240,
+  "energy_per_tick": 80
+}

@@ -1393,6 +1393,78 @@
       "price": 27.24
     },
     {
+      "item": "tacztycoon:technical_kit",
+      "price": 589.72
+    },
+    {
+      "item": "tacztycoon:utility_truck_kit",
+      "price": 1066.74
+    },
+    {
+      "item": "tacztycoon:apc_kit",
+      "price": 1987.2
+    },
+    {
+      "item": "tacztycoon:battle_tank_kit",
+      "price": 3211.95
+    },
+    {
+      "item": "tacztycoon:armour_plate",
+      "price": 83.6
+    },
+    {
+      "item": "tacztycoon:diesel_engine",
+      "price": 200.2
+    },
+    {
+      "item": "tacztycoon:track_assembly",
+      "price": 135.3
+    },
+    {
+      "item": "tacztycoon:offroad_wheel",
+      "price": 14.58
+    },
+    {
+      "item": "tacztycoon:turret_ring",
+      "price": 127.6
+    },
+    {
+      "item": "tacztycoon:tank_cannon",
+      "price": 510.4
+    },
+    {
+      "item": "tacztycoon:autocannon",
+      "price": 369.6
+    },
+    {
+      "item": "tacztycoon:heavy_mg",
+      "price": 174.9
+    },
+    {
+      "item": "tacztycoon:fire_control_computer",
+      "price": 75.9
+    },
+    {
+      "item": "tacztycoon:tank_shell",
+      "price": 33.0
+    },
+    {
+      "item": "tacztycoon:autocannon_rounds",
+      "price": 17.6
+    },
+    {
+      "item": "tacztycoon:hmg_belt",
+      "price": 21.56
+    },
+    {
+      "item": "tacztycoon:vehicle_repair_kit",
+      "price": 85.8
+    },
+    {
+      "item": "tacztycoon:fuel_canister",
+      "price": 74.25
+    },
+    {
       "item": "tacz:modern_kinetic_gun",
       "price": 50
     },

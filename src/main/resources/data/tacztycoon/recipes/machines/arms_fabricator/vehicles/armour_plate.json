@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:obsidian"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:armour_plate"
+  },
+  "time": 160,
+  "energy_per_tick": 80
+}

@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:technical_kit"
+    },
+    "title": "Wheels",
+    "subtitle": "Armoured vehicles",
+    "description": [
+      "Buy a vehicle kit from the Shopkeeper (Vehicles tab) or build it cheaper in a Vehicle Bay from engines,",
+      "armour plate, wheels and guns made in the Arms Fabricator. Use the kit on the ground, right-click to get in.",
+      "WASD drives, Space brakes, X switches seats, Shift gets out. The gunner fires with the mouse.",
+      "Feed it Fuel Canisters or diesel buckets, ammo and repair kits with a right-click.",
+      "From horde night 21 the dead bring vehicles of their own. Wreck them for parts."
+    ],
+    "groups": {
+      "Hold the Line": {
+        "position": [
+          200,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "holdtheline_horde"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tacztycoon:technical_kit",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tacztycoon:fuel_canister",
+        "count": 4
+      }
+    },
+    "item2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tacztycoon:hmg_belt",
+        "count": 4
+      }
+    }
+  }
+}

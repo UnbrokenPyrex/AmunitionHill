@@ -24,7 +24,7 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("machine",
                     () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
                             ModBlocks.ARMS_FOUNDRY.get(), ModBlocks.RIFLING_LATHE.get(),
-                            ModBlocks.CARTRIDGE_LOADER.get(), ModBlocks.ARMS_FABRICATOR.get()).build(null));
+                            ModBlocks.CARTRIDGE_LOADER.get(), ModBlocks.ARMS_FABRICATOR.get(), ModBlocks.VEHICLE_BAY.get()).build(null));
 
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<GeneratorBlockEntity>> GENERATOR =

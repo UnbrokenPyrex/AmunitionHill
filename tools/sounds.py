@@ -357,12 +357,111 @@ def enemy_lock():
     return finish(lp(x, 9000), 0.85)
 
 
+# ------------------------------------------------------------------------------------------------- vehicles
+def _circular_noise(n, seed, lo, hi):
+    """Band-limited noise that loops without a seam (shaped in the frequency domain)."""
+    spec = np.fft.rfft(noise(n, seed))
+    f = np.fft.rfftfreq(n, 1 / SR)
+    spec[(f < lo) | (f > hi)] = 0
+    return np.fft.irfft(spec, n)
+
+
+def _loop(x, peak):
+    x = np.asarray(x, dtype=float)
+    x = x - np.mean(x)
+    return x / (np.max(np.abs(x)) or 1.0) * peak
+
+
+def _engine(d, fire_hz, seed, rumble_hi, clank=0.0):
+    """A looping engine: firing pulses (whole cycles over d so the loop is seamless), rumble and, for tracks, clatter."""
+    n = int(SR * d)
+    tt = np.arange(n) / SR
+    pulses = np.zeros(n)
+    k = int(round(fire_hz * d))
+    period = n / k
+    rng = np.random.default_rng(seed)
+    for i in range(k):
+        at = int(i * period)
+        m = int(SR * 0.035)
+        p = osc(rng.uniform(55, 75), 0.035) * decay(m, 0.012) * rng.uniform(0.8, 1.0)
+        end = min(n, at + m)
+        pulses[at:end] += p[:end - at]
+        if end - at < m:
+            pulses[:m - (end - at)] += p[end - at:]
+    body = osc(fire_hz, d) * 0.4 + osc(fire_hz / 2, d) * 0.5 + osc(fire_hz * 2, d) * 0.15
+    rumble = _circular_noise(n, seed + 1, 25, rumble_hi) * 0.8
+    hiss = _circular_noise(n, seed + 2, 900, 3000) * 0.06
+    x = pulses * 1.4 + body * 0.6 + rumble + hiss
+    if clank:
+        # track links hitting the sprocket: little metallic knocks, also whole cycles
+        kc = int(round(9 * d))
+        for i in range(kc):
+            at = int(i * n / kc)
+            m = int(SR * 0.04)
+            c = (bp(noise(m, seed + 10 + i), 1800, 5200) + osc(rng.uniform(900, 1300), 0.04) * 0.4) * decay(m, 0.008)
+            end = min(n, at + m)
+            x[at:end] += c[:end - at] * clank
+    return _loop(x, 0.7)
+
+
+def engine_diesel():
+    """Wheeled vehicles: a diesel at a fast idle. Loops; the game raises its pitch with speed."""
+    return _engine(2.0, 28.0, 300, 220)
+
+
+def engine_tank():
+    """Tanks: a deep turbine-diesel with track clatter. Loops."""
+    return _engine(2.0, 18.0, 320, 160, clank=0.35)
+
+
+def tank_cannon():
+    """The main gun: a huge crack, a low boom and a rolling tail."""
+    d = 2.6
+    n = int(SR * d)
+    tt = t(d)
+    crack = hp(noise(int(SR * 0.05), 340), 900) * decay(int(SR * 0.05), 0.012)
+    boom = (osc(48 - 18 * tt, d) + osc(32 - 10 * tt, d) * 0.6) * decay(n, 0.35)
+    body = lp(noise(n, 341), 600) * decay(n, 0.5) * 1.2
+    tail = lp(noise(n, 342), 220) * decay(n, 1.1) * env(n, 0.15, 0.6) * 0.7
+    x = boom * 1.1 + body + tail
+    place(x, crack * 1.6, 0.0)
+    return finish(x, 0.95)
+
+
+def autocannon():
+    """One autocannon round: a hard thump and a short crack."""
+    d = 0.55
+    n = int(SR * d)
+    tt = t(d)
+    crack = hp(noise(int(SR * 0.03), 350), 1200) * decay(int(SR * 0.03), 0.008)
+    thump = osc(90 - 40 * tt, d) * decay(n, 0.09)
+    body = lp(noise(n, 351), 1500) * decay(n, 0.12)
+    x = thump * 1.2 + body
+    place(x, crack * 1.3, 0.0)
+    return finish(x, 0.9)
+
+
+def vehicle_mg():
+    """One heavy machine-gun round (fired every few ticks it becomes the burst)."""
+    d = 0.22
+    n = int(SR * d)
+    tt = t(d)
+    crack = hp(noise(int(SR * 0.015), 360), 1500) * decay(int(SR * 0.015), 0.004)
+    thump = osc(140 - 60 * tt, d) * decay(n, 0.04)
+    body = bp(noise(n, 361), 300, 2600) * decay(n, 0.05)
+    x = thump * 0.9 + body
+    place(x, crack * 1.4, 0.0)
+    return finish(x, 0.85)
+
+
 SOUNDS = {
     'machine_run': machine_run, 'multiblock_run': multiblock_run, 'multiblock_form': multiblock_form,
     'wrench': wrench, 'turret_target': turret_target, 'turret_reload': turret_reload, 'sale': sale, 'rank_up': rank_up,
     'order_complete': order_complete, 'prestige': prestige, 'horde_siren': horde_siren, 'boss_roar': boss_roar,
     'shock_zap': shock_zap, 'void_blink': void_blink, 'soul_wail': soul_wail, 'drafting': drafting,
     'enemy_aim': enemy_aim, 'enemy_lock': enemy_lock,
+    'engine_diesel': engine_diesel, 'engine_tank': engine_tank, 'tank_cannon': tank_cannon, 'autocannon': autocannon,
+    'vehicle_mg': vehicle_mg,
 }
 
 

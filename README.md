@@ -4,7 +4,8 @@ A tycoon add-on for **Timeless and Classics Zero (TaCZ)** on **Minecraft 1.20.1 
 Every gun, round and attachment comes out of **your own factory**: **Create** production lines, faster **Mekanism**,
 **Immersive Engineering** and **Tinkers' Construct** routes, and four Tycoon machines. Sell to an **Arms Dealer** NPC,
 climb five business ranks, and spend your money at a **Shopkeeper** NPC on machines, materials, blueprints,
-gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorophyte gun parts, tactical armour and hand grenades.
+gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorophyte gun parts, tactical armour and hand grenades,
+and roll out in **armoured vehicles**: a technical, a utility truck, an APC and a battle tank.
 
 ## Requirements
 
@@ -185,9 +186,34 @@ The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Ju
 
 Enemy bullets do 40% of player damage by default (`gunDamage`); natural spawns, horde frequency, wave count and size are all in the config. Full table in [GUIDE.md](GUIDE.md#armed-undead-and-horde-nights).
 
+## Armoured vehicles
+
+Four detailed vehicles, each a full 3D model with its own painted camouflage (and a rusted, bloodied zombie version):
+the **Technical** (a pickup with a heavy MG in the bed), the **Utility Truck** (an armoured 4x4 with a ring-mounted
+heavy MG), the **APC** (8 wheels, a 30 mm autocannon and a coaxial MG, carries 8, swims) and the **Battle Tank** (a
+120 mm cannon, a coaxial MG and a commander's roof MG). Wheels roll and steer, tracks run round their wheels, turrets
+turn to where the gunner looks and the guns elevate.
+
+- **Get one**: buy a kit from the Shopkeeper's Vehicles tab, or build it much cheaper in the **Vehicle Bay** (a 3x3
+  machine) from parts made in the Arms Fabricator: armour plate, diesel engines, off-road wheels or track assemblies,
+  turret rings, a tank cannon, autocannon or heavy MG, and a fire control computer. Use the kit on the ground to deploy
+  it; sneak-use an empty hand on the vehicle to pack it up again (armour, fuel and ammo are kept).
+- **Drive and fight**: right-click to get in. WASD drives (tanks turn on the spot), Space brakes, Shift gets out and the
+  *Switch vehicle seat* key (X) moves you between seats. The gunner (or the driver when nobody else is aboard) fires
+  the main gun with the left mouse button and the coaxial MG with the right; the tank commander works the roof MG.
+  Shells explode on impact (no block damage unless `vehicles.shellsBreakBlocks`); machine guns leave tracers.
+  Crew in armoured seats are safe from bullets and blasts; vehicles run mobs over.
+- **Keep it running**: right-click with Fuel Canisters or diesel, gasoline and biodiesel buckets from other mods
+  (`vehicles.fuelUse` sets the burn rate, 0 turns fuel off), with Tank Shells, Autocannon Rounds or Heavy MG Belts
+  to load (the crew also reload from their own inventory) and with Vehicle Repair Kits. A HUD shows armour, fuel,
+  speed and ammo.
+- **Zombie vehicles**: from horde night 21 (`vehicles.enemyVehiclesFromNight`) the dead bring technicals, then
+  utility trucks, APCs and finally a tank on the last wave. They aim with the same red laser as the armed undead, so
+  every shot can be dodged. Killing the gunner of a light vehicle silences it; wrecks pay a bounty and drop parts.
+
 ## Tycoon machines
 
-Every machine is a proper 3D model in TaCZ's pixel style, and their parts move while they work: the **Rifling Lathe**'s chuck spins the barrel blank, the **Arms Fabricator** (a CNC mill) slides its head and spins its cutter, the **Cartridge Loader**'s press ram stamps and its shell plate indexes round, the **Arms Foundry**'s fire and crucible glow, and the **Combustion Generator**'s flywheel turns. Screens and warning lamps light up when a machine is running.
+Every machine is a proper 3D model in TaCZ's pixel style, and their parts move while they work: the **Rifling Lathe**'s chuck spins the barrel blank, the **Arms Fabricator** (a CNC mill) slides its head and spins its cutter, the **Cartridge Loader**'s press ram stamps and its shell plate indexes round, the **Arms Foundry**'s fire and crucible glow, the **Combustion Generator**'s flywheel turns, and the **Vehicle Bay**'s hoist runs along its gantry. Screens and warning lamps light up when a machine is running.
 
 All four run on **Forge Energy**: use the *Combustion Generator* (burns any furnace fuel, 60 FE/t), Mekanism generators and cables, or any FE mod.
 

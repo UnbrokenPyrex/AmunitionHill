@@ -1,0 +1,108 @@
+{
+ "texture": "tacztycoon:textures/vehicle/apc.png",
+ "zombie_texture": "tacztycoon:textures/vehicle/apc_zombie.png",
+ "parts": [
+  {
+   "name": "hull",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": null
+  },
+  {
+   "name": "turret",
+   "pivot": [
+    0.0,
+    2.24,
+    0.25
+   ],
+   "parent": "hull"
+  },
+  {
+   "name": "gun",
+   "pivot": [
+    0.0,
+    2.6,
+    0.8
+   ],
+   "parent": "turret"
+  }
+ ],
+ "wheels": [
+  {
+   "mesh": "wheel",
+   "x": -1.18,
+   "y": 0.5,
+   "z": 2.45,
+   "r": 0.5,
+   "side": -1,
+   "steer": true
+  },
+  {
+   "mesh": "wheel",
+   "x": 1.18,
+   "y": 0.5,
+   "z": 2.45,
+   "r": 0.5,
+   "side": 1,
+   "steer": true
+  },
+  {
+   "mesh": "wheel",
+   "x": -1.18,
+   "y": 0.5,
+   "z": 1.35,
+   "r": 0.5,
+   "side": -1,
+   "steer": true
+  },
+  {
+   "mesh": "wheel",
+   "x": 1.18,
+   "y": 0.5,
+   "z": 1.35,
+   "r": 0.5,
+   "side": 1,
+   "steer": true
+  },
+  {
+   "mesh": "wheel",
+   "x": -1.18,
+   "y": 0.5,
+   "z": -0.95,
+   "r": 0.5,
+   "side": -1,
+   "steer": false
+  },
+  {
+   "mesh": "wheel",
+   "x": 1.18,
+   "y": 0.5,
+   "z": -0.95,
+   "r": 0.5,
+   "side": 1,
+   "steer": false
+  },
+  {
+   "mesh": "wheel",
+   "x": -1.18,
+   "y": 0.5,
+   "z": -2.05,
+   "r": 0.5,
+   "side": -1,
+   "steer": false
+  },
+  {
+   "mesh": "wheel",
+   "x": 1.18,
+   "y": 0.5,
+   "z": -2.05,
+   "r": 0.5,
+   "side": 1,
+   "steer": false
+  }
+ ],
+ "track": null
+}

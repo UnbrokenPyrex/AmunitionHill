@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "IAI",
+    "SIS"
+  ],
+  "key": {
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "A": {
+      "item": "tacztycoon:armour_plate"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:vehicle_repair_kit",
+    "count": 2
+  }
+}

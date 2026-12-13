@@ -36,6 +36,10 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue grenadesBreakBlocks;
         public final ForgeConfigSpec.BooleanValue incendiaryPlacesFire;
         public final ForgeConfigSpec.BooleanValue elementsHitPlayers;
+        public final ForgeConfigSpec.DoubleValue vehicleFuelUse;
+        public final ForgeConfigSpec.BooleanValue vehicleShellsBreakBlocks;
+        public final ForgeConfigSpec.BooleanValue enemyVehicles;
+        public final ForgeConfigSpec.IntValue enemyVehiclesFromNight;
         public final ForgeConfigSpec.BooleanValue creativeBypassLock;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> lockedBlocks;
         public final ForgeConfigSpec.BooleanValue onlyOwnerCanPackUp;
@@ -156,6 +160,19 @@ public final class TycoonConfig {
             elementsHitPlayers = b.comment("Area effects of elemental guns and grenades (fire bursts, chain lightning, cryo",
                             "and shock grenades) also hit other players. The player you shoot is always affected.")
                     .define("elementsHitPlayers", false);
+            b.pop();
+
+            b.push("vehicles");
+            vehicleFuelUse = b.comment("How fast vehicles burn fuel (1.0 = normal; 0 = no fuel needed). A bucket of diesel, biodiesel,",
+                            "gasoline or a Fuel Canister holds 1000.")
+                    .defineInRange("fuelUse", 1.0D, 0.0D, 10.0D);
+            vehicleShellsBreakBlocks = b.comment("Tank shells break blocks. Off by default so tanks can't level bases.")
+                    .define("shellsBreakBlocks", false);
+            enemyVehicles = b.comment("Zombie crews drive technicals, utility trucks, APCs and tanks on late horde nights.")
+                    .define("enemyVehicles", true);
+            enemyVehiclesFromNight = b.comment("The first night zombie vehicles can join a horde: technicals from this night, utility trucks",
+                            "a week later, APCs two weeks later and a tank on the last wave three weeks later.")
+                    .defineInRange("enemyVehiclesFromNight", 21, 1, 100000);
             b.pop();
 
             b.push("npc");

@@ -89,6 +89,32 @@ def from_maven(label, meta_url, jar_pattern):
     print(f'{label}: {v} (maven) -> {os.path.basename(path)}')
 
 
+FETCHED = set()
+
+
+def fetch_deps(v):
+    """Required Modrinth dependencies of a chosen version (JEI now needs mezz_config, for example)."""
+    for dep in v.get('dependencies') or []:
+        pid = dep.get('project_id')
+        if dep.get('dependency_type') != 'required' or not pid or pid in FETCHED:
+            continue
+        FETCHED.add(pid)
+        try:
+            found = versions(pid)
+        except Exception as e:  # noqa: BLE001
+            print(f'  dependency {pid}: {e}')
+            continue
+        if not found:
+            print(f'  dependency {pid}: no Forge 1.20.1 version')
+            continue
+        dv = ([x for x in found if x.get('version_type') == 'release'] or found)[0]
+        f = next((x for x in dv['files'] if x.get('primary')), dv['files'][0])
+        if not os.path.exists(os.path.join(OUT, f['filename'])):
+            download(f['url'], os.path.join(OUT, f['filename']))
+            print(f'  + dependency {dv["version_number"]} -> {f["filename"]}')
+        fetch_deps(dv)
+
+
 failed = []
 for label, slugs, text, required, maven in MODS:
     found = []
@@ -112,6 +138,7 @@ for label, slugs, text, required, maven in MODS:
         f = next((x for x in v['files'] if x.get('primary')), v['files'][0])
         download(f['url'], os.path.join(OUT, f['filename']))
         print(f'{label}: {v["version_number"]} -> {f["filename"]}')
+        fetch_deps(v)
         continue
     if maven:
         try:

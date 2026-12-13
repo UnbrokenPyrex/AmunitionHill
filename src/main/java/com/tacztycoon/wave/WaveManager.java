@@ -125,6 +125,21 @@ public final class WaveManager {
         return n;
     }
 
+    /** A zombie vehicle of a wave was wrecked. */
+    public static void vehicleDestroyed(com.tacztycoon.vehicle.VehicleEntity v) {
+        Wave w = v.wave() == null ? null : WAVES.get(v.wave());
+        if (w != null && w.alive.remove(v.getUUID())) {
+            w.killed++;
+        }
+    }
+
+    /** Spawns a zombie-crewed vehicle near a spot, for testing. */
+    @Nullable
+    public static com.tacztycoon.vehicle.VehicleEntity testVehicle(ServerLevel level, BlockPos pos, com.tacztycoon.vehicle.VehicleType type) {
+        Wave w = new Wave(UUID.randomUUID(), level, pos, 1, false);
+        return w.spawnVehicle(type, pos, 8, 14);
+    }
+
     /** A mob summoned into an existing wave (the Warlord's reinforcements). */
     public static void adopt(TycoonEnemy mob) {
         Wave w = mob.wave() == null ? null : WAVES.get(mob.wave());
@@ -274,7 +289,9 @@ public final class WaveManager {
         int total;
         int killed;
         final List<EnemyKind> queue = new ArrayList<>();
+        final List<com.tacztycoon.vehicle.VehicleType> vehicleQueue = new ArrayList<>();
         int spawnDelay;
+        int vehicleDelay;
         int breakTicks;
         int lonelyTicks;
         int checkTicks;
@@ -298,7 +315,7 @@ public final class WaveManager {
         }
 
         public int remaining() {
-            return alive.size() + queue.size();
+            return alive.size() + queue.size() + vehicleQueue.size();
         }
 
         void join(ServerPlayer p) {
@@ -333,7 +350,10 @@ public final class WaveManager {
             if (wave == maxWaves && maxWaves >= (hordeNight ? 4 : 3)) {
                 queue.add(boss());
             }
-            total = queue.size();
+            vehicleQueue.clear();
+            vehicleQueue.addAll(vehiclePlan());
+            vehicleDelay = 100;
+            total = queue.size() + vehicleQueue.size();
             killed = 0;
             spawnDelay = 20;
             level.playSeededSound(null, center.getX(), center.getY(), center.getZ(), SoundEvents.RAID_HORN, SoundSource.HOSTILE,
@@ -343,6 +363,35 @@ public final class WaveManager {
                         Component.translatable("message.tacztycoon.wave_title", wave, maxWaves).withStyle(ChatFormatting.DARK_RED)));
             }
             updateBar();
+        }
+
+        /**
+         * Zombie vehicles on late horde nights: technicals from enemyVehiclesFromNight (wave 2+), utility trucks a week later
+         * (wave 3+), APCs two weeks later (wave 4+) and a tank on the last wave three weeks later.
+         */
+        List<com.tacztycoon.vehicle.VehicleType> vehiclePlan() {
+            List<com.tacztycoon.vehicle.VehicleType> out = new ArrayList<>();
+            if (!hordeNight || !TycoonConfig.COMMON.enemyVehicles.get()) {
+                return out;
+            }
+            long night = level.getDayTime() / 24000L + 1;
+            int from = TycoonConfig.COMMON.enemyVehiclesFromNight.get();
+            if (night >= from && wave >= 2) {
+                out.add(com.tacztycoon.vehicle.VehicleType.TECHNICAL);
+                if (wave >= 4 && players.size() > 1) {
+                    out.add(com.tacztycoon.vehicle.VehicleType.TECHNICAL);
+                }
+            }
+            if (night >= from + 7 && wave >= 3) {
+                out.add(com.tacztycoon.vehicle.VehicleType.UTILITY_TRUCK);
+            }
+            if (night >= from + 14 && wave >= 4) {
+                out.add(com.tacztycoon.vehicle.VehicleType.APC);
+            }
+            if (night >= from + 21 && wave == maxWaves) {
+                out.add(com.tacztycoon.vehicle.VehicleType.BATTLE_TANK);
+            }
+            return out;
         }
 
         /** The last wave's boss: the Overlord on long hordes and on late horde nights, otherwise the Warlord. */
@@ -434,8 +483,19 @@ public final class WaveManager {
                     }
                 }
             }
+            if (!vehicleQueue.isEmpty() && --vehicleDelay <= 0) {
+                vehicleDelay = 160 + level.getRandom().nextInt(80);
+                ServerPlayer near = online.isEmpty() ? null : online.get(level.getRandom().nextInt(online.size()));
+                BlockPos around = near != null && near.level() == level ? near.blockPosition() : center;
+                if (spawnVehicle(vehicleQueue.get(0), around, 30, 46) != null) {
+                    vehicleQueue.remove(0);
+                } else if (level.getRandom().nextInt(6) == 0) {
+                    vehicleQueue.remove(0); // no flat ground for it: drop it rather than stall the wave
+                    total--;
+                }
+            }
             updateBar();
-            if (queue.isEmpty() && alive.isEmpty()) {
+            if (queue.isEmpty() && vehicleQueue.isEmpty() && alive.isEmpty()) {
                 cleared(online);
             }
         }
@@ -511,6 +571,9 @@ public final class WaveManager {
                     Entity e = level.getEntity(u);
                     if (e != null) {
                         level.sendParticles(ParticleTypes.LARGE_SMOKE, e.getX(), e.getY() + 1, e.getZ(), 10, 0.3, 0.5, 0.3, 0.02);
+                        for (Entity crew : new ArrayList<>(e.getPassengers())) {
+                            crew.discard();
+                        }
                         e.discard();
                     }
                 }
@@ -533,6 +596,51 @@ public final class WaveManager {
             int left = remaining();
             bar.setName(Component.translatable("message.tacztycoon.wave_bar", wave, maxWaves, left));
             bar.setProgress(total <= 0 ? 0.0F : Math.max(0.0F, Math.min(1.0F, left / (float) total)));
+        }
+
+        /** A zombie-crewed vehicle rolls in from further out; light ones carry an armed undead gunner. */
+        @Nullable
+        com.tacztycoon.vehicle.VehicleEntity spawnVehicle(com.tacztycoon.vehicle.VehicleType t, BlockPos around, int rMin, int rMax) {
+            for (int tries = 0; tries < 6; tries++) {
+                BlockPos pos = findSpot(level, around, level.getRandom(), rMin, rMax);
+                if (pos == null) {
+                    continue;
+                }
+                com.tacztycoon.vehicle.VehicleEntity v = ModEntities.vehicle(t).create(level);
+                if (v == null) {
+                    return null;
+                }
+                float yaw = (float) (Math.atan2(around.getZ() - pos.getZ(), around.getX() - pos.getX()) * 180.0D / Math.PI) - 90.0F;
+                v.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, yaw, 0.0F);
+                if (!level.noCollision(v, v.getBoundingBox().deflate(0.05D))) {
+                    continue;
+                }
+                v.setZombie(true);
+                v.setWave(id);
+                v.setHealth(t.maxHealth);
+                if (!level.addFreshEntity(v)) {
+                    return null;
+                }
+                if (t == com.tacztycoon.vehicle.VehicleType.TECHNICAL || t == com.tacztycoon.vehicle.VehicleType.UTILITY_TRUCK) {
+                    TycoonEnemy crew = ModEntities.enemy(t == com.tacztycoon.vehicle.VehicleType.TECHNICAL ? EnemyKind.GUNNER : EnemyKind.SOLDIER)
+                            .create(level);
+                    if (crew != null) {
+                        crew.moveTo(v.getX(), v.getY() + 1.0D, v.getZ(), yaw, 0.0F);
+                        crew.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
+                        crew.setWave(id);
+                        crew.setPersistenceRequired();
+                        level.addFreshEntity(crew);
+                        v.board(crew, v.seatIndex("gunner"));
+                    }
+                }
+                alive.add(v.getUUID());
+                level.sendParticles(ParticleTypes.LARGE_SMOKE, v.getX(), v.getY() + 1, v.getZ(), 30, 1.2, 0.6, 1.2, 0.02);
+                say(Component.translatable("message.tacztycoon.enemy_vehicle", Component.translatable("entity.tacztycoon." + t.id))
+                        .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+                TaczTycoon.LOGGER.info("TaCZ Tycoon: a zombie {} joins wave {} at {}", t.id, wave, v.blockPosition().toShortString());
+                return v;
+            }
+            return null;
         }
 
         @Nullable

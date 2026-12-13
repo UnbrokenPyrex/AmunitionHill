@@ -694,6 +694,33 @@ MACHINES['combustion_generator'] = [
     B((13, 6, 1), (14, 7, 2), 'lamp_red'),
 ]
 
+MACHINES['vehicle_bay'] = [
+    # floor plate with hazard edge and wheel chocks
+    B((0, 0, 0), (16, 1, 16), 'dark'),
+    B((1, 1, 1), (15, 1.5, 15), 'gunmetal', faces={'up': 'tslot', 'north': 'hazard_band', 'south': 'hazard_band'}),
+    # gantry: two posts and a beam across the top
+    B((0, 1, 6.5), (2, 15, 9.5), 'olive'), B((14, 1, 6.5), (16, 15, 9.5), 'olive'),
+    B((0, 14, 6), (16, 16, 10), 'olive', faces={'north': 'hazard_band', 'south': 'hazard_band'}),
+    B((0.5, 1, 9.5), (1.5, 4, 10.5), 'lamp_amber'),
+    # a small tank hull on the stand being built
+    B((3, 1.5, 3), (13, 2.5, 13), 'dark'),
+    B((3.5, 2.5, 2.5), (12.5, 6, 13.5), 'olive'),
+    B((2.5, 2.5, 3), (3.5, 4.5, 13), 'rubber'), B((12.5, 2.5, 3), (13.5, 4.5, 13), 'rubber'),
+    B((4.5, 6, 3.5), (11.5, 7, 9), 'olive'),
+    B((5.5, 6, 6), (10.5, 8.5, 11), 'olive'),
+    B((7.5, 7, 0.5), (8.5, 8, 6), 'gunmetal'),
+    # hoist (rides along the beam) with its chain and hook
+    B((6, 12.5, 6.5), (10, 14, 9.5), 'gunmetal', part='hoist'),
+    B((7.7, 10.5, 7.7), (8.3, 12.5, 8.3), 'chrome', part='hoist'),
+    B((7, 9.8, 7.4), (9, 10.5, 8.6), 'dark', part='hoist'),
+    # welding arm and its control box
+    B((13, 1.5, 12), (15, 5, 15), 'dark', faces={'north': 'screen'}),
+    B((13.5, 5, 12.5), (14.5, 9, 13.5), 'gunmetal'),
+    B((11, 8.5, 12.5), (14.5, 9.5, 13.5), 'gunmetal'),
+    B((10.5, 7.2, 12.6), (11.5, 9.5, 13.4), 'copper'),
+    B((13.5, 9, 12.5), (14.5, 10, 13.5), 'lamp_green'),
+]
+
 BENCH = legs(1, 15, 1, 15, 10, 'gunmetal') + [
     B((1, 3, 2), (15, 4, 14), 'wood'),
     B((3, 4, 4), (8, 7, 9), 'red'), B((5, 7, 6), (6, 7.6, 7), 'dark'),

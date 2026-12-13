@@ -1,0 +1,54 @@
+{
+  "category": "vehicles",
+  "offers": [
+    {
+      "item": "tacztycoon:technical_kit",
+      "price": 12000,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:utility_truck_kit",
+      "price": 30000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:apc_kit",
+      "price": 70000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:battle_tank_kit",
+      "price": 150000,
+      "rank": 4
+    },
+    {
+      "item": "tacztycoon:fuel_canister",
+      "count": 4,
+      "price": 480,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:vehicle_repair_kit",
+      "price": 400,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:hmg_belt",
+      "count": 4,
+      "price": 140,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:autocannon_rounds",
+      "count": 8,
+      "price": 240,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:tank_shell",
+      "count": 4,
+      "price": 320,
+      "rank": 4
+    }
+  ]
+}

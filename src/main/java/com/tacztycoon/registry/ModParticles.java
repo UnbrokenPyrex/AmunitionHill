@@ -17,6 +17,8 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> AIM_LASER = PARTICLES.register("aim_laser", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> AIM_LOCK = PARTICLES.register("aim_lock", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> DANGER_RING = PARTICLES.register("danger_ring", () -> new SimpleParticleType(true));
+    /** Machine-gun tracers from vehicle guns. */
+    public static final RegistryObject<SimpleParticleType> TRACER = PARTICLES.register("tracer", () -> new SimpleParticleType(true));
 
     private ModParticles() {
     }

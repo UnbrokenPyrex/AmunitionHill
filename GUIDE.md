@@ -32,6 +32,7 @@ Tycoon mode removes the TaCZ **Gun Smith Table** recipes: every gun, round and a
 | **Cartridge Loader** | Loads casings, bullet heads and powder into the most rounds per batch. Nitro Propellant gives the best yield. |
 | **Arms Fabricator** | Assembles guns from parts plus a blueprint, crafts attachments, parts, chips, and legendary weapons. |
 | **Combustion Generator** | Burns furnace fuel into Forge Energy (60 FE/t) and feeds adjacent machines. Mekanism power works too. |
+| **Vehicle Bay** | Builds vehicle kits (technicals, utility trucks, APCs and battle tanks) from engines, armour plate, wheels or tracks and weapons. Cheaper than buying them. |
 
 Upgrades: each **Overclock Chip** adds +50% speed (+40% power); each **Efficiency Chip** cuts power by 15%. Up to 4 per slot, 2 slots.
 Automation: insert from any side (one item type per slot), pull results from the output slot (hoppers, Create funnels, Mekanism pipes). Machines accept FE from any side.
@@ -482,6 +483,24 @@ Right-click to throw (sneak to lob it short). Grenades bounce off walls and go o
 | **Shock Grenade** | An electric burst: chain lightning to everything within 5 blocks (more if wet) and a 3-second stun. | $23.60 | $5.92 |
 
 Recipe: iron nugget (the pin) on top, gun steel sheets around the filler: gunpowder (frag), blaze powder (incendiary), coal or charcoal (smoke), glowstone dust (flashbang). The Cartridge Loader takes a sheet, 2 filler and a nugget for 4 grenades.
+
+
+## Armoured vehicles
+
+Four vehicles: buy a kit from the Shopkeeper (Vehicles tab) or build it far cheaper in a **Vehicle Bay** from parts made in the Arms Fabricator (armour plate, diesel engines, wheels or tracks, turret rings, guns, fire control). Use a kit on the ground to deploy it; sneak-use an empty hand on the vehicle to pack it back into its kit (armour, fuel and ammo are kept).
+
+- **Drive**: right-click to get in (the first free seat). WASD drives, Space brakes, Shift gets out. Press the *Switch vehicle seat* key (X by default) to move to the next free seat.
+- **Fight**: the gunner (or the driver while the gunner seat is empty) aims with the mouse: left click fires the main gun, right click the coaxial MG. The tank commander works the roof MG. Crew in armoured seats are safe from bullets and blasts.
+- **Fuel**: right-click with a Fuel Canister or a diesel, gasoline or biodiesel bucket from Create Diesel Generators, Immersive Petroleum, PneumaticCraft or Immersive Engineering. `vehicles.fuelUse = 0` turns fuel off.
+- **Ammo and repairs**: right-click with Tank Shells, Autocannon Rounds or Heavy MG Belts to load (sneak: the whole stack); the crew also reload from their own inventory. A Vehicle Repair Kit restores a quarter of the armour.
+- **Zombie vehicles**: from horde night 21 (`vehicles.enemyVehiclesFromNight`) zombie crews bring technicals, then utility trucks, APCs and on the last wave a tank. They telegraph every shot with the red laser like the armed undead. Wreck them for parts.
+
+| Vehicle | Build cost (Vehicle Bay) | Shop price | Shop rank |
+|---|---|---|---|
+| **Technical** | $513 | $12,000 | Back-Alley Gunsmith |
+| **Utility Truck** | $928 | $30,000 | Arms Manufacturer |
+| **APC** | $1,728 | $70,000 | Defense Contractor |
+| **Battle Tank** | $2,793 | $150,000 | Arms Tycoon |
 
 ## Ammunition
 

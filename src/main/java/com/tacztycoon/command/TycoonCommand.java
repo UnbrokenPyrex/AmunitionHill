@@ -96,7 +96,22 @@ public final class TycoonCommand {
                                         .then(Commands.argument("wave", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 20))
                                                 .executes(ctx -> com.tacztycoon.wave.WaveManager.test(ctx.getSource().getLevel(),
                                                         BlockPosArgument.getLoadedBlockPos(ctx, "pos"),
-                                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "wave")))))))
+                                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "wave"))))))
+                        .then(Commands.literal("vehicle")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .then(Commands.argument("type", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                        java.util.Arrays.stream(com.tacztycoon.vehicle.VehicleType.values()).map(t -> t.id), b))
+                                                .executes(ctx -> {
+                                                    var t = com.tacztycoon.vehicle.VehicleType.byId(
+                                                            com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type"));
+                                                    if (t == null) {
+                                                        return 0;
+                                                    }
+                                                    var v = com.tacztycoon.wave.WaveManager.testVehicle(ctx.getSource().getLevel(),
+                                                            BlockPosArgument.getLoadedBlockPos(ctx, "pos"), t);
+                                                    return v == null ? 0 : 1;
+                                                })))))
                 .then(Commands.literal("admin")
                         .requires(src -> src.hasPermission(2))
                         .then(adminOp("give"))

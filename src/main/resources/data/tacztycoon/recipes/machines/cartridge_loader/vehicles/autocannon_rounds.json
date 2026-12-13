@@ -1,0 +1,29 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "cartridge_loader",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/brass"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:autocannon_rounds",
+    "count": 2
+  },
+  "time": 80,
+  "energy_per_tick": 30
+}
