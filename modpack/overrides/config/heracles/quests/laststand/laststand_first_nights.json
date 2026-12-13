@@ -11,9 +11,10 @@
       "From night 3 the armed undead start to appear, and by night 8 they are everywhere. Tougher kinds",
       "come later: soldiers around day 5, juggernauts around day 12, demolishers around day 22.",
       "",
-      "Night 14 is the first horde night, then every 7th night (21, 28, 35 ...). The first is 3 waves,",
-      "each later one adds a wave (up to 6). From night 21 a Warlord leads the last wave, and from night 42",
-      "the Overlord does. You cannot sleep through a horde night. You get a warning in the morning."
+      "Night 14 is the first horde night, then every 7th night (21, 28, 35 ...). Hordes start small and",
+      "grow slowly: 2 waves on nights 14 and 21, 3 on 28 and 35, 4 on 42 and 49, then 5 and 6.",
+      "From night 42 a Warlord leads the last wave, and from night 63 the Overlord does.",
+      "You cannot sleep through a horde night. You get a warning in the morning."
     ],
     "groups": {
       "Last Stand": {

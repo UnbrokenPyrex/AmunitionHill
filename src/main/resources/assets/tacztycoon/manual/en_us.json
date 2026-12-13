@@ -1005,7 +1005,7 @@
         },
         {
           "type": "text",
-          "text": "LMGs and auto shotguns, heavy armour, 90 health, shrugs off knockback. Overworld at night from day 8. Bounty $60."
+          "text": "LMGs and auto shotguns, heavy helmet and vest, 70 health, shrugs off knockback. Overworld at night from day 8. Bounty $60."
         },
         {
           "type": "heading",
@@ -1047,7 +1047,7 @@
         },
         {
           "type": "text",
-          "text": "Minigun or a Legendary; 320 health, boss bar, calls reinforcements. Last wave of a horde. Bounty $500."
+          "text": "Minigun or a Legendary; 200 health, boss bar, calls reinforcements. Last wave of a horde. Bounty $500."
         },
         {
           "type": "heading",
@@ -1061,7 +1061,7 @@
         },
         {
           "type": "text",
-          "text": "Storm guns; hits stun, and every few seconds it arcs lightning into everyone near its target. Overworld at night from day 10; horde waves 3+. Bounty $45."
+          "text": "Storm guns; hits stun, and every few seconds it arcs lightning into everyone near its target. Overworld at night from day 10; hordes from the 2nd horde night. Bounty $45."
         },
         {
           "type": "heading",
@@ -1075,7 +1075,7 @@
         },
         {
           "type": "text",
-          "text": "Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt. The Nether, and the Overworld from day 12; horde waves 4+. Bounty $50."
+          "text": "Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt. The Nether, and the Overworld from day 12; hordes from the 3rd horde night. Bounty $50."
         },
         {
           "type": "heading",
@@ -1089,7 +1089,7 @@
         },
         {
           "type": "text",
-          "text": "Mini-boss: 140 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds. Overworld at night from day 15; horde waves 5+. Bounty $120."
+          "text": "Mini-boss: 95 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds. Overworld at night from day 15; hordes from the 5th horde night. Bounty $120."
         },
         {
           "type": "heading",
@@ -1103,7 +1103,7 @@
         },
         {
           "type": "text",
-          "text": "Boss: 650 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded. Last wave of late horde nights (day 30+) and of 7+ wave hordes. Bounty $1500."
+          "text": "Boss: 360 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded. Last wave of late horde nights (day 55+) and of 7+ wave hordes. Bounty $1500."
         }
       ]
     },
@@ -1114,11 +1114,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On horde nights (every 7th night by default; the first can come later), at dusk, waves of armed undead come for every player in the Overworld, each bigger than the last. Shock Troopers join from wave 3, Soul Reapers from wave 4, Demolishers from wave 5."
+          "text": "On horde nights (every 7th night by default; the first can come later), at dusk, waves of armed undead come for every player in the Overworld, each bigger than the last. Hordes start small and grow slowly: 2 waves the first time, one more every second horde night, and the waves themselves grow each time."
         },
         {
           "type": "text",
-          "text": "The last wave brings a boss: the **Warlord**, or from day 30 (and in hordes of 7+ waves) the **Overlord**, with grenade barrages, elite reinforcements and a shield when wounded. A boss bar counts what is left."
+          "text": "Shock Troopers join from the 2nd horde night, Juggernauts and Soul Reapers from the 3rd, Blaze Troopers and Frost Raiders from the 4th, Demolishers from the 5th."
+        },
+        {
+          "type": "text",
+          "text": "A horde of 4 or more waves ends with a boss: the **Warlord**, or from day 55 (and in hordes of 7+ waves) the **Overlord**, with grenade barrages, elite reinforcements and a shield when wounded. A boss bar counts what is left."
         },
         {
           "type": "text",

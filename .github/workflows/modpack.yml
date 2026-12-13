@@ -83,6 +83,9 @@ jobs:
           if grep -q "Done (" logs/latest.log 2>/dev/null; then
             sleep 20
             printf 'list\ntycoon top\nforge tps\n' >> cmds.txt
+            # big-mob health: a juggernaut has 70, whatever another mod adds (a stand-in bonus here; Improved Mobs' own too)
+            printf 'forceload add 0 0\nexecute positioned 0 250 0 run summon tacztycoon:juggernaut ~ ~ ~ {Tags:["hpcheck"],NoAI:1b,PersistenceRequired:1b}\n' >> cmds.txt
+            printf 'attribute @e[tag=hpcheck,limit=1] minecraft:generic.max_health modifier add 6a1d4b2c-0000-4000-8000-00000000c1c1 ci_bonus 2.0 multiply_base\n' >> cmds.txt
             # every item, entity and dimension the quest book names must exist
             python3 - >> cmds.txt <<'PY'
           import json
@@ -92,6 +95,8 @@ jobs:
           for d in ids['dimensions']: print(f'execute in {d} run say dimension {d} ok')
           PY
             sleep 25
+            printf 'attribute @e[tag=hpcheck,limit=1] minecraft:generic.max_health get\n' >> cmds.txt
+            sleep 3
             echo "stop" >> cmds.txt
             sleep 40
           fi
@@ -126,6 +131,8 @@ jobs:
           done
           grep -h "danger curve" logs/latest.log | cut -c1-260 || true
           grep -q "first horde on night 14" logs/latest.log || { echo "::error::the first horde night is not night 14"; exit 1; }
+          grep -h "stat bonuses from other mods\|Value of attribute" logs/latest.log | cut -c1-220 || true
+          grep -qE "Value of attribute .* is 70(\.0)?$" logs/latest.log || { echo "::error::the juggernaut does not have 70 health"; exit 1; }
       - name: Settings to tune
         if: always()
         run: |

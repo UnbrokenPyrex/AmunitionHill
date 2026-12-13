@@ -182,7 +182,7 @@ Every player gets the **Tycoon Field Manual** on their first join (or craft one:
 
 The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers**, **Frost Raiders**, **Shock Troopers** (lightning arcs), **Soul Reapers** (long-range, lifesteal, fade out) and **Demolishers** (grenade-throwing mini-bosses) carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Every burst is **telegraphed**: the shooter stops, a red laser runs from its gun to you and a rising whine plays; 0.4 s before the shot the aim locks with a muzzle flash and a chirp, and the burst goes where you were at the lock (then follows you only slowly). Step aside at the flash, keep moving, or break line of sight while it aims, and it misses; stand still and it doesn't. Shock Troopers charge their arc for a second and mark where it will strike with a ring of sparks, and enemy grenades mark their blast area on the ground. `enemies.aimTimeScale` makes the aim longer or shorter. They only fire when they have a clear shot: solid walls, glass, iron bars, fences and leaves all stop them, so a wall with **iron bars or fence windows** makes a firing slot that your bullets pass through but theirs don't. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
 
-**Horde nights:** every 7th night by default (`hordeFirstNight` can make the first one later), at dusk, five waves come for every player in the Overworld, each bigger than the last, ending with a **Warlord** boss (320 health, a minigun or a Legendary, and reinforcements). From day 30 the final boss is the **Overlord**: 650 health, grenade barrages, elite reinforcements and a shield when wounded. Clearing waves pays everyone in the fight, and surviving the whole horde rolls the reward table (blueprints up to Legendary, ammo, grenades, cash). Want one now? Blow a **War Horn** ($600 at the Shopkeeper).
+**Horde nights:** every 7th night by default (`hordeFirstNight` can make the first one later), at dusk, waves come for every player in the Overworld. They ramp up slowly: 2 small waves the first time, bigger waves each horde night and one more wave every second one (up to 5), with heavier kinds unlocking horde by horde (juggernauts from the 3rd, demolishers from the 5th). A horde of 4+ waves ends with a **Warlord** boss (200 health, a minigun or a Legendary, and reinforcements); from day 55 the final boss is the **Overlord**: 360 health, grenade barrages, elite reinforcements and a shield when wounded. Other mods' time-based stat bonuses (Improved Mobs and the like) are taken off the armed undead so they follow this curve (`resetOtherModScaling`). Clearing waves pays everyone in the fight, and surviving the whole horde rolls the reward table (blueprints up to Legendary, ammo, grenades, cash). Want one now? Blow a **War Horn** ($600 at the Shopkeeper).
 
 Enemy bullets do 40% of player damage by default (`gunDamage`); natural spawns, horde frequency, wave count and size are all in the config. Full table in [GUIDE.md](GUIDE.md#armed-undead-and-horde-nights).
 
@@ -207,7 +207,7 @@ turn to where the gunner looks and the guns elevate.
   (`vehicles.fuelUse` sets the burn rate, 0 turns fuel off), with Tank Shells, Autocannon Rounds or Heavy MG Belts
   to load (the crew also reload from their own inventory) and with Vehicle Repair Kits. A HUD shows armour, fuel,
   speed and ammo.
-- **Zombie vehicles**: from horde night 21 (`vehicles.enemyVehiclesFromNight`) the dead bring technicals, then
+- **Zombie vehicles**: from night 21 (`vehicles.enemyVehiclesFromNight`) the dead bring technicals to horde nights, then
   utility trucks, APCs and finally a tank on the last wave. They aim with the same red laser as the armed undead, so
   every shot can be dodged. Killing the gunner of a light vehicle silences it; wrecks pay a bounty and drop parts.
 
@@ -456,12 +456,13 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 `orders.rerollCost`, `business.companyCost`, `business.membersCanWithdraw`, `business.marketFee`, `business.marketMaxListings`,
 `turrets.range`, `turrets.energyPerShot`, `turrets.damage`, `turrets.bountyRate`, `hardcore.forceHardcore`,
 `enemies.armedUndeadFromDay`, `enemies.armedUndeadRampDays`, `enemies.enemyDayScale`, `enemies.hordeStartWaves`,
-`enemies.noSleepOnHordeNights`, `enemies.hordeFirstNight`, `enemies.aimTimeScale`, `hardcore.noReadyMadeTools`.
+`enemies.noSleepOnHordeNights`, `enemies.hordeFirstNight`, `enemies.aimTimeScale`, `enemies.hordeWaveEvery`, `enemies.hordeStartSize`,
+`enemies.resetOtherModScaling`, `hardcore.noReadyMadeTools`.
 
 The difficulty curve is adjustable: `armedUndeadFromDay` keeps the first nights free of armed undead,
 `armedUndeadRampDays` brings them in gradually, `enemyDayScale` pushes the tougher kinds later, and `hordeStartWaves`
-makes horde nights grow (first one small, one more wave each time, up to `hordeWaves`; a horde night needs 4 waves
-for its Warlord). `hordeFirstNight` delays the first horde (for example 14: hordes on nights 14, 21, 28 ...). Nobody can sleep through a horde night (`noSleepOnHordeNights`, on by default).
+makes horde nights grow (first one small, one more wave every `hordeWaveEvery` horde nights, up to `hordeWaves`; a horde
+night needs 4 waves for its Warlord), and `hordeStartSize` sets how big the first horde's waves are (they grow 10% a horde night). `hordeFirstNight` delays the first horde (for example 14: hordes on nights 14, 21, 28 ...). Nobody can sleep through a horde night (`noSleepOnHordeNights`, on by default).
 
 `hardcore.forceHardcore` (off by default) is for hardcore modpacks: the Create New World screen stays on Hardcore, and
 any world that is not Hardcore plays by its rules anyway (difficulty locked to Hard, a player who dies becomes a

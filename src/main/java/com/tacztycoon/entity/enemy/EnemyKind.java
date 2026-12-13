@@ -17,7 +17,7 @@ public enum EnemyKind {
                     "tacz:sks_tactical", "tacz:type_81", "tacz:qbz_95", "tacz:fn_fal", "tacz:mk18", "tacz:aug", "tacz:m870",
                     "tacztycoon:vanguard", "tacztycoon:viper", "tacztycoon:homesteader"),
             0x3F5232, 0x2B2F24),
-    JUGGERNAUT("juggernaut", 90, 14, 0.19, 7, 0.85, 1.3F, 4.5F, 6, 14, 30, 60, 4.0, 20.0, 60, 8, false,
+    JUGGERNAUT("juggernaut", 70, 4, 0.19, 7, 0.85, 1.3F, 4.5F, 6, 14, 30, 60, 4.0, 20.0, 60, 8, false,
             List.of("tacz:m249", "tacz:rpk", "tacz:pkm", "tacz:aa12", "tacz:m1014", "tacz:spas_12", "tacz:hcar",
                     "tacz:fn_evolys", "tacztycoon:warden", "tacztycoon:goliath", "tacztycoon:ironwall"),
             0x2A2D33, 0xB0302A),
@@ -27,7 +27,7 @@ public enum EnemyKind {
     FROST_RAIDER("frost_raider", 32, 5, 0.25, 4, 0.1, 1.0F, 2.6F, 1, 3, 35, 70, 8.0, 30.0, 35, 3, false,
             List.of("tacztycoon:glacier", "tacztycoon:avalanche", "tacz:hk_g3", "tacz:svd", "tacz:mk14"),
             0x9AC8DA, 0x2E5A7A),
-    WARLORD("warlord", 320, 16, 0.22, 10, 1.0, 1.45F, 2.4F, 8, 18, 25, 45, 5.0, 28.0, 500, 0, true,
+    WARLORD("warlord", 200, 6, 0.22, 10, 1.0, 1.45F, 2.4F, 8, 18, 25, 45, 5.0, 28.0, 500, 0, true,
             List.of("tacz:minigun", "tacztycoon:thunderclap", "tacztycoon:tempest", "tacztycoon:nightfall", "tacz:m249", "tacz:pkm"),
             0x1A1A1E, 0xE0B040),
     /** Storm guns; its hits stun (slowness, weakness) and every few seconds it discharges an arc into everyone near its target. */
@@ -39,11 +39,11 @@ public enum EnemyKind {
             List.of("tacztycoon:soulreaver", "tacz:svd", "tacz:m700", "tacz:deagle"),
             0x0E1A1A, 0x4AE0D0),
     /** Mini-boss grenadier: auto shotguns at close range and a grenade every few seconds. */
-    DEMOLISHER("demolisher", 140, 14, 0.22, 9, 0.9, 1.25F, 3.5F, 2, 5, 30, 60, 4.0, 14.0, 120, 15, false,
+    DEMOLISHER("demolisher", 95, 4, 0.22, 9, 0.9, 1.25F, 3.5F, 2, 5, 30, 60, 4.0, 14.0, 120, 15, false,
             List.of("tacz:aa12", "tacz:m1014", "tacz:spas_12", "tacztycoon:dragonbreath", "tacztycoon:hellhound"),
             0x3A2A10, 0xFF6A1A),
     /** The big boss of late horde nights: heavy guns, grenade barrages, elite reinforcements, a shield when wounded. */
-    OVERLORD("overlord", 650, 18, 0.23, 14, 1.0, 1.75F, 2.0F, 10, 24, 20, 40, 5.0, 30.0, 1500, 0, true,
+    OVERLORD("overlord", 360, 8, 0.23, 14, 1.0, 1.75F, 2.0F, 10, 24, 20, 40, 5.0, 30.0, 1500, 0, true,
             List.of("tacz:minigun", "tacztycoon:ironwall", "tacztycoon:thunderclap", "tacz:m249", "tacz:pkm"),
             0x0A0A0C, 0xB01818);
 
