@@ -200,7 +200,7 @@ public final class FinaleManager {
         if (heli == null) {
             return;
         }
-        double dist = Math.max(24.0D, Math.min(maxDist, server.getPlayerList().getSimulationDistance() * 16.0D - 24.0D));
+        double dist = Math.max(Math.min(24.0D, maxDist), Math.min(maxDist, server.getPlayerList().getSimulationDistance() * 16.0D - 24.0D));
         double a = level.getRandom().nextDouble() * Math.PI * 2;
         double x = lz.getX() + 0.5 + Math.cos(a) * dist;
         double z = lz.getZ() + 0.5 + Math.sin(a) * dist;
@@ -388,7 +388,7 @@ public final class FinaleManager {
         d.phase = FinaleData.EVAC;
         d.lz = lz.immutable();
         d.setDirty();
-        spawnHeli(server, lz, 30.0D);
+        spawnHeli(server, lz, 12.0D);
         EvacHelicopter h = heli(server);
         if (h != null) {
             h.fastForTest();
