@@ -183,6 +183,14 @@
       }
     ]
   },
+  "heli_rotor": {
+    "subtitle": "subtitles.tacztycoon.heli_rotor",
+    "sounds": [
+      {
+        "name": "tacztycoon:heli_rotor"
+      }
+    ]
+  },
   "music.horde_night": {
     "sounds": [
       {

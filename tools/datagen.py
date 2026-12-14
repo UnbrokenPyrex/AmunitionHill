@@ -2295,6 +2295,100 @@ LOOT_TABLES['gameplay/horde_reward'] = OrderedDict([('type', 'minecraft:gift'), 
 ])])
 
 # =====================================================================
+# 10o. OPERATION LAST STAND: intel, the Evac Codes, the Evac Beacon, the final siege and the helicopter out
+# (Java: finale/, client/finale/, client/EvacScreen; the helicopter model is in tools/vehicle_models.py)
+# =====================================================================
+INTEL_STORY = [
+    'Field report, day 3. The dead that rose here carry our rifles. Not scavenged ones: new, oiled, with full magazines.',
+    'Supply log, Depot 9. Forty crates of rifles signed out at 0300 by a quartermaster who died two weeks earlier.',
+    'Radio intercept. The bodies do not wander. They form up. Somebody taught them to march in columns.',
+    'Medical note. Every armed corpse we opened had the same steel tag under the skin, stamped with a lot number.',
+    'Lot number traced: an arms plant that closed before the outbreak. Its furnaces are still burning.',
+    'Satellite pass. Lights at the plant every seventh night. Convoys leave before dawn. That is where the hordes come from.',
+    'Interrogation, captured Warlord. It did not speak. Its radio did, in a voice reading coordinates: our own bases.',
+    'Command order. No relief force is coming by road. Every road is watched.',
+    'Command order. One airframe is left. It flies only to a landing zone marked by an Evac Beacon, and only at first light.',
+    'Engineering note. The beacon needs our best hardware. Assume the dead will hear it the moment it is switched on.',
+    'Command order. Whoever lights the beacon must hold the landing zone from dusk until dawn. Everything will come.',
+    'Last entry. If you are reading all of this, you know enough. Build the beacon. Hold the line. Go home.',
+]
+for _i, _t in enumerate(INTEL_STORY):
+    LANG[f'intel.tacztycoon.{_i}'] = _t
+LANG.update({
+    'intel.tacztycoon.header': 'Intel %s of %s',
+    'item.tacztycoon.intel_dossier': 'Intel Dossier',
+    'item.tacztycoon.intel_dossier.desc': 'Papers the armed undead carried. Warlords, Overlords, demolishers and bunkers have them.',
+    'item.tacztycoon.intel_dossier.use': 'Use to read it. Eight make the Evac Codes.',
+    'item.tacztycoon.evac_codes': 'Evac Codes',
+    'item.tacztycoon.evac_codes.desc': 'Pieced together from intel: the frequency of the last helicopter. Goes into an Evac Beacon.',
+    'block.tacztycoon.evac_beacon': 'Evac Beacon',
+    'block.tacztycoon.evac_beacon.desc': 'Operation Last Stand. Use it (twice, to confirm) under open sky to call the final siege: '
+                                         'hold this spot from dusk until dawn and a helicopter flies you out.',
+    'item.tacztycoon.last_stand_medal': 'Last Stand Medal',
+    'item.tacztycoon.last_stand_medal.desc': 'Awarded for holding the landing zone until dawn. You made it out.',
+    'entity.tacztycoon.evac_helicopter': 'Evac Helicopter',
+    'message.tacztycoon.finale.disabled': 'Operation Last Stand is switched off on this server.',
+    'message.tacztycoon.finale.overworld': 'The helicopter only flies in the Overworld.',
+    'message.tacztycoon.finale.running': 'The final siege is already under way.',
+    'message.tacztycoon.finale.inbound': 'The helicopter is already on its way.',
+    'message.tacztycoon.finale.sky': 'The helicopter needs open sky above the beacon to land.',
+    'message.tacztycoon.finale.confirm': 'This calls the final siege: night falls, %2$s waves come for this spot, and the helicopter '
+                                         'lands here at dawn. It costs %1$s. Use the beacon again within 10 seconds to begin.',
+    'message.tacztycoon.finale.money': 'You need %s to call the helicopter.',
+    'message.tacztycoon.finale.title': 'FINAL SIEGE',
+    'message.tacztycoon.finale.subtitle': 'Hold the landing zone until dawn',
+    'message.tacztycoon.finale.started': '%s lit the Evac Beacon at %s %s %s. Everything is coming. Hold the landing zone until dawn.',
+    'message.tacztycoon.finale.waves': 'Operation Last Stand: %s waves. Stay within 64 blocks of the beacon.',
+    'message.tacztycoon.finale.takes_over': 'The final siege takes over this horde.',
+    'message.tacztycoon.finale.dawn': 'Dawn. The dead pull back from the landing zone.',
+    'message.tacztycoon.finale.held': 'The landing zone held. The helicopter is inbound: get to the beacon.',
+    'message.tacztycoon.finale.evac_title': 'EVAC INBOUND',
+    'message.tacztycoon.finale.evac_subtitle': 'Get to the landing zone',
+    'message.tacztycoon.finale.lost': 'The landing zone fell. The beacon burned out and the helicopter turned back.',
+    'message.tacztycoon.finale.landed': 'The helicopter is down. Get in: use it, or stand by the doors.',
+    'message.tacztycoon.finale.aboard': 'Aboard. Hold on.',
+    'message.tacztycoon.finale.takeoff': 'Wheels up.',
+    'message.tacztycoon.finale.leaving': 'The helicopter could not wait any longer.',
+    'message.tacztycoon.finale.evacuated': '%s was evacuated. Operation Last Stand: complete.',
+    'message.tacztycoon.finale.endless': 'Endless mode: the hordes keep coming, and horde bounties now pay %s%% more.',
+    'message.tacztycoon.finale.missed': 'The helicopter left empty. Build another beacon to try again.',
+    'message.tacztycoon.finale.no_sleep': 'Nobody sleeps through the final siege.',
+    'hud.tacztycoon.siege': 'FINAL SIEGE \u2014 HOLD THE LANDING ZONE',
+    'hud.tacztycoon.siege_dawn': 'Dawn in %s',
+    'hud.tacztycoon.evac': 'EVAC INBOUND',
+    'hud.tacztycoon.evac_go': 'Get to the helicopter',
+    'hud.tacztycoon.lz': 'LZ %s m %s',
+    'credits.tacztycoon.title': 'EVACUATED',
+    'credits.tacztycoon.subtitle': 'Operation Last Stand: complete',
+    'credits.tacztycoon.days': 'Days survived',
+    'credits.tacztycoon.hordes': 'Horde nights survived',
+    'credits.tacztycoon.kills': 'Armed undead killed',
+    'credits.tacztycoon.bosses': 'Warlords and Overlords killed',
+    'credits.tacztycoon.vehicles': 'Zombie vehicles wrecked',
+    'credits.tacztycoon.money': 'Money earned',
+    'credits.tacztycoon.time': 'Time played',
+    'credits.tacztycoon.endless': 'Endless mode: the hordes keep coming, and every horde now pays double.',
+    'credits.tacztycoon.built_with': 'Built with',
+    'credits.tacztycoon.thanks': 'Thank you for playing.',
+    'credits.tacztycoon.back': 'Back to the world',
+})
+shapeless('finale/evac_codes', [I(m('intel_dossier'))] * 8 + [I('minecraft:paper')], result(m('evac_codes')))
+shaped('finale/evac_beacon', ['PLP', 'FEF', 'SBS'],
+       {'P': I(m('armour_plate')), 'L': I(m('legendary_core')), 'F': I(m('fire_control_computer')), 'E': I(m('evac_codes')),
+        'S': I(m('tactical_alloy_sheet')), 'B': I('minecraft:beacon')},
+       result(m('evac_beacon')))
+# intel on the bosses and heavy kinds, and in the bunkers, armouries and vaults
+LOOT_TABLES['entities/warlord']['pools'].append(lt_pool((1, 2), [lt_item(m('intel_dossier'), 1)]))
+LOOT_TABLES['entities/overlord']['pools'].append(lt_pool((3, 4), [lt_item(m('intel_dossier'), 1)]))
+LOOT_TABLES['entities/demolisher']['pools'].append(lt_pool_if([lt_item(m('intel_dossier'), 1)], chance(0.15)))
+LOOT_TABLES['entities/juggernaut']['pools'].append(lt_pool_if([lt_item(m('intel_dossier'), 1)], chance(0.05)))
+for _chest, _p in [('military_bunker', 0.5), ('military_armory', 0.6), ('arms_vault', 0.8), ('arms_vault_armory', 0.5),
+                   ('frozen_outpost', 0.4), ('smuggler_camp', 0.3), ('nether_forge', 0.3)]:
+    _pool = lt_pool(1, [lt_item(m('intel_dossier'), 1, (1, 2))])
+    _pool['conditions'] = [OrderedDict([('condition', 'minecraft:random_chance'), ('chance', _p)])]
+    LOOT_TABLES[f'chests/{_chest}']['pools'].append(_pool)
+
+# =====================================================================
 # 10n. ARMOURED VEHICLES: technical, utility truck, APC and battle tank (Java: vehicle/, client/vehicle/; models from
 # tools/vehicle_models.py, exported by tools/build_vehicles.py; item icons rendered by tools/vehicle_icons.py)
 # =====================================================================
@@ -2782,6 +2876,11 @@ ADVANCEMENTS = OrderedDict([
                      {'c': ev('turret_kill', 1)})),
     ('kill_box', ('turret_kill', 'minecraft:wither_skeleton_skull', 'Kill Box', 'One Sentry Turret with 100 kills.', 'challenge',
                   {'c': ev('turret_kill', 100)})),
+    ('intel', ('horde', m('intel_dossier'), 'Need to Know', 'Read a piece of intel the armed undead carried.', 'task',
+               {'c': ev('intel', 1)})),
+    ('all_intel', ('intel', m('evac_codes'), 'The Whole Story', 'Read all twelve pieces of intel.', 'goal', {'c': ev('intel', 12)})),
+    ('evacuated', ('intel', m('last_stand_medal'), 'Operation Last Stand', 'Hold the landing zone until dawn and ride the helicopter out.',
+                   'challenge', {'c': ev('evacuated')})),
 ])
 for _aid, (_par, _icon, _title, _desc, _frame, _crit) in ADVANCEMENTS.items():
     LANG[f'advancements.tacztycoon.{_aid}.title'] = _title
@@ -2798,7 +2897,7 @@ SOUND_SUBTITLES = OrderedDict([
     ('void_blink', 'Something blinks'), ('soul_wail', 'Soul Reaper wails'), ('drafting', 'Pencil scratches'),
     ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'),
     ('engine_diesel', 'Engine runs'), ('engine_tank', 'Tank engine rumbles'), ('tank_cannon', 'Tank cannon fires'),
-    ('autocannon', 'Autocannon fires'), ('vehicle_mg', 'Heavy machine gun fires'),
+    ('autocannon', 'Autocannon fires'), ('vehicle_mg', 'Heavy machine gun fires'), ('heli_rotor', 'Helicopter rotors thump'),
 ])
 for _snd, _sub in SOUND_SUBTITLES.items():
     LANG[f'subtitles.tacztycoon.{_snd}'] = _sub
@@ -3348,6 +3447,20 @@ def write_manual():
                  'Redstone can switch it on or off, and a comparator reads its ammo.'),
             text('Turret kills of armed undead pay the owner half the bounty (all of it with a Defence License).'),
             recipe(m('sentry_turret')))
+    chapter('finale', 'Operation Last Stand', m('evac_beacon'),
+            items(m('intel_dossier'), m('evac_codes'), m('evac_beacon'), m('last_stand_medal')),
+            text('The way out. Warlords, Overlords, some demolishers and juggernauts, and the chests of bunkers, armouries and '
+                 'vaults carry **Intel Dossiers**. Read them (use) for the story; eight and a sheet of paper make the **Evac Codes**.'),
+            recipe(m('evac_codes')),
+            text('The codes go into an **Evac Beacon**, with the best hardware you can build. Place it under open sky with room '
+                 'around it, and use it twice to confirm (it costs money: see the server config).'),
+            recipe(m('evac_beacon')),
+            head('The final siege'),
+            text('Night falls at once and ten waves come for the beacon, zombie vehicles from the second, a Warlord halfway and the '
+                 'Overlord last. Stay within 64 blocks of the beacon: if nobody holds it for 30 seconds, it burns out. Nobody sleeps.'),
+            text('At dawn (or when the last wave dies) the helicopter comes. Its door gunners clear what is left; get in by using it '
+                 'or standing by its doors. When it lifts off, the credits roll and you get the **Last Stand Medal**.'),
+            text('After the first evacuation the world goes on in endless mode: horde bounties pay double.'))
     chapter('vehicles', 'Armoured Vehicles', m('battle_tank_kit'),
             items(*[m(f'{v}_kit') for v in VEHICLES]),
             text('Buy a kit from the Shopkeeper or build one in a **Vehicle Bay**. Use the kit on the ground to deploy it; '
@@ -3384,6 +3497,21 @@ def write_manual():
         ('title', 'Field Manual'), ('subtitle', 'TaCZ Tycoon Edition'),
         ('intro', 'Make guns, sell guns, survive the guns pointed back at you. Pick a chapter.'),
         ('chapters', chapters)]))
+
+
+def write_finale(write_3d, item_model, tex_dir):
+    """Operation Last Stand: the item sprites and the Evac Beacon's model."""
+    paper = TX.pal('#2e2410', '#8a6c38', '#c9a463', '#e2c48a', '#f6ecd6', k='#3a3a3a',
+                   extra={'R': '#b3261e', 'r': '#7a1712', 'q': '#9a9a8a'})
+    card = TX.pal('#0d0f12', '#1f242b', '#30373f', '#4a535e', '#c8d0da', a='#8a6a1e', A='#c49a32', B='#f0cf6a',
+                  extra={'R': '#c0302a', 'r': '#7c1a15'})
+    gold = TX.pal('#2a1a04', '#6a4a10', '#a07020', '#d8a840', '#fff0b0', a='#8a5a10', A='#d8a030', B='#ffe080', w='#f0f0f0',
+                  extra={'r': '#a01818', 'R': '#d03030'})
+    for iid, img in (('intel_dossier', TX.intel_dossier().render(paper)), ('evac_codes', TX.evac_codes().render(card)),
+                     ('last_stand_medal', TX.last_stand_medal().render(gold))):
+        img.save(os.path.join(tex_dir, f'{iid}.png'))
+        item_model(iid)
+    write_3d('evac_beacon', M3.EVAC_BEACON, False)
 
 
 def write_v7(write_3d, item_model, tex_dir):
@@ -3562,11 +3690,12 @@ def main():
     item_model('tycoon_tablet')
     write_manual()
     write_v7(write_3d, item_model, tex_dir)
+    write_finale(write_3d, item_model, tex_dir)
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'),
                {'replace': False, 'values': [f'{MODID}:shipping_crate', f'{MODID}:gunsmith_bench', f'{MODID}:drafting_table',
                                              f'{MODID}:order_board', f'{MODID}:trading_post']})
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/pickaxe.json'),
-               {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES] + [f'{MODID}:sentry_turret']
+               {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES] + [f'{MODID}:sentry_turret', f'{MODID}:evac_beacon']
                 + [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore', f'{MODID}:chlorophyte_block']
                 + [f'{MODID}:{b}' for b in ['gunmetal_casing', 'arms_machinery', 'power_coil', 'multiblock_part'] + list(MULTIBLOCK_INFO)]})
 

@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:scrap_receiver"
+    },
+    "title": "Scrap Parts",
+    "subtitle": "Barrel, receiver, trigger",
+    "description": [
+      "At a crafting table: 3 sheets make a Scrap Barrel, 3 sheets and an ingot a Scrap Receiver,",
+      "a sheet and 2 nuggets a Scrap Trigger Group. Press R on an item to see its recipe in JEI."
+    ],
+    "groups": {
+      "Boot Camp": {
+        "position": [
+          160,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "bootcamp_bc_sheets"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tacztycoon:scrap_barrel",
+      "amount": 1
+    },
+    "item2": {
+      "type": "heracles:item",
+      "item": "tacztycoon:scrap_receiver",
+      "amount": 1
+    },
+    "item3": {
+      "type": "heracles:item",
+      "item": "tacztycoon:scrap_trigger_group",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 5
+    }
+  }
+}

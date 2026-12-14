@@ -93,6 +93,43 @@ public final class WaveManager {
         return w;
     }
 
+    /**
+     * The final siege of Operation Last Stand: waves at the landing zone for every fighting player within 96 blocks of it, at
+     * the highest horde level, a Warlord halfway and the Overlord at the end, zombie vehicles from the 2nd wave.
+     */
+    public static Wave startFinale(ServerPlayer leader, BlockPos lz, int waves) {
+        if (finaleWave() != null) {
+            return null;
+        }
+        ServerLevel level = leader.server.overworld();
+        Wave w = new Wave(UUID.randomUUID(), level, lz, Math.max(2, waves), true);
+        w.finale = true;
+        w.tier = Math.max(w.tier, 9);
+        for (ServerPlayer p : level.players()) {
+            if (p == leader || (p.blockPosition().distSqr(lz) < 96 * 96 && fighting(p))) {
+                Wave old = waveOf(p);
+                if (old != null && old != w) {
+                    old.end(false, Component.translatable("message.tacztycoon.finale.takes_over"));
+                }
+                w.join(p);
+            }
+        }
+        WAVES.put(w.id, w);
+        w.begin();
+        return w;
+    }
+
+    /** The running final siege, if any. */
+    @Nullable
+    public static Wave finaleWave() {
+        for (Wave w : WAVES.values()) {
+            if (w.finale && !w.finished) {
+                return w;
+            }
+        }
+        return null;
+    }
+
     /** Spawns one wave's worth of enemies at a spot, for testing (no players needed). */
     public static int test(ServerLevel level, BlockPos pos, int wave) {
         Wave w = new Wave(UUID.randomUUID(), level, pos, wave, false);
@@ -356,7 +393,9 @@ public final class WaveManager {
         final int maxWaves;
         final boolean hordeNight;
         /** The horde level: 1 on the first horde night, 2 on the second and so on; decides which kinds come and how many. */
-        final int tier;
+        int tier;
+        /** The final siege of Operation Last Stand (center = the landing zone). */
+        boolean finale;
         final Set<UUID> players = new HashSet<>();
         final Set<UUID> alive = new HashSet<>();
         final ServerBossEvent bar;
@@ -420,8 +459,8 @@ public final class WaveManager {
                             SoundSource.HOSTILE, p.getX(), p.getEyeY(), p.getZ(), 1.0F, 1.0F, level.getRandom().nextLong()));
                 }
             }
-            say(Component.translatable(hordeNight ? "message.tacztycoon.horde_night" : "message.tacztycoon.wave_begin", maxWaves)
-                    .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            say(Component.translatable(finale ? "message.tacztycoon.finale.waves" : hordeNight ? "message.tacztycoon.horde_night"
+                    : "message.tacztycoon.wave_begin", maxWaves).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
             next();
         }
 
@@ -431,6 +470,9 @@ public final class WaveManager {
             queue.addAll(plan(wave, tier, Math.max(1, players.size()), level.getRandom()));
             if (wave == maxWaves && maxWaves >= (hordeNight ? 4 : 3)) {
                 queue.add(boss());
+            }
+            if (finale && wave == (maxWaves + 1) / 2) {
+                queue.add(EnemyKind.WARLORD);
             }
             vehicleQueue.clear();
             vehicleQueue.addAll(vehiclePlan());
@@ -454,6 +496,21 @@ public final class WaveManager {
         List<com.tacztycoon.vehicle.VehicleType> vehiclePlan() {
             List<com.tacztycoon.vehicle.VehicleType> out = new ArrayList<>();
             if (!hordeNight || !TycoonConfig.COMMON.enemyVehicles.get()) {
+                return out;
+            }
+            if (finale) {
+                if (wave >= 2) {
+                    out.add(com.tacztycoon.vehicle.VehicleType.TECHNICAL);
+                }
+                if (wave >= 4) {
+                    out.add(com.tacztycoon.vehicle.VehicleType.UTILITY_TRUCK);
+                }
+                if (wave >= 6) {
+                    out.add(com.tacztycoon.vehicle.VehicleType.APC);
+                }
+                if (wave >= 8 && (wave % 2 == 0 || wave == maxWaves)) {
+                    out.add(com.tacztycoon.vehicle.VehicleType.BATTLE_TANK);
+                }
                 return out;
             }
             long night = level.getDayTime() / 24000L + 1;
@@ -480,7 +537,7 @@ public final class WaveManager {
         EnemyKind boss() {
             long day = level.getDayTime() / 24000L;
             int from = TycoonConfig.COMMON.overlordFromDay.get();
-            boolean overlord = maxWaves >= 7 || (hordeNight && from >= 0 && day >= from);
+            boolean overlord = finale || maxWaves >= 7 || (hordeNight && from >= 0 && day >= from);
             return overlord ? EnemyKind.OVERLORD : EnemyKind.WARLORD;
         }
 
@@ -530,8 +587,9 @@ public final class WaveManager {
             List<ServerPlayer> online = online();
             // everyone gone, dead for long, or far away: the horde wins
             boolean anyone = false;
+            int hold = finale ? 64 : 160; // the final siege must be fought at the landing zone
             for (ServerPlayer p : online) {
-                if (p.isAlive() && p.level() == level && p.blockPosition().distSqr(center) < 160 * 160) {
+                if (p.isAlive() && p.level() == level && p.blockPosition().distSqr(center) < hold * hold) {
                     anyone = true;
                 }
             }
@@ -607,7 +665,7 @@ public final class WaveManager {
 
         void cleared(List<ServerPlayer> online) {
             double perWave = TycoonConfig.COMMON.waveRewardCash.get();
-            long cents = Money.toCents(perWave * wave);
+            long cents = Money.toCents(perWave * wave * (finale ? 2.0D : com.tacztycoon.finale.FinaleManager.endlessMultiplier(level.getServer())));
             for (ServerPlayer p : online) {
                 long paid = EconomyService.payForGoods(p.server, p.getUUID(), cents, 1.0D, com.tacztycoon.economy.IncomeLog.Source.BOUNTIES);
                 p.sendSystemMessage(Component.translatable("message.tacztycoon.wave_cleared", wave, maxWaves, Money.format(paid))
@@ -621,7 +679,7 @@ public final class WaveManager {
                 end(true, Component.translatable("message.tacztycoon.wave_victory", maxWaves));
                 return;
             }
-            breakTicks = 20 * 12;
+            breakTicks = 20 * (finale ? 8 : 12);
             bar.setName(Component.translatable("message.tacztycoon.wave_break", wave + 1, maxWaves));
             bar.setProgress(0.0F);
         }
@@ -644,14 +702,24 @@ public final class WaveManager {
             level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
 
+        /** Dawn ends the final siege: what is left of the horde crumbles and the helicopter comes. */
+        public void endFinale() {
+            if (!finished) {
+                end(true, Component.translatable("message.tacztycoon.finale.dawn"));
+            }
+        }
+
         void end(boolean won, Component message) {
+            if (finished) {
+                return;
+            }
             say(message.copy().withStyle(won ? ChatFormatting.GOLD : ChatFormatting.RED));
             if (won) {
                 for (ServerPlayer p : online()) {
                     com.tacztycoon.advancement.TycoonTrigger.fire(p, hordeNight ? "horde_night" : "horde", maxWaves);
                 }
             }
-            if (!won) {
+            if (!won || finale) {
                 // the leftover horde crumbles to dust instead of roaming the world forever
                 for (UUID u : alive) {
                     Entity e = level.getEntity(u);
@@ -667,6 +735,13 @@ public final class WaveManager {
             bar.removeAllPlayers();
             finished = true;
             WAVES.remove(id);
+            if (finale) {
+                if (won) {
+                    com.tacztycoon.finale.FinaleManager.siegeWon(level.getServer());
+                } else {
+                    com.tacztycoon.finale.FinaleManager.siegeLost(level.getServer());
+                }
+            }
         }
 
         void say(Component c) {

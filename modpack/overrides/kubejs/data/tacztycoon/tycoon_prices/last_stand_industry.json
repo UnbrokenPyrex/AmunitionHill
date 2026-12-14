@@ -1,0 +1,2569 @@
+{
+ "replace": false,
+ "entries": [
+  {
+   "tag": "forge:ingots/iron",
+   "price": 2.0
+  },
+  {
+   "tag": "forge:plates/iron",
+   "price": 2.3
+  },
+  {
+   "tag": "forge:gears/iron",
+   "price": 9.2
+  },
+  {
+   "tag": "forge:rods/iron",
+   "price": 1.2
+  },
+  {
+   "tag": "forge:dusts/iron",
+   "price": 1.8
+  },
+  {
+   "tag": "forge:nuggets/iron",
+   "price": 0.22
+  },
+  {
+   "tag": "forge:storage_blocks/iron",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:wires/iron",
+   "price": 1.2
+  },
+  {
+   "tag": "forge:sheets/iron",
+   "price": 2.3
+  },
+  {
+   "tag": "forge:ingots/copper",
+   "price": 1.5
+  },
+  {
+   "tag": "forge:plates/copper",
+   "price": 1.72
+  },
+  {
+   "tag": "forge:gears/copper",
+   "price": 6.9
+  },
+  {
+   "tag": "forge:rods/copper",
+   "price": 0.9
+  },
+  {
+   "tag": "forge:dusts/copper",
+   "price": 1.35
+  },
+  {
+   "tag": "forge:nuggets/copper",
+   "price": 0.17
+  },
+  {
+   "tag": "forge:storage_blocks/copper",
+   "price": 13.5
+  },
+  {
+   "tag": "forge:wires/copper",
+   "price": 0.9
+  },
+  {
+   "tag": "forge:sheets/copper",
+   "price": 1.72
+  },
+  {
+   "tag": "forge:ingots/gold",
+   "price": 6.0
+  },
+  {
+   "tag": "forge:plates/gold",
+   "price": 6.9
+  },
+  {
+   "tag": "forge:gears/gold",
+   "price": 27.6
+  },
+  {
+   "tag": "forge:rods/gold",
+   "price": 3.6
+  },
+  {
+   "tag": "forge:dusts/gold",
+   "price": 5.4
+  },
+  {
+   "tag": "forge:nuggets/gold",
+   "price": 0.67
+  },
+  {
+   "tag": "forge:storage_blocks/gold",
+   "price": 54.0
+  },
+  {
+   "tag": "forge:wires/gold",
+   "price": 3.6
+  },
+  {
+   "tag": "forge:sheets/gold",
+   "price": 6.9
+  },
+  {
+   "tag": "forge:ingots/tin",
+   "price": 2.0
+  },
+  {
+   "tag": "forge:plates/tin",
+   "price": 2.3
+  },
+  {
+   "tag": "forge:gears/tin",
+   "price": 9.2
+  },
+  {
+   "tag": "forge:rods/tin",
+   "price": 1.2
+  },
+  {
+   "tag": "forge:dusts/tin",
+   "price": 1.8
+  },
+  {
+   "tag": "forge:nuggets/tin",
+   "price": 0.22
+  },
+  {
+   "tag": "forge:storage_blocks/tin",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:wires/tin",
+   "price": 1.2
+  },
+  {
+   "tag": "forge:sheets/tin",
+   "price": 2.3
+  },
+  {
+   "tag": "forge:ingots/lead",
+   "price": 2.5
+  },
+  {
+   "tag": "forge:plates/lead",
+   "price": 2.88
+  },
+  {
+   "tag": "forge:gears/lead",
+   "price": 11.5
+  },
+  {
+   "tag": "forge:rods/lead",
+   "price": 1.5
+  },
+  {
+   "tag": "forge:dusts/lead",
+   "price": 2.25
+  },
+  {
+   "tag": "forge:nuggets/lead",
+   "price": 0.28
+  },
+  {
+   "tag": "forge:storage_blocks/lead",
+   "price": 22.5
+  },
+  {
+   "tag": "forge:wires/lead",
+   "price": 1.5
+  },
+  {
+   "tag": "forge:sheets/lead",
+   "price": 2.88
+  },
+  {
+   "tag": "forge:ingots/zinc",
+   "price": 2.0
+  },
+  {
+   "tag": "forge:plates/zinc",
+   "price": 2.3
+  },
+  {
+   "tag": "forge:gears/zinc",
+   "price": 9.2
+  },
+  {
+   "tag": "forge:rods/zinc",
+   "price": 1.2
+  },
+  {
+   "tag": "forge:dusts/zinc",
+   "price": 1.8
+  },
+  {
+   "tag": "forge:nuggets/zinc",
+   "price": 0.22
+  },
+  {
+   "tag": "forge:storage_blocks/zinc",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:wires/zinc",
+   "price": 1.2
+  },
+  {
+   "tag": "forge:sheets/zinc",
+   "price": 2.3
+  },
+  {
+   "tag": "forge:ingots/nickel",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:plates/nickel",
+   "price": 3.45
+  },
+  {
+   "tag": "forge:gears/nickel",
+   "price": 13.8
+  },
+  {
+   "tag": "forge:rods/nickel",
+   "price": 1.8
+  },
+  {
+   "tag": "forge:dusts/nickel",
+   "price": 2.7
+  },
+  {
+   "tag": "forge:nuggets/nickel",
+   "price": 0.33
+  },
+  {
+   "tag": "forge:storage_blocks/nickel",
+   "price": 27.0
+  },
+  {
+   "tag": "forge:wires/nickel",
+   "price": 1.8
+  },
+  {
+   "tag": "forge:sheets/nickel",
+   "price": 3.45
+  },
+  {
+   "tag": "forge:ingots/silver",
+   "price": 5.0
+  },
+  {
+   "tag": "forge:plates/silver",
+   "price": 5.75
+  },
+  {
+   "tag": "forge:gears/silver",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:rods/silver",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:dusts/silver",
+   "price": 4.5
+  },
+  {
+   "tag": "forge:nuggets/silver",
+   "price": 0.56
+  },
+  {
+   "tag": "forge:storage_blocks/silver",
+   "price": 45.0
+  },
+  {
+   "tag": "forge:wires/silver",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:sheets/silver",
+   "price": 5.75
+  },
+  {
+   "tag": "forge:ingots/aluminum",
+   "price": 2.5
+  },
+  {
+   "tag": "forge:plates/aluminum",
+   "price": 2.88
+  },
+  {
+   "tag": "forge:gears/aluminum",
+   "price": 11.5
+  },
+  {
+   "tag": "forge:rods/aluminum",
+   "price": 1.5
+  },
+  {
+   "tag": "forge:dusts/aluminum",
+   "price": 2.25
+  },
+  {
+   "tag": "forge:nuggets/aluminum",
+   "price": 0.28
+  },
+  {
+   "tag": "forge:storage_blocks/aluminum",
+   "price": 22.5
+  },
+  {
+   "tag": "forge:wires/aluminum",
+   "price": 1.5
+  },
+  {
+   "tag": "forge:sheets/aluminum",
+   "price": 2.88
+  },
+  {
+   "tag": "forge:ingots/osmium",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:plates/osmium",
+   "price": 3.45
+  },
+  {
+   "tag": "forge:gears/osmium",
+   "price": 13.8
+  },
+  {
+   "tag": "forge:rods/osmium",
+   "price": 1.8
+  },
+  {
+   "tag": "forge:dusts/osmium",
+   "price": 2.7
+  },
+  {
+   "tag": "forge:nuggets/osmium",
+   "price": 0.33
+  },
+  {
+   "tag": "forge:storage_blocks/osmium",
+   "price": 27.0
+  },
+  {
+   "tag": "forge:wires/osmium",
+   "price": 1.8
+  },
+  {
+   "tag": "forge:sheets/osmium",
+   "price": 3.45
+  },
+  {
+   "tag": "forge:ingots/uranium",
+   "price": 8.0
+  },
+  {
+   "tag": "forge:plates/uranium",
+   "price": 9.2
+  },
+  {
+   "tag": "forge:gears/uranium",
+   "price": 36.8
+  },
+  {
+   "tag": "forge:rods/uranium",
+   "price": 4.8
+  },
+  {
+   "tag": "forge:dusts/uranium",
+   "price": 7.2
+  },
+  {
+   "tag": "forge:nuggets/uranium",
+   "price": 0.89
+  },
+  {
+   "tag": "forge:storage_blocks/uranium",
+   "price": 72.0
+  },
+  {
+   "tag": "forge:wires/uranium",
+   "price": 4.8
+  },
+  {
+   "tag": "forge:sheets/uranium",
+   "price": 9.2
+  },
+  {
+   "tag": "forge:ingots/steel",
+   "price": 6.0
+  },
+  {
+   "tag": "forge:plates/steel",
+   "price": 6.9
+  },
+  {
+   "tag": "forge:gears/steel",
+   "price": 27.6
+  },
+  {
+   "tag": "forge:rods/steel",
+   "price": 3.6
+  },
+  {
+   "tag": "forge:dusts/steel",
+   "price": 5.4
+  },
+  {
+   "tag": "forge:nuggets/steel",
+   "price": 0.67
+  },
+  {
+   "tag": "forge:storage_blocks/steel",
+   "price": 54.0
+  },
+  {
+   "tag": "forge:wires/steel",
+   "price": 3.6
+  },
+  {
+   "tag": "forge:sheets/steel",
+   "price": 6.9
+  },
+  {
+   "tag": "forge:ingots/bronze",
+   "price": 4.0
+  },
+  {
+   "tag": "forge:plates/bronze",
+   "price": 4.6
+  },
+  {
+   "tag": "forge:gears/bronze",
+   "price": 18.4
+  },
+  {
+   "tag": "forge:rods/bronze",
+   "price": 2.4
+  },
+  {
+   "tag": "forge:dusts/bronze",
+   "price": 3.6
+  },
+  {
+   "tag": "forge:nuggets/bronze",
+   "price": 0.44
+  },
+  {
+   "tag": "forge:storage_blocks/bronze",
+   "price": 36.0
+  },
+  {
+   "tag": "forge:wires/bronze",
+   "price": 2.4
+  },
+  {
+   "tag": "forge:sheets/bronze",
+   "price": 4.6
+  },
+  {
+   "tag": "forge:ingots/brass",
+   "price": 4.0
+  },
+  {
+   "tag": "forge:plates/brass",
+   "price": 4.6
+  },
+  {
+   "tag": "forge:gears/brass",
+   "price": 18.4
+  },
+  {
+   "tag": "forge:rods/brass",
+   "price": 2.4
+  },
+  {
+   "tag": "forge:dusts/brass",
+   "price": 3.6
+  },
+  {
+   "tag": "forge:nuggets/brass",
+   "price": 0.44
+  },
+  {
+   "tag": "forge:storage_blocks/brass",
+   "price": 36.0
+  },
+  {
+   "tag": "forge:wires/brass",
+   "price": 2.4
+  },
+  {
+   "tag": "forge:sheets/brass",
+   "price": 4.6
+  },
+  {
+   "tag": "forge:ingots/constantan",
+   "price": 5.0
+  },
+  {
+   "tag": "forge:plates/constantan",
+   "price": 5.75
+  },
+  {
+   "tag": "forge:gears/constantan",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:rods/constantan",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:dusts/constantan",
+   "price": 4.5
+  },
+  {
+   "tag": "forge:nuggets/constantan",
+   "price": 0.56
+  },
+  {
+   "tag": "forge:storage_blocks/constantan",
+   "price": 45.0
+  },
+  {
+   "tag": "forge:wires/constantan",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:sheets/constantan",
+   "price": 5.75
+  },
+  {
+   "tag": "forge:ingots/electrum",
+   "price": 7.0
+  },
+  {
+   "tag": "forge:plates/electrum",
+   "price": 8.05
+  },
+  {
+   "tag": "forge:gears/electrum",
+   "price": 32.2
+  },
+  {
+   "tag": "forge:rods/electrum",
+   "price": 4.2
+  },
+  {
+   "tag": "forge:dusts/electrum",
+   "price": 6.3
+  },
+  {
+   "tag": "forge:nuggets/electrum",
+   "price": 0.78
+  },
+  {
+   "tag": "forge:storage_blocks/electrum",
+   "price": 63.0
+  },
+  {
+   "tag": "forge:wires/electrum",
+   "price": 4.2
+  },
+  {
+   "tag": "forge:sheets/electrum",
+   "price": 8.05
+  },
+  {
+   "tag": "forge:ingots/invar",
+   "price": 5.0
+  },
+  {
+   "tag": "forge:plates/invar",
+   "price": 5.75
+  },
+  {
+   "tag": "forge:gears/invar",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:rods/invar",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:dusts/invar",
+   "price": 4.5
+  },
+  {
+   "tag": "forge:nuggets/invar",
+   "price": 0.56
+  },
+  {
+   "tag": "forge:storage_blocks/invar",
+   "price": 45.0
+  },
+  {
+   "tag": "forge:wires/invar",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:sheets/invar",
+   "price": 5.75
+  },
+  {
+   "tag": "forge:ingots/refined_obsidian",
+   "price": 40.0
+  },
+  {
+   "tag": "forge:plates/refined_obsidian",
+   "price": 46.0
+  },
+  {
+   "tag": "forge:gears/refined_obsidian",
+   "price": 184.0
+  },
+  {
+   "tag": "forge:rods/refined_obsidian",
+   "price": 24.0
+  },
+  {
+   "tag": "forge:dusts/refined_obsidian",
+   "price": 36.0
+  },
+  {
+   "tag": "forge:nuggets/refined_obsidian",
+   "price": 4.44
+  },
+  {
+   "tag": "forge:storage_blocks/refined_obsidian",
+   "price": 360.0
+  },
+  {
+   "tag": "forge:wires/refined_obsidian",
+   "price": 24.0
+  },
+  {
+   "tag": "forge:sheets/refined_obsidian",
+   "price": 46.0
+  },
+  {
+   "tag": "forge:ingots/refined_glowstone",
+   "price": 20.0
+  },
+  {
+   "tag": "forge:plates/refined_glowstone",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:gears/refined_glowstone",
+   "price": 92.0
+  },
+  {
+   "tag": "forge:rods/refined_glowstone",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:dusts/refined_glowstone",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:nuggets/refined_glowstone",
+   "price": 2.22
+  },
+  {
+   "tag": "forge:storage_blocks/refined_glowstone",
+   "price": 180.0
+  },
+  {
+   "tag": "forge:wires/refined_glowstone",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:sheets/refined_glowstone",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:ingots/netherite",
+   "price": 400.0
+  },
+  {
+   "tag": "forge:plates/netherite",
+   "price": 460.0
+  },
+  {
+   "tag": "forge:gears/netherite",
+   "price": 1840.0
+  },
+  {
+   "tag": "forge:rods/netherite",
+   "price": 240.0
+  },
+  {
+   "tag": "forge:dusts/netherite",
+   "price": 360.0
+  },
+  {
+   "tag": "forge:nuggets/netherite",
+   "price": 44.44
+  },
+  {
+   "tag": "forge:storage_blocks/netherite",
+   "price": 3600.0
+  },
+  {
+   "tag": "forge:wires/netherite",
+   "price": 240.0
+  },
+  {
+   "tag": "forge:sheets/netherite",
+   "price": 460.0
+  },
+  {
+   "tag": "forge:ingots/cobalt",
+   "price": 20.0
+  },
+  {
+   "tag": "forge:plates/cobalt",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:gears/cobalt",
+   "price": 92.0
+  },
+  {
+   "tag": "forge:rods/cobalt",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:dusts/cobalt",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:nuggets/cobalt",
+   "price": 2.22
+  },
+  {
+   "tag": "forge:storage_blocks/cobalt",
+   "price": 180.0
+  },
+  {
+   "tag": "forge:wires/cobalt",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:sheets/cobalt",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:ingots/yellorium",
+   "price": 10.0
+  },
+  {
+   "tag": "forge:plates/yellorium",
+   "price": 11.5
+  },
+  {
+   "tag": "forge:gears/yellorium",
+   "price": 46.0
+  },
+  {
+   "tag": "forge:rods/yellorium",
+   "price": 6.0
+  },
+  {
+   "tag": "forge:dusts/yellorium",
+   "price": 9.0
+  },
+  {
+   "tag": "forge:nuggets/yellorium",
+   "price": 1.11
+  },
+  {
+   "tag": "forge:storage_blocks/yellorium",
+   "price": 90.0
+  },
+  {
+   "tag": "forge:wires/yellorium",
+   "price": 6.0
+  },
+  {
+   "tag": "forge:sheets/yellorium",
+   "price": 11.5
+  },
+  {
+   "tag": "forge:ingots/cyanite",
+   "price": 8.0
+  },
+  {
+   "tag": "forge:plates/cyanite",
+   "price": 9.2
+  },
+  {
+   "tag": "forge:gears/cyanite",
+   "price": 36.8
+  },
+  {
+   "tag": "forge:rods/cyanite",
+   "price": 4.8
+  },
+  {
+   "tag": "forge:dusts/cyanite",
+   "price": 7.2
+  },
+  {
+   "tag": "forge:nuggets/cyanite",
+   "price": 0.89
+  },
+  {
+   "tag": "forge:storage_blocks/cyanite",
+   "price": 72.0
+  },
+  {
+   "tag": "forge:wires/cyanite",
+   "price": 4.8
+  },
+  {
+   "tag": "forge:sheets/cyanite",
+   "price": 9.2
+  },
+  {
+   "tag": "forge:ingots/graphite",
+   "price": 4.0
+  },
+  {
+   "tag": "forge:plates/graphite",
+   "price": 4.6
+  },
+  {
+   "tag": "forge:gears/graphite",
+   "price": 18.4
+  },
+  {
+   "tag": "forge:rods/graphite",
+   "price": 2.4
+  },
+  {
+   "tag": "forge:dusts/graphite",
+   "price": 3.6
+  },
+  {
+   "tag": "forge:nuggets/graphite",
+   "price": 0.44
+  },
+  {
+   "tag": "forge:storage_blocks/graphite",
+   "price": 36.0
+  },
+  {
+   "tag": "forge:wires/graphite",
+   "price": 2.4
+  },
+  {
+   "tag": "forge:sheets/graphite",
+   "price": 4.6
+  },
+  {
+   "tag": "forge:ingots/blutonium",
+   "price": 30.0
+  },
+  {
+   "tag": "forge:plates/blutonium",
+   "price": 34.5
+  },
+  {
+   "tag": "forge:gears/blutonium",
+   "price": 138.0
+  },
+  {
+   "tag": "forge:rods/blutonium",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:dusts/blutonium",
+   "price": 27.0
+  },
+  {
+   "tag": "forge:nuggets/blutonium",
+   "price": 3.33
+  },
+  {
+   "tag": "forge:storage_blocks/blutonium",
+   "price": 270.0
+  },
+  {
+   "tag": "forge:wires/blutonium",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:sheets/blutonium",
+   "price": 34.5
+  },
+  {
+   "tag": "forge:ingots/ludicrite",
+   "price": 60.0
+  },
+  {
+   "tag": "forge:plates/ludicrite",
+   "price": 69.0
+  },
+  {
+   "tag": "forge:gears/ludicrite",
+   "price": 276.0
+  },
+  {
+   "tag": "forge:rods/ludicrite",
+   "price": 36.0
+  },
+  {
+   "tag": "forge:dusts/ludicrite",
+   "price": 54.0
+  },
+  {
+   "tag": "forge:nuggets/ludicrite",
+   "price": 6.67
+  },
+  {
+   "tag": "forge:storage_blocks/ludicrite",
+   "price": 540.0
+  },
+  {
+   "tag": "forge:wires/ludicrite",
+   "price": 36.0
+  },
+  {
+   "tag": "forge:sheets/ludicrite",
+   "price": 69.0
+  },
+  {
+   "tag": "forge:ingots/desh",
+   "price": 20.0
+  },
+  {
+   "tag": "forge:plates/desh",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:gears/desh",
+   "price": 92.0
+  },
+  {
+   "tag": "forge:rods/desh",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:dusts/desh",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:nuggets/desh",
+   "price": 2.22
+  },
+  {
+   "tag": "forge:storage_blocks/desh",
+   "price": 180.0
+  },
+  {
+   "tag": "forge:wires/desh",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:sheets/desh",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:ingots/ostrum",
+   "price": 45.0
+  },
+  {
+   "tag": "forge:plates/ostrum",
+   "price": 51.75
+  },
+  {
+   "tag": "forge:gears/ostrum",
+   "price": 207.0
+  },
+  {
+   "tag": "forge:rods/ostrum",
+   "price": 27.0
+  },
+  {
+   "tag": "forge:dusts/ostrum",
+   "price": 40.5
+  },
+  {
+   "tag": "forge:nuggets/ostrum",
+   "price": 5.0
+  },
+  {
+   "tag": "forge:storage_blocks/ostrum",
+   "price": 405.0
+  },
+  {
+   "tag": "forge:wires/ostrum",
+   "price": 27.0
+  },
+  {
+   "tag": "forge:sheets/ostrum",
+   "price": 51.75
+  },
+  {
+   "tag": "forge:ingots/calorite",
+   "price": 90.0
+  },
+  {
+   "tag": "forge:plates/calorite",
+   "price": 103.5
+  },
+  {
+   "tag": "forge:gears/calorite",
+   "price": 414.0
+  },
+  {
+   "tag": "forge:rods/calorite",
+   "price": 54.0
+  },
+  {
+   "tag": "forge:dusts/calorite",
+   "price": 81.0
+  },
+  {
+   "tag": "forge:nuggets/calorite",
+   "price": 10.0
+  },
+  {
+   "tag": "forge:storage_blocks/calorite",
+   "price": 810.0
+  },
+  {
+   "tag": "forge:wires/calorite",
+   "price": 54.0
+  },
+  {
+   "tag": "forge:sheets/calorite",
+   "price": 103.5
+  },
+  {
+   "tag": "forge:ingots/energized_steel",
+   "price": 10.0
+  },
+  {
+   "tag": "forge:plates/energized_steel",
+   "price": 11.5
+  },
+  {
+   "tag": "forge:gears/energized_steel",
+   "price": 46.0
+  },
+  {
+   "tag": "forge:rods/energized_steel",
+   "price": 6.0
+  },
+  {
+   "tag": "forge:dusts/energized_steel",
+   "price": 9.0
+  },
+  {
+   "tag": "forge:nuggets/energized_steel",
+   "price": 1.11
+  },
+  {
+   "tag": "forge:storage_blocks/energized_steel",
+   "price": 90.0
+  },
+  {
+   "tag": "forge:wires/energized_steel",
+   "price": 6.0
+  },
+  {
+   "tag": "forge:sheets/energized_steel",
+   "price": 11.5
+  },
+  {
+   "tag": "forge:ingots/signalum",
+   "price": 20.0
+  },
+  {
+   "tag": "forge:plates/signalum",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:gears/signalum",
+   "price": 92.0
+  },
+  {
+   "tag": "forge:rods/signalum",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:dusts/signalum",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:nuggets/signalum",
+   "price": 2.22
+  },
+  {
+   "tag": "forge:storage_blocks/signalum",
+   "price": 180.0
+  },
+  {
+   "tag": "forge:wires/signalum",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:sheets/signalum",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:ingots/lumium",
+   "price": 20.0
+  },
+  {
+   "tag": "forge:plates/lumium",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:gears/lumium",
+   "price": 92.0
+  },
+  {
+   "tag": "forge:rods/lumium",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:dusts/lumium",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:nuggets/lumium",
+   "price": 2.22
+  },
+  {
+   "tag": "forge:storage_blocks/lumium",
+   "price": 180.0
+  },
+  {
+   "tag": "forge:wires/lumium",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:sheets/lumium",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:ingots/enderium",
+   "price": 45.0
+  },
+  {
+   "tag": "forge:plates/enderium",
+   "price": 51.75
+  },
+  {
+   "tag": "forge:gears/enderium",
+   "price": 207.0
+  },
+  {
+   "tag": "forge:rods/enderium",
+   "price": 27.0
+  },
+  {
+   "tag": "forge:dusts/enderium",
+   "price": 40.5
+  },
+  {
+   "tag": "forge:nuggets/enderium",
+   "price": 5.0
+  },
+  {
+   "tag": "forge:storage_blocks/enderium",
+   "price": 405.0
+  },
+  {
+   "tag": "forge:wires/enderium",
+   "price": 27.0
+  },
+  {
+   "tag": "forge:sheets/enderium",
+   "price": 51.75
+  },
+  {
+   "tag": "forge:ingots/rose_gold",
+   "price": 8.0
+  },
+  {
+   "tag": "forge:plates/rose_gold",
+   "price": 9.2
+  },
+  {
+   "tag": "forge:gears/rose_gold",
+   "price": 36.8
+  },
+  {
+   "tag": "forge:rods/rose_gold",
+   "price": 4.8
+  },
+  {
+   "tag": "forge:dusts/rose_gold",
+   "price": 7.2
+  },
+  {
+   "tag": "forge:nuggets/rose_gold",
+   "price": 0.89
+  },
+  {
+   "tag": "forge:storage_blocks/rose_gold",
+   "price": 72.0
+  },
+  {
+   "tag": "forge:wires/rose_gold",
+   "price": 4.8
+  },
+  {
+   "tag": "forge:sheets/rose_gold",
+   "price": 9.2
+  },
+  {
+   "tag": "forge:ingots/slimesteel",
+   "price": 15.0
+  },
+  {
+   "tag": "forge:plates/slimesteel",
+   "price": 17.25
+  },
+  {
+   "tag": "forge:gears/slimesteel",
+   "price": 69.0
+  },
+  {
+   "tag": "forge:rods/slimesteel",
+   "price": 9.0
+  },
+  {
+   "tag": "forge:dusts/slimesteel",
+   "price": 13.5
+  },
+  {
+   "tag": "forge:nuggets/slimesteel",
+   "price": 1.67
+  },
+  {
+   "tag": "forge:storage_blocks/slimesteel",
+   "price": 135.0
+  },
+  {
+   "tag": "forge:wires/slimesteel",
+   "price": 9.0
+  },
+  {
+   "tag": "forge:sheets/slimesteel",
+   "price": 17.25
+  },
+  {
+   "tag": "forge:ingots/amethyst_bronze",
+   "price": 12.0
+  },
+  {
+   "tag": "forge:plates/amethyst_bronze",
+   "price": 13.8
+  },
+  {
+   "tag": "forge:gears/amethyst_bronze",
+   "price": 55.2
+  },
+  {
+   "tag": "forge:rods/amethyst_bronze",
+   "price": 7.2
+  },
+  {
+   "tag": "forge:dusts/amethyst_bronze",
+   "price": 10.8
+  },
+  {
+   "tag": "forge:nuggets/amethyst_bronze",
+   "price": 1.33
+  },
+  {
+   "tag": "forge:storage_blocks/amethyst_bronze",
+   "price": 108.0
+  },
+  {
+   "tag": "forge:wires/amethyst_bronze",
+   "price": 7.2
+  },
+  {
+   "tag": "forge:sheets/amethyst_bronze",
+   "price": 13.8
+  },
+  {
+   "tag": "forge:ingots/pig_iron",
+   "price": 10.0
+  },
+  {
+   "tag": "forge:plates/pig_iron",
+   "price": 11.5
+  },
+  {
+   "tag": "forge:gears/pig_iron",
+   "price": 46.0
+  },
+  {
+   "tag": "forge:rods/pig_iron",
+   "price": 6.0
+  },
+  {
+   "tag": "forge:dusts/pig_iron",
+   "price": 9.0
+  },
+  {
+   "tag": "forge:nuggets/pig_iron",
+   "price": 1.11
+  },
+  {
+   "tag": "forge:storage_blocks/pig_iron",
+   "price": 90.0
+  },
+  {
+   "tag": "forge:wires/pig_iron",
+   "price": 6.0
+  },
+  {
+   "tag": "forge:sheets/pig_iron",
+   "price": 11.5
+  },
+  {
+   "tag": "forge:ingots/manyullyn",
+   "price": 80.0
+  },
+  {
+   "tag": "forge:plates/manyullyn",
+   "price": 92.0
+  },
+  {
+   "tag": "forge:gears/manyullyn",
+   "price": 368.0
+  },
+  {
+   "tag": "forge:rods/manyullyn",
+   "price": 48.0
+  },
+  {
+   "tag": "forge:dusts/manyullyn",
+   "price": 72.0
+  },
+  {
+   "tag": "forge:nuggets/manyullyn",
+   "price": 8.89
+  },
+  {
+   "tag": "forge:storage_blocks/manyullyn",
+   "price": 720.0
+  },
+  {
+   "tag": "forge:wires/manyullyn",
+   "price": 48.0
+  },
+  {
+   "tag": "forge:sheets/manyullyn",
+   "price": 92.0
+  },
+  {
+   "tag": "forge:ingots/hepatizon",
+   "price": 60.0
+  },
+  {
+   "tag": "forge:plates/hepatizon",
+   "price": 69.0
+  },
+  {
+   "tag": "forge:gears/hepatizon",
+   "price": 276.0
+  },
+  {
+   "tag": "forge:rods/hepatizon",
+   "price": 36.0
+  },
+  {
+   "tag": "forge:dusts/hepatizon",
+   "price": 54.0
+  },
+  {
+   "tag": "forge:nuggets/hepatizon",
+   "price": 6.67
+  },
+  {
+   "tag": "forge:storage_blocks/hepatizon",
+   "price": 540.0
+  },
+  {
+   "tag": "forge:wires/hepatizon",
+   "price": 36.0
+  },
+  {
+   "tag": "forge:sheets/hepatizon",
+   "price": 69.0
+  },
+  {
+   "tag": "forge:ingots/queens_slime",
+   "price": 70.0
+  },
+  {
+   "tag": "forge:plates/queens_slime",
+   "price": 80.5
+  },
+  {
+   "tag": "forge:gears/queens_slime",
+   "price": 322.0
+  },
+  {
+   "tag": "forge:rods/queens_slime",
+   "price": 42.0
+  },
+  {
+   "tag": "forge:dusts/queens_slime",
+   "price": 63.0
+  },
+  {
+   "tag": "forge:nuggets/queens_slime",
+   "price": 7.78
+  },
+  {
+   "tag": "forge:storage_blocks/queens_slime",
+   "price": 630.0
+  },
+  {
+   "tag": "forge:wires/queens_slime",
+   "price": 42.0
+  },
+  {
+   "tag": "forge:sheets/queens_slime",
+   "price": 80.5
+  },
+  {
+   "tag": "forge:ingots/compressed_iron",
+   "price": 5.0
+  },
+  {
+   "tag": "forge:plates/compressed_iron",
+   "price": 5.75
+  },
+  {
+   "tag": "forge:gears/compressed_iron",
+   "price": 23.0
+  },
+  {
+   "tag": "forge:rods/compressed_iron",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:dusts/compressed_iron",
+   "price": 4.5
+  },
+  {
+   "tag": "forge:nuggets/compressed_iron",
+   "price": 0.56
+  },
+  {
+   "tag": "forge:storage_blocks/compressed_iron",
+   "price": 45.0
+  },
+  {
+   "tag": "forge:wires/compressed_iron",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:sheets/compressed_iron",
+   "price": 5.75
+  },
+  {
+   "tag": "forge:gems/diamond",
+   "price": 25.0
+  },
+  {
+   "tag": "forge:dusts/diamond",
+   "price": 22.5
+  },
+  {
+   "tag": "forge:storage_blocks/diamond",
+   "price": 225.0
+  },
+  {
+   "tag": "forge:gems/emerald",
+   "price": 15.0
+  },
+  {
+   "tag": "forge:dusts/emerald",
+   "price": 13.5
+  },
+  {
+   "tag": "forge:storage_blocks/emerald",
+   "price": 135.0
+  },
+  {
+   "tag": "forge:gems/lapis",
+   "price": 1.5
+  },
+  {
+   "tag": "forge:dusts/lapis",
+   "price": 1.35
+  },
+  {
+   "tag": "forge:storage_blocks/lapis",
+   "price": 13.5
+  },
+  {
+   "tag": "forge:gems/quartz",
+   "price": 1.5
+  },
+  {
+   "tag": "forge:dusts/quartz",
+   "price": 1.35
+  },
+  {
+   "tag": "forge:storage_blocks/quartz",
+   "price": 13.5
+  },
+  {
+   "tag": "forge:gems/amethyst",
+   "price": 2.0
+  },
+  {
+   "tag": "forge:dusts/amethyst",
+   "price": 1.8
+  },
+  {
+   "tag": "forge:storage_blocks/amethyst",
+   "price": 18.0
+  },
+  {
+   "tag": "forge:gems/fluorite",
+   "price": 2.5
+  },
+  {
+   "tag": "forge:dusts/fluorite",
+   "price": 2.25
+  },
+  {
+   "tag": "forge:storage_blocks/fluorite",
+   "price": 22.5
+  },
+  {
+   "tag": "forge:gems/certus_quartz",
+   "price": 3.0
+  },
+  {
+   "tag": "forge:dusts/certus_quartz",
+   "price": 2.7
+  },
+  {
+   "tag": "forge:storage_blocks/certus_quartz",
+   "price": 27.0
+  },
+  {
+   "tag": "forge:gems/fluix",
+   "price": 6.0
+  },
+  {
+   "tag": "forge:dusts/fluix",
+   "price": 5.4
+  },
+  {
+   "tag": "forge:storage_blocks/fluix",
+   "price": 54.0
+  },
+  {
+   "tag": "forge:gems/ruby",
+   "price": 10.0
+  },
+  {
+   "tag": "forge:dusts/ruby",
+   "price": 9.0
+  },
+  {
+   "tag": "forge:storage_blocks/ruby",
+   "price": 90.0
+  },
+  {
+   "tag": "forge:gems/sapphire",
+   "price": 10.0
+  },
+  {
+   "tag": "forge:dusts/sapphire",
+   "price": 9.0
+  },
+  {
+   "tag": "forge:storage_blocks/sapphire",
+   "price": 90.0
+  },
+  {
+   "tag": "forge:raw_materials/iron",
+   "price": 1.4
+  },
+  {
+   "tag": "forge:raw_materials/copper",
+   "price": 1.05
+  },
+  {
+   "tag": "forge:raw_materials/gold",
+   "price": 4.2
+  },
+  {
+   "tag": "forge:raw_materials/tin",
+   "price": 1.4
+  },
+  {
+   "tag": "forge:raw_materials/lead",
+   "price": 1.75
+  },
+  {
+   "tag": "forge:raw_materials/zinc",
+   "price": 1.4
+  },
+  {
+   "tag": "forge:raw_materials/nickel",
+   "price": 2.1
+  },
+  {
+   "tag": "forge:raw_materials/silver",
+   "price": 3.5
+  },
+  {
+   "tag": "forge:raw_materials/aluminum",
+   "price": 1.75
+  },
+  {
+   "tag": "forge:raw_materials/osmium",
+   "price": 2.1
+  },
+  {
+   "tag": "forge:raw_materials/uranium",
+   "price": 5.6
+  },
+  {
+   "tag": "forge:raw_materials/steel",
+   "price": 4.2
+  },
+  {
+   "tag": "forge:raw_materials/bronze",
+   "price": 2.8
+  },
+  {
+   "tag": "forge:raw_materials/brass",
+   "price": 2.8
+  },
+  {
+   "tag": "forge:raw_materials/constantan",
+   "price": 3.5
+  },
+  {
+   "tag": "forge:raw_materials/electrum",
+   "price": 4.9
+  },
+  {
+   "tag": "forge:raw_materials/invar",
+   "price": 3.5
+  },
+  {
+   "tag": "forge:raw_materials/refined_obsidian",
+   "price": 28.0
+  },
+  {
+   "tag": "forge:raw_materials/refined_glowstone",
+   "price": 14.0
+  },
+  {
+   "tag": "forge:raw_materials/netherite",
+   "price": 280.0
+  },
+  {
+   "tag": "forge:raw_materials/cobalt",
+   "price": 14.0
+  },
+  {
+   "tag": "forge:raw_materials/yellorium",
+   "price": 7.0
+  },
+  {
+   "tag": "forge:raw_materials/cyanite",
+   "price": 5.6
+  },
+  {
+   "tag": "forge:raw_materials/graphite",
+   "price": 2.8
+  },
+  {
+   "tag": "forge:raw_materials/blutonium",
+   "price": 21.0
+  },
+  {
+   "tag": "forge:raw_materials/ludicrite",
+   "price": 42.0
+  },
+  {
+   "tag": "forge:raw_materials/desh",
+   "price": 14.0
+  },
+  {
+   "tag": "forge:raw_materials/ostrum",
+   "price": 31.5
+  },
+  {
+   "tag": "forge:raw_materials/calorite",
+   "price": 63.0
+  },
+  {
+   "tag": "forge:raw_materials/energized_steel",
+   "price": 7.0
+  },
+  {
+   "tag": "forge:raw_materials/signalum",
+   "price": 14.0
+  },
+  {
+   "tag": "forge:raw_materials/lumium",
+   "price": 14.0
+  },
+  {
+   "tag": "forge:raw_materials/enderium",
+   "price": 31.5
+  },
+  {
+   "tag": "forge:raw_materials/rose_gold",
+   "price": 5.6
+  },
+  {
+   "tag": "forge:raw_materials/slimesteel",
+   "price": 10.5
+  },
+  {
+   "tag": "forge:raw_materials/amethyst_bronze",
+   "price": 8.4
+  },
+  {
+   "tag": "forge:raw_materials/pig_iron",
+   "price": 7.0
+  },
+  {
+   "tag": "forge:raw_materials/manyullyn",
+   "price": 56.0
+  },
+  {
+   "tag": "forge:raw_materials/hepatizon",
+   "price": 42.0
+  },
+  {
+   "tag": "forge:raw_materials/queens_slime",
+   "price": 49.0
+  },
+  {
+   "tag": "forge:raw_materials/compressed_iron",
+   "price": 3.5
+  },
+  {
+   "item": "create:andesite_alloy",
+   "price": 1.5
+  },
+  {
+   "item": "create:andesite_casing",
+   "price": 4.0
+  },
+  {
+   "item": "create:brass_casing",
+   "price": 10.0
+  },
+  {
+   "item": "create:copper_casing",
+   "price": 6.0
+  },
+  {
+   "item": "create:precision_mechanism",
+   "price": 60.0
+  },
+  {
+   "item": "create:electron_tube",
+   "price": 6.0
+  },
+  {
+   "item": "create:polished_rose_quartz",
+   "price": 6.0
+  },
+  {
+   "item": "create:sturdy_sheet",
+   "price": 20.0
+  },
+  {
+   "item": "create:railway_casing",
+   "price": 30.0
+  },
+  {
+   "item": "create:cogwheel",
+   "price": 2.0
+  },
+  {
+   "item": "create:large_cogwheel",
+   "price": 3.0
+  },
+  {
+   "item": "create:shaft",
+   "price": 0.8
+  },
+  {
+   "item": "create:belt_connector",
+   "price": 3.0
+  },
+  {
+   "item": "create:mechanical_press",
+   "price": 25.0
+  },
+  {
+   "item": "create:mechanical_mixer",
+   "price": 30.0
+  },
+  {
+   "item": "mekanism:basic_control_circuit",
+   "price": 20.0
+  },
+  {
+   "item": "mekanism:advanced_control_circuit",
+   "price": 60.0
+  },
+  {
+   "item": "mekanism:elite_control_circuit",
+   "price": 150.0
+  },
+  {
+   "item": "mekanism:ultimate_control_circuit",
+   "price": 400.0
+  },
+  {
+   "item": "mekanism:alloy_infused",
+   "price": 10.0
+  },
+  {
+   "item": "mekanism:alloy_reinforced",
+   "price": 30.0
+  },
+  {
+   "item": "mekanism:alloy_atomic",
+   "price": 90.0
+  },
+  {
+   "item": "mekanism:steel_casing",
+   "price": 40.0
+  },
+  {
+   "item": "mekanism:hdpe_sheet",
+   "price": 8.0
+  },
+  {
+   "item": "mekanism:energy_tablet",
+   "price": 30.0
+  },
+  {
+   "item": "mekanism:enriched_carbon",
+   "price": 0.8
+  },
+  {
+   "item": "mekanism:enriched_redstone",
+   "price": 0.8
+  },
+  {
+   "item": "mekanism:enriched_diamond",
+   "price": 3.0
+  },
+  {
+   "item": "mekanism:enriched_refined_obsidian",
+   "price": 5.0
+  },
+  {
+   "item": "mekanism:pellet_polonium",
+   "price": 150.0
+  },
+  {
+   "item": "mekanism:pellet_plutonium",
+   "price": 120.0
+  },
+  {
+   "item": "mekanism:pellet_antimatter",
+   "price": 5000.0
+  },
+  {
+   "item": "mekanismgenerators:fission_fuel_assembly",
+   "price": 120.0
+  },
+  {
+   "item": "mekanismgenerators:turbine_blade",
+   "price": 40.0
+  },
+  {
+   "item": "bigreactors:reactorcasing",
+   "price": 15.0
+  },
+  {
+   "item": "bigreactors:basic_reactorcontroller",
+   "price": 80.0
+  },
+  {
+   "item": "powah:steel_energized",
+   "price": 10.0
+  },
+  {
+   "item": "powah:crystal_blazing",
+   "price": 30.0
+  },
+  {
+   "item": "powah:crystal_niotic",
+   "price": 60.0
+  },
+  {
+   "item": "powah:crystal_spirited",
+   "price": 150.0
+  },
+  {
+   "item": "powah:crystal_nitro",
+   "price": 400.0
+  },
+  {
+   "item": "powah:capacitor_basic",
+   "price": 15.0
+  },
+  {
+   "item": "powah:capacitor_hardened",
+   "price": 40.0
+  },
+  {
+   "item": "powah:capacitor_blazing",
+   "price": 100.0
+  },
+  {
+   "item": "powah:capacitor_niotic",
+   "price": 250.0
+  },
+  {
+   "item": "ae2:logic_processor",
+   "price": 25.0
+  },
+  {
+   "item": "ae2:calculation_processor",
+   "price": 25.0
+  },
+  {
+   "item": "ae2:engineering_processor",
+   "price": 35.0
+  },
+  {
+   "item": "ae2:fluix_crystal",
+   "price": 6.0
+  },
+  {
+   "item": "ae2:certus_quartz_crystal",
+   "price": 3.0
+  },
+  {
+   "item": "ae2:charged_certus_quartz_crystal",
+   "price": 4.0
+  },
+  {
+   "item": "ae2:cell_component_1k",
+   "price": 40.0
+  },
+  {
+   "item": "ae2:cell_component_4k",
+   "price": 120.0
+  },
+  {
+   "item": "ae2:cell_component_16k",
+   "price": 400.0
+  },
+  {
+   "item": "ae2:cell_component_64k",
+   "price": 1300.0
+  },
+  {
+   "item": "ae2:cell_component_256k",
+   "price": 4500.0
+  },
+  {
+   "item": "ae2:fluix_pearl",
+   "price": 15.0
+  },
+  {
+   "item": "ae2:quartz_glass",
+   "price": 1.0
+  },
+  {
+   "item": "ae2:formation_core",
+   "price": 30.0
+  },
+  {
+   "item": "ae2:annihilation_core",
+   "price": 30.0
+  },
+  {
+   "item": "immersiveengineering:component_iron",
+   "price": 8.0
+  },
+  {
+   "item": "immersiveengineering:component_steel",
+   "price": 15.0
+  },
+  {
+   "item": "immersiveengineering:component_electronic",
+   "price": 25.0
+  },
+  {
+   "item": "immersiveengineering:component_electronic_adv",
+   "price": 70.0
+  },
+  {
+   "item": "immersiveengineering:coal_coke",
+   "price": 1.5
+  },
+  {
+   "item": "immersiveengineering:wire_copper",
+   "price": 1.0
+  },
+  {
+   "item": "immersiveengineering:wire_steel",
+   "price": 3.5
+  },
+  {
+   "item": "immersiveengineering:hemp_fiber",
+   "price": 0.3
+  },
+  {
+   "item": "immersiveengineering:hemp_fabric",
+   "price": 2.0
+  },
+  {
+   "item": "immersiveengineering:treated_wood_horizontal",
+   "price": 0.6
+  },
+  {
+   "item": "immersiveengineering:light_engineering",
+   "price": 30.0
+  },
+  {
+   "item": "immersiveengineering:heavy_engineering",
+   "price": 45.0
+  },
+  {
+   "item": "immersiveengineering:rs_engineering",
+   "price": 25.0
+  },
+  {
+   "item": "immersiveengineering:slag",
+   "price": 0.2
+  },
+  {
+   "item": "immersivepetroleum:bitumen",
+   "price": 0.5
+  },
+  {
+   "item": "immersivepetroleum:paraffin_wax",
+   "price": 1.0
+  },
+  {
+   "item": "immersivepetroleum:petcoke",
+   "price": 1.0
+  },
+  {
+   "item": "enderio:conductive_alloy_ingot",
+   "price": 6.0
+  },
+  {
+   "item": "enderio:redstone_alloy_ingot",
+   "price": 4.0
+  },
+  {
+   "item": "enderio:pulsating_alloy_ingot",
+   "price": 10.0
+  },
+  {
+   "item": "enderio:dark_steel_ingot",
+   "price": 12.0
+  },
+  {
+   "item": "enderio:energetic_alloy_ingot",
+   "price": 15.0
+  },
+  {
+   "item": "enderio:vibrant_alloy_ingot",
+   "price": 35.0
+  },
+  {
+   "item": "enderio:soularium_ingot",
+   "price": 20.0
+  },
+  {
+   "item": "enderio:end_steel_ingot",
+   "price": 40.0
+  },
+  {
+   "item": "enderio:copper_alloy_ingot",
+   "price": 4.0
+  },
+  {
+   "item": "enderio:basic_capacitor",
+   "price": 6.0
+  },
+  {
+   "item": "enderio:double_layer_capacitor",
+   "price": 20.0
+  },
+  {
+   "item": "enderio:octadic_capacitor",
+   "price": 60.0
+  },
+  {
+   "item": "enderio:z_logic_controller",
+   "price": 40.0
+  },
+  {
+   "item": "enderio:infinity_rod",
+   "price": 5.0
+  },
+  {
+   "item": "pneumaticcraft:ingot_iron_compressed",
+   "price": 5.0
+  },
+  {
+   "item": "pneumaticcraft:plastic",
+   "price": 3.0
+  },
+  {
+   "item": "pneumaticcraft:printed_circuit_board",
+   "price": 40.0
+  },
+  {
+   "item": "pneumaticcraft:pressure_chamber_wall",
+   "price": 8.0
+  },
+  {
+   "item": "pneumaticcraft:turbine_rotor",
+   "price": 25.0
+  },
+  {
+   "item": "pneumaticcraft:capacitor",
+   "price": 4.0
+  },
+  {
+   "item": "industrialforegoing:plastic",
+   "price": 3.0
+  },
+  {
+   "item": "industrialforegoing:dryrubber",
+   "price": 2.0
+  },
+  {
+   "item": "industrialforegoing:pink_slime_ingot",
+   "price": 25.0
+  },
+  {
+   "item": "industrialforegoing:machine_frame_pity",
+   "price": 20.0
+  },
+  {
+   "item": "industrialforegoing:machine_frame_simple",
+   "price": 60.0
+  },
+  {
+   "item": "industrialforegoing:machine_frame_advanced",
+   "price": 150.0
+  },
+  {
+   "item": "industrialforegoing:machine_frame_supreme",
+   "price": 400.0
+  },
+  {
+   "item": "mysticalagriculture:inferium_essence",
+   "price": 0.5
+  },
+  {
+   "item": "mysticalagriculture:prudentium_essence",
+   "price": 2.0
+  },
+  {
+   "item": "mysticalagriculture:tertium_essence",
+   "price": 6.0
+  },
+  {
+   "item": "mysticalagriculture:imperium_essence",
+   "price": 18.0
+  },
+  {
+   "item": "mysticalagriculture:supremium_essence",
+   "price": 55.0
+  },
+  {
+   "item": "mysticalagradditions:insanium_essence",
+   "price": 160.0
+  },
+  {
+   "item": "mysticalagriculture:inferium_ingot",
+   "price": 4.0
+  },
+  {
+   "item": "mysticalagriculture:prudentium_ingot",
+   "price": 12.0
+  },
+  {
+   "item": "mysticalagriculture:tertium_ingot",
+   "price": 35.0
+  },
+  {
+   "item": "mysticalagriculture:imperium_ingot",
+   "price": 100.0
+  },
+  {
+   "item": "mysticalagriculture:supremium_ingot",
+   "price": 300.0
+  },
+  {
+   "item": "mysticalagriculture:prosperity_shard",
+   "price": 1.5
+  },
+  {
+   "item": "hostilenetworks:prediction_matrix",
+   "price": 4.0
+  },
+  {
+   "item": "hostilenetworks:overworld_prediction",
+   "price": 3.0
+  },
+  {
+   "item": "hostilenetworks:nether_prediction",
+   "price": 6.0
+  },
+  {
+   "item": "hostilenetworks:end_prediction",
+   "price": 12.0
+  },
+  {
+   "item": "tconstruct:seared_brick",
+   "price": 0.4
+  },
+  {
+   "item": "tconstruct:scorched_brick",
+   "price": 0.6
+  },
+  {
+   "item": "tconstruct:sky_slime_ball",
+   "price": 1.0
+  },
+  {
+   "item": "tconstruct:ender_slime_ball",
+   "price": 3.0
+  },
+  {
+   "item": "tconstruct:ichor_slime_ball",
+   "price": 2.0
+  },
+  {
+   "item": "tconstruct:necrotic_bone",
+   "price": 6.0
+  },
+  {
+   "item": "ad_astra:ice_shard",
+   "price": 2.0
+  },
+  {
+   "item": "ad_astra:cheese",
+   "price": 3.0
+  },
+  {
+   "item": "ad_astra:steel_cable",
+   "price": 8.0
+  },
+  {
+   "item": "ad_astra:engine_frame",
+   "price": 40.0
+  },
+  {
+   "item": "ad_astra:fan",
+   "price": 15.0
+  },
+  {
+   "item": "ad_astra:rocket_nose_cone",
+   "price": 60.0
+  },
+  {
+   "item": "ad_astra:steel_engine",
+   "price": 150.0
+  },
+  {
+   "item": "ad_astra:desh_engine",
+   "price": 450.0
+  },
+  {
+   "item": "ad_astra:ostrum_engine",
+   "price": 1100.0
+  },
+  {
+   "item": "ad_astra:calorite_engine",
+   "price": 2500.0
+  },
+  {
+   "item": "ad_astra:oxygen_gear",
+   "price": 25.0
+  },
+  {
+   "item": "farmersdelight:beef_stew",
+   "price": 6.0
+  },
+  {
+   "item": "farmersdelight:chicken_soup",
+   "price": 6.0
+  },
+  {
+   "item": "farmersdelight:vegetable_soup",
+   "price": 5.0
+  },
+  {
+   "item": "farmersdelight:fish_stew",
+   "price": 6.0
+  },
+  {
+   "item": "farmersdelight:fried_rice",
+   "price": 5.0
+  },
+  {
+   "item": "farmersdelight:pumpkin_soup",
+   "price": 5.0
+  },
+  {
+   "item": "farmersdelight:baked_cod_stew",
+   "price": 6.0
+  },
+  {
+   "item": "farmersdelight:noodle_soup",
+   "price": 6.0
+  },
+  {
+   "item": "farmersdelight:bacon_and_eggs",
+   "price": 5.0
+  },
+  {
+   "item": "farmersdelight:pasta_with_meatballs",
+   "price": 8.0
+  },
+  {
+   "item": "farmersdelight:pasta_with_mutton_chop",
+   "price": 8.0
+  },
+  {
+   "item": "farmersdelight:mushroom_rice",
+   "price": 5.0
+  },
+  {
+   "item": "farmersdelight:roasted_mutton_chops",
+   "price": 8.0
+  },
+  {
+   "item": "farmersdelight:vegetable_noodles",
+   "price": 6.0
+  },
+  {
+   "item": "farmersdelight:steak_and_potatoes",
+   "price": 8.0
+  },
+  {
+   "item": "farmersdelight:ratatouille",
+   "price": 7.0
+  },
+  {
+   "item": "farmersdelight:squid_ink_pasta",
+   "price": 8.0
+  },
+  {
+   "item": "farmersdelight:grilled_salmon",
+   "price": 7.0
+  },
+  {
+   "item": "farmersdelight:roast_chicken_block",
+   "price": 40.0
+  },
+  {
+   "item": "farmersdelight:stuffed_pumpkin_block",
+   "price": 35.0
+  },
+  {
+   "item": "farmersdelight:honey_glazed_ham_block",
+   "price": 45.0
+  },
+  {
+   "item": "farmersdelight:shepherds_pie_block",
+   "price": 40.0
+  },
+  {
+   "item": "farmersdelight:hamburger",
+   "price": 7.0
+  },
+  {
+   "item": "farmersdelight:chicken_sandwich",
+   "price": 5.0
+  },
+  {
+   "item": "farmersdelight:bacon_sandwich",
+   "price": 5.0
+  },
+  {
+   "item": "farmersdelight:mutton_wrap",
+   "price": 6.0
+  },
+  {
+   "item": "farmersdelight:dumplings",
+   "price": 4.0
+  },
+  {
+   "item": "farmersdelight:stuffed_potato",
+   "price": 4.0
+  },
+  {
+   "item": "farmersdelight:cabbage_rolls",
+   "price": 4.0
+  },
+  {
+   "item": "farmersdelight:apple_pie",
+   "price": 12.0
+  },
+  {
+   "item": "farmersdelight:sweet_berry_cheesecake",
+   "price": 12.0
+  },
+  {
+   "item": "farmersdelight:chocolate_pie",
+   "price": 12.0
+  },
+  {
+   "item": "minecraft:bread",
+   "price": 0.5
+  },
+  {
+   "item": "minecraft:cooked_beef",
+   "price": 1.0
+  },
+  {
+   "item": "minecraft:cooked_porkchop",
+   "price": 1.0
+  },
+  {
+   "item": "minecraft:cooked_chicken",
+   "price": 0.8
+  },
+  {
+   "item": "minecraft:cooked_mutton",
+   "price": 0.8
+  },
+  {
+   "item": "minecraft:golden_carrot",
+   "price": 3.0
+  },
+  {
+   "item": "minecraft:golden_apple",
+   "price": 15.0
+  },
+  {
+   "item": "minecraft:cake",
+   "price": 6.0
+  },
+  {
+   "item": "minecraft:pumpkin_pie",
+   "price": 2.0
+  },
+  {
+   "item": "minecraft:gunpowder",
+   "price": 0.6
+  },
+  {
+   "item": "minecraft:blaze_rod",
+   "price": 4.0
+  },
+  {
+   "item": "minecraft:ender_pearl",
+   "price": 3.0
+  },
+  {
+   "item": "minecraft:ghast_tear",
+   "price": 8.0
+  },
+  {
+   "item": "minecraft:nether_star",
+   "price": 1500.0
+  },
+  {
+   "item": "minecraft:dragon_breath",
+   "price": 6.0
+  },
+  {
+   "item": "minecraft:shulker_shell",
+   "price": 20.0
+  },
+  {
+   "item": "minecraft:phantom_membrane",
+   "price": 2.0
+  },
+  {
+   "item": "minecraft:slime_ball",
+   "price": 0.6
+  },
+  {
+   "item": "minecraft:string",
+   "price": 0.1
+  },
+  {
+   "item": "minecraft:bone",
+   "price": 0.1
+  },
+  {
+   "item": "minecraft:spider_eye",
+   "price": 0.2
+  },
+  {
+   "item": "minecraft:rotten_flesh",
+   "price": 0.02
+  },
+  {
+   "item": "minecraft:coal",
+   "price": 0.4
+  },
+  {
+   "item": "minecraft:charcoal",
+   "price": 0.3
+  },
+  {
+   "item": "minecraft:redstone",
+   "price": 0.4
+  },
+  {
+   "item": "minecraft:glowstone_dust",
+   "price": 0.8
+  },
+  {
+   "item": "minecraft:obsidian",
+   "price": 3.0
+  },
+  {
+   "item": "minecraft:glass",
+   "price": 0.2
+  },
+  {
+   "item": "minecraft:leather",
+   "price": 0.6
+  },
+  {
+   "item": "minecraft:paper",
+   "price": 0.1
+  },
+  {
+   "item": "minecraft:book",
+   "price": 0.6
+  },
+  {
+   "item": "minecraft:experience_bottle",
+   "price": 3.0
+  }
+ ]
+}

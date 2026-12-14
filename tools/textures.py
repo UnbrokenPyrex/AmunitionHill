@@ -2285,3 +2285,60 @@ def blood_moon():
     rgb = _np.where(inside[..., None] > 0, col, _np.array([200.0, 30.0, 20.0]))
     img = _np.dstack([_np.clip(rgb, 0, 255), alpha * 255]).astype(_np.uint8)
     return Image.fromarray(img, 'RGBA')
+
+
+def intel_dossier():
+    """A manila folder with papers sticking out, a red CLASSIFIED stamp and a paper clip."""
+    cv = Canvas(32)
+    # papers behind
+    cv.rect(6, 5, 27, 25, fill='h', hi='h', lo='l')
+    for y in range(8, 23, 3):
+        cv.line(9, y, 24, y, 'q')
+    # the folder
+    cv.poly([(3, 9), (12, 9), (14, 11), (29, 11), (29, 28), (3, 28)], 'm')
+    cv.line(3, 9, 12, 9, 'l'); cv.line(12, 9, 14, 11, 'l'); cv.line(14, 11, 29, 11, 'l')
+    cv.line(3, 27, 29, 27, 'd'); cv.line(29, 11, 29, 27, 'd')
+    # stamp: a red rectangle with a bar of "text"
+    cv.rect(7, 16, 25, 22, fill='m', hi='R', lo='R')
+    cv.line(9, 19, 23, 19, 'R'); cv.line(9, 18, 12, 18, 'R'); cv.line(15, 18, 18, 18, 'R'); cv.line(21, 18, 23, 18, 'R')
+    # paper clip
+    cv.line(23, 4, 23, 13, 'k'); cv.line(25, 6, 25, 13, 'k'); cv.line(23, 4, 25, 4, 'k'); cv.line(23, 13, 25, 13, 'k')
+    cv.outline()
+    return cv
+
+
+def evac_codes():
+    """A military keycard: dark card, red stripe, gold contact chip, a code strip."""
+    cv = Canvas(32)
+    cv.rect(3, 8, 28, 24, fill='m', hi='l', lo='d')
+    cv.rect(3, 11, 28, 13, fill='R', hi='R', lo='r')
+    cv.rect(6, 15, 12, 21, fill='A', hi='B', lo='a')
+    cv.line(8, 15, 8, 21, 'a'); cv.line(10, 15, 10, 21, 'a'); cv.line(6, 18, 12, 18, 'a')
+    for x in range(15, 26, 2):
+        cv.line(x, 17, x, 21 if x % 4 == 1 else 19, 'h')
+    cv.set(26, 9, 'h'); cv.set(25, 9, 'h')
+    cv.outline()
+    return cv
+
+
+def last_stand_medal():
+    """A gold star medal hanging from a striped ribbon."""
+    import math as _m
+    cv = Canvas(32)
+    # ribbon: red with a white centre stripe, folded into a V
+    cv.poly([(10, 1), (22, 1), (22, 10), (16, 14), (10, 10)], 'r')
+    cv.poly([(14, 1), (18, 1), (18, 11), (16, 12.5), (14, 11)], 'w')
+    cv.line(10, 1, 22, 1, 'R')
+    # ring
+    cv.disc(16, 14.5, 2.2, ('B', 'A', 'a'))
+    # star
+    pts = []
+    for i in range(10):
+        a = -_m.pi / 2 + i * _m.pi / 5
+        r = 11 if i % 2 == 0 else 4.6
+        pts.append((16 + _m.cos(a) * r, 22 + _m.sin(a) * r))
+    cv.poly(pts, lambda x, y: 'B' if (x - 16) + (y - 22) < -3 else ('A' if (x - 16) + (y - 22) < 4 else 'a'))
+    cv.disc(16, 22, 3.2, ('B', 'A', 'A', 'a'))
+    cv.set(15, 21, 'h'); cv.set(16, 21, 'h')
+    cv.outline()
+    return cv

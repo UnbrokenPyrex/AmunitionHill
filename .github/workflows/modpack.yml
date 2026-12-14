@@ -82,7 +82,7 @@ jobs:
           done
           if grep -q "Done (" logs/latest.log 2>/dev/null; then
             sleep 20
-            printf 'list\ntycoon top\nforge tps\n' >> cmds.txt
+            printf 'list\ntycoon top\nforge tps\ntycoon admin audit\n' >> cmds.txt
             # big-mob health: a juggernaut has 70, whatever another mod adds (a stand-in bonus here; Improved Mobs' own too)
             printf 'forceload add 0 0\nexecute positioned 0 250 0 run summon tacztycoon:juggernaut ~ ~ ~ {Tags:["hpcheck"],NoAI:1b,PersistenceRequired:1b}\n' >> cmds.txt
             printf 'attribute @e[tag=hpcheck,limit=1] minecraft:generic.max_health modifier add 6a1d4b2c-0000-4000-8000-00000000c1c1 ci_bonus 2.0 multiply_base\n' >> cmds.txt
@@ -126,7 +126,7 @@ jobs:
           echo "quest book: $(find config/heracles/quests -name '*.json' | wc -l) quests, every item, entity and dimension exists"
           grep -q "\[Last Stand\] Hardcore rules are on: difficulty Hard (locked), death is final$" logs/latest.log \
             || { echo "::error::the server is not running hardcore"; exit 1; }
-          for line in "quarries need steel and brass" "tools removed from loot"; do
+          for line in "quarries need steel and brass" "tools removed from loot" "mods fitted together"; do
             grep -hq "$line" logs/latest.log logs/kubejs/server.log 2>/dev/null || { echo "::error::KubeJS did not log: $line"; exit 1; }
           done
           grep -h "danger curve" logs/latest.log | cut -c1-260 || true
@@ -143,6 +143,22 @@ jobs:
             [ -n "$f" ] && [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
           done
           echo "server started with $(ls mods | wc -l) mods"
+      - name: How the mods fit together (shared materials, recipe conflicts, sellable items, configs)
+        if: always()
+        run: |
+          cd srv
+          grep -h "TaCZ Tycoon audit" logs/latest.log | sed 's/^.*audit: //' | cut -c1-600 || true
+          grep -h "Loaded [0-9]* tycoon sell prices" logs/latest.log | tail -n 1 | cut -c1-200 || true
+          echo "===== config files"; find config world/serverconfig -maxdepth 2 -type f 2>/dev/null | sort | tr '\n' ' '; echo
+          find config world/serverconfig -type f \( -iname '*mekanism*world*' -o -iname 'world*.toml' -o -iname 'immersiveengineering*' \
+              -o -ipath '*extremereactors*' -o -ipath '*almostunified*' -o -iname '*ad_astra*' -o -iname '*adastra*' \) 2>/dev/null \
+            | while read -r f; do echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 160 | cut -c1-220; done
+          J=$(ls mods/*ostile*eural*.jar 2>/dev/null | head -n 1)
+          if [ -n "$J" ]; then
+            echo "===== $J data models"; unzip -l "$J" | grep -io "data/hostilenetworks/[a-z_/]*\.json" | head -n 12
+            F=$(unzip -l "$J" | grep -io "data/hostilenetworks/[a-z_/]*/zombie\.json" | head -n 1)
+            [ -n "$F" ] && { echo "== $F"; unzip -p "$J" "$F"; echo; }
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

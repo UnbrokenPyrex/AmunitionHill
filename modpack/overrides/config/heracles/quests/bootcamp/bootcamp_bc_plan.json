@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "minecraft:compass"
+    },
+    "title": "Boot Camp",
+    "subtitle": "Your first three days",
+    "description": [
+      "A plan for the first three days. Each step here unlocks the next.",
+      "",
+      "Day 1: wood, a Tinkers' pickaxe (see the Last Stand chapter) and a roof over your head.",
+      "Day 2: iron, firing slots and your first gun.",
+      "Day 3: ammunition. Then the Guns and Business chapter: machines and money.",
+      "",
+      "From night 3 the armed undead walk. Be behind iron bars by then."
+    ],
+    "groups": {
+      "Boot Camp": {
+        "position": [
+          0,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "check": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bread",
+        "count": 6
+      }
+    }
+  }
+}

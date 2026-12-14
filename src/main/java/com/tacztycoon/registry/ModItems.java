@@ -71,6 +71,21 @@ public final class ModItems {
     public static final RegistryObject<Item> CONTRACTOR_LICENSE = license("contractor_license", com.tacztycoon.economy.Licenses.CONTRACTOR, 1, Rarity.RARE);
     public static final RegistryObject<Item> DEFENCE_LICENSE = license("defence_license", com.tacztycoon.economy.Licenses.DEFENCE, 1, Rarity.RARE);
 
+    // Operation Last Stand
+    public static final RegistryObject<Item> INTEL_DOSSIER = ITEMS.register("intel_dossier",
+            () -> new com.tacztycoon.finale.IntelItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> EVAC_CODES = ITEMS.register("evac_codes",
+            () -> new com.tacztycoon.item.TycoonItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 0, true));
+    public static final RegistryObject<Item> EVAC_BEACON = ITEMS.register("evac_beacon",
+            () -> new DescribedBlockItem(ModBlocks.EVAC_BEACON.get(), new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> LAST_STAND_MEDAL = ITEMS.register("last_stand_medal",
+            () -> new com.tacztycoon.item.TycoonItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant(), 0, true) {
+                @Override
+                public boolean isFoil(net.minecraft.world.item.ItemStack stack) {
+                    return true;
+                }
+            });
+
     private static RegistryObject<Item> license(String name, String perk, int level, Rarity rarity) {
         return ITEMS.register(name, () -> new com.tacztycoon.item.LicenseItem(new Item.Properties().stacksTo(1).rarity(rarity), perk, level));
     }

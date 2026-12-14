@@ -201,6 +201,7 @@ patchouli
 ?just-enough-resources-jer
 kubejs
 lootjs
+almost-unified|almostunified
 odyssey-quests|heracles
 
 ## Client: looks and sound

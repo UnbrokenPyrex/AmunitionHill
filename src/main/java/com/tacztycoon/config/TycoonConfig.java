@@ -40,6 +40,10 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue vehicleShellsBreakBlocks;
         public final ForgeConfigSpec.BooleanValue enemyVehicles;
         public final ForgeConfigSpec.IntValue enemyVehiclesFromNight;
+        public final ForgeConfigSpec.BooleanValue finaleEnabled;
+        public final ForgeConfigSpec.DoubleValue evacCost;
+        public final ForgeConfigSpec.IntValue siegeWaves;
+        public final ForgeConfigSpec.DoubleValue endlessRewardMultiplier;
         public final ForgeConfigSpec.BooleanValue creativeBypassLock;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> lockedBlocks;
         public final ForgeConfigSpec.BooleanValue onlyOwnerCanPackUp;
@@ -176,6 +180,15 @@ public final class TycoonConfig {
             enemyVehiclesFromNight = b.comment("The first night zombie vehicles can join a horde: technicals from this night, utility trucks",
                             "a week later, APCs two weeks later and a tank on the last wave three weeks later.")
                     .defineInRange("enemyVehiclesFromNight", 21, 1, 100000);
+            b.pop();
+            b.comment("Operation Last Stand: the Evac Beacon calls a final siege; hold the landing zone until dawn and a helicopter",
+                    "flies you out (credits, a medal, then endless mode).").push("finale");
+            finaleEnabled = b.comment("Whether the Evac Beacon can call the final siege.").define("enabled", true);
+            evacCost = b.comment("Dollars the beacon's user pays to call the evac.").defineInRange("evacCost", 250000.0D, 0.0D, 1.0E12D);
+            siegeWaves = b.comment("Waves in the final siege (a Warlord halfway, the Overlord last). Dawn ends it early.")
+                    .defineInRange("siegeWaves", 10, 2, 30);
+            endlessRewardMultiplier = b.comment("After the first evacuation, horde bounties are multiplied by this (endless mode).")
+                    .defineInRange("endlessRewardMultiplier", 2.0D, 1.0D, 10.0D);
             b.pop();
 
             b.push("npc");

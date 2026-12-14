@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/intel",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:evac_codes"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.all_intel.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.all_intel.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "intel",
+        "min": 12
+      }
+    }
+  }
+}

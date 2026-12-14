@@ -1,0 +1,58 @@
+{
+ "entity": "tacztycoon:gunner_zombie",
+ "variants": [
+  "tacztycoon:soldier_zombie",
+  "tacztycoon:shock_trooper",
+  "tacztycoon:frost_raider",
+  "tacztycoon:blaze_trooper",
+  "tacztycoon:soul_reaper"
+ ],
+ "name": "entity.tacztycoon.gunner_zombie",
+ "name_color": "#5A6B3A",
+ "gui_scale": 1,
+ "gui_x_offset": 0,
+ "gui_y_offset": 0,
+ "gui_z_offset": 0,
+ "sim_cost": 256,
+ "input": {
+  "item": "hostilenetworks:prediction_matrix"
+ },
+ "base_drop": {
+  "item": "hostilenetworks:overworld_prediction"
+ },
+ "trivia": "hostilenetworks.trivia.armed_undead",
+ "fabricator_drops": [
+  {
+   "item": "minecraft:rotten_flesh",
+   "count": 32
+  },
+  {
+   "item": "minecraft:gunpowder",
+   "count": 24
+  },
+  {
+   "item": "minecraft:iron_nugget",
+   "count": 32
+  },
+  {
+   "item": "tacztycoon:pistol_casings",
+   "count": 16
+  },
+  {
+   "item": "tacztycoon:rifle_casings",
+   "count": 8
+  },
+  {
+   "item": "tacztycoon:scrap_receiver",
+   "count": 2
+  },
+  {
+   "item": "tacztycoon:scrap_barrel",
+   "count": 2
+  },
+  {
+   "item": "tacztycoon:frag_grenade",
+   "count": 2
+  }
+ ]
+}

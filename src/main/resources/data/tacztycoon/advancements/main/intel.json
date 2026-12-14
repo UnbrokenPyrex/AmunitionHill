@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/horde",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:intel_dossier"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.intel.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.intel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "intel",
+        "min": 1
+      }
+    }
+  }
+}

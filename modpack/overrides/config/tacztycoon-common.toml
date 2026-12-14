@@ -28,3 +28,9 @@
 
 [vehicles]
 	enemyVehiclesFromNight = 35
+
+[finale]
+	enabled = true
+	evacCost = 250000.0
+	siegeWaves = 10
+	endlessRewardMultiplier = 2.0

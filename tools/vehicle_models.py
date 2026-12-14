@@ -884,3 +884,136 @@ def build_technical():
                   ('passenger', 'hull', (-0.42, 0.13, 0.2), False)],
         'weapons': [('hmg', 'hmg', 'gun', (piv_g[0], piv_g[1] + 0.02, piv_g[2] + 1.45))],
     }
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# EVAC HELICOPTER (a twin-engine utility helicopter: the ride out at the end of Operation Last Stand)
+# ---------------------------------------------------------------------------------------------------------------------
+def _heli_section(hw, y0, y1, ch=0.28):
+    """A fuselage cross-section: a box with chamfered corners, counter-clockwise in (x, y)."""
+    c = min(ch, hw * 0.45, (y1 - y0) * 0.3)
+    return [(-hw + c, y0), (hw - c, y0), (hw, y0 + c), (hw, y1 - c), (hw - c, y1), (-hw + c, y1), (-hw, y1 - c), (-hw, y0 + c)]
+
+
+def build_evac_helicopter():
+    P = 'paint'
+    b = Mesh()
+    # cabin and cockpit: one loft from the tail join to the nose; glazing on the cockpit's upper faces
+    cabin = [(-2.0, _heli_section(1.0, 0.75, 2.55)), (1.6, _heli_section(1.1, 0.7, 2.6))]
+    b.add(loft(cabin, P, axis='z', caps=False))
+    nose = [(1.6, _heli_section(1.1, 0.7, 2.6)), (2.5, _heli_section(1.05, 0.72, 2.5)),
+            (3.15, _heli_section(0.9, 0.82, 2.15, 0.3)), (3.55, _heli_section(0.62, 0.95, 1.75, 0.22)),
+            (3.8, _heli_section(0.3, 1.12, 1.45, 0.1))]
+    glass = [P, P, P, 'glass', 'glass', 'glass', P, P]
+    b.add(loft(nose[:3], P, axis='z', caps=False, side_mats=glass))
+    b.add(loft(nose[2:], P, axis='z', caps=True, cap_mats=(None, P)))
+    # tail boom, swept fin, stabilator
+    boom = [(-2.0, _heli_section(0.62, 1.55, 2.5, 0.2)), (-4.5, _heli_section(0.38, 1.9, 2.45, 0.14)),
+            (-7.1, _heli_section(0.2, 2.1, 2.4, 0.07))]
+    b.add(loft([(-2.0, _heli_section(1.0, 0.75, 2.55))] + [(-2.4, _heli_section(0.75, 1.3, 2.52, 0.24))], P, axis='z', caps=False))
+    b.add(loft([(-2.4, _heli_section(0.75, 1.3, 2.52, 0.24))] + boom[1:], P, axis='z', caps=True))
+    b.add(prism([(-6.55, 2.35), (-7.25, 2.35), (-7.75, 4.0), (-7.35, 4.05)], 'x', -0.07, 0.07, P))
+    b.add(cbox(-1.7, 2.22, -7.05, 1.7, 2.3, -6.55, P, b=0.02))
+    b.add(at(cbox(-0.06, -0.3, -0.04, 0.06, 0.0, 0.04, 'metal', b=0.01), y=2.12, z=-6.9))  # tail wheel strut
+    b.add(cylinder((-0.07, 1.82, -6.9), 'x', 0.16, 0.14, 'tire', segs=12, cap_mat='rim'))
+    # engine housings, intakes and exhausts on the roof, the rotor mast
+    for sx in (-1, 1):
+        e = Mesh()
+        e.add(cbox(-0.32, 0.0, -1.3, 0.32, 0.48, 0.9, P, b=0.08))
+        e.add(lathe([(0.2, 0.9), (0.24, 1.0), (0.18, 1.02)], 'z', (0, 0.24, 0), 'dark', segs=12))
+        e.add(lathe([(0.17, -1.3), (0.2, -1.6), (0.16, -1.62)], 'z', (0, 0.24, 0), 'exhaust', segs=12))
+        e.add(grille(-0.3, 0.3, 0.485, -0.9, 0.4, 6, 'grille'))
+        b.add(at(e, x=sx * 0.48, y=2.55))
+    b.add(cbox(-0.36, 2.55, -0.4, 0.36, 3.2, 0.8, P, b=0.07))   # gearbox fairing
+    b.add(cylinder((0, 3.2, 0.2), 'y', 0.14, 0.38, 'metal', segs=14))
+    # landing gear: two main wheels on struts under the cockpit
+    for sx in (-1, 1):
+        b.add(tube([(sx * 0.95, 0.85, 2.2), (sx * 1.25, 0.35, 2.4)], 0.06, 'metal', segs=8))
+        b.add(tube([(sx * 0.95, 0.9, 1.6), (sx * 1.25, 0.35, 2.4)], 0.05, 'metal', segs=8))
+        b.add(cylinder((sx * 1.25 - (0.18 if sx > 0 else -0.18) * 0 - 0.09, 0.3, 2.4), 'x', 0.3, 0.18, 'tire', segs=16, cap_mat='rim'))
+    # cabin interior (faces looking in): floor, ceiling, walls with the door openings left open, benches; seen from inside
+    # the hull's own faces are culled, so the doorways show the world outside
+    cab = Mesh()
+    cab.face([(-1.0, 0.8, -1.95), (1.0, 0.8, -1.95), (1.0, 0.8, 1.55), (-1.0, 0.8, 1.55)], 'under', outward=(0, 1, 0))
+    cab.face([(-1.0, 2.45, -1.95), (1.0, 2.45, -1.95), (1.0, 2.45, 1.55), (-1.0, 2.45, 1.55)], 'dark', outward=(0, -1, 0))
+    cab.face([(-1.04, 0.8, -1.95), (1.04, 0.8, -1.95), (1.04, 2.45, -1.95), (-1.04, 2.45, -1.95)], 'dark', outward=(0, 0, 1))
+    cab.face([(-1.04, 0.8, 1.55), (1.04, 0.8, 1.55), (1.04, 2.45, 1.55), (-1.04, 2.45, 1.55)], 'dark', outward=(0, 0, -1))
+    for sx in (-1, 1):
+        xw = sx * 1.04
+        for (z0, z1, y0, y1) in ((-1.95, -0.5, 0.8, 2.45), (1.05, 1.55, 0.8, 2.45), (-0.5, 1.05, 2.25, 2.45), (-0.5, 1.05, 0.8, 0.9)):
+            cab.face([(xw, y0, z0), (xw, y1, z0), (xw, y1, z1), (xw, y0, z1)], 'dark', outward=(-sx, 0, 0))
+    cab.add(cbox(-0.95, 0.8, -1.9, 0.95, 1.22, -1.45, 'canvas', b=0.03))   # rear bench
+    cab.add(cbox(-0.95, 1.22, -1.94, 0.95, 1.95, -1.84, 'canvas', b=0.02))  # backrest
+    for sx in (-1, 1):
+        cab.add(cbox(sx * 0.35 - 0.3, 0.8, 1.15, sx * 0.35 + 0.3, 1.2, 1.5, 'canvas', b=0.02))  # jump seats
+    b.add(cab)
+    # cabin sides: open sliding doors (dark from outside), the door slid back, windows, a minigun on a pintle
+    for sx in (-1, 1):
+        xo = sx * 1.1
+        x0, x1 = (xo - 0.02, xo + 0.005) if sx > 0 else (xo - 0.005, xo + 0.02)
+        door = Mesh()
+        door.face([(xo + sx * 0.006, 0.9, -0.5), (xo + sx * 0.006, 2.25, -0.5), (xo + sx * 0.006, 2.25, 1.05), (xo + sx * 0.006, 0.9, 1.05)],
+                  'black', outward=(sx, 0, 0))
+        b.add(door)
+        d0, d1 = (xo + 0.005, xo + 0.06) if sx > 0 else (xo - 0.06, xo - 0.005)
+        b.add(cbox(d0, 0.88, -1.95, d1, 2.28, -0.4, P, b=0.012))
+        b.add(box(d0 - 0.003 * sx, 1.7, -1.6, d1 + 0.003 * sx, 2.05, -0.9, 'glass'))
+        b.add(box(d0, 2.28, -1.95, d1, 2.33, 1.1, 'metal'))   # door rail
+        b.add(box(x0, 1.65, 1.25, x1 + 0.004 * sx, 2.15, 1.55, 'glass'))   # gunner's window
+        b.add(box(x0, 1.45, 1.85, x1 + 0.004 * sx, 2.3, 2.35, 'glass'))    # cockpit door window
+        mg = mg_heavy(1.1, 'gun')
+        mg = mg.transformed(rot=rot_matrix('y', 90 * sx))
+        b.add(at(mg, x=sx * 1.05, y=1.55, z=0.95))
+        b.add(tube([(sx * 0.95, 1.38, 0.95), (sx * 0.95, 0.75, 0.95)], 0.03, 'metal', segs=6))
+        # stub wing with an external fuel tank
+        b.add(cbox(sx * 1.0 - (0 if sx > 0 else 1.3), 2.35, -0.6, sx * 1.0 + (1.3 if sx > 0 else 0), 2.45, 0.1, P, b=0.02))
+        b.add(lathe([(0.0, -1.2), (0.18, -0.95), (0.24, -0.5), (0.24, 0.6), (0.16, 1.0), (0.0, 1.15)], 'z',
+                    (sx * 2.0, 2.06, -0.25), P, segs=14))
+        b.add(box(sx * 2.0 - 0.03, 2.28, -0.5, sx * 2.0 + 0.03, 2.36, 0.0, 'metal'))
+        # navigation lights
+        b.add(box(sx * 2.24 - 0.04, 2.38, -0.3, sx * 2.24 + 0.04, 2.44, -0.22, 'redlens' if sx < 0 else 'lens'))
+    # nose details: pitot tubes, a sensor ball, wipers, antennas, a searchlight
+    for sx in (-1, 1):
+        b.add(tube([(sx * 0.35, 1.3, 3.7), (sx * 0.35, 1.3, 4.25)], 0.015, 'metal', segs=5))
+    b.add(lathe([(0.0, -0.22), (0.2, -0.1), (0.22, 0.05), (0.15, 0.2), (0.0, 0.22)], 'y', (0, 0.72, 2.9), 'dark', segs=14))
+    b.add(box(-0.08, 0.62, 3.08, 0.08, 0.72, 3.12, 'optic'))
+    b.add(cylinder((0.5, 0.68, 2.2), 'y', 0.12, -0.0 + 0.04, 'metal', segs=10))
+    b.add(lathe([(0.12, 0.0), (0.14, 0.1), (0.0, 0.11)], 'y', (0.5, 0.56, 2.2), 'lens', segs=10, flip=True))
+    b.add(at(antenna(0.9), x=0.0, y=0.72, z=-1.2, rx=180))
+    b.add(at(antenna(0.7), x=0.3, y=2.5, z=-3.0))
+    b.add(bolt_row((-0.9, 2.56, 1.4), (0.9, 2.56, 1.4), 9, (0, 1, 0)))
+    for z in (-1.9, -0.45, 1.1):
+        for sx in (-1, 1):
+            b.add(box(sx * 1.1 - 0.006, 0.78, z, sx * 1.1 + 0.006, 2.5, z + 0.025, 'vent'))
+    # --- main rotor: hub, swashplate, four blades (pivot at the top of the mast)
+    piv_r = (0.0, 3.62, 0.2)
+    R = Mesh()
+    R.add(cylinder((0, -0.06, 0), 'y', 0.3, 0.16, 'metal', segs=16))
+    R.add(cylinder((0, -0.18, 0), 'y', 0.22, 0.08, 'dark', segs=16))
+    R.add(lathe([(0.12, 0.1), (0.08, 0.3), (0.0, 0.32)], 'y', (0, 0, 0), 'metal', segs=10))
+    for k in range(4):
+        blade = Mesh()
+        blade.add(cbox(0.3, -0.03, -0.24, 6.2, 0.03, 0.24, 'black', b=0.012))
+        blade.add(box(6.0, -0.031, -0.24, 6.2, 0.031, 0.24, 'amberlens'))  # painted tips
+        blade.add(cbox(0.22, -0.05, -0.12, 0.9, 0.05, 0.12, 'metal', b=0.01))
+        R.add(blade.transformed(rot=rot_matrix('y', 90 * k)))
+    # --- tail rotor (spins about x), on the right of the fin
+    piv_t = (0.2, 3.55, -7.45)
+    T = Mesh()
+    T.add(cylinder((-0.05, 0, 0), 'x', 0.1, 0.14, 'metal', segs=10))
+    for k in range(4):
+        blade = Mesh()
+        blade.add(cbox(0.02, 0.08, -0.08, 0.06, 1.15, 0.08, 'black', b=0.006))
+        blade.add(box(0.019, 1.0, -0.08, 0.061, 1.15, 0.08, 'amberlens'))
+        T.add(blade.transformed(rot=rot_matrix('x', 90 * k)))
+    return {
+        'id': 'evac_helicopter', 'scheme': 'heli', 'zombie_scheme': 'zombie_olive',
+        'parts': [('hull', b, (0, 0, 0), None),
+                  ('rotor', R.transformed(move=piv_r), piv_r, 'hull'),
+                  ('tail_rotor', T.transformed(move=piv_t), piv_t, 'hull')],
+        'wheel_meshes': {},
+        'wheels': [],
+        'track': None,
+        'seats': [],
+        'weapons': [],
+    }

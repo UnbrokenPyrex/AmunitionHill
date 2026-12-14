@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "FEF",
+    "SBS"
+  ],
+  "key": {
+    "P": {
+      "item": "tacztycoon:armour_plate"
+    },
+    "L": {
+      "item": "tacztycoon:legendary_core"
+    },
+    "F": {
+      "item": "tacztycoon:fire_control_computer"
+    },
+    "E": {
+      "item": "tacztycoon:evac_codes"
+    },
+    "S": {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    },
+    "B": {
+      "item": "minecraft:beacon"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:evac_beacon"
+  }
+}

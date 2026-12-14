@@ -119,6 +119,18 @@ public final class TycoonCommand {
                         .then(adminOp("set"))
                         .then(adminOp("setlifetime"))
                         .then(Commands.literal("audit").executes(ctx -> com.tacztycoon.compat.PackAudit.run(ctx.getSource())))
+                        .then(Commands.literal("finale")
+                                .then(Commands.literal("start")
+                                        .then(Commands.argument("player", EntityArgument.player())
+                                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                                        .executes(ctx -> finale(ctx.getSource(), "start", EntityArgument.getPlayer(ctx, "player"),
+                                                                BlockPosArgument.getLoadedBlockPos(ctx, "pos"))))))
+                                .then(Commands.literal("heli")
+                                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                                .executes(ctx -> finale(ctx.getSource(), "heli", null, BlockPosArgument.getLoadedBlockPos(ctx, "pos")))))
+                                .then(Commands.literal("dawn").executes(ctx -> finale(ctx.getSource(), "dawn", null, null)))
+                                .then(Commands.literal("board").executes(ctx -> finale(ctx.getSource(), "board", null, null)))
+                                .then(Commands.literal("status").executes(ctx -> finale(ctx.getSource(), "status", null, null))))
                         .then(Commands.literal("reset")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .executes(ctx -> reset(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
@@ -145,6 +157,34 @@ public final class TycoonCommand {
                                                 .then(Commands.literal("max")
                                                         .executes(ctx -> fill(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                                                 net.minecraft.commands.arguments.ResourceLocationArgument.getId(ctx, "recipe"), true))))))));
+    }
+
+    /** Operation Last Stand, for testing and for server admins. */
+    private static int finale(CommandSourceStack source, String what, ServerPlayer player, BlockPos pos) {
+        MinecraftServer server = source.getServer();
+        com.tacztycoon.finale.FinaleData d = com.tacztycoon.finale.FinaleManager.data(server);
+        String out;
+        switch (what) {
+            case "start" -> out = com.tacztycoon.finale.FinaleManager.testStart(player, pos) ? "Final siege started" : "A siege is already running";
+            case "heli" -> {
+                com.tacztycoon.finale.FinaleManager.testHeli(server, pos);
+                out = "Evac helicopter called to " + pos.toShortString();
+            }
+            case "dawn" -> {
+                net.minecraft.server.level.ServerLevel level = server.overworld();
+                long t = level.getDayTime();
+                long tod = t % 24000L;
+                level.setDayTime(t - tod + 23300L + (tod > 23300L ? 24000L : 0L));
+                out = "Dawn";
+            }
+            case "board" -> out = "Boarded: " + com.tacztycoon.finale.FinaleManager.testBoard(server);
+            default -> out = "Finale phase " + d.phase + ", landing zone " + (d.lz == null ? "none" : d.lz.toShortString())
+                    + ", evacuated " + d.evacuated + " (" + d.evacuees.size() + " players)";
+        }
+        String msg = out;
+        com.tacztycoon.TaczTycoon.LOGGER.info("TaCZ Tycoon finale: {}", msg);
+        source.sendSuccess(() -> Component.literal(msg), true);
+        return 1;
     }
 
     /** What the Gunsmith Wrench does to the middle Arms Machinery block of a frame (for testing). */

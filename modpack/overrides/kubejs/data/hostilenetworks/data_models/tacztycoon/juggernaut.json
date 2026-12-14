@@ -1,0 +1,40 @@
+{
+ "entity": "tacztycoon:juggernaut",
+ "variants": [],
+ "name": "entity.tacztycoon.juggernaut",
+ "name_color": "#3A3F46",
+ "gui_scale": 1,
+ "gui_x_offset": 0,
+ "gui_y_offset": 0,
+ "gui_z_offset": 0,
+ "sim_cost": 512,
+ "input": {
+  "item": "hostilenetworks:prediction_matrix"
+ },
+ "base_drop": {
+  "item": "hostilenetworks:overworld_prediction"
+ },
+ "trivia": "hostilenetworks.trivia.juggernaut",
+ "fabricator_drops": [
+  {
+   "item": "minecraft:rotten_flesh",
+   "count": 16
+  },
+  {
+   "item": "tacztycoon:tactical_alloy_ingot",
+   "count": 2
+  },
+  {
+   "item": "tacztycoon:military_receiver",
+   "count": 1
+  },
+  {
+   "item": "tacztycoon:military_barrel",
+   "count": 1
+  },
+  {
+   "item": "tacztycoon:heavy_casings",
+   "count": 8
+  }
+ ]
+}

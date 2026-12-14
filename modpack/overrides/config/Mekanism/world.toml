@@ -1,0 +1,7 @@
+# Ammunition Hill - Last Stand: Immersive Engineering already generates lead and uranium (and Extreme Reactors yellorite),
+# and Almost Unified merges the metals, so Mekanism's copies of those two ores are left out. Everything else is Mekanism's default.
+[world_generation]
+	[world_generation.uranium]
+		shouldGenerate = false
+	[world_generation.lead]
+		shouldGenerate = false

@@ -14,9 +14,23 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **Tinkers' tools only.** No pickaxe, axe, shovel, hoe or sword can be crafted except with Tinkers' Construct: you
   build them from parts at the Part Builder and Tinker Station, and make better ones in the Smeltery. Other mods' tools
   are removed from crafting and hidden in JEI.
-- **A quest book** (Odyssey Quests) walks you through it, in five chapters: Last Stand (surviving and Tinkers), Guns and
-  Business (TaCZ Tycoon), Hold the Line (defence and hordes), Industry (Create, Mekanism, quarries, AE2, Mystical
+- **The way out: Operation Last Stand.** Bosses and bunkers carry intel; eight pieces make the Evac Codes, and the
+  codes plus the best of every production line (Mekanism, AE2, Immersive Engineering, Create, Extreme Reactors, Powah,
+  TaCZ Tycoon) make an Evac Beacon. Light it ($250,000) and night falls: ten waves come for the landing zone. Hold it
+  until dawn and a helicopter flies you out: credits, a medal, and endless mode with double horde bounties.
+- **A quest book** (Odyssey Quests) walks you through it, in seven chapters: Last Stand (surviving and Tinkers), Boot
+  Camp (your first three days: iron bars, a first gun, ammunition), Guns and Business (TaCZ Tycoon), Operation Last
+  Stand (the end goal), Hold the Line (defence and hordes), Industry (Create, Mekanism, quarries, AE2, Mystical
   Agriculture) and Beyond (the End and space). New players get the book; press **U** to open it.
+- **Horde nights you can feel.** A countdown to dusk on horde days, an air-raid siren, a blood-red sky and moon, and
+  horde-night music. Loading and death screens show tips.
+- **Mods that work together.** No mod is removed; they are fitted together instead. Almost Unified merges every mod's
+  copy of a metal into one item (Extreme Reactors keeps its yellorium), Mekanism leaves lead and uranium ore to
+  Immersive Engineering, recipes that became shortcuts after the merge are removed, and everything the industry makes
+  sells: Create, Mekanism, AE2, IE, Ender IO, Powah, reactor fuel, Mystical Agriculture essences, even a good stew
+  (prices by material, so any mod's steel sells the same). Delivery orders ask for industry goods too, and Hostile
+  Neural Networks can simulate armed undead for their loot (never the bosses, never intel). Polymorph lets you pick
+  when two mods make different things from the same recipe.
 - **A danger curve, not a wall.** The first two nights bring only ordinary monsters. Armed undead appear from night 3
   and reach full numbers by night 8; tougher kinds come later (soldiers around day 5, juggernauts around day 12,
   demolishers around day 22). The first horde comes on night 14, then every 7th night, and hordes ramp up slowly:

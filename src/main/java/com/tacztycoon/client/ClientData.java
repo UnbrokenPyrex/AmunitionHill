@@ -17,6 +17,29 @@ public final class ClientData {
     private static int prestige;
     private static String company = "";
     private static long companyBalance;
+    private static int finalePhase;
+    private static net.minecraft.core.BlockPos finaleLz;
+    private static boolean evacuated;
+
+    public static void setFinale(int phase, net.minecraft.core.BlockPos lz, boolean evac) {
+        finalePhase = phase;
+        finaleLz = lz;
+        evacuated = evac;
+    }
+
+    /** 0 none, 1 the final siege, 2 the helicopter is coming or waiting. */
+    public static int finalePhase() {
+        return finalePhase;
+    }
+
+    public static net.minecraft.core.BlockPos finaleLz() {
+        return finaleLz;
+    }
+
+    public static boolean evacuated() {
+        return evacuated;
+    }
+
     private static long nextHordeDay = -1L;
     private static int hordeNumber;
     private static int hordeWaves;

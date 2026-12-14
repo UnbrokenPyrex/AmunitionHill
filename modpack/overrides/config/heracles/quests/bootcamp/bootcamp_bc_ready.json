@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:war_horn"
+    },
+    "title": "Ready",
+    "subtitle": "Boot camp done",
+    "description": [
+      "Walls, firing slots, a gun and ammunition: you are ready for the armed undead.",
+      "Next: Guns and Business (machines and selling) and Hold the Line (armour, turrets and hordes).",
+      "The first horde comes on night 14. The countdown shows at the top of the screen on the day."
+    ],
+    "groups": {
+      "Boot Camp": {
+        "position": [
+          320,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "bootcamp_bc_ammo",
+    "bootcamp_bc_bars"
+  ],
+  "tasks": {
+    "check": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 250"
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 5
+    }
+  }
+}

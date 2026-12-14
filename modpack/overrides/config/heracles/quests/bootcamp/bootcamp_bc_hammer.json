@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "immersiveengineering:hammer"
+    },
+    "title": "Engineer's Hammer",
+    "subtitle": "Sheet metal",
+    "description": [
+      "The hammer and an iron ingot in a crafting grid make an iron sheet. Gun parts are made from sheets.",
+      "Later a Create press or an IE metal press makes them without the work."
+    ],
+    "groups": {
+      "Boot Camp": {
+        "position": [
+          80,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "bootcamp_bc_iron"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "immersiveengineering:hammer",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 3
+    }
+  }
+}

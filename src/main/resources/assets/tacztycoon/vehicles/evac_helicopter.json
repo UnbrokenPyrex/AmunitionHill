@@ -1,0 +1,35 @@
+{
+ "texture": "tacztycoon:textures/vehicle/evac_helicopter.png",
+ "zombie_texture": "tacztycoon:textures/vehicle/evac_helicopter_zombie.png",
+ "parts": [
+  {
+   "name": "hull",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": null
+  },
+  {
+   "name": "rotor",
+   "pivot": [
+    0.0,
+    3.62,
+    0.2
+   ],
+   "parent": "hull"
+  },
+  {
+   "name": "tail_rotor",
+   "pivot": [
+    0.2,
+    3.55,
+    -7.45
+   ],
+   "parent": "hull"
+  }
+ ],
+ "wheels": [],
+ "track": null
+}

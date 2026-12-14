@@ -460,6 +460,25 @@ def vehicle_mg():
     return finish(x, 0.85)
 
 
+def heli_rotor():
+    """Two seconds of helicopter (loops): blade slap at about 5 per second, turbine whine, rotor wash."""
+    d = 2.0
+    n = int(SR * d)
+    tt = t(d)
+    x = np.zeros(n)
+    slap_rate = 5.0  # 10 slaps in 2 s: loops cleanly
+    for k in range(int(d * slap_rate)):
+        s0 = int(k * SR / slap_rate)
+        m = int(SR * 0.09)
+        seg = bp(noise(m, 700 + k), 60, 420) * decay(m, 0.025) * 1.4 + osc(70, m / SR) * decay(m, 0.03) * 0.9
+        end = min(n, s0 + m)
+        x[s0:end] += seg[:end - s0]
+    whine = osc(1800 + 6 * np.sin(2 * np.pi * 0.5 * tt), d) * 0.04 + osc(3600, d) * 0.015
+    wash = lp(noise(n, 777), 900) * 0.25
+    x = x + whine + wash
+    return finish(np.tanh(x * 1.3), 0.85)
+
+
 SOUNDS = {
     'machine_run': machine_run, 'multiblock_run': multiblock_run, 'multiblock_form': multiblock_form,
     'wrench': wrench, 'turret_target': turret_target, 'turret_reload': turret_reload, 'sale': sale, 'rank_up': rank_up,
@@ -467,7 +486,7 @@ SOUNDS = {
     'shock_zap': shock_zap, 'void_blink': void_blink, 'soul_wail': soul_wail, 'drafting': drafting,
     'enemy_aim': enemy_aim, 'enemy_lock': enemy_lock,
     'engine_diesel': engine_diesel, 'engine_tank': engine_tank, 'tank_cannon': tank_cannon, 'autocannon': autocannon,
-    'vehicle_mg': vehicle_mg,
+    'vehicle_mg': vehicle_mg, 'heli_rotor': heli_rotor,
 }
 
 

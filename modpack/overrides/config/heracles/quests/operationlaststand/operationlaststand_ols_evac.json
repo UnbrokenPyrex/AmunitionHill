@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:last_stand_medal"
+    },
+    "title": "Operation Last Stand",
+    "subtitle": "Ride it out",
+    "description": [
+      "Hold the landing zone until dawn (or clear every wave). The helicopter lands on the beacon: use it, or",
+      "stand by its doors. When it lifts off, you have won Last Stand."
+    ],
+    "groups": {
+      "Operation Last Stand": {
+        "position": [
+          160,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "operationlaststand_ols_beacon"
+  ],
+  "tasks": {
+    "advancement1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "tacztycoon:main/evacuated"
+      ]
+    }
+  },
+  "rewards": {
+    "cash1": {
+      "type": "heracles:command",
+      "icon": {
+        "type": "heracles:item",
+        "item": "tacztycoon:cash_bundle"
+      },
+      "command": "tycoon admin give @s 100000"
+    },
+    "xp2": {
+      "type": "heracles:xp",
+      "amount": 100
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "mekanism:ultimate_control_circuit"
+    },
+    "title": "The Best of Everything",
+    "subtitle": "Every production line",
+    "description": [
+      "The Evac Beacon needs the top of every line: an Ultimate Control Circuit (Mekanism), a 64k storage",
+      "component (AE2), an advanced electronic component (Immersive Engineering), a precision mechanism (Create),",
+      "a reactor controller (Extreme Reactors), a niotic capacitor (Powah), a fire control computer and a beacon."
+    ],
+    "groups": {
+      "Operation Last Stand": {
+        "position": [
+          80,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "operationlaststand_ols_codes"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "mekanism:ultimate_control_circuit",
+      "amount": 1
+    },
+    "item2": {
+      "type": "heracles:item",
+      "item": "ae2:cell_component_64k",
+      "amount": 1
+    },
+    "item3": {
+      "type": "heracles:item",
+      "item": "immersiveengineering:component_electronic_adv",
+      "amount": 1
+    },
+    "item4": {
+      "type": "heracles:item",
+      "item": "create:precision_mechanism",
+      "amount": 1
+    },
+    "item5": {
+      "type": "heracles:item",
+      "item": "bigreactors:basic_reactorcontroller",
+      "amount": 1
+    },
+    "item6": {
+      "type": "heracles:item",
+      "item": "powah:capacitor_niotic",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 20
+    }
+  }
+}

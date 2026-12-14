@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:war_horn"
+    },
+    "title": "Endless",
+    "subtitle": "It does not stop",
+    "description": [
+      "The world goes on after the evac. The hordes keep coming, and every horde now pays double.",
+      "Prestige, the million, the Moon: the rest is yours."
+    ],
+    "groups": {
+      "Operation Last Stand": {
+        "position": [
+          200,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "operationlaststand_ols_evac"
+  ],
+  "tasks": {
+    "check": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tacztycoon:war_horn",
+        "count": 1
+      }
+    }
+  }
+}

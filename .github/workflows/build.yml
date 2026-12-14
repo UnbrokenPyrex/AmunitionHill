@@ -151,6 +151,7 @@ jobs:
           grep -E "(44, 121, 9|46, 121, 13|50, 121, 13|51, 121, 13|58, 120, 5|58, 121, 5) has the following block data|Turret test" logs/latest.log | cut -c1-400 || true
           grep -q "Loaded [1-9][0-9]* tycoon delivery order types" logs/latest.log || { echo "::error::no delivery order types loaded"; exit 1; }
           grep -q "Turret test passed" logs/latest.log || { echo "::error::the Sentry Turret did not kill the husks in front of it"; exit 1; }
+          grep -q "evac helicopter landed at 70, 120, 0" logs/latest.log || { echo "::error::the evac helicopter did not land"; grep -i "finale\|helicopter" logs/latest.log | tail -n 5; exit 1; }
           grep "Cover test" logs/latest.log || true
           grep -q "Cover test: sealed room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager in a sealed room"; exit 1; }
           grep -q "Cover test: barred room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager behind iron bars"; exit 1; }
@@ -507,6 +508,25 @@ jobs:
             shot 106_horde_sky 3
             echo "time set 6000" | cmd
             echo "gamerule doDaylightCycle false" | cmd
+            # Operation Last Stand: the final siege at a beacon, dawn, the helicopter lands, everyone boards, the credits roll
+            echo "setblock 206 -60 246 tacztycoon:evac_beacon[facing=north]" | cmd
+            echo "tp TycoonCI 206.5 -60 236.5 180 5" | cmd
+            echo "tycoon admin finale start TycoonCI 206 -60 246" | cmd
+            shot 108_siege_start 4
+            shot 109_siege_wave 14
+            echo "tycoon admin finale dawn" | cmd
+            sleep 3
+            echo "tp TycoonCI 186.5 -54 226.5 -45 22" | cmd
+            shot 110_heli_inbound 5
+            shot 111_heli_landing 4
+            shot 112_heli_landed 8
+            echo "tycoon admin finale board" | cmd
+            shot 113_aboard 3
+            shot 114_takeoff 4
+            shot 115_credits 6
+            shot 116_credits_roll 12
+            xdotool key Escape; sleep 2
+            echo "tycoon admin finale status" | cmd
             # a tip on the death screen
             echo "kill TycoonCI" | cmd
             shot 107_death_tip 4
@@ -533,6 +553,17 @@ jobs:
             exit 1
           fi
           echo "client loaded all tacztycoon models and textures cleanly"
+      - name: Check Operation Last Stand (server log)
+        if: always()
+        run: |
+          LOG=server/logs/latest.log
+          grep -q "TycoonCI joined the game" "$LOG" || { echo "::warning::client never joined; skipping"; exit 0; }
+          grep -h "final siege\|evac helicopter\|was evacuated\|finale" "$LOG" | cut -c1-220 | tail -n 12
+          grep -q "final siege started by TycoonCI" "$LOG" || { echo "::error::the final siege did not start"; exit 1; }
+          grep -q "the landing zone held" "$LOG" || { echo "::error::dawn did not end the siege"; exit 1; }
+          grep -q "evac helicopter landed" "$LOG" || { echo "::error::the helicopter did not land"; exit 1; }
+          grep -q "TycoonCI was evacuated" "$LOG" || { echo "::error::nobody was evacuated"; exit 1; }
+          grep -q "Finale phase 0, landing zone none, evacuated true" "$LOG" || { echo "::error::the operation did not finish after the evac"; exit 1; }
       - name: Check the vehicles (server log)
         run: |
           LOG=server/logs/latest.log
