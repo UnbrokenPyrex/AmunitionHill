@@ -68,7 +68,7 @@ the Overlord's shield takes off 20% of damage instead of 40%.
 | Vein mining (any tool, 64 blocks, the ` key) | `overrides/config/veinmining-server.toml` (also in `overrides/defaultconfigs/`), `overrides/config/veinmining-client.toml` |
 | Tool recipes, JEI hiding, quarry gate, welcome gift | `overrides/kubejs/server_scripts/`, `overrides/kubejs/client_scripts/` |
 | Tools removed from loot | `overrides/kubejs/server_scripts/last_stand_loot.js` |
-| Quest book | `quests.py` (writes `overrides/config/heracles/`) |
+| Quest book | `quests.py` (writes `overrides/kubejs/data/laststand/tycoon_quests/`) |
 | Default key bindings | `overrides/config/defaultoptions/keybindings.txt` |
 
 ## Operation Last Stand (the end goal)

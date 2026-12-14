@@ -3499,6 +3499,79 @@ def write_manual():
         ('chapters', chapters)]))
 
 
+QUEST_LANG = {
+    'quest.tacztycoon.title': 'FIELD OPS // QUEST LOG',
+    'quest.tacztycoon.toast': 'QUEST COMPLETE',
+    'quest.tacztycoon.empty': 'No quests on this server.',
+    'quest.tacztycoon.search': 'Search quests',
+    'quest.tacztycoon.chapters': 'CHAPTERS',
+    'quest.tacztycoon.next': 'NEXT OBJECTIVE \u25b6',
+    'quest.tacztycoon.next_short': 'NEXT \u25b6',
+    'quest.tacztycoon.claim_all_short': 'CLAIM %s',
+    'quest.tacztycoon.title_short': 'FIELD OPS',
+    'quest.tacztycoon.claim_all': 'CLAIM ALL (%s)',
+    'quest.tacztycoon.claim': 'CLAIM REWARDS',
+    'quest.tacztycoon.track': 'PIN TO SCREEN',
+    'quest.tacztycoon.untrack': 'UNPIN',
+    'quest.tacztycoon.tick': 'DONE',
+    'quest.tacztycoon.needs': 'Finish these first:',
+    'quest.tacztycoon.objectives': 'OBJECTIVES',
+    'quest.tacztycoon.rewards': 'REWARDS',
+    'quest.tacztycoon.state.locked': 'LOCKED',
+    'quest.tacztycoon.state.available': 'READY',
+    'quest.tacztycoon.state.progress': 'IN PROGRESS',
+    'quest.tacztycoon.state.claimable': 'REWARD WAITING',
+    'quest.tacztycoon.state.done': 'COMPLETE',
+    'quest.tacztycoon.task.item': 'Have %s \u00d7 %s',
+    'quest.tacztycoon.task.any': 'any %s',
+    'quest.tacztycoon.task.kill': 'Kill %s \u00d7 %s',
+    'quest.tacztycoon.task.advancement': 'Advancement: %s',
+    'quest.tacztycoon.task.dimension': 'Travel to %s',
+    'quest.tacztycoon.task.check': 'Read this, then tick it',
+    'quest.tacztycoon.tracker_done': 'Done! Claim it in the quest book (%s)',
+    'quest.tacztycoon.tracker_adv': 'Earn the advancement',
+    'quest.tacztycoon.tracker_dim': 'Get there',
+    'quest.tacztycoon.tracker_check': 'Read and tick it in the book',
+    'key.tacztycoon.quests': 'Open the quest book',
+    'item.tacztycoon.quest_log': 'Field Ops Tablet',
+    'item.tacztycoon.quest_log.desc': 'Your quest book. Use it, or press U.',
+}
+LANG.update(QUEST_LANG)
+
+
+def tycoon_quest_chapter():
+    """The mod's own quest chapter (for worlds without a modpack's quests): the advancement tree as quests, a cash reward
+    for each (more for goals and challenges). A modpack can replace it with data/tacztycoon/tycoon_quests/tycoon.json."""
+    kids = OrderedDict()
+    for aid, (par, icon, title, desc, frame, crit) in ADVANCEMENTS.items():
+        kids.setdefault(par, []).append(aid)
+    pos = {}
+    row = [0]
+
+    def place(aid, depth):
+        children = kids.get(aid, [])
+        if not children:
+            pos[aid] = (depth, row[0])
+            row[0] += 1
+            return pos[aid][1]
+        ys = [place(c, depth + 1) for c in children]
+        pos[aid] = (depth, (min(ys) + max(ys)) / 2)
+        return pos[aid][1]
+    for root in kids.get(None, []):
+        place(root, 0)
+    quests = []
+    for aid, (par, icon, title, desc, frame, crit) in ADVANCEMENTS.items():
+        if aid not in pos:
+            continue
+        x, y = pos[aid]
+        reward = {'task': 100, 'goal': 500, 'challenge': 2000}.get(frame, 100)
+        quests.append(OrderedDict([('id', aid), ('x', x), ('y', y), ('icon', icon), ('title', title), ('subtitle', ''),
+                                   ('text', [desc]), ('needs', [par] if par else []),
+                                   ('tasks', [{'type': 'advancement', 'id': f'{MODID}:main/{aid}'}]),
+                                   ('rewards', [{'type': 'cash', 'count': reward}])]))
+    return OrderedDict([('id', 'tycoon'), ('title', 'TaCZ Tycoon'), ('icon', f'{MODID}:tycoon_manual'), ('order', 50), ('quests', quests)])
+
+
 def write_finale(write_3d, item_model, tex_dir):
     """Operation Last Stand: the item sprites and the Evac Beacon's model."""
     paper = TX.pal('#2e2410', '#8a6c38', '#c9a463', '#e2c48a', '#f6ecd6', k='#3a3a3a',
@@ -3691,6 +3764,11 @@ def main():
     write_manual()
     write_v7(write_3d, item_model, tex_dir)
     write_finale(write_3d, item_model, tex_dir)
+    # the quest book: its item and the mod's own chapter
+    TX.quest_log().render(TX.pal('#06100a', '#14241b', '#22382b', '#3a5a45', '#5cff8a', a='#1f4d2f', A='#3fae62', B='#8dffb0',
+                                 extra={'g': '#2e7a46', 'G': '#5cff8a', 'r': '#ff5050'})).save(os.path.join(tex_dir, 'quest_log.png'))
+    item_model('quest_log')
+    write_json(os.path.join(DATA, 'tycoon_quests/tycoon.json'), tycoon_quest_chapter())
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'),
                {'replace': False, 'values': [f'{MODID}:shipping_crate', f'{MODID}:gunsmith_bench', f'{MODID}:drafting_table',
                                              f'{MODID}:order_board', f'{MODID}:trading_post']})

@@ -202,7 +202,6 @@ patchouli
 kubejs
 lootjs
 almost-unified|almostunified
-odyssey-quests|heracles
 
 ## Client: looks and sound
 embeddium !client

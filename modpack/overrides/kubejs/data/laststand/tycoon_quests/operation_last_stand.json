@@ -1,0 +1,231 @@
+{
+ "id": "operation_last_stand",
+ "title": "Operation Last Stand",
+ "icon": "tacztycoon:intel_dossier",
+ "order": 4,
+ "quests": [
+  {
+   "id": "ols_intel",
+   "x": 0,
+   "y": 2,
+   "icon": "tacztycoon:intel_dossier",
+   "title": "Need to Know",
+   "subtitle": "Intel",
+   "text": [
+    "Warlords, Overlords, some demolishers and juggernauts, and the chests of bunkers, armouries and vaults",
+    "carry Intel Dossiers. Use one to read it. Somebody armed the dead, and somebody is still flying."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/intel"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "ols_story",
+   "x": 1,
+   "y": 1,
+   "icon": "minecraft:writable_book",
+   "title": "The Whole Story",
+   "subtitle": "All twelve",
+   "text": [
+    "Read all twelve pieces of intel."
+   ],
+   "needs": [
+    "ols_intel"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/all_intel"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 5000
+    }
+   ]
+  },
+  {
+   "id": "ols_codes",
+   "x": 1,
+   "y": 3,
+   "icon": "tacztycoon:evac_codes",
+   "title": "Evac Codes",
+   "subtitle": "8 intel + paper",
+   "text": [
+    "Eight Intel Dossiers and a sheet of paper make the Evac Codes: the last helicopter's frequency."
+   ],
+   "needs": [
+    "ols_intel"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:evac_codes",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "ols_hardware",
+   "x": 2,
+   "y": 2,
+   "icon": "mekanism:ultimate_control_circuit",
+   "title": "The Best of Everything",
+   "subtitle": "Every production line",
+   "text": [
+    "The Evac Beacon needs the top of every line: an Ultimate Control Circuit (Mekanism), a 64k storage",
+    "component (AE2), an advanced electronic component (Immersive Engineering), a precision mechanism (Create),",
+    "a reactor controller (Extreme Reactors), a niotic capacitor (Powah), a fire control computer and a beacon."
+   ],
+   "needs": [
+    "ols_codes"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "mekanism:ultimate_control_circuit",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "ae2:cell_component_64k",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "immersiveengineering:component_electronic_adv",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "create:precision_mechanism",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "bigreactors:basic_reactorcontroller",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "powah:capacitor_niotic",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "ols_beacon",
+   "x": 3,
+   "y": 2,
+   "icon": "tacztycoon:evac_beacon",
+   "title": "Evac Beacon",
+   "subtitle": "Light it and they come",
+   "text": [
+    "Build the Evac Beacon. Place it under open sky, on flat ground with room around it for the helicopter.",
+    "Calling the evac costs $250,000. Use the beacon twice to confirm.",
+    "",
+    "Night falls at once and ten waves come for the beacon: vehicles, a Warlord halfway, the Overlord last.",
+    "Stay within 64 blocks of it. If nobody holds it for 30 seconds, it burns out. Nobody sleeps.",
+    "Bring walls, turrets, cannons, ammunition, food and friends."
+   ],
+   "needs": [
+    "ols_hardware"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:evac_beacon",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:golden_apple",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "ols_evac",
+   "x": 4,
+   "y": 2,
+   "icon": "tacztycoon:last_stand_medal",
+   "title": "Operation Last Stand",
+   "subtitle": "Ride it out",
+   "text": [
+    "Hold the landing zone until dawn (or clear every wave). The helicopter lands on the beacon: use it, or",
+    "stand by its doors. When it lifts off, you have won Last Stand."
+   ],
+   "needs": [
+    "ols_beacon"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/evacuated"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 100000
+    },
+    {
+     "type": "xp",
+     "count": 100
+    }
+   ]
+  },
+  {
+   "id": "ols_endless",
+   "x": 5,
+   "y": 2,
+   "icon": "tacztycoon:war_horn",
+   "title": "Endless",
+   "subtitle": "It does not stop",
+   "text": [
+    "The world goes on after the evac. The hordes keep coming, and every horde now pays double.",
+    "Prestige, the million, the Moon: the rest is yours."
+   ],
+   "needs": [
+    "ols_evac"
+   ],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacztycoon:war_horn",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

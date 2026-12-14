@@ -1,0 +1,406 @@
+{
+ "id": "guns_and_business",
+ "title": "Guns and Business",
+ "icon": "tacztycoon:tycoon_manual",
+ "order": 2,
+ "quests": [
+  {
+   "id": "manual",
+   "x": 0,
+   "y": 2,
+   "icon": "tacztycoon:tycoon_manual",
+   "title": "Field Manual",
+   "subtitle": "Your new job",
+   "text": [
+    "You started with the Tycoon Field Manual. It explains every machine, the shop and the hordes.",
+    "Guns are not crafted at the vanilla table: you build them, and you sell them."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:tycoon_manual",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 100
+    }
+   ]
+  },
+  {
+   "id": "gunsmith",
+   "x": 1,
+   "y": 1,
+   "icon": "tacztycoon:gunsmith_bench",
+   "title": "Gunsmith Bench",
+   "subtitle": "Build a gun",
+   "text": [
+    "Receivers, barrels, triggers and stocks go together at the Gunsmith Bench."
+   ],
+   "needs": [
+    "manual"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:gunsmith_bench",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "first_gun",
+   "x": 2,
+   "y": 1,
+   "icon": "tacztycoon:scrap_receiver",
+   "title": "Locked and Loaded",
+   "subtitle": "Hold a gun",
+   "text": [
+    "Scrap parts make a rough first gun. Better parts come from machines."
+   ],
+   "needs": [
+    "gunsmith"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/first_gun"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacztycoon:pistol_casings",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "id": "first_sale",
+   "x": 2,
+   "y": 3,
+   "icon": "tacztycoon:shipping_crate",
+   "title": "Open for Business",
+   "subtitle": "Sell something",
+   "text": [
+    "Sell to an Arms Dealer or drop goods into a Shipping Crate. The night collection pays you."
+   ],
+   "needs": [
+    "manual"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/first_sale"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 200
+    }
+   ]
+  },
+  {
+   "id": "pocket_money",
+   "x": 3,
+   "y": 3,
+   "icon": "tacztycoon:cash_bundle",
+   "title": "Pocket Money",
+   "subtitle": "$1,000 earned",
+   "text": [
+    "Earn $1,000 in total. Your rank rises as you earn, and every rank sells for more."
+   ],
+   "needs": [
+    "first_sale"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/pocket_money"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 500
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "x": 3,
+   "y": 1,
+   "icon": "tacztycoon:arms_foundry",
+   "title": "Industrial Revolution",
+   "subtitle": "Your first machine",
+   "text": [
+    "Tycoon machines turn metal into gun parts, casings and ammunition. Power them with FE."
+   ],
+   "needs": [
+    "first_gun"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/machine"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "multiblock",
+   "x": 4,
+   "y": 1,
+   "icon": "tacztycoon:gunsmith_wrench",
+   "title": "Think Bigger",
+   "subtitle": "Multiblocks",
+   "text": [
+    "Build an Arms Machinery frame around a machine and hit it with the Gunsmith Wrench."
+   ],
+   "needs": [
+    "machine"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/multiblock"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1000
+    }
+   ]
+  },
+  {
+   "id": "blueprint",
+   "x": 4,
+   "y": 2,
+   "icon": "tacztycoon:blueprint",
+   "title": "Draftsman",
+   "subtitle": "Blueprints",
+   "text": [
+    "Blueprints unlock better guns at the bench. The Drafting Table copies them for you."
+   ],
+   "needs": [
+    "machine"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/blueprint"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:paper",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "license",
+   "x": 4,
+   "y": 3,
+   "icon": "tacztycoon:sales_license_bronze",
+   "title": "Fully Licensed",
+   "subtitle": "Paperwork",
+   "text": [
+    "A business license raises what you earn on a kind of goods."
+   ],
+   "needs": [
+    "pocket_money"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/license"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "x": 5,
+   "y": 3,
+   "icon": "tacztycoon:order_board",
+   "title": "Special Delivery",
+   "subtitle": "Contracts",
+   "text": [
+    "The Order Board posts delivery contracts that pay well above shop prices."
+   ],
+   "needs": [
+    "license"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/first_order"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    }
+   ]
+  },
+  {
+   "id": "metal_parts",
+   "x": 5,
+   "y": 2,
+   "icon": "tacztycoon:copper_gun_barrel",
+   "title": "Metallurgy",
+   "subtitle": "Parts with traits",
+   "text": [
+    "Barrels, receivers and triggers made of other metals give a gun traits: copper arcs to the next enemy,",
+    "osmium pins shooters down, brass hits hard every 4th shot, zinc stops bullets, nickel pulls in the loot.",
+    "Arms Fabricator: a Standard Barrel + 2 ingots (receiver + 3, trigger + 1). The Field Manual lists them all."
+   ],
+   "needs": [
+    "machine"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:copper_gun_barrel",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "mekanism:ingot_osmium",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "tablet",
+   "x": 5,
+   "y": 1,
+   "icon": "tacztycoon:tycoon_tablet",
+   "title": "Remote Management",
+   "subtitle": "The Tycoon Tablet",
+   "text": [
+    "See income, machines, orders and alerts from anywhere."
+   ],
+   "needs": [
+    "multiblock"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/tablet"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "company",
+   "x": 6,
+   "y": 2,
+   "icon": "tacztycoon:trading_post",
+   "title": "Incorporated",
+   "subtitle": "Companies and markets",
+   "text": [
+    "Found a company with friends and trade with other players at the Trading Post."
+   ],
+   "needs": [
+    "orders",
+    "tablet"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/company"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 2500
+    }
+   ]
+  },
+  {
+   "id": "black_market",
+   "x": 7,
+   "y": 1,
+   "icon": "tacztycoon:legendary_core",
+   "title": "Under the Counter",
+   "subtitle": "No questions",
+   "text": [
+    "The Black Market sells what no license covers. Prices are steep."
+   ],
+   "needs": [
+    "company"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/black_market"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "millionaire",
+   "x": 8,
+   "y": 2,
+   "icon": "tacztycoon:cash_brick",
+   "title": "Arms Tycoon",
+   "subtitle": "$1,000,000 in the bank",
+   "text": [
+    "Hold a million dollars at once. Then think about prestige."
+   ],
+   "needs": [
+    "company"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/millionaire"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 50
+    }
+   ]
+  }
+ ]
+}

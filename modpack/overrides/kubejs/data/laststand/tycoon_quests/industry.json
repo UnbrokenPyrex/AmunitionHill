@@ -1,0 +1,419 @@
+{
+ "id": "industry",
+ "title": "Industry",
+ "icon": "create:andesite_alloy",
+ "order": 5,
+ "quests": [
+  {
+   "id": "andesite",
+   "x": 0,
+   "y": 1,
+   "icon": "create:andesite_alloy",
+   "title": "Andesite Alloy",
+   "subtitle": "Create begins",
+   "text": [
+    "Andesite alloy is the base of every Create machine."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "create:andesite_alloy",
+     "count": 16
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "water_wheel",
+   "x": 1,
+   "y": 1,
+   "icon": "create:water_wheel",
+   "title": "Rotational Power",
+   "subtitle": "Water wheels",
+   "text": [
+    "Water wheels and windmills turn shafts; shafts turn everything else."
+   ],
+   "needs": [
+    "andesite"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "create:water_wheel",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "create:shaft",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "x": 2,
+   "y": 1,
+   "icon": "create:mechanical_press",
+   "title": "Mechanical Press",
+   "subtitle": "Plates and sheets",
+   "text": [
+    "The press makes the metal sheets that gun parts and machines need."
+   ],
+   "needs": [
+    "water_wheel"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "create:mechanical_press",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "brass",
+   "x": 3,
+   "y": 1,
+   "icon": "create:brass_ingot",
+   "title": "Brass",
+   "subtitle": "Mixer and basin",
+   "text": [
+    "Mix copper and zinc in a heated basin for brass: casings, ammunition and logistics."
+   ],
+   "needs": [
+    "press"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "create:brass_ingot",
+     "count": 16
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "infuser",
+   "x": 0,
+   "y": 3,
+   "icon": "mekanism:metallurgic_infuser",
+   "title": "Metallurgic Infuser",
+   "subtitle": "Mekanism",
+   "text": [
+    "Infuse iron with carbon for steel, the backbone of Mekanism and military-grade parts."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "mekanism:metallurgic_infuser",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:coal",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "steel",
+   "x": 1,
+   "y": 3,
+   "icon": "mekanism:ingot_steel",
+   "title": "Steel",
+   "subtitle": "Gun steel starts here",
+   "text": [
+    "Make a stack of steel."
+   ],
+   "needs": [
+    "infuser"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "#forge:ingots/steel",
+     "count": 32
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "ore_processing",
+   "x": 2,
+   "y": 3,
+   "icon": "mekanism:enrichment_chamber",
+   "title": "Ore Doubling",
+   "subtitle": "More from every ore",
+   "text": [
+    "The Enrichment Chamber doubles ore. Later machines triple and quadruple it."
+   ],
+   "needs": [
+    "steel"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "mekanism:enrichment_chamber",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "quarry",
+   "x": 4,
+   "y": 2,
+   "icon": "quarryplus:quarry",
+   "title": "The Quarry",
+   "subtitle": "Let the machine dig",
+   "text": [
+    "QuarryPlus quarries dig out a whole area for you. In Last Stand they are built with Mekanism",
+    "steel and Create brass, so they come after your first factories. The Create Ore Excavation drill, the",
+    "Immersive Engineering Excavator and Mekanism's Digital Miner are other ways to dig at scale."
+   ],
+   "needs": [
+    "brass",
+    "ore_processing"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "quarryplus:quarry",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "digital_miner",
+   "x": 5,
+   "y": 3,
+   "icon": "mekanism:digital_miner",
+   "title": "Digital Miner",
+   "subtitle": "Only the ores",
+   "text": [
+    "Filters for exactly the ores you want and leaves the rest in the ground."
+   ],
+   "needs": [
+    "quarry"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "mekanism:digital_miner",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "ae2",
+   "x": 5,
+   "y": 1,
+   "icon": "ae2:controller",
+   "title": "Digital Storage",
+   "subtitle": "Applied Energistics 2",
+   "text": [
+    "An ME network stores, sorts and autocrafts everything."
+   ],
+   "needs": [
+    "quarry"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "ae2:controller",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "ae2:drive",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "yellorium",
+   "x": 3,
+   "y": 4,
+   "icon": "bigreactors:yellorium_ingot",
+   "title": "Yellorium",
+   "subtitle": "Extreme Reactors",
+   "text": [
+    "Yellorite ore smelts into Yellorium, the fuel of Extreme Reactors."
+   ],
+   "needs": [
+    "ore_processing"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "bigreactors:yellorium_ingot",
+     "count": 16
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "reactor",
+   "x": 4,
+   "y": 4,
+   "icon": "bigreactors:basic_reactorcontroller",
+   "title": "Critical Mass",
+   "subtitle": "Build a reactor",
+   "text": [
+    "Extreme Reactors are multiblocks you build to any size: casing, a controller, fuel rods and a power tap.",
+    "Bigger and better-cooled reactors make more power from the same fuel. Pair a reactor with a turbine for",
+    "even more. The Extreme Book explains every part."
+   ],
+   "needs": [
+    "yellorium"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "bigreactors:basic_reactorcontroller",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "inferium",
+   "x": 0,
+   "y": 5,
+   "icon": "mysticalagriculture:inferium_essence",
+   "title": "Inferium",
+   "subtitle": "Mystical Agriculture",
+   "text": [
+    "Inferium essence grows from mob kills and Inferium crops. It is the start of resource farming."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "mysticalagriculture:inferium_essence",
+     "count": 64
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "iron_seeds",
+   "x": 1,
+   "y": 5,
+   "icon": "mysticalagriculture:iron_seeds",
+   "title": "Growing Metal",
+   "subtitle": "Resource crops",
+   "text": [
+    "Grow iron instead of mining it."
+   ],
+   "needs": [
+    "inferium"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "mysticalagriculture:iron_seeds",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "computer",
+   "x": 3,
+   "y": 5,
+   "icon": "computercraft:computer_normal",
+   "title": "Computers",
+   "subtitle": "CC: Tweaked",
+   "text": [
+    "Program your base: turret controllers, alarms, auto-crafting, anything Lua can do."
+   ],
+   "needs": [
+    "iron_seeds"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "computercraft:computer_normal",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  }
+ ]
+}

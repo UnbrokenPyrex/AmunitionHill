@@ -37,6 +37,7 @@ public final class CommonEvents {
         event.addListener(PriceRegistry.INSTANCE);
         event.addListener(ShopRegistry.INSTANCE);
         event.addListener(com.tacztycoon.orders.OrderRegistry.INSTANCE);
+        event.addListener(com.tacztycoon.quest.QuestRegistry.INSTANCE);
     }
 
     /** Fires for each joining player, and for everyone after /reload. */
