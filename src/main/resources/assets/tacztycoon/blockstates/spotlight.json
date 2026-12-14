@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "tacztycoon:block/spotlight"
+    },
+    "lit=true": {
+      "model": "tacztycoon:block/spotlight"
+    }
+  }
+}

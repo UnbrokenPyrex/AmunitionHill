@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "WSW",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:sand"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:sandbags",
+    "count": 6
+  }
+}

@@ -44,3 +44,14 @@ execute as @e[tag=covera] if data entity @s {Health:20.0f} run say Cover test: s
 execute as @e[tag=coverb] if data entity @s {Health:20.0f} run say Cover test: barred room unhurt
 execute as @e[tag=coverc] unless data entity @s {Health:20.0f} run say Cover test: open ground hit
 execute unless entity @e[tag=coverc] run say Cover test: open ground hit
+tycoon admin event list
+data get block 620 201 620
+execute if block 680 201 620 tacztycoon:zombie_nest run say Event test: nest placed
+execute positioned 650 201 620 if entity @e[type=tacztycoon:wreck,distance=..6] run say Event test: crash wreck placed
+execute positioned 650 201 675 if entity @e[type=tacztycoon:technical,distance=..16] run say Event test: convoy placed
+execute if block 610 201 690 minecraft:air run say Defence test: landmine went off
+execute if block 630 201 690 minecraft:air run say Defence test: claymore went off
+execute as @e[tag=claytest] unless data entity @s {Health:20.0f} run say Defence test: claymore hit
+execute unless entity @e[tag=claytest] run say Defence test: claymore hit
+execute as @e[tag=wiretest] unless data entity @s {Health:20.0f} run say Defence test: wire cuts
+execute unless entity @e[tag=wiretest] run say Defence test: wire cuts

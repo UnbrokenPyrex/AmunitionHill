@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:desert",
+    "minecraft:savanna",
+    "minecraft:taiga",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:snowy_plains",
+    "minecraft:badlands",
+    "minecraft:meadow",
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    "#minecraft:is_savanna",
+    "#minecraft:is_badlands",
+    {
+      "id": "#forge:is_plains",
+      "required": false
+    }
+  ]
+}

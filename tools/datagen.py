@@ -26,6 +26,7 @@ import check_sights as GFC  # noqa: E402
 import designs as GF  # noqa: E402
 import forge as GFF  # noqa: E402
 import structures as ST  # noqa: E402
+import wasteland as WL  # noqa: E402
 
 MODID = 'tacztycoon'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -2882,6 +2883,23 @@ ADVANCEMENTS = OrderedDict([
     ('evacuated', ('intel', m('last_stand_medal'), 'Operation Last Stand', 'Hold the landing zone until dawn and ride the helicopter out.',
                    'challenge', {'c': ev('evacuated')})),
 ])
+ADVANCEMENTS.update(OrderedDict([
+    ('world_event', ('first_kill', m('field_radio'), 'Answer the Radio', 'Secure a world event: a supply drop, a crash site, an '
+                     'outbreak or a convoy.', 'task', {'c': ev('world_event', 1)})),
+    ('supply_drop', ('world_event', m('supply_crate'), 'Care Package', 'Get to a supply drop before the dead do.', 'task',
+                     {'c': ev('supply_drop')})),
+    ('crash_site', ('world_event', 'minecraft:campfire', 'Black Box', 'Recover the cargo from a helicopter crash.', 'task',
+                    {'c': ev('crash_site')})),
+    ('outbreak', ('world_event', m('zombie_nest'), 'Burn It Down', 'Destroy a zombie nest.', 'goal', {'c': ev('outbreak')})),
+    ('convoy', ('world_event', m('apc_kit'), 'Highway Robbery', 'Take the cargo from a zombie convoy.', 'goal', {'c': ev('convoy')})),
+    ('first_responder', ('world_event', m('field_radio'), 'First Responder', 'Secure 25 world events.', 'challenge',
+                         {'c': ev('world_event', 25)})),
+    ('scavenger', ('first_kill', m('armour_plate'), 'Picked Clean', 'Strip five burnt-out wrecks for parts.', 'task',
+                   {'c': ev('scavenge', 5)})),
+    ('fortified', ('turret', m('reinforced_concrete'), 'Fortress', 'Get some reinforced concrete: the horde cannot dig through it.',
+                   'task', {'c': has(m('reinforced_concrete'))})),
+    ('minefield', ('turret', m('claymore'), 'Front Toward Enemy', 'Get a claymore.', 'task', {'c': has(m('claymore'), m('landmine'))})),
+]))
 for _aid, (_par, _icon, _title, _desc, _frame, _crit) in ADVANCEMENTS.items():
     LANG[f'advancements.tacztycoon.{_aid}.title'] = _title
     LANG[f'advancements.tacztycoon.{_aid}.description'] = _desc
@@ -2898,6 +2916,7 @@ SOUND_SUBTITLES = OrderedDict([
     ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'),
     ('engine_diesel', 'Engine runs'), ('engine_tank', 'Tank engine rumbles'), ('tank_cannon', 'Tank cannon fires'),
     ('autocannon', 'Autocannon fires'), ('vehicle_mg', 'Heavy machine gun fires'), ('heli_rotor', 'Helicopter rotors thump'),
+    ('radio', 'Radio crackles'),
 ])
 for _snd, _sub in SOUND_SUBTITLES.items():
     LANG[f'subtitles.tacztycoon.{_snd}'] = _sub
@@ -2943,6 +2962,7 @@ TIPS = [
     'Wrecking enemy vehicles is faster with explosives or heavy machine guns.',
     'Waves come for every player. Fighting together makes hordes bigger, but you share the guns.',
 ]
+TIPS += WL.TIPS
 for _i, _tip in enumerate(TIPS):
     LANG[f'tip.tacztycoon.{_i}'] = _tip
 LANG['tip.tacztycoon.label'] = 'TIP'
@@ -3194,6 +3214,118 @@ def guard_shop_prices():
 
 
 GUARDED = guard_shop_prices()
+
+# =====================================================================
+# 10q. BASE DEFENCE, WORLD EVENTS AND THE APOCALYPSE WORLD (Java: defence/, worldevent/, world/, entity/enemy/BreachGoal;
+# textures and the story logs in tools/wasteland.py, models in tools/models3d.py, structures in tools/structures.py)
+# =====================================================================
+LANG.update(WL.LANG)
+shaped('defence/barbed_wire', ['N N', ' I ', 'N N'], {'N': T('forge:nuggets/iron'), 'I': T('forge:ingots/iron')},
+       result(m('barbed_wire'), 6))
+shaped('defence/sandbags', ['S S', 'WSW', 'S S'], {'S': T('forge:sand'), 'W': T('minecraft:wool')}, result(m('sandbags'), 6))
+shaped('defence/wooden_barricade', ['PSP', 'SNS', 'PSP'], {'P': T('minecraft:planks'), 'S': T('forge:rods/wooden'),
+                                                          'N': T('forge:nuggets/iron')}, result(m('wooden_barricade'), 4))
+shaped('defence/reinforced_concrete', ['CCC', 'CBC', 'CCC'], {'C': I('minecraft:gray_concrete'), 'B': I('minecraft:iron_bars')},
+       result(m('reinforced_concrete'), 8))
+shaped('defence/steel_gate', ['GG', 'GG', 'GG'], {'G': I(m('gun_steel_ingot'))}, result(m('steel_gate'), 2))
+shaped('defence/landmine', ['IPI', 'GTG'], {'I': T('forge:ingots/iron'), 'P': I('minecraft:stone_pressure_plate'),
+                                            'G': T('forge:gunpowder'), 'T': I('minecraft:tnt')}, result(m('landmine'), 4))
+shaped('defence/claymore', ['CGC', 'ITI', 'S S'], {'C': T('forge:dyes/green'), 'G': T('forge:gunpowder'),
+                                                  'I': T('forge:ingots/iron'), 'T': I('minecraft:tnt'),
+                                                  'S': T('forge:rods/wooden')}, result(m('claymore'), 2))
+shaped('defence/spotlight', ['IGI', 'ILI', ' B '], {'I': T('forge:ingots/iron'), 'G': T('forge:glass'),
+                                                   'L': I('minecraft:redstone_lamp'), 'B': I('minecraft:iron_bars')},
+       result(m('spotlight')))
+shaped('defence/field_radio', ['  C', 'IRI', 'IQI'], {'C': T('forge:ingots/copper'), 'I': T('forge:ingots/iron'),
+                                                     'R': T('forge:dusts/redstone'), 'Q': T('forge:gems/quartz')},
+       result(m('field_radio')))
+
+SURVIVOR_LOG = [lt_item('minecraft:written_book', 1, nbt=WL.log_nbt(_i)) for _i in range(len(WL.LOGS))]
+_FOOD = [lt_item('minecraft:bread', 3, (2, 5)), lt_item('minecraft:cooked_beef', 2, (1, 4)), lt_item('minecraft:apple', 2, (2, 5)),
+         lt_item('minecraft:baked_potato', 2, (2, 5)), lt_item('minecraft:golden_apple', 1)]
+_SCRAP = [lt_item('minecraft:iron_nugget', 4, (4, 14)), lt_item(m('armour_plate'), 1), lt_item(m('scrap_barrel'), 1),
+          lt_item(m('recoil_spring'), 2, (1, 3)), lt_item('minecraft:string', 2, (2, 6)), lt_item('minecraft:leather', 1, (1, 3))]
+LOOT_TABLES['gameplay/supply_drop'] = OrderedDict([('type', 'minecraft:chest'), ('pools', [
+    lt_pool((2, 3), [lt_ammo('9mm', 3, (24, 48)), lt_ammo('556x45', 3, (20, 40)), lt_ammo('762x39', 2, (20, 40)),
+                     lt_ammo('12g', 2, (12, 24)), lt_ammo('45acp', 2, (16, 32))]),
+    lt_pool((2, 3), _FOOD + [lt_item(m('frag_grenade'), 2, (1, 3)), lt_item(m('smoke_grenade'), 1, (1, 2))]),
+    lt_pool((1, 2), parts('standard', 3) + parts('military', 1) + [lt_item(m('gun_steel_ingot'), 2, (2, 6))]),
+    lt_pool(1, [lt_bp(TIER_GUNS['standard'], 3), lt_bp(TIER_GUNS['military'], 1), lt_empty(3)]),
+    lt_pool(1, [lt_item(m('landmine'), 2, (2, 4)), lt_item(m('barbed_wire'), 2, (6, 12)), lt_item(m('sandbags'), 2, (8, 16)),
+                lt_item(m('field_radio'), 1), lt_empty(3)]),
+    lt_pool(1, [lt_item(CASH_BUNDLE, 3, (1, 4)), lt_empty(2)])])])
+LOOT_TABLES['gameplay/crash_cargo'] = OrderedDict([('type', 'minecraft:chest'), ('pools', [
+    lt_pool((1, 2), [lt_bp(TIER_GUNS['military'], 4), lt_bp(ARMS_GUNS['military'] + ARMS_GUNS['standard'], 2),
+                     lt_bp(TIER_GUNS['elite'], 1)]),
+    lt_pool((2, 4), parts('military', 3) + [lt_item(m('optic_lens'), 2, (1, 3)), lt_item(m('polymer_sheet'), 2, (2, 6)),
+                                            lt_item(m('fire_control_computer'), 1)]),
+    lt_pool((1, 2), [lt_item(m(f'tactical_{p_}'), 1) for p_ in ('helmet', 'vest', 'leggings', 'boots')] + [lt_empty(2)]),
+    lt_pool(1, [lt_item(m('intel_dossier'), 2), lt_item(m('claymore'), 2, (1, 3)), lt_item(m('spotlight'), 1), lt_empty(2)]),
+    lt_pool((2, 3), [lt_ammo('556x45', 3, (30, 60)), lt_ammo('308', 2, (12, 30)), lt_item(m('frag_grenade'), 2, (2, 4))]),
+    lt_pool(1, [lt_item(CASH_BUNDLE, 3, (2, 6)), lt_item(CASH_BRICK, 1)])])])
+LOOT_TABLES['gameplay/convoy_cargo'] = OrderedDict([('type', 'minecraft:chest'), ('pools', [
+    lt_pool((1, 2), [lt_bp(TIER_GUNS['military'], 3), lt_bp(TIER_GUNS['elite'], 2), lt_bp(ARMS_GUNS['military'] + ARMS_GUNS['elite'], 2)]),
+    lt_pool((3, 5), [lt_ammo('556x45', 3, (40, 64)), lt_ammo('762x39', 3, (40, 64)), lt_ammo('308', 2, (20, 40)),
+                     lt_item(m('hmg_belt'), 2, (2, 4)), lt_item(m('autocannon_rounds'), 1, (2, 4)), lt_item(m('fuel_canister'), 2, (1, 3))]),
+    lt_pool((1, 3), parts('military', 2) + parts('elite', 1) + [lt_item(m('diesel_engine'), 1), lt_item(m('armour_plate'), 2, (2, 4))]),
+    lt_pool(1, [lt_item(CASH_BRICK, 2, (1, 2)), lt_item(CASH_BUNDLE, 3, (4, 8))])])])
+LOOT_TABLES['gameplay/zombie_nest'] = OrderedDict([('type', 'minecraft:gift'), ('pools', [
+    lt_pool(1, [lt_bp(TIER_GUNS['military'], 2), lt_bp(ELEM_GUNS['soul'] + ELEM_GUNS['storm'], 1), lt_item(m('legendary_core'), 1),
+                lt_item(m('intel_dossier'), 2)]),
+    lt_pool((1, 2), [lt_item(CASH_BUNDLE, 3, (2, 5)), lt_item('minecraft:experience_bottle', 2, (3, 8)),
+                     lt_item('minecraft:sculk_catalyst', 1)])])])
+_WRECK_EXTRA = {
+    'technical': [lt_item(m('offroad_wheel'), 2), lt_item(m('hmg_belt'), 2), lt_item(m('heavy_mg'), 1), lt_ammo('762x39', 2, (12, 30))],
+    'utility_truck': [lt_item(m('offroad_wheel'), 2), lt_item(m('fuel_canister'), 2, (1, 2)), lt_item('minecraft:chest', 1),
+                      lt_ammo('556x45', 2, (12, 30))],
+    'apc': [lt_item(m('autocannon_rounds'), 2, (1, 3)), lt_item(m('autocannon'), 1), lt_item(m('armour_plate'), 3, (1, 3))],
+    'battle_tank': [lt_item(m('tank_shell'), 2, (1, 3)), lt_item(m('track_assembly'), 1), lt_item(m('fire_control_computer'), 1),
+                    lt_item(m('armour_plate'), 3, (2, 4))],
+    'evac_helicopter': [lt_item(m('optic_lens'), 2, (1, 2)), lt_item(m('fire_control_computer'), 1), lt_item(m('intel_dossier'), 2),
+                        lt_ammo('556x45', 2, (20, 40))],
+}
+for _wv, _extra in _WRECK_EXTRA.items():
+    LOOT_TABLES[f'gameplay/wreck/{_wv}'] = OrderedDict([('type', 'minecraft:gift'), ('pools', [
+        lt_pool((2, 3), _SCRAP), lt_pool((1, 2), _extra), lt_pool(1, [lt_item(m('diesel_engine'), 1), lt_item(m('fuel_canister'), 2),
+                                                                      lt_empty(4)]),
+        lt_pool(1, SURVIVOR_LOG[:1] + [lt_empty(12)])])])
+    LOOT_TABLES[f'gameplay/wreck/{_wv}']['pools'][-1]['entries'] = [lt_item('minecraft:written_book', 1, nbt=WL.log_nbt(_k))
+                                                                     for _k in (2, 4, 6)] + [lt_empty(24)]
+# the apocalypse structures (tools/structures.py)
+loot('ruins',
+     lt_pool((2, 4), _FOOD + _SCRAP + [lt_item('minecraft:torch', 2, (3, 8)), lt_item('minecraft:paper', 2, (2, 6))]),
+     lt_pool((1, 2), [lt_ammo('9mm', 3, (8, 24)), lt_ammo('12g', 2, (4, 12)), lt_item(m('frag_grenade'), 1)]),
+     lt_pool(1, parts('scrap', 2) + [lt_bp(TIER_GUNS['scrap'], 2), lt_empty(4)]),
+     lt_pool(1, SURVIVOR_LOG + [lt_empty(10)]),
+     lt_pool(1, [lt_item(CASH_BUNDLE, 2), lt_empty(3)]))
+loot('gas_station',
+     lt_pool((2, 4), _FOOD + [lt_item(m('fuel_canister'), 4, (1, 3)), lt_item('minecraft:coal', 2, (2, 8)),
+                              lt_item('minecraft:lava_bucket', 1)]),
+     lt_pool((1, 2), [lt_ammo('9mm', 3, (12, 30)), lt_ammo('45acp', 2, (12, 24))] + parts('scrap', 1) + parts('standard', 1)),
+     lt_pool(1, [SURVIVOR_LOG[0], SURVIVOR_LOG[6], lt_empty(4)]),
+     lt_pool(1, [lt_item(CASH_BUNDLE, 3, (1, 3)), lt_empty(1)]))
+loot('roadblock',
+     lt_pool((2, 3), [lt_ammo('556x45', 3, (20, 40)), lt_ammo('762x39', 2, (20, 40)), lt_item(m('frag_grenade'), 2, (1, 3)),
+                      lt_item(m('smoke_grenade'), 1, (1, 2))]),
+     lt_pool((1, 3), [lt_item(m('sandbags'), 3, (4, 12)), lt_item(m('barbed_wire'), 3, (4, 10)), lt_item(m('landmine'), 2, (1, 3)),
+                      lt_item(m('claymore'), 1, (1, 2))]),
+     lt_pool(1, parts('standard', 2) + parts('military', 1) + [lt_bp(TIER_GUNS['standard'], 2), lt_bp(TIER_GUNS['military'], 1)]),
+     lt_pool((0, 1), [lt_item(m(f'tactical_{p_}'), 1) for p_ in ('helmet', 'vest', 'leggings', 'boots')] + [lt_empty(3)]),
+     lt_pool(1, [SURVIVOR_LOG[2], SURVIVOR_LOG[3], SURVIVOR_LOG[9], lt_empty(5)]))
+loot('quarantine_camp',
+     lt_pool((2, 4), _FOOD + [lt_item('minecraft:golden_apple', 2), lt_item('minecraft:honey_bottle', 2, (1, 3)),
+                              lt_item('minecraft:potion', 2, nbt='{Potion:"minecraft:healing"}'),
+                              lt_item('minecraft:potion', 1, nbt='{Potion:"minecraft:regeneration"}')]),
+     lt_pool((1, 2), [lt_ammo('9mm', 2, (12, 30)), lt_ammo('556x45', 2, (12, 30)), lt_item(m('intel_dossier'), 1)]),
+     lt_pool(1, [lt_bp(TIER_GUNS['standard'], 2), lt_bp(TIER_GUNS['military'], 1), lt_empty(2)]),
+     lt_pool(1, [SURVIVOR_LOG[1], SURVIVOR_LOG[5], SURVIVOR_LOG[7], SURVIVOR_LOG[8], lt_empty(3)]),
+     lt_pool(1, [lt_item(CASH_BUNDLE, 3, (2, 4)), lt_empty(1)]))
+loot('crash_site',
+     lt_pool((1, 2), [lt_bp(TIER_GUNS['military'], 3), lt_bp(ARMS_GUNS['military'], 1)]),
+     lt_pool((2, 3), parts('military', 2) + [lt_item(m('optic_lens'), 2, (1, 2)), lt_item(m('fire_control_computer'), 1),
+                                            lt_item(m('frag_grenade'), 2, (1, 3))]),
+     lt_pool(1, [lt_item(m('intel_dossier'), 2), SURVIVOR_LOG[3], lt_empty(2)]),
+     lt_pool(1, [lt_item(CASH_BUNDLE, 3, (2, 5)), lt_item(CASH_BRICK, 1)]))
 
 def write_manual():
     """The in-game Tycoon Field Manual (assets/tacztycoon/manual/en_us.json), read by client/screen/ManualScreen."""
@@ -3447,6 +3579,45 @@ def write_manual():
                  'Redstone can switch it on or off, and a comparator reads its ammo.'),
             text('Turret kills of armed undead pay the owner half the bounty (all of it with a Defence License).'),
             recipe(m('sentry_turret')))
+    chapter('fortify', 'Fortify the Base', m('reinforced_concrete'),
+            text('From the **second horde night**, armed undead that cannot reach you walk up to your walls and break through '
+                 'them: you see the cracks spread and hear them hammering. They only break weak blocks (hardness up to 3: wood, '
+                 'stone, cobblestone, bricks, glass, dirt), never blocks with something inside (chests, machines). Juggernauts, '
+                 'demolishers and bosses break through twice as fast.'),
+            items(m('reinforced_concrete'), m('steel_gate'), m('sandbags'), m('wooden_barricade')),
+            text('**Reinforced Concrete** and the **Steel Gate** (a door you open by hand) hold: the horde cannot break them, and '
+                 'neither can explosions. Iron blocks and obsidian hold too. **Sandbags** and **Wooden Barricades** are cheap and '
+                 'take four times as long to dig through; sandbags shrug off grenades.'),
+            recipe(m('reinforced_concrete')), recipe(m('steel_gate')), recipe(m('sandbags')), recipe(m('wooden_barricade')),
+            head('Wire and mines'),
+            items(m('barbed_wire'), m('landmine'), m('claymore')),
+            text('**Barbed Wire** slows everything that walks into it and cuts hostile mobs every second. Mobs walk round it while '
+                 'they can, so it funnels a horde into a kill zone. Vehicles crush it.'),
+            text('A **Landmine** goes off when a hostile mob or a zombie vehicle steps on it; players walk over it safely. A '
+                 '**Claymore** faces the way you look when you place it and fires a cone of fragments 9 blocks out when a hostile mob '
+                 'walks in front of it. Neither damages your blocks.'),
+            recipe(m('barbed_wire')), recipe(m('landmine')), recipe(m('claymore')),
+            head('Spotlights'),
+            items(m('spotlight')),
+            text('A **Spotlight** on FE sweeps the dark at night and during waves, locks onto the nearest hostile mob it can see '
+                 '(40 blocks), follows it and gives it a glowing outline every player can see, through walls. Redstone turns it off.'),
+            recipe(m('spotlight')))
+    chapter('events', 'World Events', m('field_radio'),
+            text('Between horde nights the radio is busy. Every 8 to 16 minutes something happens 60 to 130 blocks from a player:'),
+            text('**Supply Drop**: a crate on a parachute with red smoke. **Crash Site**: a burning helicopter and its cargo. '
+                 '**Outbreak** (day 5+): a **Zombie Nest** that keeps sending armed undead until destroyed. **Zombie Convoy** '
+                 '(day 10+): zombie-crewed vehicles guarding a cargo crate.'),
+            text('Each is announced in chat with its distance and direction, and a compass at the top of the screen points to it. '
+                 'Armed undead turn up when you get close. The first player to open the **Supply Crate** (or destroy the nest) '
+                 'secures the event and its cash reward. Events last 20 minutes and never happen on horde nights.'),
+            items(m('field_radio'), m('supply_crate'), m('zombie_nest')),
+            text('The **Field Radio** lists every event around you on a radar, with its distance, time left and reward. Click one '
+                 'and the compass points to it.'),
+            recipe(m('field_radio')),
+            head('The wasteland'),
+            text('Ruined houses, gas stations, military roadblocks, quarantine camps and old crash sites dot the world. Their '
+                 'chests hold supplies, and the burnt-out **wrecks** beside them can be stripped once for parts, fuel and ammo '
+                 '(use them). Survivors left journals in them: read them for what happened here.'))
     chapter('finale', 'Operation Last Stand', m('evac_beacon'),
             items(m('intel_dossier'), m('evac_codes'), m('evac_beacon'), m('last_stand_medal')),
             text('The way out. Warlords, Overlords, some demolishers and juggernauts, and the chests of bunkers, armouries and '
@@ -3585,6 +3756,122 @@ def write_finale(write_3d, item_model, tex_dir):
         img.save(os.path.join(tex_dir, f'{iid}.png'))
         item_model(iid)
     write_3d('evac_beacon', M3.EVAC_BEACON, False)
+
+
+def write_wasteland(write_3d, item_model, tex_dir, bdir, mdir, self_drop):
+    """Base defence and world events: block textures and models, block drops, the parachute, the radio, damage types and tags."""
+    def cube(bid, img):
+        img.save(os.path.join(bdir, f'{bid}.png'))
+        write_json(os.path.join(ASSETS, f'blockstates/{bid}.json'), {'variants': {'': {'model': f'{MODID}:block/{bid}'}}})
+        write_json(os.path.join(ASSETS, f'models/block/{bid}.json'), {'parent': 'minecraft:block/cube_all',
+                                                                     'textures': {'all': f'{MODID}:block/{bid}'}})
+        write_json(os.path.join(ASSETS, f'models/item/{bid}.json'), {'parent': f'{MODID}:block/{bid}'})
+        self_drop(bid)
+
+    cube('sandbags', WL.sandbags())
+    cube('wooden_barricade', WL.wooden_barricade())
+    cube('reinforced_concrete', WL.reinforced_concrete())
+    # barbed wire: two crossed planes, cut out
+    WL.barbed_wire().save(os.path.join(bdir, 'barbed_wire.png'))
+    write_json(os.path.join(ASSETS, 'blockstates/barbed_wire.json'), {'variants': {'': [{'model': f'{MODID}:block/barbed_wire'},
+                                                                                         {'model': f'{MODID}:block/barbed_wire', 'y': 90}]}})
+    write_json(os.path.join(ASSETS, 'models/block/barbed_wire.json'), {'parent': 'minecraft:block/cross', 'render_type': 'minecraft:cutout',
+                                                                        'textures': {'cross': f'{MODID}:block/barbed_wire'}})
+    write_json(os.path.join(ASSETS, 'models/item/barbed_wire.json'), {'parent': 'minecraft:item/generated',
+                                                                       'textures': {'layer0': f'{MODID}:block/barbed_wire'}})
+    self_drop('barbed_wire')
+    # the steel gate: a door
+    WL.steel_gate(False).save(os.path.join(bdir, 'steel_gate_bottom.png'))
+    WL.steel_gate(True).save(os.path.join(bdir, 'steel_gate_top.png'))
+    WL.steel_gate_item().save(os.path.join(tex_dir, 'steel_gate.png'))
+    item_model('steel_gate')
+    for half in ('bottom', 'top'):
+        for hinge in ('left', 'right'):
+            for opn in ('', '_open'):
+                name = f'steel_gate_{half}_{hinge}{opn}'
+                write_json(os.path.join(ASSETS, f'models/block/{name}.json'), {
+                    'parent': f'minecraft:block/door_{half}_{hinge}{opn}', 'render_type': 'minecraft:cutout',
+                    'textures': {'bottom': f'{MODID}:block/steel_gate_bottom', 'top': f'{MODID}:block/steel_gate_top'}})
+    variants = OrderedDict()
+    rot = {'east': 0, 'south': 90, 'west': 180, 'north': 270}
+    for facing in ('east', 'north', 'south', 'west'):
+        for half, hh in (('lower', 'bottom'), ('upper', 'top')):
+            for hinge in ('left', 'right'):
+                for opn in ('false', 'true'):
+                    if opn == 'false':
+                        model, y = f'steel_gate_{hh}_{hinge}', rot[facing]
+                    else:
+                        model = f'steel_gate_{hh}_{"right" if hinge == "left" else "left"}_open'
+                        y = (rot[facing] + (90 if hinge == 'left' else 270)) % 360
+                    v = OrderedDict([('model', f'{MODID}:block/{model}')])
+                    if y:
+                        v['y'] = y
+                    variants[f'facing={facing},half={half},hinge={hinge},open={opn}'] = v
+    write_json(os.path.join(ASSETS, 'blockstates/steel_gate.json'), {'variants': variants})
+    write_json(os.path.join(DATA, 'loot_tables/blocks/steel_gate.json'), {
+        'type': 'minecraft:block',
+        'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': m('steel_gate'), 'conditions': [
+            {'condition': 'minecraft:block_state_property', 'block': m('steel_gate'), 'properties': {'half': 'lower'}}]}],
+                   'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+    # 3D: landmine, claymore (faces), spotlight (base + turning yoke + tilting lamp), supply crate, zombie nest
+    def simple_3d(mid, boxes, variants_):
+        M3.validate(boxes)
+        res = M3.build(mid, boxes)
+        res['off'].save(os.path.join(mdir, f'{mid}.png'))
+        tex = f'{MODID}:block/machines/{mid}'
+        tex_on = tex
+        if res['on'] is not None:
+            res['on'].save(os.path.join(mdir, f'{mid}_on.png'))
+            write_json(os.path.join(mdir, f'{mid}_on.png.mcmeta'), {'animation': {'frametime': 3}})
+            tex_on = f'{MODID}:block/machines/{mid}_on'
+        return res, tex, tex_on
+
+    write_3d('claymore', M3.CLAYMORE, False)
+    res, tex, tex_on = simple_3d('landmine', M3.LANDMINE, None)
+    write_json(os.path.join(ASSETS, 'models/block/landmine.json'), res['model'](lambda b: True, tex))
+    write_json(os.path.join(ASSETS, 'models/item/landmine.json'), res['model'](lambda b: True, tex, parent='minecraft:block/block'))
+    write_json(os.path.join(ASSETS, 'blockstates/landmine.json'), {'variants': {'': {'model': f'{MODID}:block/landmine'}}})
+    self_drop('landmine')
+    res, tex, tex_on = simple_3d('spotlight', M3.SPOTLIGHT, None)
+    write_json(os.path.join(ASSETS, 'models/block/spotlight.json'), res['model'](lambda b: not b.part, tex))
+    write_json(os.path.join(ASSETS, 'models/block/spotlight_head.json'), res['model'](lambda b: b.part == 'head', tex))
+    write_json(os.path.join(ASSETS, 'models/block/spotlight_lamp.json'), res['model'](lambda b: b.part == 'lamp', tex))
+    write_json(os.path.join(ASSETS, 'models/block/spotlight_lamp_on.json'), res['model'](lambda b: b.part == 'lamp', tex_on, glow=True))
+    write_json(os.path.join(ASSETS, 'models/item/spotlight.json'), res['model'](lambda b: True, tex, parent='minecraft:block/block'))
+    write_json(os.path.join(ASSETS, 'blockstates/spotlight.json'), {'variants': {'lit=false': {'model': f'{MODID}:block/spotlight'},
+                                                                                  'lit=true': {'model': f'{MODID}:block/spotlight'}}})
+    self_drop('spotlight')
+    res, tex, tex_on = simple_3d('supply_crate', M3.SUPPLY_CRATE, None)
+    write_json(os.path.join(ASSETS, 'models/block/supply_crate.json'), res['model'](lambda b: not b.part, tex))
+    signal = res['model'](lambda b: True, tex_on, glow=True)
+    write_json(os.path.join(ASSETS, 'models/block/supply_crate_signal.json'), signal)
+    write_json(os.path.join(ASSETS, 'models/item/supply_crate.json'), res['model'](lambda b: not b.part, tex, parent='minecraft:block/block'))
+    write_json(os.path.join(ASSETS, 'blockstates/supply_crate.json'), {'variants': {
+        'signal=false': {'model': f'{MODID}:block/supply_crate'}, 'signal=true': {'model': f'{MODID}:block/supply_crate_signal'}}})
+    res, tex, tex_on = simple_3d('zombie_nest', M3.ZOMBIE_NEST, None)
+    write_json(os.path.join(ASSETS, 'models/block/zombie_nest.json'), res['model'](lambda b: True, tex_on, glow=True))
+    write_json(os.path.join(ASSETS, 'models/item/zombie_nest.json'), res['model'](lambda b: True, tex, parent='minecraft:block/block'))
+    write_json(os.path.join(ASSETS, 'blockstates/zombie_nest.json'), {'variants': {'': {'model': f'{MODID}:block/zombie_nest'}}})
+    # the radio and the parachute
+    WL.field_radio().save(os.path.join(tex_dir, 'field_radio.png'))
+    item_model('field_radio')
+    edir = os.path.join(ASSETS, 'textures/entity')
+    os.makedirs(edir, exist_ok=True)
+    WL.parachute().save(os.path.join(edir, 'parachute.png'))
+    # damage types, tags
+    for dt, scale in (('barbed_wire', 'when_caused_by_living_non_player'), ('claymore', 'when_caused_by_living_non_player')):
+        write_json(os.path.join(DATA, f'damage_type/{dt}.json'), {'message_id': f'{MODID}.{dt}', 'scaling': scale, 'exhaustion': 0.1})
+    write_json(os.path.join(RES, 'data/minecraft/tags/damage_type/is_explosion.json'), {'replace': False, 'values': [m('claymore')]})
+    write_json(os.path.join(RES, 'data/minecraft/tags/damage_type/no_knockback.json'), {'replace': False, 'values': [m('barbed_wire')]})
+    write_json(os.path.join(DATA, 'tags/blocks/horde_proof.json'), {'replace': False, 'values': [
+        m('reinforced_concrete'), m('steel_gate'), m('evac_beacon'), 'minecraft:iron_door', 'minecraft:iron_trapdoor', 'minecraft:iron_bars',
+        'minecraft:obsidian', 'minecraft:crying_obsidian', 'minecraft:reinforced_deepslate', 'minecraft:bedrock']})
+    write_json(os.path.join(DATA, 'tags/blocks/horde_tough.json'), {'replace': False, 'values': [m('sandbags'), m('wooden_barricade')]})
+    write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/shovel.json'), {'replace': False, 'values': [m('sandbags')]})
+    write_json(os.path.join(RES, 'data/minecraft/tags/blocks/needs_iron_tool.json'), {'replace': False, 'values': [m('reinforced_concrete'),
+                                                                                                                 m('steel_gate')]})
+    write_json(os.path.join(RES, 'data/minecraft/tags/blocks/doors.json'), {'replace': False, 'values': [m('steel_gate')]})
+    write_json(os.path.join(RES, 'data/minecraft/tags/items/doors.json'), {'replace': False, 'values': [m('steel_gate')]})
 
 
 def write_v7(write_3d, item_model, tex_dir):
@@ -3764,6 +4051,7 @@ def main():
     write_manual()
     write_v7(write_3d, item_model, tex_dir)
     write_finale(write_3d, item_model, tex_dir)
+    write_wasteland(write_3d, item_model, tex_dir, bdir, mdir, self_drop)
     # the quest book: its item and the mod's own chapter
     TX.quest_log().render(TX.pal('#06100a', '#14241b', '#22382b', '#3a5a45', '#5cff8a', a='#1f4d2f', A='#3fae62', B='#8dffb0',
                                  extra={'g': '#2e7a46', 'G': '#5cff8a', 'r': '#ff5050'})).save(os.path.join(tex_dir, 'quest_log.png'))
@@ -3771,11 +4059,14 @@ def main():
     write_json(os.path.join(DATA, 'tycoon_quests/tycoon.json'), tycoon_quest_chapter())
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/axe.json'),
                {'replace': False, 'values': [f'{MODID}:shipping_crate', f'{MODID}:gunsmith_bench', f'{MODID}:drafting_table',
-                                             f'{MODID}:order_board', f'{MODID}:trading_post']})
+                                             f'{MODID}:order_board', f'{MODID}:trading_post', f'{MODID}:wooden_barricade',
+                                             f'{MODID}:supply_crate']})
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/pickaxe.json'),
                {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES] + [f'{MODID}:sentry_turret', f'{MODID}:evac_beacon']
                 + [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore', f'{MODID}:chlorophyte_block']
-                + [f'{MODID}:{b}' for b in ['gunmetal_casing', 'arms_machinery', 'power_coil', 'multiblock_part'] + list(MULTIBLOCK_INFO)]})
+                + [f'{MODID}:{b}' for b in ['gunmetal_casing', 'arms_machinery', 'power_coil', 'multiblock_part'] + list(MULTIBLOCK_INFO)]
+                + [f'{MODID}:{b}' for b in ['reinforced_concrete', 'steel_gate', 'landmine', 'claymore', 'spotlight', 'barbed_wire',
+                                            'zombie_nest']]})
 
     # chlorophyte blocks, fluid, worldgen and tags
     TX.chlorophyte_ore().save(os.path.join(bdir, 'chlorophyte_ore.png'))

@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/world_event",
+  "display": {
+    "icon": {
+      "item": "minecraft:campfire"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.crash_site.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.crash_site.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "crash_site"
+      }
+    }
+  }
+}

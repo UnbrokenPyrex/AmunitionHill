@@ -1,0 +1,32 @@
+{
+  "parent": "tacztycoon:main/turret",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:reinforced_concrete"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.fortified.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.fortified.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacztycoon:reinforced_concrete"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

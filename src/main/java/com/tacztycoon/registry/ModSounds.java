@@ -34,6 +34,7 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> ENGINE_DIESEL = reg("engine_diesel");
     public static final RegistryObject<SoundEvent> ENGINE_TANK = reg("engine_tank");
     public static final RegistryObject<SoundEvent> HELI_ROTOR = reg("heli_rotor");
+    public static final RegistryObject<SoundEvent> RADIO = reg("radio");
     /** Streamed; made by tools/music.py. */
     public static final RegistryObject<SoundEvent> HORDE_MUSIC = reg("music.horde_night");
 

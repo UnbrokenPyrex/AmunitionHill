@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "tacztycoon:gas_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 87120362,
+    "spacing": 30,
+    "separation": 10
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/world_event",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:apc_kit"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.convoy.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.convoy.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "convoy"
+      }
+    }
+  }
+}

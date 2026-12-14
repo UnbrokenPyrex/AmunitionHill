@@ -1,0 +1,122 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacz:vector45",
+                "tacz:p90",
+                "tacz:deagle_golden",
+                "tacz:m4a1",
+                "tacz:hk416d",
+                "tacz:m16a4",
+                "tacz:scar_l",
+                "tacz:aug",
+                "tacz:qbz_95",
+                "tacz:rpk",
+                "tacz:mk14",
+                "tacz:hk_g3",
+                "tacz:m700",
+                "tacz:taurus500",
+                "tacz:timeless50",
+                "tacz:hk_mp7a1",
+                "tacz:ak12",
+                "tacz:mk18",
+                "tacz:urgi",
+                "tacz:qr_24",
+                "tacz:qbz_191",
+                "tacz:spr15hb",
+                "tacz:fn_fal",
+                "tacz:scar_mk20",
+                "tacz:lonetrail",
+                "tacz:pkm",
+                "tacz:rpg7",
+                "tacz:m320"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacztycoon:soulreaver",
+                "tacztycoon:stormcaller"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:legendary_core",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:intel_dossier",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:cash_bundle",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sculk_catalyst",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

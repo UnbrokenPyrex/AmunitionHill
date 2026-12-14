@@ -67,6 +67,16 @@ public final class WaveManager {
     }
 
     @Nullable
+    @Nullable
+    public static Wave byId(@Nullable UUID id) {
+        return id == null ? null : WAVES.get(id);
+    }
+
+    /** Any wave or horde in progress (world events wait for it to end). */
+    public static boolean anyActive() {
+        return !WAVES.isEmpty();
+    }
+
     public static Wave waveOf(ServerPlayer player) {
         for (Wave w : WAVES.values()) {
             if (w.players.contains(player.getUUID())) {
@@ -161,6 +171,23 @@ public final class WaveManager {
             w.end(false, Component.translatable("message.tacztycoon.wave_stopped"));
         }
         return n;
+    }
+
+    /**
+     * Breach test: a juggernaut in a late-horde wave (no players needed) near a spot. It goes for whatever it can target
+     * there and breaks through weak blocks in its way. The test wave ends by itself after 30 seconds.
+     */
+    @Nullable
+    public static TycoonEnemy breachTest(ServerLevel level, BlockPos pos) {
+        Wave w = new Wave(UUID.randomUUID(), level, pos, 1, true);
+        w.tier = 99;
+        w.wave = 1;
+        WAVES.put(w.id, w);
+        BlockPos spot = findSpot(level, pos, level.getRandom(), 4, 7);
+        TycoonEnemy mob = w.spawnOne(EnemyKind.JUGGERNAUT, spot != null ? spot : pos);
+        TaczTycoon.LOGGER.info("TaCZ Tycoon breach test at {}: {}", pos.toShortString(), mob != null ? "juggernaut at "
+                + mob.blockPosition().toShortString() : "no juggernaut");
+        return mob;
     }
 
     /** A zombie vehicle of a wave was wrecked. */
@@ -423,6 +450,14 @@ public final class WaveManager {
 
         public int wave() {
             return wave;
+        }
+
+        public int tier() {
+            return tier;
+        }
+
+        public boolean isFinale() {
+            return finale;
         }
 
         public int maxWaves() {
@@ -859,7 +894,7 @@ public final class WaveManager {
 
     /** Somewhere to stand 16-30 blocks away: on the surface if the player is up there, else in the same cave layer. */
     @Nullable
-    static BlockPos findSpot(ServerLevel level, BlockPos around, RandomSource random, int rMin, int rMax) {
+    public static BlockPos findSpot(ServerLevel level, BlockPos around, RandomSource random, int rMin, int rMax) {
         for (int attempt = 0; attempt < 24; attempt++) {
             double a = random.nextDouble() * Math.PI * 2;
             double r = rMin + random.nextDouble() * (rMax - rMin);

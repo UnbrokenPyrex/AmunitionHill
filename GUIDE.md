@@ -351,6 +351,11 @@ Abandoned arms-trade sites generate in new chunks. Their chests hold blueprints 
 | **Blaze Forge** (`tacztycoon:nether_forge`) | The Nether | Elemental Arms blueprints, Blaze parts, incendiary grenades, an Arms Foundry |
 | **Frozen Outpost** (`tacztycoon:frozen_outpost`) | Snowy plains, snowy taiga, ice spikes, groves, snowy slopes | Cryo parts, Glacier and Avalanche blueprints, cryo grenades |
 | **Lost Arms Vault** (`tacztycoon:arms_vault`) | Underground, anywhere in the Overworld (follow a Vault Map from a bunker) | Elite and Legendary blueprints, Legendary Cores, elite parts, heavy tactical armour, bricks of cash |
+| **Ruined House** (`tacztycoon:ruined_house`) | Plains, forests, taiga, savanna, meadows | Food, scrap, a little ammo, survivor journals; a wreck to strip |
+| **Gas Station** (`tacztycoon:gas_station`) | Plains, deserts, savanna, badlands, snowy plains | Fuel canisters, food, ammo, scrap parts; a truck wreck |
+| **Military Roadblock** (`tacztycoon:roadblock`) | Plains, deserts, savanna, taiga, forests, snowy plains | Ammo, grenades, sandbags, wire, mines, military parts; two wrecks |
+| **Quarantine Camp** (`tacztycoon:quarantine_camp`) | Plains, forests, taiga, meadows | Medicine, food, ammo, intel, survivor journals; a spotlight on the watchtower |
+| **Old Crash Site** (`tacztycoon:crash_site`) | Most land biomes | Military blueprints and parts, intel; the helicopter wreck to strip |
 
 ## Armed undead and horde nights
 

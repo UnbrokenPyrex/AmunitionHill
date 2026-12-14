@@ -56,6 +56,9 @@ public final class ClientModEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.GENERATOR.get(), MachineAnimRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GUNSMITH_BENCH.get(), GunsmithBenchRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SENTRY_TURRET.get(), com.tacztycoon.client.render.SentryTurretRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SPOTLIGHT.get(), com.tacztycoon.client.render.SpotlightRenderer::new);
+        event.registerEntityRenderer(ModEntities.PARACHUTE_CRATE.get(), com.tacztycoon.client.worldevent.ParachuteCrateRenderer::new);
+        event.registerEntityRenderer(ModEntities.WRECK.get(), com.tacztycoon.client.vehicle.WreckRenderer::new);
         event.registerEntityRenderer(ModEntities.SENTRY_GUNNER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.ARMS_DEALER.get(),
                 ctx -> new TycoonNpcRenderer<ArmsDealerEntity>(ctx, TaczTycoon.id("textures/entity/arms_dealer.png")));
@@ -77,6 +80,9 @@ public final class ClientModEvents {
         MachineAnimRenderer.models().forEach(event::register);
         event.register(com.tacztycoon.client.render.SentryTurretRenderer.HEAD);
         event.register(com.tacztycoon.client.render.SentryTurretRenderer.CRADLE);
+        event.register(com.tacztycoon.client.render.SpotlightRenderer.HEAD);
+        event.register(com.tacztycoon.client.render.SpotlightRenderer.LAMP);
+        event.register(com.tacztycoon.client.render.SpotlightRenderer.LAMP_ON);
     }
 
     @SubscribeEvent
@@ -93,6 +99,7 @@ public final class ClientModEvents {
         event.registerAboveAll("vehicle", new com.tacztycoon.client.vehicle.VehicleHud());
         event.registerAboveAll("horde", new HordeHud());
         event.registerAboveAll("quest_tracker", new com.tacztycoon.client.quest.QuestTrackerHud());
+        event.registerAboveAll("event_marker", new com.tacztycoon.client.worldevent.EventMarkerHud());
     }
 
     @SubscribeEvent

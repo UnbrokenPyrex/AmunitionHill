@@ -1,0 +1,193 @@
+package com.tacztycoon.entity.enemy;
+
+import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.config.TycoonConfig;
+import com.tacztycoon.defence.DefenceTags;
+import com.tacztycoon.wave.WaveManager;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.event.ForgeEventFactory;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.EnumSet;
+import java.util.List;
+
+/**
+ * Horde nights: an armed undead that cannot reach its target walks to the closest spot it can get to and hits the block in
+ * its way until it breaks (cracks show as it goes). Only weak blocks (config breachMaxHardness), never horde_proof blocks or
+ * blocks with contents; horde_tough blocks take four times as long and the heavy kinds work twice as fast.
+ */
+public class BreachGoal extends Goal {
+    private static int logged;
+    private final TycoonEnemy mob;
+    private BlockPos block;
+    private BlockPos stand;
+    private int progress;
+    private int needed;
+    private int stage = -1;
+    private int approach;
+    private int ticks;
+
+    public BreachGoal(TycoonEnemy mob) {
+        this.mob = mob;
+        setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+    }
+
+    @Override
+    public boolean canUse() {
+        if (mob.wave() == null || (mob.tickCount + mob.getId()) % 20 != 0 || !TycoonConfig.COMMON.hordeBreaching.get()) {
+            return false;
+        }
+        LivingEntity t = mob.getTarget();
+        if (t == null || !t.isAlive() || mob.distanceToSqr(t) > 56 * 56) {
+            return false;
+        }
+        WaveManager.Wave w = WaveManager.byId(mob.wave());
+        if (w == null || (!w.isFinale() && w.tier() < TycoonConfig.COMMON.breachFromHorde.get())) {
+            return false;
+        }
+        if (!ForgeEventFactory.getMobGriefingEvent(mob.level(), mob)) {
+            return false;
+        }
+        Path path = mob.getNavigation().createPath(t, 1);
+        if (path != null && path.canReach()) {
+            return false;
+        }
+        BlockPos from = path != null && path.getEndNode() != null ? path.getEndNode().asBlockPos() : mob.blockPosition();
+        BlockPos hit = obstacle(from, t.blockPosition());
+        if (hit == null && !from.equals(mob.blockPosition())) {
+            hit = obstacle(mob.blockPosition(), t.blockPosition());
+            from = mob.blockPosition();
+        }
+        if (hit == null) {
+            return false;
+        }
+        block = hit;
+        stand = from;
+        progress = 0;
+        approach = 0;
+        stage = -1;
+        needed = ticksFor(mob.level().getBlockState(hit), hit);
+        return true;
+    }
+
+    /** The breakable block next to {@code from} that stands between it and the target (feet first, then head height). */
+    private BlockPos obstacle(BlockPos from, BlockPos target) {
+        List<BlockPos> around = new ArrayList<>();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx != 0 || dz != 0) {
+                    around.add(from.offset(dx, 0, dz));
+                }
+            }
+        }
+        around.sort(Comparator.comparingDouble(p -> p.distSqr(target)));
+        Level level = mob.level();
+        for (int i = 0; i < 3; i++) {
+            BlockPos side = around.get(i);
+            int up = target.getY() > from.getY() + 1 ? 1 : 0;
+            for (int dy : new int[]{up, 1 - up, 2}) {
+                BlockPos p = side.above(dy);
+                BlockState s = level.getBlockState(p);
+                if (s.getCollisionShape(level, p).isEmpty()) {
+                    continue;
+                }
+                return canBreak(level, p, s) ? p : null;
+            }
+        }
+        return null;
+    }
+
+    private boolean canBreak(Level level, BlockPos p, BlockState s) {
+        if (s.isAir() || !s.getFluidState().isEmpty() || s.hasBlockEntity() || s.is(DefenceTags.HORDE_PROOF)) {
+            return false;
+        }
+        float hard = s.getDestroySpeed(level, p);
+        return hard >= 0.0F && hard <= TycoonConfig.COMMON.breachMaxHardness.get() && ForgeHooks.canEntityDestroy(level, p, mob);
+    }
+
+    private int ticksFor(BlockState s, BlockPos p) {
+        double t = Math.max(0.2F, s.getDestroySpeed(mob.level(), p)) * TycoonConfig.COMMON.breachTicksPerHardness.get();
+        if (s.is(DefenceTags.HORDE_TOUGH)) {
+            t *= 4.0D;
+        }
+        if (mob.kind() == EnemyKind.JUGGERNAUT || mob.kind() == EnemyKind.DEMOLISHER || mob.kind().isBoss()) {
+            t *= 0.5D;
+        }
+        return Math.max(10, (int) t);
+    }
+
+    @Override
+    public boolean canContinueToUse() {
+        if (block == null || mob.getTarget() == null || !mob.getTarget().isAlive() || approach > 200) {
+            return false;
+        }
+        BlockState s = mob.level().getBlockState(block);
+        return !s.getCollisionShape(mob.level(), block).isEmpty() && canBreak(mob.level(), block, s);
+    }
+
+    @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
+    }
+
+    @Override
+    public void tick() {
+        ticks++;
+        Vec3 c = Vec3.atCenterOf(block);
+        mob.getLookControl().setLookAt(c.x, c.y, c.z);
+        if (mob.distanceToSqr(c) > 2.9D * 2.9D) {
+            approach++;
+            if (mob.getNavigation().isDone() || ticks % 20 == 0) {
+                mob.getNavigation().moveTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D, 1.0D);
+            }
+            return;
+        }
+        mob.getNavigation().stop();
+        if (ticks % 8 == 0) {
+            mob.swing(InteractionHand.MAIN_HAND);
+        }
+        Level level = mob.level();
+        if (ticks % 20 == 0) {
+            BlockState s = level.getBlockState(block);
+            level.levelEvent(s.getSoundType(level, block, mob).getStepSound() == net.minecraft.sounds.SoundEvents.METAL_STEP ? 1020 : 1019,
+                    block, 0);
+        }
+        progress++;
+        int st = Math.min(9, progress * 10 / needed);
+        if (st != stage) {
+            stage = st;
+            level.destroyBlockProgress(mob.getId(), block, st);
+        }
+        if (progress >= needed) {
+            BlockState s = level.getBlockState(block);
+            level.destroyBlockProgress(mob.getId(), block, -1);
+            level.destroyBlock(block, true, mob);
+            level.levelEvent(1021, block, 0);
+            if (logged < 5) {
+                logged++;
+                TaczTycoon.LOGGER.info("TaCZ Tycoon: a {} broke through {} at {}", mob.kind().id, BuiltInRegistries.BLOCK.getKey(s.getBlock()),
+                        block.toShortString());
+            }
+            block = null;
+        }
+    }
+
+    @Override
+    public void stop() {
+        if (block != null) {
+            mob.level().destroyBlockProgress(mob.getId(), block, -1);
+        }
+        block = null;
+        ticks = 0;
+    }
+}

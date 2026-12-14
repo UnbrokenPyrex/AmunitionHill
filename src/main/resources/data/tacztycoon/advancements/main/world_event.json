@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/first_kill",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:field_radio"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.world_event.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.world_event.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "world_event",
+        "min": 1
+      }
+    }
+  }
+}

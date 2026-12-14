@@ -50,6 +50,15 @@ public final class ModBlockEntities {
                             ModBlocks.MULTIBLOCK_PART.get()).build(null));
 
     @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<com.tacztycoon.defence.SpotlightBlockEntity>> SPOTLIGHT =
+            BLOCK_ENTITIES.register("spotlight",
+                    () -> BlockEntityType.Builder.of(com.tacztycoon.defence.SpotlightBlockEntity::new, ModBlocks.SPOTLIGHT.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.tacztycoon.worldevent.SupplyCrateBlockEntity>> SUPPLY_CRATE =
+            BLOCK_ENTITIES.register("supply_crate",
+                    () -> BlockEntityType.Builder.of(com.tacztycoon.worldevent.SupplyCrateBlockEntity::new, ModBlocks.SUPPLY_CRATE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.tacztycoon.worldevent.ZombieNestBlockEntity>> ZOMBIE_NEST =
+            BLOCK_ENTITIES.register("zombie_nest",
+                    () -> BlockEntityType.Builder.of(com.tacztycoon.worldevent.ZombieNestBlockEntity::new, ModBlocks.ZOMBIE_NEST.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.tacztycoon.turret.SentryTurretBlockEntity>> SENTRY_TURRET =
             BLOCK_ENTITIES.register("sentry_turret",
                     () -> BlockEntityType.Builder.of(com.tacztycoon.turret.SentryTurretBlockEntity::new, ModBlocks.SENTRY_TURRET.get()).build(null));

@@ -32,6 +32,10 @@ class Long(int):
     pass
 
 
+class Float(float):
+    pass
+
+
 class IntList(list):
     pass
 
@@ -43,6 +47,8 @@ def _tag_type(v):
         return 2
     if isinstance(v, Long):
         return 4
+    if isinstance(v, Float):
+        return 5
     if isinstance(v, bool):
         return 1
     if isinstance(v, int):
@@ -68,6 +74,8 @@ def _write_payload(buf, v):
         buf.write(struct.pack('>i', v))
     elif t == 4:
         buf.write(struct.pack('>q', v))
+    elif t == 5:
+        buf.write(struct.pack('>f', v))
     elif t == 6:
         buf.write(struct.pack('>d', v))
     elif t == 8:
@@ -120,7 +128,15 @@ class Tpl:
     def __init__(self, sx, sy, sz, seed):
         self.size = (sx, sy, sz)
         self.blocks = {}
+        self.entities = []
         self.rng = random.Random(seed)
+
+    def wreck(self, x, z, y, variant, yaw, roll=0.0, scavenged=False):
+        """A burnt-out vehicle (tacztycoon:wreck) standing at block (x, y, z)."""
+        self.entities.append({'pos': [x + 0.5, float(y), z + 0.5], 'blockPos': [x, y, z],
+                              'nbt': {'id': f'{MODID}:wreck', 'Variant': variant, 'Roll': Float(roll),
+                                      'Turret': Float(self.rng.uniform(-50, 50)), 'Scavenged': Byte(1 if scavenged else 0),
+                                      'Rotation': [Float(yaw), Float(0.0)], 'Motion': [0.0, 0.0, 0.0]}})
 
     def set(self, x, y, z, state, nbt=None):
         sx, sy, sz = self.size
@@ -180,7 +196,7 @@ class Tpl:
                 b['nbt'] = nbt
             blocks.append(b)
         return nbt_bytes({'DataVersion': DATA_VERSION, 'size': list(self.size), 'palette': palette, 'blocks': blocks,
-                          'entities': []})
+                          'entities': list(self.entities)})
 
 
 # ------------------------------------------------------------------------------------------------- designs
@@ -489,6 +505,204 @@ def arms_vault():
     return t
 
 
+# ------------------------------------------------------------------------------------------------- the apocalypse
+def ruined_house():
+    """A family house after the outbreak: walls half down, the roof caved in, boards over the windows, a note on the door
+    and a burnt-out technical in the yard."""
+    t = Tpl(17, 8, 13, 404)
+    wall = t.mix(('oak_planks', 6), ('stripped_oak_log[axis=y]', 1), ('spruce_planks', 2), ('air', 2))
+    t.fill(0, 0, 0, 10, 0, 10, t.mix(('cobblestone', 5), ('mossy_cobblestone', 3), ('gravel', 1)))
+    t.fill(1, 0, 1, 9, 0, 9, t.mix(('oak_planks', 6), ('spruce_planks', 2), ('coarse_dirt', 1)))
+    for y in range(1, 5):
+        keep = 1.0 if y == 1 else 0.85 if y == 2 else 0.6
+        for i in range(0, 11):
+            for (x, z) in ((i, 0), (i, 10), (0, i), (10, i)):
+                if t.rng.random() < keep:
+                    t.set(x, y, z, wall())
+    for (x, z) in ((0, 0), (10, 0), (0, 10), (10, 10)):
+        t.fill(x, 1, z, x, 4, z, 'oak_log[axis=y]')
+    t.fill(1, 1, 1, 9, 4, 9, 'air')
+    # door and boarded windows
+    t.set(5, 1, 0, 'oak_door[facing=north,half=lower,hinge=left,open=true]')
+    t.set(5, 2, 0, 'oak_door[facing=north,half=upper,hinge=left,open=true]')
+    t.sign(4, 2, 0, 'north', ['WE WENT TO', 'THE HILL', 'DONT FOLLOW', '- the Rays'], color='red')
+    for (x, z, f) in ((2, 0, 'north'), (8, 0, 'north'), (0, 4, 'west'), (10, 6, 'east')):
+        t.set(x, 2, z, f'{MODID}:wooden_barricade' if t.rng.random() < 0.5 else 'air')
+    # the roof fell in: a few rafters and a heap of stairs and slabs on the floor
+    for x in range(0, 11, 2):
+        if t.rng.random() < 0.6:
+            t.fill(x, 5, 0, x, 5, t.rng.randint(3, 10), 'stripped_oak_log[axis=z]')
+    for _ in range(14):
+        t.set(t.rng.randint(1, 9), 1, t.rng.randint(1, 9), t.rng.choice(['dark_oak_stairs[facing=north,half=bottom]',
+                                                                          'dark_oak_slab[type=bottom]', 'oak_planks', 'cobweb']))
+    # what is left inside
+    t.chest(1, 1, 8, 'east', 'ruins')
+    barrel_loot(t, 9, 1, 8, 'ruins', 'west')
+    t.set(9, 1, 1, 'crafting_table')
+    t.set(1, 1, 1, 'furnace[facing=east,lit=false]')
+    t.set(3, 1, 9, 'red_bed[facing=east,part=foot,occupied=false]')
+    t.set(4, 1, 9, 'red_bed[facing=east,part=head,occupied=false]')
+    t.set(7, 1, 5, 'oak_fence[north=false,south=false,east=false,west=false]')
+    t.set(7, 2, 5, 'oak_pressure_plate')
+    # the yard: gravel drive and a wreck
+    t.fill(11, 0, 2, 16, 0, 10, t.mix(('gravel', 3), ('coarse_dirt', 2), ('dirt_path', 2)))
+    t.wreck(14, 6, 1, 'technical', 180.0 + t.rng.uniform(-25, 25), t.rng.uniform(-4, 4))
+    for _ in range(3):
+        t.set(t.rng.randint(11, 16), 1, t.rng.choice([1, 11]), 'oak_fence[north=false,south=false,east=true,west=true]')
+    return t
+
+
+def gas_station():
+    """A roadside gas station: a canopy over two pumps, a looted shop with a counter and shelves, and a truck that never left."""
+    t = Tpl(21, 8, 15, 505)
+    t.fill(0, 0, 0, 20, 0, 14, t.mix(('gray_concrete', 6), ('light_gray_concrete_powder', 1), ('cracked_stone_bricks', 1),
+                                     ('andesite', 1), ('coarse_dirt', 1)))
+    # canopy on four posts
+    for (x, z) in ((2, 2), (11, 2), (2, 7), (11, 7)):
+        t.fill(x, 1, z, x, 4, z, 'polished_andesite_wall[up=true]')
+    t.fill(1, 5, 1, 12, 5, 8, t.mix(('white_concrete', 6), ('smooth_quartz', 1), ('air', 1)))
+    t.fill(1, 5, 1, 12, 5, 1, 'red_concrete')
+    t.fill(1, 5, 8, 12, 5, 8, 'red_concrete')
+    t.sign(6, 4, 1, 'north', ['', 'GAS  FOOD', 'OPEN 24H', ''], color='white', glow=False)
+    # two pumps
+    for x in (5, 8):
+        t.set(x, 1, 4, 'red_terracotta')
+        t.set(x, 2, 4, 'red_terracotta')
+        t.set(x, 3, 4, 'iron_trapdoor[facing=north,half=top,open=false]')
+        t.set(x, 1, 5, 'tripwire_hook[facing=south,attached=false]' if t.rng.random() < 0.5 else 'air')
+    # the shop
+    shop = t.mix(('bricks', 6), ('white_concrete', 2), ('cracked_stone_bricks', 1))
+    t.fill(13, 1, 2, 20, 4, 12, shop)
+    t.fill(14, 1, 3, 19, 3, 11, 'air')
+    t.fill(13, 4, 2, 20, 4, 12, t.mix(('smooth_stone_slab[type=bottom]', 5), ('air', 1)))
+    t.fill(14, 0, 3, 19, 0, 11, t.mix(('white_concrete', 3), ('black_concrete', 3)))
+    for z in (4, 5, 9, 10):
+        t.set(13, 2, z, 'glass_pane[north=true,south=true]' if t.rng.random() < 0.3 else 'air')
+    t.set(13, 1, 7, 'air')
+    t.set(13, 2, 7, 'air')
+    t.fill(15, 1, 5, 15, 1, 9, 'smooth_quartz_slab[type=top]')
+    for z in (4, 6, 8, 10):
+        barrel_loot(t, 19, 1, z, 'gas_station', 'west')
+    t.chest(19, 2, 6, 'west', 'gas_station')
+    t.set(19, 2, 8, 'cobweb')
+    t.set(16, 1, 11, 'cauldron')
+    # the truck at pump 2 and a fuel spill
+    t.wreck(9, 11, 1, 'utility_truck', 90.0 + t.rng.uniform(-15, 15), t.rng.uniform(-3, 3))
+    for _ in range(5):
+        t.set(t.rng.randint(4, 10), 0, t.rng.randint(9, 13), 'black_concrete')
+    return t
+
+
+def roadblock():
+    """A military checkpoint across an old road: concrete barriers, sandbag nests, wire, a guard tent, ammo crates, and the
+    vehicles that tried to get through."""
+    t = Tpl(23, 6, 13, 606)
+    t.fill(0, 0, 0, 22, 0, 12, t.mix(('gray_concrete', 4), ('black_concrete', 3), ('andesite', 1), ('gravel', 1)))
+    for x in range(0, 23, 3):
+        t.set(x, 0, 6, 'yellow_concrete')
+    # the barrier line across the road (z = 4 and 8), with a gap
+    for x in range(1, 22):
+        if 9 <= x <= 12:
+            continue
+        t.set(x, 1, 4, 'stone_brick_wall[up=true]' if x % 2 else 'smooth_stone_slab[type=double]')
+    for x in range(1, 22, 2):
+        if not 9 <= x <= 12:
+            t.set(x, 1, 8, f'{MODID}:barbed_wire')
+    # sandbag nests on both sides
+    for (x0, z0) in ((1, 9), (17, 9)):
+        t.fill(x0, 1, z0, x0 + 4, 1, z0 + 3, f'{MODID}:sandbags')
+        t.fill(x0, 2, z0, x0 + 4, 2, z0, f'{MODID}:sandbags')
+        t.fill(x0 + 1, 1, z0 + 1, x0 + 3, 2, z0 + 2, 'air')
+    barrel_loot(t, 3, 1, 11, 'roadblock', 'north')
+    t.chest(19, 1, 11, 'north', 'roadblock')
+    # guard tent
+    for z in range(0, 3):
+        t.set(18, 1, z, 'green_wool')
+        t.set(22, 1, z, 'green_wool')
+        t.set(19, 2, z, 'green_wool')
+        t.set(21, 2, z, 'green_wool')
+        t.set(20, 3, z, 'green_wool')
+    barrel_loot(t, 20, 1, 1, 'roadblock')
+    t.sign(10, 2, 4, 'north', ['CHECKPOINT', 'STOP', 'or we fire', ''], color='red')
+    t.set(10, 1, 4, 'stone_brick_wall[up=true]')
+    # the wrecks
+    t.wreck(10, 1, 1, 'technical', t.rng.uniform(-20, 20), t.rng.uniform(-5, 5))
+    t.wreck(6, 11, 1, 'apc', 90.0 + t.rng.uniform(-10, 10))
+    t.set(3, 1, 2, f'{MODID}:landmine')
+    t.set(15, 1, 1, f'{MODID}:landmine')
+    return t
+
+
+def quarantine_camp():
+    """A fenced quarantine camp: rows of white tents, a field hospital, a watchtower with a spotlight, crates of supplies,
+    and the signs that kept nobody out."""
+    t = Tpl(23, 10, 23, 707)
+    t.fill(0, 0, 0, 22, 0, 22, t.mix(('dirt_path', 3), ('coarse_dirt', 2), ('gravel', 1), ('grass_block', 2)))
+    for i in range(0, 23):
+        for (x, z) in ((i, 0), (i, 22), (0, i), (22, i)):
+            if t.rng.random() < 0.85 and not (z == 0 and 10 <= x <= 12):
+                ns = x in (0, 22)
+                t.set(x, 1, z, 'iron_bars[north=true,south=true]' if ns else 'iron_bars[east=true,west=true]')
+                if t.rng.random() < 0.5:
+                    t.set(x, 2, z, 'iron_bars[north=true,south=true]' if ns else 'iron_bars[east=true,west=true]')
+    t.sign(9, 2, 0, 'north', ['QUARANTINE', 'ZONE', 'DO NOT ENTER', ''], color='red', glow=True)
+    t.sign(13, 2, 0, 'north', ['ARMED GUARDS', 'WILL SHOOT', '', ''], color='red')
+    t.set(9, 1, 0, 'stone_brick_wall[up=true]')
+    t.set(13, 1, 0, 'stone_brick_wall[up=true]')
+    # tents (white A-frames), two rows
+    for tx in (3, 8, 14):
+        for tz in (4, 13):
+            for z in range(tz, tz + 4):
+                t.set(tx, 1, z, 'white_wool')
+                t.set(tx + 3, 1, z, 'white_wool')
+                t.set(tx + 1, 2, z, 'white_wool')
+                t.set(tx + 2, 2, z, 'white_wool')
+            t.set(tx + 1, 1, tz + 3, 'white_bed[facing=north,part=foot,occupied=false]' if t.rng.random() < 0.5 else 'air')
+    # field hospital
+    t.fill(3, 0, 18, 10, 0, 21, 'white_concrete')
+    t.fill(3, 1, 21, 10, 1, 21, 'white_concrete')
+    t.set(4, 1, 19, 'brewing_stand')
+    t.set(6, 1, 19, 'cauldron')
+    t.chest(9, 1, 20, 'west', 'quarantine_camp')
+    barrel_loot(t, 3, 1, 20, 'quarantine_camp', 'east')
+    t.sign(6, 2, 21, 'north', ['FIELD', 'HOSPITAL', 'no new', 'admissions'], color='black')
+    # watchtower with a spotlight
+    for (x, z) in ((17, 17), (20, 17), (17, 20), (20, 20)):
+        t.fill(x, 1, z, x, 5, z, 'spruce_log[axis=y]')
+    t.fill(17, 6, 17, 20, 6, 20, 'spruce_planks')
+    t.fill(17, 7, 17, 20, 7, 17, 'spruce_fence[east=true,west=true,north=false,south=false]')
+    t.fill(18, 1, 18, 18, 5, 18, 'ladder[facing=south]')
+    t.set(18, 6, 18, 'spruce_trapdoor[facing=south,half=top,open=false]')
+    t.set(19, 7, 19, f'{MODID}:spotlight[lit=false]')
+    t.fill(17, 7, 20, 20, 7, 20, f'{MODID}:sandbags')
+    barrel_loot(t, 20, 7, 18, 'quarantine_camp')
+    # the truck that brought the last patients
+    t.wreck(11, 9, 1, 'utility_truck', t.rng.uniform(-30, 30), t.rng.uniform(-3, 3))
+    for _ in range(6):
+        t.set(t.rng.randint(1, 21), 1, t.rng.randint(1, 21), 'cobweb')
+    return t
+
+
+def crash_site():
+    """An old helicopter crash: a scorched furrow, scattered wreckage, the burnt airframe and what was left of its cargo."""
+    t = Tpl(19, 5, 15, 808)
+    t.fill(0, 0, 0, 18, 0, 14, t.mix(('coarse_dirt', 4), ('gravel', 3), ('dirt', 2), ('grass_block', 2)))
+    for x in range(2, 17):
+        w = 2 if x < 6 else 3
+        for z in range(7 - w, 8 + w):
+            if t.rng.random() < 0.8:
+                t.set(x, 0, z, t.rng.choice(['coarse_dirt', 'gravel', 'blackstone', 'basalt[axis=y]', 'tuff']))
+    t.wreck(11, 7, 1, 'evac_helicopter', 70.0 + t.rng.uniform(-10, 10), 24.0)
+    for _ in range(9):
+        t.set(t.rng.randint(1, 17), 1, t.rng.randint(1, 13), t.rng.choice(['iron_trapdoor[facing=north,half=bottom,open=false]',
+                                                                          'chain[axis=x]', 'iron_bars[east=true,west=true]',
+                                                                          'campfire[facing=north,lit=false,signal_fire=false]']))
+    t.chest(4, 1, 7, 'east', 'crash_site')
+    barrel_loot(t, 3, 1, 9, 'gas_station', 'east')
+    t.set(3, 1, 5, f'{MODID}:supply_crate[signal=false]', {'id': f'{MODID}:supply_crate', 'LootTable': f'{MODID}:chests/crash_site'})
+    return t
+
+
 # id: (name, where (guide), best loot (guide), builder, biomes, step, start height, terrain, heightmap?, spacing, separation, salt)
 STRUCTURES = OrderedDict([
     ('gun_shop', ('Abandoned Gun Shop', 'Plains, forests, savanna, taiga, meadows',
@@ -521,6 +735,38 @@ STRUCTURES = OrderedDict([
                     ['#minecraft:is_overworld'],
                     'underground_structures', {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -24},
                                                'max_inclusive': {'absolute': 16}}, 'beard_box', False, 44, 16, 87120356)),
+    ('ruined_house', ('Ruined House', 'Plains, forests, taiga, savanna, meadows',
+                      'Food, scrap, a little ammo, survivor journals; a wreck to strip', ruined_house,
+                      ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:meadow', 'minecraft:forest', 'minecraft:birch_forest',
+                       'minecraft:flower_forest', 'minecraft:dark_forest', 'minecraft:savanna', 'minecraft:taiga',
+                       'minecraft:snowy_plains', '#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_savanna',
+                       {'id': '#forge:is_plains', 'required': False}],
+                      'surface_structures', {'absolute': -1}, 'beard_thin', True, 18, 6, 87120361)),
+    ('gas_station', ('Gas Station', 'Plains, deserts, savanna, badlands, snowy plains',
+                     'Fuel canisters, food, ammo, scrap parts; a truck wreck', gas_station,
+                     ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:desert', 'minecraft:savanna',
+                      'minecraft:badlands', 'minecraft:snowy_plains', '#minecraft:is_savanna', '#minecraft:is_badlands',
+                      {'id': '#forge:is_plains', 'required': False}, {'id': '#forge:is_desert', 'required': False}],
+                     'surface_structures', {'absolute': -1}, 'beard_thin', True, 30, 10, 87120362)),
+    ('roadblock', ('Military Roadblock', 'Plains, deserts, savanna, taiga, forests, snowy plains',
+                   'Ammo, grenades, sandbags, wire, mines, military parts; two wrecks', roadblock,
+                   ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:desert', 'minecraft:savanna', 'minecraft:taiga',
+                    'minecraft:forest', 'minecraft:snowy_plains', 'minecraft:badlands', '#minecraft:is_savanna',
+                    {'id': '#forge:is_plains', 'required': False}],
+                   'surface_structures', {'absolute': -1}, 'beard_thin', True, 26, 9, 87120363)),
+    ('quarantine_camp', ('Quarantine Camp', 'Plains, forests, taiga, meadows',
+                         'Medicine, food, ammo, intel, survivor journals; a spotlight on the watchtower', quarantine_camp,
+                         ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:meadow', 'minecraft:forest',
+                          'minecraft:birch_forest', 'minecraft:taiga', '#minecraft:is_forest', '#minecraft:is_taiga',
+                          {'id': '#forge:is_plains', 'required': False}],
+                         'surface_structures', {'absolute': -1}, 'beard_thin', True, 38, 13, 87120364)),
+    ('crash_site', ('Old Crash Site', 'Most land biomes',
+                    'Military blueprints and parts, intel; the helicopter wreck to strip', crash_site,
+                    ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:desert', 'minecraft:savanna', 'minecraft:taiga',
+                     'minecraft:forest', 'minecraft:birch_forest', 'minecraft:snowy_plains', 'minecraft:badlands', 'minecraft:meadow',
+                     '#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_savanna', '#minecraft:is_badlands',
+                     {'id': '#forge:is_plains', 'required': False}],
+                    'surface_structures', {'absolute': -1}, 'beard_thin', True, 32, 11, 87120365)),
 ])
 
 

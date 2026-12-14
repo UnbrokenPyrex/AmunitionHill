@@ -5,6 +5,8 @@
     "tacztycoon:gunsmith_bench",
     "tacztycoon:drafting_table",
     "tacztycoon:order_board",
-    "tacztycoon:trading_post"
+    "tacztycoon:trading_post",
+    "tacztycoon:wooden_barricade",
+    "tacztycoon:supply_crate"
   ]
 }

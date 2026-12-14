@@ -191,6 +191,14 @@
       }
     ]
   },
+  "radio": {
+    "subtitle": "subtitles.tacztycoon.radio",
+    "sounds": [
+      {
+        "name": "tacztycoon:radio"
+      }
+    ]
+  },
   "music.horde_night": {
     "sounds": [
       {

@@ -70,6 +70,24 @@ public final class ModEntities {
                     .fireImmune()
                     .build(TaczTycoon.id("evac_helicopter").toString()));
 
+    /** World events: a supply crate coming down on a parachute. */
+    public static final RegistryObject<EntityType<com.tacztycoon.worldevent.ParachuteCrate>> PARACHUTE_CRATE = ENTITY_TYPES.register("parachute_crate",
+            () -> EntityType.Builder.<com.tacztycoon.worldevent.ParachuteCrate>of(com.tacztycoon.worldevent.ParachuteCrate::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F)
+                    .clientTrackingRange(16)
+                    .updateInterval(2)
+                    .noSummon()
+                    .build(TaczTycoon.id("parachute_crate").toString()));
+
+    /** A burnt-out vehicle (ruins, roadblocks, crash sites): cover, and parts to strip once. */
+    public static final RegistryObject<EntityType<com.tacztycoon.world.WreckEntity>> WRECK = ENTITY_TYPES.register("wreck",
+            () -> EntityType.Builder.<com.tacztycoon.world.WreckEntity>of(com.tacztycoon.world.WreckEntity::new, MobCategory.MISC)
+                    .sized(2.6F, 1.8F)
+                    .clientTrackingRange(10)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .build(TaczTycoon.id("wreck").toString()));
+
     /** The armoured vehicles, one entity type each (tacztycoon:battle_tank, ...). */
     public static final Map<com.tacztycoon.vehicle.VehicleType, RegistryObject<EntityType<com.tacztycoon.vehicle.VehicleEntity>>> VEHICLES =
             new EnumMap<>(com.tacztycoon.vehicle.VehicleType.class);

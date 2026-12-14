@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "signal=false": {
+      "model": "tacztycoon:block/supply_crate"
+    },
+    "signal=true": {
+      "model": "tacztycoon:block/supply_crate_signal"
+    }
+  }
+}

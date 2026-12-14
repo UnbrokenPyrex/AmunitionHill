@@ -90,6 +90,32 @@ public final class ModItems {
                 }
             });
 
+    // base defence and world events
+    public static final RegistryObject<Item> BARBED_WIRE = described("barbed_wire", ModBlocks.BARBED_WIRE);
+    public static final RegistryObject<Item> SANDBAGS = described("sandbags", ModBlocks.SANDBAGS);
+    public static final RegistryObject<Item> WOODEN_BARRICADE = described("wooden_barricade", ModBlocks.WOODEN_BARRICADE);
+    public static final RegistryObject<Item> REINFORCED_CONCRETE = described("reinforced_concrete", ModBlocks.REINFORCED_CONCRETE);
+    public static final RegistryObject<Item> STEEL_GATE = ITEMS.register("steel_gate",
+            () -> new net.minecraft.world.item.DoubleHighBlockItem(ModBlocks.STEEL_GATE.get(), new Item.Properties()) {
+                @Override
+                public void appendHoverText(net.minecraft.world.item.ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level level,
+                                            java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag flag) {
+                    tip.add(net.minecraft.network.chat.Component.translatable("block.tacztycoon.steel_gate.desc")
+                            .withStyle(net.minecraft.ChatFormatting.GRAY));
+                }
+            });
+    public static final RegistryObject<Item> LANDMINE = described("landmine", ModBlocks.LANDMINE);
+    public static final RegistryObject<Item> CLAYMORE = described("claymore", ModBlocks.CLAYMORE);
+    public static final RegistryObject<Item> SPOTLIGHT = described("spotlight", ModBlocks.SPOTLIGHT);
+    public static final RegistryObject<Item> SUPPLY_CRATE = described("supply_crate", ModBlocks.SUPPLY_CRATE);
+    public static final RegistryObject<Item> ZOMBIE_NEST = described("zombie_nest", ModBlocks.ZOMBIE_NEST);
+    public static final RegistryObject<Item> FIELD_RADIO = ITEMS.register("field_radio",
+            () -> new com.tacztycoon.worldevent.FieldRadioItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    private static RegistryObject<Item> described(String name, RegistryObject<net.minecraft.world.level.block.Block> block) {
+        return ITEMS.register(name, () -> new DescribedBlockItem(block.get(), new Item.Properties()));
+    }
+
     private static RegistryObject<Item> license(String name, String perk, int level, Rarity rarity) {
         return ITEMS.register(name, () -> new com.tacztycoon.item.LicenseItem(new Item.Properties().stacksTo(1).rarity(rarity), perk, level));
     }

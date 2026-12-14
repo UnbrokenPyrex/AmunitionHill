@@ -19,6 +19,13 @@
     "tacztycoon:industrial_foundry",
     "tacztycoon:precision_lathe",
     "tacztycoon:ammunition_plant",
-    "tacztycoon:assembly_line"
+    "tacztycoon:assembly_line",
+    "tacztycoon:reinforced_concrete",
+    "tacztycoon:steel_gate",
+    "tacztycoon:landmine",
+    "tacztycoon:claymore",
+    "tacztycoon:spotlight",
+    "tacztycoon:barbed_wire",
+    "tacztycoon:zombie_nest"
   ]
 }

@@ -1,0 +1,31 @@
+kill @e[type=#tacztycoon:armed_undead]
+tycoon admin event clear
+forceload add 480 440 600 600
+fill 494 -60 504 526 -50 540 minecraft:air
+fill 496 -60 510 524 -58 510 tacztycoon:reinforced_concrete
+fill 496 -60 506 496 -58 509 tacztycoon:reinforced_concrete
+fill 524 -60 506 524 -58 509 tacztycoon:reinforced_concrete
+setblock 510 -60 510 tacztycoon:steel_gate[facing=south,half=lower,hinge=left,open=false]
+setblock 510 -59 510 tacztycoon:steel_gate[facing=south,half=upper,hinge=left,open=false]
+fill 498 -60 512 508 -60 512 tacztycoon:sandbags
+fill 512 -60 512 522 -60 512 tacztycoon:sandbags
+fill 498 -59 512 500 -59 512 tacztycoon:sandbags
+fill 520 -59 512 522 -59 512 tacztycoon:sandbags
+fill 497 -60 515 523 -60 515 tacztycoon:barbed_wire
+fill 509 -60 515 511 -60 515 minecraft:air
+setblock 505 -60 518 tacztycoon:landmine
+setblock 515 -60 518 tacztycoon:landmine
+setblock 510 -60 519 tacztycoon:landmine
+setblock 502 -60 517 tacztycoon:claymore[facing=south]
+setblock 518 -60 517 tacztycoon:claymore[facing=south]
+fill 498 -60 507 500 -59 507 tacztycoon:wooden_barricade
+setblock 503 -57 510 tacztycoon:spotlight
+data merge block 503 -57 510 {Energy:20000}
+setblock 517 -57 510 tacztycoon:spotlight
+data merge block 517 -57 510 {Energy:20000}
+summon minecraft:husk 504.5 -60 532.5 {NoAI:1b,PersistenceRequired:1b,Tags:["showdef"]}
+summon minecraft:husk 516.5 -60 536.5 {NoAI:1b,PersistenceRequired:1b,Tags:["showdef"]}
+summon tacztycoon:wreck 492.5 -60 528.5 {Variant:"apc",Rotation:[30.0f,0.0f],Roll:4.0f}
+summon tacztycoon:wreck 528.5 -60 527.5 {Variant:"technical",Rotation:[-70.0f,0.0f],Roll:-6.0f}
+gamemode spectator TycoonCI
+time set 18000
