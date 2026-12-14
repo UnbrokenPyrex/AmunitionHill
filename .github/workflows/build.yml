@@ -493,6 +493,24 @@ jobs:
             echo "tycoon wave shots" | cmd
             sleep 1
             echo "tycoon wave stop" | cmd
+            # horde-night atmosphere: the countdown on a horde day (night 7 is the first by default), then the red sky
+            # and blood moon at midnight of that night
+            echo "kill @e[type=#tacztycoon:armed_undead]" | cmd
+            echo "gamerule doDaylightCycle true" | cmd
+            echo "time set 150000" | cmd
+            echo "tp TycoonCI 206.5 -50 232.5 180 -10" | cmd
+            shot 104_horde_countdown 8
+            echo "time set 162000" | cmd
+            echo "tp TycoonCI 206.5 -50 232.5 180 -88" | cmd
+            shot 105_blood_moon 10
+            echo "tp TycoonCI 206.5 -50 232.5 180 -25" | cmd
+            shot 106_horde_sky 3
+            echo "time set 6000" | cmd
+            echo "gamerule doDaylightCycle false" | cmd
+            # a tip on the death screen
+            echo "kill TycoonCI" | cmd
+            shot 107_death_tip 4
+            xdotool mousemove 640 405; sleep 0.3; xdotool click 1; sleep 2
             ls -la shots
           fi
           echo "stop" | cmd

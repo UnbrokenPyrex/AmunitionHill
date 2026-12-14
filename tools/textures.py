@@ -2251,3 +2251,37 @@ def recoil_spring():
         cv.set(int(x), int(y), 'h' if z > 0.75 else 'l' if z > 0.1 else 'm' if z > -0.5 else 'd')
     cv.outline()
     return cv
+
+
+def blood_moon():
+    """The horde-night moon: a full red moon with darker maria and craters, and a soft glow around it (64x64 RGBA)."""
+    import numpy as _np
+    S = 64
+    yy, xx = _np.mgrid[0:S, 0:S].astype(float)
+    cx = cy = (S - 1) / 2
+    d = _np.hypot(xx - cx, yy - cy)
+    R = 22.0
+    rng = _np.random.default_rng(1313)
+    # maria: a few big soft dark blotches; craters: small rings
+    shade = _np.zeros((S, S))
+    for _ in range(7):
+        mx, my = rng.uniform(cx - 14, cx + 14), rng.uniform(cy - 14, cy + 14)
+        mr = rng.uniform(4, 9)
+        shade += 0.28 * _np.exp(-(((xx - mx) ** 2 + (yy - my) ** 2) / (2 * mr * mr)))
+    for _ in range(16):
+        mx, my = rng.uniform(cx - 18, cx + 18), rng.uniform(cy - 18, cy + 18)
+        cr = rng.uniform(1.2, 3.2)
+        dd = _np.hypot(xx - mx, yy - my)
+        shade += 0.22 * _np.exp(-((dd - cr) ** 2) / 0.6) * (dd < cr + 1.5)
+        shade -= 0.12 * _np.exp(-((dd - cr - 0.8) ** 2) / 0.5)
+    limb = _np.clip(1 - (d / R) ** 2, 0, 1) ** 0.25          # darker towards the edge
+    base = _np.stack([_np.full((S, S), 205.0), _np.full((S, S), 38.0), _np.full((S, S), 28.0)], -1)
+    hi = _np.stack([_np.full((S, S), 255.0), _np.full((S, S), 120.0), _np.full((S, S), 80.0)], -1)
+    k = _np.clip(0.55 + 0.45 * limb - shade, 0, 1)[..., None]
+    col = base * (1 - 0.35 * (1 - k)) * (0.55 + 0.45 * k) + hi * 0.25 * (k ** 3)
+    inside = _np.clip(R + 0.5 - d, 0, 1)                      # anti-aliased edge
+    glow = _np.clip(1 - (d - R) / 9.0, 0, 1) ** 2 * (d > R)
+    alpha = _np.maximum(inside, glow * 0.45)
+    rgb = _np.where(inside[..., None] > 0, col, _np.array([200.0, 30.0, 20.0]))
+    img = _np.dstack([_np.clip(rgb, 0, 255), alpha * 255]).astype(_np.uint8)
+    return Image.fromarray(img, 'RGBA')

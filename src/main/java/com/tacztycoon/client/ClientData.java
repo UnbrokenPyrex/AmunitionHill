@@ -17,6 +17,28 @@ public final class ClientData {
     private static int prestige;
     private static String company = "";
     private static long companyBalance;
+    private static long nextHordeDay = -1L;
+    private static int hordeNumber;
+    private static int hordeWaves;
+
+    public static void setHorde(long day, int number, int waves) {
+        nextHordeDay = day;
+        hordeNumber = number;
+        hordeWaves = waves;
+    }
+
+    /** The day whose night is the next horde night, or -1. */
+    public static long nextHordeDay() {
+        return nextHordeDay;
+    }
+
+    public static int hordeNumber() {
+        return hordeNumber;
+    }
+
+    public static int hordeWaves() {
+        return hordeWaves;
+    }
 
     private ClientData() {
     }
