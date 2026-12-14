@@ -1,0 +1,198 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_nugget",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 14
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:armour_plate",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:scrap_barrel",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:recoil_spring",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:string",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:tank_shell",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:track_assembly",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:fire_control_computer",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:armour_plate",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:diesel_engine",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:fuel_canister",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Roadblock Watch Log\",author:\"Cpl. J. Brandt\",generation:2,resolved:1b,pages:[\"{\\\"text\\\": \\\"Orders: stop every vehicle. Turn everyone back. By the third day there was nobody left to turn back.\\\"}\",\"{\\\"text\\\": \\\"Something drove the technical through the barricade at 0200. The driver was dead. The driver was steering.\\\"}\",\"{\\\"text\\\": \\\"Sandbags stop rounds. Wire slows them down. Nothing slows them down on the seventh night.\\\"}\"]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Convoy Manifest\",author:\"Unsigned\",generation:2,resolved:1b,pages:[\"{\\\"text\\\": \\\"Convoy 12, six trucks, ammunition for the northern depots. Convoy 12 arrived at the northern depots on schedule.\\\"}\",\"{\\\"text\\\": \\\"Nobody was alive in convoy 12. The cargo was all there. The guns on the technicals were warm.\\\"}\",\"{\\\"text\\\": \\\"They drive our trucks now, with our cargo, on our roads. Take the trucks out and the cargo is still good.\\\"}\"]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Scavenger's Rules\",author:\"Old Man Tibbs\",generation:2,resolved:1b,pages:[\"{\\\"text\\\": \\\"1. Never loot a wreck that is still burning. 2. Never loot a crate with red smoke on it unless you can hold it.\\\"}\",\"{\\\"text\\\": \\\"3. Strip every burnt-out truck you pass: plates, wheels, fuel, sometimes a working gun.\\\"}\",\"{\\\"text\\\": \\\"4. Build with stone and they dig through it. Build with steel and concrete and they only scratch.\\\"}\"]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 24
+        }
+      ]
+    }
+  ]
+}

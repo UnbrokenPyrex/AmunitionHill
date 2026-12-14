@@ -1,0 +1,22 @@
+forceload add 1184 960 1350 1056
+place structure tacztycoon:ruined_house 1200 100 1000
+place structure tacztycoon:gas_station 1232 100 1000
+place structure tacztycoon:roadblock 1264 100 1000
+place structure tacztycoon:quarantine_camp 1300 100 1000
+place structure tacztycoon:crash_site 1336 100 1000
+forceload add 600 600 700 700
+fill 600 200 600 700 200 700 minecraft:grass_block
+tycoon admin event at supply_drop 620 201 620
+tycoon admin event at crash_site 650 201 620
+tycoon admin event at outbreak 680 201 620
+tycoon admin event at convoy 650 201 675
+setblock 610 201 690 tacztycoon:landmine
+summon minecraft:husk 610.5 201 690.5 {PersistenceRequired:1b,Tags:["minetest"]}
+setblock 630 201 690 tacztycoon:claymore[facing=east]
+summon minecraft:husk 634.5 201 690.5 {NoAI:1b,PersistenceRequired:1b,Tags:["claytest"]}
+fill 659 201 689 661 201 691 tacztycoon:barbed_wire
+summon minecraft:husk 660.5 201 690.5 {PersistenceRequired:1b,Tags:["wiretest"]}
+forceload add 800 600 860 660
+fill 800 200 600 860 200 660 minecraft:grass_block
+fill 827 201 627 833 204 633 minecraft:oak_planks hollow
+tycoon admin breach 830 201 630

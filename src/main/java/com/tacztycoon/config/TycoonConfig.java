@@ -67,6 +67,25 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.DoubleValue waveRewardCash;
         public final ForgeConfigSpec.BooleanValue logEnemyShots;
         public final ForgeConfigSpec.BooleanValue giveManualOnJoin;
+        // world events (worldevent/)
+        public final ForgeConfigSpec.BooleanValue eventsEnabled;
+        public final ForgeConfigSpec.IntValue eventsFirstDay;
+        public final ForgeConfigSpec.IntValue eventsMinMinutes;
+        public final ForgeConfigSpec.IntValue eventsMaxMinutes;
+        public final ForgeConfigSpec.IntValue eventsMaxActive;
+        public final ForgeConfigSpec.IntValue eventsLifetimeMinutes;
+        public final ForgeConfigSpec.IntValue crashFromDay;
+        public final ForgeConfigSpec.IntValue outbreakFromDay;
+        public final ForgeConfigSpec.IntValue convoyFromDay;
+        public final ForgeConfigSpec.DoubleValue eventRewardMultiplier;
+        // base defence (defence/)
+        public final ForgeConfigSpec.BooleanValue hordeBreaching;
+        public final ForgeConfigSpec.IntValue breachFromHorde;
+        public final ForgeConfigSpec.DoubleValue breachMaxHardness;
+        public final ForgeConfigSpec.IntValue breachTicksPerHardness;
+        public final ForgeConfigSpec.DoubleValue barbedWireDamage;
+        public final ForgeConfigSpec.BooleanValue minesTriggeredByPlayers;
+        public final ForgeConfigSpec.IntValue spotlightEnergyPerTick;
         public final ForgeConfigSpec.IntValue overlordFromDay;
         public final ForgeConfigSpec.DoubleValue prestigeBonus;
         public final ForgeConfigSpec.DoubleValue prestigeCost;
@@ -253,6 +272,44 @@ public final class TycoonConfig {
                     .define("logEnemyShots", false);
             b.pop();
 
+            b.comment("World events between horde nights: supply drops, helicopter crash sites, outbreaks and zombie convoys.",
+                    "Each is announced on the radio, marked on the HUD and listed by the Field Radio.").push("worldEvents");
+            eventsEnabled = b.comment("Whether world events happen.").define("enabled", true);
+            eventsFirstDay = b.comment("No world events before this in-game day (day 0 is the first day).")
+                    .defineInRange("firstDay", 1, 0, 100000);
+            eventsMinMinutes = b.comment("Shortest real-time gap between two events, in minutes.").defineInRange("minMinutes", 8, 1, 1440);
+            eventsMaxMinutes = b.comment("Longest real-time gap between two events, in minutes.").defineInRange("maxMinutes", 16, 1, 1440);
+            eventsMaxActive = b.comment("At most this many events at once.").defineInRange("maxActive", 2, 1, 10);
+            eventsLifetimeMinutes = b.comment("Minutes an event stays open before it is called off (a crate on the ground stays).")
+                    .defineInRange("lifetimeMinutes", 20, 2, 1440);
+            crashFromDay = b.comment("First day a helicopter can go down (crash sites).").defineInRange("crashFromDay", 3, 0, 100000);
+            outbreakFromDay = b.comment("First day an outbreak (a zombie nest) can start.").defineInRange("outbreakFromDay", 5, 0, 100000);
+            convoyFromDay = b.comment("First day a zombie convoy (zombie-crewed vehicles guarding cargo) can turn up.")
+                    .defineInRange("convoyFromDay", 10, 0, 100000);
+            eventRewardMultiplier = b.comment("Multiplier for the cash an event pays out (0 = loot only).")
+                    .defineInRange("rewardMultiplier", 1.0D, 0.0D, 100.0D);
+            b.pop();
+
+            b.comment("Base defence: wire, sandbags, mines, spotlights, barricades, and horde zombies that break through weak walls.")
+                    .push("defence");
+            hordeBreaching = b.comment("On horde nights, armed undead that cannot reach you break through blocks in their way.")
+                    .define("hordeBreaching", true);
+            breachFromHorde = b.comment("The first horde night on which they break blocks (1 = the first one).")
+                    .defineInRange("breachFromHorde", 2, 1, 1000);
+            breachMaxHardness = b.comment("They only break blocks at most this hard (stone 1.5, cobblestone and planks 2, deepslate 3,",
+                            "iron blocks 5, obsidian 50). Blocks in #tacztycoon:horde_proof and blocks with contents (chests, machines)",
+                            "are never broken; #tacztycoon:horde_tough blocks take four times as long.")
+                    .defineInRange("breachMaxHardness", 3.0D, 0.0D, 100.0D);
+            breachTicksPerHardness = b.comment("Ticks one zombie needs per point of hardness (planks: 2 x this). Heavy kinds take half.")
+                    .defineInRange("breachTicksPerHardness", 60, 5, 2000);
+            barbedWireDamage = b.comment("Damage barbed wire does to hostile mobs caught in it, every second.")
+                    .defineInRange("barbedWireDamage", 1.5D, 0.0D, 100.0D);
+            minesTriggeredByPlayers = b.comment("Whether players set off landmines (claymores only ever watch for hostile mobs).")
+                    .define("minesTriggeredByPlayers", false);
+            spotlightEnergyPerTick = b.comment("FE a spotlight uses per tick while it is lit (at night and during waves). 0 = free.")
+                    .defineInRange("spotlightEnergyPerTick", 8, 0, 100000);
+            b.pop();
+
             b.comment("Hardcore-only play, for modpacks").push("hardcore");
             forceHardcore = b.comment("New worlds can only be created in Hardcore. Worlds that are not Hardcore (older saves,",
                             "servers without hardcore=true) play by the same rules: difficulty is locked to Hard and a",
@@ -275,6 +332,7 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue hordeSky;
         public final ForgeConfigSpec.ConfigValue<String> trackedQuest;
         public final ForgeConfigSpec.BooleanValue questTracker;
+        public final ForgeConfigSpec.BooleanValue eventMarker;
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("hud");
@@ -283,6 +341,8 @@ public final class TycoonConfig {
             showPriceTooltips = b.comment("Show 'Sells for $X' in item tooltips.").define("showPriceTooltips", true);
             hordeCountdown = b.comment("On a horde day, show the time left until dusk at the top of the screen.").define("hordeCountdown", true);
             loadingTips = b.comment("Show a tip on loading, connecting and death screens.").define("loadingTips", true);
+            eventMarker = b.comment("Show the way to the nearest (or tracked) world event at the top of the screen.")
+                    .define("eventMarker", true);
             b.pop();
             b.push("hordeNight");
             hordeMusic = b.comment("Play the horde-night music during a horde night (the Music volume slider sets its volume;",

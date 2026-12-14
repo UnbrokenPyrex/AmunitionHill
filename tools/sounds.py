@@ -479,7 +479,27 @@ def heli_rotor():
     return finish(np.tanh(x * 1.3), 0.85)
 
 
+def radio():
+    """A field radio comes alive: a squelch burst, a bed of band-limited static and a two-tone call sign."""
+    d = 1.15
+    n = int(SR * d)
+    x = np.zeros(n)
+    sq = bp(noise(int(SR * 0.12), 501), 900, 4200) * env(int(SR * 0.12), 0.004, 0.06)
+    place(x, sq * 0.9, 0.0)
+    static = bp(noise(n, 502), 700, 3200) * env(n, 0.05, 0.25) * 0.22
+    crackle = (noise(n, 503) > 2.6).astype(float) * noise(n, 504) * 0.5
+    x += static + bp(crackle, 1500, 6000) * 0.35
+    for f, at, dur in [(880, 0.22, 0.16), (1320, 0.42, 0.16), (880, 0.66, 0.22)]:
+        k = int(SR * dur)
+        tone = (osc(f, dur) * 0.7 + osc(f * 2, dur) * 0.15) * env(k, 0.004, 0.03)
+        place(x, tone * 0.55, at)
+    sq2 = bp(noise(int(SR * 0.08), 505), 900, 4200) * env(int(SR * 0.08), 0.002, 0.05)
+    place(x, sq2 * 0.7, d - 0.1)
+    return finish(bp(x, 300, 5000), 0.8)
+
+
 SOUNDS = {
+    'radio': radio,
     'machine_run': machine_run, 'multiblock_run': multiblock_run, 'multiblock_form': multiblock_form,
     'wrench': wrench, 'turret_target': turret_target, 'turret_reload': turret_reload, 'sale': sale, 'rank_up': rank_up,
     'order_complete': order_complete, 'prestige': prestige, 'horde_siren': horde_siren, 'boss_roar': boss_roar,

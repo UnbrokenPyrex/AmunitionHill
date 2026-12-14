@@ -109,6 +109,7 @@ public class TycoonEnemy extends Zombie {
     // ------------------------------------------------------------------------------------------------ goals
     @Override
     protected void addBehaviourGoals() {
+        this.goalSelector.addGoal(1, new BreachGoal(this));
         this.goalSelector.addGoal(2, new GunAttackGoal(this));
         this.goalSelector.addGoal(3, new ZombieAttackGoal(this, 1.0D, false) {
             @Override

@@ -115,7 +115,7 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
         }
     }
 
-    private static void drawTrack(VehicleModels.Model model, PoseStack pose, VertexConsumer vc, int light, int overlay, int side, float dist) {
+    static void drawTrack(VehicleModels.Model model, PoseStack pose, VertexConsumer vc, int light, int overlay, int side, float dist) {
         float[] zs = model.trackZ, ys = model.trackY;
         int n = zs.length;
         float total = model.trackLength;

@@ -1,0 +1,399 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacz:vector45",
+                "tacz:p90",
+                "tacz:deagle_golden",
+                "tacz:m4a1",
+                "tacz:hk416d",
+                "tacz:m16a4",
+                "tacz:scar_l",
+                "tacz:aug",
+                "tacz:qbz_95",
+                "tacz:rpk",
+                "tacz:mk14",
+                "tacz:hk_g3",
+                "tacz:m700",
+                "tacz:taurus500",
+                "tacz:timeless50",
+                "tacz:hk_mp7a1",
+                "tacz:ak12",
+                "tacz:mk18",
+                "tacz:urgi",
+                "tacz:qr_24",
+                "tacz:qbz_191",
+                "tacz:spr15hb",
+                "tacz:fn_fal",
+                "tacz:scar_mk20",
+                "tacz:lonetrail",
+                "tacz:pkm",
+                "tacz:rpg7",
+                "tacz:m320"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacz:scar_h",
+                "tacz:aa12",
+                "tacz:m249",
+                "tacz:ai_awp",
+                "tacz:m95",
+                "tacz:m107",
+                "tacz:minigun",
+                "tacz:fn_evolys",
+                "tacz:hcar",
+                "tacz:mcx_spear_lt",
+                "tacz:mrad",
+                "tacz:hm50b"
+              ],
+              "legendary": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:blueprint",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "tacztycoon:random_blueprint",
+              "guns": [
+                "tacztycoon:vanguard",
+                "tacztycoon:viper",
+                "tacztycoon:longbow",
+                "tacztycoon:thumper",
+                "tacztycoon:warden",
+                "tacztycoon:reaper",
+                "tacztycoon:goliath"
+              ],
+              "legendary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 5
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 40,
+                "max": 64
+              }
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AmmoId:\"tacz:556x45\"}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 40,
+                "max": 64
+              }
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AmmoId:\"tacz:762x39\"}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 20,
+                "max": 40
+              }
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AmmoId:\"tacz:308\"}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:hmg_belt",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:autocannon_rounds",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:fuel_canister",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:military_receiver",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:military_barrel",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:military_trigger_group",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:military_stock",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:elite_receiver",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:elite_barrel",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:elite_trigger_group",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:elite_stock",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:diesel_engine",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:armour_plate",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:cash_brick",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacztycoon:cash_bundle",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

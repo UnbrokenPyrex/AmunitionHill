@@ -85,6 +85,10 @@ jobs:
             cat ../.github/scripts/machine_check.txt
             sleep 3
             echo "tycoon top"; sleep 3
+            cat ../.github/scripts/v713_test.txt
+            sleep 35
+            cat ../.github/scripts/v713_check.txt
+            sleep 3
             echo "reload"; sleep 25
             echo "stop"
           ) > console_in &
@@ -94,6 +98,13 @@ jobs:
           cd server
           echo "===== tycoon lines ====="
           grep -iE "tacztycoon|tycoon" logs/latest.log | head -n 80 || true
+          CRASHED=0
+          for f in crash-reports/*.txt; do [ -f "$f" ] && { echo "===== CRASH $f"; head -n 90 "$f"; CRASHED=1; }; done
+          [ "$CRASHED" = 0 ] || { echo "::error::the server crashed"; exit 1; }
+          echo "===== last lines of the server log ====="
+          tail -n 25 logs/latest.log | cut -c1-250
+          echo "===== 7.13 lines ====="
+          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|does not dig|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
           echo "===== loaded mods ====="
           ls mods
           echo "===== problems mentioning this mod ====="
@@ -136,7 +147,7 @@ jobs:
           grep -q "drafting: [1-9][0-9]* blueprints" logs/latest.log || { echo "::error::no Drafting Table recipes loaded"; exit 1; }
           n=$(grep -c "Generated structure" logs/latest.log || true)
           echo "structures placed: $n"
-          [ "$n" -ge 6 ] || { echo "::error::only $n of 6 structures could be placed"; grep -iE "place|structure" logs/latest.log | tail -n 20; exit 1; }
+          [ "$n" -ge 11 ] || { echo "::error::only $n of 11 structures could be placed"; grep -iE "place|structure|not loaded|Failed to" logs/latest.log | grep -v "Generated structure" | tail -n 20; exit 1; }
           grep -q "Test passed" logs/latest.log || { echo "::error::the frag grenade did not go off (armor stand still there)"; grep -i "Test failed" logs/latest.log; exit 1; }
           echo "===== multiblocks and bench automation ====="
           grep -E "Multiblock form at|disassembled OK|blocks restored OK" logs/latest.log | cut -c1-300 || true
@@ -158,6 +169,21 @@ jobs:
           grep "Cover test" logs/latest.log || true
           grep -q "Cover test: sealed room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager in a sealed room"; exit 1; }
           grep -q "Cover test: barred room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager behind iron bars"; exit 1; }
+          echo "===== 7.13: world events, base defence, horde breaching ====="
+          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|does not dig|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
+          for ev in supply_drop crash_site outbreak convoy; do
+            grep -q "TaCZ Tycoon world event: $ev at" logs/latest.log || { echo "::error::the $ev event did not start"; exit 1; }
+          done
+          grep "620, 201, 620 has the following block data" logs/latest.log | grep -q "tacztycoon:gameplay/supply_drop" || { echo "::error::the supply drop crate has no cargo"; exit 1; }
+          grep -q "Event test: nest placed" logs/latest.log || { echo "::error::the outbreak placed no nest"; exit 1; }
+          grep -q "Event test: crash wreck placed" logs/latest.log || { echo "::error::the crash site has no wreck"; exit 1; }
+          grep -q "Event test: convoy placed" logs/latest.log || { echo "::error::the convoy has no vehicles"; exit 1; }
+          grep -q "world events: supply_drop at" logs/latest.log || { echo "::error::the event list does not show the supply drop"; exit 1; }
+          grep -q "Defence test: landmine went off" logs/latest.log || { echo "::error::the landmine did not go off under a husk"; exit 1; }
+          grep -q "Defence test: claymore went off" logs/latest.log || { echo "::error::the claymore did not fire at a husk in front of it"; exit 1; }
+          grep -q "Defence test: claymore hit" logs/latest.log || { echo "::error::the claymore did not hurt the husk"; exit 1; }
+          grep -q "Defence test: wire cuts" logs/latest.log || { echo "::error::barbed wire did not hurt the husk"; exit 1; }
+          grep -q "broke through minecraft:oak_planks" logs/latest.log || { echo "::error::the horde juggernaut did not break into the plank box"; exit 1; }
           grep -q "Cover test: open ground hit" logs/latest.log || { echo "::error::the armed undead never hit the villager in the open (aiming and firing broken?)"; exit 1; }
           grep -E "44, 121, 9 has the following block data: [1-9]" logs/latest.log || { echo "::error::the Sentry Turret counted no kills"; exit 1; }
           if grep -E "46, 121, 13 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot"; then
@@ -211,8 +237,10 @@ jobs:
           curl -sSLfo installer.jar https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-installer.jar
           java -jar installer.jar --installServer > install.log 2>&1 || (tail -n 50 install.log; exit 1)
           echo "eula=true" > eula.txt
-          printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=5\nsimulation-distance=4\nlevel-type=minecraft\\:flat\ngenerate-structures=false\n' > server.properties
+          printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=5\nsimulation-distance=4\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nallow-flight=true\n' > server.properties
           cp ../jar/*.jar mods/
+          mkdir -p config
+          printf '[worldEvents]\n\tenabled = false\n' > config/tacztycoon-common.toml
           cd ..
           python3 .github/scripts/fetch_mods.py server/mods
           cp server/mods/*.jar client/mods/
@@ -535,6 +563,80 @@ jobs:
             xdotool key n; sleep 2; shot 118_quest_detail
             xdotool mousemove 900 300; sleep 0.3; xdotool click 4; sleep 0.3; xdotool click 4; sleep 1.5; shot 119_quest_zoom
             xdotool key Escape; sleep 2
+            # 7.13: base defence at night (spotlights lock on and outline the husks), by day, then world events
+            cmd < .github/scripts/showcase_defence.txt
+            echo "tp TycoonCI 510.5 -50 499.5 facing 510 -60 520" | cmd
+            shot 120_defence_night 8
+            echo "tp TycoonCI 490.5 -57 518.5 facing 510 -59 528" | cmd
+            shot 121_spotlight_side 3
+            echo "time set 6000" | cmd
+            echo "tp TycoonCI 510.5 -50 499.5 facing 510 -60 520" | cmd
+            shot 122_defence_day 4
+            echo "kill @e[tag=showdef]" | cmd
+            echo "gamemode creative TycoonCI" | cmd
+            echo "tp TycoonCI 540.5 -60 462.5 0 -38" | cmd
+            echo "tycoon admin event at supply_drop 540 -60 486" | cmd
+            shot 123_supply_drop_falling 4
+            shot 124_supply_drop_low 9
+            echo "tp TycoonCI 540.5 -59 479.5 facing 540 -59 486" | cmd
+            shot 125_supply_crate 6
+            echo "tycoon admin event at crash_site 572 -60 470" | cmd
+            echo "tp TycoonCI 560.5 -56 456.5 facing 572 -59 470" | cmd
+            shot 126_crash_site 5
+            echo "tycoon admin event at outbreak 520 -60 470" | cmd
+            echo "tp TycoonCI 520.5 -57 462.5 facing 520 -60 470" | cmd
+            shot 127_outbreak 5
+            echo "tycoon admin event at convoy 580 -60 520" | cmd
+            echo "tp TycoonCI 568.5 -55 506.5 facing 580 -60 520" | cmd
+            shot 128_convoy 5
+            # the HUD compass and the Field Radio
+            echo "tp TycoonCI 540.5 -60 470.5 -120 0" | cmd
+            echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:field_radio" | cmd
+            shot 129_hud_compass 3
+            xdotool mousemove 640 360; sleep 0.3; xdotool click 3; sleep 0.6; shot 130_radio_opening; sleep 2; shot 130_radio
+            xdotool mousemove 900 330; sleep 0.3; xdotool click 1; sleep 1; shot 131_radio_tracked
+            xdotool key Escape; sleep 1
+            echo "tycoon admin event list" | cmd
+            echo "tp TycoonCI 540.5 -60 483.5 facing 540 -60 486" | cmd
+            sleep 1
+            echo "tycoon admin open TycoonCI 540 -60 486" | cmd
+            shot 132_crate_open 3
+            xdotool key Escape; sleep 1
+            echo "summon tacztycoon:wreck 534.5 -60 470.5 {Variant:\"battle_tank\",Tags:[\"scavtest\"]}" | cmd
+            sleep 2
+            echo "tycoon admin interact TycoonCI @e[tag=scavtest,limit=1]" | cmd
+            echo "tycoon admin event start supply_drop TycoonCI" | cmd
+            sleep 2
+            echo "tycoon admin event clear" | cmd
+            echo "kill @e[type=#tacztycoon:armed_undead]" | cmd
+            # a horde juggernaut breaking into a sealed box with the player in it
+            echo "gamemode survival TycoonCI" | cmd
+            echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
+            echo "fill 465 -60 465 475 -56 475 minecraft:air" | cmd
+            echo "fill 467 -60 467 473 -57 473 minecraft:cobblestone hollow" | cmd
+            echo "fill 469 -59 467 471 -58 467 minecraft:glass" | cmd
+            echo "tp TycoonCI 470.5 -59 469.5 facing 470 -58.5 455" | cmd
+            sleep 1
+            echo "tycoon admin breach 470 -60 470" | cmd
+            shot 136_breach_coming 10
+            shot 137_breach_cracks 8
+            shot 138_breach_through 8
+            echo "kill @e[type=#tacztycoon:armed_undead]" | cmd
+            # the wasteland structures
+            echo "gamemode spectator TycoonCI" | cmd
+            echo "forceload add 600 280 780 340" | cmd
+            echo "place template tacztycoon:ruined_house 600 -61 300" | cmd
+            echo "place template tacztycoon:gas_station 630 -61 300" | cmd
+            echo "place template tacztycoon:roadblock 665 -61 300" | cmd
+            echo "place template tacztycoon:quarantine_camp 700 -61 300" | cmd
+            echo "place template tacztycoon:crash_site 740 -61 300" | cmd
+            sleep 8
+            n=0
+            for x in 600 630 665 700 740; do
+              n=$((n+1))
+              echo "tp TycoonCI $((x - 6)).5 -50 $((300 - 8)).5 facing $((x + 9)) -60 $((300 + 7))" | cmd
+              shot "13${n}_wasteland_$x" 6
+            done
             # a tip on the death screen
             echo "kill TycoonCI" | cmd
             shot 107_death_tip 4
@@ -572,6 +674,18 @@ jobs:
           grep -q "evac helicopter landed" "$LOG" || { echo "::error::the helicopter did not land"; exit 1; }
           grep -q "TycoonCI was evacuated" "$LOG" || { echo "::error::nobody was evacuated"; exit 1; }
           grep -q "Finale phase 0, landing zone none, evacuated true" "$LOG" || { echo "::error::the operation did not finish after the evac"; exit 1; }
+      - name: Check world events (server log)
+        run: |
+          LOG=server/logs/latest.log
+          grep -q "TycoonCI joined the game" "$LOG" || { echo "::warning::client never joined; skipping"; exit 0; }
+          grep -E "world event|stripped a|TycoonCI (was|died|fell|blew|hit|lost connection)|Flying is not|Used Supply|Interacted with" "$LOG" | cut -c1-220 || true
+          grep -q "world event: the supply drop landed at" "$LOG" || { echo "::error::the supply drop never landed"; exit 1; }
+          grep -q "world event: supply_drop secured by TycoonCI" "$LOG" || { echo "::error::opening the crate did not secure the event"; exit 1; }
+          grep -q "guards came for the" "$LOG" || { echo "::error::no guards turned up at an event"; exit 1; }
+          grep -q "TycoonCI stripped a battle_tank wreck" "$LOG" || { echo "::error::scavenging a wreck failed"; exit 1; }
+          grep -E "breach test|goes for|broke through|does not dig" "$LOG" | cut -c1-220 | tail -n 8 || true
+          grep -q "broke through minecraft:" "$LOG" || echo "::warning::the juggernaut did not break into the player's box" 
+          grep -q "has made the advancement \[Care Package\]" "$LOG" || { echo "::error::the supply drop advancement was not granted"; exit 1; }
       - name: Check the vehicles (server log)
         run: |
           LOG=server/logs/latest.log

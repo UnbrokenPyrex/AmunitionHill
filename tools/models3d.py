@@ -44,6 +44,8 @@ PAL = {
     'brick': shades('#24100a', '#45190f', '#682616', '#8a3820', '#a8492b'),
     'ceramic': shades('#2a2622', '#45403a', '#625a51', '#7f766b', '#a39889'),
     'green': shades('#0b1f10', '#14381c', '#1f532b', '#2d7038', '#3f8f4a'),
+    'flesh': shades('#1a0c1c', '#3a1838', '#5c2a4e', '#7e4262', '#a8687e'),
+    'bone': shades('#3a3428', '#5e5644', '#857a62', '#ab9f84', '#d2c7aa'),
 }
 
 
@@ -538,6 +540,71 @@ def paint_sensor(img, x0, y0, w, h, rng, lit):
     _px(img, cx - 1, cy - 1, hexc('#ffb0a0'))
 
 
+def paint_camo(img, x0, y0, w, h, rng):
+    """Woodland camouflage over olive paint: blotches of dark green, brown and black."""
+    paint_panel(img, x0, y0, w, h, PAL['olive'], rng, rivets=False)
+    nr = _np_rng(rng)
+    base = np.asarray(img.crop((x0, y0, x0 + w, y0 + h)), np.float32).copy()
+    for col, thr in (([38, 58, 30], 0.62), ([74, 56, 34], 0.66), ([20, 22, 16], 0.72)):
+        blob = _smooth(nr, w, h, max(3, min(w, h) // 3))
+        base[blob > thr, :3] = base[blob > thr, :3] * 0.3 + np.array(col, np.float32) * 0.7
+    _put(img, x0, y0, base)
+
+
+def paint_stencil(img, x0, y0, w, h, rng):
+    """An olive crate panel with yellow stencilled markings (a band and a block of 'letters')."""
+    paint_panel(img, x0, y0, w, h, PAL['olive'], rng, rivets=w >= 8 * HD)
+    if w < 6 * HD or h < 5 * HD:
+        return
+    a = np.asarray(img.crop((x0, y0, x0 + w, y0 + h)), np.float32).copy()
+    yel = np.array([214, 186, 72], np.float32)
+    bx0, bx1 = w // 5, w - w // 5
+    by = h // 3
+    lh = max(2, 2 * HD)
+    for k in range(bx0, bx1):
+        if (k - bx0) % (2 * HD + 1) < 2 * HD and rng.random() < 0.92:
+            a[by:by + lh, k, :3] = a[by:by + lh, k, :3] * 0.2 + yel * 0.8
+    for k in range(bx0, bx1):
+        if (k - bx0) % (3 * HD) < 2 * HD and rng.random() < 0.8:
+            a[by + lh + HD:by + lh + HD + max(1, HD), k, :3] = a[by + lh + HD:by + lh + HD + max(1, HD), k, :3] * 0.3 + yel * 0.7
+    _put(img, x0, y0, a)
+
+
+def paint_flesh(img, x0, y0, w, h, rng, lit, frame):
+    """A diseased, pulsing mass: mottled purple tissue with dark veins and sickly green spots."""
+    nr = _np_rng(rng)
+    t = 0.45 + (_smooth(nr, w, h, max(2, min(w, h) // 3)) - 0.5) * 0.6 + (nr.random((h, w)) - 0.5) * 0.12
+    a = np.zeros((h, w, 4), np.float32)
+    a[..., 3] = 255
+    a[..., :3] = _ramp(PAL['flesh'], t)
+    veins = _smooth(nr, w, h, max(2, min(w, h) // 4))
+    v = np.abs(veins - 0.5) < 0.035
+    a[v, :3] = a[v, :3] * 0.35
+    spots = _smooth(nr, w, h, max(2, min(w, h) // 5)) > 0.72
+    pulse = 0.75 + 0.25 * math.sin(frame / FRAMES * math.tau) if lit else 0.6
+    a[spots, :3] = a[spots, :3] * 0.3 + np.array([120, 210, 70], np.float32) * 0.7 * pulse
+    _put(img, x0, y0, a)
+
+
+def paint_lens(img, x0, y0, w, h, rng, lit):
+    """A searchlight lens: concentric rings of ribbed glass, blazing white when lit."""
+    a = np.zeros((h, w, 4), np.float32)
+    a[..., 3] = 255
+    ys, xs = np.mgrid[0:h, 0:w]
+    cx, cy = (w - 1) / 2.0, (h - 1) / 2.0
+    d = np.sqrt(((xs - cx) / max(1.0, w / 2.0)) ** 2 + ((ys - cy) / max(1.0, h / 2.0)) ** 2)
+    ring = (np.floor(d * 5) % 2).astype(np.float32)
+    if lit:
+        base = np.array([255, 246, 220], np.float32)
+        a[..., :3] = base * (1.0 - 0.12 * ring)[..., None] * np.clip(1.15 - d * 0.35, 0.7, 1.0)[..., None]
+    else:
+        base = np.array([120, 132, 140], np.float32)
+        a[..., :3] = base * (0.75 + 0.25 * ring)[..., None] * np.clip(1.1 - d * 0.4, 0.5, 1.0)[..., None]
+        hl = (xs < cx) & (ys < cy) & (d > 0.45) & (d < 0.6)
+        a[hl, :3] = [215, 225, 235]
+    _put(img, x0, y0, a)
+
+
 def paint(img, mat, rect, face, rng, lit, frame):
     x0, y0, w, h = rect
     side = face not in ('up', 'down')
@@ -593,11 +660,21 @@ def paint(img, mat, rect, face, rng, lit, frame):
         paint_awning(img, x0, y0, w, h, rng)
     elif mat == 'sensor':
         paint_sensor(img, x0, y0, w, h, rng, lit)
+    elif mat == 'camo':
+        paint_camo(img, x0, y0, w, h, rng)
+    elif mat == 'stencil':
+        paint_stencil(img, x0, y0, w, h, rng)
+    elif mat == 'flesh':
+        paint_flesh(img, x0, y0, w, h, rng, lit, frame)
+    elif mat == 'bone':
+        paint_noise(img, x0, y0, w, h, PAL['bone'], rng)
+    elif mat == 'lens':
+        paint_lens(img, x0, y0, w, h, rng, lit)
     else:
         raise ValueError(mat)
 
 
-GLOWING = {'screen', 'fire_door', 'molten', 'lamp_red', 'lamp_green', 'lamp_amber', 'gauge'}
+GLOWING = {'screen', 'fire_door', 'molten', 'lamp_red', 'lamp_green', 'lamp_amber', 'gauge', 'lens', 'flesh'}
 
 
 # ------------------------------------------------------------------------------------------------- building
@@ -967,6 +1044,73 @@ EVAC_BEACON = [
     B((10, 10.5, 9.5), (13.5, 13.5, 10.5), 'chrome', rot=(22.5, 'x', (11.75, 10.5, 10))),
     B((11.5, 10.5, 10), (12, 12, 10.5), 'dark'),
     B((4, 9.5, 11), (6, 12, 12), 'brass'),
+]
+
+
+# ------------------------------------------------------------------------------------------------- base defence
+# Landmine: a flat camouflaged disc (two crossed slabs) with a steel pressure plate and fuse on top.
+LANDMINE = [
+    B((5, 0, 3.5), (11, 1.1, 12.5), 'camo'), B((3.5, 0, 5), (12.5, 1.1, 11), 'camo'),
+    B((4.25, 0, 4.25), (11.75, 1.2, 11.75), 'camo'),
+    B((5.5, 1.1, 5.5), (10.5, 1.7, 10.5), 'olive'),
+    B((7, 1.7, 7), (9, 2.3, 9), 'chrome'),
+    B((10.5, 0.5, 7.5), (13, 1.0, 8.5), 'dark'),
+]
+
+# Claymore: a curved camouflaged box on folding legs, the stencilled front facing north (the way it fires), a detonator
+# on top with its wire trailing back.
+CLAYMORE = [
+    B((4.5, 2.5, 7), (11.5, 8, 9.5), 'camo', faces={'north': 'stencil'}),
+    B((2.6, 2.5, 7.6), (4.8, 8, 10), 'camo', rot=(22.5, 'y', (4.8, 5, 8.8))),
+    B((11.2, 2.5, 7.6), (13.4, 8, 10), 'camo', rot=(-22.5, 'y', (11.2, 5, 8.8))),
+    B((4, 0, 8.5), (4.6, 2.8, 9.1), 'dark', rot=(22.5, 'x', (4.3, 2.6, 8.8))),
+    B((11.4, 0, 8.5), (12, 2.8, 9.1), 'dark', rot=(22.5, 'x', (11.7, 2.6, 8.8))),
+    B((4, 0, 10.2), (4.6, 2.8, 10.8), 'dark', rot=(-22.5, 'x', (4.3, 2.6, 10.5))),
+    B((11.4, 0, 10.2), (12, 2.8, 10.8), 'dark', rot=(-22.5, 'x', (11.7, 2.6, 10.5))),
+    B((7.4, 8, 8), (8.6, 9.4, 9), 'brass'),
+    B((7.75, 8.6, 9), (8.25, 9.0, 13), 'dark'),
+    B((7.5, 0, 12.5), (8.5, 0.6, 15), 'dark'),
+]
+
+# Spotlight: a base plate and pedestal (static), a yoke that turns (head), and the lamp drum that tilts on its axle at
+# y = 11 (lamp), its lens facing north.
+SPOTLIGHT = [
+    B((3, 0, 3), (13, 2, 13), 'gunmetal', faces={d: 'hazard_band' for d in ('north', 'south', 'east', 'west')}),
+    B((6, 2, 6), (10, 6, 10), 'dark', faces={'south': 'port_energy'}),
+    B((5, 6, 5), (11, 7, 11), 'gunmetal'),
+    B((4, 7, 6.5), (12, 8, 9.5), 'olive', part='head'),
+    B((3, 7, 7), (4.5, 13, 9), 'olive', part='head'), B((11.5, 7, 7), (13, 13, 9), 'olive', part='head'),
+    B((4.5, 8.5, 3.5), (11.5, 13.5, 12), 'olive', faces={'up': 'vent'}, part='lamp'),
+    B((5.25, 9.25, 3), (10.75, 12.75, 3.5), 'lens', part='lamp'),
+    B((4.5, 13, 2.5), (11.5, 13.5, 3.5), 'gunmetal', part='lamp'), B((4.5, 8.5, 2.5), (11.5, 9.25, 3.5), 'gunmetal', part='lamp'),
+    B((4.5, 9.25, 2.5), (5.25, 13, 3.5), 'gunmetal', part='lamp'), B((10.75, 9.25, 2.5), (11.5, 13, 3.5), 'gunmetal', part='lamp'),
+    B((5.5, 9.5, 12), (10.5, 12.5, 13.5), 'vent', part='lamp'),
+    B((3.5, 10.5, 7.5), (4.5, 11.5, 8.5), 'chrome', part='lamp'), B((11.5, 10.5, 7.5), (12.5, 11.5, 8.5), 'chrome', part='lamp'),
+    B((7.25, 13.5, 6), (8.75, 14.5, 10), 'dark', part='lamp'),
+]
+
+# Supply crate: a stencilled olive crate with dark corner posts, straps over the lid and rope handles; the signal version
+# carries a burning red flare stick on the lid.
+SUPPLY_CRATE = [
+    B((1.5, 0, 1.5), (14.5, 12.5, 14.5), 'olive', faces={'north': 'stencil', 'south': 'stencil'}),
+    B((1, 12.5, 1), (15, 13.5, 15), 'olive', faces={'up': 'wood'}),
+    B((1, 0, 1), (2.5, 13, 2.5), 'dark'), B((13.5, 0, 1), (15, 13, 2.5), 'dark'),
+    B((1, 0, 13.5), (2.5, 13, 15), 'dark'), B((13.5, 0, 13.5), (15, 13, 15), 'dark'),
+    B((4, 13.5, 1), (5.5, 14, 15), 'dark'), B((10.5, 13.5, 1), (12, 14, 15), 'dark'),
+    B((0.5, 7, 6), (1, 8, 10), 'tan'), B((15, 7, 6), (15.5, 8, 10), 'tan'),
+    B((7.25, 14, 7.25), (8.75, 17.5, 8.75), 'lamp_red', part='flare'),
+    B((7, 13.9, 7), (9, 14.6, 9), 'dark', part='flare'),
+]
+
+# Zombie nest: a heaving mound of diseased flesh round a ribcage, with glowing pustules.
+ZOMBIE_NEST = [
+    B((1.5, 0, 1.5), (14.5, 5.5, 14.5), 'flesh'),
+    B((3, 5, 3), (13, 9.5, 13), 'flesh', rot=(22.5, 'y', (8, 7, 8))),
+    B((5, 9, 5), (11, 12.5, 11), 'flesh'),
+    B((2, 2, 7), (14, 3.2, 8.2), 'bone'), B((2.5, 5, 7.2), (13.5, 6, 8.2), 'bone', rot=(-22.5, 'z', (8, 5.5, 7.7))),
+    B((4, 7, 7.3), (12, 7.8, 8.1), 'bone', rot=(22.5, 'z', (8, 7.4, 7.7))),
+    B((1, 0, 11), (4, 3, 14), 'flesh'), B((12, 0, 1.5), (15, 2.5, 4.5), 'flesh'),
+    B((7, 12, 7), (9, 13, 9), 'bone'),
 ]
 
 

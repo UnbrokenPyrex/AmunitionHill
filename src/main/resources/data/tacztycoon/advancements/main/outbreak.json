@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/world_event",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:zombie_nest"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.outbreak.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.outbreak.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "outbreak"
+      }
+    }
+  }
+}

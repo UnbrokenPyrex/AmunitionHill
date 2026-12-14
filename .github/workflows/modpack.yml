@@ -113,7 +113,7 @@ jobs:
           echo "===== quests ====="
           grep -h "TaCZ Tycoon quests" logs/latest.log | cut -c1-250 | head -n 30 || true
           if grep -q "TaCZ Tycoon quests: problem" logs/latest.log; then echo "::error::the quest book names something that is not in the game"; exit 1; fi
-          grep -q "TaCZ Tycoon quests: 7 chapters, [0-9]* quests loaded" logs/latest.log || { echo "::error::the quest book did not load its 7 chapters"; exit 1; }
+          grep -q "TaCZ Tycoon quests: 9 chapters, [0-9]* quests loaded" logs/latest.log || { echo "::error::the quest book did not load its 9 chapters"; exit 1; }
           grep -q "TaCZ Tycoon quests: checked [0-9]* quests, 0 problems" logs/latest.log || { echo "::error::the quest book was not checked"; exit 1; }
           grep -q "\[Last Stand\] Hardcore rules are on: difficulty Hard (locked), death is final$" logs/latest.log \
             || { echo "::error::the server is not running hardcore"; exit 1; }
@@ -187,6 +187,9 @@ jobs:
           tail -n 2 install.log
           sed -i 's/^-Xms6G/-Xms2G/; s/^-Xmx10G/-Xmx4G/' user_jvm_args.txt
           printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=6\nsimulation-distance=5\nallow-flight=true\n' > server.properties
+          # no random world events during the screenshots (the test starts one itself)
+          sed -i '/^\[worldEvents\]/,/^\[/ s/^\tenabled = true/\tenabled = false/' config/tacztycoon-common.toml
+          grep -A2 "^\[worldEvents\]" config/tacztycoon-common.toml
           cd ..
           mkdir -p client/mods
           python3 .github/scripts/modpack_client.py build/Ammunition-Hill-*.mrpack client
@@ -320,6 +323,17 @@ jobs:
             xdotool key F1; sleep 2
             echo "execute as TycoonCI at @s run tp @s ~3 ~-9 ~3 0 10" | cmd
           fi
+          # a world event in the pack: the radio call, the HUD compass, the Field Radio
+          echo "kill @e[type=!minecraft:player]" | cmd
+          echo "gamemode survival TycoonCI" | cmd
+          echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
+          echo "tycoon admin event start supply_drop TycoonCI" | cmd
+          sleep 4; shot 09e_event_called
+          echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:field_radio" | cmd
+          sleep 1; xdotool mousemove 640 360; xdotool click 3; sleep 2.5; shot 09f_field_radio
+          xdotool key Escape; sleep 1
+          echo "tycoon admin event clear" | cmd
+          echo "gamemode creative TycoonCI" | cmd
           # a quest finishing: the toast, then the reward waiting in the book
           echo "tycoon admin quests complete TycoonCI last_stand/logs" | cmd
           sleep 1.5; shot 09b_quest_toast

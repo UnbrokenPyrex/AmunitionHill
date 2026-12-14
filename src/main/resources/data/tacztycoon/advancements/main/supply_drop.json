@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/world_event",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:supply_crate"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.supply_drop.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.supply_drop.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "supply_drop"
+      }
+    }
+  }
+}

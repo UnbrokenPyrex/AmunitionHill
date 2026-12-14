@@ -93,6 +93,44 @@ public final class ModBlocks {
                     .strength(8.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion().requiresCorrectToolForDrops()
                     .lightLevel(s -> 7)));
 
+    // base defence
+    public static final RegistryObject<Block> BARBED_WIRE = BLOCKS.register("barbed_wire",
+            () -> new com.tacztycoon.defence.BarbedWireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).noCollission()
+                    .strength(1.0F, 2.0F).sound(SoundType.CHAIN).noOcclusion().forceSolidOn()));
+    public static final RegistryObject<Block> SANDBAGS = BLOCKS.register("sandbags",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(1.5F, 30.0F).sound(SoundType.SAND)));
+    public static final RegistryObject<Block> WOODEN_BARRICADE = BLOCKS.register("wooden_barricade",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F, 6.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> REINFORCED_CONCRETE = BLOCKS.register("reinforced_concrete",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops().strength(6.0F, 1200.0F).sound(SoundType.STONE)));
+    public static final RegistryObject<Block> STEEL_GATE = BLOCKS.register("steel_gate",
+            () -> new com.tacztycoon.defence.SteelGateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops().strength(8.0F, 1200.0F).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final RegistryObject<Block> LANDMINE = BLOCKS.register("landmine",
+            () -> new com.tacztycoon.defence.LandmineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).noCollission()
+                    .strength(0.5F, 0.5F).sound(SoundType.METAL).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final RegistryObject<Block> CLAYMORE = BLOCKS.register("claymore",
+            () -> new com.tacztycoon.defence.ClaymoreBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).noCollission()
+                    .strength(0.5F, 0.5F).sound(SoundType.METAL).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final RegistryObject<Block> SPOTLIGHT = BLOCKS.register("spotlight",
+            () -> new com.tacztycoon.defence.SpotlightBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
+                    .lightLevel(s -> s.getValue(com.tacztycoon.defence.SpotlightBlock.LIT) ? 15 : 0)));
+
+    // world events
+    public static final RegistryObject<Block> SUPPLY_CRATE = BLOCKS.register("supply_crate",
+            () -> new com.tacztycoon.worldevent.SupplyCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
+                    .instrument(NoteBlockInstrument.BASS).strength(2.5F, 6.0F).sound(SoundType.WOOD).noLootTable()
+                    .lightLevel(s -> s.getValue(com.tacztycoon.worldevent.SupplyCrateBlock.SIGNAL) ? 9 : 0)));
+    public static final RegistryObject<Block> ZOMBIE_NEST = BLOCKS.register("zombie_nest",
+            () -> new com.tacztycoon.worldevent.ZombieNestBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+                    .strength(5.0F, 9.0F).sound(SoundType.SCULK).noLootTable().noOcclusion().lightLevel(s -> 6)));
+
     private static RegistryObject<Block> core(String name, MultiblockType type) {
         return BLOCKS.register(name, () -> new MultiblockCoreBlock(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.METAL).strength(5.0F, 12.0F).sound(SoundType.METAL).noOcclusion().noLootTable()

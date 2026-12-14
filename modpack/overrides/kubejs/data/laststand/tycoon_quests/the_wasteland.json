@@ -1,0 +1,231 @@
+{
+ "id": "the_wasteland",
+ "title": "The Wasteland",
+ "icon": "tacztycoon:field_radio",
+ "order": 5,
+ "quests": [
+  {
+   "id": "wl_radio",
+   "x": 0,
+   "y": 2,
+   "icon": "tacztycoon:field_radio",
+   "title": "Field Radio",
+   "subtitle": "Listen in",
+   "text": [
+    "Between horde nights the radio is busy. Every 8 to 16 minutes something happens near a player:",
+    "a supply drop, a helicopter crash, an outbreak or (later) a zombie convoy.",
+    "Each is announced in chat with its distance and direction, and the compass at the top of the screen",
+    "points to it. The Field Radio lists them all on a radar: click one to make the compass point there.",
+    "The first player to open the cargo (or destroy the nest) secures it and the cash."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:field_radio",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 200
+    }
+   ]
+  },
+  {
+   "id": "wl_supply",
+   "x": 1,
+   "y": 1,
+   "icon": "tacztycoon:supply_crate",
+   "title": "Care Package",
+   "subtitle": "Supply drops",
+   "text": [
+    "A crate on a parachute, with red smoke you can see from far away. The dead see it too, and they come."
+   ],
+   "needs": [
+    "wl_radio"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/supply_drop"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "wl_crash",
+   "x": 1,
+   "y": 3,
+   "icon": "minecraft:campfire",
+   "title": "Black Box",
+   "subtitle": "Crash sites",
+   "text": [
+    "A helicopter went down. Its cargo survived; soldier zombies are already on the way.",
+    "The wreck burns for a while; once it is out you can strip it for parts."
+   ],
+   "needs": [
+    "wl_radio"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/crash_site"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "wl_outbreak",
+   "x": 2,
+   "y": 0,
+   "icon": "tacztycoon:zombie_nest",
+   "title": "Burn It Down",
+   "subtitle": "Outbreaks (day 7+)",
+   "text": [
+    "A Zombie Nest keeps sending armed undead while anyone is near. Fight your way in and break it.",
+    "It drops something worth the trouble."
+   ],
+   "needs": [
+    "wl_supply"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/outbreak"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    }
+   ]
+  },
+  {
+   "id": "wl_convoy",
+   "x": 2,
+   "y": 4,
+   "icon": "tacztycoon:technical_kit",
+   "title": "Highway Robbery",
+   "subtitle": "Convoys (day 25+)",
+   "text": [
+    "Zombie-crewed vehicles guarding a cargo crate. Wreck them (grenades, explosives, a vehicle of your own)",
+    "and the cargo is yours: elite parts, blueprints and a lot of ammunition."
+   ],
+   "needs": [
+    "wl_crash"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/convoy"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 3000
+    }
+   ]
+  },
+  {
+   "id": "wl_scavenge",
+   "x": 3,
+   "y": 3,
+   "icon": "tacztycoon:armour_plate",
+   "title": "Picked Clean",
+   "subtitle": "Strip five wrecks",
+   "text": [
+    "Burnt-out vehicles stand in ruins, gas stations, roadblocks and crash sites. Use one to strip it once:",
+    "scrap, plates, wheels, fuel and sometimes a working gun."
+   ],
+   "needs": [
+    "wl_crash"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/scavenger"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacztycoon:fuel_canister",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "wl_journals",
+   "x": 3,
+   "y": 1,
+   "icon": "minecraft:written_book",
+   "title": "What Happened Here",
+   "subtitle": "Survivor journals",
+   "text": [
+    "Ruined houses, gas stations, roadblocks and quarantine camps hold journals the survivors left.",
+    "There are ten. Read them: they explain the drops, the crashes, the nests and the convoys,",
+    "and they all point the same way: the Evac Beacon."
+   ],
+   "needs": [
+    "wl_supply"
+   ],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "wl_responder",
+   "x": 4,
+   "y": 2,
+   "icon": "tacztycoon:field_radio",
+   "title": "First Responder",
+   "subtitle": "25 world events",
+   "text": [
+    "Secure 25 world events."
+   ],
+   "needs": [
+    "wl_outbreak",
+    "wl_convoy",
+    "wl_journals"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/first_responder"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 15000
+    },
+    {
+     "type": "xp",
+     "count": 30
+    }
+   ]
+  }
+ ]
+}

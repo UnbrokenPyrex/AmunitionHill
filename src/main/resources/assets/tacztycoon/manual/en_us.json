@@ -1178,6 +1178,139 @@
       ]
     },
     {
+      "id": "fortify",
+      "title": "Fortify the Base",
+      "icon": "tacztycoon:reinforced_concrete",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "From the **second horde night**, armed undead that cannot reach you walk up to your walls and break through them: you see the cracks spread and hear them hammering. They only break weak blocks (hardness up to 3: wood, stone, cobblestone, bricks, glass, dirt), never blocks with something inside (chests, machines). Juggernauts, demolishers and bosses break through twice as fast."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:reinforced_concrete",
+            "tacztycoon:steel_gate",
+            "tacztycoon:sandbags",
+            "tacztycoon:wooden_barricade"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Reinforced Concrete** and the **Steel Gate** (a door you open by hand) hold: the horde cannot break them, and neither can explosions. Iron blocks and obsidian hold too. **Sandbags** and **Wooden Barricades** are cheap and take four times as long to dig through; sandbags shrug off grenades."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:reinforced_concrete"
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:steel_gate"
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:sandbags"
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:wooden_barricade"
+        },
+        {
+          "type": "heading",
+          "text": "Wire and mines"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:barbed_wire",
+            "tacztycoon:landmine",
+            "tacztycoon:claymore"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Barbed Wire** slows everything that walks into it and cuts hostile mobs every second. Mobs walk round it while they can, so it funnels a horde into a kill zone. Vehicles crush it."
+        },
+        {
+          "type": "text",
+          "text": "A **Landmine** goes off when a hostile mob or a zombie vehicle steps on it; players walk over it safely. A **Claymore** faces the way you look when you place it and fires a cone of fragments 9 blocks out when a hostile mob walks in front of it. Neither damages your blocks."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:barbed_wire"
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:landmine"
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:claymore"
+        },
+        {
+          "type": "heading",
+          "text": "Spotlights"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:spotlight"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "A **Spotlight** on FE sweeps the dark at night and during waves, locks onto the nearest hostile mob it can see (40 blocks), follows it and gives it a glowing outline every player can see, through walls. Redstone turns it off."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:spotlight"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "World Events",
+      "icon": "tacztycoon:field_radio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Between horde nights the radio is busy. Every 8 to 16 minutes something happens 60 to 130 blocks from a player:"
+        },
+        {
+          "type": "text",
+          "text": "**Supply Drop**: a crate on a parachute with red smoke. **Crash Site**: a burning helicopter and its cargo. **Outbreak** (day 5+): a **Zombie Nest** that keeps sending armed undead until destroyed. **Zombie Convoy** (day 10+): zombie-crewed vehicles guarding a cargo crate."
+        },
+        {
+          "type": "text",
+          "text": "Each is announced in chat with its distance and direction, and a compass at the top of the screen points to it. Armed undead turn up when you get close. The first player to open the **Supply Crate** (or destroy the nest) secures the event and its cash reward. Events last 20 minutes and never happen on horde nights."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:field_radio",
+            "tacztycoon:supply_crate",
+            "tacztycoon:zombie_nest"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The **Field Radio** lists every event around you on a radar, with its distance, time left and reward. Click one and the compass points to it."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:field_radio"
+        },
+        {
+          "type": "heading",
+          "text": "The wasteland"
+        },
+        {
+          "type": "text",
+          "text": "Ruined houses, gas stations, military roadblocks, quarantine camps and old crash sites dot the world. Their chests hold supplies, and the burnt-out **wrecks** beside them can be stripped once for parts, fuel and ammo (use them). Survivors left journals in them: read them for what happened here."
+        }
+      ]
+    },
+    {
       "id": "finale",
       "title": "Operation Last Stand",
       "icon": "tacztycoon:evac_beacon",

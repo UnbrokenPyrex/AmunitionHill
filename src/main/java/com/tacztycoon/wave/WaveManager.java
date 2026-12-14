@@ -57,6 +57,8 @@ import java.util.UUID;
 @Mod.EventBusSubscriber(modid = TaczTycoon.MODID)
 public final class WaveManager {
     private static final Map<UUID, Wave> WAVES = new LinkedHashMap<>();
+    /** Breach test: the juggernaut's target (kept on it each check, like a horde keeps going for its player). */
+    private static final Map<UUID, UUID> BREACH_TARGETS = new java.util.HashMap<>();
     public static final ResourceLocation REWARD_LOOT = TaczTycoon.id("gameplay/horde_reward");
 
     private WaveManager() {
@@ -64,6 +66,16 @@ public final class WaveManager {
 
     public static Collection<Wave> active() {
         return WAVES.values();
+    }
+
+    @Nullable
+    public static Wave byId(@Nullable UUID id) {
+        return id == null ? null : WAVES.get(id);
+    }
+
+    /** Any wave or horde in progress (world events wait for it to end). */
+    public static boolean anyActive() {
+        return !WAVES.isEmpty();
     }
 
     @Nullable
@@ -161,6 +173,43 @@ public final class WaveManager {
             w.end(false, Component.translatable("message.tacztycoon.wave_stopped"));
         }
         return n;
+    }
+
+    /**
+     * Breach test: a juggernaut in a late-horde wave (no players needed) near a spot. It goes for whatever it can target
+     * there and breaks through weak blocks in its way. The test wave ends by itself after 30 seconds.
+     */
+    @Nullable
+    public static TycoonEnemy breachTest(ServerLevel level, BlockPos pos) {
+        Wave w = new Wave(UUID.randomUUID(), level, pos, 1, true);
+        w.tier = 99;
+        w.wave = 1;
+        w.lonelyTicks = -1200; // no players near: give it a minute and a half before the test wave gives up
+        WAVES.put(w.id, w);
+        BlockPos spot = findSpot(level, pos, level.getRandom(), 4, 7);
+        TycoonEnemy mob = w.spawnOne(EnemyKind.JUGGERNAUT, spot != null ? spot : pos);
+        List<net.minecraft.world.entity.LivingEntity> shutIn = new ArrayList<>(level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                new net.minecraft.world.phys.AABB(pos).inflate(6.0D), e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.monster.Enemy)));
+        if (shutIn.isEmpty()) {
+            // nobody there: shut a villager in at the spot (stand it on the block above)
+            net.minecraft.world.entity.npc.Villager v = EntityType.VILLAGER.create(level);
+            if (v != null) {
+                v.moveTo(pos.getX() + 0.5D, pos.getY() + 1, pos.getZ() + 0.5D, 0.0F, 0.0F);
+                v.setNoAi(true);
+                v.setPersistenceRequired();
+                level.addFreshEntity(v);
+                shutIn.add(v);
+            }
+        }
+        if (mob != null && !shutIn.isEmpty()) {
+            // hordes are told who to go for (no line of sight needed); here it is whoever is shut in near the spot
+            mob.setTarget(shutIn.get(0));
+            BREACH_TARGETS.put(mob.getUUID(), shutIn.get(0).getUUID());
+        }
+        TaczTycoon.LOGGER.info("TaCZ Tycoon breach test at {}: {}, {} shut in, target {}", pos.toShortString(), mob != null ? "juggernaut at "
+                + mob.blockPosition().toShortString() : "no juggernaut", shutIn.size(), mob == null || mob.getTarget() == null ? "none"
+                : mob.getTarget().getType().getDescriptionId());
+        return mob;
     }
 
     /** A zombie vehicle of a wave was wrecked. */
@@ -425,6 +474,14 @@ public final class WaveManager {
             return wave;
         }
 
+        public int tier() {
+            return tier;
+        }
+
+        public boolean isFinale() {
+            return finale;
+        }
+
         public int maxWaves() {
             return maxWaves;
         }
@@ -646,6 +703,12 @@ public final class WaveManager {
 
         void retarget(List<ServerPlayer> online) {
             for (UUID u : alive) {
+                UUID pinned = BREACH_TARGETS.get(u);
+                if (pinned != null && level.getEntity(u) instanceof TycoonEnemy mob && level.getEntity(pinned) instanceof net.minecraft.world.entity.LivingEntity t
+                        && t.isAlive()) {
+                    mob.setTarget(t);
+                    continue;
+                }
                 if (level.getEntity(u) instanceof TycoonEnemy mob && (mob.getTarget() == null || !mob.getTarget().isAlive())) {
                     ServerPlayer best = null;
                     for (ServerPlayer p : online) {
@@ -859,7 +922,7 @@ public final class WaveManager {
 
     /** Somewhere to stand 16-30 blocks away: on the surface if the player is up there, else in the same cave layer. */
     @Nullable
-    static BlockPos findSpot(ServerLevel level, BlockPos around, RandomSource random, int rMin, int rMax) {
+    public static BlockPos findSpot(ServerLevel level, BlockPos around, RandomSource random, int rMin, int rMax) {
         for (int attempt = 0; attempt < 24; attempt++) {
             double a = random.nextDouble() * Math.PI * 2;
             double r = rMin + random.nextDouble() * (rMax - rMin);

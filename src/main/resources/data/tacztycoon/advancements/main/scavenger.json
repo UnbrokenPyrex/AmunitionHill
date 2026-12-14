@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/first_kill",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:armour_plate"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.scavenger.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.scavenger.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "scavenge",
+        "min": 5
+      }
+    }
+  }
+}

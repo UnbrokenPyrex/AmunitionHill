@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "tacztycoon:reinforced_concrete",
+    "tacztycoon:steel_gate",
+    "tacztycoon:evac_beacon",
+    "minecraft:iron_door",
+    "minecraft:iron_trapdoor",
+    "minecraft:iron_bars",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "minecraft:reinforced_deepslate",
+    "minecraft:bedrock"
+  ]
+}

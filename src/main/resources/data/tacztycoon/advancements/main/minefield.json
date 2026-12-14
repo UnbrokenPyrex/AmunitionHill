@@ -1,0 +1,33 @@
+{
+  "parent": "tacztycoon:main/turret",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:claymore"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.minefield.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.minefield.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacztycoon:claymore",
+              "tacztycoon:landmine"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

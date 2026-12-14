@@ -2,7 +2,7 @@
  "id": "industry",
  "title": "Industry",
  "icon": "create:andesite_alloy",
- "order": 5,
+ "order": 7,
  "quests": [
   {
    "id": "andesite",

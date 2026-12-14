@@ -19,10 +19,19 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   TaCZ Tycoon) make an Evac Beacon. Light it ($250,000) and night falls: ten waves come for the landing zone. Hold it
   until dawn and a helicopter flies you out: credits, a medal, and endless mode with double horde bounties.
 - **A quest book** (the Field Ops tablet, built into TaCZ Tycoon: an animated map of quests per chapter, pinnable
-  objectives, a next-objective button, search and quest-complete toasts) walks you through it, in seven chapters: Last Stand (surviving and Tinkers), Boot
-  Camp (your first three days: iron bars, a first gun, ammunition), Guns and Business (TaCZ Tycoon), Operation Last
-  Stand (the end goal), Hold the Line (defence and hordes), Industry (Create, Mekanism, quarries, AE2, Mystical
-  Agriculture) and Beyond (the End and space). New players get the book; press **U** to open it.
+  objectives, a next-objective button, search and quest-complete toasts) walks you through it, in nine chapters: Last Stand (surviving and Tinkers), Boot
+  Camp (your first three days: iron bars, a first gun, ammunition), Guns and Business (TaCZ Tycoon), Hold the Line
+  (combat and hordes), Fortify (walls the horde cannot dig through, wire, mines, spotlights), The Wasteland (world
+  events, wrecks and survivor journals), Operation Last Stand (the end goal), Industry (Create, Mekanism, quarries, AE2,
+  Mystical Agriculture) and Beyond (the End and space). New players get the book; press **U** to open it.
+- **A world that moves between hordes.** Supply drops come down on parachutes with red smoke, helicopters crash,
+  outbreaks spawn zombie nests and zombie convoys guard cargo. The radio calls them out, a compass at the top of the
+  screen points the way and the Field Radio (in the starting kit) shows them all on a radar. Get there first: the dead
+  are on their way too. Ruined houses, gas stations, roadblocks, quarantine camps and crash sites hold supplies,
+  wrecks to strip for parts and the journals of the people who did not make it.
+- **A base worth building.** From the second horde night (night 21) the horde breaks through weak walls. Reinforced
+  concrete and steel gates hold; sandbags and barricades buy time; barbed wire funnels them onto landmines and
+  claymores; spotlights outline them in the dark.
 - **Horde nights you can feel.** A countdown to dusk on horde days, an air-raid siren, a blood-red sky and moon, and
   horde-night music. Loading and death screens show tips.
 - **Mods that work together.** No mod is removed; they are fitted together instead. Almost Unified merges every mod's

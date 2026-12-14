@@ -139,6 +139,44 @@ public final class TycoonCommand {
                                                     ctx.getSource().sendSuccess(() -> Component.literal(ok ? "Completed " + q : "No quest " + q), true);
                                                     return ok ? 1 : 0;
                                                 })))))
+                        .then(Commands.literal("event")
+                                .then(Commands.literal("list").executes(ctx -> {
+                                    for (String line : com.tacztycoon.worldevent.WorldEventManager.describe(ctx.getSource().getServer())) {
+                                        ctx.getSource().sendSuccess(() -> Component.literal(line), false);
+                                        com.tacztycoon.TaczTycoon.LOGGER.info("TaCZ Tycoon world events: {}", line);
+                                    }
+                                    return 1;
+                                }))
+                                .then(Commands.literal("clear").executes(ctx -> {
+                                    int n = com.tacztycoon.worldevent.WorldEventManager.clearAll(ctx.getSource().getServer());
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Called off " + n + " world events"), true);
+                                    return n;
+                                }))
+                                .then(Commands.literal("next").executes(ctx -> {
+                                    com.tacztycoon.worldevent.WorldEventManager.skipWait(ctx.getSource().getServer());
+                                    ctx.getSource().sendSuccess(() -> Component.literal("The next world event is due now"), true);
+                                    return 1;
+                                }))
+                                .then(Commands.literal("start")
+                                        .then(Commands.argument("type", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                        java.util.Arrays.stream(com.tacztycoon.worldevent.WorldEventType.values()).map(t -> t.id), b))
+                                                .then(Commands.argument("player", EntityArgument.player())
+                                                        .executes(ctx -> startEvent(ctx.getSource(),
+                                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type"),
+                                                                EntityArgument.getPlayer(ctx, "player").blockPosition(), null)))))
+                                .then(Commands.literal("at")
+                                        .then(Commands.argument("type", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                        java.util.Arrays.stream(com.tacztycoon.worldevent.WorldEventType.values()).map(t -> t.id), b))
+                                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                                        .executes(ctx -> startEvent(ctx.getSource(),
+                                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type"),
+                                                                BlockPosArgument.getLoadedBlockPos(ctx, "pos"), BlockPosArgument.getLoadedBlockPos(ctx, "pos")))))))
+                        .then(Commands.literal("breach")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .executes(ctx -> com.tacztycoon.wave.WaveManager.breachTest(ctx.getSource().getLevel(),
+                                                BlockPosArgument.getLoadedBlockPos(ctx, "pos")) != null ? 1 : 0)))
                         .then(Commands.literal("finale")
                                 .then(Commands.literal("start")
                                         .then(Commands.argument("player", EntityArgument.player())
@@ -180,6 +218,21 @@ public final class TycoonCommand {
     }
 
     /** Operation Last Stand, for testing and for server admins. */
+    private static int startEvent(CommandSourceStack src, String type, BlockPos around, BlockPos exact) {
+        com.tacztycoon.worldevent.WorldEventType t = com.tacztycoon.worldevent.WorldEventType.byId(type);
+        if (t == null) {
+            src.sendFailure(Component.literal("Unknown event " + type));
+            return 0;
+        }
+        var ev = com.tacztycoon.worldevent.WorldEventManager.start(src.getServer().overworld(), t, around, exact);
+        if (ev == null) {
+            src.sendFailure(Component.literal("No site found for a " + type));
+            return 0;
+        }
+        src.sendSuccess(() -> Component.literal("Started a " + type + " at " + ev.pos.toShortString()), true);
+        return 1;
+    }
+
     private static int finale(CommandSourceStack source, String what, ServerPlayer player, BlockPos pos) {
         MinecraftServer server = source.getServer();
         com.tacztycoon.finale.FinaleData d = com.tacztycoon.finale.FinaleManager.data(server);

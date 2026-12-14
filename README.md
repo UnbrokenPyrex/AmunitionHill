@@ -200,6 +200,38 @@ Somebody armed the dead. **Intel Dossiers** (dropped by Warlords and Overlords, 
 
 At dawn, or when the last wave dies, an **evac helicopter** flies in, its door gunners clear what is left and it lands on the beacon. Get in (use it, or stand by its doors); when it lifts off the **credits** roll (your days, hordes, kills, bosses, vehicles wrecked, money and time, then every mod in the game), you get the **Last Stand Medal** and the advancement *Operation Last Stand*, and the world carries on in **endless mode**: horde bounties are multiplied by `finale.endlessRewardMultiplier` (2x). The HUD shows the siege's time to dawn and where the landing zone is. Admins: `/tycoon admin finale start|heli|dawn|board|status`.
 
+## Base defence
+
+From the **second horde night** (`defence.breachFromHorde`), armed undead in a horde that cannot reach you walk up to your walls and **break through**: cracks spread across the block and you hear them hammering. They only break blocks up to hardness 3 (`defence.breachMaxHardness`: wood, stone, cobblestone, bricks, glass, dirt), never blocks in `#tacztycoon:horde_proof` or blocks with contents (chests, machines); `#tacztycoon:horde_tough` blocks take four times as long, and juggernauts, demolishers and bosses dig twice as fast. They respect the `mobGriefing` game rule and claim mods.
+
+| Block | What it does |
+|---|---|
+| **Reinforced Concrete** | Horde-proof and blast-proof (gray concrete around iron bars, 8 at a time) |
+| **Steel Gate** | A door you open by hand; mobs cannot open it and the horde cannot break it (gun steel) |
+| **Sandbags** | Cheap cover: stops bullets, shrugs off grenades, four times as slow to dig through |
+| **Wooden Barricade** | Boards over boards: four times as slow to break as planks |
+| **Barbed Wire** | Slows everything in it and cuts hostile mobs every second (`defence.barbedWireDamage`); mobs walk round it while they can, so it funnels a horde; vehicles crush it |
+| **Landmine** | Goes off under a hostile mob or a zombie vehicle; players walk over it (`defence.minesTriggeredByPlayers`); never damages blocks |
+| **Claymore** | Faces the way you look when you place it; a hostile mob in its 60-degree cone (6 blocks) sets it off and fragments fly 9 blocks that way |
+| **Spotlight** | On FE (`defence.spotlightEnergyPerTick`), at night and during waves it sweeps, locks onto the nearest hostile mob it can see within 40 blocks and gives it (and anything near the beam) a glowing outline for every player; redstone switches it off |
+
+## World events
+
+Between horde nights the radio is busy: every 8 to 16 minutes (`worldEvents.minMinutes`/`maxMinutes`, at most `maxActive` at once, never on horde nights or during a wave or the final siege) something happens 60 to 130 blocks from a player.
+
+| Event | From | What happens | Pays |
+|---|---|---|---|
+| **Supply Drop** | day 1 | A crate comes down on a parachute trailing red smoke; armed undead come for it when you get close | $200 + ammo, food, parts, defences |
+| **Crash Site** | day 3 | A helicopter goes down: a burning wreck, its cargo crate, and soldier zombies (a juggernaut later) | $500 + military blueprints, parts, armour, intel |
+| **Outbreak** | day 5 | A **Zombie Nest** on diseased ground keeps sending armed undead while anyone is near, until it is broken | $600 + a rare drop |
+| **Zombie Convoy** | day 10 | Zombie-crewed technicals (trucks and APCs later) guarding a cargo crate | $1,000 + elite parts, blueprints, lots of ammo |
+
+Each event is announced in chat with its distance and direction, and a **compass strip** at the top of the screen points to it. The **Field Radio** shows every event on a sweeping radar with its distance, time left and reward; click one to make the compass point there. The first player to open the **Supply Crate** (or break the nest) secures the event and its cash (`worldEvents.rewardMultiplier`). Events last 20 minutes (`lifetimeMinutes`). Admins: `/tycoon admin event list|clear|next|start <type> <player>|at <type> <pos>`.
+
+## The wasteland
+
+Five more structures dot the Overworld: **ruined houses**, **gas stations**, **military roadblocks** (sandbags, wire and mines included), **quarantine camps** (with a spotlight on the watchtower) and **old crash sites**. Their chests hold food, ammo, scrap and parts, and the burnt-out **wrecks** beside them (technicals, trucks, APCs, tanks, helicopters; solid cover) can be stripped once for scrap, plates, wheels, fuel and sometimes a working gun: use one. Ten **survivor journals** are hidden in them, telling what happened from the ground.
+
 ## Armoured vehicles
 
 Four detailed vehicles, each a full 3D model with its own painted camouflage (and a rusted, bloodied zombie version):

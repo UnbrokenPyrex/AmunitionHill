@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "tacztycoon:block/barbed_wire"
+      },
+      {
+        "model": "tacztycoon:block/barbed_wire",
+        "y": 90
+      }
+    ]
+  }
+}

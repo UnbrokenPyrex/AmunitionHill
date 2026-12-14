@@ -20,6 +20,10 @@ public class HordeHud implements IGuiOverlay {
         bossBottom = 0;
     }
 
+    public static int bossBottomNow() {
+        return bossBottom;
+    }
+
     public static void bossBar(int bottom) {
         bossBottom = Math.max(bossBottom, bottom);
     }

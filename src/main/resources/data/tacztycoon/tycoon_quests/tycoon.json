@@ -7,7 +7,7 @@
     {
       "id": "root",
       "x": 0,
-      "y": 8.4375,
+      "y": 10.4375,
       "icon": "tacztycoon:tycoon_manual",
       "title": "TaCZ Tycoon",
       "subtitle": "",
@@ -603,7 +603,7 @@
     {
       "id": "first_kill",
       "x": 1,
-      "y": 13.875,
+      "y": 17.875,
       "icon": "tacztycoon:gunner_zombie_spawn_egg",
       "title": "Undead Hunter",
       "subtitle": "",
@@ -707,7 +707,7 @@
     {
       "id": "turret",
       "x": 2,
-      "y": 15.0,
+      "y": 16.0,
       "icon": "tacztycoon:sentry_turret",
       "title": "Sentry Mode",
       "subtitle": "",
@@ -857,6 +857,240 @@
         {
           "type": "cash",
           "count": 2000
+        }
+      ]
+    },
+    {
+      "id": "world_event",
+      "x": 2,
+      "y": 20.0,
+      "icon": "tacztycoon:field_radio",
+      "title": "Answer the Radio",
+      "subtitle": "",
+      "text": [
+        "Secure a world event: a supply drop, a crash site, an outbreak or a convoy."
+      ],
+      "needs": [
+        "first_kill"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/world_event"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "supply_drop",
+      "x": 3,
+      "y": 18,
+      "icon": "tacztycoon:supply_crate",
+      "title": "Care Package",
+      "subtitle": "",
+      "text": [
+        "Get to a supply drop before the dead do."
+      ],
+      "needs": [
+        "world_event"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/supply_drop"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "crash_site",
+      "x": 3,
+      "y": 19,
+      "icon": "minecraft:campfire",
+      "title": "Black Box",
+      "subtitle": "",
+      "text": [
+        "Recover the cargo from a helicopter crash."
+      ],
+      "needs": [
+        "world_event"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/crash_site"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "outbreak",
+      "x": 3,
+      "y": 20,
+      "icon": "tacztycoon:zombie_nest",
+      "title": "Burn It Down",
+      "subtitle": "",
+      "text": [
+        "Destroy a zombie nest."
+      ],
+      "needs": [
+        "world_event"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/outbreak"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "convoy",
+      "x": 3,
+      "y": 21,
+      "icon": "tacztycoon:apc_kit",
+      "title": "Highway Robbery",
+      "subtitle": "",
+      "text": [
+        "Take the cargo from a zombie convoy."
+      ],
+      "needs": [
+        "world_event"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/convoy"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "first_responder",
+      "x": 3,
+      "y": 22,
+      "icon": "tacztycoon:field_radio",
+      "title": "First Responder",
+      "subtitle": "",
+      "text": [
+        "Secure 25 world events."
+      ],
+      "needs": [
+        "world_event"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/first_responder"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 2000
+        }
+      ]
+    },
+    {
+      "id": "scavenger",
+      "x": 2,
+      "y": 23,
+      "icon": "tacztycoon:armour_plate",
+      "title": "Picked Clean",
+      "subtitle": "",
+      "text": [
+        "Strip five burnt-out wrecks for parts."
+      ],
+      "needs": [
+        "first_kill"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/scavenger"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "fortified",
+      "x": 3,
+      "y": 16,
+      "icon": "tacztycoon:reinforced_concrete",
+      "title": "Fortress",
+      "subtitle": "",
+      "text": [
+        "Get some reinforced concrete: the horde cannot dig through it."
+      ],
+      "needs": [
+        "turret"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/fortified"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "minefield",
+      "x": 3,
+      "y": 17,
+      "icon": "tacztycoon:claymore",
+      "title": "Front Toward Enemy",
+      "subtitle": "",
+      "text": [
+        "Get a claymore."
+      ],
+      "needs": [
+        "turret"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/minefield"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
         }
       ]
     }
