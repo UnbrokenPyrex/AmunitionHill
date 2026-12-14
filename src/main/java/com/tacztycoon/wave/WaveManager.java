@@ -57,6 +57,8 @@ import java.util.UUID;
 @Mod.EventBusSubscriber(modid = TaczTycoon.MODID)
 public final class WaveManager {
     private static final Map<UUID, Wave> WAVES = new LinkedHashMap<>();
+    /** Breach test: the juggernaut's target (kept on it each check, like a horde keeps going for its player). */
+    private static final Map<UUID, UUID> BREACH_TARGETS = new java.util.HashMap<>();
     public static final ResourceLocation REWARD_LOOT = TaczTycoon.id("gameplay/horde_reward");
 
     private WaveManager() {
@@ -186,13 +188,16 @@ public final class WaveManager {
         WAVES.put(w.id, w);
         BlockPos spot = findSpot(level, pos, level.getRandom(), 4, 7);
         TycoonEnemy mob = w.spawnOne(EnemyKind.JUGGERNAUT, spot != null ? spot : pos);
-        if (mob != null) {
+        List<net.minecraft.world.entity.LivingEntity> shutIn = level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                new net.minecraft.world.phys.AABB(pos).inflate(6.0D), e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.monster.Enemy));
+        if (mob != null && !shutIn.isEmpty()) {
             // hordes are told who to go for (no line of sight needed); here it is whoever is shut in near the spot
-            level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(6.0D),
-                    e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.monster.Enemy)).stream().findFirst().ifPresent(mob::setTarget);
+            mob.setTarget(shutIn.get(0));
+            BREACH_TARGETS.put(mob.getUUID(), shutIn.get(0).getUUID());
         }
-        TaczTycoon.LOGGER.info("TaCZ Tycoon breach test at {}: {}", pos.toShortString(), mob != null ? "juggernaut at "
-                + mob.blockPosition().toShortString() : "no juggernaut");
+        TaczTycoon.LOGGER.info("TaCZ Tycoon breach test at {}: {}, target {}", pos.toShortString(), mob != null ? "juggernaut at "
+                + mob.blockPosition().toShortString() : "no juggernaut", mob == null || mob.getTarget() == null ? "none"
+                : mob.getTarget().getType().getDescriptionId());
         return mob;
     }
 
@@ -687,6 +692,12 @@ public final class WaveManager {
 
         void retarget(List<ServerPlayer> online) {
             for (UUID u : alive) {
+                UUID pinned = BREACH_TARGETS.get(u);
+                if (pinned != null && level.getEntity(u) instanceof TycoonEnemy mob && level.getEntity(pinned) instanceof net.minecraft.world.entity.LivingEntity t
+                        && t.isAlive()) {
+                    mob.setTarget(t);
+                    continue;
+                }
                 if (level.getEntity(u) instanceof TycoonEnemy mob && (mob.getTarget() == null || !mob.getTarget().isAlive())) {
                     ServerPlayer best = null;
                     for (ServerPlayer p : online) {
