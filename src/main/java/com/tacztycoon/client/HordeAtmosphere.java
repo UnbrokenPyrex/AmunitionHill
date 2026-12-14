@@ -138,14 +138,17 @@ public final class HordeAtmosphere {
         float r = 0.55F;
         float g = 0.03F;
         float b = 0.03F;
-        float a = 0.42F * k;
+        // stronger at the horizon, fading towards the top of the sky
+        float aLow = 0.42F * k;
+        float aHigh = 0.22F * k;
         float[][] faces = {
                 {-s, -s, -s, s, -s, -s, s, s, -s, -s, s, -s}, {-s, -s, s, -s, s, s, s, s, s, s, -s, s},
                 {-s, -s, -s, -s, s, -s, -s, s, s, -s, -s, s}, {s, -s, -s, s, -s, s, s, s, s, s, s, -s},
                 {-s, s, -s, s, s, -s, s, s, s, -s, s, s}, {-s, -s, -s, -s, -s, s, s, -s, s, s, -s, -s}};
         for (float[] f : faces) {
             for (int i = 0; i < 4; i++) {
-                buf.vertex(m, f[i * 3], f[i * 3 + 1], f[i * 3 + 2]).color(r, g, b, a).endVertex();
+                float vy = f[i * 3 + 1];
+                buf.vertex(m, f[i * 3], vy, f[i * 3 + 2]).color(r, g, b, vy > 0 ? aHigh : aLow).endVertex();
             }
         }
         Tesselator.getInstance().end();
