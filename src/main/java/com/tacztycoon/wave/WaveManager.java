@@ -195,8 +195,8 @@ public final class WaveManager {
             mob.setTarget(shutIn.get(0));
             BREACH_TARGETS.put(mob.getUUID(), shutIn.get(0).getUUID());
         }
-        TaczTycoon.LOGGER.info("TaCZ Tycoon breach test at {}: {}, target {}", pos.toShortString(), mob != null ? "juggernaut at "
-                + mob.blockPosition().toShortString() : "no juggernaut", mob == null || mob.getTarget() == null ? "none"
+        TaczTycoon.LOGGER.info("TaCZ Tycoon breach test at {}: {}, {} shut in, target {}", pos.toShortString(), mob != null ? "juggernaut at "
+                + mob.blockPosition().toShortString() : "no juggernaut", shutIn.size(), mob == null || mob.getTarget() == null ? "none"
                 : mob.getTarget().getType().getDescriptionId());
         return mob;
     }

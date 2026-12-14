@@ -99,7 +99,7 @@ jobs:
           echo "===== tycoon lines ====="
           grep -iE "tacztycoon|tycoon" logs/latest.log | head -n 80 || true
           echo "===== 7.13 lines ====="
-          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|does not dig|620, 201, 620 has the following block data|Juggernaut has the following" logs/latest.log | cut -c1-300 || true
+          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|does not dig|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
           echo "===== loaded mods ====="
           ls mods
           echo "===== problems mentioning this mod ====="
@@ -165,7 +165,7 @@ jobs:
           grep -q "Cover test: sealed room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager in a sealed room"; exit 1; }
           grep -q "Cover test: barred room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager behind iron bars"; exit 1; }
           echo "===== 7.13: world events, base defence, horde breaching ====="
-          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|does not dig|620, 201, 620 has the following block data|Juggernaut has the following" logs/latest.log | cut -c1-300 || true
+          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|does not dig|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
           for ev in supply_drop crash_site outbreak convoy; do
             grep -q "TaCZ Tycoon world event: $ev at" logs/latest.log || { echo "::error::the $ev event did not start"; exit 1; }
           done
