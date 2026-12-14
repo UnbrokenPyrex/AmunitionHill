@@ -13,11 +13,21 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
 /** On a horde day: "HORDE NIGHT 3 TONIGHT - 4 waves" and the time left until dusk, at the top of the screen. */
 public class HordeHud implements IGuiOverlay {
+    /** Where the boss bars drawn this frame end (FinaleClient tracks it), so the siege text goes under them. */
+    static int bossBottom;
+
+    public static void resetBossBottom() {
+        bossBottom = 0;
+    }
+
+    public static void bossBar(int bottom) {
+        bossBottom = Math.max(bossBottom, bottom);
+    }
+
     @Override
     public void render(ForgeGui gui, GuiGraphics graphics, float partialTick, int screenWidth, int screenHeight) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.level == null || mc.player == null || !TycoonConfig.CLIENT.hordeCountdown.get()
-                || mc.level.dimension() != Level.OVERWORLD || ClientData.nextHordeDay() < 0) {
+        if (mc.options.hideGui || mc.level == null || mc.player == null || mc.level.dimension() != Level.OVERWORLD) {
             return;
         }
         long t = mc.level.getDayTime();
@@ -26,7 +36,8 @@ public class HordeHud implements IGuiOverlay {
             finale(mc, graphics, screenWidth, tod, partialTick);
             return;
         }
-        if (ClientData.nextHordeDay() != t / 24000L || tod >= 13000L) {
+        if (!TycoonConfig.CLIENT.hordeCountdown.get() || ClientData.nextHordeDay() < 0 || ClientData.nextHordeDay() != t / 24000L
+                || tod >= 13000L) {
             return;
         }
         int secs = (int) ((13000L - tod) / 20L);
@@ -68,7 +79,7 @@ public class HordeHud implements IGuiOverlay {
             float pulse = 0.65F + 0.35F * Mth.sin((mc.level.getGameTime() + partialTick) * 0.25F);
             color = 0xFF000000 | ((int) (0xF0 * pulse) << 16) | ((int) (0xC0 * pulse) << 8) | 0x30;
         }
-        int y = 4;
+        int y = Math.max(4, bossBottom + 3); // under the wave's boss bar
         graphics.drawString(font, title, (screenWidth - font.width(title)) / 2, y, color, true);
         graphics.drawString(font, sub, (screenWidth - font.width(sub)) / 2, y + 11, 0xFFE8D8C8, true);
     }

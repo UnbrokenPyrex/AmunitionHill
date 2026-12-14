@@ -161,9 +161,10 @@ public class EvacHelicopter extends Entity {
                 }
             }
             case TAKEOFF -> {
+                // mostly a climb, so it stays inside the ticking area until it is gone
                 double t = phaseTicks;
-                double up = t < 50 ? 0.12D : 0.35D;
-                Vec3 fwd = Vec3.directionFromRotation(0.0F, getYRot()).scale(t < 50 ? 0.0D : Math.min(1.2D, (t - 50) * 0.03D));
+                double up = t < 50 ? 0.12D : 0.45D;
+                Vec3 fwd = Vec3.directionFromRotation(0.0F, getYRot()).scale(t < 50 ? 0.0D : Math.min(0.5D, (t - 50) * 0.02D));
                 setXRot(t < 50 ? 0.0F : Mth.approach(getXRot(), 10.0F, 0.3F));
                 setPos(pos.add(fwd.x, up, fwd.z));
                 if (t == 110) {
@@ -174,9 +175,9 @@ public class EvacHelicopter extends Entity {
                             FinaleManager.evacuate(p, lz);
                         }
                     }
-                }
-                if (t > 170) {
                     FinaleManager.heliGone(level().getServer(), anyoneAboard);
+                }
+                if (t > 200 || getY() > level().getMaxBuildHeight() + 40) {
                     discard();
                 }
             }
@@ -252,8 +253,9 @@ public class EvacHelicopter extends Entity {
     @Override
     protected void positionRider(Entity passenger, MoveFunction move) {
         int i = Math.max(0, getPassengers().indexOf(passenger));
-        double side = (i % 2 == 0) ? 0.55D : -0.55D;
-        double back = 0.9D - (i / 2) * 0.7D;
+        // the first two sit in the open doors (so they see out), the rest on the benches behind
+        double side = i < 2 ? (i == 0 ? 1.0D : -1.0D) : (i % 2 == 0 ? 0.5D : -0.5D);
+        double back = i < 2 ? 0.35D : -0.4D - ((i - 2) / 2) * 0.55D;
         Vec3 off = new Vec3(side, 0.85D, back).yRot(-getYRot() * ((float) Math.PI / 180F));
         move.accept(passenger, getX() + off.x, getY() + off.y, getZ() + off.z);
     }

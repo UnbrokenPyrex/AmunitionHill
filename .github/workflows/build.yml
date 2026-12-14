@@ -563,6 +563,7 @@ jobs:
           grep -q "the landing zone held" "$LOG" || { echo "::error::dawn did not end the siege"; exit 1; }
           grep -q "evac helicopter landed" "$LOG" || { echo "::error::the helicopter did not land"; exit 1; }
           grep -q "TycoonCI was evacuated" "$LOG" || { echo "::error::nobody was evacuated"; exit 1; }
+          grep -q "Finale phase 0, landing zone none, evacuated true" "$LOG" || { echo "::error::the operation did not finish after the evac"; exit 1; }
       - name: Check the vehicles (server log)
         run: |
           LOG=server/logs/latest.log

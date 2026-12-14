@@ -25,6 +25,16 @@ public final class FinaleClient {
     }
 
     @SubscribeEvent
+    public static void onGuiPre(net.minecraftforge.client.event.RenderGuiEvent.Pre event) {
+        com.tacztycoon.client.HordeHud.resetBossBottom();
+    }
+
+    @SubscribeEvent
+    public static void onBossBar(net.minecraftforge.client.event.CustomizeGuiOverlayEvent.BossEventProgress event) {
+        com.tacztycoon.client.HordeHud.bossBar(event.getY() + 6);
+    }
+
+    @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getInstance();
         if (event.phase != TickEvent.Phase.END || mc.level == null) {
