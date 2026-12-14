@@ -797,9 +797,10 @@ public class QuestBookScreen extends Screen {
         int by = (int) yy + 2;
         if (st == QuestClient.State.CLAIMABLE) {
             float p = 0.5F + 0.5F * Mth.sin(t * 6);
+            final int burstY = by + 9;
             button(g, x, by, w, 18, Component.translatable("quest.tacztycoon.claim"), AMBER, p, mx, my, () -> {
                 QuestClient.claim(q);
-                burst(x + w / 2.0F, by + 9);
+                burst(x + w / 2.0F, burstY);
                 QuestClient.click();
             });
             by += 22;
