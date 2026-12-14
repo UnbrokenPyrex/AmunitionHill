@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tacztycoon:intel_dossier"
+    },
+    {
+      "item": "tacztycoon:intel_dossier"
+    },
+    {
+      "item": "tacztycoon:intel_dossier"
+    },
+    {
+      "item": "tacztycoon:intel_dossier"
+    },
+    {
+      "item": "tacztycoon:intel_dossier"
+    },
+    {
+      "item": "tacztycoon:intel_dossier"
+    },
+    {
+      "item": "tacztycoon:intel_dossier"
+    },
+    {
+      "item": "tacztycoon:intel_dossier"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:evac_codes"
+  }
+}

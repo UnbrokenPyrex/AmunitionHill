@@ -16,7 +16,7 @@ from vehicles3d import Mesh, paint_faces, write_mesh, render_preview, norm  # no
 import vehicle_models  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'src', 'main', 'resources', 'assets', 'tacztycoon')
-VEHICLES = ['battle_tank', 'utility_truck', 'apc', 'technical']
+VEHICLES = ['battle_tank', 'utility_truck', 'apc', 'technical', 'evac_helicopter']
 
 
 def collect(v):

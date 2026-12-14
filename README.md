@@ -186,6 +186,14 @@ The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Ju
 
 Enemy bullets do 40% of player damage by default (`gunDamage`); natural spawns, horde frequency, wave count and size are all in the config. Full table in [GUIDE.md](GUIDE.md#armed-undead-and-horde-nights).
 
+**Horde nights look and sound different.** On a horde day the time left until dusk shows at the top of the screen. At dusk an air-raid siren sounds for every player, the sky and fog turn blood red, a blood moon rises and the horde-night music (made for the mod, in `tools/music.py`) replaces the normal music; all of it fades out at dawn. A resource pack can replace `assets/tacztycoon/sounds/music/horde_night.ogg` with any track. Client config: `hordeNight.hordeMusic`, `hordeNight.hordeSky`, `hud.hordeCountdown`. Loading, connecting and death screens show a tip (`tip.tacztycoon.N` lang keys; a modpack can add `tip.tacztycoon.extra.N`).
+
+## Operation Last Stand (the end goal)
+
+Somebody armed the dead. **Intel Dossiers** (dropped by Warlords and Overlords, sometimes by demolishers and juggernauts, and found in bunkers, armouries and vaults) tell the story when you use them; eight and a sheet of paper make the **Evac Codes**, and the codes go into an **Evac Beacon** with the best hardware you can build. Place the beacon under open sky and use it twice to confirm (it costs `finale.evacCost`, $250,000 by default): night falls at once and the **final siege** begins, ten waves (`finale.siegeWaves`) with zombie vehicles, a Warlord halfway and the Overlord last. Stay within 64 blocks of the beacon; if nobody holds it for 30 seconds it burns out. Nobody can sleep.
+
+At dawn, or when the last wave dies, an **evac helicopter** flies in, its door gunners clear what is left and it lands on the beacon. Get in (use it, or stand by its doors); when it lifts off the **credits** roll (your days, hordes, kills, bosses, vehicles wrecked, money and time, then every mod in the game), you get the **Last Stand Medal** and the advancement *Operation Last Stand*, and the world carries on in **endless mode**: horde bounties are multiplied by `finale.endlessRewardMultiplier` (2x). The HUD shows the siege's time to dawn and where the landing zone is. Admins: `/tycoon admin finale start|heli|dawn|board|status`.
+
 ## Armoured vehicles
 
 Four detailed vehicles, each a full 3D model with its own painted camouflage (and a rusted, bloodied zombie version):
@@ -443,6 +451,8 @@ Ranks are based on **lifetime earnings** from selling. Each rank adds +5% to all
 | `/tycoon admin reset <player>` | Reset an account (op) |
 | `/tycoon wave start [player] [waves]` | Call a horde of armed undead on a player (op) |
 | `/tycoon wave stop` / `status` | End every horde / list them (op) |
+| `/tycoon admin audit` | (op) Log how the installed mods fit together: shared materials, recipe conflicts, sellable items per mod |
+| `/tycoon admin finale start <player> <pos>\|heli <pos>\|dawn\|board\|status` | (op) Operation Last Stand, for testing |
 
 ## Config
 
@@ -484,7 +494,7 @@ Prices and shop stock are plain JSON, so a datapack can change them without touc
       { "item": "minecraft:diamond", "price": 150 }
   ] }
   ```
-  The NBT is a partial match. A later file overrides an earlier one for the same item and NBT. `"price": 0` removes an entry. `"replace": true` wipes everything loaded before that file.
+  The NBT is a partial match. A later file overrides an earlier one for the same item and NBT. `"price": 0` removes an entry. `"replace": true` wipes everything loaded before that file. An entry can name an item tag instead of an item (`{ "tag": "forge:ingots/steel", "price": 6 }`): every item in it gets that price unless the item has its own entry.
 * `data/<any namespace>/tycoon_shop/*.json`
   ```json
   { "category": "gear", "offers": [

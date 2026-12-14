@@ -1178,6 +1178,54 @@
       ]
     },
     {
+      "id": "finale",
+      "title": "Operation Last Stand",
+      "icon": "tacztycoon:evac_beacon",
+      "blocks": [
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:intel_dossier",
+            "tacztycoon:evac_codes",
+            "tacztycoon:evac_beacon",
+            "tacztycoon:last_stand_medal"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The way out. Warlords, Overlords, some demolishers and juggernauts, and the chests of bunkers, armouries and vaults carry **Intel Dossiers**. Read them (use) for the story; eight and a sheet of paper make the **Evac Codes**."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:evac_codes"
+        },
+        {
+          "type": "text",
+          "text": "The codes go into an **Evac Beacon**, with the best hardware you can build. Place it under open sky with room around it, and use it twice to confirm (it costs money: see the server config)."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:evac_beacon"
+        },
+        {
+          "type": "heading",
+          "text": "The final siege"
+        },
+        {
+          "type": "text",
+          "text": "Night falls at once and ten waves come for the beacon, zombie vehicles from the second, a Warlord halfway and the Overlord last. Stay within 64 blocks of the beacon: if nobody holds it for 30 seconds, it burns out. Nobody sleeps."
+        },
+        {
+          "type": "text",
+          "text": "At dawn (or when the last wave dies) the helicopter comes. Its door gunners clear what is left; get in by using it or standing by its doors. When it lifts off, the credits roll and you get the **Last Stand Medal**."
+        },
+        {
+          "type": "text",
+          "text": "After the first evacuation the world goes on in endless mode: horde bounties pay double."
+        }
+      ]
+    },
+    {
       "id": "vehicles",
       "title": "Armoured Vehicles",
       "icon": "tacztycoon:battle_tank_kit",

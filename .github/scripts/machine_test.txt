@@ -100,3 +100,4 @@ summon minecraft:villager 333 150 305 {NoAI:1b,PersistenceRequired:1b,Tags:["cov
 summon tacztycoon:gunner_zombie 305 150 312 {PersistenceRequired:1b}
 summon tacztycoon:gunner_zombie 319 150 312 {PersistenceRequired:1b}
 summon tacztycoon:gunner_zombie 333 150 312 {PersistenceRequired:1b}
+tycoon admin finale heli 70 120 0

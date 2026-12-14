@@ -1,0 +1,29 @@
+{
+  "parent": "tacztycoon:main/intel",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:last_stand_medal"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.evacuated.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.evacuated.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "evacuated"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

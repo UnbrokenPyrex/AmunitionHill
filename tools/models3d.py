@@ -953,6 +953,22 @@ TRADING_POST = [
     B((-1, 19, 0.5), (17, 21, 1.5), 'awning', rot=(-22.5, 'x', (8, 21, 14))),
 ]
 
+# Evac Beacon (Operation Last Stand): a rugged field transmitter on a base plate - control panel with a screen, handles, a
+# folding dish, and a tall antenna mast with a red strobe on top.
+EVAC_BEACON = [
+    B((1, 0, 1), (15, 2, 15), 'gunmetal', faces={d: 'hazard_band' for d in ('north', 'south', 'east', 'west')}),
+    B((3, 2, 3), (13, 9, 13), 'olive', faces={'north': 'screen'}),
+    B((2.5, 8.5, 2.5), (13.5, 9.5, 13.5), 'dark'),
+    B((2, 4, 6), (3, 7, 10), 'dark'), B((13, 4, 6), (14, 7, 10), 'dark'),
+    B((4, 9.5, 4), (12, 10.5, 12), 'gunmetal', faces={'up': 'vent'}),
+    B((7.25, 10.5, 7.25), (8.75, 21, 8.75), 'gunmetal'),
+    B((6.75, 14, 6.75), (9.25, 14.5, 9.25), 'dark'), B((6.75, 18, 6.75), (9.25, 18.5, 9.25), 'dark'),
+    B((6.5, 21, 6.5), (9.5, 23.5, 9.5), 'red'),
+    B((10, 10.5, 9.5), (13.5, 13.5, 10.5), 'chrome', rot=(22.5, 'x', (11.75, 10.5, 10))),
+    B((11.5, 10.5, 10), (12, 12, 10.5), 'dark'),
+    B((4, 9.5, 11), (6, 12, 12), 'brass'),
+]
+
 
 # ------------------------------------------------------------------------------------------------- multiblocks
 # 3x3x3 machines drawn by the core block in the middle: model space runs -16..32 on every axis (the vanilla limit).

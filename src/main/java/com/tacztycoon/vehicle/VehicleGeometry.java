@@ -23,15 +23,18 @@ public final class VehicleGeometry {
             Map.entry("battle_tank", List.of(new Part("hull", 0.0, 0.0, 0.0, null), new Part("turret", 0.0, 1.68, 0.1, "hull"), new Part("gun", 0.0, 2.04, 1.65, "turret"), new Part("cmg", -0.72, 2.6, -0.4, "turret"))),
             Map.entry("utility_truck", List.of(new Part("hull", 0.0, 0.0, 0.0, null), new Part("turret", 0.0, 1.92, -0.25, "hull"), new Part("gun", 0.0, 2.64, -0.25, "turret"))),
             Map.entry("apc", List.of(new Part("hull", 0.0, 0.0, 0.0, null), new Part("turret", 0.0, 2.24, 0.25, "hull"), new Part("gun", 0.0, 2.6, 0.8, "turret"))),
-            Map.entry("technical", List.of(new Part("hull", 0.0, 0.0, 0.0, null), new Part("turret", 0.0, 0.68, -1.55, "hull"), new Part("gun", 0.0, 1.76, -1.55, "turret"))));
+            Map.entry("technical", List.of(new Part("hull", 0.0, 0.0, 0.0, null), new Part("turret", 0.0, 0.68, -1.55, "hull"), new Part("gun", 0.0, 1.76, -1.55, "turret"))),
+            Map.entry("evac_helicopter", List.of(new Part("hull", 0.0, 0.0, 0.0, null), new Part("rotor", 0.0, 3.62, 0.2, "hull"), new Part("tail_rotor", 0.2, 3.55, -7.45, "hull"))));
     public static final Map<String, List<Seat>> SEATS = Map.ofEntries(
             Map.entry("battle_tank", List.of(new Seat("driver", "hull", -0.52, 0.36, 2.45, true), new Seat("gunner", "turret", 0.72, 1.15, -0.45, true), new Seat("commander", "turret", -0.72, 1.33, -0.45, true))),
             Map.entry("utility_truck", List.of(new Seat("driver", "hull", 0.45, 0.13, 0.15, true), new Seat("gunner", "turret", 0.0, 0.85, -0.45, false), new Seat("passenger", "hull", -0.45, 0.13, 0.15, true), new Seat("passenger", "hull", 0.45, 0.13, -0.85, true), new Seat("passenger", "hull", -0.45, 0.13, -0.85, true))),
             Map.entry("apc", List.of(new Seat("driver", "hull", 0.62, 0.72, 2.0, true), new Seat("gunner", "hull", -0.55, 0.85, 0.9, true), new Seat("passenger", "hull", 0.6, 0.55, -1.0, true), new Seat("passenger", "hull", -0.6, 0.55, -1.0, true), new Seat("passenger", "hull", 0.6, 0.55, -1.8, true), new Seat("passenger", "hull", -0.6, 0.55, -1.8, true), new Seat("passenger", "hull", 0.6, 0.55, -2.6, true), new Seat("passenger", "hull", -0.6, 0.55, -2.6, true))),
-            Map.entry("technical", List.of(new Seat("driver", "hull", 0.42, 0.13, 0.2, false), new Seat("gunner", "turret", 0.0, 0.33, -2.2, false), new Seat("passenger", "hull", -0.42, 0.13, 0.2, false))));
+            Map.entry("technical", List.of(new Seat("driver", "hull", 0.42, 0.13, 0.2, false), new Seat("gunner", "turret", 0.0, 0.33, -2.2, false), new Seat("passenger", "hull", -0.42, 0.13, 0.2, false))),
+            Map.entry("evac_helicopter", List.of()));
     public static final Map<String, List<Weapon>> WEAPONS = Map.ofEntries(
             Map.entry("battle_tank", List.of(new Weapon("cannon", "cannon", "gun", 0.0, 2.04, 6.25), new Weapon("coax", "mg", "gun", 0.22, 2.02, 1.97), new Weapon("cmg", "hmg", "cmg", -0.72, 2.86, 0.75))),
             Map.entry("utility_truck", List.of(new Weapon("hmg", "hmg", "gun", 0.0, 2.66, 1.0))),
             Map.entry("apc", List.of(new Weapon("autocannon", "autocannon", "gun", 0.0, 2.6, 3.25), new Weapon("coax", "mg", "gun", 0.24, 2.56, 1.7))),
-            Map.entry("technical", List.of(new Weapon("hmg", "hmg", "gun", 0.0, 1.78, -0.1))));
+            Map.entry("technical", List.of(new Weapon("hmg", "hmg", "gun", 0.0, 1.78, -0.1))),
+            Map.entry("evac_helicopter", List.of()));
 }

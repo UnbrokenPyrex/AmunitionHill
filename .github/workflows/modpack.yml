@@ -126,7 +126,7 @@ jobs:
           echo "quest book: $(find config/heracles/quests -name '*.json' | wc -l) quests, every item, entity and dimension exists"
           grep -q "\[Last Stand\] Hardcore rules are on: difficulty Hard (locked), death is final$" logs/latest.log \
             || { echo "::error::the server is not running hardcore"; exit 1; }
-          for line in "quarries need steel and brass" "tools removed from loot"; do
+          for line in "quarries need steel and brass" "tools removed from loot" "mods fitted together"; do
             grep -hq "$line" logs/latest.log logs/kubejs/server.log 2>/dev/null || { echo "::error::KubeJS did not log: $line"; exit 1; }
           done
           grep -h "danger curve" logs/latest.log | cut -c1-260 || true

@@ -87,6 +87,12 @@ public final class ModBlocks {
             () -> new com.tacztycoon.block.TradeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
                     .strength(2.5F, 3.0F).sound(SoundType.WOOD).noOcclusion(), com.tacztycoon.block.TradeBlock.Kind.TRADING_POST));
 
+    /** Operation Last Stand: calls the final siege. Hard to break, does not burn. */
+    public static final RegistryObject<Block> EVAC_BEACON = BLOCKS.register("evac_beacon",
+            () -> new com.tacztycoon.finale.EvacBeaconBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(8.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion().requiresCorrectToolForDrops()
+                    .lightLevel(s -> 7)));
+
     private static RegistryObject<Block> core(String name, MultiblockType type) {
         return BLOCKS.register(name, () -> new MultiblockCoreBlock(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.METAL).strength(5.0F, 12.0F).sound(SoundType.METAL).noOcclusion().noLootTable()

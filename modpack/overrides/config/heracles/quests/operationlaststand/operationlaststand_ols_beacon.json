@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:evac_beacon"
+    },
+    "title": "Evac Beacon",
+    "subtitle": "Light it and they come",
+    "description": [
+      "Build the Evac Beacon. Place it under open sky, on flat ground with room around it for the helicopter.",
+      "Calling the evac costs $250,000. Use the beacon twice to confirm.",
+      "",
+      "Night falls at once and ten waves come for the beacon: vehicles, a Warlord halfway, the Overlord last.",
+      "Stay within 64 blocks of it. If nobody holds it for 30 seconds, it burns out. Nobody sleeps.",
+      "Bring walls, turrets, cannons, ammunition, food and friends."
+    ],
+    "groups": {
+      "Operation Last Stand": {
+        "position": [
+          120,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "operationlaststand_ols_hardware"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tacztycoon:evac_beacon",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:golden_apple",
+        "count": 4
+      }
+    }
+  }
+}

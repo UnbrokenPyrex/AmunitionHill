@@ -60,6 +60,16 @@ public final class ModEntities {
                     .updateInterval(1)
                     .build(TaczTycoon.id("vehicle_shell").toString()));
 
+    /** Operation Last Stand: the helicopter that flies the survivors out. */
+    public static final RegistryObject<EntityType<com.tacztycoon.finale.EvacHelicopter>> EVAC_HELICOPTER = ENTITY_TYPES.register("evac_helicopter",
+            () -> EntityType.Builder.<com.tacztycoon.finale.EvacHelicopter>of(com.tacztycoon.finale.EvacHelicopter::new, MobCategory.MISC)
+                    .sized(3.6F, 3.0F)
+                    .clientTrackingRange(20)
+                    .updateInterval(1)
+                    .noSummon()
+                    .fireImmune()
+                    .build(TaczTycoon.id("evac_helicopter").toString()));
+
     /** The armoured vehicles, one entity type each (tacztycoon:battle_tank, ...). */
     public static final Map<com.tacztycoon.vehicle.VehicleType, RegistryObject<EntityType<com.tacztycoon.vehicle.VehicleEntity>>> VEHICLES =
             new EnumMap<>(com.tacztycoon.vehicle.VehicleType.class);

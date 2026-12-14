@@ -27,7 +27,7 @@
   "tasks": {
     "item1": {
       "type": "heracles:item",
-      "item": "mekanism:ingot_steel",
+      "item": "#forge:ingots/steel",
       "amount": 32
     }
   },

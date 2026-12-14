@@ -121,7 +121,7 @@ ITEMS = {
 ORDERS = [
     ('create:precision_mechanism', 4, 16, 6, 1), ('create:brass_ingot', 64, 192, 8, 0), ('create:andesite_alloy', 64, 256, 8, 0),
     ('create:electron_tube', 16, 64, 6, 0), ('create:sturdy_sheet', 4, 16, 4, 2),
-    ('mekanism:ingot_steel', 32, 128, 8, 1), ('mekanism:basic_control_circuit', 8, 32, 6, 1),
+    ('immersiveengineering:ingot_steel', 32, 128, 8, 1), ('mekanism:basic_control_circuit', 8, 32, 6, 1),
     ('mekanism:advanced_control_circuit', 4, 16, 4, 2), ('mekanism:alloy_infused', 16, 64, 6, 1),
     ('mekanism:alloy_reinforced', 8, 32, 4, 2), ('mekanism:steel_casing', 2, 8, 4, 2),
     ('ae2:logic_processor', 8, 32, 5, 2), ('ae2:calculation_processor', 8, 32, 5, 2), ('ae2:engineering_processor', 8, 32, 5, 2),

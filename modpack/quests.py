@@ -23,6 +23,7 @@ CHAPTERS = [
              text=['Welcome to Ammunition Hill - Last Stand.',
                    '',
                    'This is a hardcore pack: you have one life. When you die, you can only watch.',
+                   'The goal: survive long enough to build an Evac Beacon and be flown out (Operation Last Stand).',
                    'The dead walk with rifles, and from night 14 a horde comes for your base every 7th night.',
                    '',
                    'Normal tools cannot be crafted. Every pickaxe, axe, shovel, hoe and sword is built with',
@@ -263,8 +264,46 @@ CHAPTERS = [
              text=['The last wave of a horde night brings a Warlord. Kill it.'],
              needs=['horde'], tasks=[('adv', 'tacztycoon:main/warlord')], rewards=[('cash', 5000), ('xp', 25)]),
         dict(id='overlord', at=(7, 2), icon='tacztycoon:overlord_spawn_egg', title='Last Stand', subtitle='The Overlord',
-             text=['From night 63, horde nights end with the Overlord. Survive it, and you have won Last Stand.'],
+             text=['From night 63, horde nights end with the Overlord. It carries intel: the way out (Operation Last Stand).'],
              needs=['warlord'], tasks=[('adv', 'tacztycoon:main/overlord')], rewards=[('cash', 25000), ('xp', 50)]),
+    ]),
+    ('Operation Last Stand', [
+        dict(id='ols_intel', at=(0, 2), icon='tacztycoon:intel_dossier', title='Need to Know', subtitle='Intel',
+             text=['Warlords, Overlords, some demolishers and juggernauts, and the chests of bunkers, armouries and vaults',
+                   'carry Intel Dossiers. Use one to read it. Somebody armed the dead, and somebody is still flying.'],
+             tasks=[('adv', 'tacztycoon:main/intel')], rewards=[('xp', 5)]),
+        dict(id='ols_story', at=(1, 1), icon='minecraft:writable_book', title='The Whole Story', subtitle='All twelve',
+             text=['Read all twelve pieces of intel.'],
+             needs=['ols_intel'], tasks=[('adv', 'tacztycoon:main/all_intel')], rewards=[('cash', 5000)]),
+        dict(id='ols_codes', at=(1, 3), icon='tacztycoon:evac_codes', title='Evac Codes', subtitle='8 intel + paper',
+             text=['Eight Intel Dossiers and a sheet of paper make the Evac Codes: the last helicopter\'s frequency.'],
+             needs=['ols_intel'], tasks=[('item', 'tacztycoon:evac_codes', 1)], rewards=[('xp', 10)]),
+        dict(id='ols_hardware', at=(2, 2), icon='mekanism:ultimate_control_circuit', title='The Best of Everything',
+             subtitle='Every production line',
+             text=['The Evac Beacon needs the top of every line: an Ultimate Control Circuit (Mekanism), a 64k storage',
+                   'component (AE2), an advanced electronic component (Immersive Engineering), a precision mechanism (Create),',
+                   'a reactor controller (Extreme Reactors), a niotic capacitor (Powah), a fire control computer and a beacon.'],
+             needs=['ols_codes'], tasks=[('item', 'mekanism:ultimate_control_circuit', 1), ('item', 'ae2:cell_component_64k', 1),
+                                         ('item', 'immersiveengineering:component_electronic_adv', 1),
+                                         ('item', 'create:precision_mechanism', 1), ('item', 'bigreactors:basic_reactorcontroller', 1),
+                                         ('item', 'powah:capacitor_niotic', 1)],
+             rewards=[('xp', 20)]),
+        dict(id='ols_beacon', at=(3, 2), icon='tacztycoon:evac_beacon', title='Evac Beacon', subtitle='Light it and they come',
+             text=['Build the Evac Beacon. Place it under open sky, on flat ground with room around it for the helicopter.',
+                   'Calling the evac costs $250,000. Use the beacon twice to confirm.',
+                   '',
+                   'Night falls at once and ten waves come for the beacon: vehicles, a Warlord halfway, the Overlord last.',
+                   'Stay within 64 blocks of it. If nobody holds it for 30 seconds, it burns out. Nobody sleeps.',
+                   'Bring walls, turrets, cannons, ammunition, food and friends.'],
+             needs=['ols_hardware'], tasks=[('item', 'tacztycoon:evac_beacon', 1)], rewards=[('item', 'minecraft:golden_apple', 4)]),
+        dict(id='ols_evac', at=(4, 2), icon='tacztycoon:last_stand_medal', title='Operation Last Stand', subtitle='Ride it out',
+             text=['Hold the landing zone until dawn (or clear every wave). The helicopter lands on the beacon: use it, or',
+                   'stand by its doors. When it lifts off, you have won Last Stand.'],
+             needs=['ols_beacon'], tasks=[('adv', 'tacztycoon:main/evacuated')], rewards=[('cash', 100000), ('xp', 100)]),
+        dict(id='ols_endless', at=(5, 2), icon='tacztycoon:war_horn', title='Endless', subtitle='It does not stop',
+             text=['The world goes on after the evac. The hordes keep coming, and every horde now pays double.',
+                   'Prestige, the million, the Moon: the rest is yours.'],
+             needs=['ols_evac'], tasks=[('check',)], rewards=[('item', 'tacztycoon:war_horn', 1)]),
     ]),
     ('Industry', [
         dict(id='andesite', at=(0, 1), icon='create:andesite_alloy', title='Andesite Alloy', subtitle='Create begins',
@@ -284,7 +323,7 @@ CHAPTERS = [
              tasks=[('item', 'mekanism:metallurgic_infuser', 1)], rewards=[('item', 'minecraft:coal', 16)]),
         dict(id='steel', at=(1, 3), icon='mekanism:ingot_steel', title='Steel', subtitle='Gun steel starts here',
              text=['Make a stack of steel.'],
-             needs=['infuser'], tasks=[('item', 'mekanism:ingot_steel', 32)], rewards=[('xp', 8)]),
+             needs=['infuser'], tasks=[('item', '#forge:ingots/steel', 32)], rewards=[('xp', 8)]),
         dict(id='ore_processing', at=(2, 3), icon='mekanism:enrichment_chamber', title='Ore Doubling', subtitle='More from every ore',
              text=['The Enrichment Chamber doubles ore. Later machines triple and quadruple it.'],
              needs=['steel'], tasks=[('item', 'mekanism:enrichment_chamber', 1)], rewards=[('xp', 8)]),
@@ -336,7 +375,7 @@ CHAPTERS = [
 
 TUTORIAL = """<h2>Last Stand</h2>
 <p>You have one life. When you die in Last Stand you can only watch, so read the quests before you take risks.</p>
-<p>The quests are split into chapters: Last Stand (staying alive and Tinkers' tools), Boot Camp (your first three days), Guns and Business, Hold the Line, Industry and Beyond. Finish a quest to unlock the ones after it, and claim its rewards in the quest window.</p>
+<p>The quests are split into chapters: Last Stand (staying alive and Tinkers' tools), Boot Camp (your first three days), Guns and Business, Operation Last Stand (the way out), Hold the Line, Industry and Beyond. Finish a quest to unlock the ones after it, and claim its rewards in the quest window.</p>
 <hr/>
 <hint color="red" icon="tacztycoon:frag_grenade" title="Remember:">
     <p>Normal tools cannot be crafted. Build every tool with Tinkers' Construct. The dead carry guns, and a horde comes every few nights.</p>

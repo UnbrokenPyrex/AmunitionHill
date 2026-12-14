@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "tacztycoon:block/evac_beacon"
+    },
+    "facing=east": {
+      "model": "tacztycoon:block/evac_beacon",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tacztycoon:block/evac_beacon",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tacztycoon:block/evac_beacon",
+      "y": 270
+    }
+  }
+}

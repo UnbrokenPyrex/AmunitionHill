@@ -48,6 +48,7 @@ public final class ClientModEvents {
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.GRENADE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.SHELL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.EVAC_HELICOPTER.get(), com.tacztycoon.client.finale.EvacHelicopterRenderer::new);
         for (var vt : ModEntities.VEHICLES.values()) {
             event.registerEntityRenderer(vt.get(), com.tacztycoon.client.vehicle.VehicleRenderer::new);
         }

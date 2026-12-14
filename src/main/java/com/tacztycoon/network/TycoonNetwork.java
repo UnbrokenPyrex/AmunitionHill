@@ -50,6 +50,9 @@ public final class TycoonNetwork {
         CHANNEL.messageBuilder(HordeInfoPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(HordeInfoPacket::encode).decoder(HordeInfoPacket::decode)
                 .consumerMainThread(HordeInfoPacket::handle).add();
+        CHANNEL.messageBuilder(FinalePacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(FinalePacket::encode).decoder(FinalePacket::decode)
+                .consumerMainThread(FinalePacket::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object message) {

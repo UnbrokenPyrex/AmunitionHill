@@ -46,7 +46,13 @@ public final class HordeAtmosphere {
 
     /** True from dusk until dawn of a horde night, in the overworld. */
     public static boolean active(ClientLevel level) {
-        if (level == null || level.dimension() != Level.OVERWORLD || ClientData.nextHordeDay() < 0) {
+        if (level == null || level.dimension() != Level.OVERWORLD) {
+            return false;
+        }
+        if (ClientData.finalePhase() == 1) {
+            return true; // the final siege of Operation Last Stand
+        }
+        if (ClientData.nextHordeDay() < 0) {
             return false;
         }
         long t = level.getDayTime();

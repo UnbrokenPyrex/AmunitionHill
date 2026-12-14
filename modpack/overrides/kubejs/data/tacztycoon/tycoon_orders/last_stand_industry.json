@@ -37,7 +37,7 @@
    "rank": 2
   },
   {
-   "item": "mekanism:ingot_steel",
+   "item": "immersiveengineering:ingot_steel",
    "min": 32,
    "max": 128,
    "weight": 8,
