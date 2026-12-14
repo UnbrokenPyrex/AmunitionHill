@@ -2803,6 +2803,53 @@ SOUND_SUBTITLES = OrderedDict([
 for _snd, _sub in SOUND_SUBTITLES.items():
     LANG[f'subtitles.tacztycoon.{_snd}'] = _sub
 
+# loading-screen tips (client/LoadingTips.java shows one on loading, connecting and death screens)
+TIPS = [
+    'The armed undead aim before they fire: a red laser and a rising whine mean a shot is coming. Break line of sight.',
+    'Bullets do not go through solid blocks. Iron bars and fence windows let you shoot out while you stay covered.',
+    'Horde nights come on a fixed schedule. On a horde day, the time left until dusk shows at the top of the screen.',
+    'You cannot sleep through a horde night. Spend the day getting ready instead.',
+    'Hordes grow slowly: the first ones are small, and each horde night brings bigger waves and tougher kinds.',
+    'Juggernauts wear heavy armour. Rifles with armour-piercing rounds and headshots bring them down much faster.',
+    'Headshots deal extra damage with almost every gun. Aim high.',
+    'The Warlord calls in reinforcements. Kill the escorts that come running, or they pile up.',
+    'The Overlord raises a shield when it is wounded. Keep the pressure on when the shield drops.',
+    'Demolishers throw grenades. Spread out, and do not stay behind the same cover for long.',
+    'Every wave you clear pays out. A whole horde night is worth a lot of money.',
+    'Blow a War Horn to call a wave whenever you are ready for one: good money on your own terms.',
+    'Hover over any item to see what it sells for.',
+    'The Arms Dealer buys guns and parts. A Shipping Crate sells what you put in it.',
+    'Delivery orders on the Order Board pay a bonus for set amounts by a deadline.',
+    'Sales Licenses raise what everything you sell pays. They pay for themselves quickly.',
+    'At the top rank you can prestige: start over with a permanent bonus on every sale.',
+    'The Trading Post is the player market: sneak-use it holding an item to put it up for sale.',
+    'Swap parts on a gun at the Gunsmith Bench instead of building a new one.',
+    'Metal parts from other mods give guns traits. Hover a gun to see them.',
+    'The Drafting Table turns paper and ink into blueprints for better parts.',
+    'Build an Arms Foundry multiblock to turn iron and coal into gun steel by the stack.',
+    'A Sentry Turret fires one of your guns at hostile mobs. Feed it ammo and power with pipes and cables.',
+    'Redstone switches a Sentry Turret on and off.',
+    'Vehicles need fuel. Fill them up with fuel buckets before a fight, not during one.',
+    'Press the Switch Seat key in a vehicle to move to the gunner\'s seat.',
+    'Buy vehicle kits from the shop, or build them at a Vehicle Bay.',
+    'Zombie vehicles carry a bounty, and their wrecks drop parts.',
+    'The Tycoon Tablet shows your money, income, machines and orders from anywhere.',
+    'The Tycoon Field Manual explains every machine, gun and enemy.',
+    'Light up your base. Fewer dark corners means fewer surprises behind your walls.',
+    'A choke point turns a horde into a queue. Make them come to you one way.',
+    'Keep spare ammunition near your firing positions, not in a chest across the base.',
+    'Soul Reapers hit hard from a distance. Kill them first.',
+    'Shock Troopers arc lightning between targets. Do not bunch up.',
+    'Frost Raiders try to freeze you in place. Keep moving and stay near cover.',
+    'Wrecking enemy vehicles is faster with explosives or heavy machine guns.',
+    'Waves come for every player. Fighting together makes hordes bigger, but you share the guns.',
+]
+for _i, _tip in enumerate(TIPS):
+    LANG[f'tip.tacztycoon.{_i}'] = _tip
+LANG['tip.tacztycoon.label'] = 'TIP'
+LANG['hud.tacztycoon.horde_tonight'] = 'HORDE NIGHT %s TONIGHT \u2014 %s waves'
+LANG['hud.tacztycoon.horde_dusk_in'] = 'Dusk in %s'
+
 LANG.update({
     'block.tacztycoon.sentry_turret': 'Sentry Turret',
     'block.tacztycoon.sentry_turret.desc': 'Holds one of your TaCZ guns and fires it at hostile mobs in range. Feed it ammo and FE '
@@ -3363,7 +3410,14 @@ def write_v7(write_3d, item_model, tex_dir):
     sounds = OrderedDict()
     for snd, sub in SOUND_SUBTITLES.items():
         sounds[snd] = {'subtitle': f'subtitles.{MODID}.{snd}', 'sounds': [{'name': f'{MODID}:{snd}'}]}
+    sounds['music.horde_night'] = {'sounds': [{'name': f'{MODID}:music/horde_night', 'stream': True}]}
     write_json(os.path.join(ASSETS, 'sounds.json'), sounds)
+    if not os.path.exists(os.path.join(ASSETS, 'sounds', 'music', 'horde_night.ogg')):
+        raise SystemExit('missing horde-night music (run tools/music.py)')
+    # the blood moon of horde nights (client/HordeAtmosphere.java)
+    edir = os.path.join(ASSETS, 'textures/environment')
+    os.makedirs(edir, exist_ok=True)
+    TX.blood_moon().save(os.path.join(edir, 'blood_moon.png'))
     missing = [snd for snd in SOUND_SUBTITLES if not os.path.exists(os.path.join(ASSETS, 'sounds', f'{snd}.ogg'))]
     if missing:
         raise SystemExit(f'missing sounds (run tools/sounds.py): {missing}')

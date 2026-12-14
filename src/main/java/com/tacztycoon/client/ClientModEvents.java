@@ -90,6 +90,7 @@ public final class ClientModEvents {
     public static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
         event.registerAboveAll("balance", new BalanceHud());
         event.registerAboveAll("vehicle", new com.tacztycoon.client.vehicle.VehicleHud());
+        event.registerAboveAll("horde", new HordeHud());
     }
 
     @SubscribeEvent

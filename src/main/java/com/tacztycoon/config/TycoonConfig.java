@@ -256,12 +256,23 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue showBalanceHud;
         public final ForgeConfigSpec.EnumValue<HudCorner> hudCorner;
         public final ForgeConfigSpec.BooleanValue showPriceTooltips;
+        public final ForgeConfigSpec.BooleanValue hordeCountdown;
+        public final ForgeConfigSpec.BooleanValue loadingTips;
+        public final ForgeConfigSpec.BooleanValue hordeMusic;
+        public final ForgeConfigSpec.BooleanValue hordeSky;
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("hud");
             showBalanceHud = b.comment("Show your balance on screen.").define("showBalanceHud", true);
             hudCorner = b.comment("Where to draw the balance.").defineEnum("hudCorner", HudCorner.TOP_LEFT);
             showPriceTooltips = b.comment("Show 'Sells for $X' in item tooltips.").define("showPriceTooltips", true);
+            hordeCountdown = b.comment("On a horde day, show the time left until dusk at the top of the screen.").define("hordeCountdown", true);
+            loadingTips = b.comment("Show a tip on loading, connecting and death screens.").define("loadingTips", true);
+            b.pop();
+            b.push("hordeNight");
+            hordeMusic = b.comment("Play the horde-night music during a horde night (the Music volume slider sets its volume;",
+                    "a resource pack can replace assets/tacztycoon/sounds/music/horde_night.ogg).").define("hordeMusic", true);
+            hordeSky = b.comment("Red sky, fog and a blood moon on horde nights.").define("hordeSky", true);
             b.pop();
         }
     }

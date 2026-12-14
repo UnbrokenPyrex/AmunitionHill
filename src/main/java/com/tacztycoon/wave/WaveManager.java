@@ -169,6 +169,49 @@ public final class WaveManager {
             }
         }
         hordeNights(server);
+        if (server.getTickCount() % 100 == 0) {
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                sendHordeInfo(p);
+            }
+        }
+    }
+
+    /** The day (of the overworld clock) whose night is the next horde night, from this day on; -1 if there are none. */
+    public static long nextHordeDay(long day) {
+        int every = TycoonConfig.COMMON.hordeNightInterval.get();
+        if (every <= 0) {
+            return -1L;
+        }
+        for (long d = day; d <= day + every + firstHordeNight() + 2L; d++) {
+            if (hordeNumber(d) > 0) {
+                return d;
+            }
+        }
+        return -1L;
+    }
+
+    /** Tells a player's game when the next horde night is (for the countdown, the red sky and the music). */
+    public static void sendHordeInfo(ServerPlayer player) {
+        ServerLevel level = player.server.overworld();
+        long day = level.getDayTime() / 24000L;
+        boolean on = level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT);
+        long next = on ? nextHordeDay(day) : -1L;
+        com.tacztycoon.network.TycoonNetwork.sendTo(player, new com.tacztycoon.network.HordeInfoPacket(next,
+                next < 0 ? 0 : (int) hordeNumber(next), next < 0 ? 0 : hordeNightWaves(next)));
+    }
+
+    @SubscribeEvent
+    public static void onLoginHorde(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p) {
+            sendHordeInfo(p);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDimensionHorde(net.minecraftforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p) {
+            sendHordeInfo(p);
+        }
     }
 
     private static void hordeNights(MinecraftServer server) {
@@ -369,7 +412,13 @@ public final class WaveManager {
 
         void begin() {
             if (hordeNight) {
-                level.playSound(null, center, com.tacztycoon.registry.ModSounds.HORDE_SIREN.get(), SoundSource.HOSTILE, 8.0F, 1.0F);
+                // the air-raid siren, heard the same wherever each player stands
+                for (ServerPlayer p : online()) {
+                    p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(
+                            net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(
+                                    com.tacztycoon.registry.ModSounds.HORDE_SIREN.get()),
+                            SoundSource.HOSTILE, p.getX(), p.getEyeY(), p.getZ(), 1.0F, 1.0F, level.getRandom().nextLong()));
+                }
             }
             say(Component.translatable(hordeNight ? "message.tacztycoon.horde_night" : "message.tacztycoon.wave_begin", maxWaves)
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));

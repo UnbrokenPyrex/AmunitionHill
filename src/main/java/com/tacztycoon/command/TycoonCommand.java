@@ -118,6 +118,7 @@ public final class TycoonCommand {
                         .then(adminOp("take"))
                         .then(adminOp("set"))
                         .then(adminOp("setlifetime"))
+                        .then(Commands.literal("audit").executes(ctx -> com.tacztycoon.compat.PackAudit.run(ctx.getSource())))
                         .then(Commands.literal("reset")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .executes(ctx -> reset(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))

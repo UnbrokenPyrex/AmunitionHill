@@ -245,13 +245,19 @@ def prestige():
 
 
 def horde_siren():
-    d = 5.0
+    """An air-raid siren: two long wails, rising and falling, with the rotor's flutter."""
+    d = 9.0
     tt = t(d)
-    f = 280 + 520 * np.sin(np.pi * np.minimum(1, tt / 2.2) / 2) ** 2
-    f = np.where(tt > 3.2, f[int(SR * 3.2)] - (tt - 3.2) * 260, f)
-    x = osc(f, d, 'saw') * 0.6 + osc(f * 1.5, d, 'saw') * 0.25
-    x = bp(x, 200, 2500)
-    x *= env(len(x), 0.4, 1.0) * (1 + 0.08 * np.sin(2 * np.pi * 7 * tt))
+    f = np.empty_like(tt)
+    for k, (t0, t1) in enumerate([(0.0, 4.6), (4.6, 9.0)]):
+        m = (tt >= t0) & (tt < t1)
+        u = (tt[m] - t0) / (t1 - t0)
+        rise = np.clip(u / 0.45, 0, 1)
+        fall = np.clip((u - 0.62) / 0.38, 0, 1)
+        f[m] = 220 + 560 * np.sin(np.pi * rise / 2) ** 1.5 - 470 * fall ** 1.3
+    x = osc(f, d, 'saw') * 0.55 + osc(f * 1.5, d, 'saw') * 0.25 + osc(f * 2.0, d, 'square') * 0.08
+    x = bp(x, 180, 2600)
+    x *= env(len(x), 0.5, 1.2) * (1 + 0.12 * np.sin(2 * np.pi * 9 * tt))
     return finish(x, 0.85)
 
 

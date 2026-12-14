@@ -47,6 +47,9 @@ public final class TycoonNetwork {
         CHANNEL.messageBuilder(VehicleControlPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(VehicleControlPacket::encode).decoder(VehicleControlPacket::decode)
                 .consumerMainThread(VehicleControlPacket::handle).add();
+        CHANNEL.messageBuilder(HordeInfoPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(HordeInfoPacket::encode).decoder(HordeInfoPacket::decode)
+                .consumerMainThread(HordeInfoPacket::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object message) {

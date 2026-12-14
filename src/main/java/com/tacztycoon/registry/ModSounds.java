@@ -33,6 +33,8 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> VEHICLE_MG = reg("vehicle_mg");
     public static final RegistryObject<SoundEvent> ENGINE_DIESEL = reg("engine_diesel");
     public static final RegistryObject<SoundEvent> ENGINE_TANK = reg("engine_tank");
+    /** Streamed; made by tools/music.py. */
+    public static final RegistryObject<SoundEvent> HORDE_MUSIC = reg("music.horde_night");
 
     private ModSounds() {
     }
