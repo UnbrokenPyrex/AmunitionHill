@@ -96,7 +96,7 @@ public class BreachGoal extends Goal {
 
     /** A few lines in the log about why a horde zombie is not breaking anything (for testing). */
     private boolean why(String reason, LivingEntity t) {
-        if (debug < 8 && mob.wave() != null) {
+        if (debug < 8 && mob.wave() != null && mob.kind() == EnemyKind.JUGGERNAUT) {
             debug++;
             TaczTycoon.LOGGER.info("TaCZ Tycoon: a {} at {} does not dig: {} (target {})", mob.kind().id, mob.blockPosition().toShortString(),
                     reason, t == null ? "none" : t.getType().getDescriptionId());
