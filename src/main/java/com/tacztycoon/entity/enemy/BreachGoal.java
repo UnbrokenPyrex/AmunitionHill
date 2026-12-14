@@ -169,7 +169,8 @@ public class BreachGoal extends Goal {
         ticks++;
         Vec3 c = Vec3.atCenterOf(block);
         mob.getLookControl().setLookAt(c.x, c.y, c.z);
-        if (mob.distanceToSqr(c) > 2.9D * 2.9D) {
+        // close enough to hit it: within arm's reach of the eyes (tall kinds reach blocks above their heads)
+        if (mob.getEyePosition().distanceToSqr(c) > 3.3D * 3.3D) {
             approach++;
             if (mob.getNavigation().isDone() || ticks % 20 == 0) {
                 mob.getNavigation().moveTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D, 1.0D);

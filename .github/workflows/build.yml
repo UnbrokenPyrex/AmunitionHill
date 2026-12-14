@@ -98,6 +98,9 @@ jobs:
           cd server
           echo "===== tycoon lines ====="
           grep -iE "tacztycoon|tycoon" logs/latest.log | head -n 80 || true
+          for f in crash-reports/*.txt; do [ -f "$f" ] && { echo "===== CRASH $f"; head -n 90 "$f"; }; done
+          echo "===== last lines of the server log ====="
+          tail -n 25 logs/latest.log | cut -c1-250
           echo "===== 7.13 lines ====="
           grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|does not dig|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
           echo "===== loaded mods ====="
