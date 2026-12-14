@@ -36,6 +36,8 @@ public class BreachGoal extends Goal {
     private int stage = -1;
     private int approach;
     private int ticks;
+    /** canUse runs every other tick (Mob.serverAiStep); look about once a second, from a different call for each mob. */
+    private int check;
 
     public BreachGoal(TycoonEnemy mob) {
         this.mob = mob;
@@ -44,9 +46,16 @@ public class BreachGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (mob.wave() == null || (mob.tickCount + mob.getId()) % 20 != 0 || !TycoonConfig.COMMON.hordeBreaching.get()) {
+        if (mob.wave() == null || !TycoonConfig.COMMON.hordeBreaching.get()) {
             return false;
         }
+        if (check == 0) {
+            check = 1 + Math.floorMod(mob.getId(), 10);
+        }
+        if (--check > 0) {
+            return false;
+        }
+        check = 10;
         LivingEntity t = mob.getTarget();
         if (t == null || !t.isAlive() || mob.distanceToSqr(t) > 56 * 56) {
             return false;
