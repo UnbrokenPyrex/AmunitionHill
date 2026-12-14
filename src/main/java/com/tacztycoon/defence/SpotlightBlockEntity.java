@@ -131,7 +131,13 @@ public class SpotlightBlockEntity extends BlockEntity {
 
     private static boolean sees(Level level, Vec3 from, Entity e) {
         Vec3 to = e.position().add(0, e.getBbHeight() * 0.6D, 0);
-        return level.clip(new ClipContext(from, to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, null)).getType() == HitResult.Type.MISS;
+        Vec3 dir = to.subtract(from);
+        if (dir.lengthSqr() < 1.0D) {
+            return true;
+        }
+        // start the ray at the edge of the spotlight's own block, or it hits the lamp itself
+        Vec3 start = from.add(dir.normalize().scale(0.75D));
+        return level.clip(new ClipContext(start, to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, null)).getType() == HitResult.Type.MISS;
     }
 
     private void setAim(float y, float p, float r) {

@@ -44,7 +44,7 @@ public class ParachuteCrate extends Entity {
     @Override
     public void tick() {
         super.tick();
-        Vec3 v = new Vec3(Math.sin(tickCount * 0.05D) * 0.02D, -0.2D, Math.cos(tickCount * 0.043D) * 0.02D);
+        Vec3 v = new Vec3(0.0D, -0.2D, 0.0D); // straight down (the renderer sways it), so it lands where it was announced
         setDeltaMovement(v);
         move(MoverType.SELF, v);
         if (level().isClientSide) {

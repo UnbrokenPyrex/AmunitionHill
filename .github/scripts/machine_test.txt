@@ -102,7 +102,7 @@ summon tacztycoon:gunner_zombie 319 150 312 {PersistenceRequired:1b}
 summon tacztycoon:gunner_zombie 333 150 312 {PersistenceRequired:1b}
 forceload add 40 -40 100 40
 tycoon admin finale heli 70 120 0
-forceload add 1184 992 1350 1040
+forceload add 1184 960 1350 1056
 place structure tacztycoon:ruined_house 1200 100 1000
 place structure tacztycoon:gas_station 1232 100 1000
 place structure tacztycoon:roadblock 1264 100 1000

@@ -57,11 +57,23 @@ the Overlord's shield takes off 20% of damage instead of 40%.
 - **No ready-made tools**: chests, mob drops, fishing, piglins, villagers and wandering traders never give pickaxes,
   axes, shovels, hoes or swords.
 
+## Between the hordes, and against them
+
+| What | When | Setting (`[worldEvents]` / `[defence]`) |
+|---|---|---|
+| World events | from day 2, every 8-16 minutes, at most 2 at once, never on horde nights | `firstDay`, `minMinutes`, `maxMinutes`, `maxActive` |
+| Supply drops | day 2+; 2 gunners, plus one per week, up to 7 (soldiers from day 3) | |
+| Crash sites | day 4+; 3 soldiers plus one per 8 days, up to 7; a juggernaut from day 12 | `crashFromDay` |
+| Outbreaks | day 7+; the nest keeps 3 armed undead out (+1 per 10 days, up to 8), one every 8-13 s | `outbreakFromDay` |
+| Convoys | day 25+; a technical, a utility truck from day 35, an APC from day 50 | `convoyFromDay` |
+| Rewards | $200 / $500 / $600 / $1,000, doubled in endless mode | `rewardMultiplier` |
+| The horde digs | from horde night 21; blocks up to hardness 3; 60 ticks per hardness point (planks 6 s, half for heavies), x4 for sandbags and barricades | `breachFromHorde`, `breachMaxHardness`, `breachTicksPerHardness` |
+
 ## Where the settings live
 
 | What | File |
 |---|---|
-| When armed undead come, horde nights (waves, size, bosses, zombie vehicles), hardcore, no ready-made tools | `overrides/config/tacztycoon-common.toml` |
+| When armed undead come, horde nights (waves, size, bosses, zombie vehicles), world events, horde breaching, hardcore, no ready-made tools | `overrides/config/tacztycoon-common.toml` |
 | Mob difficulty growth | `overrides/config/improvedmobs/common.toml` |
 | Revives | `overrides/config/hardcorerevival-common.toml` |
 | Waystone XP costs | `overrides/config/waystones-common.toml` |
