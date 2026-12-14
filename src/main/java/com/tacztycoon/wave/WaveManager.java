@@ -67,7 +67,6 @@ public final class WaveManager {
     }
 
     @Nullable
-    @Nullable
     public static Wave byId(@Nullable UUID id) {
         return id == null ? null : WAVES.get(id);
     }
@@ -77,6 +76,7 @@ public final class WaveManager {
         return !WAVES.isEmpty();
     }
 
+    @Nullable
     public static Wave waveOf(ServerPlayer player) {
         for (Wave w : WAVES.values()) {
             if (w.players.contains(player.getUUID())) {

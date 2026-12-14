@@ -1,6 +1,6 @@
 // Ammunition Hill - Last Stand
 // 1. Only Tinkers' Construct tools: every other pickaxe, axe, shovel, hoe and sword recipe is removed.
-// 2. New players get the quest book.
+// 2. New players get the quest book and a Field Radio (world events).
 
 const LAST_STAND_TOOL_TAGS = ['minecraft:pickaxes', 'minecraft:axes', 'minecraft:shovels', 'minecraft:hoes', 'minecraft:swords']
 const LAST_STAND_TOOL_IDS = [
@@ -19,6 +19,7 @@ PlayerEvents.loggedIn(event => {
   if (player.persistentData.getBoolean('last_stand_welcome')) return
   player.persistentData.putBoolean('last_stand_welcome', true)
   player.give('tacztycoon:quest_log')
+  player.give('tacztycoon:field_radio')
   player.tell(Text.red('Ammunition Hill - Last Stand: you have one life. Press U to open the quest book.'))
   console.info('[Last Stand] gave ' + player.username + ' the quest book')
 })

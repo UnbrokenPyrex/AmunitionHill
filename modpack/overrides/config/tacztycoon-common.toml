@@ -5,6 +5,8 @@
 #    nights 14 and 21, 3 on 28 and 35, 4 on 42 and 49 (the first Warlord), 5 on 56 and 63 (the Overlord from 63), 6 from 70;
 #    waves start at 60% size and grow 10% a horde night; juggernauts from the 3rd horde, demolishers from the 5th
 #  - zombie vehicles from night 35 (technicals; trucks +7, APCs +14, a tank +21); nobody sleeps through a horde night
+#  - from the second horde night (21) the horde breaks through weak walls: build with concrete and steel
+#  - world events between horde nights from day 2: supply drops, crashes from day 4, outbreaks from day 7, convoys from day 25
 
 [hardcore]
 	forceHardcore = true
@@ -34,3 +36,25 @@
 	evacCost = 250000.0
 	siegeWaves = 10
 	endlessRewardMultiplier = 2.0
+
+[worldEvents]
+	enabled = true
+	firstDay = 2
+	minMinutes = 8
+	maxMinutes = 16
+	maxActive = 2
+	lifetimeMinutes = 20
+	crashFromDay = 4
+	outbreakFromDay = 7
+	convoyFromDay = 25
+	rewardMultiplier = 1.0
+
+[defence]
+	hordeBreaching = true
+	#The second horde night is night 21
+	breachFromHorde = 2
+	breachMaxHardness = 3.0
+	breachTicksPerHardness = 60
+	barbedWireDamage = 1.5
+	minesTriggeredByPlayers = false
+	spotlightEnergyPerTick = 8
