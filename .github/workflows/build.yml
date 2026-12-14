@@ -563,12 +563,12 @@ jobs:
             xdotool key Escape; sleep 2
             # 7.13: base defence at night (spotlights lock on and outline the husks), by day, then world events
             cmd < .github/scripts/showcase_defence.txt
-            echo "tp TycoonCI 510.5 -55 502.5 facing 510 -60 522" | cmd
+            echo "tp TycoonCI 510.5 -50 499.5 facing 510 -60 520" | cmd
             shot 120_defence_night 8
             echo "tp TycoonCI 490.5 -57 518.5 facing 510 -59 528" | cmd
             shot 121_spotlight_side 3
             echo "time set 6000" | cmd
-            echo "tp TycoonCI 510.5 -55 502.5 facing 510 -60 522" | cmd
+            echo "tp TycoonCI 510.5 -50 499.5 facing 510 -60 520" | cmd
             shot 122_defence_day 4
             echo "kill @e[tag=showdef]" | cmd
             echo "gamemode creative TycoonCI" | cmd
