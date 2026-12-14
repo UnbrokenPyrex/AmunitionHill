@@ -396,7 +396,7 @@
       "id": "first_gun",
       "x": 2,
       "y": 7,
-      "icon": "tacz:modern_kinetic_gun",
+      "icon": "tacz:modern_kinetic_gun{GunId:\"tacz:ak47\"}",
       "title": "Locked and Loaded",
       "subtitle": "",
       "text": [

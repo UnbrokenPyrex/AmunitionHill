@@ -126,7 +126,8 @@ public final class QuestRegistry extends SimpleJsonResourceReloadListener {
     }
 
     private static boolean itemOk(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        int brace = id.indexOf('{');
+        ResourceLocation rl = ResourceLocation.tryParse(brace > 0 ? id.substring(0, brace) : id);
         return rl != null && ForgeRegistries.ITEMS.containsKey(rl);
     }
 

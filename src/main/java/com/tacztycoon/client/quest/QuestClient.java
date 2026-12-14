@@ -45,7 +45,7 @@ public final class QuestClient {
     private static final Map<String, int[]> progress = new HashMap<>();
     private static boolean seenProgress;
     /** Quests finished since the last look, for the book's burst effect. */
-    static final List<String> justFinished = new ArrayList<>();
+    static final Map<String, Long> justFinished = new java.util.LinkedHashMap<>();
 
     private QuestClient() {
     }
@@ -74,7 +74,7 @@ public final class QuestClient {
                     QuestDefs.Quest q = defs.quest(id);
                     if (q != null) {
                         Minecraft.getInstance().getToasts().addToast(new QuestToast(q));
-                        justFinished.add(id);
+                        justFinished.put(id, net.minecraft.Util.getMillis());
                     }
                 }
             }
@@ -173,8 +173,22 @@ public final class QuestClient {
             int i = (int) ((System.currentTimeMillis() / 1000L) % items.size());
             return new ItemStack(items.get(i), Math.max(1, Math.min(count, 64)));
         }
+        String nbt = null;
+        int brace = id.indexOf('{');
+        if (brace > 0) {
+            nbt = id.substring(brace);
+            id = id.substring(0, brace);
+        }
         Item item = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(id));
-        return new ItemStack(item == null ? Items.BARRIER : item, Math.max(1, Math.min(count, 64)));
+        ItemStack stack = new ItemStack(item == null ? Items.BARRIER : item, Math.max(1, Math.min(count, 64)));
+        if (nbt != null) {
+            try {
+                stack.setTag(net.minecraft.nbt.TagParser.parseTag(nbt));
+            } catch (Exception ignored) {
+                // a bad tag just shows the plain item
+            }
+        }
+        return stack;
     }
 
     public static void check(QuestDefs.Quest q, int task) {

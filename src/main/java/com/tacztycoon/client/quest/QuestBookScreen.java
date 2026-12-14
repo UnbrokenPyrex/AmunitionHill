@@ -35,7 +35,7 @@ import java.util.Random;
  * waiting glow amber, finished quests burst when they complete with the book open.
  */
 public class QuestBookScreen extends Screen {
-    static final int BG = 0xF2070F0B;
+    static final int BG = 0xFA070F0B;
     static final int PANEL = 0xF00B1611;
     static final int PANEL2 = 0xF5101E17;
     static final int LINE = 0xFF244A35;
@@ -49,7 +49,6 @@ public class QuestBookScreen extends Screen {
     private static final float UNIT = 46.0F;
     private static final int NODE = 26;
     private static final int TOP = 32;
-    private static final int SIDE = 138;
 
     private static String lastChapter;
     private static final Map<String, float[]> CAMERA = new HashMap<>();
@@ -96,8 +95,17 @@ public class QuestBookScreen extends Screen {
     }
 
     // ------------------------------------------------------------------------------------------------ layout helpers
+    /** The chapter list: narrower on small screens (big GUI scales). */
+    private int side() {
+        return Mth.clamp(width / 4, 96, 138);
+    }
+
+    private boolean compact() {
+        return width < 520;
+    }
+
     private int mapX0() {
-        return SIDE;
+        return side();
     }
 
     private int mapY0() {
@@ -113,7 +121,7 @@ public class QuestBookScreen extends Screen {
     }
 
     private int panelWidth() {
-        return Math.min(230, Math.max(170, (width - SIDE) * 2 / 5));
+        return Mth.clamp((width - side()) * 11 / 20, 150, 230);
     }
 
     private float sx(float wx) {
@@ -150,7 +158,7 @@ public class QuestBookScreen extends Screen {
     // ------------------------------------------------------------------------------------------------ setup
     @Override
     protected void init() {
-        search = new EditBox(font, width - 150, 10, 112, 12, Component.translatable("quest.tacztycoon.search"));
+        search = new EditBox(font, width - 150, 12, 112, 12, Component.translatable("quest.tacztycoon.search"));
         search.setBordered(false);
         search.setMaxLength(40);
         search.setTextColor(TEXT);
@@ -204,7 +212,7 @@ public class QuestBookScreen extends Screen {
         }
         float w = (maxX - minX + 2) * UNIT;
         float h = (maxY - minY + 2) * UNIT;
-        float z = Mth.clamp(Math.min((width - SIDE) / w, (height - TOP) / h), 0.6F, 1.35F);
+        float z = Mth.clamp(Math.min((width - side()) / w, (height - TOP) / h), 0.6F, 1.35F);
         return new float[]{(minX + maxX) / 2 * UNIT, (minY + maxY) / 2 * UNIT, z};
     }
 
@@ -332,7 +340,7 @@ public class QuestBookScreen extends Screen {
     private void drawTopBar(GuiGraphics g, int mx, int my, float t) {
         g.fill(0, 0, width, TOP, PANEL);
         g.fill(0, TOP - 1, width, TOP, ACCENT_DIM);
-        String title = Component.translatable("quest.tacztycoon.title").getString();
+        String title = Component.translatable(compact() ? "quest.tacztycoon.title_short" : "quest.tacztycoon.title").getString();
         int shownChars = Math.min(title.length(), (int) (t * 40));
         String typed = title.substring(0, shownChars) + ((t * 2 % 2) < 1 ? "_" : " ");
         g.drawString(font, typed, 10, 7, ACCENT, false);
@@ -343,23 +351,28 @@ public class QuestBookScreen extends Screen {
         g.drawString(font, count, 10, 19, DIM, false);
         int bx = 14 + font.width(count);
         bar(g, bx, 21, 80, 3, total == 0 ? 0 : done / (float) total, "overall", ACCENT);
-        // buttons: next objective, claim all; then the search box
-        int x = width - 158;
+        // the search box at the right, then the buttons to its left (short labels on small screens)
+        int left = Math.max(font.width(title) + 22, bx + 86);
         int claim = QuestClient.claimableCount(null);
+        Component n = Component.translatable(compact() ? "quest.tacztycoon.next_short" : "quest.tacztycoon.next");
+        Component c = Component.translatable(compact() ? "quest.tacztycoon.claim_all_short" : "quest.tacztycoon.claim_all", claim);
+        int nw = font.width(n) + 12;
+        int cw = claim > 0 ? font.width(c) + 12 : 0;
+        int sw = Mth.clamp(width - 10 - left - nw - cw - 18, 50, 144);
+        int sx0 = width - 10 - sw;
+        int x = sx0 - 6;
         if (claim > 0) {
-            Component c = Component.translatable("quest.tacztycoon.claim_all", claim);
-            int w = font.width(c) + 12;
-            x -= w + 6;
-            int bx0 = x;
+            x -= cw;
             float pulse = 0.6F + 0.4F * Mth.sin(t * 5);
-            button(g, bx0, 8, w, 16, c, AMBER, pulse, mx, my, QuestClient::claimAll);
+            button(g, x, 8, cw, 16, c, AMBER, pulse, mx, my, QuestClient::claimAll);
+            x -= 6;
         }
-        Component n = Component.translatable("quest.tacztycoon.next");
-        int w = font.width(n) + 12;
-        x -= w + 6;
-        button(g, x, 8, w, 16, n, ACCENT, 1.0F, mx, my, () -> focus(nextObjective()));
-        // search frame
-        int sx0 = width - 154;
+        x -= nw;
+        button(g, x, 8, nw, 16, n, ACCENT, 1.0F, mx, my, () -> focus(nextObjective()));
+        if (search != null) {
+            search.setX(sx0 + 4);
+            search.setWidth(sw - 8);
+        }
         g.fill(sx0, 7, width - 10, 25, 0xFF07100B);
         frame(g, sx0, 7, width - 10, 25, search != null && search.isFocused() ? ACCENT : ACCENT_DIM);
     }
@@ -389,37 +402,38 @@ public class QuestBookScreen extends Screen {
     }
 
     private void drawSidebar(GuiGraphics g, int mx, int my, float t, float dt) {
-        g.fill(0, TOP, SIDE, height, PANEL);
-        g.fill(SIDE - 1, TOP, SIDE, height, ACCENT_DIM);
+        g.fill(0, TOP, side(), height, PANEL);
+        g.fill(side() - 1, TOP, side(), height, ACCENT_DIM);
         g.drawString(font, Component.translatable("quest.tacztycoon.chapters"), 10, TOP + 6, DIM, false);
         List<QuestDefs.Chapter> chapters = QuestClient.defs().chapters;
         int rowH = 30;
         float maxScroll = Math.max(0, chapters.size() * rowH - (height - TOP - 24));
         sideScroll = Mth.clamp(sideScroll, 0, maxScroll);
-        g.enableScissor(0, TOP + 18, SIDE - 1, height);
+        g.enableScissor(0, TOP + 18, side() - 1, height);
         for (int i = 0; i < chapters.size(); i++) {
             QuestDefs.Chapter c = chapters.get(i);
             int y = TOP + 20 + i * rowH - (int) sideScroll;
             // rows slide in one after another when the tablet opens
             float in = easeOut((t - 0.08F * i) / 0.4F);
-            int x = (int) (-SIDE * (1 - in));
+            int x = (int) (-side() * (1 - in));
             boolean sel = chapter == c;
-            boolean over = mx >= 0 && mx < SIDE - 1 && my >= y && my < y + rowH - 2 && my > TOP + 18;
+            boolean over = mx >= 0 && mx < side() - 1 && my >= y && my < y + rowH - 2 && my > TOP + 18;
             float hov = approach("side:" + c.id(), over || sel ? 1.0F : 0.0F, 14.0F, dt);
-            g.fill(x, y, x + SIDE - 1, y + rowH - 2, alpha(ACCENT, 0.05F + 0.12F * hov + (sel ? 0.08F : 0)));
+            g.fill(x, y, x + side() - 1, y + rowH - 2, alpha(ACCENT, 0.05F + 0.12F * hov + (sel ? 0.08F : 0)));
             if (sel) {
                 g.fill(x, y, x + 3, y + rowH - 2, ACCENT);
             }
             int ox = x + 6 + (int) (4 * hov);
             g.renderItem(QuestClient.stack(c.icon(), 1), ox, y + 4);
             String name = c.title();
-            if (font.width(name) > SIDE - ox - 30) {
-                name = font.plainSubstrByWidth(name, SIDE - ox - 34) + "…";
+            int room = side() - ox - 22 - (QuestClient.claimableCount(c) > 0 ? 18 : 4);
+            if (font.width(name) > room) {
+                name = font.plainSubstrByWidth(name, room - 6) + "…";
             }
             g.drawString(font, name, ox + 20, y + 4, sel ? 0xFFFFFFFF : TEXT, false);
             int doneN = QuestClient.doneCount(c);
             int total = c.quests().size();
-            bar(g, ox + 20, y + 16, SIDE - ox - 32, 3, total == 0 ? 0 : doneN / (float) total, "ch:" + c.id(),
+            bar(g, ox + 20, y + 16, side() - ox - 32, 3, total == 0 ? 0 : doneN / (float) total, "ch:" + c.id(),
                     doneN == total && total > 0 ? AMBER : ACCENT);
             g.pose().pushPose();
             g.pose().translate(ox + 20, y + 21, 0);
@@ -429,13 +443,15 @@ public class QuestBookScreen extends Screen {
             int claim = QuestClient.claimableCount(c);
             if (claim > 0) {
                 float p = 0.5F + 0.5F * Mth.sin(t * 6 + i);
-                int bx = x + SIDE - 16;
-                g.fill(bx - 1, y + 3, bx + 10, y + 14, alpha(AMBER, 0.6F + 0.4F * p));
-                g.drawCenteredString(font, String.valueOf(claim), bx + 5, y + 5, 0xFF1A1000);
+                String num = String.valueOf(claim);
+                int bw = font.width(num) + 6;
+                int bx = x + side() - 6 - bw;
+                g.fill(bx, y + 3, bx + bw, y + 14, alpha(AMBER, 0.6F + 0.4F * p));
+                g.drawString(font, num, bx + 3, y + 5, 0xFF1A1000, false);
             }
             final int rowY = y;
             if (rowY + rowH > TOP + 18) {
-                hits.add(new Hit(0, Math.max(rowY, TOP + 18), SIDE - 1, rowY + rowH - 2, () -> {
+                hits.add(new Hit(0, Math.max(rowY, TOP + 18), side() - 1, rowY + rowH - 2, () -> {
                     if (chapter != c) {
                         selectChapter(c, false);
                         QuestClient.click();
@@ -447,7 +463,8 @@ public class QuestBookScreen extends Screen {
     }
 
     private void drawMap(GuiGraphics g, int mx, int my, float t, float dt) {
-        int x0 = mapX0(), y0 = mapY0(), x1 = mapX1(), y1 = mapY1();
+        int x0 = mapX0(), y0 = mapY0(), y1 = mapY1();
+        int x1 = panel > 0.01F && shown != null ? (int) (width - panelWidth() * easeOut(panel)) : mapX1();
         g.enableScissor(x0, y0, x1, y1);
         // grid that moves with the map
         float step = UNIT / 2 * zoom;
@@ -512,7 +529,7 @@ public class QuestBookScreen extends Screen {
                 continue;
             }
             float half = NODE / 2.0F * zoom;
-            boolean over = mx >= cx - half && mx < cx + half && my >= cy - half && my < cy + half && mx < x1 - panelWidth() * panel
+            boolean over = mx >= cx - half && mx < cx + half && my >= cy - half && my < cy + half && mx < x1
                     && my > y0 && mx > x0;
             if (over) {
                 hovered = q;
@@ -522,9 +539,9 @@ public class QuestBookScreen extends Screen {
             QuestClient.State st = QuestClient.state(q);
             boolean dim = searching && !matches(q);
             drawNode(g, q, st, cx, cy, scale, t, i, dim, searching && matches(q));
-            if (zoom >= 0.85F && pop > 0.9F) {
+            if (pop > 0.9F && (over || q == selected || (zoom >= 1.0F && st != QuestClient.State.LOCKED))) {
                 String label = q.title();
-                int maxW = (int) (UNIT * zoom * 1.6F);
+                int maxW = over || q == selected ? 200 : (int) (UNIT * zoom - 6);
                 g.pose().pushPose();
                 g.pose().translate(cx, cy + NODE / 2.0F * scale + 3, 0);
                 g.pose().scale(0.7F, 0.7F, 1);
@@ -538,9 +555,11 @@ public class QuestBookScreen extends Screen {
         }
         // quests that finished with the book open burst into sparks
         if (!QuestClient.justFinished.isEmpty()) {
-            for (String id : QuestClient.justFinished) {
-                QuestDefs.Quest q = QuestClient.defs().quest(id);
-                if (q != null && q.chapter().equals(chapter.id())) {
+            int n = 0;
+            long recent = Util.getMillis() - 15000L;
+            for (Map.Entry<String, Long> e : QuestClient.justFinished.entrySet()) {
+                QuestDefs.Quest q = QuestClient.defs().quest(e.getKey());
+                if (q != null && q.chapter().equals(chapter.id()) && e.getValue() > recent && n++ < 3) {
                     burst(sx(q.x() * UNIT), sy(q.y() * UNIT));
                 }
             }
@@ -726,16 +745,22 @@ public class QuestBookScreen extends Screen {
                 int need = QuestClient.need(task);
                 int have = done ? need : prog != null && i < prog.length ? prog[i] : 0;
                 int ry = (int) yy;
-                g.fill(x, ry, x + w, ry + 22, 0x22000000);
                 ItemStack icon = taskIcon(task);
-                g.renderItem(icon, x + 3, ry + 3);
                 Component desc = taskText(task);
-                g.drawString(font, font.plainSubstrByWidth(desc.getString(), w - 60), x + 23, ry + 3, have >= need ? ACCENT_DIM : TEXT, false);
-                bar(g, x + 23, ry + 14, w - 62, 3, have / (float) need, q.id() + "#" + i, have >= need ? ACCENT : CYAN);
+                List<FormattedCharSequence> dl = font.split(desc, w - 62);
+                int nl = Math.min(2, dl.size());
+                int rh = 12 + nl * 10;
+                g.fill(x, ry, x + w, ry + rh, 0x22000000);
+                g.renderItem(icon, x + 3, ry + (rh - 16) / 2);
+                for (int li = 0; li < nl; li++) {
+                    g.drawString(font, dl.get(li), x + 23, ry + 3 + li * 10, have >= need ? ACCENT_DIM : TEXT, false);
+                }
+                bar(g, x + 23, ry + rh - 6, w - 62, 3, have / (float) need, q.id() + "#" + i, have >= need ? ACCENT : CYAN);
                 String cnt = have >= need ? "✔" : have + "/" + need;
-                g.drawString(font, cnt, x + w - 4 - font.width(cnt), ry + 9, have >= need ? ACCENT : DIM, false);
+                g.drawString(font, cnt, x + w - 4 - font.width(cnt), ry + rh / 2 - 4, have >= need ? ACCENT : DIM, false);
                 if (task.type().equals("check") && have < need && st != QuestClient.State.LOCKED) {
                     int bx = x + w - 34;
+                    ry += (rh - 22) / 2;
                     boolean over = mx >= bx && mx < bx + 30 && my >= ry + 2 && my < ry + 20;
                     float p = 0.5F + 0.5F * Mth.sin(t * 5);
                     g.fill(bx, ry + 2, bx + 30, ry + 20, over ? alpha(ACCENT, 0.4F) : alpha(ACCENT, 0.12F + 0.1F * p));
@@ -744,11 +769,11 @@ public class QuestBookScreen extends Screen {
                     final int ti = i;
                     hits.add(new Hit(bx, ry + 2, bx + 30, ry + 20, () -> QuestClient.check(q, ti)));
                 }
-                if (mx >= x && mx < x + 20 && my >= ry && my < ry + 22 && !icon.isEmpty()) {
+                if (mx >= x && mx < x + 20 && my >= (int) yy && my < (int) yy + rh && !icon.isEmpty()) {
                     final ItemStack tipStack = icon;
                     deferred = () -> g.renderTooltip(font, tipStack, mx, my);
                 }
-                yy += 25;
+                yy += rh + 3;
             }
             yy += 4;
         }
@@ -920,7 +945,7 @@ public class QuestBookScreen extends Screen {
         if (super.mouseClicked(mx, my, button)) {
             return true;
         }
-        if (search != null && !(mx >= width - 154 && mx < width - 10 && my >= 7 && my < 25)) {
+        if (search != null && !(mx >= search.getX() - 4 && mx < width - 10 && my >= 7 && my < 25)) {
             search.setFocused(false);
         }
         if (button == 0) {
@@ -975,7 +1000,7 @@ public class QuestBookScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double delta) {
-        if (mx < SIDE) {
+        if (mx < side()) {
             sideScroll -= (float) delta * 18;
             return true;
         }

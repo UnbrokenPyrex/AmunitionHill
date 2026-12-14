@@ -3506,6 +3506,9 @@ QUEST_LANG = {
     'quest.tacztycoon.search': 'Search quests',
     'quest.tacztycoon.chapters': 'CHAPTERS',
     'quest.tacztycoon.next': 'NEXT OBJECTIVE \u25b6',
+    'quest.tacztycoon.next_short': 'NEXT \u25b6',
+    'quest.tacztycoon.claim_all_short': 'CLAIM %s',
+    'quest.tacztycoon.title_short': 'FIELD OPS',
     'quest.tacztycoon.claim_all': 'CLAIM ALL (%s)',
     'quest.tacztycoon.claim': 'CLAIM REWARDS',
     'quest.tacztycoon.track': 'PIN TO SCREEN',
@@ -3562,7 +3565,7 @@ def tycoon_quest_chapter():
             continue
         x, y = pos[aid]
         reward = {'task': 100, 'goal': 500, 'challenge': 2000}.get(frame, 100)
-        quests.append(OrderedDict([('id', aid), ('x', x), ('y', y), ('icon', icon.split('{')[0]), ('title', title), ('subtitle', ''),
+        quests.append(OrderedDict([('id', aid), ('x', x), ('y', y), ('icon', icon), ('title', title), ('subtitle', ''),
                                    ('text', [desc]), ('needs', [par] if par else []),
                                    ('tasks', [{'type': 'advancement', 'id': f'{MODID}:main/{aid}'}]),
                                    ('rewards', [{'type': 'cash', 'count': reward}])]))
