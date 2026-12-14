@@ -166,6 +166,9 @@ public class BreachGoal extends Goal {
 
     @Override
     public void tick() {
+        if (block == null) {
+            return; // broke through this tick; the goal stops at the next check (running goals tick between checks)
+        }
         ticks++;
         Vec3 c = Vec3.atCenterOf(block);
         mob.getLookControl().setLookAt(c.x, c.y, c.z);

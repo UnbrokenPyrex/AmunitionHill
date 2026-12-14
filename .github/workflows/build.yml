@@ -98,7 +98,9 @@ jobs:
           cd server
           echo "===== tycoon lines ====="
           grep -iE "tacztycoon|tycoon" logs/latest.log | head -n 80 || true
-          for f in crash-reports/*.txt; do [ -f "$f" ] && { echo "===== CRASH $f"; head -n 90 "$f"; }; done
+          CRASHED=0
+          for f in crash-reports/*.txt; do [ -f "$f" ] && { echo "===== CRASH $f"; head -n 90 "$f"; CRASHED=1; }; done
+          [ "$CRASHED" = 0 ] || { echo "::error::the server crashed"; exit 1; }
           echo "===== last lines of the server log ====="
           tail -n 25 logs/latest.log | cut -c1-250
           echo "===== 7.13 lines ====="
