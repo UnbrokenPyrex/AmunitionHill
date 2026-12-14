@@ -70,3 +70,16 @@ the Overlord's shield takes off 20% of damage instead of 40%.
 | Tools removed from loot | `overrides/kubejs/server_scripts/last_stand_loot.js` |
 | Quest book | `quests.py` (writes `overrides/config/heracles/`) |
 | Default key bindings | `overrides/config/defaultoptions/keybindings.txt` |
+
+## Operation Last Stand (the end goal)
+
+| Step | What it takes |
+|---|---|
+| Intel | Warlords drop 1-2 Intel Dossiers, Overlords 3-4; demolishers 15%, juggernauts 5%; bunkers, armouries, vaults, outposts and smuggler camps 30-80% per chest |
+| Evac Codes | 8 intel + paper |
+| Evac Beacon | Evac Codes, an Ultimate Control Circuit, a 64k storage component, an advanced electronic component, a precision mechanism, a reactor controller, a niotic capacitor, a fire control computer and a beacon |
+| The final siege | $250,000 to light the beacon; night falls; 10 waves at horde level 9 with zombie vehicles from wave 2, a Warlord at wave 5 and the Overlord at wave 10; double wave bounties |
+| The evac | Hold within 64 blocks of the beacon until dawn (or clear every wave): the helicopter lands, the credits roll, a medal |
+| Endless mode | Horde bounties x2 for the rest of the world |
+
+Tuning: `[finale]` in `overrides/config/tacztycoon-common.toml` (`evacCost`, `siegeWaves`, `endlessRewardMultiplier`).
