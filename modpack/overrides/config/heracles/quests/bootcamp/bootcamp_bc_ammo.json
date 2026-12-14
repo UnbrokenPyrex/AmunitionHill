@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "tacztycoon:bullet_9mm"
+    },
+    "title": "Load Up",
+    "subtitle": "64 rounds",
+    "description": [
+      "A casing, a bullet and gunpowder make a box of rounds. Creepers drop gunpowder; Create and Mekanism",
+      "make it later. Carry at least two magazines of spares, and keep more by your firing slots."
+    ],
+    "groups": {
+      "Boot Camp": {
+        "position": [
+          280,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "bootcamp_bc_casings"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "tacz:ammo",
+      "amount": 64
+    }
+  },
+  "rewards": {
+    "item1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:golden_apple",
+        "count": 1
+      }
+    }
+  }
+}

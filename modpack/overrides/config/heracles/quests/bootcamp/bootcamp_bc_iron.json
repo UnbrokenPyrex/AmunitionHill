@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "minecraft:iron_ingot"
+    },
+    "title": "Iron Age",
+    "subtitle": "16 iron ingots",
+    "description": [
+      "Iron makes firing slots, sheet metal and your first gun parts.",
+      "Smelt raw iron in a furnace, or melt ore in the smeltery later for more metal per ore."
+    ],
+    "groups": {
+      "Boot Camp": {
+        "position": [
+          40,
+          80
+        ]
+      }
+    }
+  },
+  "settings": {
+    "unlockNotification": true
+  },
+  "dependencies": [
+    "bootcamp_bc_plan"
+  ],
+  "tasks": {
+    "item1": {
+      "type": "heracles:item",
+      "item": "#forge:ingots/iron",
+      "amount": 16
+    }
+  },
+  "rewards": {
+    "xp1": {
+      "type": "heracles:xp",
+      "amount": 3
+    }
+  }
+}

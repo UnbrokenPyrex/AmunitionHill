@@ -1,0 +1,341 @@
+{
+ "replace": false,
+ "orders": [
+  {
+   "item": "create:precision_mechanism",
+   "min": 4,
+   "max": 16,
+   "weight": 6,
+   "rank": 1
+  },
+  {
+   "item": "create:brass_ingot",
+   "min": 64,
+   "max": 192,
+   "weight": 8,
+   "rank": 0
+  },
+  {
+   "item": "create:andesite_alloy",
+   "min": 64,
+   "max": 256,
+   "weight": 8,
+   "rank": 0
+  },
+  {
+   "item": "create:electron_tube",
+   "min": 16,
+   "max": 64,
+   "weight": 6,
+   "rank": 0
+  },
+  {
+   "item": "create:sturdy_sheet",
+   "min": 4,
+   "max": 16,
+   "weight": 4,
+   "rank": 2
+  },
+  {
+   "item": "mekanism:ingot_steel",
+   "min": 32,
+   "max": 128,
+   "weight": 8,
+   "rank": 1
+  },
+  {
+   "item": "mekanism:basic_control_circuit",
+   "min": 8,
+   "max": 32,
+   "weight": 6,
+   "rank": 1
+  },
+  {
+   "item": "mekanism:advanced_control_circuit",
+   "min": 4,
+   "max": 16,
+   "weight": 4,
+   "rank": 2
+  },
+  {
+   "item": "mekanism:alloy_infused",
+   "min": 16,
+   "max": 64,
+   "weight": 6,
+   "rank": 1
+  },
+  {
+   "item": "mekanism:alloy_reinforced",
+   "min": 8,
+   "max": 32,
+   "weight": 4,
+   "rank": 2
+  },
+  {
+   "item": "mekanism:steel_casing",
+   "min": 2,
+   "max": 8,
+   "weight": 4,
+   "rank": 2
+  },
+  {
+   "item": "ae2:logic_processor",
+   "min": 8,
+   "max": 32,
+   "weight": 5,
+   "rank": 2
+  },
+  {
+   "item": "ae2:calculation_processor",
+   "min": 8,
+   "max": 32,
+   "weight": 5,
+   "rank": 2
+  },
+  {
+   "item": "ae2:engineering_processor",
+   "min": 8,
+   "max": 32,
+   "weight": 5,
+   "rank": 2
+  },
+  {
+   "item": "ae2:fluix_crystal",
+   "min": 32,
+   "max": 96,
+   "weight": 5,
+   "rank": 1
+  },
+  {
+   "item": "ae2:cell_component_4k",
+   "min": 2,
+   "max": 8,
+   "weight": 3,
+   "rank": 3
+  },
+  {
+   "item": "immersiveengineering:component_iron",
+   "min": 8,
+   "max": 32,
+   "weight": 6,
+   "rank": 0
+  },
+  {
+   "item": "immersiveengineering:component_steel",
+   "min": 8,
+   "max": 32,
+   "weight": 5,
+   "rank": 1
+  },
+  {
+   "item": "immersiveengineering:component_electronic",
+   "min": 4,
+   "max": 16,
+   "weight": 4,
+   "rank": 2
+  },
+  {
+   "item": "immersiveengineering:coal_coke",
+   "min": 64,
+   "max": 256,
+   "weight": 6,
+   "rank": 0
+  },
+  {
+   "item": "bigreactors:yellorium_ingot",
+   "min": 16,
+   "max": 64,
+   "weight": 4,
+   "rank": 2
+  },
+  {
+   "item": "bigreactors:cyanite_ingot",
+   "min": 16,
+   "max": 64,
+   "weight": 3,
+   "rank": 2
+  },
+  {
+   "item": "powah:steel_energized",
+   "min": 16,
+   "max": 64,
+   "weight": 4,
+   "rank": 1
+  },
+  {
+   "item": "powah:crystal_blazing",
+   "min": 8,
+   "max": 32,
+   "weight": 3,
+   "rank": 2
+  },
+  {
+   "item": "powah:crystal_niotic",
+   "min": 4,
+   "max": 16,
+   "weight": 2,
+   "rank": 3
+  },
+  {
+   "item": "enderio:dark_steel_ingot",
+   "min": 16,
+   "max": 64,
+   "weight": 4,
+   "rank": 1
+  },
+  {
+   "item": "enderio:energetic_alloy_ingot",
+   "min": 8,
+   "max": 32,
+   "weight": 3,
+   "rank": 2
+  },
+  {
+   "item": "enderio:vibrant_alloy_ingot",
+   "min": 4,
+   "max": 16,
+   "weight": 2,
+   "rank": 3
+  },
+  {
+   "item": "pneumaticcraft:plastic",
+   "min": 32,
+   "max": 128,
+   "weight": 4,
+   "rank": 1
+  },
+  {
+   "item": "pneumaticcraft:printed_circuit_board",
+   "min": 4,
+   "max": 16,
+   "weight": 3,
+   "rank": 2
+  },
+  {
+   "item": "industrialforegoing:plastic",
+   "min": 32,
+   "max": 128,
+   "weight": 3,
+   "rank": 1
+  },
+  {
+   "item": "mysticalagriculture:prudentium_essence",
+   "min": 32,
+   "max": 128,
+   "weight": 4,
+   "rank": 1
+  },
+  {
+   "item": "mysticalagriculture:tertium_essence",
+   "min": 16,
+   "max": 64,
+   "weight": 3,
+   "rank": 2
+  },
+  {
+   "item": "mysticalagriculture:imperium_essence",
+   "min": 8,
+   "max": 32,
+   "weight": 2,
+   "rank": 3
+  },
+  {
+   "item": "tconstruct:cobalt_ingot",
+   "min": 8,
+   "max": 32,
+   "weight": 4,
+   "rank": 2
+  },
+  {
+   "item": "tconstruct:manyullyn_ingot",
+   "min": 2,
+   "max": 8,
+   "weight": 2,
+   "rank": 3
+  },
+  {
+   "item": "ad_astra:desh_ingot",
+   "min": 8,
+   "max": 32,
+   "weight": 2,
+   "rank": 3
+  },
+  {
+   "item": "farmersdelight:beef_stew",
+   "min": 8,
+   "max": 32,
+   "weight": 6,
+   "rank": 0
+  },
+  {
+   "item": "farmersdelight:vegetable_soup",
+   "min": 8,
+   "max": 32,
+   "weight": 6,
+   "rank": 0
+  },
+  {
+   "item": "farmersdelight:pasta_with_meatballs",
+   "min": 8,
+   "max": 24,
+   "weight": 5,
+   "rank": 0
+  },
+  {
+   "item": "farmersdelight:steak_and_potatoes",
+   "min": 8,
+   "max": 24,
+   "weight": 5,
+   "rank": 0
+  },
+  {
+   "item": "farmersdelight:hamburger",
+   "min": 8,
+   "max": 32,
+   "weight": 5,
+   "rank": 0
+  },
+  {
+   "item": "farmersdelight:roast_chicken_block",
+   "min": 1,
+   "max": 4,
+   "weight": 4,
+   "rank": 1
+  },
+  {
+   "item": "farmersdelight:honey_glazed_ham_block",
+   "min": 1,
+   "max": 4,
+   "weight": 3,
+   "rank": 1
+  },
+  {
+   "item": "minecraft:golden_carrot",
+   "min": 16,
+   "max": 64,
+   "weight": 5,
+   "rank": 0
+  },
+  {
+   "item": "minecraft:gunpowder",
+   "min": 64,
+   "max": 256,
+   "weight": 6,
+   "rank": 0
+  },
+  {
+   "item": "minecraft:blaze_rod",
+   "min": 8,
+   "max": 32,
+   "weight": 4,
+   "rank": 1
+  },
+  {
+   "item": "minecraft:ender_pearl",
+   "min": 8,
+   "max": 32,
+   "weight": 4,
+   "rank": 1
+  }
+ ]
+}

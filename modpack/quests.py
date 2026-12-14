@@ -114,6 +114,53 @@ CHAPTERS = [
              text=['Activate waystones you find and craft your own to move between bases.'],
              needs=['smeltery'], tasks=[('item', 'waystones:waystone', 1)], rewards=[('item', 'minecraft:ender_pearl', 4)]),
     ]),
+    ('Boot Camp', [
+        dict(id='bc_plan', at=(0, 2), icon='minecraft:compass', title='Boot Camp', subtitle='Your first three days',
+             text=['A plan for the first three days. Each step here unlocks the next.',
+                   '',
+                   "Day 1: wood, a Tinkers' pickaxe (see the Last Stand chapter) and a roof over your head.",
+                   'Day 2: iron, firing slots and your first gun.',
+                   'Day 3: ammunition. Then the Guns and Business chapter: machines and money.',
+                   '',
+                   'From night 3 the armed undead walk. Be behind iron bars by then.'],
+             tasks=[('check',)], rewards=[('item', 'minecraft:bread', 6)]),
+        dict(id='bc_iron', at=(1, 2), icon='minecraft:iron_ingot', title='Iron Age', subtitle='16 iron ingots',
+             text=['Iron makes firing slots, sheet metal and your first gun parts.',
+                   'Smelt raw iron in a furnace, or melt ore in the smeltery later for more metal per ore.'],
+             needs=['bc_plan'], tasks=[('item', '#forge:ingots/iron', 16)], rewards=[('xp', 3)]),
+        dict(id='bc_bars', at=(2, 1), icon='minecraft:iron_bars', title='Firing Slots', subtitle='See them, shoot them',
+             text=['Bullets do not go through solid blocks. Iron bars and fences let your bullets out and keep theirs out.',
+                   'Build your windows from iron bars and fight from behind them. Close every open doorway at night.'],
+             needs=['bc_iron'], tasks=[('item', 'minecraft:iron_bars', 16)], rewards=[('item', 'minecraft:lantern', 4)]),
+        dict(id='bc_hammer', at=(2, 3), icon='immersiveengineering:hammer', title="Engineer's Hammer", subtitle='Sheet metal',
+             text=['The hammer and an iron ingot in a crafting grid make an iron sheet. Gun parts are made from sheets.',
+                   'Later a Create press or an IE metal press makes them without the work.'],
+             needs=['bc_iron'], tasks=[('item', 'immersiveengineering:hammer', 1)], rewards=[('xp', 3)]),
+        dict(id='bc_sheets', at=(3, 3), icon='immersiveengineering:plate_iron', title='Sheet Metal', subtitle='8 iron sheets',
+             text=['Hammer out 8 iron sheets.'],
+             needs=['bc_hammer'], tasks=[('item', '#forge:plates/iron', 8)], rewards=[('item', 'minecraft:iron_nugget', 9)]),
+        dict(id='bc_parts', at=(4, 3), icon='tacztycoon:scrap_receiver', title='Scrap Parts', subtitle='Barrel, receiver, trigger',
+             text=['At a crafting table: 3 sheets make a Scrap Barrel, 3 sheets and an ingot a Scrap Receiver,',
+                   'a sheet and 2 nuggets a Scrap Trigger Group. Press R on an item to see its recipe in JEI.'],
+             needs=['bc_sheets'], tasks=[('item', 'tacztycoon:scrap_barrel', 1), ('item', 'tacztycoon:scrap_receiver', 1),
+                                        ('item', 'tacztycoon:scrap_trigger_group', 1)], rewards=[('xp', 5)]),
+        dict(id='bc_sidearm', at=(5, 2), icon='tacztycoon:scrap_barrel', title='Sidearm', subtitle='Your first gun',
+             text=['Barrel, receiver and trigger group in a crafting grid make a Glock 17. A scrap stock and a log',
+                   'turn the same parts into a shotgun or a rifle. Press U on the parts in JEI to see everything they make.'],
+             needs=['bc_parts'], tasks=[('adv', 'tacztycoon:main/first_gun')], rewards=[('xp', 5)]),
+        dict(id='bc_casings', at=(6, 2), icon='tacztycoon:pistol_casings', title='Brass and Copper', subtitle='Casings and bullets',
+             text=['A stonecutter turns a copper ingot into 2 pistol casings (brass gives 5), and copper or iron into bullets.'],
+             needs=['bc_sidearm'], tasks=[('item', 'tacztycoon:pistol_casings', 16)], rewards=[('item', 'minecraft:copper_ingot', 8)]),
+        dict(id='bc_ammo', at=(7, 2), icon='tacztycoon:bullet_9mm', title='Load Up', subtitle='64 rounds',
+             text=['A casing, a bullet and gunpowder make a box of rounds. Creepers drop gunpowder; Create and Mekanism',
+                   'make it later. Carry at least two magazines of spares, and keep more by your firing slots.'],
+             needs=['bc_casings'], tasks=[('item', 'tacz:ammo', 64)], rewards=[('item', 'minecraft:golden_apple', 1)]),
+        dict(id='bc_ready', at=(8, 2), icon='tacztycoon:war_horn', title='Ready', subtitle='Boot camp done',
+             text=['Walls, firing slots, a gun and ammunition: you are ready for the armed undead.',
+                   'Next: Guns and Business (machines and selling) and Hold the Line (armour, turrets and hordes).',
+                   'The first horde comes on night 14. The countdown shows at the top of the screen on the day.'],
+             needs=['bc_ammo', 'bc_bars'], tasks=[('check',)], rewards=[('cash', 250), ('xp', 5)]),
+    ]),
     ('Guns and Business', [
         dict(id='manual', at=(0, 2), icon='tacztycoon:tycoon_manual', title='Field Manual', subtitle='Your new job',
              text=['You started with the Tycoon Field Manual. It explains every machine, the shop and the hordes.',
@@ -289,7 +336,7 @@ CHAPTERS = [
 
 TUTORIAL = """<h2>Last Stand</h2>
 <p>You have one life. When you die in Last Stand you can only watch, so read the quests before you take risks.</p>
-<p>The quests are split into chapters: Last Stand (staying alive and Tinkers' tools), Guns and Business, Hold the Line, Industry and Beyond. Finish a quest to unlock the ones after it, and claim its rewards in the quest window.</p>
+<p>The quests are split into chapters: Last Stand (staying alive and Tinkers' tools), Boot Camp (your first three days), Guns and Business, Hold the Line, Industry and Beyond. Finish a quest to unlock the ones after it, and claim its rewards in the quest window.</p>
 <hr/>
 <hint color="red" icon="tacztycoon:frag_grenade" title="Remember:">
     <p>Normal tools cannot be crafted. Build every tool with Tinkers' Construct. The dead carry guns, and a horde comes every few nights.</p>

@@ -376,6 +376,8 @@ def modlist(records, forge, version, tycoon):
 def main():
     import quests
     print(f'{quests.build()} quests written')
+    import industry
+    print('%d industry sell prices, %d delivery orders' % industry.build())
     version = os.environ.get('PACK_VERSION') or open(os.path.join(HERE, 'VERSION')).read().strip()
     tycoon = os.environ.get('TYCOON_JAR')
     if tycoon and not os.path.exists(tycoon):
