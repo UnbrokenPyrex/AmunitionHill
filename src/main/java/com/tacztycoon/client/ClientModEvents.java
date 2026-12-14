@@ -92,6 +92,7 @@ public final class ClientModEvents {
         event.registerAboveAll("balance", new BalanceHud());
         event.registerAboveAll("vehicle", new com.tacztycoon.client.vehicle.VehicleHud());
         event.registerAboveAll("horde", new HordeHud());
+        event.registerAboveAll("quest_tracker", new com.tacztycoon.client.quest.QuestTrackerHud());
     }
 
     @SubscribeEvent

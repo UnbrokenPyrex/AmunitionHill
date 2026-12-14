@@ -1,0 +1,118 @@
+{
+ "id": "beyond",
+ "title": "Beyond",
+ "icon": "minecraft:ender_eye",
+ "order": 6,
+ "quests": [
+  {
+   "id": "the_end",
+   "x": 0,
+   "y": 1,
+   "icon": "minecraft:ender_eye",
+   "title": "The End",
+   "subtitle": "Dragon country",
+   "text": [
+    "One life, one dragon. Take your best gun."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "dimension",
+     "id": "minecraft:the_end"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "dragon",
+   "x": 1,
+   "y": 1,
+   "icon": "minecraft:dragon_head",
+   "title": "Free the End",
+   "subtitle": "Kill the dragon",
+   "text": [
+    "Kill the Ender Dragon."
+   ],
+   "needs": [
+    "the_end"
+   ],
+   "tasks": [
+    {
+     "type": "kill",
+     "entity": "minecraft:ender_dragon",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 10000
+    },
+    {
+     "type": "xp",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "id": "rocket",
+   "x": 0,
+   "y": 3,
+   "icon": "ad_astra:tier_1_rocket",
+   "title": "Escape Velocity",
+   "subtitle": "Ad Astra",
+   "text": [
+    "Build a Tier 1 rocket and fuel it. The Moon has resources the Overworld does not."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "ad_astra:tier_1_rocket",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "moon",
+   "x": 1,
+   "y": 3,
+   "icon": "ad_astra:moon_stone",
+   "title": "The Moon",
+   "subtitle": "Small step",
+   "text": [
+    "Land on the Moon. Bring oxygen."
+   ],
+   "needs": [
+    "rocket"
+   ],
+   "tasks": [
+    {
+     "type": "dimension",
+     "id": "ad_astra:moon"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 5000
+    },
+    {
+     "type": "xp",
+     "count": 25
+    }
+   ]
+  }
+ ]
+}

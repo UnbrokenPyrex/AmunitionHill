@@ -119,6 +119,26 @@ public final class TycoonCommand {
                         .then(adminOp("set"))
                         .then(adminOp("setlifetime"))
                         .then(Commands.literal("audit").executes(ctx -> com.tacztycoon.compat.PackAudit.run(ctx.getSource())))
+                        .then(Commands.literal("quests")
+                                .then(Commands.literal("check").executes(ctx -> {
+                                    int n = com.tacztycoon.quest.QuestRegistry.INSTANCE.validate(ctx.getSource().getServer());
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Quest book: " + n + " problems"), false);
+                                    return n;
+                                }))
+                                .then(Commands.literal("reset").then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> {
+                                            com.tacztycoon.quest.QuestManager.reset(EntityArgument.getPlayer(ctx, "player"));
+                                            ctx.getSource().sendSuccess(() -> Component.literal("Quests reset"), true);
+                                            return 1;
+                                        })))
+                                .then(Commands.literal("complete").then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("quest", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                                .executes(ctx -> {
+                                                    String q = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "quest");
+                                                    boolean ok = com.tacztycoon.quest.QuestManager.forceComplete(EntityArgument.getPlayer(ctx, "player"), q);
+                                                    ctx.getSource().sendSuccess(() -> Component.literal(ok ? "Completed " + q : "No quest " + q), true);
+                                                    return ok ? 1 : 0;
+                                                })))))
                         .then(Commands.literal("finale")
                                 .then(Commands.literal("start")
                                         .then(Commands.argument("player", EntityArgument.player())

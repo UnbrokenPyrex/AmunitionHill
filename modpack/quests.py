@@ -1,9 +1,10 @@
-"""The Last Stand quest book (Odyssey Quests / Heracles), written as data and turned into Heracles' JSON files.
+"""The Last Stand quest book, written as data and turned into TaCZ Tycoon's quest book (the animated Field Ops tablet).
 
     python3 modpack/quests.py     (build_pack.py runs it too)
 
-Writes modpack/overrides/config/heracles/quests/<chapter>/<quest>.json and groups.txt. Players open the book with U or
-the Quest Book item. Every item, entity and advancement named here is checked against the game in CI.
+Writes modpack/overrides/kubejs/data/laststand/tycoon_quests/<chapter>.json (one file per chapter, loaded as a datapack)
+and switches off the mod's own chapter. Players open the book with U or the Field Ops Tablet. Every item, entity and
+advancement named here is checked by the mod when the server starts (CI fails on a "quest problem").
 """
 import json
 import os
@@ -11,15 +12,16 @@ import re
 import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'overrides', 'config', 'heracles')
-STEP = 40   # pixels between quests on the map
+OUT = os.path.join(HERE, 'overrides', 'kubejs', 'data', 'laststand', 'tycoon_quests')
+MOD_CHAPTER = os.path.join(HERE, 'overrides', 'kubejs', 'data', 'tacztycoon', 'tycoon_quests', 'tycoon.json')
+OLD = os.path.join(HERE, 'overrides', 'config', 'heracles')
 
 # Each chapter: (name, [quest, ...]). A quest: id, (column, row), icon, title, subtitle, description lines,
 # needs (quest ids), tasks, rewards. Tasks: ('item', id_or_#tag, amount) | ('check',) | ('kill', entity, amount)
 # | ('adv', advancement) | ('dim', dimension). Rewards: ('item', id, count) | ('xp', levels) | ('cash', dollars).
 CHAPTERS = [
     ('Last Stand', [
-        dict(id='welcome', at=(0, 2), icon='heracles:quest_book', title='One Life', subtitle='Read this first',
+        dict(id='welcome', at=(0, 2), icon='tacztycoon:quest_log', title='One Life', subtitle='Read this first',
              text=['Welcome to Ammunition Hill - Last Stand.',
                    '',
                    'This is a hardcore pack: you have one life. When you die, you can only watch.',
@@ -373,107 +375,72 @@ CHAPTERS = [
 ]
 
 
-TUTORIAL = """<h2>Last Stand</h2>
-<p>You have one life. When you die in Last Stand you can only watch, so read the quests before you take risks.</p>
-<p>The quests are split into chapters: Last Stand (staying alive and Tinkers' tools), Boot Camp (your first three days), Guns and Business, Operation Last Stand (the way out), Hold the Line, Industry and Beyond. Finish a quest to unlock the ones after it, and claim its rewards in the quest window.</p>
-<hr/>
-<hint color="red" icon="tacztycoon:frag_grenade" title="Remember:">
-    <p>Normal tools cannot be crafted. Build every tool with Tinkers' Construct. The dead carry guns, and a horde comes every few nights.</p>
-</hint>
-<hr/>
-<p>Press U to open this book at any time. Good luck, soldier.</p>
-"""
 
-
-def item_icon(item):
-    return {'type': 'heracles:item', 'item': item}
-
-
-def task_json(task, n):
+def task_json(task):
     kind = task[0]
     if kind == 'item':
-        return f'item{n}', {'type': 'heracles:item', 'item': task[1], 'amount': task[2]}
+        return {'type': 'item', 'item': task[1], 'count': task[2]}
     if kind == 'check':
-        return 'check', {'type': 'heracles:check'}
+        return {'type': 'check'}
     if kind == 'kill':
-        return f'kill{n}', {'type': 'heracles:kill_entity', 'entity': {'type': task[1]}, 'amount': task[2]}
+        return {'type': 'kill', 'entity': task[1], 'count': task[2]}
     if kind == 'adv':
-        return f'advancement{n}', {'type': 'heracles:advancement', 'advancements': [task[1]]}
+        return {'type': 'advancement', 'id': task[1]}
     if kind == 'dim':
-        return f'dimension{n}', {'type': 'heracles:changed_dimension', 'to': task[1]}
+        return {'type': 'dimension', 'id': task[1]}
     raise ValueError(task)
 
 
-def reward_json(reward, n):
+def reward_json(reward):
     kind = reward[0]
     if kind == 'item':
-        return f'item{n}', {'type': 'heracles:item', 'item': {'id': reward[1], 'count': reward[2]}}
-    if kind == 'xp':
-        return f'xp{n}', {'type': 'heracles:xp', 'amount': reward[1]}
-    if kind == 'cash':
-        return f'cash{n}', {'type': 'heracles:command', 'icon': item_icon('tacztycoon:cash_bundle'),
-                            'command': f'tycoon admin give @s {reward[1]}'}
+        return {'type': 'item', 'item': reward[1], 'count': reward[2]}
+    if kind in ('xp', 'cash'):
+        return {'type': kind, 'count': reward[1]}
     raise ValueError(reward)
 
 
 def folder(name):
-    return re.sub(r'[^a-z0-9]', '', name.lower())
+    return re.sub(r'[^a-z0-9]+', '_', name.lower()).strip('_')
 
 
 def build():
-    if os.path.isdir(OUT):
-        shutil.rmtree(OUT)
-    ids, used = set(), {'items': set(), 'entities': set(), 'advancements': set(), 'dimensions': set()}
+    for d in (OUT, OLD):
+        if os.path.isdir(d):
+            shutil.rmtree(d)
+    os.makedirs(OUT, exist_ok=True)
+    ids = set()
     for chapter, quests in CHAPTERS:
         for q in quests:
-            qid = f"{folder(chapter)}_{q['id']}"
+            qid = f"{folder(chapter)}/{q['id']}"
             assert qid not in ids, qid
             ids.add(qid)
-    for chapter, quests in CHAPTERS:
-        os.makedirs(os.path.join(OUT, 'quests', folder(chapter)), exist_ok=True)
+    n = 0
+    for order, (chapter, quests) in enumerate(CHAPTERS):
+        cid = folder(chapter)
+        out = []
         for q in quests:
-            qid = f"{folder(chapter)}_{q['id']}"
-            deps = [f"{folder(chapter)}_{d}" for d in q.get('needs', [])]
-            for d in deps:
-                assert d in ids, f'{qid} needs unknown quest {d}'
-            tasks = dict(task_json(t, i + 1) for i, t in enumerate(q['tasks']))
-            rewards = dict(reward_json(r, i + 1) for i, r in enumerate(q.get('rewards', [])))
-            data = {
-                'display': {
-                    'icon': item_icon(q['icon']),
-                    'title': q['title'],
-                    'subtitle': q.get('subtitle', ''),
-                    'description': q.get('text', []),
-                    'groups': {chapter: {'position': [q['at'][0] * STEP, q['at'][1] * STEP]}},
-                },
-                'settings': {'unlockNotification': True},
-                'dependencies': deps,
-                'tasks': tasks,
-                'rewards': rewards,
-            }
-            with open(os.path.join(OUT, 'quests', folder(chapter), qid + '.json'), 'w', encoding='utf-8') as fh:
-                json.dump(data, fh, indent=2)
-                fh.write('\n')
-            used['items'].add(q['icon'])
-            for t in q['tasks']:
-                if t[0] == 'item' and not t[1].startswith('#'):
-                    used['items'].add(t[1])
-                elif t[0] == 'kill':
-                    used['entities'].add(t[1])
-                elif t[0] == 'adv':
-                    used['advancements'].add(t[1])
-                elif t[0] == 'dim':
-                    used['dimensions'].add(t[1])
-            for r in q.get('rewards', []):
-                if r[0] == 'item':
-                    used['items'].add(r[1])
-    with open(os.path.join(OUT, 'tutorial.html'), 'w', encoding='utf-8') as fh:
-        fh.write(TUTORIAL)
-    with open(os.path.join(OUT, 'groups.txt'), 'w', encoding='utf-8') as fh:
-        fh.write('\n'.join(name for name, _ in CHAPTERS) + '\n')
-    with open(os.path.join(HERE, 'quest-ids.json'), 'w', encoding='utf-8') as fh:
-        json.dump({k: sorted(v) for k, v in used.items()}, fh, indent=1)
-    return len(ids)
+            for d in q.get('needs', []):
+                assert f'{cid}/{d}' in ids, f"{cid}/{q['id']} needs unknown quest {d}"
+            out.append({
+                'id': q['id'], 'x': q['at'][0], 'y': q['at'][1], 'icon': q['icon'], 'title': q['title'],
+                'subtitle': q.get('subtitle', ''), 'text': q.get('text', []), 'needs': q.get('needs', []),
+                'tasks': [task_json(t) for t in q['tasks']], 'rewards': [reward_json(r) for r in q.get('rewards', [])],
+            })
+            n += 1
+        icon = quests[0]['icon'] if quests else 'tacztycoon:quest_log'
+        with open(os.path.join(OUT, cid + '.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'id': cid, 'title': chapter, 'icon': icon, 'order': order, 'quests': out}, fh, indent=1)
+            fh.write('\n')
+    # the mod's own chapter repeats the Guns and Business chapter: switch it off
+    os.makedirs(os.path.dirname(MOD_CHAPTER), exist_ok=True)
+    with open(MOD_CHAPTER, 'w', encoding='utf-8') as fh:
+        json.dump({'disabled': True}, fh)
+        fh.write('\n')
+    stale = os.path.join(HERE, 'quest-ids.json')
+    if os.path.exists(stale):
+        os.remove(stale)
+    return n
 
 
 if __name__ == '__main__':

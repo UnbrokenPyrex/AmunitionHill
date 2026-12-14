@@ -1,0 +1,607 @@
+{
+ "id": "last_stand",
+ "title": "Last Stand",
+ "icon": "tacztycoon:quest_log",
+ "order": 0,
+ "quests": [
+  {
+   "id": "welcome",
+   "x": 0,
+   "y": 2,
+   "icon": "tacztycoon:quest_log",
+   "title": "One Life",
+   "subtitle": "Read this first",
+   "text": [
+    "Welcome to Ammunition Hill - Last Stand.",
+    "",
+    "This is a hardcore pack: you have one life. When you die, you can only watch.",
+    "The goal: survive long enough to build an Evac Beacon and be flown out (Operation Last Stand).",
+    "The dead walk with rifles, and from night 14 a horde comes for your base every 7th night.",
+    "",
+    "Normal tools cannot be crafted. Every pickaxe, axe, shovel, hoe and sword is built with",
+    "Tinkers' Construct, from parts you choose.",
+    "",
+    "Playing with friends? Open your world, press Esc and use Essential to host it and invite them.",
+    "They need the same pack version. If a friend goes down, you have a minute to revive them.",
+    "",
+    "Press U at any time to open this book. Tick the box to begin."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:bread",
+     "count": 8
+    },
+    {
+     "type": "item",
+     "item": "minecraft:torch",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "first_nights",
+   "x": 1,
+   "y": 0,
+   "icon": "minecraft:clock",
+   "title": "How the Danger Grows",
+   "subtitle": "Read this too",
+   "text": [
+    "The first two nights bring only ordinary monsters. Use them to dig in.",
+    "From night 3 the armed undead start to appear, and by night 8 they are everywhere. Tougher kinds",
+    "come later: soldiers around day 5, juggernauts around day 12, demolishers around day 22.",
+    "",
+    "Night 14 is the first horde night, then every 7th night (21, 28, 35 ...). Hordes start small and",
+    "grow slowly: 2 waves on nights 14 and 21, 3 on 28 and 35, 4 on 42 and 49, then 5 and 6.",
+    "From night 42 a Warlord leads the last wave, and from night 63 the Overlord does.",
+    "You cannot sleep through a horde night. You get a warning in the morning."
+   ],
+   "needs": [
+    "welcome"
+   ],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:torch",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "revival",
+   "x": 2,
+   "y": 0,
+   "icon": "minecraft:totem_of_undying",
+   "title": "Down, Not Out",
+   "subtitle": "Playing with friends",
+   "text": [
+    "In multiplayer, a player who loses all their health is knocked out first, not killed. A teammate",
+    "can revive them by holding use on them before the timer runs out. Alone, nobody comes.",
+    "A Totem of Undying still saves you once."
+   ],
+   "needs": [
+    "first_nights"
+   ],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:golden_carrot",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "x": 1,
+   "y": 2,
+   "icon": "minecraft:oak_log",
+   "title": "Timber",
+   "subtitle": "Punch a tree. Carefully.",
+   "text": [
+    "Gather logs. Without an axe this is slow, but it is the only way to start."
+   ],
+   "needs": [
+    "welcome"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "#minecraft:logs",
+     "count": 16
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:apple",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "crafting_station",
+   "x": 2,
+   "y": 1,
+   "icon": "tconstruct:crafting_station",
+   "title": "Crafting Station",
+   "subtitle": "Tinkers' workbench",
+   "text": [
+    "A crafting table that keeps its items and reaches into chests next to it."
+   ],
+   "needs": [
+    "logs"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tconstruct:crafting_station",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "patterns",
+   "x": 2,
+   "y": 3,
+   "icon": "tconstruct:pattern",
+   "title": "Patterns",
+   "subtitle": "Blank templates",
+   "text": [
+    "Patterns are cut into tool part shapes at the Part Builder."
+   ],
+   "needs": [
+    "logs"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tconstruct:pattern",
+     "count": 8
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tconstruct:pattern",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "part_builder",
+   "x": 3,
+   "y": 3,
+   "icon": "tconstruct:part_builder",
+   "title": "Part Builder",
+   "subtitle": "Heads, bindings, handles",
+   "text": [
+    "Pick a part, put in a pattern and the material: planks, cobblestone or flint to begin with.",
+    "Flint makes a sharp, cheap pickaxe head."
+   ],
+   "needs": [
+    "patterns"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tconstruct:part_builder",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:flint",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "tinker_station",
+   "x": 3,
+   "y": 1,
+   "icon": "tconstruct:tinker_station",
+   "title": "Tinker Station",
+   "subtitle": "Where tools are put together",
+   "text": [
+    "Put the parts together here, repair tools with their material, and add modifiers later."
+   ],
+   "needs": [
+    "crafting_station"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tconstruct:tinker_station",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "first_pickaxe",
+   "x": 4,
+   "y": 2,
+   "icon": "tconstruct:pickaxe",
+   "title": "Your First Pickaxe",
+   "subtitle": "Built, not crafted",
+   "text": [
+    "Pick head + tool binding + tool handle at the Tinker Station.",
+    "Read the Materials and You book (Tinkers) to see what each material does."
+   ],
+   "needs": [
+    "part_builder",
+    "tinker_station"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tconstruct:pickaxe",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:cooked_beef",
+     "count": 6
+    },
+    {
+     "type": "xp",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "shelter",
+   "x": 5,
+   "y": 1,
+   "icon": "minecraft:white_bed",
+   "title": "Shelter",
+   "subtitle": "Before the first night",
+   "text": [
+    "Dig in or build walls, light the area and sleep through the night if you can.",
+    "Armed undead shoot through open doors and windows, but not through iron bars or fences:",
+    "use those as firing slots. Your bullets go through them, theirs do not."
+   ],
+   "needs": [
+    "first_pickaxe"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "minecraft:white_bed",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:lantern",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "rations",
+   "x": 5,
+   "y": 3,
+   "icon": "minecraft:cooked_beef",
+   "title": "Field Rations",
+   "subtitle": "Heal up",
+   "text": [
+    "Health only comes back when you are well fed. Keep a stack of cooked food on you at all times,",
+    "and eat before a fight, not during it. Cook 8 steaks to start."
+   ],
+   "needs": [
+    "first_pickaxe"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "minecraft:cooked_beef",
+     "count": 8
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:golden_apple",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cooking",
+   "x": 6,
+   "y": 1,
+   "icon": "farmersdelight:cooking_pot",
+   "title": "Farmer's Kitchen",
+   "subtitle": "Eat well",
+   "text": [
+    "Cooked meals fill you up and give you buffs. Hungry soldiers lose fights."
+   ],
+   "needs": [
+    "shelter"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "farmersdelight:cooking_pot",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:wheat_seeds",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "seasons",
+   "x": 7,
+   "y": 0,
+   "icon": "sereneseasons:calendar",
+   "title": "Winter Is Coming",
+   "subtitle": "Seasons",
+   "text": [
+    "Crops only grow in their seasons, and almost nothing grows in winter. Store food before the snow,",
+    "or grow it in a greenhouse (glass all around, the crop under it). The calendar shows the season."
+   ],
+   "needs": [
+    "cooking"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "sereneseasons:calendar",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:bread",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "backpack",
+   "x": 6,
+   "y": 3,
+   "icon": "sophisticatedbackpacks:backpack",
+   "title": "Pack Mule",
+   "subtitle": "More pockets",
+   "text": [
+    "A backpack carries what your inventory cannot."
+   ],
+   "needs": [
+    "rations"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "sophisticatedbackpacks:backpack",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "grout",
+   "x": 7,
+   "y": 2,
+   "icon": "tconstruct:grout",
+   "title": "Grout",
+   "subtitle": "Smeltery bricks",
+   "text": [
+    "Mix sand, gravel and clay into grout and fire it into seared bricks."
+   ],
+   "needs": [
+    "first_pickaxe"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tconstruct:grout",
+     "count": 32
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:clay_ball",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "smeltery",
+   "x": 8,
+   "y": 2,
+   "icon": "tconstruct:smeltery_controller",
+   "title": "The Smeltery",
+   "subtitle": "Metal tools",
+   "text": [
+    "Build the smeltery: a ring of seared bricks around a hollow, the controller in the wall, a",
+    "tank and a drain with a faucet over a casting table. Melt ore for double the metal and cast",
+    "tool parts from iron, copper and the alloys you mix."
+   ],
+   "needs": [
+    "grout"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tconstruct:smeltery_controller",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "tconstruct:seared_faucet",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "tconstruct:seared_table",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:iron_ingot",
+     "count": 8
+    },
+    {
+     "type": "xp",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "nether",
+   "x": 9,
+   "y": 1,
+   "icon": "minecraft:obsidian",
+   "title": "Into the Nether",
+   "subtitle": "Hot, and armed",
+   "text": [
+    "Cobalt only grows in the Nether. Bring fire resistance and a good bow."
+   ],
+   "needs": [
+    "smeltery"
+   ],
+   "tasks": [
+    {
+     "type": "dimension",
+     "id": "minecraft:the_nether"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:golden_carrot",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "cobalt",
+   "x": 10,
+   "y": 1,
+   "icon": "tconstruct:cobalt_ingot",
+   "title": "Cobalt",
+   "subtitle": "Fast and light",
+   "text": [
+    "Cobalt makes fast tools. Your smeltery needs a better heater to melt it."
+   ],
+   "needs": [
+    "nether"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tconstruct:cobalt_ingot",
+     "count": 8
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "manyullyn",
+   "x": 11,
+   "y": 2,
+   "icon": "tconstruct:manyullyn_ingot",
+   "title": "Manyullyn",
+   "subtitle": "The good stuff",
+   "text": [
+    "Alloy cobalt with quartz-infused metal in a foundry for the strongest Tinkers tools."
+   ],
+   "needs": [
+    "cobalt"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tconstruct:manyullyn_ingot",
+     "count": 4
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "waystone",
+   "x": 9,
+   "y": 3,
+   "icon": "waystones:waystone",
+   "title": "Waystones",
+   "subtitle": "Fast travel",
+   "text": [
+    "Activate waystones you find and craft your own to move between bases."
+   ],
+   "needs": [
+    "smeltery"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "waystones:waystone",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:ender_pearl",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

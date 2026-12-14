@@ -86,14 +86,6 @@ jobs:
             # big-mob health: a juggernaut has 70, whatever another mod adds (a stand-in bonus here; Improved Mobs' own too)
             printf 'forceload add 0 0\nexecute positioned 0 250 0 run summon tacztycoon:juggernaut ~ ~ ~ {Tags:["hpcheck"],NoAI:1b,PersistenceRequired:1b}\n' >> cmds.txt
             printf 'attribute @e[tag=hpcheck,limit=1] minecraft:generic.max_health modifier add 6a1d4b2c-0000-4000-8000-00000000c1c1 ci_bonus 2.0 multiply_base\n' >> cmds.txt
-            # every item, entity and dimension the quest book names must exist
-            python3 - >> cmds.txt <<'PY'
-          import json
-          ids = json.load(open('../modpack/quest-ids.json'))
-          for i in ids['items']: print(f'give @p {i}')
-          for e in ids['entities']: print(f'execute positioned 0 -200 0 run summon {e}')
-          for d in ids['dimensions']: print(f'execute in {d} run say dimension {d} ok')
-          PY
             sleep 25
             printf 'attribute @e[tag=hpcheck,limit=1] minecraft:generic.max_health get\n' >> cmds.txt
             sleep 3
@@ -119,11 +111,10 @@ jobs:
           if grep -h "Error in\|Error occurred\|ScriptRuntimeException\|EvaluatorException" logs/kubejs/*.log 2>/dev/null | head -n 20 | grep .; then
             echo "::error::KubeJS script errors"; exit 1; fi
           echo "===== quests ====="
-          grep -E "Loading quests|Failed to load quest|quest" logs/latest.log | grep -i "heracles\|quest" | head -n 10 | cut -c1-250 || true
-          if grep -q "Failed to load quest" logs/latest.log; then echo "::error::a quest did not load"; exit 1; fi
-          if grep -h -B1 "<--\[HERE\]" logs/latest.log | grep -E "give @p|summon|execute in" | grep .; then
-            echo "::error::the quest book names something that is not in the game"; exit 1; fi
-          echo "quest book: $(find config/heracles/quests -name '*.json' | wc -l) quests, every item, entity and dimension exists"
+          grep -h "TaCZ Tycoon quests" logs/latest.log | cut -c1-250 | head -n 30 || true
+          if grep -q "TaCZ Tycoon quests: problem" logs/latest.log; then echo "::error::the quest book names something that is not in the game"; exit 1; fi
+          grep -q "TaCZ Tycoon quests: 7 chapters, [0-9]* quests loaded" logs/latest.log || { echo "::error::the quest book did not load its 7 chapters"; exit 1; }
+          grep -q "TaCZ Tycoon quests: checked [0-9]* quests, 0 problems" logs/latest.log || { echo "::error::the quest book was not checked"; exit 1; }
           grep -q "\[Last Stand\] Hardcore rules are on: difficulty Hard (locked), death is final$" logs/latest.log \
             || { echo "::error::the server is not running hardcore"; exit 1; }
           for line in "quarries need steel and brass" "tools removed from loot" "mods fitted together"; do
@@ -307,8 +298,10 @@ jobs:
           echo "kill @e[type=!minecraft:player]" | cmd
           # the quest book (U)
           echo "gamemode creative TycoonCI" | cmd
-          echo "item replace entity TycoonCI weapon.mainhand with heracles:quest_book" | cmd
-          sleep 3; xdotool key u; sleep 8; shot 09_quests
+          echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:quest_log" | cmd
+          sleep 3; xdotool key u; sleep 1; shot 09_quests_opening; sleep 3; shot 09_quests
+          xdotool key Tab; sleep 2; shot 09a_quests_boot_camp
+          xdotool key n; sleep 2; shot 09c_next_objective
           xdotool key Escape; sleep 2; xdotool key j; sleep 1
           # the title screen panorama (only when modpack/art/CAPTURE_PANORAMA exists): build the outpost scene, then six
           # 90-degree pictures from its middle tower
@@ -327,8 +320,10 @@ jobs:
             xdotool key F1; sleep 2
             echo "execute as TycoonCI at @s run tp @s ~3 ~-9 ~3 0 10" | cmd
           fi
-          # a quest in the book
-          xdotool key u; sleep 6; xdotool mousemove 636 658; sleep 1; xdotool click 1; sleep 5; shot 09b_quest
+          # a quest finishing: the toast, then the reward waiting in the book
+          echo "tycoon admin quests complete TycoonCI last_stand/logs" | cmd
+          sleep 1.5; shot 09b_quest_toast
+          sleep 2; xdotool key u; sleep 3; xdotool key n; sleep 2; shot 09d_quest_claimable
           xdotool key Escape; sleep 3
           # nobody sleeps through a horde night: night 14 (day 13) is the first one; try a bed at dusk
           echo "gamemode creative TycoonCI" | cmd

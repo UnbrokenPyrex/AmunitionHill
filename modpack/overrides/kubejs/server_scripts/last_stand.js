@@ -18,7 +18,7 @@ PlayerEvents.loggedIn(event => {
   const player = event.player
   if (player.persistentData.getBoolean('last_stand_welcome')) return
   player.persistentData.putBoolean('last_stand_welcome', true)
-  player.give('heracles:quest_book')
+  player.give('tacztycoon:quest_log')
   player.tell(Text.red('Ammunition Hill - Last Stand: you have one life. Press U to open the quest book.'))
   console.info('[Last Stand] gave ' + player.username + ' the quest book')
 })

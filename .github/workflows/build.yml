@@ -151,6 +151,9 @@ jobs:
           grep -E "(44, 121, 9|46, 121, 13|50, 121, 13|51, 121, 13|58, 120, 5|58, 121, 5) has the following block data|Turret test" logs/latest.log | cut -c1-400 || true
           grep -q "Loaded [1-9][0-9]* tycoon delivery order types" logs/latest.log || { echo "::error::no delivery order types loaded"; exit 1; }
           grep -q "Turret test passed" logs/latest.log || { echo "::error::the Sentry Turret did not kill the husks in front of it"; exit 1; }
+          grep -h "TaCZ Tycoon quests" logs/latest.log | head -n 5 | cut -c1-220
+          grep -q "TaCZ Tycoon quests: 1 chapters, [1-9][0-9]* quests loaded" logs/latest.log || { echo "::error::the quest book chapter did not load"; exit 1; }
+          if grep -q "TaCZ Tycoon quests: problem" logs/latest.log; then echo "::error::the quest book names something unknown"; exit 1; fi
           grep -q "evac helicopter landed at 70, 120, 0" logs/latest.log || { echo "::error::the evac helicopter did not land"; grep -i "finale\|helicopter" logs/latest.log | tail -n 5; exit 1; }
           grep "Cover test" logs/latest.log || true
           grep -q "Cover test: sealed room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager in a sealed room"; exit 1; }
@@ -527,6 +530,11 @@ jobs:
             shot 116_credits_roll 12
             xdotool key Escape; sleep 2
             echo "tycoon admin finale status" | cmd
+            # the quest book (U): the mod's own chapter, then the next objective with its details
+            xdotool key u; sleep 0.6; shot 117_quest_book_opening; sleep 3; shot 117_quest_book
+            xdotool key n; sleep 2; shot 118_quest_detail
+            xdotool mousemove 900 300; sleep 0.3; xdotool click 4; sleep 0.3; xdotool click 4; sleep 1.5; shot 119_quest_zoom
+            xdotool key Escape; sleep 2
             # a tip on the death screen
             echo "kill TycoonCI" | cmd
             shot 107_death_tip 4

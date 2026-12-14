@@ -273,6 +273,8 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue loadingTips;
         public final ForgeConfigSpec.BooleanValue hordeMusic;
         public final ForgeConfigSpec.BooleanValue hordeSky;
+        public final ForgeConfigSpec.ConfigValue<String> trackedQuest;
+        public final ForgeConfigSpec.BooleanValue questTracker;
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("hud");
@@ -286,6 +288,10 @@ public final class TycoonConfig {
             hordeMusic = b.comment("Play the horde-night music during a horde night (the Music volume slider sets its volume;",
                     "a resource pack can replace assets/tacztycoon/sounds/music/horde_night.ogg).").define("hordeMusic", true);
             hordeSky = b.comment("Red sky, fog and a blood moon on horde nights.").define("hordeSky", true);
+            b.pop();
+            b.push("quests");
+            questTracker = b.comment("Show the quest you pinned in the quest book (U) at the side of the screen.").define("tracker", true);
+            trackedQuest = b.comment("The pinned quest (set from the quest book).").define("trackedQuest", "");
             b.pop();
         }
     }

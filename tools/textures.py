@@ -2342,3 +2342,24 @@ def last_stand_medal():
     cv.set(15, 21, 'h'); cv.set(16, 21, 'h')
     cv.outline()
     return cv
+
+
+def quest_log():
+    """The Field Ops tablet: a rugged dark case, a green screen with a quest map (nodes and links), a red status light."""
+    cv = Canvas(32)
+    cv.rect(3, 4, 28, 27, fill='m', hi='l', lo='d')          # case
+    cv.rect(5, 6, 26, 23, fill='k', hi='o', lo='o')          # screen bezel
+    for y in range(7, 23):
+        for x in range(6, 26):
+            cv.set(x, y, 'a' if (x + y) % 2 == 0 else 'k')   # screen glow pattern
+    # links and nodes of a quest map
+    cv.line(9, 18, 14, 12, 'g'); cv.line(14, 12, 21, 15, 'g'); cv.line(14, 12, 18, 8, 'g')
+    for (x, y, c) in ((9, 18, 'G'), (14, 12, 'G'), (21, 15, 'B'), (18, 8, 'A')):
+        cv.rect(x - 1, y - 1, x + 1, y + 1, fill=c, hi=c, lo=c)
+    cv.line(7, 21, 24, 21, 'A')                              # progress bar
+    cv.line(7, 21, 16, 21, 'G')
+    cv.set(25, 25, 'r'); cv.set(24, 25, 'h')                 # status light, button
+    for x in range(7, 12):
+        cv.set(x, 25, 'd')
+    cv.outline()
+    return cv

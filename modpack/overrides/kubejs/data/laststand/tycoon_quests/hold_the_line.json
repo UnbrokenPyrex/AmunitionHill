@@ -1,0 +1,417 @@
+{
+ "id": "hold_the_line",
+ "title": "Hold the Line",
+ "icon": "tacztycoon:gunner_zombie_spawn_egg",
+ "order": 3,
+ "quests": [
+  {
+   "id": "first_kill",
+   "x": 0,
+   "y": 2,
+   "icon": "tacztycoon:gunner_zombie_spawn_egg",
+   "title": "Undead Hunter",
+   "subtitle": "They shoot back",
+   "text": [
+    "Armed undead keep their distance and fire, but every burst is announced: they stop, a red laser",
+    "points at you and a whine rises. When their gun flashes, the shot comes 0.4 s later at the spot",
+    "where you stood. Step aside, keep moving or duck behind cover. Standing still gets you shot.",
+    "Shock Troopers ring the ground before their arc strikes, and enemy grenades mark their blast: get out."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/first_kill"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:golden_apple",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "armor",
+   "x": 1,
+   "y": 1,
+   "icon": "tacztycoon:tactical_vest",
+   "title": "Body Armor",
+   "subtitle": "Stop the bullets",
+   "text": [
+    "Tactical armor cuts bullet damage. Heavy armor cuts more but slows you down."
+   ],
+   "needs": [
+    "first_kill"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:tactical_vest",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "grenades",
+   "x": 1,
+   "y": 3,
+   "icon": "tacztycoon:frag_grenade",
+   "title": "Fire in the Hole",
+   "subtitle": "Grenades",
+   "text": [
+    "Frag, incendiary, cryo, shock, smoke and flashbangs. Hordes bunch up; grenades love that."
+   ],
+   "needs": [
+    "first_kill"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:frag_grenade",
+     "count": 8
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacztycoon:smoke_grenade",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "x": 2,
+   "y": 3,
+   "icon": "securitycraft:keypad",
+   "title": "Lock Down",
+   "subtitle": "SecurityCraft",
+   "text": [
+    "Reinforced blocks cannot be broken by mobs. Keypads, mines and lasers keep your base yours."
+   ],
+   "needs": [
+    "grenades"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "securitycraft:keypad",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "securitycraft:mine",
+     "count": 4
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "kills",
+   "x": 2,
+   "y": 1,
+   "icon": "tacztycoon:soldier_zombie_spawn_egg",
+   "title": "Thin the Herd",
+   "subtitle": "25 armed undead",
+   "text": [
+    "Every kill pays a bounty."
+   ],
+   "needs": [
+    "armor"
+   ],
+   "tasks": [
+    {
+     "type": "kill",
+     "entity": "tacztycoon:gunner_zombie",
+     "count": 25
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1000
+    }
+   ]
+  },
+  {
+   "id": "turret",
+   "x": 3,
+   "y": 2,
+   "icon": "tacztycoon:sentry_turret",
+   "title": "Sentry Mode",
+   "subtitle": "Automated defence",
+   "text": [
+    "Sentry Turrets fire your ammunition at anything hostile in range. Feed them power and rounds."
+   ],
+   "needs": [
+    "kills",
+    "security"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/turret"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacztycoon:rifle_casings",
+     "count": 64
+    }
+   ]
+  },
+  {
+   "id": "turret_kill",
+   "x": 4,
+   "y": 1,
+   "icon": "tacztycoon:sentry_turret",
+   "title": "Automated Defence",
+   "subtitle": "Let it work",
+   "text": [
+    "Let a turret make a kill on its own."
+   ],
+   "needs": [
+    "turret"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/turret_kill"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "horde",
+   "x": 4,
+   "y": 3,
+   "icon": "tacztycoon:war_horn",
+   "title": "Hold the Line",
+   "subtitle": "Survive a horde",
+   "text": [
+    "Horde nights come every few days. Be home before dark, with walls, turrets and ammo."
+   ],
+   "needs": [
+    "turret"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/horde"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 2500
+    },
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "cannon",
+   "x": 5,
+   "y": 3,
+   "icon": "createbigcannons:cannon_mount",
+   "title": "Big Guns",
+   "subtitle": "Create Big Cannons",
+   "text": [
+    "A cannon on a mount, powered by Create, turns a horde into a crater."
+   ],
+   "needs": [
+    "horde"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "createbigcannons:cannon_mount",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "aircraft",
+   "x": 5,
+   "y": 1,
+   "icon": "immersive_aircraft:biplane",
+   "title": "Air Support",
+   "subtitle": "Take to the sky",
+   "text": [
+    "A biplane gets you over the horde, and home again."
+   ],
+   "needs": [
+    "turret_kill"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "immersive_aircraft:biplane",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "convoy",
+   "x": 5,
+   "y": 4,
+   "icon": "tacztycoon:technical_kit",
+   "title": "Wheels",
+   "subtitle": "Armoured vehicles",
+   "text": [
+    "Buy a vehicle kit from the Shopkeeper (Vehicles tab) or build it cheaper in a Vehicle Bay from engines,",
+    "armour plate, wheels and guns made in the Arms Fabricator. Use the kit on the ground, right-click to get in.",
+    "WASD drives, Space brakes, X switches seats, Shift gets out. The gunner fires with the mouse.",
+    "Feed it Fuel Canisters or diesel buckets, ammo and repair kits with a right-click.",
+    "From horde night 35 the dead bring vehicles of their own. Wreck them for parts."
+   ],
+   "needs": [
+    "horde"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:technical_kit",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacztycoon:fuel_canister",
+     "count": 4
+    },
+    {
+     "type": "item",
+     "item": "tacztycoon:hmg_belt",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "tank",
+   "x": 6,
+   "y": 4,
+   "icon": "tacztycoon:battle_tank_kit",
+   "title": "Heavy Armour",
+   "subtitle": "A battle tank",
+   "text": [
+    "A 120 mm cannon, two machine guns and armour that shrugs off bullets. Bring a gunner and a commander."
+   ],
+   "needs": [
+    "convoy"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:battle_tank_kit",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacztycoon:tank_shell",
+     "count": 8
+    },
+    {
+     "type": "xp",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "id": "warlord",
+   "x": 6,
+   "y": 2,
+   "icon": "tacztycoon:warlord_spawn_egg",
+   "title": "Warlord Down",
+   "subtitle": "The horde boss",
+   "text": [
+    "The last wave of a horde night brings a Warlord. Kill it."
+   ],
+   "needs": [
+    "horde"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/warlord"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 5000
+    },
+    {
+     "type": "xp",
+     "count": 25
+    }
+   ]
+  },
+  {
+   "id": "overlord",
+   "x": 7,
+   "y": 2,
+   "icon": "tacztycoon:overlord_spawn_egg",
+   "title": "Last Stand",
+   "subtitle": "The Overlord",
+   "text": [
+    "From night 63, horde nights end with the Overlord. It carries intel: the way out (Operation Last Stand)."
+   ],
+   "needs": [
+    "warlord"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/overlord"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 25000
+    },
+    {
+     "type": "xp",
+     "count": 50
+    }
+   ]
+  }
+ ]
+}

@@ -71,6 +71,10 @@ public final class ModItems {
     public static final RegistryObject<Item> CONTRACTOR_LICENSE = license("contractor_license", com.tacztycoon.economy.Licenses.CONTRACTOR, 1, Rarity.RARE);
     public static final RegistryObject<Item> DEFENCE_LICENSE = license("defence_license", com.tacztycoon.economy.Licenses.DEFENCE, 1, Rarity.RARE);
 
+    /** The quest book (Field Ops tablet). */
+    public static final RegistryObject<Item> QUEST_LOG = ITEMS.register("quest_log",
+            () -> new com.tacztycoon.quest.QuestLogItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     // Operation Last Stand
     public static final RegistryObject<Item> INTEL_DOSSIER = ITEMS.register("intel_dossier",
             () -> new com.tacztycoon.finale.IntelItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));

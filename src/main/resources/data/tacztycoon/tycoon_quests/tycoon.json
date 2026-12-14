@@ -1,0 +1,864 @@
+{
+  "id": "tycoon",
+  "title": "TaCZ Tycoon",
+  "icon": "tacztycoon:tycoon_manual",
+  "order": 50,
+  "quests": [
+    {
+      "id": "root",
+      "x": 0,
+      "y": 8.4375,
+      "icon": "tacztycoon:tycoon_manual",
+      "title": "TaCZ Tycoon",
+      "subtitle": "",
+      "text": [
+        "Make guns, sell guns, survive the guns pointed back at you."
+      ],
+      "needs": [],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/root"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "first_sale",
+      "x": 1,
+      "y": 3.0,
+      "icon": "tacztycoon:cash_bundle",
+      "title": "Open for Business",
+      "subtitle": "",
+      "text": [
+        "Sell something to the Arms Dealer or through a Shipping Crate."
+      ],
+      "needs": [
+        "root"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/first_sale"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "pocket_money",
+      "x": 2,
+      "y": 0.0,
+      "icon": "minecraft:gold_nugget",
+      "title": "Pocket Money",
+      "subtitle": "",
+      "text": [
+        "Earn $1,000 in total."
+      ],
+      "needs": [
+        "first_sale"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/pocket_money"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "arms_magnate",
+      "x": 3,
+      "y": 0.0,
+      "icon": "minecraft:gold_ingot",
+      "title": "Arms Magnate",
+      "subtitle": "",
+      "text": [
+        "Earn $100,000 in total."
+      ],
+      "needs": [
+        "pocket_money"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/arms_magnate"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "millionaire",
+      "x": 4,
+      "y": 0,
+      "icon": "tacztycoon:cash_brick",
+      "title": "Tycoon",
+      "subtitle": "",
+      "text": [
+        "Have $1,000,000 in the bank at once."
+      ],
+      "needs": [
+        "arms_magnate"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/millionaire"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 2000
+        }
+      ]
+    },
+    {
+      "id": "moving_up",
+      "x": 2,
+      "y": 2.0,
+      "icon": "minecraft:iron_ingot",
+      "title": "Moving Up",
+      "subtitle": "",
+      "text": [
+        "Reach the second rank."
+      ],
+      "needs": [
+        "first_sale"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/moving_up"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "top_rank",
+      "x": 3,
+      "y": 1.0,
+      "icon": "minecraft:diamond",
+      "title": "Top of the Food Chain",
+      "subtitle": "",
+      "text": [
+        "Reach Arms Tycoon, the top rank."
+      ],
+      "needs": [
+        "moving_up"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/top_rank"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "prestige",
+      "x": 4,
+      "y": 1,
+      "icon": "minecraft:nether_star",
+      "title": "Born Again",
+      "subtitle": "",
+      "text": [
+        "Trade the top rank for your first prestige star."
+      ],
+      "needs": [
+        "top_rank"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/prestige"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 2000
+        }
+      ]
+    },
+    {
+      "id": "license",
+      "x": 3,
+      "y": 2,
+      "icon": "tacztycoon:sales_license_bronze",
+      "title": "Fully Licensed",
+      "subtitle": "",
+      "text": [
+        "Register a business license."
+      ],
+      "needs": [
+        "moving_up"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/license"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "black_market",
+      "x": 3,
+      "y": 3,
+      "icon": "minecraft:ender_eye",
+      "title": "Under the Counter",
+      "subtitle": "",
+      "text": [
+        "Buy something on the Black Market."
+      ],
+      "needs": [
+        "moving_up"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/black_market"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "first_order",
+      "x": 2,
+      "y": 4.0,
+      "icon": "tacztycoon:order_board",
+      "title": "Special Delivery",
+      "subtitle": "",
+      "text": [
+        "Complete a delivery order."
+      ],
+      "needs": [
+        "first_sale"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/first_order"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "many_orders",
+      "x": 3,
+      "y": 4,
+      "icon": "minecraft:chest_minecart",
+      "title": "Logistics Empire",
+      "subtitle": "",
+      "text": [
+        "Complete 25 delivery orders."
+      ],
+      "needs": [
+        "first_order"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/many_orders"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "x": 2,
+      "y": 5,
+      "icon": "tacztycoon:trading_post",
+      "title": "Free Market",
+      "subtitle": "",
+      "text": [
+        "Buy or sell something on the player market."
+      ],
+      "needs": [
+        "first_sale"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/market"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "x": 2,
+      "y": 6,
+      "icon": "minecraft:name_tag",
+      "title": "Incorporated",
+      "subtitle": "",
+      "text": [
+        "Found or join a company."
+      ],
+      "needs": [
+        "first_sale"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/company"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "machine",
+      "x": 1,
+      "y": 9.0,
+      "icon": "tacztycoon:arms_foundry",
+      "title": "Industrial Revolution",
+      "subtitle": "",
+      "text": [
+        "Get your first Tycoon machine."
+      ],
+      "needs": [
+        "root"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/machine"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "first_gun",
+      "x": 2,
+      "y": 7,
+      "icon": "tacz:modern_kinetic_gun",
+      "title": "Locked and Loaded",
+      "subtitle": "",
+      "text": [
+        "Hold a gun."
+      ],
+      "needs": [
+        "machine"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/first_gun"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "blueprint",
+      "x": 2,
+      "y": 8.0,
+      "icon": "tacztycoon:blueprint",
+      "title": "Draftsman",
+      "subtitle": "",
+      "text": [
+        "Get a blueprint."
+      ],
+      "needs": [
+        "machine"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/blueprint"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "auto_draft",
+      "x": 3,
+      "y": 8,
+      "icon": "tacztycoon:drafting_table",
+      "title": "Paper Pusher",
+      "subtitle": "",
+      "text": [
+        "Give a Drafting Table an automatic job."
+      ],
+      "needs": [
+        "blueprint"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/auto_draft"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "tablet",
+      "x": 2,
+      "y": 9,
+      "icon": "tacztycoon:tycoon_tablet",
+      "title": "Remote Management",
+      "subtitle": "",
+      "text": [
+        "Check on your business with a Tycoon Tablet."
+      ],
+      "needs": [
+        "machine"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/tablet"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "wrench",
+      "x": 2,
+      "y": 10.0,
+      "icon": "tacztycoon:gunsmith_wrench",
+      "title": "Wrench Wielder",
+      "subtitle": "",
+      "text": [
+        "Get a Gunsmith Wrench."
+      ],
+      "needs": [
+        "machine"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/wrench"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "multiblock",
+      "x": 3,
+      "y": 10.0,
+      "icon": "tacztycoon:arms_machinery",
+      "title": "Think Bigger",
+      "subtitle": "",
+      "text": [
+        "Form a multiblock with the Gunsmith Wrench."
+      ],
+      "needs": [
+        "wrench"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/multiblock"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "all_multiblocks",
+      "x": 4,
+      "y": 10,
+      "icon": "tacztycoon:power_coil",
+      "title": "Heavy Industry",
+      "subtitle": "",
+      "text": [
+        "Form every kind of multiblock."
+      ],
+      "needs": [
+        "multiblock"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/all_multiblocks"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 2000
+        }
+      ]
+    },
+    {
+      "id": "chlorophyte",
+      "x": 2,
+      "y": 11,
+      "icon": "tacztycoon:chlorophyte_ingot",
+      "title": "Green Gold",
+      "subtitle": "",
+      "text": [
+        "Get a Chlorophyte Ingot."
+      ],
+      "needs": [
+        "machine"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/chlorophyte"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "first_kill",
+      "x": 1,
+      "y": 13.875,
+      "icon": "tacztycoon:gunner_zombie_spawn_egg",
+      "title": "Undead Hunter",
+      "subtitle": "",
+      "text": [
+        "Kill one of the armed undead."
+      ],
+      "needs": [
+        "root"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/first_kill"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "horde",
+      "x": 2,
+      "y": 12.75,
+      "icon": "tacztycoon:war_horn",
+      "title": "Hold the Line",
+      "subtitle": "",
+      "text": [
+        "Survive a whole horde."
+      ],
+      "needs": [
+        "first_kill"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/horde"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "warlord",
+      "x": 3,
+      "y": 12.0,
+      "icon": "tacztycoon:warlord_spawn_egg",
+      "title": "Warlord Down",
+      "subtitle": "",
+      "text": [
+        "Kill a Warlord."
+      ],
+      "needs": [
+        "horde"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/warlord"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "overlord",
+      "x": 4,
+      "y": 12,
+      "icon": "tacztycoon:overlord_spawn_egg",
+      "title": "Overlord Down",
+      "subtitle": "",
+      "text": [
+        "Kill the Overlord."
+      ],
+      "needs": [
+        "warlord"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/overlord"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 2000
+        }
+      ]
+    },
+    {
+      "id": "turret",
+      "x": 2,
+      "y": 15.0,
+      "icon": "tacztycoon:sentry_turret",
+      "title": "Sentry Mode",
+      "subtitle": "",
+      "text": [
+        "Place a Sentry Turret."
+      ],
+      "needs": [
+        "first_kill"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/turret"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "turret_kill",
+      "x": 3,
+      "y": 15.0,
+      "icon": "minecraft:skeleton_skull",
+      "title": "Automated Defence",
+      "subtitle": "",
+      "text": [
+        "Let a Sentry Turret make a kill."
+      ],
+      "needs": [
+        "turret"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/turret_kill"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "kill_box",
+      "x": 4,
+      "y": 15,
+      "icon": "minecraft:wither_skeleton_skull",
+      "title": "Kill Box",
+      "subtitle": "",
+      "text": [
+        "One Sentry Turret with 100 kills."
+      ],
+      "needs": [
+        "turret_kill"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/kill_box"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 2000
+        }
+      ]
+    },
+    {
+      "id": "intel",
+      "x": 3,
+      "y": 13.5,
+      "icon": "tacztycoon:intel_dossier",
+      "title": "Need to Know",
+      "subtitle": "",
+      "text": [
+        "Read a piece of intel the armed undead carried."
+      ],
+      "needs": [
+        "horde"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/intel"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "all_intel",
+      "x": 4,
+      "y": 13,
+      "icon": "tacztycoon:evac_codes",
+      "title": "The Whole Story",
+      "subtitle": "",
+      "text": [
+        "Read all twelve pieces of intel."
+      ],
+      "needs": [
+        "intel"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/all_intel"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "evacuated",
+      "x": 4,
+      "y": 14,
+      "icon": "tacztycoon:last_stand_medal",
+      "title": "Operation Last Stand",
+      "subtitle": "",
+      "text": [
+        "Hold the landing zone until dawn and ride the helicopter out."
+      ],
+      "needs": [
+        "intel"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/evacuated"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 2000
+        }
+      ]
+    }
+  ]
+}
