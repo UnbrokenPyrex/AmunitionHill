@@ -19,7 +19,4 @@ summon minecraft:husk 660.5 201 690.5 {PersistenceRequired:1b,Tags:["wiretest"]}
 forceload add 800 600 860 660
 fill 800 200 600 860 200 660 minecraft:grass_block
 fill 827 201 627 833 204 633 minecraft:oak_planks hollow
-summon minecraft:villager 830 202 630 {NoAI:1b,PersistenceRequired:1b,Tags:["breachtest"]}
-execute if entity @e[tag=breachtest] run say Breach test: villager in the box
-data get entity @e[tag=breachtest,limit=1] Pos
 tycoon admin breach 830 201 630

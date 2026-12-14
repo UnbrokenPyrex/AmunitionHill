@@ -188,8 +188,19 @@ public final class WaveManager {
         WAVES.put(w.id, w);
         BlockPos spot = findSpot(level, pos, level.getRandom(), 4, 7);
         TycoonEnemy mob = w.spawnOne(EnemyKind.JUGGERNAUT, spot != null ? spot : pos);
-        List<net.minecraft.world.entity.LivingEntity> shutIn = level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-                new net.minecraft.world.phys.AABB(pos).inflate(6.0D), e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.monster.Enemy));
+        List<net.minecraft.world.entity.LivingEntity> shutIn = new ArrayList<>(level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                new net.minecraft.world.phys.AABB(pos).inflate(6.0D), e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.monster.Enemy)));
+        if (shutIn.isEmpty()) {
+            // nobody there: shut a villager in at the spot (stand it on the block above)
+            net.minecraft.world.entity.npc.Villager v = EntityType.VILLAGER.create(level);
+            if (v != null) {
+                v.moveTo(pos.getX() + 0.5D, pos.getY() + 1, pos.getZ() + 0.5D, 0.0F, 0.0F);
+                v.setNoAi(true);
+                v.setPersistenceRequired();
+                level.addFreshEntity(v);
+                shutIn.add(v);
+            }
+        }
         if (mob != null && !shutIn.isEmpty()) {
             // hordes are told who to go for (no line of sight needed); here it is whoever is shut in near the spot
             mob.setTarget(shutIn.get(0));
