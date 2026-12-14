@@ -186,6 +186,11 @@ public final class WaveManager {
         WAVES.put(w.id, w);
         BlockPos spot = findSpot(level, pos, level.getRandom(), 4, 7);
         TycoonEnemy mob = w.spawnOne(EnemyKind.JUGGERNAUT, spot != null ? spot : pos);
+        if (mob != null) {
+            // hordes are told who to go for (no line of sight needed); here it is whoever is shut in near the spot
+            level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(6.0D),
+                    e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.monster.Enemy)).stream().findFirst().ifPresent(mob::setTarget);
+        }
         TaczTycoon.LOGGER.info("TaCZ Tycoon breach test at {}: {}", pos.toShortString(), mob != null ? "juggernaut at "
                 + mob.blockPosition().toShortString() : "no juggernaut");
         return mob;

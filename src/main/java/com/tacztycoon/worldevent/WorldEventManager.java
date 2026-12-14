@@ -590,7 +590,7 @@ public final class WorldEventManager {
                 continue;
             }
             BlockPos g = ground(ow, new BlockPos(x, 0, z));
-            if (g.getY() <= ow.getSeaLevel() - 2 || !ow.getFluidState(g).isEmpty() || !ow.getFluidState(g.below()).isEmpty()
+            if (!ow.getFluidState(g).isEmpty() || !ow.getFluidState(g.below()).isEmpty()
                     || !ow.getBlockState(g.below()).isFaceSturdy(ow, g.below(), Direction.UP)) {
                 continue;
             }
