@@ -182,6 +182,7 @@ public final class WaveManager {
         Wave w = new Wave(UUID.randomUUID(), level, pos, 1, true);
         w.tier = 99;
         w.wave = 1;
+        w.lonelyTicks = -1200; // no players near: give it a minute and a half before the test wave gives up
         WAVES.put(w.id, w);
         BlockPos spot = findSpot(level, pos, level.getRandom(), 4, 7);
         TycoonEnemy mob = w.spawnOne(EnemyKind.JUGGERNAUT, spot != null ? spot : pos);

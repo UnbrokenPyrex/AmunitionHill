@@ -77,6 +77,10 @@ public class BreachGoal extends Goal {
         approach = 0;
         stage = -1;
         needed = ticksFor(mob.level().getBlockState(hit), hit);
+        if (logged < 5) {
+            TaczTycoon.LOGGER.info("TaCZ Tycoon: a {} at {} goes for {} at {} ({} ticks)", mob.kind().id, mob.blockPosition().toShortString(),
+                    BuiltInRegistries.BLOCK.getKey(mob.level().getBlockState(hit).getBlock()), hit.toShortString(), needed);
+        }
         return true;
     }
 
