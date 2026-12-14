@@ -931,11 +931,30 @@ def build_evac_helicopter():
         b.add(tube([(sx * 0.95, 0.85, 2.2), (sx * 1.25, 0.35, 2.4)], 0.06, 'metal', segs=8))
         b.add(tube([(sx * 0.95, 0.9, 1.6), (sx * 1.25, 0.35, 2.4)], 0.05, 'metal', segs=8))
         b.add(cylinder((sx * 1.25 - (0.18 if sx > 0 else -0.18) * 0 - 0.09, 0.3, 2.4), 'x', 0.3, 0.18, 'tire', segs=16, cap_mat='rim'))
-    # cabin sides: open sliding doors (dark interior), the door slid back, windows, a minigun on a pintle
+    # cabin interior (faces looking in): floor, ceiling, walls with the door openings left open, benches; seen from inside
+    # the hull's own faces are culled, so the doorways show the world outside
+    cab = Mesh()
+    cab.face([(-1.0, 0.8, -1.95), (1.0, 0.8, -1.95), (1.0, 0.8, 1.55), (-1.0, 0.8, 1.55)], 'under', outward=(0, 1, 0))
+    cab.face([(-1.0, 2.45, -1.95), (1.0, 2.45, -1.95), (1.0, 2.45, 1.55), (-1.0, 2.45, 1.55)], 'dark', outward=(0, -1, 0))
+    cab.face([(-1.04, 0.8, -1.95), (1.04, 0.8, -1.95), (1.04, 2.45, -1.95), (-1.04, 2.45, -1.95)], 'dark', outward=(0, 0, 1))
+    cab.face([(-1.04, 0.8, 1.55), (1.04, 0.8, 1.55), (1.04, 2.45, 1.55), (-1.04, 2.45, 1.55)], 'dark', outward=(0, 0, -1))
+    for sx in (-1, 1):
+        xw = sx * 1.04
+        for (z0, z1, y0, y1) in ((-1.95, -0.5, 0.8, 2.45), (1.05, 1.55, 0.8, 2.45), (-0.5, 1.05, 2.25, 2.45), (-0.5, 1.05, 0.8, 0.9)):
+            cab.face([(xw, y0, z0), (xw, y1, z0), (xw, y1, z1), (xw, y0, z1)], 'dark', outward=(-sx, 0, 0))
+    cab.add(cbox(-0.95, 0.8, -1.9, 0.95, 1.22, -1.45, 'canvas', b=0.03))   # rear bench
+    cab.add(cbox(-0.95, 1.22, -1.94, 0.95, 1.95, -1.84, 'canvas', b=0.02))  # backrest
+    for sx in (-1, 1):
+        cab.add(cbox(sx * 0.35 - 0.3, 0.8, 1.15, sx * 0.35 + 0.3, 1.2, 1.5, 'canvas', b=0.02))  # jump seats
+    b.add(cab)
+    # cabin sides: open sliding doors (dark from outside), the door slid back, windows, a minigun on a pintle
     for sx in (-1, 1):
         xo = sx * 1.1
         x0, x1 = (xo - 0.02, xo + 0.005) if sx > 0 else (xo - 0.005, xo + 0.02)
-        b.add(box(x0, 0.9, -0.5, x1, 2.25, 1.05, 'black'))
+        door = Mesh()
+        door.face([(xo + sx * 0.006, 0.9, -0.5), (xo + sx * 0.006, 2.25, -0.5), (xo + sx * 0.006, 2.25, 1.05), (xo + sx * 0.006, 0.9, 1.05)],
+                  'black', outward=(sx, 0, 0))
+        b.add(door)
         d0, d1 = (xo + 0.005, xo + 0.06) if sx > 0 else (xo - 0.06, xo - 0.005)
         b.add(cbox(d0, 0.88, -1.95, d1, 2.28, -0.4, P, b=0.012))
         b.add(box(d0 - 0.003 * sx, 1.7, -1.6, d1 + 0.003 * sx, 2.05, -0.9, 'glass'))
