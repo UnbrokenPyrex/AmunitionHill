@@ -28,6 +28,7 @@ import java.util.List;
  */
 public class BreachGoal extends Goal {
     private static int logged;
+    private static int debug;
     private final TycoonEnemy mob;
     private BlockPos block;
     private BlockPos stand;
@@ -58,18 +59,18 @@ public class BreachGoal extends Goal {
         check = 10;
         LivingEntity t = mob.getTarget();
         if (t == null || !t.isAlive() || mob.distanceToSqr(t) > 56 * 56) {
-            return false;
+            return why("no target in reach", t);
         }
         WaveManager.Wave w = WaveManager.byId(mob.wave());
         if (w == null || (!w.isFinale() && w.tier() < TycoonConfig.COMMON.breachFromHorde.get())) {
-            return false;
+            return why(w == null ? "its wave is over" : "too early a horde", t);
         }
         if (!ForgeEventFactory.getMobGriefingEvent(mob.level(), mob)) {
-            return false;
+            return why("mob griefing is off", t);
         }
         Path path = mob.getNavigation().createPath(t, 1);
         if (path != null && path.canReach()) {
-            return false;
+            return why("it can walk there", t);
         }
         BlockPos from = path != null && path.getEndNode() != null ? path.getEndNode().asBlockPos() : mob.blockPosition();
         BlockPos hit = obstacle(from, t.blockPosition());
@@ -78,7 +79,7 @@ public class BreachGoal extends Goal {
             from = mob.blockPosition();
         }
         if (hit == null) {
-            return false;
+            return why("nothing to break next to " + from.toShortString() + (path == null ? " (no path)" : ""), t);
         }
         block = hit;
         stand = from;
@@ -91,6 +92,16 @@ public class BreachGoal extends Goal {
                     BuiltInRegistries.BLOCK.getKey(mob.level().getBlockState(hit).getBlock()), hit.toShortString(), needed);
         }
         return true;
+    }
+
+    /** A few lines in the log about why a horde zombie is not breaking anything (for testing). */
+    private boolean why(String reason, LivingEntity t) {
+        if (debug < 8 && mob.wave() != null) {
+            debug++;
+            TaczTycoon.LOGGER.info("TaCZ Tycoon: a {} at {} does not dig: {} (target {})", mob.kind().id, mob.blockPosition().toShortString(),
+                    reason, t == null ? "none" : t.getType().getDescriptionId());
+        }
+        return false;
     }
 
     /** The breakable block next to {@code from} that stands between it and the target (feet first, then head height). */
