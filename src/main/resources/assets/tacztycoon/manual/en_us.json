@@ -1364,7 +1364,7 @@
         },
         {
           "type": "text",
-          "text": "Every gun counts its kills. At 25, 100, 250 and 750 kills it earns **Bronze**, **Silver**, **Gold** and **Diamond** mastery, shown on its tooltip."
+          "text": "Every gun counts its kills. At 25, 100, 250 and 750 kills it earns **Bronze**, **Silver**, **Gold** and **Diamond** mastery, shown on its tooltip. A Silver gun hits 3% harder, Gold 6% and Diamond 10%."
         },
         {
           "type": "heading",

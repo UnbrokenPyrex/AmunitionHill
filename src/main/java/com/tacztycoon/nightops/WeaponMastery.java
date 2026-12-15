@@ -42,6 +42,19 @@ public final class WeaponMastery {
         return r;
     }
 
+    /** Extra damage a gun deals for its mastery: Silver +3%, Gold +6%, Diamond +10%. */
+    public static float damageBonus(ItemStack gun) {
+        if (!TycoonConfig.COMMON.masteryEnabled.get()) {
+            return 0.0F;
+        }
+        return switch (rank(kills(gun))) {
+            case 2 -> 0.03F;
+            case 3 -> 0.06F;
+            case 4 -> 0.10F;
+            default -> 0.0F;
+        };
+    }
+
     public static Component rankName(int rank) {
         return Component.translatable("mastery.tacztycoon.rank." + (rank - 1))
                 .withStyle(s -> s.withColor(TextColor.fromRgb(COLORS[rank - 1])).withBold(rank == 4));

@@ -215,7 +215,8 @@
    "subtitle": "Gold on one gun",
    "text": [
     "Every gun counts the kills made with it: Bronze at 25, Silver at 100, Gold at 250 and Diamond at 750.",
-    "The gun's name takes its rank's colour and the tooltip shows the count. Get one gun to Gold."
+    "The gun's name takes its rank's colour and the tooltip shows the count. A Silver gun hits 3% harder,",
+    "Gold 6% and Diamond 10%. Get one gun to Gold."
    ],
    "needs": [
     "fs_uav"

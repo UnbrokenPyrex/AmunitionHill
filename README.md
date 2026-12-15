@@ -255,7 +255,7 @@ Bombs and shells never hurt players, villagers, the Tycoon NPCs, tame pets, vehi
 - **Night-vision goggles**: the Heavy Tactical Helmet's night vision now shows a green twin-tube NVG view when it is dark (toggle with a key in Controls, unbound by default).
 - **Dead Fog nights**: from day 3, about one night in eight (never a horde night) a fog rolls in at dusk: 20 blocks of sight, and extra zombies walk in it until dawn (`nightOps.fogChance`, `fogFromDay`, `fogWalkers`). Admins: `/tycoon admin fog on|off|auto`.
 - **Combat HUD**: red marks around the crosshair point to whatever just hit you; below three hearts the screen edges pulse red with your heartbeat; and the **Ping** key (mouse button 4 by default) marks the spot you look at, or an enemy, for everyone near you (teammates only if you are in a team). Enemy pings are red and follow the enemy. Each can be switched off in the client config (`combat`).
-- **Weapon mastery**: every gun counts the kills made with it: **Bronze** at 25, **Silver** at 100, **Gold** at 250 and **Diamond** at 750. The gun's name takes the rank's colour and its tooltip shows the count and the next rank (`mastery.enabled`).
+- **Weapon mastery**: every gun counts the kills made with it: **Bronze** at 25, **Silver** at 100, **Gold** at 250 and **Diamond** at 750. The gun's name takes the rank's colour, its tooltip shows the count and the next rank, and a mastered gun hits harder: +3% at Silver, +6% at Gold, +10% at Diamond (`mastery.enabled`).
 
 ## The wasteland
 

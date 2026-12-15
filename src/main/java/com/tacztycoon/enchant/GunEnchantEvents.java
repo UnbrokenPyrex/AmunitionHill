@@ -113,7 +113,7 @@ public final class GunEnchantEvents {
             return;
         }
         LivingEntity shooter = (LivingEntity) event.getSource().getEntity();
-        float mult = 1.0F;
+        float mult = 1.0F + com.tacztycoon.nightops.WeaponMastery.damageBonus(gun);
         int firepower = level(gun, GunEnchantments.FIREPOWER.get());
         mult += 0.08F * firepower;
         int executioner = level(gun, GunEnchantments.EXECUTIONER.get());

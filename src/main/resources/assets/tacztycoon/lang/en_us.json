@@ -194,6 +194,7 @@
   "mastery.tacztycoon.tooltip": "Mastery: %s (%s kills)",
   "mastery.tacztycoon.tooltip_none": "Kills: %s",
   "mastery.tacztycoon.next": "Next: %s at %s kills",
+  "mastery.tacztycoon.bonus": "+%s%% damage with this gun",
   "mastery.tacztycoon.ranked_up": "Your %s reached %s mastery: %s kills.",
   "key.tacztycoon.nvg": "Night vision overlay",
   "block.tacztycoon.chlorophyte_ore": "Chlorophyte Ore",

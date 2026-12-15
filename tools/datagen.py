@@ -1826,6 +1826,7 @@ LANG.update({
     'mastery.tacztycoon.rank.3': 'Diamond',
     'mastery.tacztycoon.tooltip': 'Mastery: %s (%s kills)', 'mastery.tacztycoon.tooltip_none': 'Kills: %s',
     'mastery.tacztycoon.next': 'Next: %s at %s kills',
+    'mastery.tacztycoon.bonus': '+%s%% damage with this gun',
     'mastery.tacztycoon.ranked_up': 'Your %s reached %s mastery: %s kills.',
     'key.tacztycoon.nvg': 'Night vision overlay',
 })
@@ -3706,7 +3707,7 @@ def write_manual():
                  'tactical helmets with night vision show the dark in green (the overlay can be switched off with a key).'),
             head('Weapon mastery'),
             text('Every gun counts its kills. At 25, 100, 250 and 750 kills it earns **Bronze**, **Silver**, **Gold** and '
-                 '**Diamond** mastery, shown on its tooltip.'),
+                 '**Diamond** mastery, shown on its tooltip. A Silver gun hits 3% harder, Gold 6% and Diamond 10%.'),
             head('Combat awareness'),
             text('Red marks around your crosshair point to whatever just hit you. Below three hearts the screen edges pulse '
                  'red and you hear your heart. Playing with friends? Press **Ping** (mouse button 4; change it in Controls) '

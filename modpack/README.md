@@ -43,7 +43,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op
   pings (mouse button 4) that mark a spot or an enemy for your squad.
 - **Weapon mastery.** Every gun counts its kills and ranks up from Bronze (25) to Diamond (750); its name takes the
-  rank's colour.
+  rank's colour, and mastered guns hit harder (up to +10%).
 - **Horde nights you can feel.** A countdown to dusk on horde days, an air-raid siren, a blood-red sky and moon, and
   horde-night music. Loading and death screens show tips.
 - **Mods that work together.** No mod is removed; they are fitted together instead. Almost Unified merges every mod's

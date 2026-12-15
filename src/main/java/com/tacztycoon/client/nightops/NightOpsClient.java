@@ -106,6 +106,10 @@ public final class NightOpsClient {
         if (rank > 0) {
             lines.add(at++, Component.translatable("mastery.tacztycoon.tooltip", com.tacztycoon.nightops.WeaponMastery.rankName(rank), kills)
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
+            int bonus = Math.round(com.tacztycoon.nightops.WeaponMastery.damageBonus(stack) * 100.0F);
+            if (bonus > 0) {
+                lines.add(at++, Component.translatable("mastery.tacztycoon.bonus", bonus).withStyle(net.minecraft.ChatFormatting.BLUE));
+            }
         } else {
             lines.add(at++, Component.translatable("mastery.tacztycoon.tooltip_none", kills).withStyle(net.minecraft.ChatFormatting.GRAY));
         }
