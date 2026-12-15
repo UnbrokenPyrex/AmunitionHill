@@ -209,6 +209,19 @@ public final class CombatHud {
         return new float[]{(v.x / v.w * 0.5F + 0.5F) * w, (1.0F - (v.y / v.w * 0.5F + 0.5F)) * h};
     }
 
+    /** Which way (screen x right, y down; unit length) a world point lies from the centre of the view, even behind you. */
+    private static float[] viewDir(Vec3 p) {
+        Vector4f v = new Vector4f((float) (p.x - cam.x), (float) (p.y - cam.y), (float) (p.z - cam.z), 1.0F);
+        v.mul(VIEW);
+        float x = v.x, y = -v.y;
+        if (v.z > 0.0F && Math.abs(x) < 0.2F * v.z) {
+            // straight behind: show it at the bottom edge, on the side it is on
+            y = Math.abs(y) + v.z;
+        }
+        float len = Mth.sqrt(x * x + y * y);
+        return len < 1.0E-4F ? new float[]{0.0F, 1.0F} : new float[]{x / len, y / len};
+    }
+
     /** The low-health pulse, under the rest of the HUD. */
     public static final IGuiOverlay LOW_HEALTH = (ForgeGui gui, GuiGraphics g, float pt, int w, int h) -> {
         Minecraft mc = Minecraft.getInstance();
@@ -251,7 +264,7 @@ public final class CombatHud {
             double dx = hit.x - mc.player.getX(), dz = hit.z - mc.player.getZ();
             float bearing = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
             float rel = Mth.wrapDegrees(bearing - yaw);
-            arc(g, w / 2.0F, h / 2.0F, 24.0F, 31.0F, rel, 22.0F, 0xE01E14, a * 0.9F);
+            arc(g, w / 2.0F, h / 2.0F, 38.0F, 42.5F, rel, 42.0F, 0xFF2A1E, a * 0.85F);
         }
         if (haveMatrices && mc.screen == null) {
             Font font = mc.font;
@@ -263,10 +276,9 @@ public final class CombatHud {
                 boolean edge = s == null || s[0] < 10 || s[0] > w - 10 || s[1] < 10 || s[1] > h - 22;
                 float sx, sy;
                 if (edge) {
-                    // off screen: pin it to the edge in the direction of the ping
-                    double dx = p.pos.x - mc.player.getX(), dz = p.pos.z - mc.player.getZ();
-                    float rel = Mth.wrapDegrees((float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F - yaw) * Mth.DEG_TO_RAD;
-                    float ex = Mth.sin(rel), ey = -Mth.cos(rel);
+                    // off screen: pin it to the screen edge, in the direction it lies from the middle of the view
+                    float[] d = viewDir(p.pos);
+                    float ex = d[0], ey = d[1];
                     float k = Math.min((w / 2.0F - 14) / Math.max(1e-3F, Math.abs(ex)), (h / 2.0F - 22) / Math.max(1e-3F, Math.abs(ey)));
                     sx = w / 2.0F + ex * k;
                     sy = h / 2.0F + ey * k;
@@ -308,7 +320,7 @@ public final class CombatHud {
             float ang = (angle - span / 2.0F + span * t) * Mth.DEG_TO_RAD;
             float sin = Mth.sin(ang), cos = Mth.cos(ang);
             int a = (int) (255.0F * alpha * Mth.sin(t * Mth.PI));
-            float outer = r1 + 2.0F * Mth.sin(t * Mth.PI);
+            float outer = r1 + 1.5F * Mth.sin(t * Mth.PI);
             bb.vertex(m, cx + sin * r0, cy - cos * r0, 0.0F).color(r, gr, b, a).endVertex();
             bb.vertex(m, cx + sin * outer, cy - cos * outer, 0.0F).color(r, gr, b, a).endVertex();
         }

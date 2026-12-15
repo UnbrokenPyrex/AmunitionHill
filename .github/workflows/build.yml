@@ -673,7 +673,7 @@ jobs:
             sleep 3
             xdotool mousemove 640 360; sleep 0.3; xdotool click 3
             sleep 2.4
-            echo "tp TycoonCI 986.5 -56 1040.5 facing 986 -44 1000" | cmd
+            echo "tp TycoonCI 986.5 -57 1040.5 facing 962 -49 1000" | cmd
             shot 140_airstrike_smoke 1
             shot 141_airstrike_jet_inbound 2.7
             shot 142_airstrike_jet_overhead 0.4
@@ -743,16 +743,17 @@ jobs:
             echo "summon minecraft:husk 985.5 -60 1040.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"hitsrc\"]}" | cmd
             echo "tp TycoonCI 995.5 -60 1040.5 facing 995 -59 1020" | cmd
             sleep 1
-            echo "damage TycoonCI 15 minecraft:mob_attack by @e[tag=hitsrc,limit=1]" | cmd
+            echo "damage TycoonCI 15 minecraft:generic at 985.5 -59 1040.5" | cmd
             shot 158_hit_direction 0.4
             shot 159_low_health 1.2
             echo "kill @e[tag=hitsrc]" | cmd
             echo "effect give TycoonCI minecraft:instant_health 1 3 true" | cmd
             echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
             echo "summon minecraft:husk 995.5 -60 1026.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"pingtest\"]}" | cmd
-            echo "tp TycoonCI 995.5 -60 1040.5 facing 995 -59 1026" | cmd
+            xdotool mousemove 640 360; sleep 0.5
+            echo "tp TycoonCI 995.5 -60 1040.5 facing 995.5 -59 1026.5" | cmd
             sleep 1.5
-            xdotool mousemove 640 360; sleep 0.2; xdotool click 8
+            xdotool click 8
             shot 160_ping_enemy 1
             echo "tp TycoonCI 995.5 -60 1040.5 facing 1003 -61 1032" | cmd
             sleep 1
@@ -821,7 +822,7 @@ jobs:
           grep -q "TycoonCI's flashlight lights \[" "$LOG" || { echo "::error::the flashlight lit nothing"; exit 1; }
           grep -q "Dead Fog rolls in" "$LOG" || { echo "::error::Dead Fog did not roll in"; exit 1; }
           grep -q "TycoonCI's gun reached mastery 1 at 25 kills" "$LOG" || { echo "::error::the 25th kill did not rank the gun up"; exit 1; }
-          grep -q "TycoonCI pinged an enemy at" "$LOG" || echo "::warning::the ping key did not ping the husk"
+          grep -q "TycoonCI pinged an enemy at" "$LOG" || { echo "::error::the ping key did not mark the husk in front of the player"; exit 1; }
           grep -q "TycoonCI pinged " "$LOG" || { echo "::error::the ping key pinged nothing"; exit 1; }
           grep -q "has reached the goal \[Danger Close\]" "$LOG" || { echo "::error::the airstrike advancement was not granted"; exit 1; }
       - name: Check the vehicles (server log)
