@@ -33,6 +33,12 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            net.minecraft.world.item.Item flashlight = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                    com.tacztycoon.TaczTycoon.id("tactical_flashlight"));
+            if (flashlight != null) {
+                net.minecraft.client.renderer.item.ItemProperties.register(flashlight, com.tacztycoon.TaczTycoon.id("on"),
+                        (stack, level, entity, seed) -> com.tacztycoon.nightops.FlashlightItem.isOn(stack) ? 1.0F : 0.0F);
+            }
             MenuScreens.register(ModMenus.SELL.get(), SellScreen::new);
             MenuScreens.register(ModMenus.SHOP.get(), ShopScreen::new);
             MenuScreens.register(ModMenus.MACHINE.get(), MachineScreen::new);

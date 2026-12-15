@@ -39,11 +39,6 @@ public class FlashlightItem extends Item {
     }
 
     @Override
-    public boolean isFoil(ItemStack stack) {
-        return isOn(stack);
-    }
-
-    @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || oldStack.getItem() != newStack.getItem();
     }

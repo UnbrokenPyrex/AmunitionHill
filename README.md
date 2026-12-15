@@ -238,6 +238,8 @@ Each event is announced in chat with its distance and direction, and a **compass
 
 ## Fire support
 
+![An airstrike on red smoke, the UAV marking husks through a wall, the Tactical Flashlight, NVG goggles, a hit from the left at low health, an enemy ping and a Bronze-mastery AKM](docs/fire_support.jpg)
+
 Bought from the Shopkeeper (Gear tab). Throw a marker and the call goes out to *Hilltop*:
 
 | Item | Price / rank | What comes |

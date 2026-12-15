@@ -3992,6 +3992,12 @@ def write_wasteland(write_3d, item_model, tex_dir, bdir, mdir, self_drop):
             a = int(235 * (e ** 1.8) * (0.85 + 0.15 * nz))
             lp_[x, y] = (150 + int(60 * e), 4, 6, a)
     low.save(os.path.join(gdir, 'low_health.png'))
+    # the Tactical Flashlight shows a lit lens when switched on (item property tacztycoon:on, client/ClientModEvents.java)
+    WL.tactical_flashlight(True).save(os.path.join(tex_dir, 'tactical_flashlight_on.png'))
+    item_model('tactical_flashlight_on')
+    write_json(os.path.join(ASSETS, 'models/item/tactical_flashlight.json'), {
+        'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{MODID}:item/tactical_flashlight'},
+        'overrides': [{'predicate': {f'{MODID}:on': 1}, 'model': f'{MODID}:item/tactical_flashlight_on'}]})
     edir = os.path.join(ASSETS, 'textures/entity')
     os.makedirs(edir, exist_ok=True)
     WL.parachute().save(os.path.join(edir, 'parachute.png'))
