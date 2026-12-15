@@ -199,6 +199,62 @@
       }
     ]
   },
+  "jet_flyby": {
+    "subtitle": "subtitles.tacztycoon.jet_flyby",
+    "sounds": [
+      {
+        "name": "tacztycoon:jet_flyby"
+      }
+    ]
+  },
+  "artillery_incoming": {
+    "subtitle": "subtitles.tacztycoon.artillery_incoming",
+    "sounds": [
+      {
+        "name": "tacztycoon:artillery_incoming"
+      }
+    ]
+  },
+  "airstrike_blast": {
+    "subtitle": "subtitles.tacztycoon.airstrike_blast",
+    "sounds": [
+      {
+        "name": "tacztycoon:airstrike_blast"
+      }
+    ]
+  },
+  "uav_ping": {
+    "subtitle": "subtitles.tacztycoon.uav_ping",
+    "sounds": [
+      {
+        "name": "tacztycoon:uav_ping"
+      }
+    ]
+  },
+  "flashlight_click": {
+    "subtitle": "subtitles.tacztycoon.flashlight_click",
+    "sounds": [
+      {
+        "name": "tacztycoon:flashlight_click"
+      }
+    ]
+  },
+  "heartbeat": {
+    "subtitle": "subtitles.tacztycoon.heartbeat",
+    "sounds": [
+      {
+        "name": "tacztycoon:heartbeat"
+      }
+    ]
+  },
+  "ping": {
+    "subtitle": "subtitles.tacztycoon.ping",
+    "sounds": [
+      {
+        "name": "tacztycoon:ping"
+      }
+    ]
+  },
   "music.horde_night": {
     "sounds": [
       {

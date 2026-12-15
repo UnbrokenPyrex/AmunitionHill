@@ -1,0 +1,30 @@
+{
+  "parent": "tacztycoon:main/mastery_gold",
+  "display": {
+    "icon": {
+      "item": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.mastery_diamond.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.mastery_diamond.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "mastery",
+        "min": 4
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

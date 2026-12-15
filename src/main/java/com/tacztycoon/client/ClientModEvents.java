@@ -33,6 +33,12 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            net.minecraft.world.item.Item flashlight = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                    com.tacztycoon.TaczTycoon.id("tactical_flashlight"));
+            if (flashlight != null) {
+                net.minecraft.client.renderer.item.ItemProperties.register(flashlight, com.tacztycoon.TaczTycoon.id("on"),
+                        (stack, level, entity, seed) -> com.tacztycoon.nightops.FlashlightItem.isOn(stack) ? 1.0F : 0.0F);
+            }
             MenuScreens.register(ModMenus.SELL.get(), SellScreen::new);
             MenuScreens.register(ModMenus.SHOP.get(), ShopScreen::new);
             MenuScreens.register(ModMenus.MACHINE.get(), MachineScreen::new);
@@ -59,6 +65,8 @@ public final class ClientModEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.SPOTLIGHT.get(), com.tacztycoon.client.render.SpotlightRenderer::new);
         event.registerEntityRenderer(ModEntities.PARACHUTE_CRATE.get(), com.tacztycoon.client.worldevent.ParachuteCrateRenderer::new);
         event.registerEntityRenderer(ModEntities.WRECK.get(), com.tacztycoon.client.vehicle.WreckRenderer::new);
+        event.registerEntityRenderer(ModEntities.STRIKE_JET.get(), com.tacztycoon.client.support.StrikeJetRenderer::new);
+        event.registerEntityRenderer(ModEntities.STRIKE_BOMB.get(), com.tacztycoon.client.support.StrikeBombRenderer::new);
         event.registerEntityRenderer(ModEntities.SENTRY_GUNNER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.ARMS_DEALER.get(),
                 ctx -> new TycoonNpcRenderer<ArmsDealerEntity>(ctx, TaczTycoon.id("textures/entity/arms_dealer.png")));
@@ -91,6 +99,7 @@ public final class ClientModEvents {
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.AIM_LOCK.get(), com.tacztycoon.client.particle.WarningParticle.Lock::new);
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.DANGER_RING.get(), com.tacztycoon.client.particle.WarningParticle.Ring::new);
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.TRACER.get(), com.tacztycoon.client.particle.WarningParticle.Tracer::new);
+        event.registerSpriteSet(com.tacztycoon.registry.ModParticles.MARKER_SMOKE.get(), com.tacztycoon.client.particle.MarkerSmokeParticle.Provider::new);
     }
 
     @SubscribeEvent
@@ -100,6 +109,9 @@ public final class ClientModEvents {
         event.registerAboveAll("horde", new HordeHud());
         event.registerAboveAll("quest_tracker", new com.tacztycoon.client.quest.QuestTrackerHud());
         event.registerAboveAll("event_marker", new com.tacztycoon.client.worldevent.EventMarkerHud());
+        event.registerBelowAll("nvg", com.tacztycoon.client.nightops.NightOpsClient.NVG_OVERLAY);
+        event.registerBelowAll("low_health", com.tacztycoon.client.combat.CombatHud.LOW_HEALTH);
+        event.registerAboveAll("combat", com.tacztycoon.client.combat.CombatHud.OVERLAY);
     }
 
     @SubscribeEvent

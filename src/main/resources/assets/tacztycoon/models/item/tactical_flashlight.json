@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tacztycoon:item/tactical_flashlight"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "tacztycoon:on": 1
+      },
+      "model": "tacztycoon:item/tactical_flashlight_on"
+    }
+  ]
+}

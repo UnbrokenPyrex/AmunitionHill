@@ -80,6 +80,20 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.DoubleValue eventRewardMultiplier;
         // base defence (defence/)
         public final ForgeConfigSpec.BooleanValue hordeBreaching;
+        public final ForgeConfigSpec.BooleanValue supportEnabled;
+        public final ForgeConfigSpec.BooleanValue supportHitsPlayers;
+        public final ForgeConfigSpec.BooleanValue supportBreaksBlocks;
+        public final ForgeConfigSpec.IntValue airstrikeBombs;
+        public final ForgeConfigSpec.IntValue artilleryShells;
+        public final ForgeConfigSpec.IntValue uavRadius;
+        public final ForgeConfigSpec.IntValue uavSeconds;
+        public final ForgeConfigSpec.IntValue supportCooldownSeconds;
+        public final ForgeConfigSpec.BooleanValue fogNights;
+        public final ForgeConfigSpec.DoubleValue fogChance;
+        public final ForgeConfigSpec.IntValue fogFromDay;
+        public final ForgeConfigSpec.IntValue fogWalkers;
+        public final ForgeConfigSpec.BooleanValue flashlightLights;
+        public final ForgeConfigSpec.BooleanValue masteryEnabled;
         public final ForgeConfigSpec.IntValue breachFromHorde;
         public final ForgeConfigSpec.DoubleValue breachMaxHardness;
         public final ForgeConfigSpec.IntValue breachTicksPerHardness;
@@ -311,6 +325,34 @@ public final class TycoonConfig {
                     .defineInRange("spotlightEnergyPerTick", 8, 0, 100000);
             b.pop();
 
+            b.comment("Fire support: airstrikes, artillery, UAV recon and supply drops, bought from the Shopkeeper and called in",
+                    "with a smoke marker (or the UAV Uplink).").push("fireSupport");
+            supportEnabled = b.comment("Whether fire support can be called in.").define("enabled", true);
+            supportHitsPlayers = b.comment("Whether bombs and shells hurt players (the caller too). Off: only mobs are hit.")
+                    .define("hitsPlayers", false);
+            supportBreaksBlocks = b.comment("Whether bombs and shells break blocks.").define("breaksBlocks", false);
+            airstrikeBombs = b.comment("Bombs one airstrike drops along its run.").defineInRange("airstrikeBombs", 6, 1, 20);
+            artilleryShells = b.comment("Shells one artillery barrage fires.").defineInRange("artilleryShells", 12, 1, 40);
+            uavRadius = b.comment("Blocks around you the UAV marks hostiles in.").defineInRange("uavRadius", 96, 16, 256);
+            uavSeconds = b.comment("Seconds the UAV keeps them marked.").defineInRange("uavSeconds", 30, 5, 600);
+            supportCooldownSeconds = b.comment("Seconds before the same player can call in another strike (UAV and supply drops",
+                            "have their own, shorter, cooldown).")
+                    .defineInRange("cooldownSeconds", 45, 0, 3600);
+            b.pop();
+
+            b.comment("Night operations: tactical flashlights and Dead Fog nights.").push("nightOps");
+            flashlightLights = b.comment("Whether a switched-on Tactical Flashlight really lights up what it points at.")
+                    .define("flashlightLights", true);
+            fogNights = b.comment("Whether Dead Fog nights happen: a thick fog rolls in and the dead walk in it.").define("fogNights", true);
+            fogChance = b.comment("Chance that a night (not a horde night) is a Dead Fog night.").defineInRange("fogChance", 0.12D, 0.0D, 1.0D);
+            fogFromDay = b.comment("First day a Dead Fog can roll in.").defineInRange("fogFromDay", 3, 0, 100000);
+            fogWalkers = b.comment("Most extra zombies a Dead Fog keeps walking around each player.").defineInRange("fogWalkers", 8, 0, 64);
+            b.pop();
+
+            b.comment("Weapon mastery: guns count their kills and earn Bronze, Silver, Gold and Diamond mastery.").push("mastery");
+            masteryEnabled = b.comment("Whether guns count kills and show their mastery.").define("enabled", true);
+            b.pop();
+
             b.comment("Hardcore-only play, for modpacks").push("hardcore");
             forceHardcore = b.comment("New worlds can only be created in Hardcore. Worlds that are not Hardcore (older saves,",
                             "servers without hardcore=true) play by the same rules: difficulty is locked to Hard and a",
@@ -334,6 +376,9 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.ConfigValue<String> trackedQuest;
         public final ForgeConfigSpec.BooleanValue questTracker;
         public final ForgeConfigSpec.BooleanValue eventMarker;
+        public final ForgeConfigSpec.BooleanValue hitDirection;
+        public final ForgeConfigSpec.BooleanValue lowHealthEffect;
+        public final ForgeConfigSpec.BooleanValue pings;
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("hud");
@@ -344,6 +389,12 @@ public final class TycoonConfig {
             loadingTips = b.comment("Show a tip on loading, connecting and death screens.").define("loadingTips", true);
             eventMarker = b.comment("Show the way to the nearest (or tracked) world event at the top of the screen.")
                     .define("eventMarker", true);
+            b.pop();
+            b.push("combat");
+            hitDirection = b.comment("Red marks around the crosshair show which way the hit you just took came from.")
+                    .define("hitDirection", true);
+            lowHealthEffect = b.comment("Below 3 hearts: a red pulse at the edges of the screen and a heartbeat.").define("lowHealthEffect", true);
+            pings = b.comment("Show your teammates' pings (the Ping key, mouse button 4 by default) in the world.").define("pings", true);
             b.pop();
             b.push("hordeNight");
             hordeMusic = b.comment("Play the horde-night music during a horde night (the Music volume slider sets its volume;",

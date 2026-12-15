@@ -624,6 +624,7 @@ SCHEMES = {
     'heli': (['#3a3f33', '#43493b', '#30342b'], 2.8),
     'zombie_olive': (['#3e4029', '#4a3a28', '#2a2a20'], 1.4),
     'zombie_tan': (['#7e6a4c', '#6a5034', '#4e3c2a'], 1.2),
+    'jet': (['#5f676e', '#687078', '#565d63'], 3.4),
 }
 
 
@@ -830,6 +831,10 @@ def _material(f, P, edge, cols, cscale, seed, zombie, wh, gx, gy):
         return np.tile(hexrgb('#e0dccb'), (n, 1)) + grain[:, None] * 0.4
     if mat == 'red':
         return hexrgb('#7a1c16') + grain[:, None] * 0.6
+    if mat == 'bomb':
+        return hexrgb('#3f4a2c') + grain[:, None] * 0.5 + (edge[:, None] < 1) * -12
+    if mat == 'yellowband':
+        return hexrgb('#c8a018') + grain[:, None] * 0.4
     if mat == 'blood':
         return hexrgb('#4a0c0a') + grain[:, None] * 0.6
     if mat == 'optic':

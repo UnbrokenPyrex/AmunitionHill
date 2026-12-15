@@ -1,0 +1,11 @@
+execute unless entity @e[tag=striketest] run say Support test: the airstrike killed every husk
+execute if entity @e[tag=sparetest] run say Support test: the villager is alive
+execute as @e[tag=sparetest] if data entity @s {Health:20.0f} run say Support test: the villager was spared
+execute unless entity @e[tag=art1] run say Support test: the artillery killed a husk
+execute unless entity @e[tag=art2] run say Support test: the artillery killed a husk
+execute unless entity @e[tag=art3] run say Support test: the artillery killed a husk
+execute if block 450 201 1200 tacztycoon:supply_crate run say Support test: the supply crate landed
+data get block 450 201 1200
+execute if block 520 200 1200 minecraft:grass_block run say Support test: the bombs broke no blocks
+tycoon admin fog off
+tycoon admin fog auto

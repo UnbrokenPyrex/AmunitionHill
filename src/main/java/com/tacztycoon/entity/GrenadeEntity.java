@@ -34,6 +34,8 @@ public class GrenadeEntity extends ThrowableItemProjectile {
 
     private int age;
     private int smokeLeft = -1;
+    /** A fire support marker's smoke colour (0xRRGGBB), or -1 for a smoke grenade's screen. */
+    private int markerRgb = -1;
 
     public GrenadeEntity(EntityType<? extends GrenadeEntity> type, Level level) {
         super(type, level);
@@ -244,6 +246,12 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                 }
                 discard();
             }
+            case AIRSTRIKE, ARTILLERY, SUPPLY -> {
+                markerRgb = kind == GrenadeItem.Kind.AIRSTRIKE ? 0xE8281E : kind == GrenadeItem.Kind.ARTILLERY ? 0xF08A18 : 0x3ED84A;
+                smokeLeft = 220;
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.0F, 1.2F);
+                com.tacztycoon.support.FireSupport.call(level, kind, position(), getOwner());
+            }
             case SMOKE -> {
                 smokeLeft = SMOKE_TICKS;
                 level.playSound(null, getX(), getY(), getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.0F, 0.6F);
@@ -276,6 +284,14 @@ public class GrenadeEntity extends ThrowableItemProjectile {
     private void smoke() {
         ServerLevel level = (ServerLevel) level();
         smokeLeft--;
+        if (markerRgb >= 0) {
+            // a tall column of coloured signal smoke, seen from far off; no smoke screen
+            com.tacztycoon.support.FireSupport.signalSmoke(level, position().add(0.0D, 0.25D, 0.0D), markerRgb, smokeLeft % 2 == 0 ? 2 : 1);
+            if (smokeLeft <= 0) {
+                discard();
+            }
+            return;
+        }
         if (smokeLeft % 2 == 0) {
             level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + 0.3, getZ(), 4, 1.4, 0.6, 1.4, 0.012);
         }
@@ -299,6 +315,7 @@ public class GrenadeEntity extends ThrowableItemProjectile {
         super.addAdditionalSaveData(tag);
         tag.putInt("Age", age);
         tag.putInt("Smoke", smokeLeft);
+        tag.putInt("Marker", markerRgb);
     }
 
     @Override
@@ -306,5 +323,6 @@ public class GrenadeEntity extends ThrowableItemProjectile {
         super.readAdditionalSaveData(tag);
         age = tag.getInt("Age");
         smokeLeft = tag.contains("Smoke") ? tag.getInt("Smoke") : -1;
+        markerRgb = tag.contains("Marker") ? tag.getInt("Marker") : -1;
     }
 }

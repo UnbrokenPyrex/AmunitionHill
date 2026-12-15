@@ -117,6 +117,9 @@ public final class ModBlocks {
             () -> new com.tacztycoon.defence.ClaymoreBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).noCollission()
                     .strength(0.5F, 0.5F).sound(SoundType.METAL).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    /** The light a Tactical Flashlight throws (no item; it removes itself). */
+    public static final RegistryObject<Block> FLASHLIGHT_GLOW = BLOCKS.register("flashlight_glow",
+            com.tacztycoon.nightops.FlashlightGlowBlock::new);
     public static final RegistryObject<Block> SPOTLIGHT = BLOCKS.register("spotlight",
             () -> new com.tacztycoon.defence.SpotlightBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
                     .strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()

@@ -1,0 +1,26 @@
+{
+ "texture": "tacztycoon:textures/vehicle/strike_jet.png",
+ "zombie_texture": "tacztycoon:textures/vehicle/strike_jet_zombie.png",
+ "parts": [
+  {
+   "name": "hull",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": null
+  },
+  {
+   "name": "bomb",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": null
+  }
+ ],
+ "wheels": [],
+ "track": null
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/first_kill",
+  "display": {
+    "icon": {
+      "item": "minecraft:gray_stained_glass"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.dead_fog.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.dead_fog.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "fog_survived"
+      }
+    }
+  }
+}

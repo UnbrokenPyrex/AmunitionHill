@@ -29,7 +29,7 @@ Everything in it is real gameplay, recorded on a test server.
 
 ## Install
 
-1. Download `tacztycoon-7.1.0.jar` (see *Download* below).
+1. Download `tacztycoon-7.14.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -235,6 +235,29 @@ Between horde nights the radio is busy: every 8 to 16 minutes (`worldEvents.minM
 | **Zombie Convoy** | day 10 | Zombie-crewed technicals (trucks and APCs later) guarding a cargo crate | $1,000 + elite parts, blueprints, lots of ammo |
 
 Each event is announced in chat with its distance and direction, and a **compass strip** at the top of the screen points to it. The **Field Radio** shows every event on a sweeping radar with its distance, time left and reward; click one to make the compass point there. The first player to open the **Supply Crate** (or break the nest) secures the event and its cash (`worldEvents.rewardMultiplier`). Events last 20 minutes (`lifetimeMinutes`). Admins: `/tycoon admin event list|clear|next|start <type> <player>|at <type> <pos>`.
+
+## Fire support
+
+![An airstrike on red smoke, the UAV marking husks through a wall, the Tactical Flashlight, NVG goggles, a hit from the left at low health, an enemy ping and a Bronze-mastery AKM](docs/fire_support.jpg)
+
+Bought from the Shopkeeper (Gear tab). Throw a marker and the call goes out to *Hilltop*:
+
+| Item | Price / rank | What comes |
+|---|---|---|
+| **Airstrike Marker** (red smoke) | $2,800, rank 3 | An A-10-style attack jet comes in over your shoulder and drops a line of 6 bombs across the marker |
+| **Artillery Marker** (orange smoke) | $1,500, rank 2 | 12 shells land within 9 blocks of the marker over about 6 seconds |
+| **Supply Flare** (green smoke) | $900, rank 1 | A supply crate parachutes onto the flare |
+| **UAV Uplink** | $400, rank 1 | Every hostile within 96 blocks glows through walls for 30 seconds |
+
+Bombs and shells never hurt players, villagers, the Tycoon NPCs, tame pets, vehicles or loot on the ground, and never break blocks (`fireSupport.hitsPlayers`, `fireSupport.breaksBlocks`). After an airstrike or artillery call you wait 45 seconds (`fireSupport.cooldownSeconds`). Admins: `/tycoon admin support <airstrike|artillery|supply> <pos>`, `/tycoon admin uav <player>`.
+
+## Night ops and weapon mastery
+
+- **Tactical Flashlight**: use it to switch it on. It lights the spot you point at (up to 32 blocks) and the air a few blocks in front of you, with real block light that follows your aim (`nightOps.flashlightLights`). Crafted from glowstone dust, iron, redstone and a button, or $120 from the Shopkeeper.
+- **Night-vision goggles**: the Heavy Tactical Helmet's night vision now shows a green twin-tube NVG view when it is dark (toggle with a key in Controls, unbound by default).
+- **Dead Fog nights**: from day 3, about one night in eight (never a horde night) a fog rolls in at dusk: 20 blocks of sight, and extra zombies walk in it until dawn (`nightOps.fogChance`, `fogFromDay`, `fogWalkers`). Admins: `/tycoon admin fog on|off|auto`.
+- **Combat HUD**: red marks around the crosshair point to whatever just hit you; below three hearts the screen edges pulse red with your heartbeat; and the **Ping** key (mouse button 4 by default) marks the spot you look at, or an enemy, for everyone near you (teammates only if you are in a team). Enemy pings are red and follow the enemy. Each can be switched off in the client config (`combat`).
+- **Weapon mastery**: every gun counts the kills made with it: **Bronze** at 25, **Silver** at 100, **Gold** at 250 and **Diamond** at 750. The gun's name takes the rank's colour, its tooltip shows the count and the next rank, and a mastered gun hits harder: +3% at Silver, +6% at Gold, +10% at Diamond (`mastery.enabled`).
 
 ## The wasteland
 
@@ -559,7 +582,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-7.1.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-7.14.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Ammunition Hill - Last Stand modpack

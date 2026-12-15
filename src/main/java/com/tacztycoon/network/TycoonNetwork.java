@@ -8,7 +8,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class TycoonNetwork {
-    private static final String PROTOCOL = "9";
+    private static final String PROTOCOL = "11";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             TaczTycoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -65,6 +65,18 @@ public final class TycoonNetwork {
         CHANNEL.messageBuilder(WorldEventsPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(WorldEventsPacket::encode).decoder(WorldEventsPacket::decode)
                 .consumerMainThread(WorldEventsPacket::handle).add();
+        CHANNEL.messageBuilder(FogPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(FogPacket::encode).decoder(FogPacket::decode)
+                .consumerMainThread(FogPacket::handle).add();
+        CHANNEL.messageBuilder(HitDirPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(HitDirPacket::encode).decoder(HitDirPacket::decode)
+                .consumerMainThread(HitDirPacket::handle).add();
+        CHANNEL.messageBuilder(PingPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(PingPacket::encode).decoder(PingPacket::decode)
+                .consumerMainThread(PingPacket::handle).add();
+        CHANNEL.messageBuilder(PingShowPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(PingShowPacket::encode).decoder(PingShowPacket::decode)
+                .consumerMainThread(PingShowPacket::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object message) {

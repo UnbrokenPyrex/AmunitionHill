@@ -35,6 +35,13 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> ENGINE_TANK = reg("engine_tank");
     public static final RegistryObject<SoundEvent> HELI_ROTOR = reg("heli_rotor");
     public static final RegistryObject<SoundEvent> RADIO = reg("radio");
+    public static final RegistryObject<SoundEvent> JET_FLYBY = reg("jet_flyby");
+    public static final RegistryObject<SoundEvent> ARTILLERY_INCOMING = reg("artillery_incoming");
+    public static final RegistryObject<SoundEvent> AIRSTRIKE_BLAST = reg("airstrike_blast");
+    public static final RegistryObject<SoundEvent> UAV_PING = reg("uav_ping");
+    public static final RegistryObject<SoundEvent> FLASHLIGHT_CLICK = reg("flashlight_click");
+    public static final RegistryObject<SoundEvent> HEARTBEAT = reg("heartbeat");
+    public static final RegistryObject<SoundEvent> PING = reg("ping");
     /** Streamed; made by tools/music.py. */
     public static final RegistryObject<SoundEvent> HORDE_MUSIC = reg("music.horde_night");
 

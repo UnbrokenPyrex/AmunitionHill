@@ -1,0 +1,14 @@
+forceload add 392 1184 672 1216
+fill 430 200 1190 640 200 1210 minecraft:grass_block
+summon minecraft:husk 520.5 201 1200.5 {NoAI:1b,PersistenceRequired:1b,Tags:["striketest"]}
+summon minecraft:husk 515.5 201 1200.5 {NoAI:1b,PersistenceRequired:1b,Tags:["striketest"]}
+summon minecraft:husk 525.5 201 1200.5 {NoAI:1b,PersistenceRequired:1b,Tags:["striketest"]}
+summon minecraft:villager 521.5 201 1202.5 {NoAI:1b,PersistenceRequired:1b,Tags:["sparetest"]}
+tycoon admin support airstrike 520 201 1200
+summon minecraft:husk 620.5 201 1200.5 {NoAI:1b,PersistenceRequired:1b,Tags:["art1"]}
+summon minecraft:husk 622.5 201 1198.5 {NoAI:1b,PersistenceRequired:1b,Tags:["art2"]}
+summon minecraft:husk 618.5 201 1202.5 {NoAI:1b,PersistenceRequired:1b,Tags:["art3"]}
+tycoon admin support artillery 620 201 1200
+tycoon admin support supply 450 201 1200
+tycoon admin support claymore 450 201 1200
+tycoon admin fog on

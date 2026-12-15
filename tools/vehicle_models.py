@@ -1017,3 +1017,96 @@ def build_evac_helicopter():
         'seats': [],
         'weapons': [],
     }
+
+
+def _wing(span0, span1, z_le0, z_te0, z_le1, z_te1, y, t0, t1, mat='paint'):
+    """A tapered wing panel along x (x = span0 at the root to span1 at the tip), a thin airfoil in (z, y)."""
+    def section(z_le, z_te, t):
+        c = z_le - z_te
+        return [(z_te, y), (z_te + c * 0.55, y - t * 0.35), (z_le - c * 0.08, y - t * 0.25), (z_le, y + t * 0.1),
+                (z_le - c * 0.1, y + t * 0.6), (z_te + c * 0.55, y + t * 0.65)]
+    secs = [(span0, section(z_le0, z_te0, t0)), (span1, section(z_le1, z_te1, t1))]
+    if span1 < span0:
+        secs.reverse()
+    return loft(secs, mat, axis='x', caps=True)
+
+
+def build_bomb(length=1.7, r=0.19):
+    """A 500 lb low-drag bomb: nose to +z, four tail fins."""
+    m = Mesh()
+    m.add(lathe([(0.0, length * 0.5), (r * 0.55, length * 0.42), (r, length * 0.2), (r, -length * 0.22), (r * 0.55, -length * 0.42),
+                 (r * 0.4, -length * 0.5), (0.0, -length * 0.5)], 'z', (0, 0, 0), 'bomb', segs=14))
+    m.add(cylinder((0, 0, length * 0.05), 'z', r * 1.02, 0.06, 'yellowband', segs=14))
+    for k in range(4):
+        fin = Mesh()
+        fin.add(box(-0.012, r * 0.3, -length * 0.5 - 0.02, 0.012, r * 1.7, -length * 0.28, 'bomb'))
+        m.add(fin.transformed(rot=rot_matrix('z', 45 + 90 * k)))
+    return m
+
+
+def build_strike_jet():
+    """Close air support: a straight-winged, twin-engined ground-attack jet (nose to +z), and its bomb."""
+    P = 'paint'
+    b = Mesh()
+    sec = _heli_section
+    body = [(-7.4, sec(0.22, 1.35, 1.75, 0.08)), (-5.5, sec(0.45, 1.05, 2.0, 0.16)), (-2.5, sec(0.7, 0.8, 2.15, 0.24)),
+            (1.0, sec(0.78, 0.7, 2.2, 0.26)), (3.4, sec(0.74, 0.72, 2.18, 0.26))]
+    b.add(loft(body, P, axis='z', caps=True))
+    nose = [(3.4, sec(0.74, 0.72, 2.18, 0.26)), (5.6, sec(0.6, 0.85, 2.0, 0.22)), (7.0, sec(0.36, 1.05, 1.72, 0.12)),
+            (7.6, sec(0.16, 1.22, 1.52, 0.05))]
+    b.add(loft(nose, P, axis='z', caps=True))
+    # bubble canopy over the cockpit
+    can = [(3.3, sec(0.42, 2.12, 2.2, 0.04)), (4.0, sec(0.5, 2.15, 2.72, 0.18)), (5.0, sec(0.46, 2.12, 2.66, 0.18)),
+           (5.8, sec(0.26, 2.0, 2.28, 0.08))]
+    b.add(loft(can, 'glass', axis='z', caps=True, cap_mats=('dark', 'glass')))
+    # the rotary cannon poking out of the nose
+    b.add(cylinder((0, 1.18, 7.55), 'z', 0.11, 0.85, 'gun', segs=10, cap_mat='dark'))
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        b.add(cylinder((math.cos(a) * 0.05, 1.18 + math.sin(a) * 0.05, 8.35), 'z', 0.025, 0.2, 'dark', segs=6))
+    # straight wings, low on the fuselage, with drooped tips
+    for sx in (-1, 1):
+        w = _wing(0.65, 7.6, 1.6, -0.9, 1.05, -0.45, 0.95, 0.34, 0.2)
+        if sx < 0:
+            w = w.mirrored_x()
+        b.add(w)
+        tip = Mesh()
+        tip.add(cbox(7.55, 0.82, -0.5, 8.1, 0.95, 1.1, P, b=0.03))
+        b.add(tip if sx > 0 else tip.mirrored_x())
+        # hardpoints with bombs, and the landing-gear pods
+        for px, kind in ((2.4, 'bomb'), (4.2, 'bomb'), (5.8, 'pod')):
+            pylon = Mesh()
+            pylon.add(cbox(px - 0.06, 0.55, -0.35, px + 0.06, 0.85, 0.75, 'dark', b=0.02))
+            if kind == 'bomb':
+                pylon.add(at(build_bomb(1.5, 0.17), x=px, y=0.35, z=0.25))
+            else:
+                pylon.add(lathe([(0.0, 1.0), (0.12, 0.85), (0.14, -0.6), (0.08, -0.8), (0.0, -0.85)], 'z', (px, 0.38, 0.2), 'metal', segs=10))
+            b.add(pylon if sx > 0 else pylon.mirrored_x())
+        gear = Mesh()
+        gear.add(lathe([(0.0, 1.4), (0.3, 1.0), (0.34, -0.8), (0.18, -1.3), (0.0, -1.35)], 'z', (1.25, 0.72, 0.6), P, segs=12))
+        b.add(gear if sx > 0 else gear.mirrored_x())
+        # engines high on the rear fuselage, on stub pylons
+        e = Mesh()
+        e.add(lathe([(0.42, 0.0), (0.58, -0.25), (0.62, -1.2), (0.58, -2.3), (0.44, -2.75), (0.36, -2.95)], 'z', (0, 0, 0), P, segs=18))
+        e.add(lathe([(0.0, -0.08), (0.36, -0.05), (0.43, 0.0)], 'z', (0, 0, 0), 'dark', segs=18))
+        e.add(lathe([(0.36, -2.95), (0.3, -2.97), (0.0, -2.9)], 'z', (0, 0, 0), 'exhaust', segs=18))
+        e.add(cbox(-0.08, -0.62, -2.0, 0.08, -0.35, -0.6, P, b=0.02))
+        b.add(at(e, x=sx * 1.12, y=2.62, z=-1.9))
+    # twin tails on a straight tailplane
+    for sx in (-1, 1):
+        t = _wing(0.2, 2.7, -5.85, -7.3, -6.15, -7.25, 1.55, 0.2, 0.14)
+        b.add(t if sx > 0 else t.mirrored_x())
+        fin = prism([(-6.0, 1.45), (-7.45, 1.45), (-7.55, 3.55), (-6.75, 3.6), (-6.3, 2.6)], 'x', sx * 2.7 - 0.06, sx * 2.7 + 0.06, P)
+        b.add(fin)
+        b.add(box(sx * 2.7 - 0.065, 3.3, -7.5, sx * 2.7 + 0.065, 3.5, -6.85, 'redlens' if sx < 0 else 'lens'))
+    # markings: a dark anti-glare panel ahead of the canopy and a refuelling slot
+    b.add(box(-0.32, 2.17, 5.75, 0.32, 2.19, 6.9, 'dark'))
+    return {
+        'id': 'strike_jet', 'scheme': 'jet', 'zombie_scheme': 'zombie_olive',
+        'parts': [('hull', b, (0, 0, 0), None), ('bomb', build_bomb(), (0, 0, 0), None)],
+        'wheel_meshes': {},
+        'wheels': [],
+        'track': None,
+        'seats': [],
+        'weapons': [],
+    }

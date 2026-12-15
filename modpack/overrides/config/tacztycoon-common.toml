@@ -7,6 +7,8 @@
 #  - zombie vehicles from night 35 (technicals; trucks +7, APCs +14, a tank +21); nobody sleeps through a horde night
 #  - from the second horde night (21) the horde beats down wooden doors (never other blocks): hang steel gates
 #  - world events between horde nights from day 2: supply drops, crashes from day 4, outbreaks from day 7, convoys from day 25
+#  - fire support (airstrikes, artillery, supply flares, UAV) from the Shopkeeper; strikes never hurt players or break blocks
+#  - Dead Fog nights from day 3 (about 1 night in 8, never on a horde night): 20-block fog and extra dead walking in it
 
 [hardcore]
 	forceHardcore = true
@@ -58,3 +60,23 @@
 	barbedWireDamage = 1.5
 	minesTriggeredByPlayers = false
 	spotlightEnergyPerTick = 8
+
+[fireSupport]
+	enabled = true
+	hitsPlayers = false
+	breaksBlocks = false
+	airstrikeBombs = 6
+	artilleryShells = 12
+	uavRadius = 96
+	uavSeconds = 30
+	cooldownSeconds = 45
+
+[nightOps]
+	flashlightLights = true
+	fogNights = true
+	fogChance = 0.12
+	fogFromDay = 3
+	fogWalkers = 8
+
+[mastery]
+	enabled = true

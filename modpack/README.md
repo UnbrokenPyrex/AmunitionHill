@@ -19,10 +19,11 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   TaCZ Tycoon) make an Evac Beacon. Light it ($250,000) and night falls: ten waves come for the landing zone. Hold it
   until dawn and a helicopter flies you out: credits, a medal, and endless mode with double horde bounties.
 - **A quest book** (the Field Ops tablet, built into TaCZ Tycoon: an animated map of quests per chapter, pinnable
-  objectives, a next-objective button, search and quest-complete toasts) walks you through it, in nine chapters: Last Stand (surviving and Tinkers), Boot
+  objectives, a next-objective button, search and quest-complete toasts) walks you through it, in ten chapters: Last Stand (surviving and Tinkers), Boot
   Camp (your first three days: iron bars, a first gun, ammunition), Guns and Business (TaCZ Tycoon), Hold the Line
   (combat and hordes), Fortify (steel gates, wire, mines, spotlights), The Wasteland (world
-  events, wrecks and survivor journals), Operation Last Stand (the end goal), Industry (Create, Mekanism, quarries, AE2,
+  events, wrecks and survivor journals), Fire Support (airstrikes, artillery, the UAV, night ops and weapon
+  mastery), Operation Last Stand (the end goal), Industry (Create, Mekanism, quarries, AE2,
   Mystical Agriculture) and Beyond (the End and space). New players get the book; press **U** to open it.
 - **A world that moves between hordes.** Supply drops come down on parachutes with red smoke, helicopters crash,
   outbreaks spawn zombie nests and zombie convoys guard cargo. The radio calls them out, a compass at the top of the
@@ -32,6 +33,17 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **A base worth building.** From the second horde night (night 21) the horde beats down wooden doors to get at you;
   steel gates hold. Barbed wire funnels them onto landmines and claymores, sandbags and concrete shrug off their
   grenades, and spotlights outline them in the dark.
+- **Call in fire support.** Throw a smoke marker and an A-10-style attack jet lays a line of bombs across it, or an
+  artillery battery puts twelve shells into the area; a supply flare brings a crate down on a parachute and the UAV
+  Uplink lights up every hostile within 96 blocks through walls. Strikes never hurt players, villagers or your NPCs
+  and never break blocks.
+- **Night ops.** The Tactical Flashlight throws real, moving light where you point it; the Heavy Tactical Helmet's
+  night-vision goggles add a green NVG view in the dark; and on Dead Fog nights (from day 3, never on a horde night)
+  you cannot see 20 blocks while extra dead walk in the fog.
+- **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op
+  pings (mouse button 4) that mark a spot or an enemy for your squad.
+- **Weapon mastery.** Every gun counts its kills and ranks up from Bronze (25) to Diamond (750); its name takes the
+  rank's colour, and mastered guns hit harder (up to +10%).
 - **Horde nights you can feel.** A countdown to dusk on horde days, an air-raid siren, a blood-red sky and moon, and
   horde-night music. Loading and death screens show tips.
 - **Mods that work together.** No mod is removed; they are fitted together instead. Almost Unified merges every mod's
