@@ -1,1 +1,1 @@
-scene_fps,scene_vehicles,scene_technical,scene_breach,scene_horde
+scene_fps,scene_technical,scene_breach,scene_horde

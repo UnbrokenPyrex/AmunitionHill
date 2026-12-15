@@ -212,20 +212,22 @@ def engage(selector, eye, bursts, burst=0.6, gap=0.35, max_turn=70.0, lo=-12.0, 
     for k in range(bursts):
         p = pick(selector)
         if not p:
+            say('  burst', k, 'no target')
             wait(gap)
             continue
-        if within and math.hypot(p[0] - eye[0], p[2] - eye[2]) > within:
+        dist = math.hypot(p[0] - eye[0], p[2] - eye[2])
+        if within and dist > within:
+            say('  burst', k, 'target too far', round(dist, 1))
             wait(gap)
             continue
         sync_cam()
         yaw, pitch = yaw_pitch(eye, (p[0], p[1] + 1.4, p[2]))
         d = (yaw - cam['yaw'] + 180) % 360 - 180
-        if abs(d) > max_turn:
-            wait(gap)
-            continue
         pitch = max(lo, min(hi, pitch))
+        say('  burst', k, 'target', [round(v, 1) for v in p], 'dist', round(dist, 1), 'view', round(cam['yaw'], 1),
+            'to', round(yaw, 1), 'turn', round(d, 1))
         if abs(d) > 2 or abs(pitch - cam['pitch']) > 2:
-            pan(d, pitch - cam['pitch'], min(0.6, 0.15 + abs(d) / 120.0))
+            pan(d, pitch - cam['pitch'], min(1.2, 0.15 + abs(d) / 120.0))
         lock()
         time.sleep(0.1 * cur['scale'])
         xdo('mousedown', 1)
@@ -581,7 +583,10 @@ def scene_vehicles():
 
 
 def scene_technical():
-    cmd('kill @e[type=tacztycoon:technical]')
+    go('vehicles')
+    if 'vehicles' not in FLAT:
+        flatten('vehicles', -28, -40, 28, 30)
+    cmd('time set 7000', 'kill @e[type=tacztycoon:technical]')
     survivor()
     x, y, z = P('vehicles', 0, 0, -10)
     tp(x + 0.5, y, z + 0.5, 0, 2)
@@ -589,7 +594,7 @@ def scene_technical():
     hud(True)
     time.sleep(3)
     eye = (x + 0.5, y + 1.62, z + 0.5)
-    tx, ty, tz = P('vehicles', 5, 0, 24)
+    tx, ty, tz = P('vehicles', 2, 0, 20)
     with Take('zombie_technical', 'a zombie-crewed technical charges; the Warden LMG answers') as t:
         cmd('tycoon wave vehicle %d %d %d technical' % (tx, ty, tz))
         wait(1.5)
@@ -678,24 +683,30 @@ def scene_breach():
     go('breach')
     flatten('breach', -16, -16, 16, 20)
     cmd('time set 11000')
-    x0, y0, z0 = P('breach', -3, -1, -3)
-    x1, y1, z1 = P('breach', 3, 4, 3)
+    x0, y0, z0 = P('breach', -4, -1, -4)
+    x1, y1, z1 = P('breach', 4, 4, 3)
     cmd('fill %d %d %d %d %d %d minecraft:oak_planks hollow' % (x0, y0, z0, x1, y1, z1))
-    for cx, cz in ((-3, -3), (3, -3), (-3, 3), (3, 3)):
+    for cx, cz in ((-4, -4), (4, -4), (-4, 3), (4, 3)):
         cmd('fill %s %s minecraft:oak_log' % (S('breach', cx, 0, cz), S('breach', cx, 3, cz)))
     cmd('setblock %s minecraft:oak_door[facing=south,half=lower,hinge=left,open=false]' % S('breach', 0, 0, 3),
         'setblock %s minecraft:oak_door[facing=south,half=upper,hinge=left,open=false]' % S('breach', 0, 1, 3),
         'setblock %s minecraft:glass_pane' % S('breach', -2, 1, 3), 'setblock %s minecraft:glass_pane' % S('breach', 2, 1, 3),
+        'setblock %s minecraft:glass_pane' % S('breach', -4, 1, -1), 'setblock %s minecraft:glass_pane' % S('breach', 4, 1, -1),
+        'setblock %s minecraft:lantern[hanging=true]' % S('breach', -2, 3, 0),
+        'setblock %s minecraft:lantern[hanging=true]' % S('breach', 2, 3, 0),
+        'setblock %s minecraft:red_bed[facing=north,part=foot]' % S('breach', -3, 0, -2),
+        'setblock %s minecraft:red_bed[facing=north,part=head]' % S('breach', -3, 0, -3),
+        'setblock %s minecraft:crafting_table' % S('breach', 3, 0, -3), 'setblock %s minecraft:barrel[facing=up]' % S('breach', 3, 0, 2),
         'setblock %s minecraft:lantern' % S('breach', 1, 2, 4))
     spectator(0)
     hud(False)
-    # at an angle, so the zombie does not hide the door; spectators are never the one shut in
-    x, y, z = P('breach', 4, 0, 7)
-    tp(x + 0.5, y + 0.1, z + 0.5, at=P('breach', 0.3, 1.0, 3.6))
+    # inside the house, looking at the door: it cracks, breaks, and the zombie comes through the doorway
+    x, y, z = P('breach', 2, 0, -3)
+    tp(x + 0.3, y + 0.2, z + 0.4, at=P('breach', 0.4, 1.0, 3.2))
     time.sleep(3)
     with Take('breach', 'a horde juggernaut breaks the door down (doors only, never walls)') as t:
         off = log_size()
-        cmd('tycoon admin breach %s soldier_zombie' % S('breach', 0, -1, 0))
+        cmd('tycoon admin breach %s soldier_zombie' % S('breach', -2, -1, -1))
         m = wait_log(r'goes for minecraft:oak_door', off, 30 * cur['scale'])
         t.mark('goes_for' if m else 'no_goes_for')
         m = wait_log(r'broke through minecraft:oak_door', off, 50 * cur['scale'])
@@ -719,7 +730,9 @@ def scene_horde():
     cmd('tycoon wave start TycoonCI 3')
     for _ in range(40):
         p = pos_of('@e[type=#tacztycoon:armed_undead,sort=nearest,limit=1]')
-        if p and math.hypot(p[0] - eye[0], p[2] - eye[2]) < 22:
+        if p and math.hypot(p[0] - eye[0], p[2] - eye[2]) < 24:
+            sync_cam()
+            aim((p[0], p[1] + 1.4, p[2]), 0.8, eye, -10, 10)
             break
         time.sleep(1)
     with Take('horde_fight', 'horde wave: armed zombies close in at sunset, shots telegraphed by red lasers') as t:
