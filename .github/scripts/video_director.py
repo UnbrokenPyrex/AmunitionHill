@@ -648,8 +648,8 @@ def scene_breach():
         'setblock %s minecraft:lantern' % S('breach', 1, 2, 4))
     spectator(0)
     hud(False)
-    x, y, z = P('breach', 4, 0, 8)
-    tp(x + 0.5, y + 0.4, z + 0.5, at=P('breach', 0.5, 1.2, 3))
+    x, y, z = P('breach', 5, 0, 6)  # side-on, so the zombie does not hide the door it is hitting
+    tp(x + 0.5, y + 0.2, z + 0.2, at=P('breach', 0.2, 1.1, 3.4))
     time.sleep(3)
     with Take('breach', 'a horde juggernaut breaks the door down (doors only, never walls)') as t:
         off = log_size()
