@@ -239,6 +239,22 @@
       }
     ]
   },
+  "heartbeat": {
+    "subtitle": "subtitles.tacztycoon.heartbeat",
+    "sounds": [
+      {
+        "name": "tacztycoon:heartbeat"
+      }
+    ]
+  },
+  "ping": {
+    "subtitle": "subtitles.tacztycoon.ping",
+    "sounds": [
+      {
+        "name": "tacztycoon:ping"
+      }
+    ]
+  },
   "music.horde_night": {
     "sounds": [
       {

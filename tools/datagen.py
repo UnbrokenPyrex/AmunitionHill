@@ -2985,6 +2985,7 @@ SOUND_SUBTITLES = OrderedDict([
     ('autocannon', 'Autocannon fires'), ('vehicle_mg', 'Heavy machine gun fires'), ('heli_rotor', 'Helicopter rotors thump'),
     ('radio', 'Radio crackles'), ('jet_flyby', 'Jet roars past'), ('artillery_incoming', 'Shell whistles in'),
     ('airstrike_blast', 'Bomb explodes'), ('uav_ping', 'UAV pings'), ('flashlight_click', 'Flashlight clicks'),
+    ('heartbeat', 'Heart pounds'), ('ping', 'Teammate pings'),
 ])
 for _snd, _sub in SOUND_SUBTITLES.items():
     LANG[f'subtitles.tacztycoon.{_snd}'] = _sub
@@ -3705,7 +3706,11 @@ def write_manual():
                  'tactical helmets with night vision show the dark in green (the overlay can be switched off with a key).'),
             head('Weapon mastery'),
             text('Every gun counts its kills. At 25, 100, 250 and 750 kills it earns **Bronze**, **Silver**, **Gold** and '
-                 '**Diamond** mastery, shown on its tooltip.'))
+                 '**Diamond** mastery, shown on its tooltip.'),
+            head('Combat awareness'),
+            text('Red marks around your crosshair point to whatever just hit you. Below three hearts the screen edges pulse '
+                 'red and you hear your heart. Playing with friends? Press **Ping** (mouse button 4; change it in Controls) '
+                 'to mark the spot you look at, or an enemy, for everyone near you: enemies are marked red and followed.'))
     chapter('finale', 'Operation Last Stand', m('evac_beacon'),
             items(m('intel_dossier'), m('evac_codes'), m('evac_beacon'), m('last_stand_medal')),
             text('The way out. Warlords, Overlords, some demolishers and juggernauts, and the chests of bunkers, armouries and '
@@ -3947,6 +3952,9 @@ def write_wasteland(write_3d, item_model, tex_dir, bdir, mdir, self_drop):
     write_json(os.path.join(ASSETS, 'blockstates/flashlight_glow.json'), {'variants': {'': {'model': f'{MODID}:block/flashlight_glow'}}})
     write_json(os.path.join(ASSETS, 'models/block/flashlight_glow.json'), {'textures': {'particle': 'minecraft:block/glass'}})
     LANG['block.tacztycoon.flashlight_glow'] = 'Flashlight Glow'
+    LANG['key.tacztycoon.ping'] = 'Ping (mark a spot or an enemy)'
+    LANG['ping.tacztycoon.enemy'] = 'ENEMY  %sm'
+    LANG['ping.tacztycoon.spot'] = '%s  %sm'
     # night-vision goggles: twin-tube vignette and scanlines over the green tint (client/nightops/NightOpsClient.java)
     gdir = os.path.join(ASSETS, 'textures/gui')
     os.makedirs(gdir, exist_ok=True)
@@ -3963,6 +3971,19 @@ def write_wasteland(write_3d, item_model, tex_dir, bdir, mdir, self_drop):
             g = int(((x * 73856093) ^ (y * 19349663)) % 9)
             px[x, y] = (0, 10 + g, 0, max(a, line + g))
     nvg.save(os.path.join(gdir, 'nvg.png'))
+    # low health: a red vignette, pulsed with the heartbeat (client/combat/CombatHud.java)
+    low = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
+    lp_ = low.load()
+    for y in range(256):
+        for x in range(256):
+            u, v = (x + 0.5) / 128.0 - 1.0, (y + 0.5) / 128.0 - 1.0
+            d = math.hypot(u * 0.92, v * 1.05)
+            e = min(1.0, max(0.0, (d - 0.55) / 0.6))
+            # veins: a little noise at the edge
+            nz = (((x * 92837111) ^ (y * 689287499)) >> 7) % 23 / 23.0
+            a = int(235 * (e ** 1.8) * (0.85 + 0.15 * nz))
+            lp_[x, y] = (150 + int(60 * e), 4, 6, a)
+    low.save(os.path.join(gdir, 'low_health.png'))
     edir = os.path.join(ASSETS, 'textures/entity')
     os.makedirs(edir, exist_ok=True)
     WL.parachute().save(os.path.join(edir, 'parachute.png'))

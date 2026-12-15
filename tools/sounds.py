@@ -580,6 +580,32 @@ def flashlight_click():
     return finish(x, 0.6)
 
 
+def heartbeat():
+    """Low health: one lub-dub, felt more than heard."""
+    d = 0.7
+    n = int(SR * d)
+    x = np.zeros(n)
+    for at, f0, amp in ((0.0, 62, 1.0), (0.2, 54, 0.75)):
+        k = int(SR * 0.22)
+        tt = np.arange(k) / SR
+        beat = np.sin(2 * np.pi * np.cumsum(f0 + 40 * np.exp(-tt * 30)) / SR) * env(k, 0.006, 0.16) * amp
+        beat += lp(noise(k, 840 + int(at * 10)), 180) * decay(k, 0.03) * 0.5 * amp
+        place(x, beat, at)
+    return finish(np.tanh(x * 1.6), 0.9)
+
+
+def ping():
+    """A teammate's ping: two bright, short marimba-like notes."""
+    d = 0.5
+    n = int(SR * d)
+    x = np.zeros(n)
+    for at, f in ((0.0, 1318.5), (0.09, 1975.5)):
+        k = int(SR * 0.35)
+        note = osc(f, 0.35) * decay(k, 0.07) * 0.6 + osc(f * 2, 0.35) * decay(k, 0.025) * 0.2 + osc(f * 3.01, 0.35) * decay(k, 0.012) * 0.1
+        place(x, note * env(k, 0.002, 0.05), at)
+    return finish(x, 0.7)
+
+
 SOUNDS = {
     'radio': radio,
     'machine_run': machine_run, 'multiblock_run': multiblock_run, 'multiblock_form': multiblock_form,
@@ -590,7 +616,7 @@ SOUNDS = {
     'engine_diesel': engine_diesel, 'engine_tank': engine_tank, 'tank_cannon': tank_cannon, 'autocannon': autocannon,
     'vehicle_mg': vehicle_mg, 'heli_rotor': heli_rotor,
     'jet_flyby': jet_flyby, 'artillery_incoming': artillery_incoming, 'airstrike_blast': airstrike_blast,
-    'uav_ping': uav_ping, 'flashlight_click': flashlight_click,
+    'uav_ping': uav_ping, 'flashlight_click': flashlight_click, 'heartbeat': heartbeat, 'ping': ping,
 }
 
 

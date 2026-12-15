@@ -376,6 +376,9 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.ConfigValue<String> trackedQuest;
         public final ForgeConfigSpec.BooleanValue questTracker;
         public final ForgeConfigSpec.BooleanValue eventMarker;
+        public final ForgeConfigSpec.BooleanValue hitDirection;
+        public final ForgeConfigSpec.BooleanValue lowHealthEffect;
+        public final ForgeConfigSpec.BooleanValue pings;
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("hud");
@@ -386,6 +389,12 @@ public final class TycoonConfig {
             loadingTips = b.comment("Show a tip on loading, connecting and death screens.").define("loadingTips", true);
             eventMarker = b.comment("Show the way to the nearest (or tracked) world event at the top of the screen.")
                     .define("eventMarker", true);
+            b.pop();
+            b.push("combat");
+            hitDirection = b.comment("Red marks around the crosshair show which way the hit you just took came from.")
+                    .define("hitDirection", true);
+            lowHealthEffect = b.comment("Below 3 hearts: a red pulse at the edges of the screen and a heartbeat.").define("lowHealthEffect", true);
+            pings = b.comment("Show your teammates' pings (the Ping key, mouse button 4 by default) in the world.").define("pings", true);
             b.pop();
             b.push("hordeNight");
             hordeMusic = b.comment("Play the horde-night music during a horde night (the Music volume slider sets its volume;",

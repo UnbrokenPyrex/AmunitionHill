@@ -40,6 +40,8 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> AIRSTRIKE_BLAST = reg("airstrike_blast");
     public static final RegistryObject<SoundEvent> UAV_PING = reg("uav_ping");
     public static final RegistryObject<SoundEvent> FLASHLIGHT_CLICK = reg("flashlight_click");
+    public static final RegistryObject<SoundEvent> HEARTBEAT = reg("heartbeat");
+    public static final RegistryObject<SoundEvent> PING = reg("ping");
     /** Streamed; made by tools/music.py. */
     public static final RegistryObject<SoundEvent> HORDE_MUSIC = reg("music.horde_night");
 

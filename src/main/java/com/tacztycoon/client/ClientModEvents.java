@@ -103,6 +103,8 @@ public final class ClientModEvents {
         event.registerAboveAll("quest_tracker", new com.tacztycoon.client.quest.QuestTrackerHud());
         event.registerAboveAll("event_marker", new com.tacztycoon.client.worldevent.EventMarkerHud());
         event.registerBelowAll("nvg", com.tacztycoon.client.nightops.NightOpsClient.NVG_OVERLAY);
+        event.registerBelowAll("low_health", com.tacztycoon.client.combat.CombatHud.LOW_HEALTH);
+        event.registerAboveAll("combat", com.tacztycoon.client.combat.CombatHud.OVERLAY);
     }
 
     @SubscribeEvent

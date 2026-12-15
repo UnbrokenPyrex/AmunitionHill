@@ -596,6 +596,8 @@
   "subtitles.tacztycoon.airstrike_blast": "Bomb explodes",
   "subtitles.tacztycoon.uav_ping": "UAV pings",
   "subtitles.tacztycoon.flashlight_click": "Flashlight clicks",
+  "subtitles.tacztycoon.heartbeat": "Heart pounds",
+  "subtitles.tacztycoon.ping": "Teammate pings",
   "tip.tacztycoon.0": "The armed undead aim before they fire: a red laser and a rising whine mean a shot is coming. Break line of sight.",
   "tip.tacztycoon.1": "Bullets do not go through solid blocks. Iron bars and fence windows let you shoot out while you stay covered.",
   "tip.tacztycoon.2": "Horde nights come on a fixed schedule. On a horde day, the time left until dusk shows at the top of the screen.",
@@ -1334,5 +1336,8 @@
   "key.tacztycoon.quests": "Open the quest book",
   "item.tacztycoon.quest_log": "Field Ops Tablet",
   "item.tacztycoon.quest_log.desc": "Your quest book. Use it, or press U.",
-  "block.tacztycoon.flashlight_glow": "Flashlight Glow"
+  "block.tacztycoon.flashlight_glow": "Flashlight Glow",
+  "key.tacztycoon.ping": "Ping (mark a spot or an enemy)",
+  "ping.tacztycoon.enemy": "ENEMY  %sm",
+  "ping.tacztycoon.spot": "%s  %sm"
 }

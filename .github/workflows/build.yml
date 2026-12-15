@@ -737,6 +737,29 @@ jobs:
             xdotool mousemove 423 561; sleep 1
             shot 157_mastery_tooltip 0.5
             xdotool key Escape; sleep 1
+            # the combat HUD: a hit from the left at low health, then pings
+            echo "kill @e[tag=mtest]" | cmd
+            echo "effect clear TycoonCI minecraft:resistance" | cmd
+            echo "summon minecraft:husk 985.5 -60 1040.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"hitsrc\"]}" | cmd
+            echo "tp TycoonCI 995.5 -60 1040.5 facing 995 -59 1020" | cmd
+            sleep 1
+            echo "damage TycoonCI 15 minecraft:mob_attack by @e[tag=hitsrc,limit=1]" | cmd
+            shot 158_hit_direction 0.4
+            shot 159_low_health 1.2
+            echo "kill @e[tag=hitsrc]" | cmd
+            echo "effect give TycoonCI minecraft:instant_health 1 3 true" | cmd
+            echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
+            echo "summon minecraft:husk 995.5 -60 1026.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"pingtest\"]}" | cmd
+            echo "tp TycoonCI 995.5 -60 1040.5 facing 995 -59 1026" | cmd
+            sleep 1.5
+            xdotool mousemove 640 360; sleep 0.2; xdotool click 8
+            shot 160_ping_enemy 1
+            echo "tp TycoonCI 995.5 -60 1040.5 facing 1003 -61 1032" | cmd
+            sleep 1
+            xdotool click 8
+            echo "tp TycoonCI 995.5 -60 1040.5 facing 990 -59 1026" | cmd
+            shot 161_ping_spot 1
+            echo "kill @e[tag=pingtest]" | cmd
             # a tip on the death screen
             echo "kill TycoonCI" | cmd
             shot 107_death_tip 4
@@ -791,13 +814,15 @@ jobs:
         run: |
           LOG=server/logs/latest.log
           grep -q "TycoonCI joined the game" "$LOG" || { echo "::warning::client never joined; skipping"; exit 0; }
-          grep -E "fire support|flashlight|Dead Fog|mastery|Danger Close|Eye in the Sky|Steel Rain|Bronze" "$LOG" | cut -c1-220 || true
+          grep -E "fire support|flashlight|Dead Fog|mastery|pinged|Danger Close|Eye in the Sky|Steel Rain|Bronze" "$LOG" | cut -c1-220 || true
           grep -q "fire support: airstrike called at .* by TycoonCI" "$LOG" || { echo "::error::the thrown airstrike marker did not call the strike"; exit 1; }
           grep -q "the jet released its first bomb" "$LOG" || { echo "::error::the attack jet dropped no bombs"; exit 1; }
           grep -q "UAV for TycoonCI marked [1-9]" "$LOG" || { echo "::error::the UAV Uplink marked no hostiles"; exit 1; }
           grep -q "TycoonCI's flashlight lights \[" "$LOG" || { echo "::error::the flashlight lit nothing"; exit 1; }
           grep -q "Dead Fog rolls in" "$LOG" || { echo "::error::Dead Fog did not roll in"; exit 1; }
           grep -q "TycoonCI's gun reached mastery 1 at 25 kills" "$LOG" || { echo "::error::the 25th kill did not rank the gun up"; exit 1; }
+          grep -q "TycoonCI pinged an enemy at" "$LOG" || echo "::warning::the ping key did not ping the husk"
+          grep -q "TycoonCI pinged " "$LOG" || { echo "::error::the ping key pinged nothing"; exit 1; }
           grep -q "has made the advancement \[Danger Close\]" "$LOG" || echo "::warning::the airstrike advancement was not granted"
       - name: Check the vehicles (server log)
         run: |

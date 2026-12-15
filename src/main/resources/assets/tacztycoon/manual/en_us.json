@@ -1365,6 +1365,14 @@
         {
           "type": "text",
           "text": "Every gun counts its kills. At 25, 100, 250 and 750 kills it earns **Bronze**, **Silver**, **Gold** and **Diamond** mastery, shown on its tooltip."
+        },
+        {
+          "type": "heading",
+          "text": "Combat awareness"
+        },
+        {
+          "type": "text",
+          "text": "Red marks around your crosshair point to whatever just hit you. Below three hearts the screen edges pulse red and you hear your heart. Playing with friends? Press **Ping** (mouse button 4; change it in Controls) to mark the spot you look at, or an enemy, for everyone near you: enemies are marked red and followed."
         }
       ]
     },
