@@ -88,7 +88,7 @@ jobs:
           cp ../jar/*.jar mods/
           echo "-Dtacztycoon.timescale.file=/tmp/timescale" >> user_jvm_args.txt
           mkdir -p config
-          printf '[worldEvents]\n\tenabled = false\n' > config/tacztycoon-common.toml
+          printf '[worldEvents]\n\tenabled = false\n[defence]\n\tbreachTicksPerHardness = 30\n' > config/tacztycoon-common.toml
           cd ..
           python3 .github/scripts/fetch_mods.py server/mods
           cp server/mods/*.jar client/mods/

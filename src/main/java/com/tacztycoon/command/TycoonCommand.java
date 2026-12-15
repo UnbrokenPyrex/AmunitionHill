@@ -176,7 +176,11 @@ public final class TycoonCommand {
                         .then(Commands.literal("breach")
                                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
                                         .executes(ctx -> com.tacztycoon.wave.WaveManager.breachTest(ctx.getSource().getLevel(),
-                                                BlockPosArgument.getLoadedBlockPos(ctx, "pos")) != null ? 1 : 0)))
+                                                BlockPosArgument.getLoadedBlockPos(ctx, "pos"), "juggernaut") != null ? 1 : 0)
+                                        .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                .executes(ctx -> com.tacztycoon.wave.WaveManager.breachTest(ctx.getSource().getLevel(),
+                                                        BlockPosArgument.getLoadedBlockPos(ctx, "pos"),
+                                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "kind")) != null ? 1 : 0))))
                         .then(Commands.literal("finale")
                                 .then(Commands.literal("start")
                                         .then(Commands.argument("player", EntityArgument.player())

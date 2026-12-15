@@ -191,6 +191,55 @@ def fire(game_seconds, pull=0):
     sync_cam()
 
 
+def pick(selector):
+    """Marks the target to shoot at (nearest match around the player) and returns its position."""
+    cmd('tag @e[tag=aimed] remove aimed', 'execute at TycoonCI run tag %s add aimed' % selector)
+    time.sleep(0.15 * cur['scale'])
+    return pos_of('@e[tag=aimed,limit=1]')
+
+
+def lock(height=None):
+    """Points the view exactly at the marked target (its eyes, or `height` above its feet)."""
+    if height is None:
+        cmd('execute as TycoonCI at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=aimed,limit=1] eyes')
+    else:
+        cmd('execute as TycoonCI at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=aimed,limit=1] feet')
+
+
+def engage(selector, eye, bursts, burst=0.6, gap=0.35, max_turn=70.0, lo=-12.0, hi=14.0, within=None):
+    """Shoots `bursts` bursts at the nearest targets: a smooth turn onto each one (mouse), then the view is held
+    on it by the server for the whole burst (that also cancels the recoil), so every burst lands."""
+    for k in range(bursts):
+        p = pick(selector)
+        if not p:
+            wait(gap)
+            continue
+        if within and math.hypot(p[0] - eye[0], p[2] - eye[2]) > within:
+            wait(gap)
+            continue
+        sync_cam()
+        yaw, pitch = yaw_pitch(eye, (p[0], p[1] + 1.4, p[2]))
+        d = (yaw - cam['yaw'] + 180) % 360 - 180
+        if abs(d) > max_turn:
+            wait(gap)
+            continue
+        pitch = max(lo, min(hi, pitch))
+        if abs(d) > 2 or abs(pitch - cam['pitch']) > 2:
+            pan(d, pitch - cam['pitch'], min(0.6, 0.15 + abs(d) / 120.0))
+        lock()
+        time.sleep(0.1 * cur['scale'])
+        xdo('mousedown', 1)
+        end = time.time() + burst * cur['scale']
+        while time.time() < end:
+            lock()
+            time.sleep(0.1 * cur['scale'])
+        xdo('mouseup', 1)
+        time.sleep(0.1 * cur['scale'])
+        sync_cam()
+        yield k
+        wait(gap)
+
+
 def spectator(speed):
     """Spectator camera; speed in steps of 0.005 fly speed (default flying is 10; 2 = a slow dolly)."""
     cmd('gamemode spectator TycoonCI')
@@ -469,18 +518,12 @@ def scene_fps():
             cmd('summon minecraft:husk %s {PersistenceRequired:1b,Tags:["vid"]}' % S('field', dx, 0, dz))
         for _ in range(20):
             p = pos_of('@e[tag=vid,sort=nearest,limit=1]')
-            if p and math.hypot(p[0] - eye[0], p[2] - eye[2]) < 13:
+            if p and math.hypot(p[0] - eye[0], p[2] - eye[2]) < 10:
                 break
             wait(0.4)
         t.mark('fire')
-        for k in range(4):
-            p = pos_of('@e[tag=vid,sort=nearest,limit=1]')
-            if p:
-                if math.hypot(p[0] - eye[0], p[2] - eye[2]) < 3.5:
-                    break
-                aim((p[0], p[1] + 1.0, p[2]), 0.35, eye, -8, 12)
-            fire(1.1)
-            wait(0.25)
+        for k in engage('@e[tag=vid,sort=nearest,limit=1]', eye, 6, burst=0.8, gap=0.2, within=11):
+            t.mark('burst%d' % k)
         wait(1.0)
     cmd('kill @e[tag=vid]', 'kill @e[type=item]')
 
@@ -550,13 +593,9 @@ def scene_technical():
     with Take('zombie_technical', 'a zombie-crewed technical charges; the Warden LMG answers') as t:
         cmd('tycoon wave vehicle %d %d %d technical' % (tx, ty, tz))
         wait(1.5)
-        for k in range(4):
-            p = pos_of('@e[type=tacztycoon:technical,sort=nearest,limit=1]')
-            if p:
-                aim((p[0], p[1] + 1.2, p[2]), 0.35, eye, -10, 10)
+        for k in engage('@e[type=tacztycoon:technical,sort=nearest,limit=1]', eye, 4, burst=0.7, gap=0.25,
+                        max_turn=120):
             t.mark('fire%d' % k)
-            fire(0.6, pull=2)
-            wait(0.2)
         t.mark('wreck')
         cmd('execute at TycoonCI run damage @e[type=tacztycoon:technical,sort=nearest,limit=1] 2000 '
             'minecraft:explosion by TycoonCI')
@@ -650,19 +689,18 @@ def scene_breach():
         'setblock %s minecraft:lantern' % S('breach', 1, 2, 4))
     spectator(0)
     hud(False)
-    # side-on, so the zombie does not hide the door, and more than 7 blocks out: the breach test shuts in
-    # whoever is within 6 blocks of its spot, and that must be the villager, not the camera
-    x, y, z = P('breach', 8, 0, 5)
-    tp(x + 0.5, y + 0.2, z + 0.5, at=P('breach', 0.2, 1.1, 3.4))
+    # at an angle, so the zombie does not hide the door; spectators are never the one shut in
+    x, y, z = P('breach', 4, 0, 7)
+    tp(x + 0.5, y + 0.1, z + 0.5, at=P('breach', 0.3, 1.0, 3.6))
     time.sleep(3)
     with Take('breach', 'a horde juggernaut breaks the door down (doors only, never walls)') as t:
         off = log_size()
-        cmd('tycoon admin breach %s' % S('breach', 0, -1, 0))
+        cmd('tycoon admin breach %s soldier_zombie' % S('breach', 0, -1, 0))
         m = wait_log(r'goes for minecraft:oak_door', off, 30 * cur['scale'])
         t.mark('goes_for' if m else 'no_goes_for')
         m = wait_log(r'broke through minecraft:oak_door', off, 50 * cur['scale'])
         t.mark('broke' if m else 'not_broken')
-        wait(3)
+        wait(5)  # it walks in
     cmd('kill @e[type=#tacztycoon:armed_undead]', 'kill @e[type=minecraft:villager]', 'kill @e[type=item]')
 
 
@@ -685,13 +723,9 @@ def scene_horde():
             break
         time.sleep(1)
     with Take('horde_fight', 'horde wave: armed zombies close in at sunset, shots telegraphed by red lasers') as t:
-        for k in range(7):
-            p = pos_of('@e[type=#tacztycoon:armed_undead,sort=nearest,limit=1,distance=..40]')
-            if p:
-                aim((p[0], p[1] + 1.2, p[2]), 0.45, eye, -10, 10)
+        for k in engage('@e[type=#tacztycoon:armed_undead,sort=nearest,limit=1,distance=..34]', eye, 9, burst=0.6,
+                        gap=0.3, max_turn=75):
             t.mark('burst%d' % k)
-            fire(0.55, pull=2)
-            wait(0.4)
         wait(0.8)
     cmd('tycoon wave stop', 'kill @e[type=#tacztycoon:armed_undead]', 'kill @e[type=item]')
 
