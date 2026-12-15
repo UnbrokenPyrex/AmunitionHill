@@ -73,7 +73,7 @@ jobs:
       - name: Install a virtual display, sound server, recorder and the portablemc launcher
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-utils imagemagick xdotool ffmpeg pulseaudio > /dev/null
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-utils imagemagick xdotool ffmpeg pulseaudio x11-xserver-utils > /dev/null
           pip install --user -q portablemc
       - name: Install Forge server and mods
         env:
@@ -99,6 +99,7 @@ jobs:
           SW=${VIDEO_SIZE%x*}; SH=${VIDEO_SIZE#*x}
           Xvfb :99 -screen 0 ${VIDEO_SIZE}x24 > /dev/null 2>&1 &
           export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
+          sleep 2; xset m 1 1 || echo "::warning::could not turn off pointer acceleration"
           pulseaudio -D --exit-idle-time=-1 --disallow-exit 2>&1 | tail -n 3
           sleep 2
           pactl load-module module-null-sink sink_name=vsink sink_properties=device.description=vsink

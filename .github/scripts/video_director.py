@@ -168,10 +168,27 @@ def aim(point, game_seconds, eye, lo=-14.0, hi=22.0):
     pan(d, pitch - cam['pitch'], game_seconds)
 
 
-def fire(game_seconds):
+ROT = r'has the following entity data: \[(-?[\d.E-]+)f, (-?[\d.E-]+)f\]'
+
+
+def sync_cam():
+    """Recoil moves the view: read where the player really looks."""
+    m = query('data get entity TycoonCI Rotation', ROT, 5)
+    if m:
+        cam['yaw'], cam['pitch'] = float(m.group(1)), float(m.group(2))
+
+
+def fire(game_seconds, pull=0):
+    """Holds the trigger; `pull` px per 50 ms drags the view down against recoil."""
     xdo('mousedown', 1)
-    wait(game_seconds)
+    end = time.time() + game_seconds * cur['scale']
+    while time.time() < end:
+        if pull:
+            xdo('mousemove_relative', '--', 0, pull)
+        time.sleep(0.05)
     xdo('mouseup', 1)
+    time.sleep(0.15 * cur['scale'])
+    sync_cam()
 
 
 def spectator(speed):
@@ -292,22 +309,39 @@ def ground(x, z, tries=3):
         cmd('spreadplayers %d %d 0 6 false TycoonCI' % (x, z))
         time.sleep(1.5)
         p = pos_of('TycoonCI', near_player=False)
-        if p and abs(p[0] - x) < 12 and abs(p[2] - z) < 12:
+        if p and p[1] < 140 and abs(p[0] - x) < 12 and abs(p[2] - z) < 12:
             ys.append(int(math.floor(p[1])))
     return min(ys) if ys else None
 
 
+NUDGE = [(0, 0), (30, 0), (-30, 0), (0, 30), (0, -30), (40, 40), (-40, 40), (40, -40), (-40, -40), (60, 0), (-60, 0),
+         (0, 60), (0, -60)]
+
+
 def go(stage, wait_s=5):
-    """Takes the camera over a stage so its chunks load, then measures the stage's ground height once."""
+    """Takes the camera over a stage so its chunks load. The first time, finds dry ground near the stage's spot
+    (within 6 blocks of the anchor's height, away from the other stages) and remembers its height."""
     spectator(0)
     ox, oz = STAGES[stage]
-    x, z = A[0] + ox, A[2] + oz
-    tp(x + 0.5, 150, z + 0.5, 0, 60)
-    time.sleep(wait_s)
-    if stage not in STAGE_Y:
+    if stage in STAGE_Y:
+        tp(A[0] + ox + 0.5, STAGE_Y[stage] + 20, A[2] + oz + 0.5, 0, 60)
+        time.sleep(wait_s)
+        return
+    for dx, dz in NUDGE:
+        cx, cz = ox + dx, oz + dz
+        if any(math.hypot(cx - sx, cz - sz) < 50 for k, (sx, sz) in STAGES.items() if k in STAGE_Y):
+            continue
+        x, z = A[0] + cx, A[2] + cz
+        tp(x + 0.5, 150, z + 0.5, 0, 60)
+        time.sleep(wait_s)
         y = ground(x, z)
-        STAGE_Y[stage] = y if y is not None else A[1]
-        say('stage', stage, 'ground', STAGE_Y[stage])
+        if y is not None and abs(y - A[1]) <= 6:
+            STAGES[stage] = (cx, cz)
+            STAGE_Y[stage] = y
+            break
+    else:
+        STAGE_Y[stage] = A[1]
+    say('stage', stage, 'at', STAGES[stage], 'ground', STAGE_Y[stage])
     spectator(0)
 
 
@@ -443,7 +477,7 @@ def scene_fps():
                 if math.hypot(p[0] - eye[0], p[2] - eye[2]) < 3.5:
                     break
                 aim((p[0], p[1] + 1.0, p[2]), 0.35, eye, -8, 12)
-            fire(1.2)
+            fire(1.1)
             wait(0.25)
         wait(1.0)
     cmd('kill @e[tag=vid]', 'kill @e[type=item]')
@@ -519,7 +553,7 @@ def scene_technical():
             if p:
                 aim((p[0], p[1] + 1.2, p[2]), 0.35, eye, -10, 10)
             t.mark('fire%d' % k)
-            fire(0.9)
+            fire(0.6, pull=2)
             wait(0.2)
         t.mark('wreck')
         cmd('execute at TycoonCI run damage @e[type=tacztycoon:technical,sort=nearest,limit=1] 2000 '
@@ -548,6 +582,16 @@ def scene_ruins():
         wait(0.3)
 
 
+def near_wreck(x, y, z):
+    m = query('execute positioned %d %d %d run data get entity @e[type=tacztycoon:wreck,sort=nearest,limit=1,distance=..60] Pos'
+              % (x, y, z), POS, 5)
+    if m:
+        p = tuple(float(v) for v in m.groups())
+        say('wreck near', (x, y, z), 'at', p)
+        return p
+    return None
+
+
 def scene_events():
     go('events')
     flatten('events', -45, -25, 50, 55)
@@ -567,17 +611,23 @@ def scene_events():
         wait(4.0)
     sx, sy, sz = P('events', 28, 0, 30)
     cmd('tycoon admin event at crash_site %d %d %d' % (sx, sy, sz))
+    time.sleep(3)
+    w = near_wreck(sx, sy, sz)
+    if w:
+        sx, sy, sz = w
     spectator(2)
-    x, y, z = P('events', 18, 3, 18)
-    tp(x + 0.5, y, z + 0.5, at=(sx, sy + 1, sz))
-    time.sleep(5)
+    tp(sx - 9.5, sy + 3, sz - 9.5, at=(sx, sy + 1, sz))
+    time.sleep(4)
     with Take('crash_site', 'a helicopter crash site, guarded'):
         pan(-16, 2, 8.0, keys=('d',))
     vx, vy, vz = P('events', -28, 0, 32)
     cmd('tycoon admin event at convoy %d %d %d' % (vx, vy, vz))
-    x, y, z = P('events', -20, 3, 22)
-    tp(x + 0.5, y, z + 0.5, at=(vx, vy + 1, vz))
-    time.sleep(5)
+    time.sleep(3)
+    w = near_wreck(vx, vy, vz)
+    if w:
+        vx, vy, vz = w
+    tp(vx + 7.5, vy + 2.5, vz - 8.5, at=(vx, vy + 1, vz))
+    time.sleep(4)
     with Take('convoy', 'a wrecked convoy to scavenge'):
         pan(16, 2, 8.0, keys=('a',))
     cmd('tycoon admin event clear', 'kill @e[type=#tacztycoon:armed_undead]', 'kill @e[type=item]')
@@ -634,8 +684,8 @@ def scene_horde():
             if p:
                 aim((p[0], p[1] + 1.2, p[2]), 0.45, eye, -10, 10)
             t.mark('burst%d' % k)
-            fire(0.7)
-            wait(0.5)
+            fire(0.55, pull=2)
+            wait(0.4)
         wait(0.8)
     cmd('tycoon wave stop', 'kill @e[type=#tacztycoon:armed_undead]', 'kill @e[type=item]')
 
@@ -721,17 +771,6 @@ def scene_evac():
         pan(4, 4, 8.0)
         t.mark('landed?')
         wait(3)
-    with Take('evac_takeoff', 'aboard: the helicopter lifts off (third person)') as t:
-        cmd('tycoon admin finale board')
-        t.mark('board')
-        wait(1.0)
-        key('F5')
-        wait(9)
-    key('F5')
-    time.sleep(0.3)
-    key('F5')
-    key('Escape')
-    time.sleep(1)
     cmd('tycoon admin finale status')
 
 
