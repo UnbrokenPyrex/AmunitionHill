@@ -498,6 +498,88 @@ def radio():
     return finish(bp(x, 300, 5000), 0.8)
 
 
+def jet_flyby():
+    """A ground-attack jet passing low: a distant hiss that swells to a twin-turbofan roar and whine, the pitch dropping
+    as it goes past (Doppler), then the rumble rolling away."""
+    d = 5.5
+    n = int(SR * d)
+    tt = t(d)
+    pass_t = 2.3
+    # closeness envelope: 1 at the pass, falling off before and after
+    near = 1.0 / (1.0 + ((tt - pass_t) / 0.55) ** 2)
+    # Doppler: the whine falls from about +18% to -15% through the pass
+    shift = 1.0 + 0.17 * np.tanh(-(tt - pass_t) / 0.35)
+    phase = 2 * np.pi * np.cumsum(2300.0 * shift) / SR
+    whine = (np.sin(phase) * 0.06 + np.sin(phase * 1.5) * 0.03) * near ** 1.5
+    roar = lp(noise(n, 801), 1800) * (0.15 + 0.85 * near) * 0.9
+    hiss = bp(noise(n, 802), 1500, 7000) * near ** 2 * 0.35
+    rumble = lp(noise(n, 803), 160) * (0.2 + 0.8 * near) * 1.6
+    tail = lp(noise(n, 804), 400) * np.clip((tt - pass_t) / 0.6, 0, 1) * np.exp(-np.maximum(tt - pass_t, 0) / 1.8) * 0.9
+    x = roar + hiss + rumble + whine + tail
+    x *= env(n, 0.8, 1.2)
+    return finish(np.tanh(x * 1.6), 0.9)
+
+
+def artillery_incoming():
+    """An incoming shell: a falling whistle that gets louder and lower until it hits (the blast is separate)."""
+    d = 1.35
+    n = int(SR * d)
+    tt = t(d)
+    f = 1650 - 900 * (tt / d) ** 1.4
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(phase) * (0.15 + 0.85 * (tt / d) ** 2)
+    air = bp(noise(n, 810), 900, 3500) * (tt / d) ** 2 * 0.45
+    x = tone * 0.6 + air
+    x *= env(n, 0.3, 0.02)
+    return finish(x, 0.8)
+
+
+def airstrike_blast():
+    """A heavy bomb going off: a deep thump, the crack, then a long rumbling tail and falling debris."""
+    d = 3.2
+    n = int(SR * d)
+    tt = t(d)
+    thump = np.sin(2 * np.pi * np.cumsum(38 + 90 * np.exp(-tt * 9)) / SR) * np.exp(-tt * 2.6) * 1.4
+    crack = hp(noise(n, 820), 900) * np.exp(-tt * 18) * 1.1
+    body = lp(noise(n, 821), 700) * np.exp(-tt * 1.6) * 1.3
+    rumble = lp(noise(n, 822), 120) * np.exp(-tt * 0.9) * 1.8
+    debris = np.zeros(n)
+    rng = np.random.default_rng(823)
+    for _ in range(40):
+        at = 0.4 + rng.random() * 2.2
+        k = int(SR * 0.04)
+        hit = bp(noise(k, int(rng.integers(1, 1 << 30))), 1200, 5000) * decay(k, 0.008) * (0.15 + rng.random() * 0.2)
+        place(debris, hit * np.exp(-(at - 0.4) / 1.5), at)
+    x = thump + crack + body + rumble + debris
+    return finish(np.tanh(x * 1.2), 0.95)
+
+
+def uav_ping():
+    """The UAV uplink: a rising sweep and two sonar pings."""
+    d = 1.3
+    n = int(SR * d)
+    x = np.zeros(n)
+    sweep_d = 0.4
+    k = int(SR * sweep_d)
+    ft = 600 + 1800 * (np.arange(k) / k)
+    place(x, np.sin(2 * np.pi * np.cumsum(ft) / SR) * env(k, 0.01, 0.1) * 0.35, 0.0)
+    for at in (0.45, 0.85):
+        k = int(SR * 0.45)
+        ping = osc(1760, 0.45) * decay(k, 0.12) * 0.6 + osc(3520, 0.45) * decay(k, 0.05) * 0.15
+        place(x, ping, at)
+    return finish(x, 0.8)
+
+
+def flashlight_click():
+    """A tactical light's tail-cap switch."""
+    d = 0.12
+    n = int(SR * d)
+    x = np.zeros(n)
+    place(x, click(0.015, 2600, 830, 0.003) * 0.9, 0.0)
+    place(x, click(0.02, 1400, 831, 0.006) * 0.6, 0.035)
+    return finish(x, 0.6)
+
+
 SOUNDS = {
     'radio': radio,
     'machine_run': machine_run, 'multiblock_run': multiblock_run, 'multiblock_form': multiblock_form,
@@ -507,6 +589,8 @@ SOUNDS = {
     'enemy_aim': enemy_aim, 'enemy_lock': enemy_lock,
     'engine_diesel': engine_diesel, 'engine_tank': engine_tank, 'tank_cannon': tank_cannon, 'autocannon': autocannon,
     'vehicle_mg': vehicle_mg, 'heli_rotor': heli_rotor,
+    'jet_flyby': jet_flyby, 'artillery_incoming': artillery_incoming, 'airstrike_blast': airstrike_blast,
+    'uav_ping': uav_ping, 'flashlight_click': flashlight_click,
 }
 
 

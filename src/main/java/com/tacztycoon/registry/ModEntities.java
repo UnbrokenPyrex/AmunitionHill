@@ -79,6 +79,24 @@ public final class ModEntities {
                     .noSummon()
                     .build(TaczTycoon.id("parachute_crate").toString()));
 
+    /** Fire support: the airstrike's attack jet, and its bombs (and artillery shells). */
+    public static final RegistryObject<EntityType<com.tacztycoon.support.StrikeJet>> STRIKE_JET = ENTITY_TYPES.register("strike_jet",
+            () -> EntityType.Builder.<com.tacztycoon.support.StrikeJet>of(com.tacztycoon.support.StrikeJet::new, MobCategory.MISC)
+                    .sized(2.0F, 2.0F)
+                    .clientTrackingRange(24)
+                    .updateInterval(1)
+                    .noSummon()
+                    .fireImmune()
+                    .build(TaczTycoon.id("strike_jet").toString()));
+    public static final RegistryObject<EntityType<com.tacztycoon.support.StrikeBomb>> STRIKE_BOMB = ENTITY_TYPES.register("strike_bomb",
+            () -> EntityType.Builder.<com.tacztycoon.support.StrikeBomb>of(com.tacztycoon.support.StrikeBomb::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .noSummon()
+                    .fireImmune()
+                    .build(TaczTycoon.id("strike_bomb").toString()));
+
     /** A burnt-out vehicle (ruins, roadblocks, crash sites): cover, and parts to strip once. */
     public static final RegistryObject<EntityType<com.tacztycoon.world.WreckEntity>> WRECK = ENTITY_TYPES.register("wreck",
             () -> EntityType.Builder.<com.tacztycoon.world.WreckEntity>of(com.tacztycoon.world.WreckEntity::new, MobCategory.MISC)

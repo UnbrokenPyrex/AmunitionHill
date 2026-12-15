@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/world_event",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:supply_flare"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.special_delivery.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.special_delivery.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "support_supply"
+      }
+    }
+  }
+}

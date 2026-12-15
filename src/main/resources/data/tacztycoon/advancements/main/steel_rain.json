@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/eye_in_the_sky",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:artillery_marker"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.steel_rain.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.steel_rain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "support_artillery"
+      }
+    }
+  }
+}

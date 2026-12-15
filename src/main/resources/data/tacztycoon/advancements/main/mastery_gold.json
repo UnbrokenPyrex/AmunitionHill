@@ -1,0 +1,27 @@
+{
+  "parent": "tacztycoon:main/first_kill",
+  "display": {
+    "icon": {
+      "item": "minecraft:gold_ingot"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.mastery_gold.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.mastery_gold.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "mastery",
+        "min": 3
+      }
+    }
+  }
+}

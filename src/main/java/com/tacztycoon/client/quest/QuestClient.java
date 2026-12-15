@@ -247,6 +247,7 @@ public final class QuestClient {
         @SubscribeEvent
         public static void onKeys(RegisterKeyMappingsEvent event) {
             event.register(OPEN);
+            event.register(com.tacztycoon.client.nightops.NightOpsClient.NVG_KEY);
         }
     }
 }

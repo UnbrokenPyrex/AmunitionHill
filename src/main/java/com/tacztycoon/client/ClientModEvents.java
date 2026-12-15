@@ -59,6 +59,8 @@ public final class ClientModEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.SPOTLIGHT.get(), com.tacztycoon.client.render.SpotlightRenderer::new);
         event.registerEntityRenderer(ModEntities.PARACHUTE_CRATE.get(), com.tacztycoon.client.worldevent.ParachuteCrateRenderer::new);
         event.registerEntityRenderer(ModEntities.WRECK.get(), com.tacztycoon.client.vehicle.WreckRenderer::new);
+        event.registerEntityRenderer(ModEntities.STRIKE_JET.get(), com.tacztycoon.client.support.StrikeJetRenderer::new);
+        event.registerEntityRenderer(ModEntities.STRIKE_BOMB.get(), com.tacztycoon.client.support.StrikeBombRenderer::new);
         event.registerEntityRenderer(ModEntities.SENTRY_GUNNER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.ARMS_DEALER.get(),
                 ctx -> new TycoonNpcRenderer<ArmsDealerEntity>(ctx, TaczTycoon.id("textures/entity/arms_dealer.png")));
@@ -100,6 +102,7 @@ public final class ClientModEvents {
         event.registerAboveAll("horde", new HordeHud());
         event.registerAboveAll("quest_tracker", new com.tacztycoon.client.quest.QuestTrackerHud());
         event.registerAboveAll("event_marker", new com.tacztycoon.client.worldevent.EventMarkerHud());
+        event.registerBelowAll("nvg", com.tacztycoon.client.nightops.NightOpsClient.NVG_OVERLAY);
     }
 
     @SubscribeEvent

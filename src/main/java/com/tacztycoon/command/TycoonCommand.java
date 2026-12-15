@@ -173,6 +173,19 @@ public final class TycoonCommand {
                                                         .executes(ctx -> startEvent(ctx.getSource(),
                                                                 com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type"),
                                                                 BlockPosArgument.getLoadedBlockPos(ctx, "pos"), BlockPosArgument.getLoadedBlockPos(ctx, "pos")))))))
+                        .then(Commands.literal("support")
+                                .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                                .executes(ctx -> support(ctx.getSource(),
+                                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "kind"),
+                                                        BlockPosArgument.getLoadedBlockPos(ctx, "pos"))))))
+                        .then(Commands.literal("uav")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> com.tacztycoon.support.FireSupport.uav(EntityArgument.getPlayer(ctx, "player")))))
+                        .then(Commands.literal("fog")
+                                .then(Commands.literal("on").executes(ctx -> fog(ctx.getSource(), Boolean.TRUE)))
+                                .then(Commands.literal("off").executes(ctx -> fog(ctx.getSource(), Boolean.FALSE)))
+                                .then(Commands.literal("auto").executes(ctx -> fog(ctx.getSource(), null))))
                         .then(Commands.literal("breach")
                                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
                                         .executes(ctx -> com.tacztycoon.wave.WaveManager.breachTest(ctx.getSource().getLevel(),
@@ -420,6 +433,27 @@ public final class TycoonCommand {
         Bank.Account after = bank.account(target.getUUID());
         source.sendSuccess(() -> Component.translatable("command.tacztycoon.admin_done", target.getDisplayName(),
                 Money.format(after.balance), Money.format(after.lifetime)), true);
+        return 1;
+    }
+
+    private static int support(CommandSourceStack src, String kind, net.minecraft.core.BlockPos pos) {
+        com.tacztycoon.item.GrenadeItem.Kind k;
+        try {
+            k = com.tacztycoon.item.GrenadeItem.Kind.valueOf(kind.toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            k = null;
+        }
+        if (k == null || !k.isMarker()) {
+            src.sendFailure(Component.literal("Fire support kinds: airstrike, artillery, supply"));
+            return 0;
+        }
+        com.tacztycoon.support.FireSupport.call(src.getLevel(), k, net.minecraft.world.phys.Vec3.atBottomCenterOf(pos), src.getEntity());
+        return 1;
+    }
+
+    private static int fog(CommandSourceStack src, @javax.annotation.Nullable Boolean on) {
+        com.tacztycoon.nightops.DeadFog.force(src.getServer(), on);
+        src.sendSuccess(() -> Component.literal("Dead Fog: " + (on == null ? "auto" : on ? "on" : "off")), true);
         return 1;
     }
 }

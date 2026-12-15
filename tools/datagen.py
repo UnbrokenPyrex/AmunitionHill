@@ -1778,6 +1778,59 @@ LANG.update({
 })
 
 # =====================================================================
+# 10g2. FIRE SUPPORT AND NIGHT OPERATIONS (support/, nightops/): bought from the Shopkeeper
+# =====================================================================
+SUPPORT_ITEMS = OrderedDict([
+    # item id: (name, grenade kind, palette, description, shop price, rank)
+    ('airstrike_marker', ('Airstrike Marker', 'AIRSTRIKE',
+                          TX.pal('#1a0606', '#4a0e0c', '#7a1a14', '#a8281e', '#d84a3a', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#f0e0d0'}),
+                          'Throw it where you want the bombs. It pops red smoke, and about five seconds later an attack jet makes one '
+                          'bombing run through it, along the line from you to the smoke.', 2800, 3)),
+    ('artillery_marker', ('Artillery Marker', 'ARTILLERY',
+                          TX.pal('#1c0c02', '#4e2406', '#80400c', '#b0621a', '#e08a30', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#1a1a1a'}),
+                          'Throw it and an artillery battery drops a dozen shells within 9 blocks of its orange smoke over the next '
+                          'ten seconds.', 1500, 2)),
+    ('supply_flare', ('Supply Drop Flare', 'SUPPLY',
+                      TX.pal('#061406', '#0e3a10', '#1a6a1e', '#2ea036', '#5ad862', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#f0f0e0'}),
+                      'Throw it and a supply crate parachutes down onto its green smoke: ammunition, medicine, grenades and parts.',
+                      900, 1)),
+])
+for _sid, (_sn, _sk, _sp, _sd, _spr, _srk) in SUPPORT_ITEMS.items():
+    item(_sid, _sn, rarity='RARE', desc=_sd, stack=4, tex=(lambda p=_sp: TX.grenade('can').render(p)),
+         java=f'new GrenadeItem(PROPS, GrenadeItem.Kind.{_sk})')
+item('uav_uplink', 'UAV Uplink', rarity='RARE', stack=4,
+     desc='Puts a recon drone over you: every hostile around you glows through walls for half a minute. One use.',
+     tex=lambda: WL.uav_uplink(), java='new com.tacztycoon.support.UavUplinkItem(PROPS)')
+item('tactical_flashlight', 'Tactical Flashlight', rarity='UNCOMMON', stack=1,
+     desc='Right-click to switch it on. It really lights up whatever it points at, up to 32 blocks away, from either hand: '
+          'keep it in your off hand and your gun in the other.',
+     tex=lambda: WL.tactical_flashlight(False), java='new com.tacztycoon.nightops.FlashlightItem(PROPS)')
+shaped('gear/tactical_flashlight', ['GI ', 'IRI', ' IB'], {'G': T('forge:dusts/glowstone'), 'I': T('forge:ingots/iron'),
+                                                          'R': T('forge:dusts/redstone'), 'B': I('minecraft:stone_button')},
+       result(m('tactical_flashlight')))
+LANG.update({
+    'entity.tacztycoon.strike_jet': 'Attack Jet', 'entity.tacztycoon.strike_bomb': 'Bomb',
+    'support.tacztycoon.callsign': 'Hilltop',
+    'support.tacztycoon.airstrike_inbound': 'Red smoke, I see it. Warthog inbound, bombs in about five seconds. Stay clear of the smoke.',
+    'support.tacztycoon.airstrike_run': 'Warthog in hot. Bombs away!',
+    'support.tacztycoon.artillery_inbound': 'Orange smoke, I see it. Firing for effect: a dozen rounds, splash in five seconds.',
+    'support.tacztycoon.supply_inbound': 'Green smoke, I see it. Supply crate coming down on your smoke.',
+    'support.tacztycoon.uav_online': 'UAV overhead: %s hostiles marked within %s blocks.',
+    'support.tacztycoon.cooldown': 'Fire support is busy. Try again in %s s.',
+    'support.tacztycoon.disabled': 'Fire support is switched off on this server.',
+    'tooltip.tacztycoon.uav_uplink': 'Marks hostiles within %s blocks for %s s.',
+    'tooltip.tacztycoon.flashlight_on': 'On', 'tooltip.tacztycoon.flashlight_off': 'Off',
+    'nightops.tacztycoon.fog_start': 'Dead Fog rolling in. Visibility near zero, and they walk in it. Stay inside.',
+    'nightops.tacztycoon.fog_end': 'The fog is lifting.',
+    'mastery.tacztycoon.rank.0': 'Bronze', 'mastery.tacztycoon.rank.1': 'Silver', 'mastery.tacztycoon.rank.2': 'Gold',
+    'mastery.tacztycoon.rank.3': 'Diamond',
+    'mastery.tacztycoon.tooltip': 'Mastery: %s (%s kills)', 'mastery.tacztycoon.tooltip_none': 'Kills: %s',
+    'mastery.tacztycoon.next': 'Next: %s at %s kills',
+    'mastery.tacztycoon.ranked_up': 'Your %s reached %s mastery: %s kills.',
+    'key.tacztycoon.nvg': 'Night vision overlay',
+})
+
+# =====================================================================
 # 10h. CHLOROPHYTE: a living jungle metal with its own ore, smeltery fluid and gun parts
 # =====================================================================
 CHLORO = TX.CHLORO_PALETTE
@@ -2770,6 +2823,8 @@ for _g, _n, _t, _v in BLUEPRINTS:
     if _t == 'legendary':
         _bm.append(offer(m('blueprint'), 1, 55000, 3, blueprint_nbt(_g, _n)))
 SHOP['90_black_market'] = ('black_market', _bm)
+SHOP['40_gear'][1].extend([offer(m('tactical_flashlight'), 1, 120, 0), offer(m('uav_uplink'), 1, 400, 1)]
+                          + [offer(m(_sid), 1, _v[4], _v[5]) for _sid, _v in SUPPORT_ITEMS.items()])
 
 # delivery orders: what traders ask for (amounts and the rank that unlocks each)
 ORDER_POOL = []
@@ -2899,6 +2954,18 @@ ADVANCEMENTS.update(OrderedDict([
     ('fortified', ('turret', m('reinforced_concrete'), 'Fortress', 'Get some reinforced concrete: explosions do not touch it.',
                    'task', {'c': has(m('reinforced_concrete'))})),
     ('minefield', ('turret', m('claymore'), 'Front Toward Enemy', 'Get a claymore.', 'task', {'c': has(m('claymore'), m('landmine'))})),
+    ('special_delivery', ('world_event', m('supply_flare'), 'Special Delivery', 'Order your own supply drop.', 'task',
+                          {'c': ev('support_supply')})),
+    ('eye_in_the_sky', ('world_event', m('uav_uplink'), 'Eye in the Sky', 'Put a UAV over your head.', 'task', {'c': ev('support_uav')})),
+    ('steel_rain', ('eye_in_the_sky', m('artillery_marker'), 'Steel Rain', 'Call in an artillery barrage.', 'task',
+                    {'c': ev('support_artillery')})),
+    ('danger_close', ('steel_rain', m('airstrike_marker'), 'Danger Close', 'Call in an airstrike.', 'goal', {'c': ev('support_airstrike')})),
+    ('mastery_gold', ('first_kill', 'minecraft:gold_ingot', 'Golden Gun', 'Get a gun to Gold mastery (250 kills).', 'goal',
+                      {'c': ev('mastery', 3)})),
+    ('mastery_diamond', ('mastery_gold', 'minecraft:diamond', 'Weapon Master', 'Get a gun to Diamond mastery (750 kills).',
+                         'challenge', {'c': ev('mastery', 4)})),
+    ('dead_fog', ('first_kill', 'minecraft:gray_stained_glass', 'Dead Fog', 'Live through a Dead Fog night.', 'task',
+                  {'c': ev('fog_survived')})),
 ]))
 for _aid, (_par, _icon, _title, _desc, _frame, _crit) in ADVANCEMENTS.items():
     LANG[f'advancements.tacztycoon.{_aid}.title'] = _title
@@ -2916,7 +2983,8 @@ SOUND_SUBTITLES = OrderedDict([
     ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'),
     ('engine_diesel', 'Engine runs'), ('engine_tank', 'Tank engine rumbles'), ('tank_cannon', 'Tank cannon fires'),
     ('autocannon', 'Autocannon fires'), ('vehicle_mg', 'Heavy machine gun fires'), ('heli_rotor', 'Helicopter rotors thump'),
-    ('radio', 'Radio crackles'),
+    ('radio', 'Radio crackles'), ('jet_flyby', 'Jet roars past'), ('artillery_incoming', 'Shell whistles in'),
+    ('airstrike_blast', 'Bomb explodes'), ('uav_ping', 'UAV pings'), ('flashlight_click', 'Flashlight clicks'),
 ])
 for _snd, _sub in SOUND_SUBTITLES.items():
     LANG[f'subtitles.tacztycoon.{_snd}'] = _sub
@@ -3617,6 +3685,27 @@ def write_manual():
             text('Ruined houses, gas stations, military roadblocks, quarantine camps and old crash sites dot the world. Their '
                  'chests hold supplies, and the burnt-out **wrecks** beside them can be stripped once for parts, fuel and ammo '
                  '(use them). Survivors left journals in them: read them for what happened here.'))
+    chapter('support', 'Fire Support', m('airstrike_marker'),
+            text('Money buys firepower. The Shopkeeper sells **smoke markers**: throw one like a grenade, and when it pops, '
+                 'whatever it calls for comes down on its smoke. A strike takes a few seconds to arrive, and you can call one '
+                 'every 45 seconds.'),
+            items(m('supply_flare'), m('artillery_marker'), m('airstrike_marker'), m('uav_uplink')),
+            text('**Supply Drop Flare** (green smoke): a crate of ammunition, medicine, grenades and parts parachutes onto it. '
+                 '**Artillery Marker** (orange): a dozen shells land within 9 blocks over ten seconds. **Airstrike Marker** (red): '
+                 'an attack jet makes one bombing run through the smoke, along the line from you to it, so throw it ahead of you.'),
+            text('Bombs and shells do not break blocks and do not hurt players, villagers, pets, vehicles or the loot on the '
+                 'ground (both configurable). The **UAV Uplink** marks every hostile within 96 blocks with a glowing outline, '
+                 'through walls, for 30 seconds.'),
+            head('Night operations'),
+            items(m('tactical_flashlight')),
+            text('A **Tactical Flashlight** lights up whatever it points at, up to 32 blocks away, from either hand: keep it in '
+                 'your off hand while you shoot. Right-click to switch it on and off.'),
+            recipe(m('tactical_flashlight')),
+            text('Some nights a **Dead Fog** rolls in: you cannot see 20 blocks, and extra dead walk in it until dawn. Heavy '
+                 'tactical helmets with night vision show the dark in green (the overlay can be switched off with a key).'),
+            head('Weapon mastery'),
+            text('Every gun counts its kills. At 25, 100, 250 and 750 kills it earns **Bronze**, **Silver**, **Gold** and '
+                 '**Diamond** mastery, shown on its tooltip.'))
     chapter('finale', 'Operation Last Stand', m('evac_beacon'),
             items(m('intel_dossier'), m('evac_codes'), m('evac_beacon'), m('last_stand_medal')),
             text('The way out. Warlords, Overlords, some demolishers and juggernauts, and the chests of bunkers, armouries and '
@@ -3854,6 +3943,26 @@ def write_wasteland(write_3d, item_model, tex_dir, bdir, mdir, self_drop):
     # the radio and the parachute
     WL.field_radio().save(os.path.join(tex_dir, 'field_radio.png'))
     item_model('field_radio')
+    # the Tactical Flashlight's light: an invisible block (no item)
+    write_json(os.path.join(ASSETS, 'blockstates/flashlight_glow.json'), {'variants': {'': {'model': f'{MODID}:block/flashlight_glow'}}})
+    write_json(os.path.join(ASSETS, 'models/block/flashlight_glow.json'), {'textures': {'particle': 'minecraft:block/glass'}})
+    LANG['block.tacztycoon.flashlight_glow'] = 'Flashlight Glow'
+    # night-vision goggles: twin-tube vignette and scanlines over the green tint (client/nightops/NightOpsClient.java)
+    gdir = os.path.join(ASSETS, 'textures/gui')
+    os.makedirs(gdir, exist_ok=True)
+    nvg = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
+    px = nvg.load()
+    for y in range(256):
+        for x in range(256):
+            u, v = (x + 0.5) / 128.0 - 1.0, (y + 0.5) / 128.0 - 1.0
+            # two overlapping tubes, wider than tall
+            d = min(math.hypot((u + 0.33) / 0.86, v / 0.98), math.hypot((u - 0.33) / 0.86, v / 0.98))
+            edge = min(1.0, max(0.0, (d - 0.78) / 0.2))
+            a = int(255 * edge ** 1.4)
+            line = 26 if y % 3 == 0 else 0
+            g = int(((x * 73856093) ^ (y * 19349663)) % 9)
+            px[x, y] = (0, 10 + g, 0, max(a, line + g))
+    nvg.save(os.path.join(gdir, 'nvg.png'))
     edir = os.path.join(ASSETS, 'textures/entity')
     os.makedirs(edir, exist_ok=True)
     WL.parachute().save(os.path.join(edir, 'parachute.png'))

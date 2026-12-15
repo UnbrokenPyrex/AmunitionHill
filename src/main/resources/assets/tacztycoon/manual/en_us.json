@@ -1311,6 +1311,64 @@
       ]
     },
     {
+      "id": "support",
+      "title": "Fire Support",
+      "icon": "tacztycoon:airstrike_marker",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Money buys firepower. The Shopkeeper sells **smoke markers**: throw one like a grenade, and when it pops, whatever it calls for comes down on its smoke. A strike takes a few seconds to arrive, and you can call one every 45 seconds."
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:supply_flare",
+            "tacztycoon:artillery_marker",
+            "tacztycoon:airstrike_marker",
+            "tacztycoon:uav_uplink"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Supply Drop Flare** (green smoke): a crate of ammunition, medicine, grenades and parts parachutes onto it. **Artillery Marker** (orange): a dozen shells land within 9 blocks over ten seconds. **Airstrike Marker** (red): an attack jet makes one bombing run through the smoke, along the line from you to it, so throw it ahead of you."
+        },
+        {
+          "type": "text",
+          "text": "Bombs and shells do not break blocks and do not hurt players, villagers, pets, vehicles or the loot on the ground (both configurable). The **UAV Uplink** marks every hostile within 96 blocks with a glowing outline, through walls, for 30 seconds."
+        },
+        {
+          "type": "heading",
+          "text": "Night operations"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:tactical_flashlight"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "A **Tactical Flashlight** lights up whatever it points at, up to 32 blocks away, from either hand: keep it in your off hand while you shoot. Right-click to switch it on and off."
+        },
+        {
+          "type": "recipe",
+          "item": "tacztycoon:tactical_flashlight"
+        },
+        {
+          "type": "text",
+          "text": "Some nights a **Dead Fog** rolls in: you cannot see 20 blocks, and extra dead walk in it until dawn. Heavy tactical helmets with night vision show the dark in green (the overlay can be switched off with a key)."
+        },
+        {
+          "type": "heading",
+          "text": "Weapon mastery"
+        },
+        {
+          "type": "text",
+          "text": "Every gun counts its kills. At 25, 100, 250 and 750 kills it earns **Bronze**, **Silver**, **Gold** and **Diamond** mastery, shown on its tooltip."
+        }
+      ]
+    },
+    {
       "id": "finale",
       "title": "Operation Last Stand",
       "icon": "tacztycoon:evac_beacon",

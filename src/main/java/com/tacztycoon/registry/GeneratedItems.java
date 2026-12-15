@@ -290,6 +290,11 @@ public final class GeneratedItems {
         items.register("flashbang", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.FLASHBANG));
         items.register("cryo_grenade", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.CRYO));
         items.register("shock_grenade", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.SHOCK));
+        items.register("airstrike_marker", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(4), GrenadeItem.Kind.AIRSTRIKE));
+        items.register("artillery_marker", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(4), GrenadeItem.Kind.ARTILLERY));
+        items.register("supply_flare", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(4), GrenadeItem.Kind.SUPPLY));
+        items.register("uav_uplink", () -> new com.tacztycoon.support.UavUplinkItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(4)));
+        items.register("tactical_flashlight", () -> new com.tacztycoon.nightops.FlashlightItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(1)));
         items.register("raw_chlorophyte", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, true));
         items.register("chlorophyte_ingot", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, true));
         items.register("chlorophyte_nugget", () -> new TycoonItem(new Item.Properties().rarity(Rarity.RARE), 0, false));

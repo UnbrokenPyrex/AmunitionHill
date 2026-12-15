@@ -34,6 +34,8 @@ public class GrenadeEntity extends ThrowableItemProjectile {
 
     private int age;
     private int smokeLeft = -1;
+    /** A fire support marker's smoke colour (0xRRGGBB), or -1 for a smoke grenade's screen. */
+    private int markerRgb = -1;
 
     public GrenadeEntity(EntityType<? extends GrenadeEntity> type, Level level) {
         super(type, level);
@@ -244,6 +246,12 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                 }
                 discard();
             }
+            case AIRSTRIKE, ARTILLERY, SUPPLY -> {
+                markerRgb = kind == GrenadeItem.Kind.AIRSTRIKE ? 0xE8281E : kind == GrenadeItem.Kind.ARTILLERY ? 0xF08A18 : 0x3ED84A;
+                smokeLeft = 220;
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.0F, 1.2F);
+                com.tacztycoon.support.FireSupport.call(level, kind, position(), getOwner());
+            }
             case SMOKE -> {
                 smokeLeft = SMOKE_TICKS;
                 level.playSound(null, getX(), getY(), getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.0F, 0.6F);
@@ -276,6 +284,22 @@ public class GrenadeEntity extends ThrowableItemProjectile {
     private void smoke() {
         ServerLevel level = (ServerLevel) level();
         smokeLeft--;
+        if (markerRgb >= 0) {
+            // a tall column of coloured signal smoke, seen from far off; no smoke screen
+            net.minecraft.core.particles.DustParticleOptions dust = new net.minecraft.core.particles.DustParticleOptions(
+                    new org.joml.Vector3f(((markerRgb >> 16) & 255) / 255.0F, ((markerRgb >> 8) & 255) / 255.0F, (markerRgb & 255) / 255.0F), 3.5F);
+            for (int i = 0; i < 4; i++) {
+                double h = level.random.nextDouble() * Math.min(8.0D, 1.0D + (220 - smokeLeft) * 0.08D);
+                level.sendParticles(dust, getX(), getY() + 0.3D + h, getZ(), 2, 0.25D + h * 0.08D, 0.2D, 0.25D + h * 0.08D, 0.0D);
+            }
+            if (smokeLeft % 3 == 0) {
+                level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, getX(), getY() + 0.3D, getZ(), 1, 0.1D, 0.1D, 0.1D, 0.01D);
+            }
+            if (smokeLeft <= 0) {
+                discard();
+            }
+            return;
+        }
         if (smokeLeft % 2 == 0) {
             level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + 0.3, getZ(), 4, 1.4, 0.6, 1.4, 0.012);
         }
@@ -299,6 +323,7 @@ public class GrenadeEntity extends ThrowableItemProjectile {
         super.addAdditionalSaveData(tag);
         tag.putInt("Age", age);
         tag.putInt("Smoke", smokeLeft);
+        tag.putInt("Marker", markerRgb);
     }
 
     @Override
@@ -306,5 +331,6 @@ public class GrenadeEntity extends ThrowableItemProjectile {
         super.readAdditionalSaveData(tag);
         age = tag.getInt("Age");
         smokeLeft = tag.contains("Smoke") ? tag.getInt("Smoke") : -1;
+        markerRgb = tag.contains("Marker") ? tag.getInt("Marker") : -1;
     }
 }

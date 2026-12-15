@@ -1,0 +1,26 @@
+{
+  "parent": "tacztycoon:main/steel_rain",
+  "display": {
+    "icon": {
+      "item": "tacztycoon:airstrike_marker"
+    },
+    "title": {
+      "translate": "advancements.tacztycoon.danger_close.title"
+    },
+    "description": {
+      "translate": "advancements.tacztycoon.danger_close.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "tacztycoon:event",
+      "conditions": {
+        "event": "support_airstrike"
+      }
+    }
+  }
+}

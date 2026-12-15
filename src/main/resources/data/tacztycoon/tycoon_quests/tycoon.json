@@ -7,7 +7,7 @@
     {
       "id": "root",
       "x": 0,
-      "y": 10.4375,
+      "y": 11.4375,
       "icon": "tacztycoon:tycoon_manual",
       "title": "TaCZ Tycoon",
       "subtitle": "",
@@ -603,7 +603,7 @@
     {
       "id": "first_kill",
       "x": 1,
-      "y": 17.875,
+      "y": 19.875,
       "icon": "tacztycoon:gunner_zombie_spawn_egg",
       "title": "Undead Hunter",
       "subtitle": "",
@@ -863,7 +863,7 @@
     {
       "id": "world_event",
       "x": 2,
-      "y": 20.0,
+      "y": 21.0,
       "icon": "tacztycoon:field_radio",
       "title": "Answer the Radio",
       "subtitle": "",
@@ -1019,7 +1019,7 @@
     {
       "id": "scavenger",
       "x": 2,
-      "y": 23,
+      "y": 25,
       "icon": "tacztycoon:armour_plate",
       "title": "Picked Clean",
       "subtitle": "",
@@ -1085,6 +1085,188 @@
         {
           "type": "advancement",
           "id": "tacztycoon:main/minefield"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "special_delivery",
+      "x": 3,
+      "y": 23,
+      "icon": "tacztycoon:supply_flare",
+      "title": "Special Delivery",
+      "subtitle": "",
+      "text": [
+        "Order your own supply drop."
+      ],
+      "needs": [
+        "world_event"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/special_delivery"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "eye_in_the_sky",
+      "x": 3,
+      "y": 24.0,
+      "icon": "tacztycoon:uav_uplink",
+      "title": "Eye in the Sky",
+      "subtitle": "",
+      "text": [
+        "Put a UAV over your head."
+      ],
+      "needs": [
+        "world_event"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/eye_in_the_sky"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "steel_rain",
+      "x": 4,
+      "y": 24.0,
+      "icon": "tacztycoon:artillery_marker",
+      "title": "Steel Rain",
+      "subtitle": "",
+      "text": [
+        "Call in an artillery barrage."
+      ],
+      "needs": [
+        "eye_in_the_sky"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/steel_rain"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "danger_close",
+      "x": 5,
+      "y": 24,
+      "icon": "tacztycoon:airstrike_marker",
+      "title": "Danger Close",
+      "subtitle": "",
+      "text": [
+        "Call in an airstrike."
+      ],
+      "needs": [
+        "steel_rain"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/danger_close"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "mastery_gold",
+      "x": 2,
+      "y": 26.0,
+      "icon": "minecraft:gold_ingot",
+      "title": "Golden Gun",
+      "subtitle": "",
+      "text": [
+        "Get a gun to Gold mastery (250 kills)."
+      ],
+      "needs": [
+        "first_kill"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/mastery_gold"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "id": "mastery_diamond",
+      "x": 3,
+      "y": 26,
+      "icon": "minecraft:diamond",
+      "title": "Weapon Master",
+      "subtitle": "",
+      "text": [
+        "Get a gun to Diamond mastery (750 kills)."
+      ],
+      "needs": [
+        "mastery_gold"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/mastery_diamond"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 2000
+        }
+      ]
+    },
+    {
+      "id": "dead_fog",
+      "x": 2,
+      "y": 27,
+      "icon": "minecraft:gray_stained_glass",
+      "title": "Dead Fog",
+      "subtitle": "",
+      "text": [
+        "Live through a Dead Fog night."
+      ],
+      "needs": [
+        "first_kill"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "tacztycoon:main/dead_fog"
         }
       ],
       "rewards": [

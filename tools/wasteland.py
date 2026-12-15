@@ -228,6 +228,55 @@ def field_radio():
                             extra={'G': '#5cff8a', 'r': '#ff5050'}))
 
 
+
+def uav_uplink():
+    """A rugged handheld uplink: a dark tablet with a green radar sweep, a stub antenna and a grip."""
+    cv = TX.Canvas(32)
+    cv.rect(5, 8, 26, 27, fill='m', hi='l', lo='d')            # rugged case
+    cv.rect(7, 10, 24, 22, fill='k', hi='o', lo='o')           # screen
+    for r in (3, 6):
+        for a in range(0, 360, 8):
+            import math as _m
+            x = int(round(15.5 + r * _m.cos(_m.radians(a))))
+            y = int(round(16 + r * 0.8 * _m.sin(_m.radians(a))))
+            if 8 <= x <= 23 and 11 <= y <= 21:
+                cv.set(x, y, 'g')
+    for i in range(7):
+        cv.set(15 + i, 16 - i // 2, 'G')                         # the sweep
+    cv.set(19, 13, 'r')
+    cv.set(11, 18, 'r')
+    cv.set(21, 19, 'r')                                          # contacts
+    cv.rect(9, 24, 12, 25, fill='a', hi='a', lo='a')            # buttons
+    cv.rect(19, 24, 22, 25, fill='h', hi='h', lo='d')
+    cv.line(23, 7, 26, 2, 'o')                                   # antenna
+    cv.line(24, 7, 27, 2, 'l')
+    cv.rect(13, 27, 18, 30, fill='d', hi='m', lo='o')            # grip
+    cv.outline()
+    return cv.render(TX.pal('#0a0c0a', '#22281e', '#363e2e', '#4c5640', '#6e7a5c', k='#040604', a='#c49a32',
+                            extra={'g': '#1f6a32', 'G': '#5cff8a', 'r': '#ff4a3a'}))
+
+
+def tactical_flashlight(on=False):
+    """A black weapon light: a knurled body, a wide bezel and a lens (lit when on)."""
+    cv = TX.Canvas(32)
+    for i in range(16):                                           # the body runs diagonally, bezel up-right
+        x, y = 6 + i, 25 - i
+        for w in range(-2, 3):
+            cv.set(x + w, y + w, 'm' if abs(w) < 2 else 'd')
+        if i % 3 == 0:
+            cv.set(x, y, 'l')
+    for w in range(-4, 5):                                        # bezel
+        cv.set(22 + w, 9 + w, 'h' if abs(w) < 4 else 'o')
+        cv.set(23 + w, 8 + w, 'L' if abs(w) < 3 else 'h')
+    cv.set(24, 7, 'L')
+    cv.rect(4, 26, 7, 29, fill='d', hi='m', lo='o')               # tail cap switch
+    cv.set(5, 27, 'a')
+    cv.outline()
+    lens = '#fff6b0' if on else '#9aa6b0'
+    return cv.render(TX.pal('#050505', '#1a1a1c', '#2c2c30', '#45454a', '#6a6a70', k='#020202', a='#c42020',
+                            extra={'L': lens}))
+
+
 # ------------------------------------------------------------------------------------------------- story logs
 # Survivors' journals found in ruins, gas stations, roadblocks and quarantine camps. They tell the civilian side of the
 # story the intel dossiers tell from the army's, and explain the world events.
