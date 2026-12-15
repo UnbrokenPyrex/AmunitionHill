@@ -224,7 +224,6 @@ toast-control !client
 ?betterf3 !client
 ?ding !client
 ?particle-rain !client
-?eating-animation !client
 ?legendary-tooltips !client
 default-options
 
