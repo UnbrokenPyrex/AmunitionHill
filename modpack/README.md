@@ -40,6 +40,8 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **Night ops.** The Tactical Flashlight throws real, moving light where you point it; the Heavy Tactical Helmet's
   night-vision goggles add a green NVG view in the dark; and on Dead Fog nights (from day 3, never on a horde night)
   you cannot see 20 blocks while extra dead walk in the fog.
+- **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op
+  pings (mouse button 4) that mark a spot or an enemy for your squad.
 - **Weapon mastery.** Every gun counts its kills and ranks up from Bronze (25) to Diamond (750); its name takes the
   rank's colour.
 - **Horde nights you can feel.** A countdown to dusk on horde days, an air-raid siren, a blood-red sky and moon, and

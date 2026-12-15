@@ -33,6 +33,35 @@
    ]
   },
   {
+   "id": "fs_ping",
+   "x": 0,
+   "y": 3,
+   "icon": "minecraft:spyglass",
+   "title": "Mark It",
+   "subtitle": "Pings and hit markers",
+   "text": [
+    "Playing with friends? Press Ping (mouse button 4; change it in Controls) to mark the spot you look at,",
+    "or an enemy, for everyone near you. Enemy pings are red and follow the enemy.",
+    "Red marks around your crosshair point to whatever just hit you, and below three hearts you hear",
+    "your heart: get to cover."
+   ],
+   "needs": [
+    "fs_flashlight"
+   ],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:arrow",
+     "count": 16
+    }
+   ]
+  },
+  {
    "id": "fs_fog",
    "x": 1,
    "y": 0,
