@@ -669,10 +669,11 @@ jobs:
             for i in 0 1 2 3 4 5; do
               echo "summon minecraft:husk $((979 + i * 3)).5 -60 1000.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"fstest\"]}" | cmd
             done
-            echo "tp TycoonCI 980.5 -60 1000.5 facing 996 -60 1000" | cmd
             echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:airstrike_marker" | cmd
+            xdotool mousemove 640 360; sleep 0.5
+            echo "tp TycoonCI 980.5 -60 1000.5 facing 996 -58 1000" | cmd
             sleep 3
-            xdotool mousemove 640 360; sleep 0.3; xdotool click 3
+            xdotool click 3
             sleep 2.4
             echo "tp TycoonCI 986.5 -57 1040.5 facing 962 -49 1000" | cmd
             shot 140_airstrike_smoke 1
@@ -692,10 +693,11 @@ jobs:
             for i in 0 1 2 3 4; do
               echo "summon minecraft:husk $((987 + i * 4)).5 -60 1008.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"uavtest\"]}" | cmd
             done
+            xdotool mousemove 640 360; sleep 0.3
             echo "tp TycoonCI 995.5 -60 1030.5 facing 995 -58 1018" | cmd
             echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:uav_uplink" | cmd
             sleep 2
-            xdotool mousemove 640 360; sleep 0.3; xdotool click 3
+            xdotool click 3
             shot 149_uav 2
             echo "kill @e[tag=uavtest]" | cmd
             # night ops: the Tactical Flashlight, night-vision goggles, a Dead Fog night
@@ -744,15 +746,15 @@ jobs:
             echo "summon minecraft:husk 985.5 -60 1040.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"hitsrc\"]}" | cmd
             echo "tp TycoonCI 995.5 -60 1040.5 facing 995 -59 1020" | cmd
             sleep 1
-            echo "damage TycoonCI 15 minecraft:generic at 985.5 -59 1040.5" | cmd
-            shot 158_hit_direction 0.4
-            shot 159_low_health 1.2
+            echo "damage TycoonCI 17 minecraft:generic at 985.5 -59 1040.5" | cmd
+            shot 158_hit_direction 0.3
+            shot 159_low_health 0.5
             echo "kill @e[tag=hitsrc]" | cmd
             echo "effect give TycoonCI minecraft:instant_health 1 3 true" | cmd
             echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
             echo "summon minecraft:husk 995.5 -60 1026.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"pingtest\"]}" | cmd
             xdotool mousemove 640 360; sleep 0.5
-            echo "tp TycoonCI 995.5 -60 1040.5 facing 995.5 -59 1026.5" | cmd
+            echo "tp TycoonCI 995.5 -60 1040.5 facing 995.5 -60.6 1026.5" | cmd
             sleep 1.5
             xdotool click 8
             shot 160_ping_enemy 1

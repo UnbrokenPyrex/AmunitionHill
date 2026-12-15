@@ -233,10 +233,10 @@ public final class CombatHud {
         if (hp > 6.0F) {
             return;
         }
-        float depth = Mth.clamp((7.0F - hp) / 6.0F, 0.15F, 1.0F);
+        float depth = Mth.clamp((8.0F - hp) / 6.0F, 0.35F, 1.0F);
         float since = (ticks - lastBeat + pt) / 20.0F;
         float beat = (float) Math.exp(-since / 0.22F);
-        float a = Mth.clamp(depth * (0.38F + 0.42F * beat), 0.0F, 0.85F);
+        float a = Mth.clamp(depth * (0.55F + 0.45F * beat), 0.0F, 0.95F);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(false);

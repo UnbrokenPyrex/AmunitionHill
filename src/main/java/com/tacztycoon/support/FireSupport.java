@@ -156,7 +156,12 @@ public final class FireSupport {
 
     private static void launchJet(ServerLevel level, Vec3 target, Vec3 from, @Nullable Entity caller) {
         Vec3 d = new Vec3(target.x - from.x, 0.0D, target.z - from.z);
-        if (d.lengthSqr() < 4.0D) {
+        if (d.lengthSqr() < 4.0D && caller != null) {
+            // the marker is at the caller's feet: come in from behind them, the way they face
+            Vec3 look = caller.getLookAngle();
+            d = new Vec3(look.x, 0.0D, look.z);
+        }
+        if (d.lengthSqr() < 1.0E-4D) {
             double a = level.random.nextDouble() * Math.PI * 2.0D;
             d = new Vec3(Math.cos(a), 0.0D, Math.sin(a));
         }

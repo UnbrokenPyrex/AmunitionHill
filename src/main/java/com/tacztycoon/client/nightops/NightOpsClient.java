@@ -146,6 +146,9 @@ public final class NightOpsClient {
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(false);
         g.fill(0, 0, w, h, 0x3A18FF46);
+        // fill() leaves blending off: switch it back on, or the tube texture is drawn opaque
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
         g.blit(NVG_TEX, 0, 0, w, h, 0.0F, 0.0F, 256, 256, 256, 256);
         RenderSystem.depthMask(true);
         RenderSystem.disableBlend();
