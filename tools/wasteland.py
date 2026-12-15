@@ -272,9 +272,6 @@ def tactical_flashlight(on=False):
     cv.rect(4, 26, 7, 29, fill='d', hi='m', lo='o')               # tail cap switch
     cv.set(5, 27, 'a')
     cv.outline()
-    if on:                                                        # a little glow off the lens
-        for gx, gy in ((27, 4), (28, 3), (26, 3), (28, 5), (29, 2)):
-            cv.set(gx, gy, 'L')
     lens = '#fff6b0' if on else '#9aa6b0'
     return cv.render(TX.pal('#050505', '#1a1a1c', '#2c2c30', '#45454a', '#6a6a70', k='#020202', a='#c42020',
                             extra={'L': lens}))
