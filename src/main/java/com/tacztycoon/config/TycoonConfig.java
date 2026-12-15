@@ -290,17 +290,18 @@ public final class TycoonConfig {
                     .defineInRange("rewardMultiplier", 1.0D, 0.0D, 100.0D);
             b.pop();
 
-            b.comment("Base defence: wire, sandbags, mines, spotlights, barricades, and horde zombies that break through weak walls.")
+            b.comment("Base defence: wire, sandbags, mines, spotlights, barricades, and horde zombies that break down doors.")
                     .push("defence");
-            hordeBreaching = b.comment("On horde nights, armed undead that cannot reach you break through blocks in their way.")
+            hordeBreaching = b.comment("On horde nights, armed undead that cannot reach you beat down doors in their way. They never",
+                            "break any other block.")
                     .define("hordeBreaching", true);
-            breachFromHorde = b.comment("The first horde night on which they break blocks (1 = the first one).")
+            breachFromHorde = b.comment("The first horde night on which they break doors (1 = the first one).")
                     .defineInRange("breachFromHorde", 2, 1, 1000);
-            breachMaxHardness = b.comment("They only break blocks at most this hard (stone 1.5, cobblestone and planks 2, deepslate 3,",
-                            "iron blocks 5, obsidian 50). Blocks in #tacztycoon:horde_proof and blocks with contents (chests, machines)",
-                            "are never broken; #tacztycoon:horde_tough blocks take four times as long.")
+            breachMaxHardness = b.comment("They only break doors at most this hard (wooden doors 3, iron doors 5). Doors in",
+                            "#tacztycoon:horde_proof (iron doors, the Steel Gate) are never broken; #tacztycoon:horde_tough doors take",
+                            "four times as long.")
                     .defineInRange("breachMaxHardness", 3.0D, 0.0D, 100.0D);
-            breachTicksPerHardness = b.comment("Ticks one zombie needs per point of hardness (planks: 2 x this). Heavy kinds take half.")
+            breachTicksPerHardness = b.comment("Ticks one zombie needs per point of hardness (a wooden door: 3 x this). Heavy kinds take half.")
                     .defineInRange("breachTicksPerHardness", 60, 5, 2000);
             barbedWireDamage = b.comment("Damage barbed wire does to hostile mobs caught in it, every second.")
                     .defineInRange("barbedWireDamage", 1.5D, 0.0D, 100.0D);

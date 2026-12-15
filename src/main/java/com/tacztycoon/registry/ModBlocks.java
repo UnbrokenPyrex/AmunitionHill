@@ -101,7 +101,7 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(1.5F, 30.0F).sound(SoundType.SAND)));
     public static final RegistryObject<Block> WOODEN_BARRICADE = BLOCKS.register("wooden_barricade",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-                    .strength(2.0F, 6.0F).sound(SoundType.WOOD).ignitedByLava()));
+                    .strength(2.0F, 30.0F).sound(SoundType.WOOD).ignitedByLava()));
     public static final RegistryObject<Block> REINFORCED_CONCRETE = BLOCKS.register("reinforced_concrete",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops().strength(6.0F, 1200.0F).sound(SoundType.STONE)));

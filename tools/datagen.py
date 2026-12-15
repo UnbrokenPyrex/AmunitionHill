@@ -2896,7 +2896,7 @@ ADVANCEMENTS.update(OrderedDict([
                          {'c': ev('world_event', 25)})),
     ('scavenger', ('first_kill', m('armour_plate'), 'Picked Clean', 'Strip five burnt-out wrecks for parts.', 'task',
                    {'c': ev('scavenge', 5)})),
-    ('fortified', ('turret', m('reinforced_concrete'), 'Fortress', 'Get some reinforced concrete: the horde cannot dig through it.',
+    ('fortified', ('turret', m('reinforced_concrete'), 'Fortress', 'Get some reinforced concrete: explosions do not touch it.',
                    'task', {'c': has(m('reinforced_concrete'))})),
     ('minefield', ('turret', m('claymore'), 'Front Toward Enemy', 'Get a claymore.', 'task', {'c': has(m('claymore'), m('landmine'))})),
 ]))
@@ -3580,14 +3580,13 @@ def write_manual():
             text('Turret kills of armed undead pay the owner half the bounty (all of it with a Defence License).'),
             recipe(m('sentry_turret')))
     chapter('fortify', 'Fortify the Base', m('reinforced_concrete'),
-            text('From the **second horde night**, armed undead that cannot reach you walk up to your walls and break through '
-                 'them: you see the cracks spread and hear them hammering. They only break weak blocks (hardness up to 3: wood, '
-                 'stone, cobblestone, bricks, glass, dirt), never blocks with something inside (chests, machines). Juggernauts, '
-                 'demolishers and bosses break through twice as fast.'),
+            text('From the **second horde night**, armed undead that cannot reach you look for a **door** and beat it down: you '
+                 'see the cracks spread and hear them hammering. They only break wooden doors, never iron doors, the Steel Gate '
+                 'or any other block. Juggernauts, demolishers and bosses break a door twice as fast.'),
             items(m('reinforced_concrete'), m('steel_gate'), m('sandbags'), m('wooden_barricade')),
-            text('**Reinforced Concrete** and the **Steel Gate** (a door you open by hand) hold: the horde cannot break them, and '
-                 'neither can explosions. Iron blocks and obsidian hold too. **Sandbags** and **Wooden Barricades** are cheap and '
-                 'take four times as long to dig through; sandbags shrug off grenades.'),
+            text('The **Steel Gate** is a door you open by hand that mobs cannot open and the horde cannot beat down. '
+                 '**Reinforced Concrete** is untouched by explosions. **Sandbags** and **Wooden Barricades** are cheap cover that '
+                 'grenades barely scratch.'),
             recipe(m('reinforced_concrete')), recipe(m('steel_gate')), recipe(m('sandbags')), recipe(m('wooden_barricade')),
             head('Wire and mines'),
             items(m('barbed_wire'), m('landmine'), m('claymore')),
@@ -3866,7 +3865,7 @@ def write_wasteland(write_3d, item_model, tex_dir, bdir, mdir, self_drop):
     write_json(os.path.join(DATA, 'tags/blocks/horde_proof.json'), {'replace': False, 'values': [
         m('reinforced_concrete'), m('steel_gate'), m('evac_beacon'), 'minecraft:iron_door', 'minecraft:iron_trapdoor', 'minecraft:iron_bars',
         'minecraft:obsidian', 'minecraft:crying_obsidian', 'minecraft:reinforced_deepslate', 'minecraft:bedrock']})
-    write_json(os.path.join(DATA, 'tags/blocks/horde_tough.json'), {'replace': False, 'values': [m('sandbags'), m('wooden_barricade')]})
+    write_json(os.path.join(DATA, 'tags/blocks/horde_tough.json'), {'replace': False, 'values': []})  # doors that take 4x as long
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/mineable/shovel.json'), {'replace': False, 'values': [m('sandbags')]})
     write_json(os.path.join(RES, 'data/minecraft/tags/blocks/needs_iron_tool.json'), {'replace': False, 'values': [m('reinforced_concrete'),
                                                                                                                  m('steel_gate')]})

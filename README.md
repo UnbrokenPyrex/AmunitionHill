@@ -202,14 +202,14 @@ At dawn, or when the last wave dies, an **evac helicopter** flies in, its door g
 
 ## Base defence
 
-From the **second horde night** (`defence.breachFromHorde`), armed undead in a horde that cannot reach you walk up to your walls and **break through**: cracks spread across the block and you hear them hammering. They only break blocks up to hardness 3 (`defence.breachMaxHardness`: wood, stone, cobblestone, bricks, glass, dirt), never blocks in `#tacztycoon:horde_proof` or blocks with contents (chests, machines); `#tacztycoon:horde_tough` blocks take four times as long, and juggernauts, demolishers and bosses dig twice as fast. They respect the `mobGriefing` game rule and claim mods.
+From the **second horde night** (`defence.breachFromHorde`), armed undead in a horde that cannot reach you look for a **door** and beat it down: cracks spread across it and you hear them hammering. They only break doors up to hardness 3 (`defence.breachMaxHardness`: wooden doors), never iron doors, the Steel Gate or anything in `#tacztycoon:horde_proof`, and **never any other block**. Juggernauts, demolishers and bosses break a door twice as fast; doors in `#tacztycoon:horde_tough` take four times as long. They respect the `mobGriefing` game rule and claim mods.
 
 | Block | What it does |
 |---|---|
-| **Reinforced Concrete** | Horde-proof and blast-proof (gray concrete around iron bars, 8 at a time) |
-| **Steel Gate** | A door you open by hand; mobs cannot open it and the horde cannot break it (gun steel) |
-| **Sandbags** | Cheap cover: stops bullets, shrugs off grenades, four times as slow to dig through |
-| **Wooden Barricade** | Boards over boards: four times as slow to break as planks |
+| **Reinforced Concrete** | Blast-proof (gray concrete around iron bars, 8 at a time) |
+| **Steel Gate** | A door you open by hand; mobs cannot open it and the horde cannot beat it down (gun steel) |
+| **Sandbags** | Cheap cover: stops bullets, shrugs off grenades |
+| **Wooden Barricade** | Boards over boards: a cheap wall that grenades barely scratch |
 | **Barbed Wire** | Slows everything in it and cuts hostile mobs every second (`defence.barbedWireDamage`); mobs walk round it while they can, so it funnels a horde; vehicles crush it |
 | **Landmine** | Goes off under a hostile mob or a zombie vehicle; players walk over it (`defence.minesTriggeredByPlayers`); never damages blocks |
 | **Claymore** | Faces the way you look when you place it; a hostile mob in its 60-degree cone (6 blocks) sets it off and fragments fly 9 blocks that way |

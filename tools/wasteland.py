@@ -259,7 +259,7 @@ LOGS = [
     ('Scavenger\'s Rules', 'Old Man Tibbs',
      ['1. Never loot a wreck that is still burning. 2. Never loot a crate with red smoke on it unless you can hold it.',
       '3. Strip every burnt-out truck you pass: plates, wheels, fuel, sometimes a working gun.',
-      '4. Build with stone and they dig through it. Build with steel and concrete and they only scratch.']),
+      '4. On the seventh night they beat down wooden doors. Hang a steel one.']),
     ('Radio Operator\'s Notes', 'Unknown, Depot 9',
      ['Band is busy again. Crashes, drops, a nest out past the river. Same voice reading coordinates at the end of every hour.',
       'The voice is ours. It is the depot\'s own broadcast. Nobody in the depot is reading it.',
@@ -290,13 +290,14 @@ LANG = OrderedDict({
     'block.tacztycoon.barbed_wire.desc': 'Slows everything that walks into it and cuts hostile mobs. Mobs go round it while they can, '
                                          'so lay it to funnel a horde. Vehicles crush it.',
     'block.tacztycoon.sandbags': 'Sandbags',
-    'block.tacztycoon.sandbags.desc': 'Cheap cover: stops bullets, shrugs off grenades and takes the horde four times as long to dig through.',
+    'block.tacztycoon.sandbags.desc': 'Cheap cover: stops bullets and shrugs off grenades.',
     'block.tacztycoon.wooden_barricade': 'Wooden Barricade',
-    'block.tacztycoon.wooden_barricade.desc': 'Boards nailed over boards: horde zombies take four times as long to break it.',
+    'block.tacztycoon.wooden_barricade.desc': 'Boards nailed over boards: a cheap wall that grenades barely scratch.',
     'block.tacztycoon.reinforced_concrete': 'Reinforced Concrete',
-    'block.tacztycoon.reinforced_concrete.desc': 'Steel-reinforced concrete: blast-proof, and horde zombies cannot break it.',
+    'block.tacztycoon.reinforced_concrete.desc': 'Steel-reinforced concrete: explosions do not touch it.',
     'block.tacztycoon.steel_gate': 'Steel Gate',
-    'block.tacztycoon.steel_gate.desc': 'A steel door you open by hand. Mobs cannot open it and horde zombies cannot break it.',
+    'block.tacztycoon.steel_gate.desc': 'A steel door you open by hand. Mobs cannot open it, and the horde cannot beat it down like a '
+                                        'wooden door.',
     'block.tacztycoon.landmine': 'Landmine',
     'block.tacztycoon.landmine.desc': 'Goes off when a hostile mob or a zombie vehicle steps on it. Does not hurt your blocks. '
                                       'Players walk over it safely.',
@@ -350,8 +351,8 @@ LANG = OrderedDict({
 })
 
 TIPS = [
-    'On the second horde night and after, the dead break through weak walls. Reinforced concrete and steel gates hold.',
-    'Sandbags and wooden barricades take the horde four times as long to dig through. Iron blocks and obsidian do not break.',
+    'From the second horde night the dead beat down wooden doors to get at you. Iron doors and Steel Gates hold.',
+    'Sandbags and wooden barricades shrug off grenades; reinforced concrete does not even notice explosions.',
     'Barbed wire funnels a horde: mobs walk round it while they can. Put landmines and claymores where they come through.',
     'A spotlight on FE outlines every hostile mob it sees at night, for every player, through walls.',
     'Red smoke on the horizon is a supply drop. The dead go for it too: get there first.',

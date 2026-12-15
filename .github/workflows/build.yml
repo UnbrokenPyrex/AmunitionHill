@@ -104,7 +104,7 @@ jobs:
           echo "===== last lines of the server log ====="
           tail -n 25 logs/latest.log | cut -c1-250
           echo "===== 7.13 lines ====="
-          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|does not dig|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
+          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|breaks no door|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
           echo "===== loaded mods ====="
           ls mods
           echo "===== problems mentioning this mod ====="
@@ -170,7 +170,7 @@ jobs:
           grep -q "Cover test: sealed room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager in a sealed room"; exit 1; }
           grep -q "Cover test: barred room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager behind iron bars"; exit 1; }
           echo "===== 7.13: world events, base defence, horde breaching ====="
-          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|does not dig|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
+          grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|breaks no door|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
           for ev in supply_drop crash_site outbreak convoy; do
             grep -q "TaCZ Tycoon world event: $ev at" logs/latest.log || { echo "::error::the $ev event did not start"; exit 1; }
           done
@@ -183,7 +183,8 @@ jobs:
           grep -q "Defence test: claymore went off" logs/latest.log || { echo "::error::the claymore did not fire at a husk in front of it"; exit 1; }
           grep -q "Defence test: claymore hit" logs/latest.log || { echo "::error::the claymore did not hurt the husk"; exit 1; }
           grep -q "Defence test: wire cuts" logs/latest.log || { echo "::error::barbed wire did not hurt the husk"; exit 1; }
-          grep -q "broke through minecraft:oak_planks" logs/latest.log || { echo "::error::the horde juggernaut did not break into the plank box"; exit 1; }
+          grep -q "broke through minecraft:oak_door" logs/latest.log || { echo "::error::the horde juggernaut did not break the door down"; exit 1; }
+          if grep "broke through" logs/latest.log | grep -v "_door at"; then echo "::error::a horde zombie broke a block that is not a door"; exit 1; fi
           grep -q "Cover test: open ground hit" logs/latest.log || { echo "::error::the armed undead never hit the villager in the open (aiming and firing broken?)"; exit 1; }
           grep -E "44, 121, 9 has the following block data: [1-9]" logs/latest.log || { echo "::error::the Sentry Turret counted no kills"; exit 1; }
           if grep -E "46, 121, 13 has the following block data" logs/latest.log | tail -n 1 | grep -q "gun_steel_ingot"; then
@@ -612,12 +613,14 @@ jobs:
             # a horde juggernaut breaking into a sealed box with the player in it
             echo "gamemode survival TycoonCI" | cmd
             echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
-            echo "fill 465 -60 465 475 -56 475 minecraft:air" | cmd
-            echo "fill 467 -60 467 473 -57 473 minecraft:cobblestone hollow" | cmd
-            echo "fill 469 -59 467 471 -58 467 minecraft:glass" | cmd
-            echo "tp TycoonCI 470.5 -59 469.5 facing 470 -58.5 455" | cmd
+            echo "fill 465 -61 465 475 -55 475 minecraft:air" | cmd
+            echo "fill 467 -61 467 473 -56 473 minecraft:cobblestone hollow" | cmd
+            echo "setblock 470 -60 467 minecraft:oak_door[facing=north,half=lower,hinge=left,open=false]" | cmd
+            echo "setblock 470 -59 467 minecraft:oak_door[facing=north,half=upper,hinge=left,open=false]" | cmd
+            echo "setblock 472 -58 468 minecraft:wall_torch[facing=south]" | cmd
+            echo "tp TycoonCI 470.5 -60 471.5 facing 470 -59 467" | cmd
             sleep 1
-            echo "tycoon admin breach 470 -60 470" | cmd
+            echo "tycoon admin breach 470 -61 470" | cmd
             shot 136_breach_coming 10
             shot 137_breach_cracks 8
             shot 138_breach_through 8
@@ -683,8 +686,9 @@ jobs:
           grep -q "world event: supply_drop secured by TycoonCI" "$LOG" || { echo "::error::opening the crate did not secure the event"; exit 1; }
           grep -q "guards came for the" "$LOG" || { echo "::error::no guards turned up at an event"; exit 1; }
           grep -q "TycoonCI stripped a battle_tank wreck" "$LOG" || { echo "::error::scavenging a wreck failed"; exit 1; }
-          grep -E "breach test|goes for|broke through|does not dig" "$LOG" | cut -c1-220 | tail -n 8 || true
-          grep -q "broke through minecraft:" "$LOG" || echo "::warning::the juggernaut did not break into the player's box" 
+          grep -E "breach test|goes for|broke through|breaks no door" "$LOG" | cut -c1-220 | tail -n 8 || true
+          grep -q "broke through minecraft:oak_door" "$LOG" || echo "::warning::the juggernaut did not break the player's door down"
+          if grep "broke through" "$LOG" | grep -v "_door at"; then echo "::error::a horde zombie broke a block that is not a door"; exit 1; fi
           grep -q "has made the advancement \[Care Package\]" "$LOG" || { echo "::error::the supply drop advancement was not granted"; exit 1; }
       - name: Check the vehicles (server log)
         run: |
