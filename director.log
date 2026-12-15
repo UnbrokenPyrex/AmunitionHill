@@ -1,0 +1,38 @@
+[   1.5] plains at 128 448
+[  16.7] anchor [128, 63, 448]
+[  16.7] only these scenes: scene_fps,scene_technical,scene_breach,scene_horde
+[  16.7] scene scene_fps
+[ 151.9] stage field at (75, 0) ground 63
+[ 161.5] rec 01_fps_blaze_thrower x2.50
+[ 169.2]   burst 0 target [201.5, 63.0, 456.3] dist 8.1 view 0.0 to 14.5 turn 14.5
+[ 174.1]   burst 1 target [203.4, 63.0, 448.5] dist 0.1 view 20.0 to 89.7 turn 69.7
+[ 180.0]   burst 2 target [202.3, 63.0, 441.6] dist 7.0 view 90.5 to 169.9 turn 79.5
+[ 186.0]   burst 3 target too far 12.1
+[ 187.1]   burst 4 target too far 13.5
+[ 188.2]   burst 5 target too far 14.9
+[ 191.3] stop 01_fps_blaze_thrower
+[ 192.5] scene scene_technical
+[ 204.7] stage vehicles at (-80, 0) ground 68
+[ 213.3] rec 02_zombie_technical x2.50
+[ 218.2]   burst 0 target [69.8, 68.0, 436.2] dist 21.4 view 0.0 to -96.3 turn -96.3
+[ 224.7]   burst 1 target [24.5, 68.0, 441.4] dist 24.1 view 152.5 to 83.2 turn -69.3
+[ 230.5]   burst 2 target [68.9, 68.0, 438.4] dist 20.4 view -11.9 to -90.3 turn -78.4
+[ 236.5]   burst 3 target [25.4, 68.0, 434.2] dist 23.5 view 172.8 to 100.6 turn -72.2
+[ 249.6] stop 02_zombie_technical
+[ 250.8] scene scene_breach
+[ 375.8] stage breach at (75, -80) ground 63
+[ 385.5] rec 03_breach x2.50
+[ 407.7] stop 03_breach
+[ 408.9] scene scene_horde
+[ 428.6] rec 04_horde_fight x2.50
+[ 429.8]   burst 0 target [37.7, 68.0, 431.0] dist 16.5 view 144.2 to 139.2 turn -5.0
+[ 434.1]   burst 1 target [40.5, 68.0, 438.3] dist 9.5 view 40.7 to 122.9 turn 82.2
+[ 440.1]   burst 2 target [42.3, 68.0, 428.7] dist 16.0 view -8.2 to 157.0 turn 165.2
+[ 447.1]   burst 3 target [40.4, 68.0, 418.2] dist 26.6 view -12.8 to 162.2 turn 174.9
+[ 454.0]   burst 4 target [34.8, 68.0, 407.6] dist 38.4 view 9.1 to 159.1 turn 150.0
+[ 472.9]   burst 5 no target
+[ 474.5]   burst 6 target [20.5, 63.0, 386.5] dist 63.5 view -9.7 to 153.8 turn 163.5
+[ 481.4]   burst 7 target [21.5, 61.0, 388.5] dist 61.3 view 130.8 to 153.9 turn 23.0
+[ 486.2]   burst 8 target [21.3, 58.7, 388.5] dist 61.4 view 130.5 to 153.7 turn 23.2
+[ 492.4] stop 04_horde_fight
+[ 494.8] done

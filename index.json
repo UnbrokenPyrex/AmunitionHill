@@ -1,0 +1,114 @@
+[
+ {
+  "take": "01_fps_blaze_thrower",
+  "note": "first person: the Blaze Thrower against a pack of husks",
+  "scale": 2.5,
+  "length_game": 11.92,
+  "marks": [
+   [
+    "fire",
+    2.72
+   ],
+   [
+    "burst0",
+    4.45
+   ],
+   [
+    "burst1",
+    6.85
+   ],
+   [
+    "burst2",
+    9.32
+   ]
+  ],
+  "error": null
+ },
+ {
+  "take": "02_zombie_technical",
+  "note": "a zombie-crewed technical charges; the Warden LMG answers",
+  "scale": 2.5,
+  "length_game": 14.51,
+  "marks": [
+   [
+    "fire0",
+    3.93
+   ],
+   [
+    "fire1",
+    6.27
+   ],
+   [
+    "fire2",
+    8.68
+   ],
+   [
+    "fire3",
+    11.05
+   ],
+   [
+    "wreck",
+    11.3
+   ]
+  ],
+  "error": null
+ },
+ {
+  "take": "03_breach",
+  "note": "a horde juggernaut breaks the door down (doors only, never walls)",
+  "scale": 2.5,
+  "length_game": 8.89,
+  "marks": [
+   [
+    "goes_for",
+    0.42
+   ],
+   [
+    "broke",
+    3.73
+   ]
+  ],
+  "error": null
+ },
+ {
+  "take": "04_horde_fight",
+  "note": "horde wave: armed zombies close in at sunset, shots telegraphed by red lasers",
+  "scale": 2.5,
+  "length_game": 25.51,
+  "marks": [
+   [
+    "burst0",
+    1.57
+   ],
+   [
+    "burst1",
+    3.98
+   ],
+   [
+    "burst2",
+    6.74
+   ],
+   [
+    "burst3",
+    9.5
+   ],
+   [
+    "burst4",
+    12.26
+   ],
+   [
+    "burst6",
+    20.48
+   ],
+   [
+    "burst7",
+    22.38
+   ],
+   [
+    "burst8",
+    24.29
+   ]
+  ],
+  "error": null
+ }
+]
