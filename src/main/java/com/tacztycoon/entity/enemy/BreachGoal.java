@@ -39,7 +39,9 @@ public class BreachGoal extends Goal {
     private int progress;
     private int needed;
     private int stage = -1;
-    private int approach;
+    private int approach; // ticks without getting closer to the door
+    private double best;
+    private static final int STALL = 200;
     private int ticks;
     private final java.util.Map<BlockPos, Integer> bad = new java.util.HashMap<>();
     /** canUse runs every other tick (Mob.serverAiStep); look about once a second, from a different call for each mob. */
@@ -89,6 +91,7 @@ public class BreachGoal extends Goal {
         stand = front(hit, t.blockPosition());
         progress = 0;
         approach = 0;
+        best = Double.MAX_VALUE;
         stage = -1;
         needed = ticksFor(mob.level().getBlockState(hit), hit);
         if (logged < 5) {
@@ -163,7 +166,7 @@ public class BreachGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        if (block == null || mob.getTarget() == null || !mob.getTarget().isAlive() || approach > 400) {
+        if (block == null || mob.getTarget() == null || !mob.getTarget().isAlive() || approach > STALL) {
             return false;
         }
         BlockState s = mob.level().getBlockState(block);
@@ -184,8 +187,15 @@ public class BreachGoal extends Goal {
         Vec3 c = Vec3.atCenterOf(block);
         mob.getLookControl().setLookAt(c.x, c.y, c.z);
         // close enough to hit it: within arm's reach of the eyes (tall kinds reach blocks above their heads)
-        if (mob.getEyePosition().distanceToSqr(c) > 3.3D * 3.3D) {
-            approach++;
+        double d = mob.getEyePosition().distanceTo(c);
+        if (d > 3.3D) {
+            // a long walk round to the door is fine; give up only after ten seconds of not getting any closer
+            if (d < best - 0.5D) {
+                best = d;
+                approach = 0;
+            } else {
+                approach++;
+            }
             if (mob.getNavigation().isDone() || ticks % 20 == 0) {
                 mob.getNavigation().moveTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D, 1.0D);
             }
@@ -223,7 +233,7 @@ public class BreachGoal extends Goal {
 
     @Override
     public void stop() {
-        if (block != null && approach > 400) {
+        if (block != null && approach > STALL) {
             bad.put(block, mob.tickCount + 600);
         }
         if (block != null) {
