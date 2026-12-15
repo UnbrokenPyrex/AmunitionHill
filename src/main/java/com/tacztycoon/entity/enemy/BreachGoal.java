@@ -86,7 +86,7 @@ public class BreachGoal extends Goal {
             return why("no door near " + from.toShortString() + (path == null ? " (no path)" : ""), t);
         }
         block = hit;
-        stand = front(hit, from);
+        stand = front(hit, t.blockPosition());
         progress = 0;
         approach = 0;
         stage = -1;
@@ -108,8 +108,8 @@ public class BreachGoal extends Goal {
         return false;
     }
 
-    /** Where to stand to hit a door: the side of it facing where the mob got stuck. */
-    private BlockPos front(BlockPos door, BlockPos from) {
+    /** Where to stand to hit a door: its outer side, away from the target shut in behind it. */
+    private BlockPos front(BlockPos door, BlockPos target) {
         BlockState s = mob.level().getBlockState(door);
         if (!s.hasProperty(DoorBlock.FACING)) {
             return door;
@@ -117,7 +117,7 @@ public class BreachGoal extends Goal {
         net.minecraft.core.Direction f = s.getValue(DoorBlock.FACING);
         BlockPos a = door.relative(f);
         BlockPos b = door.relative(f.getOpposite());
-        return a.distSqr(from) <= b.distSqr(from) ? a : b;
+        return a.distSqr(target) >= b.distSqr(target) ? a : b;
     }
 
     /** The closed door (its lower half) nearest the target, skipping doors it recently failed to reach. */
