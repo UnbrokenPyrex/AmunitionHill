@@ -1106,7 +1106,7 @@
   "item.tacztycoon.artillery_marker": "Artillery Marker",
   "item.tacztycoon.artillery_marker.desc": "Throw it and an artillery battery drops a dozen shells within 9 blocks of its orange smoke over the next ten seconds.",
   "item.tacztycoon.supply_flare": "Supply Drop Flare",
-  "item.tacztycoon.supply_flare.desc": "Throw it and a supply crate parachutes down onto its green smoke: ammunition, medicine, grenades and parts.",
+  "item.tacztycoon.supply_flare.desc": "Throw it and a supply crate parachutes down onto its green smoke: ammunition, food, grenades and a few defences.",
   "item.tacztycoon.uav_uplink": "UAV Uplink",
   "item.tacztycoon.uav_uplink.desc": "Puts a recon drone over you: every hostile around you glows through walls for half a minute. One use.",
   "item.tacztycoon.tactical_flashlight": "Tactical Flashlight",

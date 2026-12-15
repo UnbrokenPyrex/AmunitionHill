@@ -202,6 +202,7 @@ jobs:
           grep -q "Support test: the villager was spared" logs/latest.log || { echo "::error::the airstrike hurt the villager"; exit 1; }
           grep -q "Support test: the artillery killed a husk" logs/latest.log || { echo "::error::the artillery killed none of the husks"; exit 1; }
           grep -q "Support test: the supply crate landed" logs/latest.log || { echo "::error::the supply flare's crate did not land"; exit 1; }
+          grep "450, 201, 1200 has the following block data" logs/latest.log | grep -q "tacztycoon:gameplay/supply_flare" || { echo "::error::the supply flare's crate has the wrong cargo"; exit 1; }
           grep -q "Support test: the bombs broke no blocks" logs/latest.log || { echo "::error::the airstrike broke blocks"; exit 1; }
           grep -q "Dead Fog rolls in" logs/latest.log || { echo "::error::Dead Fog did not start"; exit 1; }
           grep -q "Dead Fog lifts" logs/latest.log || { echo "::error::Dead Fog did not lift"; exit 1; }

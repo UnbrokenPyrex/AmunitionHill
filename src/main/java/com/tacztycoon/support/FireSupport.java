@@ -48,7 +48,7 @@ import java.util.UUID;
  */
 @Mod.EventBusSubscriber(modid = TaczTycoon.MODID)
 public final class FireSupport {
-    public static final ResourceLocation SUPPLY_LOOT = TaczTycoon.id("gameplay/supply_drop");
+    public static final ResourceLocation SUPPLY_LOOT = TaczTycoon.id("gameplay/supply_flare");
     private static final List<Pending> PENDING = new ArrayList<>();
     private static final Map<UUID, Long> LAST_STRIKE = new HashMap<>();
     private static int logged;

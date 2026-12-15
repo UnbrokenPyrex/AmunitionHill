@@ -1792,7 +1792,7 @@ SUPPORT_ITEMS = OrderedDict([
                           'ten seconds.', 1500, 2)),
     ('supply_flare', ('Supply Drop Flare', 'SUPPLY',
                       TX.pal('#061406', '#0e3a10', '#1a6a1e', '#2ea036', '#5ad862', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#f0f0e0'}),
-                      'Throw it and a supply crate parachutes down onto its green smoke: ammunition, medicine, grenades and parts.',
+                      'Throw it and a supply crate parachutes down onto its green smoke: ammunition, food, grenades and a few defences.',
                       900, 1)),
 ])
 for _sid, (_sn, _sk, _sp, _sd, _spr, _srk) in SUPPORT_ITEMS.items():
@@ -3324,6 +3324,13 @@ LOOT_TABLES['gameplay/supply_drop'] = OrderedDict([('type', 'minecraft:chest'), 
     lt_pool(1, [lt_item(m('landmine'), 2, (2, 4)), lt_item(m('barbed_wire'), 2, (6, 12)), lt_item(m('sandbags'), 2, (8, 16)),
                 lt_item(m('field_radio'), 1), lt_empty(3)]),
     lt_pool(1, [lt_item(CASH_BUNDLE, 3, (1, 4)), lt_empty(2)])])])
+# a bought Supply Flare: ammunition, food and a few defences; no cash, parts or blueprints (no buy-and-sell loop)
+LOOT_TABLES['gameplay/supply_flare'] = OrderedDict([('type', 'minecraft:chest'), ('pools', [
+    lt_pool((3, 4), [lt_ammo('9mm', 3, (32, 64)), lt_ammo('556x45', 3, (30, 60)), lt_ammo('762x39', 2, (30, 60)),
+                     lt_ammo('12g', 2, (16, 32)), lt_ammo('45acp', 2, (24, 48)), lt_ammo('308', 1, (12, 24))]),
+    lt_pool((2, 3), _FOOD + [lt_item('minecraft:golden_carrot', 1, (2, 4))]),
+    lt_pool((1, 2), [lt_item(m('frag_grenade'), 3, (2, 4)), lt_item(m('smoke_grenade'), 2, (1, 3)), lt_item(m('landmine'), 1, (2, 4)),
+                     lt_item(m('barbed_wire'), 1, (6, 12)), lt_item(m('sandbags'), 1, (8, 16))])])])
 LOOT_TABLES['gameplay/crash_cargo'] = OrderedDict([('type', 'minecraft:chest'), ('pools', [
     lt_pool((1, 2), [lt_bp(TIER_GUNS['military'], 4), lt_bp(ARMS_GUNS['military'] + ARMS_GUNS['standard'], 2),
                      lt_bp(TIER_GUNS['elite'], 1)]),
@@ -3692,7 +3699,7 @@ def write_manual():
                  'whatever it calls for comes down on its smoke. A strike takes a few seconds to arrive, and you can call one '
                  'every 45 seconds.'),
             items(m('supply_flare'), m('artillery_marker'), m('airstrike_marker'), m('uav_uplink')),
-            text('**Supply Drop Flare** (green smoke): a crate of ammunition, medicine, grenades and parts parachutes onto it. '
+            text('**Supply Drop Flare** (green smoke): a crate of ammunition, food, grenades and a few defences parachutes onto it. '
                  '**Artillery Marker** (orange): a dozen shells land within 9 blocks over ten seconds. **Airstrike Marker** (red): '
                  'an attack jet makes one bombing run through the smoke, along the line from you to it, so throw it ahead of you.'),
             text('Bombs and shells do not break blocks and do not hurt players, villagers, pets, vehicles or the loot on the '
