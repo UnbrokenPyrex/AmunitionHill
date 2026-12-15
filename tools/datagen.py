@@ -4023,6 +4023,7 @@ def write_v7(write_3d, item_model, tex_dir):
     dot.save(os.path.join(pdir, 'warning_dot.png'))
     for ptype in ('aim_laser', 'aim_lock', 'danger_ring', 'tracer'):
         write_json(os.path.join(ASSETS, f'particles/{ptype}.json'), {'textures': [f'{MODID}:warning_dot']})
+    write_json(os.path.join(ASSETS, 'particles/marker_smoke.json'), {'textures': [f'minecraft:big_smoke_{i}' for i in range(12)]})
     # sounds (the .ogg files come from tools/sounds.py)
     sounds = OrderedDict()
     for snd, sub in SOUND_SUBTITLES.items():

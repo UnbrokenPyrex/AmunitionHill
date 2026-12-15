@@ -93,6 +93,7 @@ public final class ClientModEvents {
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.AIM_LOCK.get(), com.tacztycoon.client.particle.WarningParticle.Lock::new);
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.DANGER_RING.get(), com.tacztycoon.client.particle.WarningParticle.Ring::new);
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.TRACER.get(), com.tacztycoon.client.particle.WarningParticle.Tracer::new);
+        event.registerSpriteSet(com.tacztycoon.registry.ModParticles.MARKER_SMOKE.get(), com.tacztycoon.client.particle.MarkerSmokeParticle.Provider::new);
     }
 
     @SubscribeEvent

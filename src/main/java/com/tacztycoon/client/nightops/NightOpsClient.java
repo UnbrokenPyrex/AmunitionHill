@@ -77,8 +77,9 @@ public final class NightOpsClient {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        float day = mc.level == null ? 0.0F : Mth.clamp(mc.level.getSkyDarken(1.0F) / 11.0F, 0.0F, 1.0F);
-        float g = 0.11F + 0.45F * (1.0F - day);
+        // ClientLevel.getSkyDarken(pt) is the sky's brightness: 0.2 at midnight, 1.0 at noon
+        float day = mc.level == null ? 1.0F : Mth.clamp((mc.level.getSkyDarken(1.0F) - 0.2F) / 0.8F, 0.0F, 1.0F);
+        float g = 0.05F + 0.52F * day;
         event.setRed(Mth.lerp(a, event.getRed(), g));
         event.setGreen(Mth.lerp(a, event.getGreen(), g * 1.02F));
         event.setBlue(Mth.lerp(a, event.getBlue(), g * 1.08F));
@@ -120,7 +121,16 @@ public final class NightOpsClient {
                 || !p.hasEffect(MobEffects.NIGHT_VISION)) {
             return false;
         }
-        return p.level().getMaxLocalRawBrightness(p.blockPosition().above()) < 7;
+        // the client does not keep the level's sky darkening up to date, so work the light out here
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            return false;
+        }
+        net.minecraft.core.BlockPos pos = p.blockPosition().above();
+        int block = mc.level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, pos);
+        int sky = mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos);
+        float day = Mth.clamp((mc.level.getSkyDarken(1.0F) - 0.2F) / 0.8F, 0.0F, 1.0F);
+        return Math.max(block, sky * day) < 7.0F;
     }
 
     public static final IGuiOverlay NVG_OVERLAY = (ForgeGui gui, GuiGraphics g, float pt, int w, int h) -> {

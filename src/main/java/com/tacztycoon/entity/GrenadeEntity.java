@@ -286,15 +286,7 @@ public class GrenadeEntity extends ThrowableItemProjectile {
         smokeLeft--;
         if (markerRgb >= 0) {
             // a tall column of coloured signal smoke, seen from far off; no smoke screen
-            net.minecraft.core.particles.DustParticleOptions dust = new net.minecraft.core.particles.DustParticleOptions(
-                    new org.joml.Vector3f(((markerRgb >> 16) & 255) / 255.0F, ((markerRgb >> 8) & 255) / 255.0F, (markerRgb & 255) / 255.0F), 3.5F);
-            for (int i = 0; i < 4; i++) {
-                double h = level.random.nextDouble() * Math.min(8.0D, 1.0D + (220 - smokeLeft) * 0.08D);
-                level.sendParticles(dust, getX(), getY() + 0.3D + h, getZ(), 2, 0.25D + h * 0.08D, 0.2D, 0.25D + h * 0.08D, 0.0D);
-            }
-            if (smokeLeft % 3 == 0) {
-                level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, getX(), getY() + 0.3D, getZ(), 1, 0.1D, 0.1D, 0.1D, 0.01D);
-            }
+            com.tacztycoon.support.FireSupport.signalSmoke(level, position().add(0.0D, 0.25D, 0.0D), markerRgb, smokeLeft % 2 == 0 ? 2 : 1);
             if (smokeLeft <= 0) {
                 discard();
             }

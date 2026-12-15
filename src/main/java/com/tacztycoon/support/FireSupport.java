@@ -189,6 +189,21 @@ public final class FireSupport {
                 0.9F + level.random.nextFloat() * 0.2F);
     }
 
+    /** Coloured signal smoke at `at`, sent to every player within 320 blocks (vanilla only sends particles 32 blocks). */
+    public static void signalSmoke(ServerLevel level, Vec3 at, int rgb, int puffs) {
+        float r = ((rgb >> 16) & 255) / 255.0F, g = ((rgb >> 8) & 255) / 255.0F, b = (rgb & 255) / 255.0F;
+        for (ServerPlayer p : level.players()) {
+            if (p.distanceToSqr(at) > 320.0D * 320.0D) {
+                continue;
+            }
+            for (int i = 0; i < puffs; i++) {
+                level.sendParticles(p, com.tacztycoon.registry.ModParticles.MARKER_SMOKE.get(), true,
+                        at.x + (level.random.nextDouble() - 0.5D) * 0.5D, at.y, at.z + (level.random.nextDouble() - 0.5D) * 0.5D,
+                        0, r, g, b, 1.0D);
+            }
+        }
+    }
+
     /** UAV recon: every hostile within the radius glows (through walls) for a while. Returns how many. */
     public static int uav(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
