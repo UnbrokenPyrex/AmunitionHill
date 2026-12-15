@@ -268,6 +268,7 @@ STAGES = {
     'events': (-85, -85), 'ruins': (0, 90), 'evac': (-85, 90),
 }
 STAGE_Y = {}
+FLAT = set()
 
 
 def P(stage, dx, dy, dz):
@@ -293,6 +294,7 @@ def fill_box(x0, y0, z0, x1, y1, z1, block):
 
 
 def flatten(stage, dx0, dz0, dx1, dz1, top='minecraft:grass_block'):
+    FLAT.add(stage)
     x0, y, z0 = P(stage, dx0, 0, dz0)
     x1, _, z1 = P(stage, dx1, 0, dz1)
     fill_box(x0, y, z0, x1, y + 28, z1, 'minecraft:air')
@@ -648,8 +650,10 @@ def scene_breach():
         'setblock %s minecraft:lantern' % S('breach', 1, 2, 4))
     spectator(0)
     hud(False)
-    x, y, z = P('breach', 5, 0, 6)  # side-on, so the zombie does not hide the door it is hitting
-    tp(x + 0.5, y + 0.2, z + 0.2, at=P('breach', 0.2, 1.1, 3.4))
+    # side-on, so the zombie does not hide the door, and more than 7 blocks out: the breach test shuts in
+    # whoever is within 6 blocks of its spot, and that must be the villager, not the camera
+    x, y, z = P('breach', 8, 0, 5)
+    tp(x + 0.5, y + 0.2, z + 0.5, at=P('breach', 0.2, 1.1, 3.4))
     time.sleep(3)
     with Take('breach', 'a horde juggernaut breaks the door down (doors only, never walls)') as t:
         off = log_size()
@@ -663,10 +667,12 @@ def scene_breach():
 
 
 def scene_horde():
-    go('field')
+    go('vehicles')  # inland, away from the sea
+    if 'vehicles' not in FLAT:
+        flatten('vehicles', -28, -40, 28, 30)
     cmd('time set 12400')
     survivor()
-    x, y, z = P('field', 0, 0, 4)
+    x, y, z = P('vehicles', 0, 0, -5)
     tp(x + 0.5, y, z + 0.5, 0, 2)
     gun('tacztycoon:warden', 75)
     hud(True)
@@ -786,6 +792,9 @@ def main():
         'difficulty normal', 'weather clear', 'time set 3000')
     find_anchor()
     only = os.environ.get('SCENES')
+    if not only and os.path.exists('.github/scripts/video_scenes.txt'):
+        only = open('.github/scripts/video_scenes.txt').read().strip()
+        say('only these scenes:', only)
     for s in SCENES:
         if only and s.__name__ not in only.split(','):
             continue
