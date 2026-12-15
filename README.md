@@ -7,6 +7,14 @@ climb five business ranks, and spend your money at a **Shopkeeper** NPC on machi
 gun enchantments and supplies. Kit yourself out with Tinkers'-forged and Chlorophyte gun parts, tactical armour and hand grenades,
 and roll out in **armoured vehicles**: a technical, a utility truck, an APC and a battle tank.
 
+## Showcase
+
+[![TaCZ Tycoon in action: the factory, the Blaze Thrower, the battle tank, a horde night, base defence, a door breach and the evac. Click for the full video.](docs/showcase.gif)](docs/showcase.mp4)
+
+**[Watch the full 60-second showcase](docs/showcase.mp4)** (MP4, 720p, 9 MB): the arms factory, the Blaze Thrower, armoured
+vehicles, horde nights under the blood moon, base defence, world events, the wasteland and Operation Last Stand's evac.
+Everything in it is real gameplay, recorded on a test server.
+
 ## Requirements
 
 | Mod | Version | Needed? |
