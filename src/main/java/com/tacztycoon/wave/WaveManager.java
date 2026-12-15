@@ -181,15 +181,27 @@ public final class WaveManager {
      */
     @Nullable
     public static TycoonEnemy breachTest(ServerLevel level, BlockPos pos) {
+        return breachTest(level, pos, "juggernaut");
+    }
+
+    /** As above with any kind of enemy (by id, e.g. soldier_zombie); spectators never count as shut in. */
+    public static TycoonEnemy breachTest(ServerLevel level, BlockPos pos, String kindId) {
+        EnemyKind kind = EnemyKind.JUGGERNAUT;
+        for (EnemyKind k : EnemyKind.values()) {
+            if (k.id.equals(kindId) || k.name().equalsIgnoreCase(kindId)) {
+                kind = k;
+            }
+        }
         Wave w = new Wave(UUID.randomUUID(), level, pos, 1, true);
         w.tier = 99;
         w.wave = 1;
         w.lonelyTicks = -1200; // no players near: give it a minute and a half before the test wave gives up
         WAVES.put(w.id, w);
         BlockPos spot = findSpot(level, pos, level.getRandom(), 4, 7);
-        TycoonEnemy mob = w.spawnOne(EnemyKind.JUGGERNAUT, spot != null ? spot : pos);
+        TycoonEnemy mob = w.spawnOne(kind, spot != null ? spot : pos);
         List<net.minecraft.world.entity.LivingEntity> shutIn = new ArrayList<>(level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-                new net.minecraft.world.phys.AABB(pos).inflate(6.0D), e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.monster.Enemy)));
+                new net.minecraft.world.phys.AABB(pos).inflate(6.0D), e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.monster.Enemy)
+                        && !e.isSpectator()));
         if (shutIn.isEmpty()) {
             // nobody there: shut a villager in at the spot (stand it on the block above)
             net.minecraft.world.entity.npc.Villager v = EntityType.VILLAGER.create(level);
@@ -206,7 +218,7 @@ public final class WaveManager {
             mob.setTarget(shutIn.get(0));
             BREACH_TARGETS.put(mob.getUUID(), shutIn.get(0).getUUID());
         }
-        TaczTycoon.LOGGER.info("TaCZ Tycoon breach test at {}: {}, {} shut in, target {}", pos.toShortString(), mob != null ? "juggernaut at "
+        TaczTycoon.LOGGER.info("TaCZ Tycoon breach test at {}: {}, {} shut in, target {}", pos.toShortString(), mob != null ? kind.id + " at "
                 + mob.blockPosition().toShortString() : "no juggernaut", shutIn.size(), mob == null || mob.getTarget() == null ? "none"
                 : mob.getTarget().getType().getDescriptionId());
         return mob;

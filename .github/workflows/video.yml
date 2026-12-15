@@ -1,0 +1,172 @@
+name: Showcase video
+
+# Films the TaCZ Tycoon showcase footage on a real (software-rendered) client: a scripted camera run through the
+# mod's features (.github/scripts/video_director.py), recorded with the game's own sound, once in 16:9 and once in
+# 9:16. The raw takes are pushed to the video-raw-landscape / video-raw-portrait branches for editing.
+on:
+  push:
+    branches: [video]
+    paths:
+      - '.github/workflows/video.yml'
+      - '.github/scripts/video_*'
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: 'Only these scenes (comma separated function names), empty = all'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Build the mod (with the recording time-scale hook)
+        run: gradle build --no-daemon -x test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-jar
+          path: build/libs/*.jar
+
+  record:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: landscape
+            size: 1280x720
+          - name: portrait
+            size: 720x1280
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      VIDEO_SIZE: ${{ matrix.size }}
+      SLOW: '2.5'
+      SCENES: ${{ github.event.inputs.scenes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-jar
+          path: jar
+      - name: Keep only the mod jar
+        run: |
+          find jar -name '*-sources.jar' -delete -o -name '*-dev*.jar' -delete
+          ls -la jar
+      - name: Install a virtual display, sound server, recorder and the portablemc launcher
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-utils imagemagick xdotool ffmpeg pulseaudio x11-xserver-utils > /dev/null
+          pip install --user -q portablemc
+      - name: Install Forge server and mods
+        env:
+          TACZ_VERSION: latest
+        run: |
+          mkdir -p server/mods client/mods
+          cd server
+          curl -sSLfo installer.jar https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-installer.jar
+          java -jar installer.jar --installServer > install.log 2>&1 || (tail -n 50 install.log; exit 1)
+          echo "eula=true" > eula.txt
+          printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=8\nsimulation-distance=5\nlevel-seed=ammunitionhill\ndifficulty=normal\nallow-flight=true\n' > server.properties
+          cp ../jar/*.jar mods/
+          echo "-Dtacztycoon.timescale.file=/tmp/timescale" >> user_jvm_args.txt
+          mkdir -p config
+          printf '[worldEvents]\n\tenabled = false\n[defence]\n\tbreachTicksPerHardness = 30\n' > config/tacztycoon-common.toml
+          cd ..
+          python3 .github/scripts/fetch_mods.py server/mods
+          cp server/mods/*.jar client/mods/
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:6\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:2\nfov:0.0\nmipmapLevels:4\nsoundCategory_master:1.0\nsoundCategory_music:0.0\nsoundCategory_record:0.0\nsoundCategory_weather:0.0\nsoundCategory_ambient:0.5\nnarrator:0\nrenderClouds:"fancy"\nbobView:false\nchatVisibility:2\npauseOnLostFocus:false\nentityShadows:true\n' > client/options.txt
+      - name: Start server and client, film the takes
+        run: |
+          set +e
+          SW=${VIDEO_SIZE%x*}; SH=${VIDEO_SIZE#*x}
+          Xvfb :99 -screen 0 ${VIDEO_SIZE}x24 > /dev/null 2>&1 &
+          export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
+          sleep 2; xset m 1 1 || echo "::warning::could not turn off pointer acceleration"
+          pulseaudio -D --exit-idle-time=-1 --disallow-exit 2>&1 | tail -n 3
+          sleep 2
+          pactl load-module module-null-sink sink_name=vsink sink_properties=device.description=vsink
+          pactl set-default-sink vsink
+          if pactl info > /dev/null 2>&1; then export AUDIO=1; echo "sound: recording vsink"; else echo "::warning::no sound server"; fi
+          cmd() { cat >> server/cmds.txt; }
+          touch server/cmds.txt
+          ( cd server && tail -n +1 -f cmds.txt | timeout 4200 nice -n 10 ./run.sh nogui > console.log 2>&1 ) &
+          for i in $(seq 1 160); do grep -q "Done (" server/logs/latest.log 2>/dev/null && break; sleep 5; done
+          grep -q "Done (" server/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 server/console.log; }
+          echo "server up"
+          ~/.local/bin/portablemc --main-dir "$PWD/client" start forge::1.20.1-47.3.0 -u TycoonCI --resolution "$VIDEO_SIZE" \
+              --jvm-arg=-Xmx5G --jvm-arg=-Xms2G --jvm-arg=-Dtacztycoon.timescale.file=/tmp/timescale \
+              --jvm-arg=-Dtacztycoon.notoasts=true --join-server 127.0.0.1 > client/console.log 2>&1 &
+          for i in $(seq 1 150); do
+            grep -q "TycoonCI joined the game" server/logs/latest.log 2>/dev/null && break
+            sleep 5
+          done
+          mkdir -p takes
+          if ! grep -q "TycoonCI joined the game" server/logs/latest.log; then
+            echo "::error::client never joined"; tail -n 60 client/console.log; import -window root takes/no_join.png
+            exit 1
+          fi
+          echo "client joined"
+          grep -iE "openal|sound engine|audio device" client/logs/latest.log | head -n 5
+          sleep 40
+          import -window root takes/00_joined.png
+          python3 .github/scripts/video_director.py 2>&1 | tee takes/director.log
+          import -window root takes/99_end.png
+          echo "stop" | cmd
+          sleep 15
+          pkill -f portablemc; pkill -f "TycoonCI" ; sleep 3
+          grep -E "time scale" client/logs/latest.log | tail -n 4
+          grep -E "TaCZ Tycoon|Exception|has the following entity data|nearest minecraft|Could not spread|Can't keep up" server/logs/latest.log | cut -c1-260 | tail -n 120
+      - name: Measure, compress and publish the takes
+        if: always()
+        run: |
+          [ -d takes ] || exit 0
+          mkdir -p out
+          cd takes
+          for f in *.mkv; do
+            [ -f "$f" ] || continue
+            n=${f%.mkv}
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            uniq=$(ffmpeg -nostats -i "$f" -an -vf mpdecimate -f null - 2>&1 | grep -oE 'frame= *[0-9]+' | tail -n 1 | grep -oE '[0-9]+')
+            echo "$n: ${dur}s, ${uniq} distinct frames ($(python3 -c "print(round(${uniq:-0}/max(float('${dur:-1}'),0.1),1))") fps)" | tee -a ../out/fps.txt
+            ffmpeg -y -loglevel error -i "$f" -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "../out/$n.mp4"
+            if [ "$(stat -c %s "../out/$n.mp4")" -gt 90000000 ]; then
+              ffmpeg -y -loglevel error -i "$f" -c:v libx264 -preset medium -crf 25 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "../out/$n.mp4"
+            fi
+          done
+          cp -f index.json director.log *.png ../out/ 2>/dev/null
+          cd ../out
+          ls -la
+          git init -q -b "video-raw-${{ matrix.name }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Raw ${{ matrix.name }} takes from ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "video-raw-${{ matrix.name }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-logs-${{ matrix.name }}
+          path: |
+            client/logs/
+            client/console.log
+            server/logs/
+            takes/director.log
+          if-no-files-found: ignore
