@@ -667,7 +667,7 @@ jobs:
             echo "weather clear" | cmd
             echo "forceload add 864 944 1072 1072" | cmd
             for i in 0 1 2 3 4 5; do
-              echo "summon minecraft:husk $((979 + i * 3)).5 -60 1000.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"fstest\"]}" | cmd
+              echo "summon minecraft:husk $((988 + i * 3)).5 -60 1003.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"fstest\"]}" | cmd
             done
             echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:airstrike_marker" | cmd
             xdotool mousemove 640 360; sleep 0.5
@@ -675,7 +675,8 @@ jobs:
             sleep 3
             xdotool click 3
             sleep 2.4
-            echo "tp TycoonCI 986.5 -57 1040.5 facing 962 -49 1000" | cmd
+            echo "gamemode spectator TycoonCI" | cmd
+            echo "tp TycoonCI 996.5 -57 1040.5 facing 972 -49 1000" | cmd
             shot 140_airstrike_smoke 1
             shot 141_airstrike_jet_inbound 2.7
             shot 142_airstrike_jet_overhead 0.4
@@ -688,6 +689,7 @@ jobs:
             shot 147_artillery_b 1.2
             shot 148_artillery_c 1.2
             # the UAV Uplink marks husks behind a wall
+            echo "gamemode creative TycoonCI" | cmd
             sleep 4
             echo "fill 985 -60 1018 1005 -55 1018 minecraft:stone_bricks" | cmd
             for i in 0 1 2 3 4; do
