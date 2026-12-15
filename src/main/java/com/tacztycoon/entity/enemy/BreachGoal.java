@@ -41,6 +41,8 @@ public class BreachGoal extends Goal {
     private int stage = -1;
     private int approach;
     private int ticks;
+    private BlockPos badDoor;
+    private int badUntil;
     /** canUse runs every other tick (Mob.serverAiStep); look about once a second, from a different call for each mob. */
     private int check;
 
@@ -119,14 +121,9 @@ public class BreachGoal extends Goal {
             }
         }
         doors.sort(Comparator.comparingDouble(p -> p.distSqr(target)));
-        for (int i = 0; i < Math.min(3, doors.size()); i++) {
-            BlockPos d = doors.get(i);
-            if (d.distSqr(from) <= 4) {
-                return d; // right there
-            }
-            Path to = mob.getNavigation().createPath(d, 1);
-            if (to != null && to.canReach()) {
-                return d;
+        for (BlockPos d : doors) {
+            if (!d.equals(badDoor) || mob.tickCount > badUntil) {
+                return d; // a door it could not get to last time is skipped for half a minute
             }
         }
         return null;
@@ -153,7 +150,7 @@ public class BreachGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        if (block == null || mob.getTarget() == null || !mob.getTarget().isAlive() || approach > 200) {
+        if (block == null || mob.getTarget() == null || !mob.getTarget().isAlive() || approach > 400) {
             return false;
         }
         BlockState s = mob.level().getBlockState(block);
@@ -213,6 +210,10 @@ public class BreachGoal extends Goal {
 
     @Override
     public void stop() {
+        if (block != null && approach > 400) {
+            badDoor = block;
+            badUntil = mob.tickCount + 600;
+        }
         if (block != null) {
             mob.level().destroyBlockProgress(mob.getId(), block, -1);
         }
