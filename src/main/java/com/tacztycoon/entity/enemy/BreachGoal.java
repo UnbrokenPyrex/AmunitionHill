@@ -41,8 +41,7 @@ public class BreachGoal extends Goal {
     private int stage = -1;
     private int approach;
     private int ticks;
-    private BlockPos badDoor;
-    private int badUntil;
+    private final java.util.Map<BlockPos, Integer> bad = new java.util.HashMap<>();
     /** canUse runs every other tick (Mob.serverAiStep); look about once a second, from a different call for each mob. */
     private int check;
 
@@ -109,11 +108,12 @@ public class BreachGoal extends Goal {
         return false;
     }
 
-    /** The closed door (its lower half) near {@code from} that it can walk up to, the one nearest the target first. */
+    /** The closed door (its lower half) nearest the target, skipping doors it recently failed to reach. */
     private BlockPos door(BlockPos from, BlockPos target) {
         Level level = mob.level();
         List<BlockPos> doors = new ArrayList<>();
-        for (BlockPos p : BlockPos.betweenClosed(from.offset(-6, -2, -6), from.offset(6, 2, 6))) {
+        // the doors into wherever the target is: within 10 blocks of it
+        for (BlockPos p : BlockPos.betweenClosed(target.offset(-10, -3, -10), target.offset(10, 3, 10))) {
             BlockState s = level.getBlockState(p);
             if (s.is(BlockTags.DOORS) && s.hasProperty(DoorBlock.HALF) && s.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER
                     && s.hasProperty(DoorBlock.OPEN) && !s.getValue(DoorBlock.OPEN) && canBreak(level, p, s)) {
@@ -121,9 +121,10 @@ public class BreachGoal extends Goal {
             }
         }
         doors.sort(Comparator.comparingDouble(p -> p.distSqr(target)));
+        bad.values().removeIf(until -> until < mob.tickCount);
         for (BlockPos d : doors) {
-            if (!d.equals(badDoor) || mob.tickCount > badUntil) {
-                return d; // a door it could not get to last time is skipped for half a minute
+            if (!bad.containsKey(d)) {
+                return d; // a door it could not get to is skipped for half a minute
             }
         }
         return null;
@@ -211,8 +212,7 @@ public class BreachGoal extends Goal {
     @Override
     public void stop() {
         if (block != null && approach > 400) {
-            badDoor = block;
-            badUntil = mob.tickCount + 600;
+            bad.put(block, mob.tickCount + 600);
         }
         if (block != null) {
             mob.level().destroyBlockProgress(mob.getId(), block, -1);
