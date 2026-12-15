@@ -1,0 +1,4 @@
+01_fps_blaze_thrower: 31.666000s, 427 distinct frames (13.5 fps)
+02_zombie_technical: 35.166000s, 504 distinct frames (14.3 fps)
+03_breach: 22.666000s, 370 distinct frames (16.3 fps)
+04_horde_fight: 63.700000s, 1143 distinct frames (17.9 fps)
