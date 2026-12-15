@@ -1,8 +1,11 @@
 """CI only: films the TaCZ Tycoon showcase. Drives a running server (commands appended to server/cmds.txt) and a
 running client on the Xvfb display :99 (xdotool), and records each shot ("take") with ffmpeg (screen + game sound).
 
-Env: VIDEO_SIZE = 1280x720 | 720x1280, AUDIO = 1 when a PulseAudio sink "vsink" is recording the game.
-Writes takes/<n>_<name>.mkv and takes/index.json (marks: seconds into each take where something happens).
+While a take is filmed the game runs SLOW times slower (the mod's -Dtacztycoon.timescale.file hook): a software
+renderer then draws enough frames per game second, and the edit speeds each take back up by its "scale".
+Env: VIDEO_SIZE = 1280x720 | 720x1280, AUDIO = 1 when the PulseAudio sink "vsink" carries the game's sound,
+     SLOW = time scale while filming (default 2.5), SCENES = only these scene functions.
+Writes takes/<n>_<name>.mkv and takes/index.json (marks: game seconds into each take).
 """
 import json
 import math
@@ -15,12 +18,15 @@ import traceback
 
 W, H = map(int, os.environ.get('VIDEO_SIZE', '1280x720').split('x'))
 AUDIO = os.environ.get('AUDIO') == '1'
+SLOW = float(os.environ.get('SLOW', '2.5'))
+SCALE_FILE = '/tmp/timescale'
 LOG = 'server/logs/latest.log'
 CMDS = 'server/cmds.txt'
 OUT = 'takes'
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time()
 index = []
+cur = {'scale': 1.0}
 
 
 def say(*a):
@@ -62,14 +68,16 @@ def wait_log(pattern, offset, timeout=20.0):
 def query(command, pattern, timeout=8.0):
     off = log_size()
     cmd(command)
-    return wait_log(pattern, off, timeout)
+    return wait_log(pattern, off, timeout * cur['scale'])
 
 
 POS = r'has the following entity data: \[(-?[\d.E-]+)d, (-?[\d.E-]+)d, (-?[\d.E-]+)d\]'
 
 
-def pos_of(selector):
-    m = query('data get entity %s Pos' % selector, POS, 5)
+def pos_of(selector, near_player=True):
+    """Position of an entity; sort=nearest / distance= are measured from the player, not the world spawn."""
+    c = ('execute at TycoonCI run data get entity %s Pos' if near_player else 'data get entity %s Pos') % selector
+    m = query(c, POS, 5)
     return tuple(float(v) for v in m.groups()) if m else None
 
 
@@ -79,6 +87,19 @@ def xdo(*args):
 
 def key(k):
     xdo('key', k)
+
+
+# ---- time ---------------------------------------------------------------------------------------------------
+def set_scale(s):
+    with open(SCALE_FILE, 'w') as f:
+        f.write('%.3f\n' % s)
+    cur['scale'] = s
+    time.sleep(1.2)
+
+
+def wait(game_seconds):
+    """Sleeps for this many GAME seconds (longer in real time while the game runs slow)."""
+    time.sleep(game_seconds * cur['scale'])
 
 
 # ---- camera -------------------------------------------------------------------------------------------------
@@ -93,10 +114,6 @@ def hud(on):
         time.sleep(0.2)
 
 
-def look(yaw, pitch):
-    cam['yaw'], cam['pitch'] = yaw, pitch
-
-
 def yaw_pitch(fr, to):
     dx, dy, dz = to[0] - fr[0], to[1] - fr[1], to[2] - fr[2]
     yaw = math.degrees(math.atan2(-dx, dz))
@@ -105,15 +122,16 @@ def yaw_pitch(fr, to):
 
 
 def tp(x, y, z, yaw=None, pitch=None, at=None, who='TycoonCI'):
-    """Puts the camera somewhere. `at` = a point to look at (eye height is 1.62 above the feet)."""
+    """Puts the camera somewhere (feet position). `at` = a point to look at (eyes are 1.62 above the feet)."""
     if at is not None:
         yaw, pitch = yaw_pitch((x, y + 1.62, z), at)
     cmd('tp %s %.2f %.2f %.2f %.1f %.1f' % (who, x, y, z, yaw, pitch))
-    look(yaw, pitch)
+    cam['yaw'], cam['pitch'] = yaw, pitch
 
 
-def pan(dyaw, dpitch, seconds, keys=()):
-    """Turns the camera smoothly by mouse (and holds movement keys meanwhile)."""
+def pan(dyaw, dpitch, game_seconds, keys=()):
+    """Turns the camera smoothly by mouse (and holds movement keys meanwhile), over this many game seconds."""
+    seconds = game_seconds * cur['scale']
     for k in keys:
         xdo('keydown', k)
     steps = max(1, int(seconds / 0.03))
@@ -135,18 +153,25 @@ def pan(dyaw, dpitch, seconds, keys=()):
     cam['pitch'] += dpitch
 
 
-def hold(keys, seconds):
+def hold(keys, game_seconds):
     for k in keys:
         xdo('keydown', k)
-    time.sleep(seconds)
+    wait(game_seconds)
     for k in keys:
         xdo('keyup', k)
 
 
-def aim(point, seconds, eye):
+def aim(point, game_seconds, eye, lo=-14.0, hi=22.0):
     yaw, pitch = yaw_pitch(eye, point)
+    pitch = max(lo, min(hi, pitch))
     d = (yaw - cam['yaw'] + 180) % 360 - 180
-    pan(d, pitch - cam['pitch'], seconds)
+    pan(d, pitch - cam['pitch'], game_seconds)
+
+
+def fire(game_seconds):
+    xdo('mousedown', 1)
+    wait(game_seconds)
+    xdo('mouseup', 1)
 
 
 def spectator(speed):
@@ -158,10 +183,12 @@ def spectator(speed):
         xdo('click', '--repeat', speed, '--delay', 15, 4)
 
 
-def survivor():
-    cmd('gamemode survival TycoonCI', 'effect give TycoonCI minecraft:resistance 1000 4 true',
-        'effect give TycoonCI minecraft:saturation 1000 1 true', 'effect give TycoonCI minecraft:regeneration 1000 2 true',
-        'effect give TycoonCI minecraft:night_vision 1000 0 true')
+def survivor(night_vision=False):
+    cmd('gamemode survival TycoonCI', 'effect clear TycoonCI', 'effect give TycoonCI minecraft:resistance 100000 4 true',
+        'effect give TycoonCI minecraft:saturation 100000 1 true',
+        'effect give TycoonCI minecraft:regeneration 100000 2 true')
+    if night_vision:
+        cmd('effect give TycoonCI minecraft:night_vision 100000 0 true')
     time.sleep(1)
 
 
@@ -174,13 +201,15 @@ def gun(gid, ammo, mode='AUTO'):
 class Take:
     n = 0
 
-    def __init__(self, name, note=''):
+    def __init__(self, name, note='', scale=None):
         Take.n += 1
         self.name = '%02d_%s' % (Take.n, name)
         self.note = note
         self.marks = []
+        self.scale = SLOW if scale is None else scale
 
     def __enter__(self):
+        set_scale(self.scale)
         args = ['ffmpeg', '-y', '-loglevel', 'error', '-thread_queue_size', '2048', '-f', 'x11grab', '-framerate', '30',
                 '-video_size', '%dx%d' % (W, H), '-draw_mouse', '0', '-i', ':99.0']
         if AUDIO:
@@ -191,12 +220,13 @@ class Take:
         args.append(os.path.join(OUT, self.name + '.mkv'))
         self.proc = subprocess.Popen(args, stdin=subprocess.PIPE)
         self.t = time.time()
-        say('rec', self.name)
+        say('rec', self.name, 'x%.2f' % self.scale)
         time.sleep(0.3)
         return self
 
     def mark(self, label):
-        self.marks.append((label, round(time.time() - self.t, 2)))
+        """Marks are in GAME seconds into the take (real time divided by the scale)."""
+        self.marks.append((label, round((time.time() - self.t) / self.scale, 2)))
 
     def __exit__(self, *exc):
         try:
@@ -205,24 +235,31 @@ class Take:
             self.proc.wait(timeout=30)
         except Exception:  # noqa: BLE001
             self.proc.kill()
-        index.append({'take': self.name, 'note': self.note, 'length': round(time.time() - self.t, 2),
-                      'marks': self.marks, 'error': None if exc[0] is None else repr(exc[1])})
+        index.append({'take': self.name, 'note': self.note, 'scale': self.scale,
+                      'length_game': round((time.time() - self.t) / self.scale, 2), 'marks': self.marks,
+                      'error': None if exc[0] is None else repr(exc[1])})
         json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'), indent=1)
         say('stop', self.name)
+        set_scale(1.0)
         return False
 
 
 # ---- the world ----------------------------------------------------------------------------------------------
 A = [0, 64, 0]
+STAGES = {
+    'base': (0, 0), 'field': (75, 0), 'vehicles': (-80, 0), 'defence': (0, -80), 'breach': (75, -80),
+    'events': (-85, -85), 'ruins': (0, 90), 'evac': (-85, 90),
+}
+STAGE_Y = {}
 
 
 def P(stage, dx, dy, dz):
     ox, oz = STAGES[stage]
-    return A[0] + ox + dx, A[1] + dy, A[2] + oz + dz
+    return A[0] + ox + dx, STAGE_Y.get(stage, A[1]) + dy, A[2] + oz + dz
 
 
 def S(stage, dx, dy, dz):
-    return '%d %d %d' % P(stage, dx, dy, dz)
+    return '%d %d %d' % tuple(int(math.floor(v)) for v in P(stage, dx, dy, dz))
 
 
 def fill_box(x0, y0, z0, x1, y1, z1, block):
@@ -242,33 +279,47 @@ def flatten(stage, dx0, dz0, dx1, dz1, top='minecraft:grass_block'):
     x0, y, z0 = P(stage, dx0, 0, dz0)
     x1, _, z1 = P(stage, dx1, 0, dz1)
     fill_box(x0, y, z0, x1, y + 28, z1, 'minecraft:air')
-    fill_box(x0, y - 5, z0, x1, y - 2, z1, 'minecraft:dirt')
+    fill_box(x0, y - 7, z0, x1, y - 2, z1, 'minecraft:dirt')
     fill_box(x0, y - 1, z0, x1, y - 1, z1, top)
+    time.sleep(1.5)
+    cmd('kill @e[type=item]')
 
 
-def go(stage, dx=0, dy=12, dz=0, wait=6):
-    """Fly the (spectator) camera over a stage so its chunks load, before building there."""
+def ground(x, z, tries=3):
+    """Ground height near x z (lowest of a few spreadplayers drops, so a tree top does not count)."""
+    ys = []
+    for _ in range(tries):
+        cmd('spreadplayers %d %d 0 6 false TycoonCI' % (x, z))
+        time.sleep(1.5)
+        p = pos_of('TycoonCI', near_player=False)
+        if p and abs(p[0] - x) < 12 and abs(p[2] - z) < 12:
+            ys.append(int(math.floor(p[1])))
+    return min(ys) if ys else None
+
+
+def go(stage, wait_s=5):
+    """Takes the camera over a stage so its chunks load, then measures the stage's ground height once."""
     spectator(0)
-    x, y, z = P(stage, dx, dy, dz)
-    tp(x + 0.5, y, z + 0.5, 0, 60)
-    time.sleep(wait)
-
-
-STAGES = {
-    'base': (0, 0), 'field': (75, 0), 'vehicles': (-80, 0), 'defence': (0, -80), 'breach': (75, -80),
-    'events': (-85, -85), 'ruins': (0, 90), 'evac': (-85, 90),
-}
+    ox, oz = STAGES[stage]
+    x, z = A[0] + ox, A[2] + oz
+    tp(x + 0.5, 150, z + 0.5, 0, 60)
+    time.sleep(wait_s)
+    if stage not in STAGE_Y:
+        y = ground(x, z)
+        STAGE_Y[stage] = y if y is not None else A[1]
+        say('stage', stage, 'ground', STAGE_Y[stage])
+    spectator(0)
 
 
 def find_anchor():
     m = query('locate biome minecraft:plains', r'The nearest minecraft:plains is at \[(-?\d+), (?:~|-?\d+), (-?\d+)\]', 60)
     x, z = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
     say('plains at', x, z)
-    cmd('gamemode creative TycoonCI', 'spreadplayers %d %d 0 1 false TycoonCI' % (x, z))
-    time.sleep(8)
-    p = pos_of('TycoonCI')
-    if p:
-        A[:] = [int(math.floor(p[0])), int(math.floor(p[1])), int(math.floor(p[2]))]
+    cmd('gamemode spectator TycoonCI')
+    tp(x + 0.5, 160, z + 0.5, 0, 60)
+    time.sleep(10)
+    y = ground(x, z)
+    A[:] = [x, y if y is not None else 64, z]
     say('anchor', A)
 
 
@@ -278,9 +329,14 @@ def build_base():
     flatten('base', -24, -12, 24, 36)
     b = lambda dx, dy, dz: S('base', dx, dy, dz)  # noqa: E731
     x0, y0, z0 = P('base', -12, -1, -6)
-    x1, _, z1 = P('base', 14, -1, 12)
+    x1, _, z1 = P('base', 14, -1, 10)
     fill_box(x0, y0, z0, x1, y0, z1, 'minecraft:polished_andesite')
-    fill_box(x0, y0 + 1, z0, x1, y0 + 5, z0, 'minecraft:gray_concrete')
+    # a workshop: dark oak back wall with spruce posts, lanterns and an awning
+    fill_box(x0, y0 + 1, z0, x1, y0 + 5, z0, 'minecraft:dark_oak_planks')
+    for dx in range(-12, 15, 4):
+        cmd('fill %s %s minecraft:stripped_spruce_log' % (b(dx, 0, -6), b(dx, 4, -6)))
+        cmd('setblock %s minecraft:spruce_trapdoor[half=top,facing=south,open=false]' % b(dx, 4, -5))
+        cmd('setblock %s minecraft:lantern[hanging=true]' % b(dx, 3, -5))
     machines = ['combustion_generator', 'arms_foundry', 'rifling_lathe', 'arms_fabricator', 'cartridge_loader',
                 'gunsmith_bench', 'drafting_table']
     for i, m in enumerate(machines):
@@ -290,11 +346,9 @@ def build_base():
         'GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,TycoonParts:{receiver:"tacztycoon:elite_receiver",'
         'barrel:"tacztycoon:chlorophyte_gun_barrel",barrels:1,trigger:"tacztycoon:cobalt_gun_trigger",'
         'stock:"tacztycoon:military_stock"}}}]}}' % b(2, 0, 0))
-    # lamps and Create machinery along the back wall
-    for dx in (-11, -5, 1, 7, 13):
-        cmd('setblock %s minecraft:lantern' % b(dx, 0, -5))
-    cmd('setblock %s create:water_wheel[axis=x]' % b(-11, 1, -4), 'setblock %s create:shaft[axis=x]' % b(-10, 1, -4),
-        'setblock %s create:large_cogwheel[axis=x]' % b(-9, 1, -4))
+    for dx, item in ((9, 'minecraft:barrel'), (10, 'minecraft:barrel'), (11, 'tacztycoon:shipping_crate'),
+                     (-11, 'minecraft:smithing_table'), (-10, 'minecraft:anvil')):
+        cmd('setblock %s %s' % (b(dx, 0, -4), item))
     run_base()
 
 
@@ -314,37 +368,39 @@ def run_base():
 
 
 def scene_base():
-    cmd('time set 3000')
+    cmd('time set 2500')
     run_base()
     spectator(2)
     hud(False)
-    x, y, z = P('base', -13, 2, 7)
-    tp(x + 0.5, y + 0.4, z + 0.5, 180, 16)
-    time.sleep(2.5)
+    x, y, z = P('base', -11, 0, 4)
+    tp(x + 0.5, y + 0.4, z + 0.5, 205, 18)
+    time.sleep(3)
     with Take('base_dolly', 'machines running; camera slides past the production line') as t:
-        time.sleep(0.6)
+        wait(0.4)
         t.mark('move')
-        pan(-6, 0, 8.0, keys=('d',))
-        time.sleep(0.5)
+        pan(-45, 2, 8.0, keys=('d',))
+        wait(0.4)
 
 
 def scene_turret():
     b = lambda dx, dy, dz: S('base', dx, dy, dz)  # noqa: E731
+    cmd('time set 4000')
     cmd('setblock %s tacztycoon:sentry_turret[facing=south]' % b(0, 0, 18),
         'data merge block %s {Energy:50000,Items:{Items:[{Slot:0,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:'
         '"tacz:ak47",GunFireMode:"AUTO",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}},{Slot:1,id:"tacz:ammo",Count:64b,'
         'tag:{AmmoId:"tacz:762x39"}},{Slot:2,id:"tacz:ammo",Count:64b,tag:{AmmoId:"tacz:762x39"}}]}}' % b(0, 0, 18))
+    spectator(0)
     hud(False)
-    x, y, z = P('base', -3, 0, 13)
-    tp(x + 0.5, y + 0.2, z + 0.5, at=P('base', 0, 1, 27))
-    time.sleep(1.5)
+    x, y, z = P('base', -2, 0, 15)
+    tp(x + 0.2, y - 0.2, z + 0.5, at=P('base', 0.5, 1.0, 26))
+    time.sleep(2)
     with Take('turret', 'sentry turret shoots down zombies') as t:
-        for i, (dx, dz) in enumerate([(-3, 26), (3, 28), (6, 25), (-6, 29), (1, 31)]):
+        for i, (dx, dz) in enumerate([(-2, 24), (2, 26), (4, 23), (-4, 27), (0, 29)]):
             kind = 'minecraft:husk' if i % 2 == 0 else 'tacztycoon:gunner_zombie'
-            cmd('summon %s %s {NoAI:1b,PersistenceRequired:1b,Tags:["vid"],Health:30f,Attributes:[{Name:'
-                '"generic.max_health",Base:30d}],Rotation:[180f,0f]}' % (kind, b(dx, 0, dz)))
+            cmd('summon %s %s {NoAI:1b,PersistenceRequired:1b,Tags:["vid"],Health:24f,Attributes:[{Name:'
+                '"generic.max_health",Base:24d}],Rotation:[180f,0f]}' % (kind, b(dx, 0, dz)))
         t.mark('targets')
-        pan(8, 0, 9.0)
+        pan(6, 0, 8.0)
     cmd('kill @e[tag=vid]', 'kill @e[type=item]')
 
 
@@ -352,64 +408,73 @@ def scene_aerial():
     cmd('time set 23300')
     spectator(6)
     hud(False)
-    x, y, z = P('base', -82, 26, 6)
-    tp(x + 0.5, y, z + 0.5, at=P('base', 0, 0, 6))
-    time.sleep(4)
+    x, y, z = P('base', -84, 24, 4)
+    tp(x + 0.5, y, z + 0.5, at=P('base', 0, 0, 4))
+    time.sleep(5)
     with Take('aerial', 'sunrise drone flight over the plains to the base'):
-        time.sleep(0.5)
-        pan(0, 18, 11.0, keys=('w',))
-        time.sleep(0.4)
+        wait(0.3)
+        pan(0, 16, 11.0, keys=('w',))
+        wait(0.3)
 
 
 def scene_fps():
     go('field')
     flatten('field', -24, -24, 24, 34)
-    cmd('time set 6000', 'kill @e[type=item]')
+    cmd('time set 6000')
     survivor()
     x, y, z = P('field', 0, 0, 0)
     tp(x + 0.5, y, z + 0.5, 0, 3)
     gun('tacztycoon:blaze_thrower', 150)
     hud(True)
-    time.sleep(3)
+    time.sleep(4)
     eye = (x + 0.5, y + 1.62, z + 0.5)
     with Take('fps_blaze_thrower', 'first person: the Blaze Thrower against a pack of husks') as t:
-        for dx, dz in [(-5, 17), (-1, 19), (3, 16), (6, 20), (0, 23), (-8, 21)]:
+        for dx, dz in [(-5, 20), (-1, 22), (3, 19), (6, 23), (0, 26), (-8, 24)]:
             cmd('summon minecraft:husk %s {PersistenceRequired:1b,Tags:["vid"]}' % S('field', dx, 0, dz))
-        time.sleep(3.5)
+        for _ in range(20):
+            p = pos_of('@e[tag=vid,sort=nearest,limit=1]')
+            if p and math.hypot(p[0] - eye[0], p[2] - eye[2]) < 13:
+                break
+            wait(0.4)
         t.mark('fire')
         for k in range(4):
             p = pos_of('@e[tag=vid,sort=nearest,limit=1]')
             if p:
-                aim((p[0], p[1] + 1.2, p[2]), 0.4, eye)
-            xdo('mousedown', 1)
-            time.sleep(1.3)
-            xdo('mouseup', 1)
-            time.sleep(0.3)
-        time.sleep(1.0)
+                if math.hypot(p[0] - eye[0], p[2] - eye[2]) < 3.5:
+                    break
+                aim((p[0], p[1] + 1.0, p[2]), 0.35, eye, -8, 12)
+            fire(1.2)
+            wait(0.25)
+        wait(1.0)
     cmd('kill @e[tag=vid]', 'kill @e[type=item]')
 
 
 def scene_vehicles():
     go('vehicles')
-    flatten('vehicles', -26, -34, 26, 30)
-    cmd('time set 7000', 'kill @e[type=item]')
+    flatten('vehicles', -28, -40, 28, 30)
+    cmd('time set 7000')
     lineup = [('technical', -11), ('utility_truck', -3.5), ('apc', 4.5), ('battle_tank', 14)]
     for v, dx in lineup:
         x, y, z = P('vehicles', 0, 0, 14)
-        cmd('summon tacztycoon:%s %.1f %d %.1f {Tags:["vshow"],Rotation:[155f,0f]}' % (v, x + dx, y, z + 0.5))
-    spectator(4)
+        cmd('summon tacztycoon:%s %.1f %d %.1f {Tags:["vshow"],Rotation:[160f,0f]}' % (v, x + dx, y, z + 0.5))
+    spectator(2)
     hud(False)
-    x, y, z = P('vehicles', -18, 3, 2)
-    tp(x + 0.5, y, z + 0.5, 0, 12)
+    x, y, z = P('vehicles', -16, 1, 5)
+    tp(x + 0.5, y, z + 0.5, 15, 10)
     time.sleep(3)
     with Take('vehicles_lineup', 'technical, utility truck, APC, battle tank'):
-        time.sleep(0.4)
-        pan(0, 0, 8.5, keys=('a',))
-        time.sleep(0.4)
-    # drive the tank (third person) and fire the cannon
+        wait(0.3)
+        pan(-12, 0, 9.0, keys=('a',))
+        wait(0.3)
+    # a target for the tank: a shed and a wreck straight ahead of it
+    cmd('kill @e[tag=vshow,type=!tacztycoon:battle_tank]')
+    tx, ty, tz = P('vehicles', 14, 0, -20)
+    cmd('fill %d %d %d %d %d %d minecraft:spruce_planks hollow' % (tx - 3, ty, tz - 3, tx + 3, ty + 4, tz + 3))
+    cmd('summon tacztycoon:wreck %d.5 %d %d.5 {Variant:"technical",Rotation:[40.0f,0.0f],Roll:5.0f}' % (tx - 7, ty, tz + 4))
+    cmd('data merge entity @e[type=tacztycoon:battle_tank,limit=1] {Rotation:[180f,0f]}')
     cmd('gamemode creative TycoonCI')
     time.sleep(1)
-    x, y, z = P('vehicles', 14, 0, 9)
+    x, y, z = P('vehicles', 14, 0, 10)
     tp(x, y, z + 0.5, 180, 0)
     time.sleep(1)
     cmd('ride TycoonCI mount @e[type=tacztycoon:battle_tank,limit=1,sort=nearest]')
@@ -417,55 +482,49 @@ def scene_vehicles():
     key('F5')
     time.sleep(1.5)
     with Take('tank_drive', 'third person: driving the battle tank and firing the 120 mm cannon') as t:
-        time.sleep(0.5)
-        hold(('w',), 3.0)
-        pan(-25, 4, 1.2, keys=('w', 'a'))
-        time.sleep(0.8)
+        wait(0.3)
+        hold(('w',), 2.2)
+        wait(0.6)
+        pan(0, 9, 0.8)
         t.mark('fire1')
-        xdo('mousedown', 1)
-        time.sleep(0.25)
-        xdo('mouseup', 1)
-        time.sleep(2.6)
-        pan(20, 0, 1.0)
+        fire(0.15)
+        wait(2.8)
         t.mark('fire2')
-        xdo('mousedown', 1)
-        time.sleep(0.25)
-        xdo('mouseup', 1)
-        time.sleep(2.5)
+        fire(0.15)
+        wait(2.6)
     key('F5')
     time.sleep(0.3)
     key('F5')
     time.sleep(0.3)
     cmd('ride TycoonCI dismount')
     time.sleep(1)
-    cmd('kill @e[tag=vshow]', 'kill @e[type=item]')
+    cmd('kill @e[tag=vshow]', 'kill @e[type=tacztycoon:wreck]', 'kill @e[type=item]')
 
 
 def scene_technical():
     cmd('kill @e[type=tacztycoon:technical]')
     survivor()
-    x, y, z = P('vehicles', 0, 0, -22)
+    x, y, z = P('vehicles', 0, 0, -10)
     tp(x + 0.5, y, z + 0.5, 0, 2)
     gun('tacztycoon:warden', 75)
     hud(True)
-    time.sleep(2.5)
+    time.sleep(3)
     eye = (x + 0.5, y + 1.62, z + 0.5)
-    tx, ty, tz = P('vehicles', 6, 0, 26)
+    tx, ty, tz = P('vehicles', 5, 0, 24)
     with Take('zombie_technical', 'a zombie-crewed technical charges; the Warden LMG answers') as t:
         cmd('tycoon wave vehicle %d %d %d technical' % (tx, ty, tz))
-        time.sleep(2.5)
+        wait(1.5)
         for k in range(4):
-            p = pos_of('@e[type=tacztycoon:technical,limit=1]')
+            p = pos_of('@e[type=tacztycoon:technical,sort=nearest,limit=1]')
             if p:
-                aim((p[0], p[1] + 1.4, p[2]), 0.4, eye)
+                aim((p[0], p[1] + 1.2, p[2]), 0.35, eye, -10, 10)
             t.mark('fire%d' % k)
-            xdo('mousedown', 1)
-            time.sleep(1.1)
-            xdo('mouseup', 1)
-            time.sleep(0.2)
+            fire(0.9)
+            wait(0.2)
         t.mark('wreck')
-        cmd('damage @e[type=tacztycoon:technical,limit=1] 2000 minecraft:explosion by TycoonCI')
-        time.sleep(3.5)
+        cmd('execute at TycoonCI run damage @e[type=tacztycoon:technical,sort=nearest,limit=1] 2000 '
+            'minecraft:explosion by TycoonCI')
+        wait(3.0)
     cmd('kill @e[type=#tacztycoon:armed_undead]', 'kill @e[type=tacztycoon:technical]', 'kill @e[type=item]')
 
 
@@ -478,133 +537,129 @@ def scene_ruins():
         cmd('place template tacztycoon:%s %s' % (name, S('ruins', dx, -1, 0)))
     time.sleep(4)
     cmd('kill @e[type=item]')
-    spectator(8)
+    spectator(5)
     hud(False)
-    x, y, z = P('ruins', -62, 13, -16)
-    tp(x + 0.5, y, z + 0.5, 0, 28)
+    x, y, z = P('ruins', -60, 10, -12)
+    tp(x + 0.5, y, z + 0.5, 0, 30)
     time.sleep(3)
     with Take('ruins', 'the wasteland: ruined house, gas station, roadblock, quarantine camp, crash site'):
-        time.sleep(0.3)
-        pan(0, 0, 13.0, keys=('a',))
-        time.sleep(0.3)
+        wait(0.3)
+        pan(0, 0, 14.0, keys=('a',))
+        wait(0.3)
 
 
 def scene_events():
     go('events')
     flatten('events', -45, -25, 50, 55)
-    cmd('time set 9500', 'kill @e[type=item]')
+    cmd('time set 9500')
     spectator(0)
     hud(False)
     cx, cy, cz = P('events', 0, 0, 0)
-    x, y, z = P('events', -7, 0, -11)
-    tp(x + 0.5, y + 0.5, z + 0.5, at=(cx + 0.5, cy + 60, cz + 0.5))
+    x, y, z = P('events', -2, 0, -3)
+    tp(x + 0.5, y + 0.2, z + 0.5, at=(cx + 0.5, cy + 40, cz + 0.5))
     time.sleep(2)
     with Take('supply_drop', 'a supply drop parachutes in with a red flare') as t:
         cmd('tycoon admin event at supply_drop %d %d %d' % (cx, cy, cz))
-        time.sleep(1.0)
-        start = cam['pitch']
-        target = yaw_pitch((x + 0.5, y + 2.1, z + 0.5), (cx + 0.5, cy + 1, cz + 0.5))[1]
-        pan(0, target - start, 15.0)
+        wait(1.0)
+        target = yaw_pitch((x + 0.5, y + 1.82, z + 0.5), (cx + 0.5, cy + 1, cz + 0.5))[1]
+        pan(0, target - cam['pitch'], 15.0)
         t.mark('landed?')
-        time.sleep(4.0)
+        wait(4.0)
     sx, sy, sz = P('events', 28, 0, 30)
     cmd('tycoon admin event at crash_site %d %d %d' % (sx, sy, sz))
-    spectator(3)
-    x, y, z = P('events', 10, 9, 10)
+    spectator(2)
+    x, y, z = P('events', 18, 3, 18)
     tp(x + 0.5, y, z + 0.5, at=(sx, sy + 1, sz))
-    time.sleep(4)
+    time.sleep(5)
     with Take('crash_site', 'a helicopter crash site, guarded'):
-        pan(-14, 2, 7.5, keys=('d',))
+        pan(-16, 2, 8.0, keys=('d',))
     vx, vy, vz = P('events', -28, 0, 32)
     cmd('tycoon admin event at convoy %d %d %d' % (vx, vy, vz))
-    x, y, z = P('events', -12, 7, 14)
+    x, y, z = P('events', -20, 3, 22)
     tp(x + 0.5, y, z + 0.5, at=(vx, vy + 1, vz))
-    time.sleep(4)
+    time.sleep(5)
     with Take('convoy', 'a wrecked convoy to scavenge'):
-        pan(14, 2, 7.5, keys=('a',))
+        pan(16, 2, 8.0, keys=('a',))
     cmd('tycoon admin event clear', 'kill @e[type=#tacztycoon:armed_undead]', 'kill @e[type=item]')
 
 
 def scene_breach():
     go('breach')
     flatten('breach', -16, -16, 16, 20)
-    cmd('time set 11000', 'kill @e[type=item]')
+    cmd('time set 11000')
     x0, y0, z0 = P('breach', -3, -1, -3)
     x1, y1, z1 = P('breach', 3, 4, 3)
     cmd('fill %d %d %d %d %d %d minecraft:oak_planks hollow' % (x0, y0, z0, x1, y1, z1))
-    cmd('fill %s %s minecraft:oak_log' % (S('breach', -3, 0, -3), S('breach', -3, 3, -3)),
-        'fill %s %s minecraft:oak_log' % (S('breach', 3, 0, -3), S('breach', 3, 3, -3)),
-        'fill %s %s minecraft:oak_log' % (S('breach', -3, 0, 3), S('breach', -3, 3, 3)),
-        'fill %s %s minecraft:oak_log' % (S('breach', 3, 0, 3), S('breach', 3, 3, 3)))
+    for cx, cz in ((-3, -3), (3, -3), (-3, 3), (3, 3)):
+        cmd('fill %s %s minecraft:oak_log' % (S('breach', cx, 0, cz), S('breach', cx, 3, cz)))
     cmd('setblock %s minecraft:oak_door[facing=south,half=lower,hinge=left,open=false]' % S('breach', 0, 0, 3),
         'setblock %s minecraft:oak_door[facing=south,half=upper,hinge=left,open=false]' % S('breach', 0, 1, 3),
         'setblock %s minecraft:glass_pane' % S('breach', -2, 1, 3), 'setblock %s minecraft:glass_pane' % S('breach', 2, 1, 3),
         'setblock %s minecraft:lantern' % S('breach', 1, 2, 4))
     spectator(0)
     hud(False)
-    x, y, z = P('breach', 5, 1, 9)
-    tp(x + 0.5, y + 0.3, z + 0.5, at=P('breach', 0, 1, 3))
+    x, y, z = P('breach', 4, 0, 8)
+    tp(x + 0.5, y + 0.4, z + 0.5, at=P('breach', 0.5, 1.2, 3))
     time.sleep(3)
     with Take('breach', 'a horde juggernaut breaks the door down (doors only, never walls)') as t:
         off = log_size()
         cmd('tycoon admin breach %s' % S('breach', 0, -1, 0))
-        m = wait_log(r'goes for minecraft:oak_door', off, 30)
+        m = wait_log(r'goes for minecraft:oak_door', off, 30 * cur['scale'])
         t.mark('goes_for' if m else 'no_goes_for')
-        m = wait_log(r'broke through minecraft:oak_door', off, 50)
+        m = wait_log(r'broke through minecraft:oak_door', off, 50 * cur['scale'])
         t.mark('broke' if m else 'not_broken')
-        time.sleep(4)
+        wait(3)
     cmd('kill @e[type=#tacztycoon:armed_undead]', 'kill @e[type=minecraft:villager]', 'kill @e[type=item]')
 
 
 def scene_horde():
     go('field')
-    cmd('time set 12400', 'kill @e[type=item]')
+    cmd('time set 12400')
     survivor()
     x, y, z = P('field', 0, 0, 4)
     tp(x + 0.5, y, z + 0.5, 0, 2)
     gun('tacztycoon:warden', 75)
     hud(True)
-    time.sleep(2)
+    time.sleep(3)
     eye = (x + 0.5, y + 1.62, z + 0.5)
     cmd('tycoon wave start TycoonCI 3')
-    # wait until the first armed zombies are close
-    for _ in range(30):
+    for _ in range(40):
         p = pos_of('@e[type=#tacztycoon:armed_undead,sort=nearest,limit=1]')
-        if p and math.hypot(p[0] - eye[0], p[2] - eye[2]) < 24:
+        if p and math.hypot(p[0] - eye[0], p[2] - eye[2]) < 22:
             break
         time.sleep(1)
     with Take('horde_fight', 'horde wave: armed zombies close in at sunset, shots telegraphed by red lasers') as t:
         for k in range(7):
-            p = pos_of('@e[type=#tacztycoon:armed_undead,sort=nearest,limit=1]')
+            p = pos_of('@e[type=#tacztycoon:armed_undead,sort=nearest,limit=1,distance=..40]')
             if p:
-                aim((p[0], p[1] + 1.3, p[2]), 0.5, eye)
+                aim((p[0], p[1] + 1.2, p[2]), 0.45, eye, -10, 10)
             t.mark('burst%d' % k)
-            xdo('mousedown', 1)
-            time.sleep(0.8)
-            xdo('mouseup', 1)
-            time.sleep(0.6)
-        time.sleep(1)
+            fire(0.7)
+            wait(0.5)
+        wait(0.8)
     cmd('tycoon wave stop', 'kill @e[type=#tacztycoon:armed_undead]', 'kill @e[type=item]')
 
 
 def scene_blood_moon():
-    cmd('time set 162000')
     spectator(0)
     hud(False)
+    cmd('gamerule doDaylightCycle true', 'time set 150000')
+    time.sleep(6)
+    cmd('time set 162000')
     x, y, z = P('field', 0, 1, -10)
     tp(x + 0.5, y, z + 0.5, 0, -2)
-    time.sleep(4)
+    time.sleep(8)
     with Take('blood_moon', 'horde night: the sky turns red under a blood moon'):
-        time.sleep(0.5)
-        pan(10, -80, 8.0)
-        time.sleep(0.5)
-    cmd('tycoon wave stop', 'kill @e[type=#tacztycoon:armed_undead]')
+        wait(0.4)
+        pan(8, -82, 8.0)
+        wait(0.6)
+    cmd('gamerule doDaylightCycle false', 'tycoon wave stop', 'kill @e[type=#tacztycoon:armed_undead]')
 
 
 def scene_defence():
     go('defence')
     flatten('defence', -24, -16, 24, 40)
-    cmd('time set 18000', 'kill @e[type=item]')
+    cmd('time set 18000')
     d = lambda dx, dy, dz: S('defence', dx, dy, dz)  # noqa: E731
     cmd('fill %s %s tacztycoon:reinforced_concrete' % (d(-14, 0, 0), d(14, 2, 0)),
         'fill %s %s tacztycoon:reinforced_concrete' % (d(-14, 0, -4), d(-14, 2, -1)),
@@ -616,44 +671,44 @@ def scene_defence():
         'fill %s %s tacztycoon:sandbags' % (d(-12, 1, 2), d(-10, 1, 2)),
         'fill %s %s tacztycoon:sandbags' % (d(10, 1, 2), d(12, 1, 2)),
         'fill %s %s tacztycoon:barbed_wire' % (d(-13, 0, 5), d(13, 0, 5)),
-        'fill %s %s minecraft:air' % (d(-1, 0, 5), d(1, 0, 5)),
-        'setblock %s tacztycoon:landmine' % d(-5, 0, 8), 'setblock %s tacztycoon:landmine' % d(5, 0, 8),
-        'setblock %s tacztycoon:landmine' % d(0, 0, 9), 'setblock %s tacztycoon:landmine' % d(-9, 0, 10),
-        'setblock %s tacztycoon:landmine' % d(9, 0, 10),
-        'setblock %s tacztycoon:claymore[facing=south]' % d(-8, 0, 7),
-        'setblock %s tacztycoon:claymore[facing=south]' % d(8, 0, 7),
+        'fill %s %s tacztycoon:barbed_wire' % (d(-13, 0, 6), d(13, 0, 6)),
+        'setblock %s tacztycoon:landmine' % d(-5, 0, 9), 'setblock %s tacztycoon:landmine' % d(5, 0, 9),
+        'setblock %s tacztycoon:landmine' % d(0, 0, 10), 'setblock %s tacztycoon:landmine' % d(-2, 0, 12),
+        'setblock %s tacztycoon:landmine' % d(3, 0, 13), 'setblock %s tacztycoon:landmine' % d(-7, 0, 11),
+        'setblock %s tacztycoon:landmine' % d(8, 0, 11),
+        'setblock %s tacztycoon:claymore[facing=south]' % d(-9, 0, 8),
+        'setblock %s tacztycoon:claymore[facing=south]' % d(9, 0, 8),
         'fill %s %s tacztycoon:wooden_barricade' % (d(-12, 0, -3), d(-10, 1, -3)),
-        'setblock %s tacztycoon:spotlight' % d(-7, 3, 0), 'data merge block %s {Energy:20000}' % d(-7, 3, 0),
-        'setblock %s tacztycoon:spotlight' % d(7, 3, 0), 'data merge block %s {Energy:20000}' % d(7, 3, 0))
-    for v, dx, dz, yaw, roll in [('apc', -18, 22, 30, 4), ('technical', 18, 20, -70, -6), ('battle_tank', -4, 34, 10, 3)]:
+        'setblock %s tacztycoon:spotlight' % d(-6, 3, 0), 'data merge block %s {Energy:20000}' % d(-6, 3, 0),
+        'setblock %s tacztycoon:spotlight' % d(6, 3, 0), 'data merge block %s {Energy:20000}' % d(6, 3, 0))
+    for v, dx, dz, yaw, roll in [('apc', -16, 22, 30, 4), ('technical', 16, 20, -70, -6), ('battle_tank', -3, 32, 10, 3)]:
         x, y, z = P('defence', dx, 0, dz)
         cmd('summon tacztycoon:wreck %d.5 %d %d.5 {Variant:"%s",Rotation:[%.1ff,0.0f],Roll:%.1ff}' % (x, y, z, v, yaw, roll))
     survivor()
     hud(False)
     x, y, z = P('defence', 0, 3, 0)  # on top of the wall, above the gate
-    tp(x + 0.5, y, z + 0.5, 0, 14)
-    time.sleep(4)
+    tp(x + 0.5, y, z + 0.5, 0, 16)
+    time.sleep(5)
     with Take('defence_night', 'night attack on a fortified wall: spotlights, barbed wire, landmines, claymores') as t:
-        for dx, dz in [(-9, 26), (-4, 29), (0, 25), (4, 30), (8, 27), (-12, 32), (12, 31), (2, 34)]:
+        for dx, dz in [(-6, 20), (-2, 23), (1, 19), (4, 24), (7, 21), (-9, 25), (9, 26), (0, 28), (-4, 30), (5, 30)]:
             cmd('summon minecraft:husk %s {PersistenceRequired:1b,Tags:["vid"]}' % d(dx, 0, dz))
         t.mark('husks')
-        time.sleep(4)
-        pan(-12, 4, 6.0)
-        pan(20, 0, 8.0)
-        time.sleep(4)
+        wait(3)
+        pan(-10, 4, 5.0)
+        pan(18, 0, 7.0)
+        wait(3)
     cmd('kill @e[tag=vid]', 'kill @e[type=item]')
 
 
 def scene_evac():
     go('evac')
     flatten('evac', -30, -30, 30, 30)
-    cmd('time set 20000', 'kill @e[type=item]')
+    cmd('time set 20000')
     bx, by, bz = P('evac', 0, 0, 0)
     cmd('setblock %d %d %d tacztycoon:evac_beacon[facing=north]' % (bx, by, bz))
     survivor()
     x, y, z = P('evac', 0, 0, -9)
     tp(x + 0.5, y, z + 0.5, 0, 0)
-    gun('tacztycoon:warden', 75)
     cmd('tycoon admin finale start TycoonCI %d %d %d' % (bx, by, bz))
     time.sleep(8)
     cmd('tycoon admin finale dawn')
@@ -662,14 +717,19 @@ def scene_evac():
     x, y, z = P('evac', -15, 0, -15)
     tp(x + 0.5, y, z + 0.5, at=(bx + 0.5, by + 5, bz + 0.5))
     with Take('evac_landing', 'dawn: the evac helicopter comes in and lands at the beacon') as t:
-        time.sleep(7)
+        wait(7)
         pan(4, 4, 8.0)
         t.mark('landed?')
-        time.sleep(3)
-    with Take('evac_takeoff', 'aboard: the helicopter lifts off') as t:
+        wait(3)
+    with Take('evac_takeoff', 'aboard: the helicopter lifts off (third person)') as t:
         cmd('tycoon admin finale board')
         t.mark('board')
-        time.sleep(11)
+        wait(1.0)
+        key('F5')
+        wait(9)
+    key('F5')
+    time.sleep(0.3)
+    key('F5')
     key('Escape')
     time.sleep(1)
     cmd('tycoon admin finale status')
@@ -680,6 +740,7 @@ SCENES = [build_base, scene_base, scene_turret, scene_aerial, scene_fps, scene_v
 
 
 def main():
+    set_scale(1.0)
     cmd('gamerule sendCommandFeedback false', 'gamerule announceAdvancements false', 'gamerule doDaylightCycle false',
         'gamerule doWeatherCycle false', 'gamerule doMobSpawning false', 'gamerule doFireTick false',
         'gamerule doImmediateRespawn true', 'gamerule keepInventory true', 'gamerule mobGriefing true',
@@ -697,6 +758,8 @@ def main():
             for k in ('w', 'a', 's', 'd'):
                 xdo('keyup', k)
             xdo('mouseup', 1)
+            set_scale(1.0)
+    set_scale(1.0)
     say('done')
 
 

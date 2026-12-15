@@ -20,7 +20,26 @@ permissions:
   contents: write
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Build the mod (with the recording time-scale hook)
+        run: gradle build --no-daemon -x test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-jar
+          path: build/libs/*.jar
+
   record:
+    needs: build
     strategy:
       fail-fast: false
       matrix:
@@ -33,6 +52,7 @@ jobs:
     timeout-minutes: 80
     env:
       VIDEO_SIZE: ${{ matrix.size }}
+      SLOW: '2.5'
       SCENES: ${{ github.event.inputs.scenes }}
     steps:
       - uses: actions/checkout@v4
@@ -42,11 +62,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Get the released mod jar
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-jar
+          path: jar
+      - name: Keep only the mod jar
         run: |
-          git fetch -q origin builds:builds
-          JAR=$(git ls-tree --name-only builds | grep '\.jar$' | sort -V | tail -n 1)
-          mkdir -p jar && git show "builds:$JAR" > "jar/$JAR"
+          find jar -name '*-sources.jar' -delete -o -name '*-dev*.jar' -delete
           ls -la jar
       - name: Install a virtual display, sound server, recorder and the portablemc launcher
         run: |
@@ -64,12 +86,13 @@ jobs:
           echo "eula=true" > eula.txt
           printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=8\nsimulation-distance=5\nlevel-seed=ammunitionhill\ndifficulty=normal\nallow-flight=true\n' > server.properties
           cp ../jar/*.jar mods/
+          echo "-Dtacztycoon.timescale.file=/tmp/timescale" >> user_jvm_args.txt
           mkdir -p config
           printf '[worldEvents]\n\tenabled = false\n' > config/tacztycoon-common.toml
           cd ..
           python3 .github/scripts/fetch_mods.py server/mods
           cp server/mods/*.jar client/mods/
-          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:8\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:2\nfov:0.0\nmipmapLevels:4\nsoundCategory_master:1.0\nsoundCategory_music:0.0\nsoundCategory_record:0.0\nsoundCategory_weather:0.0\nsoundCategory_ambient:0.5\nnarrator:0\nrenderClouds:"fancy"\nbobView:false\nchatVisibility:2\npauseOnLostFocus:false\nentityShadows:true\n' > client/options.txt
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:6\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:30\nguiScale:2\nfov:0.0\nmipmapLevels:4\nsoundCategory_master:1.0\nsoundCategory_music:0.0\nsoundCategory_record:0.0\nsoundCategory_weather:0.0\nsoundCategory_ambient:0.5\nnarrator:0\nrenderClouds:"fancy"\nbobView:false\nchatVisibility:2\npauseOnLostFocus:false\nentityShadows:true\n' > client/options.txt
       - name: Start server and client, film the takes
         run: |
           set +e
@@ -88,7 +111,8 @@ jobs:
           grep -q "Done (" server/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 server/console.log; }
           echo "server up"
           ~/.local/bin/portablemc --main-dir "$PWD/client" start forge::1.20.1-47.3.0 -u TycoonCI --resolution "$VIDEO_SIZE" \
-              --jvm-arg=-Xmx5G --jvm-arg=-Xms2G --join-server 127.0.0.1 > client/console.log 2>&1 &
+              --jvm-arg=-Xmx5G --jvm-arg=-Xms2G --jvm-arg=-Dtacztycoon.timescale.file=/tmp/timescale \
+              --jvm-arg=-Dtacztycoon.notoasts=true --join-server 127.0.0.1 > client/console.log 2>&1 &
           for i in $(seq 1 150); do
             grep -q "TycoonCI joined the game" server/logs/latest.log 2>/dev/null && break
             sleep 5
@@ -107,7 +131,8 @@ jobs:
           echo "stop" | cmd
           sleep 15
           pkill -f portablemc; pkill -f "TycoonCI" ; sleep 3
-          grep -E "TaCZ Tycoon|Exception|has the following entity data|nearest minecraft" server/logs/latest.log | cut -c1-260 | tail -n 120
+          grep -E "time scale" client/logs/latest.log | tail -n 4
+          grep -E "TaCZ Tycoon|Exception|has the following entity data|nearest minecraft|Could not spread|Can't keep up" server/logs/latest.log | cut -c1-260 | tail -n 120
       - name: Measure, compress and publish the takes
         if: always()
         run: |
