@@ -1,0 +1,243 @@
+{
+ "id": "fire_support",
+ "title": "Fire Support",
+ "icon": "tacztycoon:tactical_flashlight",
+ "order": 6,
+ "quests": [
+  {
+   "id": "fs_flashlight",
+   "x": 0,
+   "y": 1,
+   "icon": "tacztycoon:tactical_flashlight",
+   "title": "Lights On",
+   "subtitle": "Tactical Flashlight",
+   "text": [
+    "Hold a Tactical Flashlight and use it to switch it on: it throws real light where you point it, up to",
+    "32 blocks, and a little around you. No more torches in your hand while you clear a dark ruin.",
+    "The Shopkeeper sells them, or craft one from glowstone, iron, redstone and a button."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:tactical_flashlight",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:glowstone_dust",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "fs_fog",
+   "x": 1,
+   "y": 0,
+   "icon": "minecraft:gray_stained_glass",
+   "title": "Dead Fog",
+   "subtitle": "Survive a fog night",
+   "text": [
+    "From day 3, about one night in eight (never a horde night) a thick fog rolls in at dusk. You cannot",
+    "see 20 blocks, and extra dead walk in it. The radio warns you when it comes and when it lifts.",
+    "Night-vision goggles (the Heavy Tactical Helmet) cut through the dark, not the fog."
+   ],
+   "needs": [
+    "fs_flashlight"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/dead_fog"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    },
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "fs_supply",
+   "x": 1,
+   "y": 2,
+   "icon": "tacztycoon:supply_flare",
+   "title": "Special Delivery",
+   "subtitle": "Supply flare",
+   "text": [
+    "Throw a Supply Flare where you want it. Green smoke marks the spot and Hilltop drops a crate on a",
+    "parachute a few seconds later."
+   ],
+   "needs": [
+    "fs_flashlight"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/special_delivery"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "fs_uav",
+   "x": 2,
+   "y": 3,
+   "icon": "tacztycoon:uav_uplink",
+   "title": "Eye in the Sky",
+   "subtitle": "UAV Uplink",
+   "text": [
+    "Use a UAV Uplink: every hostile within 96 blocks glows through walls for 30 seconds.",
+    "Use one before a horde wave to see where they come from."
+   ],
+   "needs": [
+    "fs_supply"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/eye_in_the_sky"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 500
+    }
+   ]
+  },
+  {
+   "id": "fs_artillery",
+   "x": 2,
+   "y": 1,
+   "icon": "tacztycoon:artillery_marker",
+   "title": "Steel Rain",
+   "subtitle": "Artillery",
+   "text": [
+    "Throw an Artillery Marker: orange smoke, and a few seconds later a battery puts twelve shells into the",
+    "area around it. Strikes never hurt players, villagers or your NPCs, and never break blocks.",
+    "After a strike you wait 45 seconds before you can call the next one."
+   ],
+   "needs": [
+    "fs_supply"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/steel_rain"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "fs_airstrike",
+   "x": 3,
+   "y": 1,
+   "icon": "tacztycoon:airstrike_marker",
+   "title": "Danger Close",
+   "subtitle": "Airstrike",
+   "text": [
+    "Throw an Airstrike Marker. Red smoke, then an attack jet comes in over your shoulder and lays a line",
+    "of bombs across the marker. Throw it ahead of you, toward the horde."
+   ],
+   "needs": [
+    "fs_artillery"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/danger_close"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 2000
+    },
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "fs_mastery",
+   "x": 3,
+   "y": 3,
+   "icon": "tacz:modern_kinetic_gun",
+   "title": "Weapon Mastery",
+   "subtitle": "Gold on one gun",
+   "text": [
+    "Every gun counts the kills made with it: Bronze at 25, Silver at 100, Gold at 250 and Diamond at 750.",
+    "The gun's name takes its rank's colour and the tooltip shows the count. Get one gun to Gold."
+   ],
+   "needs": [
+    "fs_uav"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/mastery_gold"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 5000
+    },
+    {
+     "type": "xp",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "fs_diamond",
+   "x": 4,
+   "y": 2,
+   "icon": "minecraft:diamond",
+   "title": "Old Faithful",
+   "subtitle": "Diamond mastery",
+   "text": [
+    "750 kills with one gun."
+   ],
+   "needs": [
+    "fs_mastery",
+    "fs_airstrike"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "tacztycoon:main/mastery_diamond"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 25000
+    },
+    {
+     "type": "xp",
+     "count": 40
+    }
+   ]
+  }
+ ]
+}

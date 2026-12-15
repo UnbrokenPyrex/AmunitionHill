@@ -202,6 +202,8 @@ patchouli
 kubejs
 lootjs
 almost-unified|almostunified
+?simple-backups
+?visual-workbench
 
 ## Client: looks and sound
 embeddium !client
@@ -221,6 +223,9 @@ toast-control !client
 ?visuality|visuality-forge !client
 ?betterf3 !client
 ?ding !client
+?particle-rain !client
+?eating-animation !client
+?legendary-tooltips !client
 default-options
 
 ## Performance

@@ -236,6 +236,26 @@ Between horde nights the radio is busy: every 8 to 16 minutes (`worldEvents.minM
 
 Each event is announced in chat with its distance and direction, and a **compass strip** at the top of the screen points to it. The **Field Radio** shows every event on a sweeping radar with its distance, time left and reward; click one to make the compass point there. The first player to open the **Supply Crate** (or break the nest) secures the event and its cash (`worldEvents.rewardMultiplier`). Events last 20 minutes (`lifetimeMinutes`). Admins: `/tycoon admin event list|clear|next|start <type> <player>|at <type> <pos>`.
 
+## Fire support
+
+Bought from the Shopkeeper (Gear tab). Throw a marker and the call goes out to *Hilltop*:
+
+| Item | Price / rank | What comes |
+|---|---|---|
+| **Airstrike Marker** (red smoke) | $2,800, rank 3 | An A-10-style attack jet comes in over your shoulder and drops a line of 6 bombs across the marker |
+| **Artillery Marker** (orange smoke) | $1,500, rank 2 | 12 shells land within 9 blocks of the marker over about 6 seconds |
+| **Supply Flare** (green smoke) | $900, rank 1 | A supply crate parachutes onto the flare |
+| **UAV Uplink** | $400, rank 1 | Every hostile within 96 blocks glows through walls for 30 seconds |
+
+Bombs and shells never hurt players, villagers, the Tycoon NPCs, tame pets, vehicles or loot on the ground, and never break blocks (`fireSupport.hitsPlayers`, `fireSupport.breaksBlocks`). After an airstrike or artillery call you wait 45 seconds (`fireSupport.cooldownSeconds`). Admins: `/tycoon admin support <airstrike|artillery|supply> <pos>`, `/tycoon admin uav <player>`.
+
+## Night ops and weapon mastery
+
+- **Tactical Flashlight**: use it to switch it on. It lights the spot you point at (up to 32 blocks) and the air a few blocks in front of you, with real block light that follows your aim (`nightOps.flashlightLights`). Crafted from glowstone dust, iron, redstone and a button, or $120 from the Shopkeeper.
+- **Night-vision goggles**: the Heavy Tactical Helmet's night vision now shows a green twin-tube NVG view when it is dark (toggle with a key in Controls, unbound by default).
+- **Dead Fog nights**: from day 3, about one night in eight (never a horde night) a fog rolls in at dusk: 20 blocks of sight, and extra zombies walk in it until dawn (`nightOps.fogChance`, `fogFromDay`, `fogWalkers`). Admins: `/tycoon admin fog on|off|auto`.
+- **Weapon mastery**: every gun counts the kills made with it: **Bronze** at 25, **Silver** at 100, **Gold** at 250 and **Diamond** at 750. The gun's name takes the rank's colour and its tooltip shows the count and the next rank (`mastery.enabled`).
+
 ## The wasteland
 
 Five more structures dot the Overworld: **ruined houses**, **gas stations**, **military roadblocks** (sandbags, wire and mines included), **quarantine camps** (with a spotlight on the watchtower) and **old crash sites**. Their chests hold food, ammo, scrap and parts, and the burnt-out **wrecks** beside them (technicals, trucks, APCs, tanks, helicopters; solid cover) can be stripped once for scrap, plates, wheels, fuel and sometimes a working gun: use one. Ten **survivor journals** are hidden in them, telling what happened from the ground.
