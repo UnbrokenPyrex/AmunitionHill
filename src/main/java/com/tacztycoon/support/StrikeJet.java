@@ -86,7 +86,9 @@ public class StrikeJet extends Entity {
                 TaczTycoon.LOGGER.info("TaCZ Tycoon fire support: the jet released its first bomb at {}", FireSupport.fmt(position()));
             }
         }
-        if (along > 130.0D || tickCount > 160) {
+        // gone once past the target, or about to fly into chunks that do not tick (it would hang there)
+        if (along > 130.0D || tickCount > 160
+                || (dropped >= bombs && !FireSupport.ticking((ServerLevel) level(), position().add(v.scale(2.0D))))) {
             discard();
         }
     }

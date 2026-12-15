@@ -162,8 +162,12 @@ public final class FireSupport {
         }
         d = d.normalize();
         double alt = Math.min(target.y + 38.0D, level.getMaxBuildHeight() - 6);
-        // close enough to start inside the caller's simulation distance, so the jet is ticking from the first tick
-        Vec3 start = new Vec3(target.x - d.x * 110.0D, alt, target.z - d.z * 110.0D);
+        // start inside loaded, ticking chunks (the caller's simulation distance), so the jet flies from its first tick
+        double back = 110.0D;
+        while (back > 40.0D && !ticking(level, new Vec3(target.x - d.x * back, alt, target.z - d.z * back))) {
+            back -= 10.0D;
+        }
+        Vec3 start = new Vec3(target.x - d.x * back, alt, target.z - d.z * back);
         StrikeJet jet = ModEntities.STRIKE_JET.get().create(level);
         if (jet == null) {
             return;
@@ -183,6 +187,9 @@ public final class FireSupport {
         }
         int flight = 24;
         Vec3 start = hit.add(-Math.cos(heading) * 30.0D, 75.0D, -Math.sin(heading) * 30.0D);
+        if (!ticking(level, start)) {
+            start = hit.add(0.0D, 75.0D, 0.0D); // the battery's side is not loaded: bring it straight down
+        }
         s.setup(start, hit.subtract(start).scale(1.0D / flight), true, caller);
         level.addFreshEntity(s);
         level.playSound(null, hit.x, hit.y + 2.0D, hit.z, ModSounds.ARTILLERY_INCOMING.get(), SoundSource.HOSTILE, 4.0F,
@@ -266,6 +273,11 @@ public final class FireSupport {
     public static void onServerStopped(ServerStoppedEvent event) {
         PENDING.clear();
         LAST_STRIKE.clear();
+    }
+
+    /** True when entities at `v` are ticking (an entity added anywhere else would hang in the air until a player came). */
+    static boolean ticking(ServerLevel level, Vec3 v) {
+        return level.isPositionEntityTicking(net.minecraft.core.BlockPos.containing(v.x, 64.0D, v.z));
     }
 
     static String fmt(Vec3 v) {
