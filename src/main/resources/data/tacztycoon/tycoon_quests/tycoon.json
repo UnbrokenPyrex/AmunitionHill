@@ -1050,7 +1050,7 @@
       "title": "Fortress",
       "subtitle": "",
       "text": [
-        "Get some reinforced concrete: the horde cannot dig through it."
+        "Get some reinforced concrete: explosions do not touch it."
       ],
       "needs": [
         "turret"

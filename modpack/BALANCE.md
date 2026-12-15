@@ -67,13 +67,13 @@ the Overlord's shield takes off 20% of damage instead of 40%.
 | Outbreaks | day 7+; the nest keeps 3 armed undead out (+1 per 10 days, up to 8), one every 8-13 s | `outbreakFromDay` |
 | Convoys | day 25+; a technical, a utility truck from day 35, an APC from day 50 | `convoyFromDay` |
 | Rewards | $200 / $500 / $600 / $1,000, doubled in endless mode | `rewardMultiplier` |
-| The horde digs | from horde night 21; blocks up to hardness 3; 60 ticks per hardness point (planks 6 s, half for heavies), x4 for sandbags and barricades | `breachFromHorde`, `breachMaxHardness`, `breachTicksPerHardness` |
+| The horde breaks doors | from horde night 21; wooden doors only (never other blocks, iron doors or steel gates); 9 s per door, half for heavies | `breachFromHorde`, `breachMaxHardness`, `breachTicksPerHardness` |
 
 ## Where the settings live
 
 | What | File |
 |---|---|
-| When armed undead come, horde nights (waves, size, bosses, zombie vehicles), world events, horde breaching, hardcore, no ready-made tools | `overrides/config/tacztycoon-common.toml` |
+| When armed undead come, horde nights (waves, size, bosses, zombie vehicles), world events, horde door-breaking, hardcore, no ready-made tools | `overrides/config/tacztycoon-common.toml` |
 | Mob difficulty growth | `overrides/config/improvedmobs/common.toml` |
 | Revives | `overrides/config/hardcorerevival-common.toml` |
 | Waystone XP costs | `overrides/config/waystones-common.toml` |

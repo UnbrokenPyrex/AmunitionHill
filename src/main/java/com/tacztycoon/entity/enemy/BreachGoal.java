@@ -9,7 +9,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
@@ -22,9 +25,10 @@ import java.util.EnumSet;
 import java.util.List;
 
 /**
- * Horde nights: an armed undead that cannot reach its target walks to the closest spot it can get to and hits the block in
- * its way until it breaks (cracks show as it goes). Only weak blocks (config breachMaxHardness), never horde_proof blocks or
- * blocks with contents; horde_tough blocks take four times as long and the heavy kinds work twice as fast.
+ * Horde nights: an armed undead that cannot reach its target looks for a door near where it got stuck and beats it down
+ * (cracks show as it goes). Only doors (#minecraft:doors) up to config breachMaxHardness - wooden doors, never iron doors,
+ * the Steel Gate or anything in #tacztycoon:horde_proof - and never any other block. Doors in #tacztycoon:horde_tough take
+ * four times as long; the heavy kinds work twice as fast.
  */
 public class BreachGoal extends Goal {
     private static int logged;
@@ -73,16 +77,15 @@ public class BreachGoal extends Goal {
             return why("it can walk there", t);
         }
         BlockPos from = path != null && path.getEndNode() != null ? path.getEndNode().asBlockPos() : mob.blockPosition();
-        BlockPos hit = obstacle(from, t.blockPosition());
+        BlockPos hit = door(from, t.blockPosition());
         if (hit == null && !from.equals(mob.blockPosition())) {
-            hit = obstacle(mob.blockPosition(), t.blockPosition());
-            from = mob.blockPosition();
+            hit = door(mob.blockPosition(), t.blockPosition());
         }
         if (hit == null) {
-            return why("nothing to break next to " + from.toShortString() + (path == null ? " (no path)" : ""), t);
+            return why("no door near " + from.toShortString() + (path == null ? " (no path)" : ""), t);
         }
         block = hit;
-        stand = from;
+        stand = hit;
         progress = 0;
         approach = 0;
         stage = -1;
@@ -94,46 +97,44 @@ public class BreachGoal extends Goal {
         return true;
     }
 
-    /** A few lines in the log about why a horde zombie is not breaking anything (for testing). */
+    /** A few lines in the log about why a horde zombie is not breaking a door down (for testing). */
     private boolean why(String reason, LivingEntity t) {
         if (debug < 8 && mob.wave() != null && mob.kind() == EnemyKind.JUGGERNAUT) {
             debug++;
-            TaczTycoon.LOGGER.info("TaCZ Tycoon: a {} at {} does not dig: {} (target {})", mob.kind().id, mob.blockPosition().toShortString(),
+            TaczTycoon.LOGGER.info("TaCZ Tycoon: a {} at {} breaks no door: {} (target {})", mob.kind().id, mob.blockPosition().toShortString(),
                     reason, t == null ? "none" : t.getType().getDescriptionId());
         }
         return false;
     }
 
-    /** The breakable block next to {@code from} that stands between it and the target (feet first, then head height). */
-    private BlockPos obstacle(BlockPos from, BlockPos target) {
-        List<BlockPos> around = new ArrayList<>();
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                if (dx != 0 || dz != 0) {
-                    around.add(from.offset(dx, 0, dz));
-                }
+    /** The closed door (its lower half) near {@code from} that it can walk up to, the one nearest the target first. */
+    private BlockPos door(BlockPos from, BlockPos target) {
+        Level level = mob.level();
+        List<BlockPos> doors = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(from.offset(-6, -2, -6), from.offset(6, 2, 6))) {
+            BlockState s = level.getBlockState(p);
+            if (s.is(BlockTags.DOORS) && s.hasProperty(DoorBlock.HALF) && s.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER
+                    && s.hasProperty(DoorBlock.OPEN) && !s.getValue(DoorBlock.OPEN) && canBreak(level, p, s)) {
+                doors.add(p.immutable());
             }
         }
-        around.sort(Comparator.comparingDouble(p -> p.distSqr(target)));
-        Level level = mob.level();
-        for (int i = 0; i < 3; i++) {
-            BlockPos side = around.get(i);
-            int up = target.getY() > from.getY() + 1 ? 1 : 0;
-            for (int dy : new int[]{up, 1 - up, 2}) {
-                BlockPos p = side.above(dy);
-                BlockState s = level.getBlockState(p);
-                if (s.getCollisionShape(level, p).isEmpty()) {
-                    continue;
-                }
-                return canBreak(level, p, s) ? p : null;
+        doors.sort(Comparator.comparingDouble(p -> p.distSqr(target)));
+        for (int i = 0; i < Math.min(3, doors.size()); i++) {
+            BlockPos d = doors.get(i);
+            if (d.distSqr(from) <= 4) {
+                return d; // right there
+            }
+            Path to = mob.getNavigation().createPath(d, 1);
+            if (to != null && to.canReach()) {
+                return d;
             }
         }
         return null;
     }
 
     private boolean canBreak(Level level, BlockPos p, BlockState s) {
-        if (s.isAir() || !s.getFluidState().isEmpty() || s.hasBlockEntity() || s.is(DefenceTags.HORDE_PROOF)) {
-            return false;
+        if (!s.is(BlockTags.DOORS) || s.hasBlockEntity() || s.is(DefenceTags.HORDE_PROOF)) {
+            return false; // doors only
         }
         float hard = s.getDestroySpeed(level, p);
         return hard >= 0.0F && hard <= TycoonConfig.COMMON.breachMaxHardness.get() && ForgeHooks.canEntityDestroy(level, p, mob);
@@ -156,7 +157,7 @@ public class BreachGoal extends Goal {
             return false;
         }
         BlockState s = mob.level().getBlockState(block);
-        return !s.getCollisionShape(mob.level(), block).isEmpty() && canBreak(mob.level(), block, s);
+        return s.hasProperty(DoorBlock.OPEN) && !s.getValue(DoorBlock.OPEN) && canBreak(mob.level(), block, s);
     }
 
     @Override

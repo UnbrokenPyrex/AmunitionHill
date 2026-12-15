@@ -399,7 +399,7 @@
           "functions": [
             {
               "function": "minecraft:set_nbt",
-              "tag": "{title:\"Scavenger's Rules\",author:\"Old Man Tibbs\",generation:2,resolved:1b,pages:[\"{\\\"text\\\": \\\"1. Never loot a wreck that is still burning. 2. Never loot a crate with red smoke on it unless you can hold it.\\\"}\",\"{\\\"text\\\": \\\"3. Strip every burnt-out truck you pass: plates, wheels, fuel, sometimes a working gun.\\\"}\",\"{\\\"text\\\": \\\"4. Build with stone and they dig through it. Build with steel and concrete and they only scratch.\\\"}\"]}"
+              "tag": "{title:\"Scavenger's Rules\",author:\"Old Man Tibbs\",generation:2,resolved:1b,pages:[\"{\\\"text\\\": \\\"1. Never loot a wreck that is still burning. 2. Never loot a crate with red smoke on it unless you can hold it.\\\"}\",\"{\\\"text\\\": \\\"3. Strip every burnt-out truck you pass: plates, wheels, fuel, sometimes a working gun.\\\"}\",\"{\\\"text\\\": \\\"4. On the seventh night they beat down wooden doors. Hang a steel one.\\\"}\"]}"
             }
           ]
         },

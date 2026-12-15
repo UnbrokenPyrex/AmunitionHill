@@ -1184,7 +1184,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "From the **second horde night**, armed undead that cannot reach you walk up to your walls and break through them: you see the cracks spread and hear them hammering. They only break weak blocks (hardness up to 3: wood, stone, cobblestone, bricks, glass, dirt), never blocks with something inside (chests, machines). Juggernauts, demolishers and bosses break through twice as fast."
+          "text": "From the **second horde night**, armed undead that cannot reach you look for a **door** and beat it down: you see the cracks spread and hear them hammering. They only break wooden doors, never iron doors, the Steel Gate or any other block. Juggernauts, demolishers and bosses break a door twice as fast."
         },
         {
           "type": "items",
@@ -1197,7 +1197,7 @@
         },
         {
           "type": "text",
-          "text": "**Reinforced Concrete** and the **Steel Gate** (a door you open by hand) hold: the horde cannot break them, and neither can explosions. Iron blocks and obsidian hold too. **Sandbags** and **Wooden Barricades** are cheap and take four times as long to dig through; sandbags shrug off grenades."
+          "text": "The **Steel Gate** is a door you open by hand that mobs cannot open and the horde cannot beat down. **Reinforced Concrete** is untouched by explosions. **Sandbags** and **Wooden Barricades** are cheap cover that grenades barely scratch."
         },
         {
           "type": "recipe",
