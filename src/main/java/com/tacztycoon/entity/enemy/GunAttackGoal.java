@@ -98,6 +98,10 @@ public class GunAttackGoal extends Goal {
     @Override
     public void stop() {
         cancelAim();
+        if (state == State.FLANK) {
+            Tactics.log("flankstop", "{} stopped fighting while flanking (target {})", mob.kind().id,
+                    mob.getTarget() == null ? "none" : mob.getTarget().isAlive() ? "alive, gun " + mob.hasGun() : "dead");
+        }
         state = State.ENGAGE;
         cover = null;
         flankPos = null;
@@ -499,6 +503,8 @@ public class GunAttackGoal extends Goal {
             moving = mob.getNavigation().moveTo(spot.x, spot.y, spot.z, 1.25D);
         }
         if (dist < 7.0D || stateTicks > 300 || !moving) {
+            Tactics.log("flankfail", "{} gave up its flank after {} ticks, {} blocks short ({})", mob.kind().id, stateTicks,
+                    Math.round(Math.sqrt(dx * dx + dz * dz)), dist < 7.0D ? "its target is close" : !moving ? "no path" : "too long");
             flankPos = null;
             flankCooldown = 300;
             enter(State.ENGAGE);
