@@ -93,6 +93,12 @@ jobs:
             sleep 40
             cat ../.github/scripts/v714_check.txt
             sleep 3
+            cat ../.github/scripts/v715_test.txt
+            sleep 16
+            cat ../.github/scripts/v715_close.txt
+            sleep 30
+            cat ../.github/scripts/v715_check.txt
+            sleep 3
             echo "reload"; sleep 25
             echo "stop"
           ) > console_in &
@@ -189,6 +195,14 @@ jobs:
           grep -q "Defence test: wire cuts" logs/latest.log || { echo "::error::barbed wire did not hurt the husk"; exit 1; }
           grep -q "broke through minecraft:oak_door" logs/latest.log || { echo "::error::the horde juggernaut did not break the door down"; exit 1; }
           if grep "broke through" logs/latest.log | grep -v "_door at"; then echo "::error::a horde zombie broke a block that is not a door"; exit 1; fi
+          echo "===== 7.15: squad tactics ====="
+          grep -E "TaCZ Tycoon AI|AI test|AI probe|flushtarget|flusher|has the following entity data|Villager .* died" logs/latest.log | cut -c1-260 || true
+          grep -q "TaCZ Tycoon AI: soldier_zombie flanks \(left\|right\) with a squad of [3-9]" logs/latest.log || { echo "::error::no soldier in a squad of six went round the flank"; exit 1; }
+          grep -q "TaCZ Tycoon AI: soldier_zombie took cover at" logs/latest.log || { echo "::error::no soldier took cover behind the walls"; exit 1; }
+          grep -q "TaCZ Tycoon AI: soldier_zombie stepped out of cover to shoot" logs/latest.log || { echo "::error::no soldier peeked out of cover to shoot"; exit 1; }
+          grep -q "AI test: the hidden villager was alive when its window was shut" logs/latest.log || { echo "::error::the villager in the bunker died before the test shut its window"; exit 1; }
+          grep -q "TaCZ Tycoon AI: soldier_zombie threw a frag grenade at 81[0-9], 20[12], 142[0-9]" logs/latest.log || { echo "::error::the soldier did not flush the hidden villager with a grenade"; exit 1; }
+          grep -q "TaCZ Tycoon AI: soldier_zombie reached its flank, \([5-9][0-9]\|1[0-3][0-9]\) degrees round" logs/latest.log || { echo "::error::no flanker got round the side of its target"; exit 1; }
           echo "===== 7.14: fire support, Dead Fog ====="
           grep -E "fire support|Support test|Dead Fog|Fire support kinds" logs/latest.log | cut -c1-300 || true
           for k in airstrike artillery supply; do
@@ -766,6 +780,30 @@ jobs:
             echo "tp TycoonCI 995.5 -60 1040.5 facing 990 -59 1026" | cmd
             shot 161_ping_spot 1
             echo "kill @e[tag=pingtest]" | cmd
+            # 7.15: a squad of six soldiers fights a villager among low walls, seen from above (they glow)
+            echo "gamemode spectator TycoonCI" | cmd
+            echo "time set 6000" | cmd
+            echo "forceload add 1072 1080 1150 1150" | cmd
+            echo "fill 1100 -60 1124 1103 -58 1124 minecraft:stone_bricks" | cmd
+            echo "fill 1116 -60 1124 1119 -58 1124 minecraft:stone_bricks" | cmd
+            echo "fill 1108 -60 1117 1111 -58 1117 minecraft:stone_bricks" | cmd
+            echo "fill 1095 -60 1112 1098 -58 1112 minecraft:stone_bricks" | cmd
+            echo "fill 1122 -60 1112 1125 -58 1112 minecraft:stone_bricks" | cmd
+            echo "fill 1103 -60 1106 1106 -58 1106 minecraft:stone_bricks" | cmd
+            echo "fill 1114 -60 1106 1117 -58 1106 minecraft:stone_bricks" | cmd
+            echo "summon minecraft:villager 1110.5 -60 1136.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"csquadt\"],Attributes:[{Name:\"minecraft:generic.max_health\",Base:2000.0d}],Health:2000.0f}" | cmd
+            for x in 1100 1104 1108 1112 1116 1120; do
+              echo "summon tacztycoon:soldier_zombie $x.5 -60 1098.5 {PersistenceRequired:1b,Tags:[\"csquad\"]}" | cmd
+            done
+            sleep 1
+            echo "effect give @e[tag=csquad] minecraft:glowing 1000 0 true" | cmd
+            echo "tp TycoonCI 1110.5 -26 1116.5 0 90" | cmd
+            shot 170_squad_a 8
+            shot 171_squad_b 7
+            shot 172_squad_c 7
+            shot 173_squad_d 7
+            echo "kill @e[tag=csquad]" | cmd
+            echo "kill @e[tag=csquadt]" | cmd
             # a tip on the death screen
             echo "kill TycoonCI" | cmd
             shot 107_death_tip 4

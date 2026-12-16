@@ -75,6 +75,15 @@ public class TycoonEnemy extends Zombie {
     private int fadeCooldown;
     @Nullable
     private final ServerBossEvent bossBar;
+    /** Where and when (game time) it last saw its target: it moves up there when it loses sight, and searches it after. */
+    @Nullable
+    private net.minecraft.world.phys.Vec3 lastSeen;
+    private long lastSeenTick = -100000L;
+    private int unseenTicks;
+    private int flushCooldown = 200;
+    private int alertCooldown = 40;
+    private boolean coverRequest;
+    private int coverRequestCooldown;
 
     public TycoonEnemy(EntityType<? extends Zombie> type, Level level, EnemyKind kind) {
         super(type, level);
@@ -128,10 +137,12 @@ public class TycoonEnemy extends Zombie {
                 super.checkAndPerformAttack(enemy, distToSqr);
             }
         });
+        this.goalSelector.addGoal(5, new SearchGoal(this));
         this.goalSelector.addGoal(6, new MoveThroughVillageGoal(this, 1.0D, true, 4, this::canBreakDoors));
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0D));
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this, TycoonEnemy.class).setAlertOthers());
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        // they keep a target in mind for 15 s out of sight (they hide behind cover themselves, and come looking)
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this, TycoonEnemy.class).setAlertOthers().setUnseenMemoryTicks(300));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true).setUnseenMemoryTicks(300));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, false));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
     }
@@ -148,6 +159,40 @@ public class TycoonEnemy extends Zombie {
     /** Wider aim error at long range and for wave mobs in later waves it shrinks a little. */
     public float spreadFactor() {
         return 1.0F;
+    }
+
+    // ------------------------------------------------------------------------------------------------ tactics
+    public void sawTarget(LivingEntity target) {
+        lastSeen = target.position();
+        lastSeenTick = level().getGameTime();
+    }
+
+    @Nullable
+    public net.minecraft.world.phys.Vec3 lastSeenPos() {
+        return lastSeen;
+    }
+
+    public long lastSeenTick() {
+        return lastSeenTick;
+    }
+
+    public void forgetSighting() {
+        lastSeen = null;
+    }
+
+    /** A squad mate saw the target there: come and help. */
+    public void shareSighting(@Nullable net.minecraft.world.phys.Vec3 at, long tick) {
+        if (at != null && tick > lastSeenTick) {
+            lastSeen = at;
+            lastSeenTick = tick;
+        }
+    }
+
+    /** True once after it was shot at (the gun goal then looks for cover). */
+    public boolean consumeCoverRequest() {
+        boolean r = coverRequest;
+        coverRequest = false;
+        return r;
     }
 
     public void onShot() {
@@ -372,12 +417,47 @@ public class TycoonEnemy extends Zombie {
                         : new EnemyKind[]{EnemyKind.GUNNER, EnemyKind.GUNNER, EnemyKind.SOLDIER});
             }
         }
+        if (coverRequestCooldown > 0) {
+            coverRequestCooldown--;
+        }
+        if (flushCooldown > 0) {
+            flushCooldown--;
+        }
         if (target == null || !target.isAlive()) {
             unseen = 0;
+            unseenTicks = 0;
             return;
         }
         boolean sees = getSensing().hasLineOfSight(target);
         double dist = distanceTo(target);
+        unseenTicks = sees ? 0 : unseenTicks + 1;
+        if (TycoonConfig.COMMON.enemyTactics.get() && hasGun()) {
+            // it calls the armed undead around it onto what it sees
+            if (sees && --alertCooldown <= 0) {
+                alertCooldown = 40;
+                int called = 0;
+                for (TycoonEnemy ally : sl.getEntitiesOfClass(TycoonEnemy.class, getBoundingBox().inflate(20.0D),
+                        e -> e != this && e.isAlive() && e.getTarget() == null && e.hasGun())) {
+                    ally.setTarget(target);
+                    ally.shareSighting(target.position(), sl.getGameTime());
+                    called++;
+                }
+                if (called > 0) {
+                    Tactics.log("alert", "{} called {} more onto its target", kind.id, called);
+                }
+            }
+            // soldiers lob a frag at the spot their target ducked out of sight, if it stays hidden
+            if (kind == EnemyKind.SOLDIER && TycoonConfig.COMMON.enemyFlushGrenades.get() && !sees && unseenTicks >= 50
+                    && flushCooldown <= 0 && lastSeen != null && sl.getGameTime() - lastSeenTick < 400L) {
+                double d = position().distanceTo(lastSeen);
+                if (d > 5.0D && d < 22.0D && Tactics.mayFlush(target, sl.getGameTime())) {
+                    flushCooldown = 400 + getRandom().nextInt(200);
+                    Tactics.callout(this);
+                    throwGrenadeAt(sl, lastSeen, ModItems.byName("frag_grenade"));
+                    Tactics.log("flush", "{} threw a frag grenade at {}, where its target went out of sight", kind.id, Tactics.at(lastSeen));
+                }
+            }
+        }
         // grenadiers lob grenades (the Overlord three at once)
         if (kind.grenadier() && --grenadeCooldown <= 0 && sees && dist > 5.0D && dist < 22.0D) {
             grenadeCooldown = (kind == EnemyKind.OVERLORD ? 200 : 110) + getRandom().nextInt(60);
@@ -412,6 +492,20 @@ public class TycoonEnemy extends Zombie {
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANTED_HIT, getX(), getY() + 1.5, getZ(), 60, 1.0, 1.2, 1.0, 0.2);
             sl.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 2.0F, 0.6F);
         }
+    }
+
+    /** Lobs a grenade at a spot (a frag at the corner its target hid behind). */
+    private void throwGrenadeAt(ServerLevel level, net.minecraft.world.phys.Vec3 at, net.minecraft.world.item.Item item) {
+        com.tacztycoon.entity.GrenadeEntity g = new com.tacztycoon.entity.GrenadeEntity(level, this);
+        g.setItem(new ItemStack(item));
+        double dx = at.x - getX();
+        double dz = at.z - getZ();
+        double flat = Math.sqrt(dx * dx + dz * dz);
+        double dy = at.y - g.getY() + flat * 0.25D;
+        g.shoot(dx, dy, dz, (float) Math.min(1.4D, 0.55D + flat * 0.045D), 2.0F);
+        level.addFreshEntity(g);
+        swing(net.minecraft.world.InteractionHand.OFF_HAND);
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.WITCH_THROW, SoundSource.HOSTILE, 1.0F, 0.6F);
     }
 
     private void throwGrenade(ServerLevel level, LivingEntity target, int i) {
@@ -469,6 +563,11 @@ public class TycoonEnemy extends Zombie {
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide && isAlive()) {
+            if (coverRequestCooldown <= 0 && source.getEntity() instanceof LivingEntity attacker && attacker == getTarget()
+                    && getRandom().nextDouble() < TycoonConfig.COMMON.enemyCoverChance.get() * kind.coverFactor()) {
+                coverRequest = true;
+                coverRequestCooldown = 100;
+            }
             if (kind == EnemyKind.SOUL_REAPER && fadeCooldown <= 0) {
                 fadeCooldown = 300;
                 addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 50, 0, false, false));

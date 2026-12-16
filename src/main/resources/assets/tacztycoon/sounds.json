@@ -143,6 +143,14 @@
       }
     ]
   },
+  "enemy_callout": {
+    "subtitle": "subtitles.tacztycoon.enemy_callout",
+    "sounds": [
+      {
+        "name": "tacztycoon:enemy_callout"
+      }
+    ]
+  },
   "engine_diesel": {
     "subtitle": "subtitles.tacztycoon.engine_diesel",
     "sounds": [

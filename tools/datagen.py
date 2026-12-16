@@ -2981,7 +2981,7 @@ SOUND_SUBTITLES = OrderedDict([
     ('sale', 'Cash register rings'), ('rank_up', 'Rank up'), ('order_complete', 'Order complete'), ('prestige', 'Prestige'),
     ('horde_siren', 'Horde siren wails'), ('boss_roar', 'Boss roars'), ('shock_zap', 'Electricity arcs'),
     ('void_blink', 'Something blinks'), ('soul_wail', 'Soul Reaper wails'), ('drafting', 'Pencil scratches'),
-    ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'),
+    ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'), ('enemy_callout', 'Enemy calls to its squad'),
     ('engine_diesel', 'Engine runs'), ('engine_tank', 'Tank engine rumbles'), ('tank_cannon', 'Tank cannon fires'),
     ('autocannon', 'Autocannon fires'), ('vehicle_mg', 'Heavy machine gun fires'), ('heli_rotor', 'Helicopter rotors thump'),
     ('radio', 'Radio crackles'), ('jet_flyby', 'Jet roars past'), ('artillery_incoming', 'Shell whistles in'),
@@ -2994,6 +2994,9 @@ for _snd, _sub in SOUND_SUBTITLES.items():
 # loading-screen tips (client/LoadingTips.java shows one on loading, connecting and death screens)
 TIPS = [
     'The armed undead aim before they fire: a red laser and a rising whine mean a shot is coming. Break line of sight.',
+    'Hear a guttural bark? An armed undead is going round your flank, or a grenade is coming. Check your sides.',
+    'The armed undead duck behind cover between bursts and step out to the side to shoot. Aim at the corner and wait.',
+    'Out of their sight, the armed undead come to where they last saw you. Move after you break contact.',
     'Bullets do not go through solid blocks. Iron bars and fence windows let you shoot out while you stay covered.',
     'Horde nights come on a fixed schedule. On a horde day, the time left until dusk shows at the top of the screen.',
     'You cannot sleep through a horde night. Spend the day getting ready instead.',
@@ -3630,6 +3633,13 @@ def write_manual():
     chapter('enemies', 'Armed Undead', m('soldier_zombie_spawn_egg'),
             text('The dead carry real guns. They keep their distance, strafe, fire in bursts, reload, and club you up close. '
                  'Every kill pays a bounty; they drop rounds, sometimes their gun, parts and blueprints.'),
+            head('They fight as a squad'),
+            text('After a burst, or when you hit them, the lighter kinds duck behind **cover** you cannot see past, reload there '
+                 'and step out to the side to shoot again: watch the corners. In a group of three or more, one in three '
+                 '**barks** and goes **round your flank** while the rest keep you busy, so listen for the call and check your '
+                 'sides. One that sees you calls the others near it. Duck out of sight and they move up to where they last saw '
+                 'you, then search; hide behind a wall for a few seconds and a soldier may lob a **frag grenade** at the corner '
+                 'you went round. Juggernauts, Demolishers and bosses never hide: they stand and fight.'),
             *[x for eid, (en, carries, where, bounty) in ENEMIES.items()
               for x in (head(en), items(m(f'{eid}_spawn_egg')), text(f'{carries}. {where}. Bounty ${bounty}.'))])
     chapter('hordes', 'Horde Nights', m('war_horn'),

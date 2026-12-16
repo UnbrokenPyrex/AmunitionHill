@@ -59,6 +59,10 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue resetOtherModScaling;
         public final ForgeConfigSpec.IntValue hordeFirstNight;
         public final ForgeConfigSpec.DoubleValue aimTimeScale;
+        public final ForgeConfigSpec.BooleanValue enemyTactics;
+        public final ForgeConfigSpec.DoubleValue enemyCoverChance;
+        public final ForgeConfigSpec.BooleanValue enemyFlanking;
+        public final ForgeConfigSpec.BooleanValue enemyFlushGrenades;
         public final ForgeConfigSpec.IntValue armedUndeadFromDay;
         public final ForgeConfigSpec.IntValue armedUndeadRampDays;
         public final ForgeConfigSpec.DoubleValue enemyDayScale;
@@ -259,6 +263,17 @@ public final class TycoonConfig {
                             "of each kind's own time. The aim locks with a flash and a chirp 0.4 s before the shot, and the burst",
                             "goes where you were at the lock: move or take cover to dodge it. 1.0 = normal, 2.0 = twice as long.")
                     .defineInRange("aimTimeScale", 1.0D, 0.25D, 4.0D);
+            enemyTactics = b.comment("Squad tactics for the armed undead: they duck behind cover after a burst, reload there and peek out to",
+                            "shoot; call nearby allies onto you; move up to where they last saw you and search. Off: they stand and fight.")
+                    .define("tactics", true);
+            enemyCoverChance = b.comment("Chance an armed undead looks for cover after each burst (soldiers and frost raiders; lighter kinds less,",
+                            "juggernauts and bosses never). Horde waves take cover less: they keep pushing.")
+                    .defineInRange("coverChance", 0.6D, 0.0D, 1.0D);
+            enemyFlanking = b.comment("In a squad of three or more, about one in three (gunners, soldiers, blaze and shock troopers) calls out and",
+                            "circles round to hit you from the side while the rest keep you busy.")
+                    .define("flanking", true);
+            enemyFlushGrenades = b.comment("Soldiers throw a frag grenade at the spot you ducked out of sight, if you hide from them for a few seconds.")
+                    .define("flushGrenades", true);
             hordeFirstNight = b.comment("The night of the first horde (night 1 is the first night). After it, one every hordeNightInterval",
                             "nights. 0 = the same as hordeNightInterval.")
                     .defineInRange("hordeFirstNight", 0, 0, 100000);

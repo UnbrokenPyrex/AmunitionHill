@@ -1,0 +1,6 @@
+execute if entity @e[tag=squadtarget] run say AI test: the squad's target is alive
+execute if entity @e[tag=flushtarget] run say AI test: the hidden villager is alive
+kill @e[tag=squad]
+kill @e[tag=flusher]
+kill @e[tag=squadtarget]
+kill @e[tag=flushtarget]

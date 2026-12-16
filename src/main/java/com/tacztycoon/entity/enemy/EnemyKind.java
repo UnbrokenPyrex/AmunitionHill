@@ -112,6 +112,23 @@ public enum EnemyKind {
         return this == WARLORD || this == OVERLORD;
     }
 
+    /** How readily it ducks behind cover between bursts (times enemies.coverChance): heavies and bosses stand their ground. */
+    public double coverFactor() {
+        return switch (this) {
+            case SOLDIER, FROST_RAIDER -> 1.0D;
+            case SOUL_REAPER -> 0.9D;
+            case GUNNER -> 0.75D;
+            case SHOCK_TROOPER -> 0.6D;
+            case BLAZE_TROOPER -> 0.4D;
+            default -> 0.0D;
+        };
+    }
+
+    /** Light, quick kinds go round the side when their squad is big enough. */
+    public boolean canFlank() {
+        return this == GUNNER || this == SOLDIER || this == BLAZE_TROOPER || this == SHOCK_TROOPER;
+    }
+
     /** Throws grenades at its target. */
     public boolean grenadier() {
         return this == DEMOLISHER || this == OVERLORD;
