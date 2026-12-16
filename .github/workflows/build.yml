@@ -94,7 +94,13 @@ jobs:
             cat ../.github/scripts/v714_check.txt
             sleep 3
             cat ../.github/scripts/v715_test.txt
-            sleep 16
+            sleep 3
+            cat ../.github/scripts/v715_probe.txt
+            sleep 4
+            cat ../.github/scripts/v715_probe.txt
+            sleep 4
+            cat ../.github/scripts/v715_probe.txt
+            sleep 5
             cat ../.github/scripts/v715_close.txt
             sleep 30
             cat ../.github/scripts/v715_check.txt
@@ -196,7 +202,7 @@ jobs:
           grep -q "broke through minecraft:oak_door" logs/latest.log || { echo "::error::the horde juggernaut did not break the door down"; exit 1; }
           if grep "broke through" logs/latest.log | grep -v "_door at"; then echo "::error::a horde zombie broke a block that is not a door"; exit 1; fi
           echo "===== 7.15: squad tactics ====="
-          grep -E "TaCZ Tycoon AI|AI test" logs/latest.log | cut -c1-260 || true
+          grep -E "TaCZ Tycoon AI|AI test|AI probe|flushtarget|flusher|has the following entity data|Villager .* died" logs/latest.log | cut -c1-260 || true
           grep -q "TaCZ Tycoon AI: soldier_zombie flanks \(left\|right\) with a squad of [3-9]" logs/latest.log || { echo "::error::no soldier in a squad of six went round the flank"; exit 1; }
           grep -q "TaCZ Tycoon AI: soldier_zombie took cover at" logs/latest.log || { echo "::error::no soldier took cover behind the walls"; exit 1; }
           grep -q "TaCZ Tycoon AI: soldier_zombie stepped out of cover to shoot" logs/latest.log || { echo "::error::no soldier peeked out of cover to shoot"; exit 1; }
