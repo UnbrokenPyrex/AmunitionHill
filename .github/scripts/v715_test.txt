@@ -1,0 +1,26 @@
+forceload add 696 1396 776 1476
+fill 696 200 1396 776 200 1476 minecraft:grass_block
+fill 696 201 1396 776 206 1476 minecraft:air
+fill 720 201 1440 723 203 1440 minecraft:stone_bricks
+fill 736 201 1440 739 203 1440 minecraft:stone_bricks
+fill 728 201 1433 731 203 1433 minecraft:stone_bricks
+fill 715 201 1428 718 203 1428 minecraft:stone_bricks
+fill 742 201 1428 745 203 1428 minecraft:stone_bricks
+fill 723 201 1422 726 203 1422 minecraft:stone_bricks
+fill 734 201 1422 737 203 1422 minecraft:stone_bricks
+summon minecraft:villager 730.5 201 1452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["squadtarget"]}
+effect give @e[tag=squadtarget] minecraft:resistance 1000000 4 true
+summon tacztycoon:soldier_zombie 720.5 201 1414.5 {PersistenceRequired:1b,Tags:["squad"]}
+summon tacztycoon:soldier_zombie 724.5 201 1413.5 {PersistenceRequired:1b,Tags:["squad"]}
+summon tacztycoon:soldier_zombie 728.5 201 1414.5 {PersistenceRequired:1b,Tags:["squad"]}
+summon tacztycoon:soldier_zombie 732.5 201 1413.5 {PersistenceRequired:1b,Tags:["squad"]}
+summon tacztycoon:soldier_zombie 736.5 201 1414.5 {PersistenceRequired:1b,Tags:["squad"]}
+summon tacztycoon:soldier_zombie 740.5 201 1413.5 {PersistenceRequired:1b,Tags:["squad"]}
+forceload add 796 1396 836 1436
+fill 796 200 1396 836 200 1436 minecraft:grass_block
+fill 796 201 1396 836 206 1436 minecraft:air
+fill 812 201 1422 818 203 1428 minecraft:stone_bricks hollow
+fill 813 201 1422 817 203 1422 minecraft:air
+summon minecraft:villager 815.5 201 1425.5 {NoAI:1b,PersistenceRequired:1b,Tags:["flushtarget"]}
+effect give @e[tag=flushtarget] minecraft:resistance 1000000 4 true
+summon tacztycoon:soldier_zombie 815.5 201 1406.5 {PersistenceRequired:1b,Tags:["flusher"]}

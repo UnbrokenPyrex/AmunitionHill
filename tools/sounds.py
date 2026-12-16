@@ -352,6 +352,26 @@ def enemy_aim():
     return finish(x, 0.8)
 
 
+def enemy_callout():
+    """An armed undead barks to its squad (moving to flank, grenade out): a squelch, a guttural two-part growl, a squelch."""
+    d = 0.95
+    n = int(SR * d)
+    x = np.zeros(n)
+    sq = bp(noise(int(SR * 0.05), 911), 1200, 5200) * decay(int(SR * 0.05), 0.012)
+    place(x, sq * 0.7, 0.0)
+    for at, f0, dur in ((0.07, 96, 0.32), (0.43, 82, 0.4)):
+        k = int(SR * dur)
+        tt = np.arange(k) / SR
+        f = f0 * (1.0 + 0.18 * np.sin(2 * np.pi * 5.5 * tt)) * (1.1 - 0.25 * tt / dur)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        voice = np.sign(np.sin(ph)) * 0.5 + np.sin(ph * 2.01) * 0.3 + np.sin(ph * 3.02) * 0.2
+        rough = lp(noise(k, 77 + int(at * 100)), 900) * 0.6
+        g = bp(voice * (0.7 + rough), 180, 2400) * env(k, 0.02, 0.09)
+        place(x, g, at)
+    place(x, sq * 0.5, 0.88)
+    return finish(np.tanh(x * 2.2), 0.8)
+
+
 def enemy_lock():
     """The aim locks: a sharp double chirp, right before the shot."""
     d = 0.32
@@ -612,7 +632,7 @@ SOUNDS = {
     'wrench': wrench, 'turret_target': turret_target, 'turret_reload': turret_reload, 'sale': sale, 'rank_up': rank_up,
     'order_complete': order_complete, 'prestige': prestige, 'horde_siren': horde_siren, 'boss_roar': boss_roar,
     'shock_zap': shock_zap, 'void_blink': void_blink, 'soul_wail': soul_wail, 'drafting': drafting,
-    'enemy_aim': enemy_aim, 'enemy_lock': enemy_lock,
+    'enemy_aim': enemy_aim, 'enemy_lock': enemy_lock, 'enemy_callout': enemy_callout,
     'engine_diesel': engine_diesel, 'engine_tank': engine_tank, 'tank_cannon': tank_cannon, 'autocannon': autocannon,
     'vehicle_mg': vehicle_mg, 'heli_rotor': heli_rotor,
     'jet_flyby': jet_flyby, 'artillery_incoming': artillery_incoming, 'airstrike_blast': airstrike_blast,

@@ -2981,7 +2981,7 @@ SOUND_SUBTITLES = OrderedDict([
     ('sale', 'Cash register rings'), ('rank_up', 'Rank up'), ('order_complete', 'Order complete'), ('prestige', 'Prestige'),
     ('horde_siren', 'Horde siren wails'), ('boss_roar', 'Boss roars'), ('shock_zap', 'Electricity arcs'),
     ('void_blink', 'Something blinks'), ('soul_wail', 'Soul Reaper wails'), ('drafting', 'Pencil scratches'),
-    ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'),
+    ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'), ('enemy_callout', 'Enemy calls to its squad'),
     ('engine_diesel', 'Engine runs'), ('engine_tank', 'Tank engine rumbles'), ('tank_cannon', 'Tank cannon fires'),
     ('autocannon', 'Autocannon fires'), ('vehicle_mg', 'Heavy machine gun fires'), ('heli_rotor', 'Helicopter rotors thump'),
     ('radio', 'Radio crackles'), ('jet_flyby', 'Jet roars past'), ('artillery_incoming', 'Shell whistles in'),

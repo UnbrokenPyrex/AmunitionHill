@@ -28,6 +28,7 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> DRAFTING = reg("drafting");
     public static final RegistryObject<SoundEvent> ENEMY_AIM = reg("enemy_aim");
     public static final RegistryObject<SoundEvent> ENEMY_LOCK = reg("enemy_lock");
+    public static final RegistryObject<SoundEvent> ENEMY_CALLOUT = reg("enemy_callout");
     public static final RegistryObject<SoundEvent> TANK_CANNON = reg("tank_cannon");
     public static final RegistryObject<SoundEvent> AUTOCANNON = reg("autocannon");
     public static final RegistryObject<SoundEvent> VEHICLE_MG = reg("vehicle_mg");

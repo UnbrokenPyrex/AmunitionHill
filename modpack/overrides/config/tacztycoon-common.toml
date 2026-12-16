@@ -22,6 +22,11 @@
 	hordeFirstNight = 14
 	#How long the armed undead aim (red laser, rising whine) before each burst; the aim locks with a flash 0.4 s before the shot
 	aimTimeScale = 1.0
+	#Squad tactics: cover and peeking, flanking (one in three of a squad of 3+), calling allies, searching, flush grenades
+	tactics = true
+	coverChance = 0.6
+	flanking = true
+	flushGrenades = true
 	hordeStartWaves = 2
 	hordeWaveEvery = 2
 	hordeStartSize = 0.6
