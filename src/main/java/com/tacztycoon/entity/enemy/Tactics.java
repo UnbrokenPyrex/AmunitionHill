@@ -266,6 +266,25 @@ public final class Tactics {
         return null;
     }
 
+    /**
+     * A waypoint half way round from the mob to its flank spot, at least as far out as either, so the way round arcs
+     * past the target instead of cutting in close to it. Null when there is no ground for it (go straight).
+     */
+    @Nullable
+    public static BlockPos flankWaypoint(TycoonEnemy mob, LivingEntity target, BlockPos spot) {
+        Vec3 t = target.position();
+        double a1 = Math.atan2(mob.getZ() - t.z, mob.getX() - t.x);
+        double a2 = Math.atan2(spot.getZ() + 0.5D - t.z, spot.getX() + 0.5D - t.x);
+        double diff = Mth.wrapDegrees(Math.toDegrees(a2 - a1));
+        if (Math.abs(diff) < 35.0D) {
+            return null;
+        }
+        double mid = a1 + Math.toRadians(diff / 2.0D);
+        double r = Math.max(mob.distanceTo(target), Vec3.atBottomCenterOf(spot).distanceTo(t)) + 2.0D;
+        BlockPos p = ground(mob.level(), BlockPos.containing(t.x + Math.cos(mid) * r, mob.getY(), t.z + Math.sin(mid) * r));
+        return p == null ? null : p.immutable();
+    }
+
     /** Angle (degrees) between where the squad is and where `spot` is, seen from the target. */
     static double flankAngle(Vec3 target, Vec3 squadCentre, Vec3 spot) {
         double a1 = Math.atan2(squadCentre.z - target.z, squadCentre.x - target.x);

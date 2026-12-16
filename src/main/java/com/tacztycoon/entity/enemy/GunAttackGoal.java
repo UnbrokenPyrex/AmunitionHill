@@ -38,6 +38,9 @@ public class GunAttackGoal extends Goal {
     private Tactics.Cover cover;
     @javax.annotation.Nullable
     private net.minecraft.core.BlockPos flankPos;
+    /** Half way round, to keep the flank wide of the target; null once passed (or not needed). */
+    @javax.annotation.Nullable
+    private net.minecraft.core.BlockPos flankVia;
     private Vec3 squadCentre = Vec3.ZERO;
     private int squadSize;
     private boolean flankLeft;
@@ -469,6 +472,7 @@ public class GunAttackGoal extends Goal {
             return;
         }
         flankPos = spot;
+        flankVia = Tactics.flankWaypoint(mob, target, spot);
         flankLeft = role.left();
         squadCentre = role.centre();
         squadSize = role.size();
@@ -489,6 +493,17 @@ public class GunAttackGoal extends Goal {
         }
         Vec3 spot = Vec3.atBottomCenterOf(flankPos);
         double dx = mob.getX() - spot.x, dz = mob.getZ() - spot.z;
+        Vec3 goal = spot;
+        if (flankVia != null) {
+            Vec3 via = Vec3.atBottomCenterOf(flankVia);
+            double vx = mob.getX() - via.x, vz = mob.getZ() - via.z;
+            if (vx * vx + vz * vz < 9.0D || dx * dx + dz * dz < vx * vx + vz * vz) {
+                flankVia = null; // round the bend: straight on to the spot
+                mob.getNavigation().moveTo(spot.x, spot.y, spot.z, 1.25D);
+            } else {
+                goal = via;
+            }
+        }
         if (dx * dx + dz * dz < 6.25D) {
             Tactics.log("flanked", "{} reached its flank, {} degrees round from its squad", mob.kind().id,
                     Math.round(Tactics.flankAngle(target.position(), squadCentre, mob.position())));
@@ -500,11 +515,12 @@ public class GunAttackGoal extends Goal {
         boolean moving = true;
         if (stateTicks == 1 || stateTicks % 20 == 0 || (stateTicks % 5 == 0 && mob.getNavigation().isDone())) {
             // a long way round comes as partial paths: keep asking until there is none at all
-            moving = mob.getNavigation().moveTo(spot.x, spot.y, spot.z, 1.25D);
+            moving = mob.getNavigation().moveTo(goal.x, goal.y, goal.z, 1.25D);
         }
-        if (dist < 7.0D || stateTicks > 300 || !moving) {
+        // only a target right on top of it makes it stop and fight on the way
+        if (dist < 4.5D || stateTicks > 300 || !moving) {
             Tactics.log("flankfail", "{} gave up its flank after {} ticks, {} blocks short ({})", mob.kind().id, stateTicks,
-                    Math.round(Math.sqrt(dx * dx + dz * dz)), dist < 7.0D ? "its target is close" : !moving ? "no path" : "too long");
+                    Math.round(Math.sqrt(dx * dx + dz * dz)), dist < 4.5D ? "its target is close" : !moving ? "no path" : "too long");
             flankPos = null;
             flankCooldown = 300;
             enter(State.ENGAGE);

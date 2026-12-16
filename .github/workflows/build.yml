@@ -94,13 +94,7 @@ jobs:
             cat ../.github/scripts/v714_check.txt
             sleep 3
             cat ../.github/scripts/v715_test.txt
-            sleep 3
-            cat ../.github/scripts/v715_probe.txt
-            sleep 4
-            cat ../.github/scripts/v715_probe.txt
-            sleep 4
-            cat ../.github/scripts/v715_probe.txt
-            sleep 5
+            sleep 16
             cat ../.github/scripts/v715_close.txt
             sleep 30
             cat ../.github/scripts/v715_check.txt
@@ -208,7 +202,7 @@ jobs:
           grep -q "TaCZ Tycoon AI: soldier_zombie stepped out of cover to shoot" logs/latest.log || { echo "::error::no soldier peeked out of cover to shoot"; exit 1; }
           grep -q "AI test: the hidden villager was alive when its window was shut" logs/latest.log || { echo "::error::the villager in the bunker died before the test shut its window"; exit 1; }
           grep -q "TaCZ Tycoon AI: soldier_zombie threw a frag grenade at 81[0-9], 20[12], 142[0-9]" logs/latest.log || { echo "::error::the soldier did not flush the hidden villager with a grenade"; exit 1; }
-          grep -q "TaCZ Tycoon AI: soldier_zombie reached its flank" logs/latest.log || echo "::warning::no flanker reached its flank in time"
+          grep -q "TaCZ Tycoon AI: soldier_zombie reached its flank, \([5-9][0-9]\|1[0-3][0-9]\) degrees round" logs/latest.log || { echo "::error::no flanker got round the side of its target"; exit 1; }
           echo "===== 7.14: fire support, Dead Fog ====="
           grep -E "fire support|Support test|Dead Fog|Fire support kinds" logs/latest.log | cut -c1-300 || true
           for k in airstrike artillery supply; do
