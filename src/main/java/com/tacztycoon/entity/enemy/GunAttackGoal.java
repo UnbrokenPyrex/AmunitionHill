@@ -391,11 +391,12 @@ public class GunAttackGoal extends Goal {
                             Tactics.at(cover.pos()), Math.round(mob.distanceTo(target)), reload > 0 ? ", reloading" : "");
                     return true;
                 }
-                if (stateTicks == 1 || stateTicks % 10 == 0) {
+                boolean moving = true;
+                if (stateTicks == 1 || stateTicks % 10 == 0 || (stateTicks % 5 == 0 && mob.getNavigation().isDone())) {
                     Vec3 c = Vec3.atBottomCenterOf(cover.pos());
-                    mob.getNavigation().moveTo(c.x, c.y, c.z, 1.25D);
+                    moving = mob.getNavigation().moveTo(c.x, c.y, c.z, 1.25D);
                 }
-                if (stateTicks > 80 || (stateTicks > 12 && mob.getNavigation().isDone())) {
+                if (stateTicks > 80 || !moving) {
                     cover = null;
                     enter(State.ENGAGE);
                     return false;
@@ -492,14 +493,16 @@ public class GunAttackGoal extends Goal {
             enter(State.ENGAGE);
             return false;
         }
-        if (dist < 7.0D || stateTicks > 300 || (stateTicks > 20 && mob.getNavigation().isDone())) {
+        boolean moving = true;
+        if (stateTicks == 1 || stateTicks % 20 == 0 || (stateTicks % 5 == 0 && mob.getNavigation().isDone())) {
+            // a long way round comes as partial paths: keep asking until there is none at all
+            moving = mob.getNavigation().moveTo(spot.x, spot.y, spot.z, 1.25D);
+        }
+        if (dist < 7.0D || stateTicks > 300 || !moving) {
             flankPos = null;
             flankCooldown = 300;
             enter(State.ENGAGE);
             return false;
-        }
-        if (stateTicks == 1 || stateTicks % 20 == 0) {
-            mob.getNavigation().moveTo(spot.x, spot.y, spot.z, 1.25D);
         }
         cancelAim();
         EnemyGuns.aim(mob, false);

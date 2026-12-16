@@ -49,7 +49,7 @@ public final class Tactics {
 
     static void log(String key, String message, Object... args) {
         int n = LOGGED.merge(key, 1, Integer::sum);
-        if (n <= 6) {
+        if (n <= 10) {
             TaczTycoon.LOGGER.info("TaCZ Tycoon AI: " + message, args);
         }
     }

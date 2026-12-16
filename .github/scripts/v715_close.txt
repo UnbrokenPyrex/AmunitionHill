@@ -1,1 +1,2 @@
-fill 813 201 1422 817 203 1422 minecraft:stone_bricks
+execute if entity @e[tag=flushtarget] run say AI test: the hidden villager was alive when its window was shut
+fill 813 202 1422 817 203 1422 minecraft:stone_bricks

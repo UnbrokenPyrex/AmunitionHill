@@ -10,6 +10,7 @@ fill 723 201 1422 726 203 1422 minecraft:stone_bricks
 fill 734 201 1422 737 203 1422 minecraft:stone_bricks
 summon minecraft:villager 730.5 201 1452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["squadtarget"]}
 effect give @e[tag=squadtarget] minecraft:resistance 1000000 4 true
+effect give @e[tag=squadtarget] minecraft:absorption 1000000 20 true
 summon tacztycoon:soldier_zombie 720.5 201 1414.5 {PersistenceRequired:1b,Tags:["squad"]}
 summon tacztycoon:soldier_zombie 724.5 201 1413.5 {PersistenceRequired:1b,Tags:["squad"]}
 summon tacztycoon:soldier_zombie 728.5 201 1414.5 {PersistenceRequired:1b,Tags:["squad"]}
@@ -19,8 +20,9 @@ summon tacztycoon:soldier_zombie 740.5 201 1413.5 {PersistenceRequired:1b,Tags:[
 forceload add 796 1396 836 1436
 fill 796 200 1396 836 200 1436 minecraft:grass_block
 fill 796 201 1396 836 206 1436 minecraft:air
-fill 812 201 1422 818 203 1428 minecraft:stone_bricks hollow
-fill 813 201 1422 817 203 1422 minecraft:air
-summon minecraft:villager 815.5 201 1425.5 {NoAI:1b,PersistenceRequired:1b,Tags:["flushtarget"]}
+fill 812 201 1422 818 204 1428 minecraft:stone_bricks hollow
+fill 813 202 1422 817 203 1422 minecraft:air
+summon minecraft:villager 815.5 202 1425.5 {NoAI:1b,PersistenceRequired:1b,Tags:["flushtarget"]}
 effect give @e[tag=flushtarget] minecraft:resistance 1000000 4 true
+effect give @e[tag=flushtarget] minecraft:absorption 1000000 20 true
 summon tacztycoon:soldier_zombie 815.5 201 1406.5 {PersistenceRequired:1b,Tags:["flusher"]}

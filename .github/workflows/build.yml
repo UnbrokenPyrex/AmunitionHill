@@ -200,7 +200,8 @@ jobs:
           grep -q "TaCZ Tycoon AI: soldier_zombie flanks \(left\|right\) with a squad of [3-9]" logs/latest.log || { echo "::error::no soldier in a squad of six went round the flank"; exit 1; }
           grep -q "TaCZ Tycoon AI: soldier_zombie took cover at" logs/latest.log || { echo "::error::no soldier took cover behind the walls"; exit 1; }
           grep -q "TaCZ Tycoon AI: soldier_zombie stepped out of cover to shoot" logs/latest.log || { echo "::error::no soldier peeked out of cover to shoot"; exit 1; }
-          grep -q "TaCZ Tycoon AI: soldier_zombie threw a frag grenade at" logs/latest.log || { echo "::error::the soldier did not flush the hidden villager with a grenade"; exit 1; }
+          grep -q "AI test: the hidden villager was alive when its window was shut" logs/latest.log || { echo "::error::the villager in the bunker died before the test shut its window"; exit 1; }
+          grep -q "TaCZ Tycoon AI: soldier_zombie threw a frag grenade at 81[0-9], 20[12], 142[0-9]" logs/latest.log || { echo "::error::the soldier did not flush the hidden villager with a grenade"; exit 1; }
           grep -q "TaCZ Tycoon AI: soldier_zombie reached its flank" logs/latest.log || echo "::warning::no flanker reached its flank in time"
           echo "===== 7.14: fire support, Dead Fog ====="
           grep -E "fire support|Support test|Dead Fog|Fire support kinds" logs/latest.log | cut -c1-300 || true
