@@ -62,6 +62,9 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   bring vehicles of their own to the hordes from night 35.
 - **Dodge the shots.** Every enemy burst is announced by a red laser and a rising whine; when the gun flashes, move or
   duck: the burst goes where you were.
+- **They fight as a squad.** The armed undead duck behind cover and peek out to shoot, send one in three round your
+  flank (listen for the bark), call their friends, come to where they last saw you and grenade the corner you hid
+  behind.
 - **Firing slots.** Armed undead never shoot through iron bars, fences or leaves, but your TaCZ bullets do: build bars
   or fence windows into your walls and shoot out from behind them.
 - **Co-op revives.** In multiplayer you are knocked out before you die (Hardcore Revival): a teammate has a minute to
