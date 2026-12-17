@@ -25,6 +25,16 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void shaders(net.minecraftforge.client.event.RegisterShadersEvent event) {
+        try {
+            event.registerShader(new net.minecraft.client.renderer.ShaderInstance(event.getResourceProvider(), DuskLegion.id("shadow"),
+                    com.mojang.blaze3d.vertex.DefaultVertexFormat.NEW_ENTITY), ShadowTypes::setShader);
+        } catch (Exception e) {
+            DuskLegion.LOGGER.error("Dusk Legion client: the shadow shader failed to load; shadows are tinted instead", e);
+        }
+    }
+
+    @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(DLEntities.ECHO.get(), EchoRenderer::new);
         MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> ClientState.clear());

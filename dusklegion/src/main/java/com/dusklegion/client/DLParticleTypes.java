@@ -23,8 +23,8 @@ public final class DLParticleTypes {
             pickSprite(sprites);
             if (fixed) {
                 xd = yd = zd = 0.0D;
-                lifetime = 3;
-                quadSize = 0.045F;
+                lifetime = 2;
+                quadSize = 0.055F;
                 rCol = 1.0F;
                 gCol = 0.42F + random.nextFloat() * 0.1F;
                 bCol = 0.1F;

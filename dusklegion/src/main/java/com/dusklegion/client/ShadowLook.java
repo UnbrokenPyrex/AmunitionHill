@@ -87,7 +87,7 @@ public final class ShadowLook {
             if (!(e instanceof LivingEntity le) || !e.isAlive() || e.distanceToSqr(cam) > 48.0D * 48.0D || e.isInvisible()) {
                 continue;
             }
-            if (eyes && (mc.level.getGameTime() + e.getId()) % 2 == 0) {
+            if (eyes) {
                 Vec3 look = Vec3.directionFromRotation(0.0F, le.yHeadRot);
                 Vec3 side = new Vec3(-look.z, 0.0D, look.x);
                 double w = Math.max(0.07D, Math.min(0.2D, e.getBbWidth() * 0.16D));

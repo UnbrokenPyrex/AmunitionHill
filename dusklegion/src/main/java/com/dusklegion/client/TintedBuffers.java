@@ -22,8 +22,72 @@ public final class TintedBuffers implements MultiBufferSource {
 
     @Override
     public VertexConsumer getBuffer(RenderType type) {
-        return new Tinted(inner.getBuffer(type), heat, pulse);
+        RenderType mapped = ShadowTypes.map(type);
+        if (mapped == ShadowTypes.PLAIN) {
+            return inner.getBuffer(type);
+        }
+        if (mapped == ShadowTypes.DROP) {
+            return NOTHING;
+        }
+        if (mapped == ShadowTypes.KEEP) {
+            // eyes and energy layers glow in ember; anything else untextured is pressed into ash
+            boolean glow = ShadowTypes.nameOf(type).contains("eyes");
+            return new Tinted(inner.getBuffer(type), glow ? 1.0F : heat, pulse, false);
+        }
+        return new Tinted(inner.getBuffer(mapped), heat, pulse, true);
     }
+
+    /** The colour the shadow shader paints with: ash, warming to ember while the shadow forms. */
+    static int[] palette(float heat, float pulse) {
+        float k = 0.92F + 0.16F * pulse;
+        float ar = 0.24F * k, ag = 0.21F * k, ab = 0.33F * k;
+        float er = 1.0F, eg = 0.52F, eb = 0.16F;
+        return new int[]{clamp(ar + (er - ar) * heat), clamp(ag + (eg - ag) * heat), clamp(ab + (eb - ab) * heat)};
+    }
+
+    private static final VertexConsumer NOTHING = new VertexConsumer() {
+        @Override
+        public VertexConsumer vertex(double x, double y, double z) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer color(int r, int g, int b, int a) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer uv(float u, float v) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer overlayCoords(int u, int v) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer uv2(int u, int v) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer normal(float x, float y, float z) {
+            return this;
+        }
+
+        @Override
+        public void endVertex() {
+        }
+
+        @Override
+        public void defaultColor(int r, int g, int b, int a) {
+        }
+
+        @Override
+        public void unsetDefaultColor() {
+        }
+    };
 
     /** Maps a colour into the shadow palette. */
     static int[] shade(int r, int g, int b, float heat, float pulse) {
@@ -45,11 +109,19 @@ public final class TintedBuffers implements MultiBufferSource {
         private final VertexConsumer d;
         private final float heat;
         private final float pulse;
+        private final boolean shaded;
+        private final int[] pal;
 
-        Tinted(VertexConsumer d, float heat, float pulse) {
+        Tinted(VertexConsumer d, float heat, float pulse, boolean shaded) {
             this.d = d;
             this.heat = heat;
             this.pulse = pulse;
+            this.shaded = shaded;
+            this.pal = shaded ? palette(heat, pulse) : null;
+        }
+
+        private int[] col(int r, int g, int b) {
+            return shaded ? pal : shade(r, g, b, heat, pulse);
         }
 
         @Override
@@ -60,7 +132,7 @@ public final class TintedBuffers implements MultiBufferSource {
 
         @Override
         public VertexConsumer color(int r, int g, int b, int a) {
-            int[] c = shade(r, g, b, heat, pulse);
+            int[] c = col(r, g, b);
             d.color(c[0], c[1], c[2], a);
             return this;
         }
@@ -98,14 +170,14 @@ public final class TintedBuffers implements MultiBufferSource {
         @Override
         public void vertex(float x, float y, float z, float red, float green, float blue, float alpha, float u, float v, int overlay,
                            int light, float nx, float ny, float nz) {
-            int[] c = shade((int) (red * 255.0F), (int) (green * 255.0F), (int) (blue * 255.0F), heat, pulse);
+            int[] c = col((int) (red * 255.0F), (int) (green * 255.0F), (int) (blue * 255.0F));
             int lu = Math.max(light & 0xFFFF, 0x60), lv = Math.max(light >> 16 & 0xFFFF, 0x60);
             d.vertex(x, y, z, c[0] / 255.0F, c[1] / 255.0F, c[2] / 255.0F, alpha, u, v, overlay, lu | lv << 16, nx, ny, nz);
         }
 
         @Override
         public void defaultColor(int r, int g, int b, int a) {
-            int[] c = shade(r, g, b, heat, pulse);
+            int[] c = col(r, g, b);
             d.defaultColor(c[0], c[1], c[2], a);
         }
 

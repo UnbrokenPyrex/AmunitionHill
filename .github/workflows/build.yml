@@ -875,9 +875,20 @@ jobs:
             shot 188_dusk_fight_a 3
             shot 189_dusk_fight_b 2
             shot 190_dusk_fight_c 2
+            echo "tp @e[tag=dfight] 1200 -200 1300" | cmd
+            sleep 0.5
             echo "kill @e[tag=dfight]" | cmd
-            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1201 -59 1203" | cmd
-            shot 191_dusk_shadow_close 2
+            sleep 2
+            # line the two shadows up in front of the camera, by day and at dusk
+            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1200.8 -60.5 1204" | cmd
+            echo "tp @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1199.7 -60 1203.6 facing 1200.5 -58.4 1200.5" | cmd
+            echo "tp @e[type=tacztycoon:soldier_zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1201.9 -60 1204.3 facing 1200.5 -58.4 1200.5" | cmd
+            shot 191_dusk_shadow_close 0.6
+            echo "time set 12900" | cmd
+            echo "tp @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1199.7 -60 1203.6 facing 1200.5 -58.4 1200.5" | cmd
+            echo "tp @e[type=tacztycoon:soldier_zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1201.9 -60 1204.3 facing 1200.5 -58.4 1200.5" | cmd
+            shot 194_dusk_shadows_dusk 1.2
+            echo "time set 6000" | cmd
             xdotool key j; sleep 1.2
             xdotool mousemove 876 87; sleep 0.3; xdotool click 1; sleep 0.8
             shot 192_dusk_legion 0.3
@@ -962,6 +973,8 @@ jobs:
           grep -n -B2 -A12 "dusklegion" client/logs/latest.log | grep -E "Exception|Error|Caused" | head -n 20 || true
           if grep -E "ERROR|Exception" client/logs/latest.log | grep -i dusklegion; then echo "::error::Dusk Legion logged a client error"; exit 1; fi
           grep -q "Dusk Legion client: drawing" client/logs/latest.log || { echo "::error::no shadow was drawn in the shadow look"; exit 1; }
+          grep -q "Dusk Legion client: shadow shader loaded" client/logs/latest.log || { echo "::error::the shadow shader did not load"; exit 1; }
+          if grep -q "cannot read render type textures" client/logs/latest.log; then echo "::error::shadow render types fell back to tinting"; exit 1; fi
       - name: Check the vehicles (server log)
         run: |
           LOG=server/logs/latest.log
