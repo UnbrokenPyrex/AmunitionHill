@@ -414,7 +414,7 @@ CHAPTERS = [
              needs=['dl_first'], tasks=[('adv', 'dusklegion:main/armed_shadow')], rewards=[('cash', 1500), ('xp', 8)]),
         dict(id='dl_five', at=(3, 2), icon='minecraft:black_banner', title='A Small Legion', subtitle='Five in the field',
              text=['You can field one shadow at level 5, one more every 6 levels, and one more for every 8 Dominion.',
-                   'Keep more in your legion than you field, and summon the right ones (Legion tab, or O for all).'],
+                   'Keep more in your legion than you field, and summon the right ones (Legion tab, or mouse button 5 for all).'],
              needs=['dl_first'], tasks=[('adv', 'dusklegion:main/legion_five')], rewards=[('cash', 5000), ('xp', 15)]),
         dict(id='dl_wraith', at=(4, 0), icon='minecraft:echo_shard', title='Wraith', subtitle='Rank a shadow up',
              text=['Shadows grow with their kills: Wisp, Shade (10 kills), Wraith (40), Revenant (120) and Dread (300).',
