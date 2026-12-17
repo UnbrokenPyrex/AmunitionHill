@@ -157,7 +157,7 @@ public final class Shadows {
         mob.targetSelector.removeAllGoals(g -> true);
         mob.targetSelector.addGoal(1, new ShadowTargetGoal(mob));
         mob.goalSelector.removeAllGoals(g -> g instanceof PanicGoal || g instanceof AvoidEntityGoal<?> || g instanceof TemptGoal
-                || g instanceof BreedGoal || g instanceof FleeSunGoal || g instanceof RestrictSunGoal);
+                || g instanceof BreedGoal || g instanceof FleeSunGoal || g instanceof RestrictSunGoal || griefs(g));
         if (mob instanceof PathfinderMob pm) {
             mob.goalSelector.addGoal(1, new ShadowFollowGoal(pm));
             if (!fights(mob)) {
@@ -167,6 +167,14 @@ public final class Shadows {
         mob.setPersistenceRequired();
         mob.setCanPickUpLoot(false);
         applyModifiers(mob);
+    }
+
+    /** Goals that would let a shadow wreck its caller's base: breaking doors, breaching, taking blocks, raiding crops. */
+    private static boolean griefs(Goal g) {
+        String n = g.getClass().getName();
+        return n.contains("BreakDoor") || n.contains("Breach") || n.contains("DoorBreak") || n.contains("TakeBlock")
+                || n.contains("LeaveBlock") || n.contains("RaidGarden") || n.contains("MergeWithStone") || n.contains("RemoveBlock")
+                || n.contains("Dig");
     }
 
     /** Does this mob already have a way to fight (a melee, ranged, spell, swell or gun goal, or a brain that attacks)? */
