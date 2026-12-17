@@ -56,7 +56,6 @@ public final class BindClient {
         if (toggle && mc.screen == null) {
             DLNetwork.sendToServer(new ActionPacket(ActionPacket.TOGGLE_ALL, 0, ActionPacket.NONE));
         }
-        // X also switches seats in a vehicle: no binding from a seat
         boolean held = BIND.isDown() || held(mc, BIND);
         if (held != lastHeld) {
             lastHeld = held;
@@ -66,7 +65,8 @@ public final class BindClient {
                         mc.screen == null ? "none" : mc.screen.getClass().getSimpleName());
             }
         }
-        boolean down = held && mc.screen == null && !mc.player.isPassenger();
+        // binding works from a vehicle seat too (a kill from a turret leaves an echo like any other)
+        boolean down = held && mc.screen == null;
         if (down && !sent && looking >= 0) {
             DLNetwork.sendToServer(new BindPacket(looking, true));
             sent = true;

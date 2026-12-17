@@ -991,12 +991,12 @@ jobs:
           LOG=server/logs/latest.log
           grep -q "TycoonCI joined the game" "$LOG" || { echo "::warning::client never joined; skipping"; exit 0; }
           grep -E "Dusk Legion" "$LOG" | cut -c1-220 | head -n 30 || true
+          grep -E "Dusk Legion client" client/logs/latest.log | head -n 12 || true
+          grep -n -B2 -A12 "dusklegion" client/logs/latest.log | grep -E "Exception|Error|Caused" | head -n 20 || true
           grep -q "Dusk Legion: TycoonCI reached level 5" "$LOG" || { echo "::error::the player did not level up to 5"; exit 1; }
           grep -q "Dusk Legion: an echo of minecraft:zombie lingers" "$LOG" || { echo "::error::killing a zombie left no echo"; exit 1; }
           grep -q "Dusk Legion: TycoonCI bound minecraft:zombie" "$LOG" || { echo "::error::holding Bind on the echo did not bind it"; exit 1; }
           grep -q "Dusk Legion: TycoonCI bound tacztycoon:soldier_zombie" "$LOG" || echo "::warning::the armed undead was not bound"
-          grep -E "Dusk Legion client" client/logs/latest.log | head -n 10 || true
-          grep -n -B2 -A12 "dusklegion" client/logs/latest.log | grep -E "Exception|Error|Caused" | head -n 20 || true
           if grep -E "ERROR|Exception" client/logs/latest.log | grep -i dusklegion; then echo "::error::Dusk Legion logged a client error"; exit 1; fi
           grep -q "Dusk Legion client: drawing" client/logs/latest.log || { echo "::error::no shadow was drawn in the shadow look"; exit 1; }
           grep -q "Dusk Legion client: shadow shader loaded" client/logs/latest.log || { echo "::error::the shadow shader did not load"; exit 1; }
