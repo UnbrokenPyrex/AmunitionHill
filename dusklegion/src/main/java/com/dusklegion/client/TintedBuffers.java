@@ -29,7 +29,7 @@ public final class TintedBuffers implements MultiBufferSource {
         if (mapped == ShadowTypes.DROP) {
             return NOTHING;
         }
-        if (mapped == ShadowTypes.KEEP) {
+        if (mapped == ShadowTypes.KEEP || !ShadowTypes.shaderUsable()) {
             // eyes and energy layers glow in ember; anything else untextured is pressed into ash
             boolean glow = ShadowTypes.nameOf(type).contains("eyes");
             return new Tinted(inner.getBuffer(type), glow ? 1.0F : heat, pulse, false);
@@ -93,7 +93,7 @@ public final class TintedBuffers implements MultiBufferSource {
     static int[] shade(int r, int g, int b, float heat, float pulse) {
         float lum = (r * 0.3F + g * 0.59F + b * 0.11F) / 255.0F;
         // ash: the texture's light and dark survive faintly, on a dusk-violet black
-        float base = 0.10F + lum * 0.30F + pulse * 0.05F;
+        float base = 0.06F + lum * 0.17F + pulse * 0.04F;
         float sr = base * 0.92F, sg = base * 0.86F, sb = base * 1.12F;
         // heat: toward ember orange
         float er = 1.0F, eg = 0.45F + lum * 0.25F, eb = 0.12F;

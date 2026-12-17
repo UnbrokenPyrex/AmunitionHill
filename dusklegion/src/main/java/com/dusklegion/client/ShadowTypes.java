@@ -57,6 +57,38 @@ public final class ShadowTypes extends RenderStateShard {
         return shader;
     }
 
+    private static Object irisApi;
+    private static Method irisPackInUse;
+    private static boolean irisChecked;
+
+    /**
+     * Whether shadows can use their own shader: not when it failed to load, and not while an Oculus/Iris shader pack is on
+     * (those draw entities through their own programs), where shadows fall back to plain tinting.
+     */
+    static boolean shaderUsable() {
+        if (shader == null) {
+            return false;
+        }
+        if (!irisChecked) {
+            irisChecked = true;
+            try {
+                Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+                irisApi = api.getMethod("getInstance").invoke(null);
+                irisPackInUse = api.getMethod("isShaderPackInUse");
+            } catch (ReflectiveOperationException | LinkageError | RuntimeException ignored) {
+                irisApi = null;
+            }
+        }
+        if (irisApi != null) {
+            try {
+                return !(Boolean) irisPackInUse.invoke(irisApi);
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                irisApi = null;
+            }
+        }
+        return true;
+    }
+
     /** The shadow version of a render type, or KEEP / DROP / PLAIN. */
     public static RenderType map(RenderType type) {
         RenderType known = CACHE.get(type);
