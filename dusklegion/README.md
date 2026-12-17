@@ -33,6 +33,8 @@ Umbra is spent, and it either rises as your shadow or breaks apart.
   fought (a cow charges). It fights what hurts you, what you hit, and hostiles going for you or near you.
 - **No friendly fire**: shadows never hurt you, each other, players (configurable), villagers, golems or pets; you
   cannot hurt your own shadows. Hostile mobs fight shadows back.
+- **Made of ash**: water, air, falls, fire, lava, cold, hunger and walls do nothing to a shadow, so a bound squid
+  never dries out on land and a blaze never drowns. Only enemies can strike it down.
 - **Ranks**: Wisp, Shade (10 kills), Wraith (40), Revenant (120), Dread (300); each +15% health and damage.
 - **Field and keep**: one shadow in the field at level 5, +1 every 6 levels, +1 per 8 Dominion; keep 8 + level/2 in
   the legion. A shadow struck down re-forms after 60 s. Shadows come and go with you through log-outs, deaths and

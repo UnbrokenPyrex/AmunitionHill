@@ -80,6 +80,10 @@ public final class ShadowEvents {
     public static void onAttack(LivingAttackEvent event) {
         Entity attacker = event.getSource().getEntity();
         LivingEntity victim = event.getEntity();
+        if (Shadows.isShadow(victim) && unharmedBy(event.getSource())) {
+            event.setCanceled(true);
+            return;
+        }
         if (attacker == null || attacker == victim) {
             return;
         }
@@ -88,6 +92,15 @@ public final class ShadowEvents {
         } else if (attacker instanceof Player && Shadows.isShadow(victim) && Shadows.allied(attacker, victim)) {
             event.setCanceled(true);
         }
+    }
+
+    /** A shadow is ash and will: water, air, falls, fire, cold and hunger do nothing to it, whatever it was in life. */
+    private static boolean unharmedBy(net.minecraft.world.damagesource.DamageSource src) {
+        return src.is(net.minecraft.tags.DamageTypeTags.IS_FIRE) || src.is(net.minecraft.tags.DamageTypeTags.IS_DROWNING)
+                || src.is(net.minecraft.tags.DamageTypeTags.IS_FALL) || src.is(net.minecraft.tags.DamageTypeTags.IS_FREEZING)
+                || src.is(net.minecraft.world.damagesource.DamageTypes.DRY_OUT) || src.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)
+                || src.is(net.minecraft.world.damagesource.DamageTypes.STARVE) || src.is(net.minecraft.world.damagesource.DamageTypes.CRAMMING)
+                || src.is(net.minecraft.world.damagesource.DamageTypes.SWEET_BERRY_BUSH) || src.is(net.minecraft.world.damagesource.DamageTypes.CACTUS);
     }
 
     /** Shadows hit harder with rank and their caller's Dominion. */
