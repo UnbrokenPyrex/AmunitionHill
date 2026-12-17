@@ -32,7 +32,8 @@ Umbra is spent, and it either rises as your shadow or breaks apart.
   blocks, a piglin swings, an armed undead keeps its rifle and squad tactics) and gets a plain strike if it never
   fought (a cow charges). It fights what hurts you, what you hit, and hostiles going for you or near you.
 - **No friendly fire**: shadows never hurt you, each other, players (configurable), villagers, golems or pets; you
-  cannot hurt your own shadows. Hostile mobs fight shadows back.
+  cannot hurt your own shadows. Hostile mobs fight shadows back. Shadows never break doors or blocks, pick up items or
+  raid crops, and their explosions break nothing.
 - **Made of ash**: water, air, falls, fire, lava, cold, hunger and walls do nothing to a shadow, so a bound squid
   never dries out on land and a blaze never drowns. Only enemies can strike it down.
 - **Ranks**: Wisp, Shade (10 kills), Wraith (40), Revenant (120), Dread (300); each +15% health and damage.
