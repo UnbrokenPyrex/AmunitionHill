@@ -61,13 +61,24 @@ public final class BindClient {
         }
     }
 
-    /** The echo nearest the centre of view within 6 blocks (and about 14 degrees). */
+    /** The echo under the crosshair (its likeness, a little generous), else the one nearest the centre of view within 6 blocks. */
     private static int findEcho(Minecraft mc) {
         Vec3 eye = mc.player.getEyePosition();
         Vec3 look = mc.player.getViewVector(1.0F);
-        double best = Math.cos(Math.toRadians(14.0D));
+        Vec3 end = eye.add(look.scale(6.5D));
+        double best = Math.cos(Math.toRadians(16.0D));
+        double nearestHit = Double.MAX_VALUE;
         int id = -1;
-        for (EchoEntity e : mc.level.getEntitiesOfClass(EchoEntity.class, mc.player.getBoundingBox().inflate(6.5D))) {
+        int hitId = -1;
+        for (EchoEntity e : mc.level.getEntitiesOfClass(EchoEntity.class, mc.player.getBoundingBox().inflate(7.0D))) {
+            java.util.Optional<Vec3> hit = e.getBoundingBox().inflate(0.4D).clip(eye, end);
+            if (hit.isPresent()) {
+                double d = hit.get().distanceToSqr(eye);
+                if (d < nearestHit) {
+                    nearestHit = d;
+                    hitId = e.getId();
+                }
+            }
             Vec3 c = e.position().add(0.0D, 0.9D, 0.0D);
             Vec3 to = c.subtract(eye);
             double d = to.length();
@@ -80,6 +91,6 @@ public final class BindClient {
                 id = e.getId();
             }
         }
-        return id;
+        return hitId >= 0 ? hitId : id;
     }
 }
