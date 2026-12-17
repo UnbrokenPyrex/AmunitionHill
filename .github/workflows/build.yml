@@ -304,6 +304,8 @@ jobs:
           cp ../jar/*.jar mods/
           mkdir -p config
           printf '[worldEvents]\n\tenabled = false\n' > config/tacztycoon-common.toml
+          # the showcase binds are not left to the dice
+          printf '[legion]\n\tbindChanceScale = 2.0\n' > config/dusklegion-common.toml
           cd ..
           python3 .github/scripts/fetch_mods.py server/mods
           cp server/mods/*.jar client/mods/
@@ -883,16 +885,33 @@ jobs:
             echo "tp TycoonCI 1200.5 -60 1200.5 facing 1200.8 -60.5 1204" | cmd
             echo "tp @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1199.7 -60 1203.6 facing 1200.5 -58.4 1200.5" | cmd
             echo "tp @e[type=tacztycoon:soldier_zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1201.9 -60 1204.3 facing 1200.5 -58.4 1200.5" | cmd
+            xdotool key F1
             shot 191_dusk_shadow_close 0.6
             echo "time set 12900" | cmd
             echo "tp @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1199.7 -60 1203.6 facing 1200.5 -58.4 1200.5" | cmd
             echo "tp @e[type=tacztycoon:soldier_zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1201.9 -60 1204.3 facing 1200.5 -58.4 1200.5" | cmd
             shot 194_dusk_shadows_dusk 1.2
+            xdotool key F1
+            # a whole legion at dusk, no HUD
+            O=4fd3f303-8d92-3e26-bcee-afc353f1319d
+            for m in "tacztycoon:juggernaut 1200.5 1208.0" "minecraft:skeleton 1197.4 1205.6" "minecraft:spider 1203.9 1206.4" \
+                     "minecraft:creeper 1195.9 1207.9" "tacztycoon:blaze_trooper 1205.0 1208.6" "minecraft:ravager 1199.2 1211.5" \
+                     "minecraft:wolf 1202.4 1202.7" "tacztycoon:frost_raider 1197.6 1209.8"; do
+              set -- $m
+              echo "summon $1 $2 -60 $3 {Rotation:[180f,0f],Tags:[\"dhero\"],PersistenceRequired:1b}" | cmd
+            done
+            sleep 1
+            echo "execute as @e[tag=dhero] run dusk admin raise @s $O" | cmd
+            echo "tp TycoonCI 1200.5 -60 1198.8 facing 1200.5 -60.3 1206" | cmd
+            xdotool key F1
+            shot 195_dusk_legion_hero 2.5
+            shot 196_dusk_legion_hero_b 1.5
+            xdotool key F1
             echo "time set 6000" | cmd
             xdotool key j; sleep 1.2
             xdotool mousemove 876 87; sleep 0.3; xdotool click 1; sleep 0.8
             shot 192_dusk_legion 0.3
-            xdotool mousemove 180 200; sleep 0.3; xdotool click 1; sleep 0.6
+            xdotool mousemove 290 290; sleep 0.3; xdotool click 1; sleep 0.6
             shot 193_dusk_legion_selected 0.3
             xdotool key Escape; sleep 1
             echo "kill @e[type=dusklegion:echo]" | cmd
