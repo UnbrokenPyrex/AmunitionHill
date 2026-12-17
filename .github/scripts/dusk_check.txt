@@ -1,0 +1,7 @@
+execute unless entity @e[tag=dvictim] run say Dusk test: the shadow zombie killed both husks
+execute if entity @e[tag=dspare] run say Dusk test: the shadow zombie spared the villager
+execute unless entity @e[tag=dfoe] run say Dusk test: the shadow soldier killed the husks
+execute unless entity @e[tag=dcow] run say Dusk test: the shadow cow killed its husk
+execute unless entity @e[tag=dskel] run say Dusk test: the shadow skeleton killed its husk
+execute unless entity @e[tag=dpers] run say Dusk test: the reloaded shadow still fights
+execute if entity @e[type=minecraft:zombie,nbt={ForgeData:{dusklegion_shadow:{Rank:0}}}] run say Dusk test: shadows are tagged

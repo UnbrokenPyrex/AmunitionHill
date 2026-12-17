@@ -436,8 +436,11 @@ public class TycoonEnemy extends Zombie {
             if (sees && --alertCooldown <= 0) {
                 alertCooldown = 40;
                 int called = 0;
+                // a Dusk Legion shadow (a bound armed undead) only calls shadows, and the living dead only their own
+                boolean shadow = getPersistentData().contains("dusklegion_shadow");
                 for (TycoonEnemy ally : sl.getEntitiesOfClass(TycoonEnemy.class, getBoundingBox().inflate(20.0D),
-                        e -> e != this && e.isAlive() && e.getTarget() == null && e.hasGun())) {
+                        e -> e != this && e.isAlive() && e.getTarget() == null && e.hasGun()
+                                && e.getPersistentData().contains("dusklegion_shadow") == shadow)) {
                     ally.setTarget(target);
                     ally.shareSighting(target.position(), sl.getGameTime());
                     called++;

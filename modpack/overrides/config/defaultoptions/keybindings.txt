@@ -22,3 +22,7 @@ key_keybind.name.ESSENTIAL_FRIENDS:key.keyboard.unknown:NONE
 key_key.tacztycoon.quests:key.keyboard.u:NONE
 key_key.tacztycoon.ping:key.mouse.4:NONE
 key_key.tacztycoon.nvg:key.keyboard.unknown:NONE
+key_key.dusklegion.bind:key.keyboard.x:NONE
+key_key.dusklegion.legion:key.keyboard.j:NONE
+key_key.dusklegion.toggle:key.keyboard.o:NONE
+key_key.loadToolbarActivator:key.keyboard.unknown:NONE

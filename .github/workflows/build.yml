@@ -27,15 +27,18 @@ jobs:
         run: python3 tools/check_coverage.py
       - name: Build
         run: gradle build --no-daemon --stacktrace
+      - name: Build Dusk Legion
+        run: gradle -p dusklegion build --no-daemon --stacktrace
       - name: Show jar contents
         run: |
-          ls -la build/libs
-          unzip -l build/libs/*.jar | tail -n 1
-          echo "classes: $(unzip -l build/libs/*.jar | grep -c '\.class$')"
+          mkdir -p out
+          cp build/libs/*.jar dusklegion/build/libs/*.jar out/
+          ls -la out
+          for j in out/*.jar; do echo "$j: $(unzip -l "$j" | grep -c '\.class$') classes"; done
       - uses: actions/upload-artifact@v4
         with:
           name: tacztycoon-jar
-          path: build/libs/*.jar
+          path: out/*.jar
 
   # Boots a real Forge 1.20.1 server with TaCZ + Create + Mekanism + Immersive Engineering + Tinkers' Construct
   # and the freshly built jar, on the newest and the oldest supported TaCZ, then fails if the mod (or any of its
@@ -98,6 +101,18 @@ jobs:
             cat ../.github/scripts/v715_close.txt
             sleep 30
             cat ../.github/scripts/v715_check.txt
+            sleep 3
+            cat ../.github/scripts/dusk_prep.txt
+            sleep 12
+            cat ../.github/scripts/dusk_test.txt
+            sleep 8
+            cat ../.github/scripts/dusk_unload.txt
+            sleep 10
+            cat ../.github/scripts/dusk_reload.txt
+            sleep 3
+            cat ../.github/scripts/dusk_reload2.txt
+            sleep 22
+            cat ../.github/scripts/dusk_check.txt
             sleep 3
             echo "reload"; sleep 25
             echo "stop"
@@ -195,6 +210,18 @@ jobs:
           grep -q "Defence test: wire cuts" logs/latest.log || { echo "::error::barbed wire did not hurt the husk"; exit 1; }
           grep -q "broke through minecraft:oak_door" logs/latest.log || { echo "::error::the horde juggernaut did not break the door down"; exit 1; }
           if grep "broke through" logs/latest.log | grep -v "_door at"; then echo "::error::a horde zombie broke a block that is not a door"; exit 1; fi
+          echo "===== Dusk Legion ====="
+          grep -E "Dusk Legion|Dusk test|dusklegion" logs/latest.log | cut -c1-260 | head -n 60 || true
+          if grep -E "ERROR|Exception" logs/latest.log | grep -i "dusklegion" | grep -v "Dusk test"; then echo "::error::Dusk Legion logged an error"; exit 1; fi
+          grep -q "Dusk Legion: a shadow minecraft:zombie rises" logs/latest.log || { echo "::error::no shadow zombie rose"; exit 1; }
+          grep -q "Dusk test: shadows are tagged" logs/latest.log || { echo "::error::the shadows are not tagged"; exit 1; }
+          grep -q "Dusk test: the shadow zombie killed both husks" logs/latest.log || { echo "::error::the shadow zombie did not fight the husks"; exit 1; }
+          grep -q "Dusk test: the shadow zombie spared the villager" logs/latest.log || { echo "::error::a shadow hurt the villager"; exit 1; }
+          grep -q "Dusk test: the shadow soldier killed the husks" logs/latest.log || { echo "::error::the shadow armed undead did not shoot the husks"; exit 1; }
+          grep -q "Dusk test: the shadow cow killed its husk" logs/latest.log || { echo "::error::a shadow of a creature that never fought did not strike"; exit 1; }
+          grep -q "Dusk test: the shadow skeleton killed its husk" logs/latest.log || { echo "::error::the shadow skeleton did not shoot"; exit 1; }
+          grep -q "Dusk test: the shadow came back with its chunk" logs/latest.log || { echo "::error::a shadow was lost when its chunk unloaded"; exit 1; }
+          grep -q "Dusk test: the reloaded shadow still fights" logs/latest.log || { echo "::error::a reloaded shadow lost its shadow AI"; exit 1; }
           echo "===== 7.15: squad tactics ====="
           grep -E "TaCZ Tycoon AI|AI test|AI probe|flushtarget|flusher|has the following entity data|Villager .* died" logs/latest.log | cut -c1-260 || true
           grep -q "TaCZ Tycoon AI: soldier_zombie flanks \(left\|right\) with a squad of [3-9]" logs/latest.log || { echo "::error::no soldier in a squad of six went round the flank"; exit 1; }
@@ -277,6 +304,8 @@ jobs:
           cp ../jar/*.jar mods/
           mkdir -p config
           printf '[worldEvents]\n\tenabled = false\n' > config/tacztycoon-common.toml
+          # the showcase binds are not left to the dice
+          printf '[legion]\n\tbindChanceScale = 2.0\n' > config/dusklegion-common.toml
           cd ..
           python3 .github/scripts/fetch_mods.py server/mods
           cp server/mods/*.jar client/mods/
@@ -804,6 +833,96 @@ jobs:
             shot 173_squad_d 7
             echo "kill @e[tag=csquad]" | cmd
             echo "kill @e[tag=csquadt]" | cmd
+            # Dusk Legion: level up to 5 (the dead answer), the screen, binding a zombie and an armed undead, a fight
+            echo "gamemode survival TycoonCI" | cmd
+            echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
+            echo "effect give TycoonCI minecraft:saturation 1000 1 true" | cmd
+            echo "time set 6000" | cmd
+            echo "tp TycoonCI 1200.5 -60 1200.5 0 0" | cmd
+            echo "dusk admin level TycoonCI 4" | cmd
+            sleep 2
+            echo "dusk admin xp TycoonCI 400" | cmd
+            shot 180_dusk_level_up 1.2
+            shot 181_dusk_unlock 3
+            xdotool key j; sleep 1.5
+            shot 182_dusk_ascension 0.3
+            xdotool mousemove 1011 240; sleep 0.3; xdotool click 1; sleep 0.4; xdotool click 1; sleep 0.4
+            xdotool mousemove 1011 321; sleep 0.3; xdotool click 1; sleep 0.6
+            shot 183_dusk_spent 0.3
+            xdotool key Escape; sleep 1
+            echo "dusk admin level TycoonCI 25" | cmd
+            echo "summon minecraft:zombie 1200.5 -60 1204.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"dzc\"]}" | cmd
+            sleep 1
+            xdotool mousemove 640 360; sleep 0.3
+            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1200.5 -61.2 1204.5" | cmd
+            sleep 1
+            echo "damage @e[tag=dzc,limit=1] 200 minecraft:player_attack by TycoonCI" | cmd
+            shot 184_dusk_echo 1.2
+            xdotool keydown x; sleep 0.9
+            shot 185_dusk_binding 0.1
+            sleep 1.6; xdotool keyup x
+            shot 186_dusk_bound 0.6
+            echo "summon tacztycoon:soldier_zombie 1203.5 -60 1206.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"dsc\"]}" | cmd
+            sleep 1
+            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1203.5 -61.2 1206.5" | cmd
+            sleep 1
+            echo "damage @e[tag=dsc,limit=1] 500 minecraft:player_attack by TycoonCI" | cmd
+            sleep 0.8
+            xdotool keydown x; sleep 3.2; xdotool keyup x
+            shot 187_dusk_bound_soldier 1
+            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1200.5 -60 1214" | cmd
+            for i in 0 1 2 3; do
+              echo "summon minecraft:husk $((1196 + i * 3)).5 -60 1216.5 {PersistenceRequired:1b,Tags:[\"dfight\"]}" | cmd
+            done
+            shot 188_dusk_fight_a 3
+            shot 189_dusk_fight_b 2
+            shot 190_dusk_fight_c 2
+            echo "tp @e[tag=dfight] 1200 -200 1300" | cmd
+            sleep 0.5
+            echo "kill @e[tag=dfight]" | cmd
+            sleep 2
+            # line the two shadows up in front of the camera, by day and at dusk
+            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1200.8 -60.5 1204" | cmd
+            echo "tp @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1199.7 -60 1203.6 facing 1200.5 -58.4 1200.5" | cmd
+            echo "tp @e[type=tacztycoon:soldier_zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1201.9 -60 1204.3 facing 1200.5 -58.4 1200.5" | cmd
+            xdotool key F1
+            shot 191_dusk_shadow_close 0.6
+            echo "time set 12900" | cmd
+            echo "tp @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1199.7 -60 1203.6 facing 1200.5 -58.4 1200.5" | cmd
+            echo "tp @e[type=tacztycoon:soldier_zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1201.9 -60 1204.3 facing 1200.5 -58.4 1200.5" | cmd
+            shot 194_dusk_shadows_dusk 1.2
+            xdotool key F1
+            # a whole legion at dusk, no HUD: summoned in rows and frozen (NoAI) so the formation holds for the picture
+            O=4fd3f303-8d92-3e26-bcee-afc353f1319d
+            # the two shadows already out wait behind the camera
+            echo "tp @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40] 1199.5 -60 1194.5" | cmd
+            echo "tp @e[type=tacztycoon:soldier_zombie,x=1200,y=-60,z=1200,distance=..40] 1201.5 -60 1194.5" | cmd
+            for m in "minecraft:wolf 1201.9 1203.4" "minecraft:skeleton 1198.7 1203.9" "minecraft:spider 1203.6 1204.6" \
+                     "tacztycoon:soldier_zombie 1199.8 1205.6" "tacztycoon:blaze_trooper 1202.3 1206.0" "minecraft:creeper 1197.1 1205.4" \
+                     "tacztycoon:juggernaut 1200.6 1207.9" "minecraft:ravager 1204.4 1208.8" "tacztycoon:frost_raider 1197.2 1208.2"; do
+              set -- $m
+              echo "summon $1 $2 -60 $3 {NoAI:1b,Rotation:[180f,0f],Tags:[\"dhero\"],PersistenceRequired:1b}" | cmd
+            done
+            sleep 1
+            echo "execute as @e[tag=dhero] run dusk admin raise @s $O" | cmd
+            echo "tp TycoonCI 1200.5 -60 1200.6 facing 1200.6 -60.6 1206" | cmd
+            xdotool key F1
+            shot 195_dusk_legion_hero 2.2
+            echo "tp TycoonCI 1195.2 -60 1200.2 facing 1200.8 -60.6 1206" | cmd
+            shot 196_dusk_legion_hero_b 1.2
+            echo "time set 18000" | cmd
+            echo "tp TycoonCI 1200.5 -60 1200.6 facing 1200.6 -60.6 1206" | cmd
+            shot 197_dusk_legion_night 1.5
+            xdotool key F1
+            echo "time set 6000" | cmd
+            sleep 4
+            xdotool key j; sleep 1.2
+            xdotool mousemove 876 87; sleep 0.3; xdotool click 1; sleep 0.8
+            shot 192_dusk_legion 0.3
+            xdotool mousemove 290 290; sleep 0.3; xdotool click 1; sleep 0.6
+            shot 193_dusk_legion_selected 0.3
+            xdotool key Escape; sleep 1
+            echo "kill @e[type=dusklegion:echo]" | cmd
             # a tip on the death screen
             echo "kill TycoonCI" | cmd
             shot 107_death_tip 4
@@ -868,6 +987,21 @@ jobs:
           grep -q "TycoonCI pinged an enemy at" "$LOG" || { echo "::error::the ping key did not mark the husk in front of the player"; exit 1; }
           grep -q "TycoonCI pinged " "$LOG" || { echo "::error::the ping key pinged nothing"; exit 1; }
           grep -q "has reached the goal \[Danger Close\]" "$LOG" || { echo "::error::the airstrike advancement was not granted"; exit 1; }
+      - name: Check Dusk Legion (server log)
+        run: |
+          LOG=server/logs/latest.log
+          grep -q "TycoonCI joined the game" "$LOG" || { echo "::warning::client never joined; skipping"; exit 0; }
+          grep -E "Dusk Legion" "$LOG" | cut -c1-220 | head -n 30 || true
+          grep -E "Dusk Legion client" client/logs/latest.log | head -n 12 || true
+          grep -n -B2 -A12 "dusklegion" client/logs/latest.log | grep -E "Exception|Error|Caused" | head -n 20 || true
+          grep -q "Dusk Legion: TycoonCI reached level 5" "$LOG" || { echo "::error::the player did not level up to 5"; exit 1; }
+          grep -q "Dusk Legion: an echo of minecraft:zombie lingers" "$LOG" || { echo "::error::killing a zombie left no echo"; exit 1; }
+          grep -q "Dusk Legion: TycoonCI bound minecraft:zombie" "$LOG" || { echo "::error::holding Bind on the echo did not bind it"; exit 1; }
+          grep -q "Dusk Legion: TycoonCI bound tacztycoon:soldier_zombie" "$LOG" || echo "::warning::the armed undead was not bound"
+          if grep -E "ERROR|Exception" client/logs/latest.log | grep -i dusklegion; then echo "::error::Dusk Legion logged a client error"; exit 1; fi
+          grep -q "Dusk Legion client: drawing" client/logs/latest.log || { echo "::error::no shadow was drawn in the shadow look"; exit 1; }
+          grep -q "Dusk Legion client: shadow shader loaded" client/logs/latest.log || { echo "::error::the shadow shader did not load"; exit 1; }
+          if grep -q "cannot read render type textures" client/logs/latest.log; then echo "::error::shadow render types fell back to tinting"; exit 1; fi
       - name: Check the vehicles (server log)
         run: |
           LOG=server/logs/latest.log
@@ -930,7 +1064,7 @@ jobs:
         run: |
           gh release delete latest -y --cleanup-tag || true
           gh release create latest jar/*.jar \
-            --title "TaCZ Tycoon Edition (latest build)" \
+            --title "TaCZ Tycoon Edition and Dusk Legion (latest build)" \
             --notes "Built from ${GITHUB_SHA::7}. Drop the jar into your mods folder next to Timeless and Classics Zero (1.1.4 or newer) and Create. Mekanism, Immersive Engineering and Tinkers' Construct are optional. Minecraft 1.20.1 Forge."
       - name: Copy jar to the builds branch
         run: |

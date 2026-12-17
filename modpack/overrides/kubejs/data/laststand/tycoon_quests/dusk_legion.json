@@ -1,0 +1,244 @@
+{
+ "id": "dusk_legion",
+ "title": "Dusk Legion",
+ "icon": "dusklegion:umbra_draught",
+ "order": 7,
+ "quests": [
+  {
+   "id": "dl_root",
+   "x": 0,
+   "y": 1,
+   "icon": "dusklegion:umbra_draught",
+   "title": "Every Kill Counts",
+   "subtitle": "Gain a level",
+   "text": [
+    "Dusk Legion gives you levels. Every kill earns experience (about a third of its health; animals far",
+    "less, bosses more), and each level gives 3 points to spend. Press J to open the Dusk Legion screen:",
+    "Might (damage), Vigor (health), Swiftness (speed), Focus (Umbra) and Dominion (your shadows)."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/root"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "dl_awaken",
+   "x": 1,
+   "y": 1,
+   "icon": "minecraft:soul_lantern",
+   "title": "The Dead Answer",
+   "subtitle": "Reach level 5",
+   "text": [
+    "At level 5 the echoes of what you kill start to answer you. For a few seconds after a kill a dark",
+    "likeness of it lingers where it fell: look at it and hold X. The ring fills, Umbra is spent, and it",
+    "rises as your shadow, or breaks apart. Strong echoes are slower and harder to bind."
+   ],
+   "needs": [
+    "dl_root"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/awaken"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:umbra_draught",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "dl_first",
+   "x": 2,
+   "y": 0,
+   "icon": "minecraft:wither_skeleton_skull",
+   "title": "First of the Legion",
+   "subtitle": "Bind a shadow",
+   "text": [
+    "Bind your first echo. A shadow follows you, fights whatever threatens you and whatever you fight, and",
+    "never hurts your side. It keeps what it could do in life: a skeleton shoots, a creeper blows up (no",
+    "blocks broken), a cow... charges. Struck down, it re-forms in your legion after a minute."
+   ],
+   "needs": [
+    "dl_awaken"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/first_shadow"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1000
+    },
+    {
+     "type": "xp",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "dl_armed",
+   "x": 3,
+   "y": 0,
+   "icon": "tacz:modern_kinetic_gun",
+   "title": "Old Habits",
+   "subtitle": "Bind an armed undead",
+   "text": [
+    "Bind one of the armed undead and it keeps its gun: it takes cover, flanks and fires for you now.",
+    "Gunners are easier; soldiers and heavier kinds need a stronger caller."
+   ],
+   "needs": [
+    "dl_first"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/armed_shadow"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    },
+    {
+     "type": "xp",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "dl_five",
+   "x": 3,
+   "y": 2,
+   "icon": "minecraft:black_banner",
+   "title": "A Small Legion",
+   "subtitle": "Five in the field",
+   "text": [
+    "You can field one shadow at level 5, one more every 6 levels, and one more for every 8 Dominion.",
+    "Keep more in your legion than you field, and summon the right ones (Legion tab, or H for all)."
+   ],
+   "needs": [
+    "dl_first"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/legion_five"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 5000
+    },
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "dl_wraith",
+   "x": 4,
+   "y": 0,
+   "icon": "minecraft:echo_shard",
+   "title": "Wraith",
+   "subtitle": "Rank a shadow up",
+   "text": [
+    "Shadows grow with their kills: Wisp, Shade (10 kills), Wraith (40), Revenant (120) and Dread (300).",
+    "Each rank gives it 15% more health and damage."
+   ],
+   "needs": [
+    "dl_armed"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/rank_wraith"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:umbra_draught",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "dl_grave",
+   "x": 4,
+   "y": 2,
+   "icon": "minecraft:soul_campfire",
+   "title": "Gravecaller",
+   "subtitle": "Reach level 25",
+   "text": [
+    "Level 25. Bosses (the Warlord, the Overlord, the Wither, the Warden) will only answer a caller of",
+    "level 40 or more, and only if your bind power is up to it."
+   ],
+   "needs": [
+    "dl_five"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/level_25"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:tome_of_unmaking",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dl_boss",
+   "x": 5,
+   "y": 1,
+   "icon": "minecraft:nether_star",
+   "title": "Greater Than Death",
+   "subtitle": "Bind a boss",
+   "text": [
+    "Kill a boss, and bind what lingers."
+   ],
+   "needs": [
+    "dl_wraith",
+    "dl_grave"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/boss_bound"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 50000
+    },
+    {
+     "type": "xp",
+     "count": 50
+    }
+   ]
+  }
+ ]
+}

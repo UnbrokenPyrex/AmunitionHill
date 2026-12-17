@@ -29,7 +29,7 @@ Everything in it is real gameplay, recorded on a test server.
 
 ## Install
 
-1. Download `tacztycoon-7.15.0.jar` (see *Download* below).
+1. Download `tacztycoon-7.15.1.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -265,6 +265,26 @@ Bombs and shells never hurt players, villagers, the Tycoon NPCs, tame pets, vehi
 - **Dead Fog nights**: from day 3, about one night in eight (never a horde night) a fog rolls in at dusk: 20 blocks of sight, and extra zombies walk in it until dawn (`nightOps.fogChance`, `fogFromDay`, `fogWalkers`). Admins: `/tycoon admin fog on|off|auto`.
 - **Combat HUD**: red marks around the crosshair point to whatever just hit you; below three hearts the screen edges pulse red with your heartbeat; and the **Ping** key (mouse button 4 by default) marks the spot you look at, or an enemy, for everyone near you (teammates only if you are in a team). Enemy pings are red and follow the enemy. Each can be switched off in the client config (`combat`).
 - **Weapon mastery**: every gun counts the kills made with it: **Bronze** at 25, **Silver** at 100, **Gold** at 250 and **Diamond** at 750. The gun's name takes the rank's colour, its tooltip shows the count and the next rank, and a mastered gun hits harder: +3% at Silver, +6% at Gold, +10% at Diamond (`mastery.enabled`).
+
+## Dusk Legion (companion mod)
+
+The Ammunition Hill pack ships a second mod from this repo, **Dusk Legion** (`dusklegion/`, its own jar, no other mods needed):
+levelling for the player, and a legion of the risen dead.
+
+![A Dusk Legion at dusk: a spider, a wolf, a skeleton, armed undead and a juggernaut risen as shadows](docs/dusk_legion.jpg)
+
+- **Ascension**: every kill gives XP (bosses more, spawner mobs and passive animals less). The curve is steep: level 10 is a few
+  nights, level 50 is a long campaign. Each level gives 3 points for **Might**, **Vigor**, **Swiftness**, **Focus** and **Dominion**.
+- **Binding**: from level 5, a creature you kill leaves an **echo** for 9 seconds. Hold **X** on it to bind it. The chance
+  depends on its strength against your bind power: a zombie is easy, a Juggernaut needs levels, and bosses need level 40.
+  Binding costs **Umbra**, which refills over time (or drink an Umbra Draught).
+- **Any creature, the way it fought in life**: zombies, skeletons, spiders, creepers, golems, animals, modded mobs, and the
+  armed undead, which keep their guns and shoot your enemies. Shadows rank up with kills (Wisp to Dread), follow you
+  between dimensions, rest for a minute when they fall, and never hurt you, villagers or your pets.
+- **The Legion screen** (**J**): spend points, and summon, dismiss or release each shadow. **O** calls or sends back the whole legion.
+- A **Dusk Legion** quest chapter, 11 advancements and two Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec).
+
+Full details: [dusklegion/README.md](dusklegion/README.md).
 
 ## The wasteland
 
@@ -589,7 +609,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-7.15.0.jar` from this repo's **Releases** page (*TaCZ Tycoon Edition (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-7.15.1.jar` (and, if you want it, `dusklegion-1.0.0.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Ammunition Hill - Last Stand modpack

@@ -22,7 +22,11 @@ jobs:
           mkdir -p tycoon && git archive origin/builds | tar -x -C tycoon
           ls -la tycoon
       - name: Resolve the mods on Modrinth and build the pack
-        run: TYCOON_JAR=$(ls tycoon/tacztycoon-*.jar | sort -V | tail -n 1) python3 modpack/build_pack.py
+        run: |
+          JARS=$(ls tycoon/tacztycoon-*.jar | sort -V | tail -n 1)
+          DUSK=$(ls tycoon/dusklegion-*.jar 2>/dev/null | sort -V | tail -n 1)
+          [ -n "$DUSK" ] && JARS="$JARS:$DUSK"
+          TYCOON_JAR="$JARS" python3 modpack/build_pack.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,7 +53,8 @@ jobs:
           unzip -q ../build/Ammunition-Hill-*Server-*.zip
           ACCEPT_EULA=yes ./install-server.sh
           ACCEPT_EULA=yes ./install-server.sh | tail -n 3   # a second run must keep every mod and download nothing
-          want=$(( $(grep -c . server-mods.tsv) + 1 )); have=$(ls mods/*.jar | wc -l)
+          own=$(unzip -l ../build/Ammunition-Hill-*Server-*.zip | grep -cE " mods/[^/]+\.jar$")
+          want=$(( $(grep -c . server-mods.tsv) + own )); have=$(ls mods/*.jar | wc -l)
           echo "$have mods installed, $want expected"
           [ "$have" -eq "$want" ] || { echo "::error::the install script lost mods"; exit 1; }
       - name: Start the server and run a few commands
@@ -113,7 +118,7 @@ jobs:
           echo "===== quests ====="
           grep -h "TaCZ Tycoon quests" logs/latest.log | cut -c1-250 | head -n 30 || true
           if grep -q "TaCZ Tycoon quests: problem" logs/latest.log; then echo "::error::the quest book names something that is not in the game"; exit 1; fi
-          grep -q "TaCZ Tycoon quests: 10 chapters, [0-9]* quests loaded" logs/latest.log || { echo "::error::the quest book did not load its 10 chapters"; exit 1; }
+          grep -q "TaCZ Tycoon quests: 11 chapters, [0-9]* quests loaded" logs/latest.log || { echo "::error::the quest book did not load its 11 chapters"; exit 1; }
           grep -q "TaCZ Tycoon quests: checked [0-9]* quests, 0 problems" logs/latest.log || { echo "::error::the quest book was not checked"; exit 1; }
           grep -q "\[Last Stand\] Hardcore rules are on: difficulty Hard (locked), death is final$" logs/latest.log \
             || { echo "::error::the server is not running hardcore"; exit 1; }
@@ -334,6 +339,20 @@ jobs:
           xdotool key Escape; sleep 1
           echo "tycoon admin event clear" | cmd
           echo "gamemode creative TycoonCI" | cmd
+          # Dusk Legion in the full pack (Embeddium, Oculus): two shadows raised in front of the player, the HUD and the screen
+          echo "kill @e[type=!minecraft:player]" | cmd
+          echo "gamemode survival TycoonCI" | cmd
+          echo "dusk admin level TycoonCI 12" | cmd
+          echo "execute as TycoonCI at @s rotated ~ 0 run summon minecraft:zombie ^1 ^ ^4 {Tags:[\"dpack\"],PersistenceRequired:1b}" | cmd
+          echo "execute as TycoonCI at @s rotated ~ 0 run summon tacztycoon:soldier_zombie ^-1.5 ^ ^5 {Tags:[\"dpack\"],PersistenceRequired:1b}" | cmd
+          sleep 1
+          echo "execute as @e[tag=dpack] run dusk admin raise @s 4fd3f303-8d92-3e26-bcee-afc353f1319d" | cmd
+          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ ~ 5" | cmd
+          sleep 3; shot 09g_dusk_shadows
+          xdotool key j; sleep 1.5; shot 09h_dusk_screen
+          xdotool key Escape; sleep 1
+          echo "kill @e[type=!minecraft:player]" | cmd
+          echo "gamemode creative TycoonCI" | cmd
           # a quest finishing: the toast, then the reward waiting in the book
           echo "tycoon admin quests complete TycoonCI last_stand/logs" | cmd
           sleep 1.5; shot 09b_quest_toast
@@ -398,6 +417,11 @@ jobs:
           grep -hq "gave TycoonCI the quest book" srv/logs/latest.log srv/logs/kubejs/server.log 2>/dev/null || { echo "::error::no quest book on first join"; exit 1; }
           grep -q "Create World screen locked to Hardcore" client/logs/latest.log || echo "::warning::the Create World screen was not reached"
           grep -q "TycoonCI cannot sleep, the horde is coming" srv/logs/latest.log || { echo "::error::a bed worked on a horde night"; exit 1; }
+          echo "===== Dusk Legion ====="
+          grep -h "Dusk Legion" srv/logs/latest.log client/logs/latest.log 2>/dev/null | cut -c1-200 | head -n 12 || true
+          grep -q "Dusk Legion: a shadow minecraft:zombie rises" srv/logs/latest.log || { echo "::error::Dusk Legion raised no shadow in the pack"; exit 1; }
+          grep -q "Dusk Legion client: shadow shader loaded" client/logs/latest.log || echo "::warning::the shadow shader did not load in the pack"
+          if grep -E "ERROR|Exception" client/logs/latest.log | grep -i dusklegion; then echo "::error::Dusk Legion logged a client error in the pack"; exit 1; fi
           echo "===== Essential ====="
           grep -ahi "essential" client/logs/latest.log | grep -viE "essentials?[a-z]*\.(json|toml)" | cut -c1-200 | head -n 12 || true
           ls client/mods | grep -qi "^essential" || { echo "::error::Essential is not in the client pack"; exit 1; }

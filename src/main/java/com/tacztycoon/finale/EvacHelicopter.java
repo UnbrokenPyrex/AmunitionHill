@@ -172,6 +172,9 @@ public class EvacHelicopter extends Entity {
                     for (Entity e : new ArrayList<>(getPassengers())) {
                         if (e instanceof ServerPlayer p) {
                             p.stopRiding();
+                            // the teleport below can take the player out of the helicopter's tracking before the usual
+                            // passenger update goes out, which left the client thinking it was still seated
+                            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetPassengersPacket(this));
                             FinaleManager.evacuate(p, lz);
                         }
                     }

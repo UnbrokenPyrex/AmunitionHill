@@ -2,7 +2,7 @@
  "id": "beyond",
  "title": "Beyond",
  "icon": "minecraft:ender_eye",
- "order": 9,
+ "order": 10,
  "quests": [
   {
    "id": "the_end",

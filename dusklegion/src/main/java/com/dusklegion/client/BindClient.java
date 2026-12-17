@@ -1,0 +1,144 @@
+package com.dusklegion.client;
+
+import com.dusklegion.DuskLegion;
+import com.dusklegion.echo.EchoEntity;
+import com.dusklegion.network.ActionPacket;
+import com.dusklegion.network.BindPacket;
+import com.dusklegion.network.DLNetwork;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.settings.KeyConflictContext;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.lwjgl.glfw.GLFW;
+
+/** The keys: hold Bind on an echo, open the Legion screen, call or send back the whole legion. */
+@Mod.EventBusSubscriber(modid = DuskLegion.MODID, value = Dist.CLIENT)
+public final class BindClient {
+    public static final KeyMapping BIND = new KeyMapping("key.dusklegion.bind", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_X, "key.categories.dusklegion");
+    public static final KeyMapping LEGION = new KeyMapping("key.dusklegion.legion", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_J, "key.categories.dusklegion");
+    public static final KeyMapping TOGGLE = new KeyMapping("key.dusklegion.toggle", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_O, "key.categories.dusklegion");
+
+    /** The echo the player is looking at (-1: none). */
+    public static int looking = -1;
+    private static boolean sent;
+
+    private BindClient() {
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.phase != TickEvent.Phase.END || mc.player == null || mc.level == null) {
+            return;
+        }
+        looking = findEcho(mc);
+        // Keys another mod also uses only reach one of them through Minecraft's key handling, so each key is also read
+        // straight from the keyboard: a press works whatever else shares the key.
+        boolean legion = pressed(mc, LEGION, 0);
+        boolean toggle = pressed(mc, TOGGLE, 1);
+        while (LEGION.consumeClick()) {
+            legion = true;
+        }
+        while (TOGGLE.consumeClick()) {
+            toggle = true;
+        }
+        if (legion && mc.screen == null) {
+            mc.setScreen(new LegionScreen());
+        }
+        if (toggle && mc.screen == null) {
+            DLNetwork.sendToServer(new ActionPacket(ActionPacket.TOGGLE_ALL, 0, ActionPacket.NONE));
+        }
+        boolean held = BIND.isDown() || held(mc, BIND);
+        if (held != lastHeld) {
+            lastHeld = held;
+            if (held && logs < 4) {
+                logs++;
+                DuskLegion.LOGGER.info("Dusk Legion client: bind key down (echo {}, seated {}, screen {})", looking, mc.player.isPassenger(),
+                        mc.screen == null ? "none" : mc.screen.getClass().getSimpleName());
+            }
+        }
+        // binding works from a vehicle seat too (a kill from a turret leaves an echo like any other)
+        boolean down = held && mc.screen == null;
+        if (down && !sent && looking >= 0) {
+            DLNetwork.sendToServer(new BindPacket(looking, true));
+            sent = true;
+        } else if (!down && sent) {
+            if (ClientState.bindEcho >= 0) {
+                DLNetwork.sendToServer(new BindPacket(ClientState.bindEcho, false));
+            }
+            sent = false;
+        }
+        while (BIND.consumeClick()) {
+            // handled through isDown
+        }
+    }
+
+    private static final boolean[] WAS = new boolean[2];
+    private static boolean lastHeld;
+    private static int logs;
+
+    /** Whether the key is physically held (keyboard or mouse), for a plain binding with no modifier. */
+    static boolean held(Minecraft mc, KeyMapping key) {
+        if (key.isUnbound() || key.getKeyModifier() != net.minecraftforge.client.settings.KeyModifier.NONE) {
+            return false;
+        }
+        InputConstants.Key k = key.getKey();
+        long window = mc.getWindow().getWindow();
+        if (k.getType() == InputConstants.Type.KEYSYM) {
+            return InputConstants.isKeyDown(window, k.getValue());
+        }
+        if (k.getType() == InputConstants.Type.MOUSE) {
+            return GLFW.glfwGetMouseButton(window, k.getValue()) == GLFW.GLFW_PRESS;
+        }
+        return false;
+    }
+
+    /** A fresh press of the key since the last tick (out of any screen and chat). */
+    private static boolean pressed(Minecraft mc, KeyMapping key, int slot) {
+        boolean now = held(mc, key);
+        boolean fresh = now && !WAS[slot] && mc.screen == null;
+        WAS[slot] = now;
+        return fresh;
+    }
+
+    /** The echo under the crosshair (its likeness, a little generous), else the one nearest the centre of view within 6 blocks. */
+    private static int findEcho(Minecraft mc) {
+        Vec3 eye = mc.player.getEyePosition();
+        Vec3 look = mc.player.getViewVector(1.0F);
+        Vec3 end = eye.add(look.scale(6.5D));
+        double best = Math.cos(Math.toRadians(16.0D));
+        double nearestHit = Double.MAX_VALUE;
+        int id = -1;
+        int hitId = -1;
+        for (EchoEntity e : mc.level.getEntitiesOfClass(EchoEntity.class, mc.player.getBoundingBox().inflate(7.0D))) {
+            java.util.Optional<Vec3> hit = e.getBoundingBox().inflate(0.4D).clip(eye, end);
+            if (hit.isPresent()) {
+                double d = hit.get().distanceToSqr(eye);
+                if (d < nearestHit) {
+                    nearestHit = d;
+                    hitId = e.getId();
+                }
+            }
+            Vec3 c = e.position().add(0.0D, 0.9D, 0.0D);
+            Vec3 to = c.subtract(eye);
+            double d = to.length();
+            if (d < 0.2D || d > 6.5D) {
+                continue;
+            }
+            double cos = to.dot(look) / d;
+            if (cos > best) {
+                best = cos;
+                id = e.getId();
+            }
+        }
+        return hitId >= 0 ? hitId : id;
+    }
+}

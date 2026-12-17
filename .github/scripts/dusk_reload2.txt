@@ -1,0 +1,2 @@
+execute if entity @e[type=minecraft:zombie,x=992,y=195,z=1592,dx=16,dy=20,dz=16,nbt={ForgeData:{dusklegion_shadow:{Rank:0}}}] run say Dusk test: the shadow came back with its chunk
+summon minecraft:husk 1002.5 201 1600.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dpers"]}

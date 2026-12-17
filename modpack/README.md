@@ -40,6 +40,11 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **Night ops.** The Tactical Flashlight throws real, moving light where you point it; the Heavy Tactical Helmet's
   night-vision goggles add a green NVG view in the dark; and on Dead Fog nights (from day 3, never on a horde night)
   you cannot see 20 blocks while extra dead walk in the fog.
+- **Dusk Legion: level up and raise a legion.** The pack's own companion mod gives you levels (1 to 100) from every kill,
+  five stats to spend points on, and from level 5 the power to bind the echo of anything you kill into an ash-dark
+  shadow that fights at your side, keeping its own way of fighting: a skeleton shoots, an armed undead keeps its rifle,
+  takes cover and flanks for you. Shadows rank up with kills (Wisp to Dread); bosses only answer a strong caller.
+  J opens the Dusk Legion screen, X (hold) binds an echo, O calls or sends back the whole legion.
 - **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op
   pings (mouse button 4) that mark a spot or an enemy for your squad.
 - **Weapon mastery.** Every gun counts its kills and ranks up from Bronze (25) to Diamond (750); its name takes the
