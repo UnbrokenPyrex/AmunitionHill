@@ -95,7 +95,16 @@ public final class Legion {
             DuskLegion.LOGGER.warn("Dusk Legion: could not restore a {}: {}", r.type, ex.toString());
         }
         mob.setUUID(UUID.randomUUID());
-        mob.moveTo(at.x, at.y, at.z, level.random.nextFloat() * 360.0F, 0.0F);
+        // a shadow rises facing its caller
+        ServerPlayer facing = level.getServer().getPlayerList().getPlayer(owner);
+        float yaw = facing != null && facing.level() == level
+                ? (float) (Math.toDegrees(Math.atan2(facing.getZ() - at.z, facing.getX() - at.x)) - 90.0D)
+                : level.random.nextFloat() * 360.0F;
+        mob.moveTo(at.x, at.y, at.z, yaw, 0.0F);
+        mob.setYHeadRot(yaw);
+        mob.yHeadRotO = yaw;
+        mob.setYBodyRot(yaw);
+        mob.yBodyRotO = yaw;
         mob.setDeltaMovement(Vec3.ZERO);
         Shadows.tag(mob, owner, r.id, r.rank);
         mob.setHealth(health > 0.0F ? health : mob.getMaxHealth());

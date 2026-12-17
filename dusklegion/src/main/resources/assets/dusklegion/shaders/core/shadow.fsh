@@ -35,10 +35,12 @@ void main() {
     float breath = 0.78 + 0.22 * sin(t * 2.0 + texCoord0.y * 40.0);
     vec3 edge = vec3(0.46, 0.30, 0.92) * rim * breath * 0.7;
     float speck = step(0.985, fract(sin(dot(floor(texCoord0 * 256.0), vec2(12.9898, 78.233)) + floor(t * 3.0)) * 43758.5453));
-    vec3 col = body + edge + vec3(0.9, 0.42, 0.12) * speck * (1.0 - lum) * 0.35;
+    vec3 glow = edge + vec3(0.9, 0.42, 0.12) * speck * (1.0 - lum) * 0.35;
 
+    // the body takes the world's light (never quite black); the edge-light and embers are their own light, so a
+    // legion still reads at night
+    vec3 col = body * max(lightMapColor.rgb, vec3(0.5)) + glow;
     col = mix(overlayColor.rgb, col, overlayColor.a);
-    col *= max(lightMapColor.rgb, vec3(0.55));
     vec4 color = vec4(col, tex.a * vertexColor.a) * ColorModulator;
     fragColor = linear_fog(color, vertexDistance, FogStart, FogEnd, FogColor);
 }

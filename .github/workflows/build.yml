@@ -905,13 +905,13 @@ jobs:
             done
             sleep 1
             echo "execute as @e[tag=dhero] run dusk admin raise @s $O" | cmd
-            echo "tp TycoonCI 1200.5 -60 1199.4 facing 1200.6 -60.5 1206" | cmd
+            echo "tp TycoonCI 1200.5 -60 1200.6 facing 1200.6 -60.6 1206" | cmd
             xdotool key F1
             shot 195_dusk_legion_hero 2.2
             echo "tp TycoonCI 1195.2 -60 1200.2 facing 1200.8 -60.6 1206" | cmd
             shot 196_dusk_legion_hero_b 1.2
             echo "time set 18000" | cmd
-            echo "tp TycoonCI 1200.5 -60 1199.4 facing 1200.6 -60.5 1206" | cmd
+            echo "tp TycoonCI 1200.5 -60 1200.6 facing 1200.6 -60.6 1206" | cmd
             shot 197_dusk_legion_night 1.5
             xdotool key F1
             echo "time set 6000" | cmd
