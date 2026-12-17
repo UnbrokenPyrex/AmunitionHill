@@ -197,22 +197,22 @@ public class LegionScreen extends Screen {
                 break;
             }
             LegionPacket.Entry e = all.get(idx);
-            int cx = gx + (i % 5) * 58, cy = gy + (i / 5) * 72;
+            int cx = gx + (i % 5) * 58, cy = gy + (i / 5) * 67;
             boolean sel = e.id().equals(selected);
-            boolean hover = mx >= cx && mx < cx + 54 && my >= cy && my < cy + 68;
-            g.fill(cx, cy, cx + 54, cy + 68, sel ? 0xE0241B1A : hover ? 0xD01C1719 : 0xC0120F13);
+            boolean hover = mx >= cx && mx < cx + 54 && my >= cy && my < cy + 64;
+            g.fill(cx, cy, cx + 54, cy + 64, sel ? 0xE0241B1A : hover ? 0xD01C1719 : 0xC0120F13);
             int edge = sel ? GuiDraw.EMBER : e.deployed() ? 0xFF8A6A40 : 0xFF3A3034;
             g.fill(cx, cy, cx + 54, cy + 1, edge);
-            g.fill(cx, cy + 67, cx + 54, cy + 68, edge);
-            g.fill(cx, cy, cx + 1, cy + 68, edge);
-            g.fill(cx + 53, cy, cx + 54, cy + 68, edge);
+            g.fill(cx, cy + 63, cx + 54, cy + 64, edge);
+            g.fill(cx, cy, cx + 1, cy + 64, edge);
+            g.fill(cx + 53, cy, cx + 54, cy + 64, edge);
             // likeness
             Entity like = preview(e);
             if (like instanceof LivingEntity le) {
                 float size = Math.max(le.getBbHeight(), le.getBbWidth() * 1.2F);
                 int scale = (int) Mth.clamp(36.0F / Math.max(0.3F, size), 6.0F, 40.0F);
-                g.enableScissor(cx + 1, cy + 1, cx + 53, cy + 50);
-                InventoryScreen.renderEntityInInventoryFollowsMouse(g, cx + 27, cy + 46, scale, cx + 27 - mx, cy + 22 - my, le);
+                g.enableScissor(cx + 1, cy + 1, cx + 53, cy + 49);
+                InventoryScreen.renderEntityInInventoryFollowsMouse(g, cx + 27, cy + 45, scale, cx + 27 - mx, cy + 22 - my, le);
                 g.disableScissor();
             }
             // rank pips
@@ -220,11 +220,11 @@ public class LegionScreen extends Screen {
                 GuiDraw.diamond(g, cx + 7 + r * 5, cy + 6, 1.8F, r <= e.rank() ? 0xFFE9873A : 0xFF3A3034);
             }
             // name, health or state
-            cardName(g, e.name(), cx + 27, cy + 52);
+            cardName(g, e.name(), cx + 27, cy + 50);
             if (e.restTicks() > 0) {
-                small(g, Component.translatable("screen.dusklegion.reforming", (e.restTicks() + 19) / 20).getString(), cx + 4, cy + 60, 0xFF9C9087, false);
+                small(g, Component.translatable("screen.dusklegion.reforming", (e.restTicks() + 19) / 20).getString(), cx + 4, cy + 57, 0xFF9C9087, false);
             } else {
-                GuiDraw.bar(g, cx + 4, cy + 61, 46, 2, e.health() / Math.max(1.0F, e.maxHealth()) / Math.max(1.0F, 1.0F),
+                GuiDraw.bar(g, cx + 4, cy + 59, 46, 2, e.health() / Math.max(1.0F, e.maxHealth()) / Math.max(1.0F, 1.0F),
                         e.deployed() ? 0xFFE07A6A : 0xFF8A5A5A, e.deployed() ? 0xFFB8403A : 0xFF5A3A3A);
             }
             if (e.deployed()) {
@@ -233,9 +233,9 @@ public class LegionScreen extends Screen {
         }
         if (pages > 1) {
             String pg = (page + 1) + " / " + pages;
-            g.drawString(font, pg, left + W / 2 - font.width(pg) / 2, top + 178, GuiDraw.TEXT_DIM, false);
-            button(g, left + W / 2 - 40, top + 175, 14, "<", page > 0, mx, my);
-            button(g, left + W / 2 + 26, top + 175, 14, ">", page < pages - 1, mx, my);
+            g.drawString(font, pg, left + W / 2 - font.width(pg) / 2, top + 167, GuiDraw.TEXT_DIM, false);
+            button(g, left + W / 2 - 40, top + 164, 14, "<", page > 0, mx, my);
+            button(g, left + W / 2 + 26, top + 164, 14, ">", page < pages - 1, mx, my);
         }
         // the selected shadow's details and orders
         LegionPacket.Entry sel = find(selected);
@@ -356,8 +356,8 @@ public class LegionScreen extends Screen {
                 if (idx >= all.size()) {
                     break;
                 }
-                int cx = gx + (i % 5) * 58, cy = gy + (i / 5) * 72;
-                if (mx >= cx && mx < cx + 54 && my >= cy && my < cy + 68) {
+                int cx = gx + (i % 5) * 58, cy = gy + (i / 5) * 67;
+                if (mx >= cx && mx < cx + 54 && my >= cy && my < cy + 64) {
                     UUID id = all.get(idx).id();
                     selected = id.equals(selected) ? null : id;
                     releaseArmed = -1000L;
@@ -366,7 +366,7 @@ public class LegionScreen extends Screen {
                 }
             }
             int pages = Math.max(1, (all.size() + 9) / 10);
-            if (pages > 1 && my >= top + 175 && my < top + 189) {
+            if (pages > 1 && my >= top + 164 && my < top + 178) {
                 if (mx >= left + W / 2 - 40 && mx < left + W / 2 - 26 && page > 0) {
                     page--;
                     click();
