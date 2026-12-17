@@ -44,7 +44,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   five stats to spend points on, and from level 5 the power to bind the echo of anything you kill into an ash-dark
   shadow that fights at your side, keeping its own way of fighting: a skeleton shoots, an armed undead keeps its rifle,
   takes cover and flanks for you. Shadows rank up with kills (Wisp to Dread); bosses only answer a strong caller.
-  J opens the Dusk Legion screen, X (hold) binds an echo, O calls or sends back the whole legion.
+  J opens the Dusk Legion screen, X (hold) binds an echo, mouse button 5 (the side button) calls or sends back the whole legion.
 - **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op
   pings (mouse button 4) that mark a spot or an enemy for your squad.
 - **Weapon mastery.** Every gun counts its kills and ranks up from Bronze (25) to Diamond (750); its name takes the
