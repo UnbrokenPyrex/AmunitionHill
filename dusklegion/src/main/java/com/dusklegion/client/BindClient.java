@@ -1,0 +1,85 @@
+package com.dusklegion.client;
+
+import com.dusklegion.DuskLegion;
+import com.dusklegion.echo.EchoEntity;
+import com.dusklegion.network.ActionPacket;
+import com.dusklegion.network.BindPacket;
+import com.dusklegion.network.DLNetwork;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.settings.KeyConflictContext;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.lwjgl.glfw.GLFW;
+
+/** The keys: hold Bind on an echo, open the Legion screen, call or send back the whole legion. */
+@Mod.EventBusSubscriber(modid = DuskLegion.MODID, value = Dist.CLIENT)
+public final class BindClient {
+    public static final KeyMapping BIND = new KeyMapping("key.dusklegion.bind", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_X, "key.categories.dusklegion");
+    public static final KeyMapping LEGION = new KeyMapping("key.dusklegion.legion", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_J, "key.categories.dusklegion");
+    public static final KeyMapping TOGGLE = new KeyMapping("key.dusklegion.toggle", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_H, "key.categories.dusklegion");
+
+    /** The echo the player is looking at (-1: none). */
+    public static int looking = -1;
+    private static boolean sent;
+
+    private BindClient() {
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.phase != TickEvent.Phase.END || mc.player == null || mc.level == null) {
+            return;
+        }
+        looking = findEcho(mc);
+        while (LEGION.consumeClick()) {
+            mc.setScreen(new LegionScreen());
+        }
+        while (TOGGLE.consumeClick()) {
+            DLNetwork.sendToServer(new ActionPacket(ActionPacket.TOGGLE_ALL, 0, ActionPacket.NONE));
+        }
+        boolean down = BIND.isDown() && mc.screen == null;
+        if (down && !sent && looking >= 0) {
+            DLNetwork.sendToServer(new BindPacket(looking, true));
+            sent = true;
+        } else if (!down && sent) {
+            if (ClientState.bindEcho >= 0) {
+                DLNetwork.sendToServer(new BindPacket(ClientState.bindEcho, false));
+            }
+            sent = false;
+        }
+        while (BIND.consumeClick()) {
+            // handled through isDown
+        }
+    }
+
+    /** The echo nearest the centre of view within 6 blocks (and about 14 degrees). */
+    private static int findEcho(Minecraft mc) {
+        Vec3 eye = mc.player.getEyePosition();
+        Vec3 look = mc.player.getViewVector(1.0F);
+        double best = Math.cos(Math.toRadians(14.0D));
+        int id = -1;
+        for (EchoEntity e : mc.level.getEntitiesOfClass(EchoEntity.class, mc.player.getBoundingBox().inflate(6.5D))) {
+            Vec3 c = e.position().add(0.0D, 0.9D, 0.0D);
+            Vec3 to = c.subtract(eye);
+            double d = to.length();
+            if (d < 0.2D || d > 6.5D) {
+                continue;
+            }
+            double cos = to.dot(look) / d;
+            if (cos > best) {
+                best = cos;
+                id = e.getId();
+            }
+        }
+        return id;
+    }
+}

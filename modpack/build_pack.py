@@ -2,7 +2,7 @@
 
     python3 modpack/build_pack.py            (needs internet; run in GitHub Actions)
 
-Env: TYCOON_JAR   path of the TaCZ Tycoon jar to ship inside the pack (overrides/mods)
+Env: TYCOON_JAR   path(s) of the pack's own jars (TaCZ Tycoon, Dusk Legion) to ship inside it (overrides/mods), ':'-separated
      PACK_VERSION defaults to the contents of modpack/VERSION
 Writes modpack/build/: Ammunition-Hill-<v>.mrpack, Ammunition-Hill-Server-<v>.zip, MODLIST.md, client-mods.tsv,
 server-mods.tsv, resolved.json. Exits non-zero if a required mod is missing or two chosen mods declare each other
@@ -303,8 +303,8 @@ def mrpack(records, forge, version, tycoon):
     path = os.path.join(OUT, f'{SLUG}-{version}.mrpack')
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr('modrinth.index.json', json.dumps(index, indent=2))
-        if tycoon:
-            z.write(tycoon, f'overrides/mods/{os.path.basename(tycoon)}')
+        for jar in tycoon:
+            z.write(jar, f'overrides/mods/{os.path.basename(jar)}')
         add_tree(z, os.path.join(HERE, 'overrides'), 'overrides')
     return path
 
@@ -334,8 +334,8 @@ def server_pack(records, forge, version, tycoon):
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, text.replace('\r\n', '\n') if not name.endswith(('.bat', '.ps1')) else text.replace('\r\n', '\n').replace('\n', '\r\n'))
         z.write(os.path.join(OUT, 'server-mods.tsv'), 'server-mods.tsv')
-        if tycoon:
-            z.write(tycoon, f'mods/{os.path.basename(tycoon)}')
+        for jar in tycoon:
+            z.write(jar, f'mods/{os.path.basename(jar)}')
         for folder in ('config', 'kubejs', 'defaultconfigs'):   # what a server needs from the overrides
             add_tree(z, os.path.join(HERE, 'overrides', folder), folder, skip=('assets', 'client_scripts'))
     return path, len(server)
@@ -351,14 +351,19 @@ def modlist(records, forge, version, tycoon):
             if line.startswith('## '):
                 order.append(line[3:].strip())
     order.append('Libraries')
-    total = len(records) + (1 if tycoon else 0)
+    total = len(records) + len(tycoon)
     lines = [f'# {NAME} {version}', '', SUMMARY, '',
-             f'Minecraft {MC}, Forge {forge}. **{total} mods** ({len([r for r in records if not r["dependency"]]) + (1 if tycoon else 0)} chosen, '
+             f'Minecraft {MC}, Forge {forge}. **{total} mods** ({len([r for r in records if not r["dependency"]]) + len(tycoon)} chosen, '
              f'{len([r for r in records if r["dependency"]])} libraries they need).', '',
              'Side: both = client and server, client = your game only (graphics, sound, interface), server = server only.', '']
     if tycoon:
-        lines += ['## The heart of it', '', '| Mod | Version | Side |', '|---|---|---|',
-                  f'| TaCZ Tycoon (built into the pack) | {os.path.basename(tycoon)[11:-4]} | both |', '']
+        lines += ['## The heart of it', '', '| Mod | Version | Side |', '|---|---|---|']
+        for jar in tycoon:
+            base = os.path.basename(jar)[:-4]
+            name, _, ver = base.partition('-')
+            title = {'tacztycoon': 'TaCZ Tycoon', 'dusklegion': 'Dusk Legion'}.get(name, name)
+            lines.append(f'| {title} (built into the pack) | {ver} | both |')
+        lines.append('')
     for cat in order:
         rs = cats.get(cat)
         if not rs:
@@ -379,9 +384,11 @@ def main():
     import industry
     print('%d industry sell prices, %d delivery orders' % industry.build())
     version = os.environ.get('PACK_VERSION') or open(os.path.join(HERE, 'VERSION')).read().strip()
-    tycoon = os.environ.get('TYCOON_JAR')
-    if tycoon and not os.path.exists(tycoon):
-        sys.exit(f'TaCZ Tycoon jar not found: {tycoon}')
+    # one or more of the pack's own jars (TaCZ Tycoon, Dusk Legion), separated by ':'
+    tycoon = [j for j in os.environ.get('TYCOON_JAR', '').split(os.pathsep) if j]
+    for jar in tycoon:
+        if not os.path.exists(jar):
+            sys.exit(f'Pack mod jar not found: {jar}')
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -400,9 +407,9 @@ def main():
     with open(os.path.join(OUT, 'forge.txt'), 'w') as fh:
         fh.write(f'{MC}-{forge}\n')
     deps = len([r for r in records if r['dependency']])
-    print(f'\n{NAME} {version}: {len(records) + (1 if tycoon else 0)} mods/files '
-          f'({len(records) - deps + (1 if tycoon else 0)} chosen + {deps} libraries), '
-          f'{len(client)} on the client, {nserver + (1 if tycoon else 0)} on the server')
+    print(f'\n{NAME} {version}: {len(records) + len(tycoon)} mods/files '
+          f'({len(records) - deps + len(tycoon)} chosen + {deps} libraries), '
+          f'{len(client)} on the client, {nserver + len(tycoon)} on the server')
     print(f'  {os.path.basename(pack)}  {os.path.getsize(pack) // 1024} KB')
     print(f'  {os.path.basename(spack)}  {os.path.getsize(spack) // 1024} KB')
     if problems:

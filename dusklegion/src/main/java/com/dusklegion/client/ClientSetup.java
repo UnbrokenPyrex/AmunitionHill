@@ -1,0 +1,47 @@
+package com.dusklegion.client;
+
+import com.dusklegion.DuskLegion;
+import com.dusklegion.registry.DLEntities;
+import com.dusklegion.registry.DLParticles;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = DuskLegion.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+public final class ClientSetup {
+    private ClientSetup() {
+    }
+
+    @SubscribeEvent
+    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(DLEntities.ECHO.get(), EchoRenderer::new);
+        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> ClientState.clear());
+    }
+
+    @SubscribeEvent
+    public static void particles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(DLParticles.EMBER.get(), DLParticleTypes.Ember.Provider::new);
+        event.registerSpriteSet(DLParticles.ASH.get(), DLParticleTypes.Ash.Provider::new);
+    }
+
+    @SubscribeEvent
+    public static void keys(RegisterKeyMappingsEvent event) {
+        event.register(BindClient.BIND);
+        event.register(BindClient.LEGION);
+        event.register(BindClient.TOGGLE);
+    }
+
+    @SubscribeEvent
+    public static void overlays(RegisterGuiOverlaysEvent event) {
+        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "status", Hud.STATUS);
+        event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "bind_ring", Hud.RING);
+        event.registerAboveAll("banner", Hud.BANNER);
+    }
+}

@@ -27,15 +27,18 @@ jobs:
         run: python3 tools/check_coverage.py
       - name: Build
         run: gradle build --no-daemon --stacktrace
+      - name: Build Dusk Legion
+        run: gradle -p dusklegion build --no-daemon --stacktrace
       - name: Show jar contents
         run: |
-          ls -la build/libs
-          unzip -l build/libs/*.jar | tail -n 1
-          echo "classes: $(unzip -l build/libs/*.jar | grep -c '\.class$')"
+          mkdir -p out
+          cp build/libs/*.jar dusklegion/build/libs/*.jar out/
+          ls -la out
+          for j in out/*.jar; do echo "$j: $(unzip -l "$j" | grep -c '\.class$') classes"; done
       - uses: actions/upload-artifact@v4
         with:
           name: tacztycoon-jar
-          path: build/libs/*.jar
+          path: out/*.jar
 
   # Boots a real Forge 1.20.1 server with TaCZ + Create + Mekanism + Immersive Engineering + Tinkers' Construct
   # and the freshly built jar, on the newest and the oldest supported TaCZ, then fails if the mod (or any of its
@@ -98,6 +101,16 @@ jobs:
             cat ../.github/scripts/v715_close.txt
             sleep 30
             cat ../.github/scripts/v715_check.txt
+            sleep 3
+            cat ../.github/scripts/dusk_test.txt
+            sleep 8
+            cat ../.github/scripts/dusk_unload.txt
+            sleep 10
+            cat ../.github/scripts/dusk_reload.txt
+            sleep 3
+            cat ../.github/scripts/dusk_reload2.txt
+            sleep 22
+            cat ../.github/scripts/dusk_check.txt
             sleep 3
             echo "reload"; sleep 25
             echo "stop"
@@ -195,6 +208,18 @@ jobs:
           grep -q "Defence test: wire cuts" logs/latest.log || { echo "::error::barbed wire did not hurt the husk"; exit 1; }
           grep -q "broke through minecraft:oak_door" logs/latest.log || { echo "::error::the horde juggernaut did not break the door down"; exit 1; }
           if grep "broke through" logs/latest.log | grep -v "_door at"; then echo "::error::a horde zombie broke a block that is not a door"; exit 1; fi
+          echo "===== Dusk Legion ====="
+          grep -E "Dusk Legion|Dusk test|dusklegion" logs/latest.log | cut -c1-260 | head -n 60 || true
+          if grep -E "ERROR|Exception" logs/latest.log | grep -i "dusklegion" | grep -v "Dusk test"; then echo "::error::Dusk Legion logged an error"; exit 1; fi
+          grep -q "Dusk Legion: a shadow minecraft:zombie rises" logs/latest.log || { echo "::error::no shadow zombie rose"; exit 1; }
+          grep -q "Dusk test: shadows are tagged" logs/latest.log || { echo "::error::the shadows are not tagged"; exit 1; }
+          grep -q "Dusk test: the shadow zombie killed both husks" logs/latest.log || { echo "::error::the shadow zombie did not fight the husks"; exit 1; }
+          grep -q "Dusk test: the shadow zombie spared the villager" logs/latest.log || { echo "::error::a shadow hurt the villager"; exit 1; }
+          grep -q "Dusk test: the shadow soldier killed the husks" logs/latest.log || { echo "::error::the shadow armed undead did not shoot the husks"; exit 1; }
+          grep -q "Dusk test: the shadow cow killed its husk" logs/latest.log || { echo "::error::a shadow of a creature that never fought did not strike"; exit 1; }
+          grep -q "Dusk test: the shadow skeleton killed its husk" logs/latest.log || { echo "::error::the shadow skeleton did not shoot"; exit 1; }
+          grep -q "Dusk test: the shadow came back with its chunk" logs/latest.log || { echo "::error::a shadow was lost when its chunk unloaded"; exit 1; }
+          grep -q "Dusk test: the reloaded shadow still fights" logs/latest.log || { echo "::error::a reloaded shadow lost its shadow AI"; exit 1; }
           echo "===== 7.15: squad tactics ====="
           grep -E "TaCZ Tycoon AI|AI test|AI probe|flushtarget|flusher|has the following entity data|Villager .* died" logs/latest.log | cut -c1-260 || true
           grep -q "TaCZ Tycoon AI: soldier_zombie flanks \(left\|right\) with a squad of [3-9]" logs/latest.log || { echo "::error::no soldier in a squad of six went round the flank"; exit 1; }
@@ -930,7 +955,7 @@ jobs:
         run: |
           gh release delete latest -y --cleanup-tag || true
           gh release create latest jar/*.jar \
-            --title "TaCZ Tycoon Edition (latest build)" \
+            --title "TaCZ Tycoon Edition and Dusk Legion (latest build)" \
             --notes "Built from ${GITHUB_SHA::7}. Drop the jar into your mods folder next to Timeless and Classics Zero (1.1.4 or newer) and Create. Mekanism, Immersive Engineering and Tinkers' Construct are optional. Minecraft 1.20.1 Forge."
       - name: Copy jar to the builds branch
         run: |

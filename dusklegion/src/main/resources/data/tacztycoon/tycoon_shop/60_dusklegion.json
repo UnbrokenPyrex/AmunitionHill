@@ -1,0 +1,15 @@
+{
+  "category": "gear",
+  "offers": [
+    {
+      "item": "dusklegion:umbra_draught",
+      "price": 90,
+      "rank": 1
+    },
+    {
+      "item": "dusklegion:tome_of_unmaking",
+      "price": 2500,
+      "rank": 2
+    }
+  ]
+}

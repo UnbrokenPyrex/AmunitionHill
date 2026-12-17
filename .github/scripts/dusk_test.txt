@@ -1,0 +1,23 @@
+forceload add 896 1596 964 1664
+fill 896 200 1596 964 200 1664 minecraft:grass_block
+fill 896 201 1596 964 206 1664 minecraft:air
+summon minecraft:zombie 905.5 201 1605.5 {PersistenceRequired:1b,Tags:["dz"]}
+dusk admin raise @e[tag=dz,limit=1] 00000000-0000-0000-0000-00000000d05c
+summon minecraft:husk 909.5 201 1605.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dvictim"]}
+summon minecraft:husk 911.5 201 1607.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dvictim"]}
+summon minecraft:villager 902.5 201 1607.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dspare"]}
+summon tacztycoon:soldier_zombie 930.5 201 1640.5 {PersistenceRequired:1b,Tags:["ds"]}
+dusk admin raise @e[tag=ds,limit=1] 00000000-0000-0000-0000-00000000d05c
+summon minecraft:husk 928.5 201 1656.5 {PersistenceRequired:1b,Tags:["dfoe"]}
+summon minecraft:husk 933.5 201 1658.5 {PersistenceRequired:1b,Tags:["dfoe"]}
+summon minecraft:cow 955.5 201 1605.5 {Tags:["dc"]}
+dusk admin raise @e[tag=dc,limit=1] 00000000-0000-0000-0000-00000000d05c
+summon minecraft:husk 957.5 201 1605.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dcow"]}
+summon minecraft:skeleton 955.5 201 1630.5 {Tags:["dk"]}
+dusk admin raise @e[tag=dk,limit=1] 00000000-0000-0000-0000-00000000d05c
+summon minecraft:husk 955.5 201 1641.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dskel"]}
+forceload add 992 1592 1008 1608
+fill 992 200 1592 1008 200 1608 minecraft:grass_block
+fill 992 201 1592 1008 206 1608 minecraft:air
+summon minecraft:zombie 1000.5 201 1600.5 {Tags:["dp"]}
+dusk admin raise @e[tag=dp,limit=1] 00000000-0000-0000-0000-00000000d05c

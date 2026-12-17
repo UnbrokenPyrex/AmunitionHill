@@ -22,7 +22,11 @@ jobs:
           mkdir -p tycoon && git archive origin/builds | tar -x -C tycoon
           ls -la tycoon
       - name: Resolve the mods on Modrinth and build the pack
-        run: TYCOON_JAR=$(ls tycoon/tacztycoon-*.jar | sort -V | tail -n 1) python3 modpack/build_pack.py
+        run: |
+          JARS=$(ls tycoon/tacztycoon-*.jar | sort -V | tail -n 1)
+          DUSK=$(ls tycoon/dusklegion-*.jar 2>/dev/null | sort -V | tail -n 1)
+          [ -n "$DUSK" ] && JARS="$JARS:$DUSK"
+          TYCOON_JAR="$JARS" python3 modpack/build_pack.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,7 +53,8 @@ jobs:
           unzip -q ../build/Ammunition-Hill-*Server-*.zip
           ACCEPT_EULA=yes ./install-server.sh
           ACCEPT_EULA=yes ./install-server.sh | tail -n 3   # a second run must keep every mod and download nothing
-          want=$(( $(grep -c . server-mods.tsv) + 1 )); have=$(ls mods/*.jar | wc -l)
+          own=$(unzip -l ../build/Ammunition-Hill-*Server-*.zip | grep -cE " mods/[^/]+\.jar$")
+          want=$(( $(grep -c . server-mods.tsv) + own )); have=$(ls mods/*.jar | wc -l)
           echo "$have mods installed, $want expected"
           [ "$have" -eq "$want" ] || { echo "::error::the install script lost mods"; exit 1; }
       - name: Start the server and run a few commands

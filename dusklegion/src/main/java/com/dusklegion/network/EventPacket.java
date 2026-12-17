@@ -1,0 +1,34 @@
+package com.dusklegion.network;
+
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraftforge.network.NetworkEvent;
+
+import java.util.function.Supplier;
+
+/**
+ * Server -> client moments the HUD shows: a level gained, a bind starting, succeeding or failing, a shadow's rank-up.
+ * kind: LEVEL (a = level, b = points), UNLOCK, BIND_START (a = echo id, b = ticks, f = chance), BIND_DONE (a = echo id,
+ * text = shadow name), BIND_FAIL (a = echo id), DENIED (text = reason key), RANK (a = rank, text = name), FORMED (text = name).
+ */
+public record EventPacket(int kind, int a, int b, float f, String text) {
+    public static final int LEVEL = 0, UNLOCK = 1, BIND_START = 2, BIND_DONE = 3, BIND_FAIL = 4, DENIED = 5, RANK = 6, FORMED = 7;
+
+    public static void encode(EventPacket m, FriendlyByteBuf buf) {
+        buf.writeByte(m.kind);
+        buf.writeVarInt(m.a);
+        buf.writeVarInt(m.b);
+        buf.writeFloat(m.f);
+        buf.writeUtf(m.text, 256);
+    }
+
+    public static EventPacket decode(FriendlyByteBuf buf) {
+        return new EventPacket(buf.readByte(), buf.readVarInt(), buf.readVarInt(), buf.readFloat(), buf.readUtf(256));
+    }
+
+    public static void handle(EventPacket m, Supplier<NetworkEvent.Context> ctx) {
+        if (ctx.get().getDirection().getReceptionSide().isClient()) {
+            com.dusklegion.client.ClientState.event(m);
+        }
+        ctx.get().setPacketHandled(true);
+    }
+}

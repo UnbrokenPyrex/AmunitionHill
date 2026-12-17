@@ -1,0 +1,131 @@
+package com.dusklegion.client;
+
+import com.dusklegion.network.EventPacket;
+import com.dusklegion.network.LegionPacket;
+import com.dusklegion.network.ProfilePacket;
+import com.dusklegion.registry.DLSounds;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** What the client knows: its own profile and legion, which entities are shadows, and the moments the HUD is showing. */
+public final class ClientState {
+    @Nullable
+    public static ProfilePacket profile;
+    public static List<LegionPacket.Entry> legion = new ArrayList<>();
+    /** Entity id -> shadow info, for the shadow look. */
+    public static final Map<Integer, Shadow> SHADOWS = new HashMap<>();
+
+    public record Shadow(boolean mine, int rank, long seen) {
+    }
+
+    /** The bind in progress: which echo, when it started, how long, at what chance. */
+    public static int bindEcho = -1;
+    public static long bindStart;
+    public static int bindTicks;
+    public static float bindChance;
+    public static String bindName = "";
+    /** The last bind's end: 1 bound, 2 failed, 3 released early, 4 refused; with when, and why. */
+    public static int bindResult;
+    public static long bindResultAt = -1000L;
+    public static String bindResultText = "";
+
+    /** Banner: a level gained, the legion unlocked, a shadow's rank. */
+    public static int bannerKind = -1;
+    public static long bannerAt = -1000L;
+    public static int bannerA;
+    public static int bannerB;
+    public static String bannerText = "";
+    public static long legionVersion;
+
+    private ClientState() {
+    }
+
+    public static long now() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level == null ? 0L : mc.level.getGameTime();
+    }
+
+    public static void legion(List<LegionPacket.Entry> entries) {
+        legion = new ArrayList<>(entries);
+        legionVersion++;
+    }
+
+    public static void shadow(int entity, boolean shadow, boolean mine, int rank) {
+        if (shadow) {
+            SHADOWS.put(entity, new Shadow(mine, rank, now()));
+        } else {
+            SHADOWS.remove(entity);
+        }
+    }
+
+    @Nullable
+    public static Shadow shadowInfo(int entity) {
+        return SHADOWS.get(entity);
+    }
+
+    public static void event(EventPacket m) {
+        Minecraft mc = Minecraft.getInstance();
+        long now = now();
+        switch (m.kind()) {
+            case EventPacket.LEVEL, EventPacket.UNLOCK, EventPacket.RANK -> {
+                bannerKind = m.kind();
+                bannerAt = now;
+                bannerA = m.a();
+                bannerB = m.b();
+                bannerText = m.text();
+                if (m.kind() == EventPacket.UNLOCK) {
+                    play(DLSounds.RANK_UP.get(), 0.8F);
+                }
+            }
+            case EventPacket.BIND_START -> {
+                bindEcho = m.a();
+                bindStart = now;
+                bindTicks = Math.max(1, m.b());
+                bindChance = m.f();
+                bindName = m.text();
+            }
+            case EventPacket.BIND_DONE -> {
+                bindEcho = -1;
+                bindResult = 1;
+                bindResultAt = now;
+                bindResultText = m.text();
+                play(DLSounds.BIND_SUCCESS.get(), 1.0F);
+            }
+            case EventPacket.BIND_FAIL -> {
+                bindEcho = -1;
+                bindResult = m.b() == 1 ? 3 : 2;
+                bindResultAt = now;
+                bindResultText = m.text();
+            }
+            case EventPacket.DENIED -> {
+                bindEcho = -1;
+                bindResult = 4;
+                bindResultAt = now;
+                bindResultText = m.text();
+                bannerB = m.b();
+            }
+            default -> {
+            }
+        }
+        if (mc.player == null) {
+            return;
+        }
+    }
+
+    private static void play(net.minecraft.sounds.SoundEvent sound, float pitch) {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, 0.6F));
+    }
+
+    public static void clear() {
+        SHADOWS.clear();
+        profile = null;
+        legion = new ArrayList<>();
+        bindEcho = -1;
+    }
+}

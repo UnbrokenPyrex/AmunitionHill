@@ -1,0 +1,105 @@
+package com.dusklegion.client;
+
+import com.dusklegion.DuskLegion;
+import com.dusklegion.config.DLConfig;
+import com.dusklegion.registry.DLParticles;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderLivingEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+
+/**
+ * Shadows are drawn in ash, whatever they are: the renderer is re-run with a tinting buffer. A freshly risen shadow
+ * glows like a coal for a second and cools. Its eyes are two ember points, and ash curls off it.
+ */
+@Mod.EventBusSubscriber(modid = DuskLegion.MODID, value = Dist.CLIENT)
+public final class ShadowLook {
+    /** Entities drawn as shadows that are not in the world (the Legion screen's previews, an echo's likeness). */
+    public static final Set<Entity> GHOSTS = Collections.newSetFromMap(new IdentityHashMap<>());
+    /** Heat (0..1) for a ghost: an echo flaring as it is bound. */
+    public static final java.util.Map<Entity, Float> GHOST_HEAT = new IdentityHashMap<>();
+    private static boolean drawing;
+
+    private ShadowLook() {
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static void onRender(RenderLivingEvent.Pre event) {
+        if (drawing) {
+            return;
+        }
+        LivingEntity e = event.getEntity();
+        float heat;
+        ClientState.Shadow info = ClientState.shadowInfo(e.getId());
+        if (GHOSTS.contains(e)) {
+            heat = GHOST_HEAT.getOrDefault(e, 0.0F);
+        } else if (info != null && e.level() == Minecraft.getInstance().level) {
+            // forming: glows like a coal and cools over a second
+            float age = e.tickCount + event.getPartialTick();
+            heat = age < 26.0F ? Mth.clamp(1.0F - age / 26.0F, 0.0F, 1.0F) : 0.0F;
+        } else {
+            return;
+        }
+        event.setCanceled(true);
+        float pulse = 0.5F + 0.5F * Mth.sin((e.tickCount + event.getPartialTick()) * 0.12F + e.getId());
+        drawing = true;
+        try {
+            event.getRenderer().render(e, Mth.lerp(event.getPartialTick(), e.yRotO, e.getYRot()), event.getPartialTick(),
+                    event.getPoseStack(), new TintedBuffers(event.getMultiBufferSource(), heat, pulse), event.getPackedLight());
+        } finally {
+            drawing = false;
+        }
+    }
+
+    /** Ember eyes and curling ash for each shadow in view. */
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.phase != TickEvent.Phase.END || mc.level == null || mc.isPaused() || ClientState.SHADOWS.isEmpty()) {
+            return;
+        }
+        boolean eyes = DLConfig.CLIENT.shadowEyes.get();
+        Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
+        for (java.util.Map.Entry<Integer, ClientState.Shadow> en : ClientState.SHADOWS.entrySet()) {
+            Entity e = mc.level.getEntity(en.getKey());
+            if (!(e instanceof LivingEntity le) || !e.isAlive() || e.distanceToSqr(cam) > 48.0D * 48.0D || e.isInvisible()) {
+                continue;
+            }
+            if (eyes && (mc.level.getGameTime() + e.getId()) % 2 == 0) {
+                Vec3 look = Vec3.directionFromRotation(0.0F, le.yHeadRot);
+                Vec3 side = new Vec3(-look.z, 0.0D, look.x);
+                double w = Math.max(0.07D, Math.min(0.2D, e.getBbWidth() * 0.16D));
+                Vec3 eye = e.getEyePosition().add(look.scale(e.getBbWidth() * 0.5D + 0.02D)).add(0.0D, 0.02D, 0.0D);
+                for (int s = -1; s <= 1; s += 2) {
+                    Vec3 p = eye.add(side.scale(w * s));
+                    mc.level.addParticle(DLParticles.EMBER.get(), p.x, p.y, p.z, -1.0D, 0.0D, 0.0D);
+                }
+            }
+            if (mc.level.random.nextInt(4) == 0) {
+                mc.level.addParticle(DLParticles.ASH.get(), e.getX() + (mc.level.random.nextDouble() - 0.5D) * e.getBbWidth(),
+                        e.getY() + mc.level.random.nextDouble() * e.getBbHeight() * 0.6D,
+                        e.getZ() + (mc.level.random.nextDouble() - 0.5D) * e.getBbWidth(), 0.0D, 0.015D, 0.0D);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLeave(EntityLeaveLevelEvent event) {
+        if (event.getLevel().isClientSide) {
+            ClientState.SHADOWS.remove(event.getEntity().getId());
+        }
+    }
+}
