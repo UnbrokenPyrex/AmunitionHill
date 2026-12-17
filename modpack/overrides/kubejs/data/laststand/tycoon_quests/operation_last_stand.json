@@ -2,7 +2,7 @@
  "id": "operation_last_stand",
  "title": "Operation Last Stand",
  "icon": "tacztycoon:intel_dossier",
- "order": 7,
+ "order": 8,
  "quests": [
   {
    "id": "ols_intel",

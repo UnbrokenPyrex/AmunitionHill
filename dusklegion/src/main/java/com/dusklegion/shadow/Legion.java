@@ -55,6 +55,14 @@ public final class Legion {
         p.legion.add(r);
         Vec3 at = echo.position();
         echo.discard();
+        com.dusklegion.progress.Awards.award(player, "first_shadow");
+        if (echo.boss) {
+            com.dusklegion.progress.Awards.award(player, "boss_bound");
+        }
+        net.minecraft.nbt.ListTag hands = nbt.getList("HandItems", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        if (!hands.isEmpty() && hands.getCompound(0).getString("id").startsWith("tacz:")) {
+            com.dusklegion.progress.Awards.award(player, "armed_shadow");
+        }
         if (p.deployedCount() < p.capacity()) {
             deploy(player.serverLevel(), player.getUUID(), r, at);
         } else {
@@ -95,6 +103,16 @@ public final class Legion {
         r.deployed = true;
         r.entity = mob.getUUID();
         level.addFreshEntity(mob);
+        // tell everyone close by at once (tracking does too, but a shadow should never show up undressed)
+        for (ServerPlayer sp : level.players()) {
+            if (sp.distanceToSqr(mob) < 160.0D * 160.0D) {
+                DLNetwork.sendTo(sp, new com.dusklegion.network.ShadowInfoPacket(mob.getId(), true, sp.getUUID().equals(owner), r.rank));
+            }
+        }
+        ServerPlayer caller = level.getServer().getPlayerList().getPlayer(owner);
+        if (caller != null && DuskData.profile(level.getServer(), owner).deployedCount() >= 5) {
+            com.dusklegion.progress.Awards.award(caller, "legion_five");
+        }
         mob.setHealth(health > 0.0F ? Math.min(health, mob.getMaxHealth()) : mob.getMaxHealth());
         puff(mob, true);
         level.playSound(null, at.x, at.y, at.z, DLSounds.SUMMON.get(), SoundSource.PLAYERS, 1.0F, 0.9F + level.random.nextFloat() * 0.2F);

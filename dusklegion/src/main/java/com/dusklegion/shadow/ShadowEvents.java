@@ -216,6 +216,12 @@ public final class ShadowEvents {
             ServerPlayer owner = Shadows.ownerPlayer(shadow);
             if (owner != null) {
                 DLNetwork.sendTo(owner, new EventPacket(EventPacket.RANK, rank, 0, 0.0F, r.name));
+                if (rank >= 2) {
+                    com.dusklegion.progress.Awards.award(owner, "rank_wraith");
+                }
+                if (rank >= 4) {
+                    com.dusklegion.progress.Awards.award(owner, "rank_dread");
+                }
             }
             DuskLegion.LOGGER.info("Dusk Legion: a shadow {} rose to rank {}", r.type, Progression.RANKS[rank]);
         }

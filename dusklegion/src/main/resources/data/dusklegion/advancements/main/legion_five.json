@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:black_banner"
+    },
+    "title": {
+      "translate": "advancements.dusklegion.legion_five.title"
+    },
+    "description": {
+      "translate": "advancements.dusklegion.legion_five.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "dusklegion:main/first_shadow"
+}

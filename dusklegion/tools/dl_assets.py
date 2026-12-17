@@ -501,10 +501,6 @@ LANG = {
     'message.dusklegion.released': '%s is released into the dark',
     'message.dusklegion.tome_read': 'The tome unmakes your choices: %s points to spend again.',
     'message.dusklegion.tome_nothing': 'You have spent no points to unmake.',
-    'advancements.dusklegion.root.title': 'Dusk Legion',
-    'advancements.dusklegion.root.description': 'Gain a level',
-    'advancements.dusklegion.awaken.title': 'The Dead Answer',
-    'advancements.dusklegion.awaken.description': 'Reach level 5: echoes of your kills can be bound',
 }
 
 
@@ -528,6 +524,37 @@ def items_and_data():
         {'item': 'dusklegion:tome_of_unmaking', 'price': 2500, 'rank': 2}]})
 
 
+ADVANCEMENTS = [
+    # id, parent, icon, title, description, frame
+    ('root', None, 'dusklegion:umbra_draught', 'Dusk Legion', 'Gain a level: every kill counts', 'task'),
+    ('awaken', 'root', 'minecraft:soul_lantern', 'The Dead Answer', 'Reach level 5: the echoes of your kills can now be bound', 'goal'),
+    ('first_shadow', 'awaken', 'minecraft:wither_skeleton_skull', 'First of the Legion', 'Bind an echo into your first shadow', 'task'),
+    ('armed_shadow', 'first_shadow', 'minecraft:crossbow', 'Old Habits', 'Bind an armed undead: it keeps its gun', 'task'),
+    ('legion_five', 'first_shadow', 'minecraft:black_banner', 'A Small Legion', 'Have five shadows in the field at once', 'goal'),
+    ('rank_wraith', 'first_shadow', 'minecraft:echo_shard', 'Wraith', 'A shadow of yours reaches the rank of Wraith', 'task'),
+    ('rank_dread', 'rank_wraith', 'minecraft:netherite_sword', 'Dread', 'A shadow of yours reaches the rank of Dread', 'challenge'),
+    ('boss_bound', 'legion_five', 'minecraft:nether_star', 'Greater Than Death', 'Bind the echo of a boss', 'challenge'),
+    ('level_25', 'awaken', 'minecraft:soul_campfire', 'Gravecaller', 'Reach level 25', 'task'),
+    ('level_50', 'level_25', 'minecraft:respawn_anchor', 'Ashlord', 'Reach level 50', 'goal'),
+    ('level_100', 'level_50', 'minecraft:dragon_head', 'Dusk Sovereign', 'Reach level 100', 'challenge'),
+]
+
+
+def advancements():
+    for aid, parent, icon, title, desc, frame in ADVANCEMENTS:
+        LANG[f'advancements.dusklegion.{aid}.title'] = title
+        LANG[f'advancements.dusklegion.{aid}.description'] = desc
+        adv = {'display': {'icon': {'item': icon}, 'title': {'translate': f'advancements.dusklegion.{aid}.title'},
+                           'description': {'translate': f'advancements.dusklegion.{aid}.description'}, 'frame': frame,
+                           'show_toast': True, 'announce_to_chat': aid != 'root', 'hidden': False},
+               'criteria': {'done': {'trigger': 'minecraft:impossible'}}}
+        if parent is None:
+            adv['display']['background'] = 'minecraft:textures/block/blackstone.png'
+        else:
+            adv['parent'] = f'dusklegion:main/{parent}'
+        write_json(os.path.join(DATA, f'dusklegion/advancements/main/{aid}.json'), adv)
+
+
 def main():
     panel()
     atlas()
@@ -541,6 +568,8 @@ def main():
         lang[f'subtitles.dusklegion.{k}'] = v
     write_json(os.path.join(ASSETS, 'lang/en_us.json'), dict(sorted(lang.items())))
     items_and_data()
+    advancements()
+    write_json(os.path.join(ASSETS, 'lang/en_us.json'), dict(sorted({**LANG, **{f'subtitles.dusklegion.{k}': v for k, v in subs.items()}}.items())))
     print('Dusk Legion assets written')
 
 

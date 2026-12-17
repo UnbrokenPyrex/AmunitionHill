@@ -958,7 +958,10 @@ jobs:
           grep -q "Dusk Legion: an echo of minecraft:zombie lingers" "$LOG" || { echo "::error::killing a zombie left no echo"; exit 1; }
           grep -q "Dusk Legion: TycoonCI bound minecraft:zombie" "$LOG" || { echo "::error::holding Bind on the echo did not bind it"; exit 1; }
           grep -q "Dusk Legion: TycoonCI bound tacztycoon:soldier_zombie" "$LOG" || echo "::warning::the armed undead was not bound"
+          grep -E "Dusk Legion client" client/logs/latest.log | head -n 10 || true
+          grep -n -B2 -A12 "dusklegion" client/logs/latest.log | grep -E "Exception|Error|Caused" | head -n 20 || true
           if grep -E "ERROR|Exception" client/logs/latest.log | grep -i dusklegion; then echo "::error::Dusk Legion logged a client error"; exit 1; fi
+          grep -q "Dusk Legion client: drawing" client/logs/latest.log || { echo "::error::no shadow was drawn in the shadow look"; exit 1; }
       - name: Check the vehicles (server log)
         run: |
           LOG=server/logs/latest.log

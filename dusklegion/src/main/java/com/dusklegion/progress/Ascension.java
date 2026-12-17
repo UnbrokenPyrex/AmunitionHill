@@ -93,6 +93,7 @@ public final class Ascension {
 
     private static void levelUp(ServerPlayer player, Profile p, int gained, boolean unlocked) {
         applyStats(player, p);
+        Awards.level(player, p.level);
         p.umbra = p.maxUmbra();
         player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), DLSounds.LEVEL_UP.get(), SoundSource.PLAYERS,
                 1.0F, 1.0F);

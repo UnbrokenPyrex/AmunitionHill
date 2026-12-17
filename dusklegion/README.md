@@ -1,0 +1,44 @@
+# Dusk Legion
+
+A Forge 1.20.1 mod: level up from the fight, then bind the echoes of what you kill into a legion of ash-dark shadows
+that fight at your side. Built for the *Ammunition Hill - Last Stand* pack (and works on its own).
+
+## The climb
+
+- **Levels 1 to 100.** Every kill earns experience: about a third of its health (animals a quarter of that, bosses three
+  times, mobs from spawners a fifth). The next level needs `30 * L^1.55 + 20` (50 for level 2, about 1,100 for level 11,
+  13,000 for level 51). Each level gives **3 stat points**.
+- **Stats** (J, Ascension tab): **Might** +1.5% damage dealt (fists, blades, arrows and bullets); **Vigor** +1 max
+  health; **Swiftness** +0.5% speed; **Focus** +5 Umbra, quicker binds and Umbra regeneration; **Dominion** +1.5% shadow
+  health and damage, one more shadow in the field per 8 points, and stronger echoes answer you.
+- **Umbra** is what binding costs. 50 at level 1, +2 per level, +5 per Focus point; regenerates about 1 a second.
+- A **Tome of Unmaking** gives every point back to spend again. An **Umbra Draught** restores 60 Umbra.
+
+## Binding
+
+From **level 5**, what you (or your shadows) kill leaves an **echo**: a dark likeness of it where it fell, for 9
+seconds. Look at it and **hold X**: the ring fills (1.5 s for a zombie, longer for stronger things; Focus shortens it),
+Umbra is spent, and it either rises as your shadow or breaks apart.
+
+- **Power** of an echo: its max health + 1.5 x armour + 2 x attack damage (+15 if it carries a gun).
+- **Bind power** of a caller: 18 + 4 x level + 3 x Dominion. Chance is 95% up to half your bind power, falling to 15% at
+  1.25 times it; beyond that the echo will not answer at all. Bosses also need level 40.
+- **Any mob** can be bound (every mob type, modded ones included; not players or armour stands; a config list can
+  exclude more).
+
+## The legion
+
+- A shadow keeps **its own way of fighting** (a zombie bites, a skeleton shoots, a creeper blows up without breaking
+  blocks, a piglin swings, an armed undead keeps its rifle and squad tactics) and gets a plain strike if it never
+  fought (a cow charges). It fights what hurts you, what you hit, and hostiles going for you or near you.
+- **No friendly fire**: shadows never hurt you, each other, players (configurable), villagers, golems or pets; you
+  cannot hurt your own shadows. Hostile mobs fight shadows back.
+- **Ranks**: Wisp, Shade (10 kills), Wraith (40), Revenant (120), Dread (300); each +15% health and damage.
+- **Field and keep**: one shadow in the field at level 5, +1 every 6 levels, +1 per 8 Dominion; keep 8 + level/2 in
+  the legion. A shadow struck down re-forms after 60 s. Shadows come and go with you through log-outs, deaths and
+  portals. **H** summons or dismisses them all; the Legion tab does it one by one, or releases one.
+
+## Commands
+
+`/dusk stats`; admins: `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,
+`/dusk admin raise <mob> <owner uuid>`, `/dusk admin umbra <player>`.

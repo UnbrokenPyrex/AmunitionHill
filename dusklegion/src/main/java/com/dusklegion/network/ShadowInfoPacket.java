@@ -21,6 +21,9 @@ public record ShadowInfoPacket(int entity, boolean shadow, boolean mine, int ran
     public static void handle(ShadowInfoPacket m, Supplier<NetworkEvent.Context> ctx) {
         if (ctx.get().getDirection().getReceptionSide().isClient()) {
             com.dusklegion.client.ClientState.shadow(m.entity, m.shadow, m.mine, m.rank);
+            if (com.dusklegion.client.ClientState.SHADOWS.size() <= 3) {
+                com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion client: entity {} is a shadow (mine: {})", m.entity, m.mine);
+            }
         }
         ctx.get().setPacketHandled(true);
     }

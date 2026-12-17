@@ -8,13 +8,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -24,7 +21,6 @@ import java.util.Set;
  * Shadows are drawn in ash, whatever they are: the renderer is re-run with a tinting buffer. A freshly risen shadow
  * glows like a coal for a second and cools. Its eyes are two ember points, and ash curls off it.
  */
-@Mod.EventBusSubscriber(modid = DuskLegion.MODID, value = Dist.CLIENT)
 public final class ShadowLook {
     /** Entities drawn as shadows that are not in the world (the Legion screen's previews, an echo's likeness). */
     public static final Set<Entity> GHOSTS = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -35,7 +31,17 @@ public final class ShadowLook {
     private ShadowLook() {
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void register() {
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, false, RenderLivingEvent.Pre.class,
+                ShadowLook::onRender);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ShadowLook::onClientTick);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ShadowLook::onLeave);
+        DuskLegion.LOGGER.info("Dusk Legion client: shadow look registered");
+    }
+
+    private static int seenLog;
+
+    /** Registered by hand in ClientSetup (as well as by annotation scanning, which this does not rely on). */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static void onRender(RenderLivingEvent.Pre event) {
         if (drawing) {
@@ -53,6 +59,10 @@ public final class ShadowLook {
         } else {
             return;
         }
+        if (seenLog < 3) {
+            seenLog++;
+            DuskLegion.LOGGER.info("Dusk Legion client: drawing {} as a shadow", e.getType().getDescriptionId());
+        }
         event.setCanceled(true);
         float pulse = 0.5F + 0.5F * Mth.sin((e.tickCount + event.getPartialTick()) * 0.12F + e.getId());
         drawing = true;
@@ -65,7 +75,6 @@ public final class ShadowLook {
     }
 
     /** Ember eyes and curling ash for each shadow in view. */
-    @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getInstance();
         if (event.phase != TickEvent.Phase.END || mc.level == null || mc.isPaused() || ClientState.SHADOWS.isEmpty()) {
@@ -96,9 +105,8 @@ public final class ShadowLook {
         }
     }
 
-    @SubscribeEvent
     public static void onLeave(EntityLeaveLevelEvent event) {
-        if (event.getLevel().isClientSide) {
+        if (event.getLevel().isClientSide()) {
             ClientState.SHADOWS.remove(event.getEntity().getId());
         }
     }
