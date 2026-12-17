@@ -247,9 +247,23 @@ jobs:
             echo "attempt $attempt: waited $((i * 5)) s"
             [ "$(joins)" -gt "$before" ] || break
             dropped=$(drops)
-            for i in $(seq 1 24); do sleep 5; [ "$(drops)" -gt "$dropped" ] && break; done
+            for i in $(seq 1 24); do
+              sleep 5; [ "$(drops)" -gt "$dropped" ] && break
+              if [ "$i" = 5 ]; then
+                # what the client's main threads are doing 25 s after joining (a hang shows here)
+                JP=$(pgrep -f "cpw.mods.bootstraplauncher" | head -n 1)
+                [ -n "$JP" ] && jstack "$JP" > "client/jstack_$attempt.txt" 2>&1
+              fi
+            done
             if [ "$(drops)" -gt "$dropped" ]; then
               echo "::warning::attempt $attempt: $(grep "TycoonCI lost connection" srv/logs/latest.log | tail -n 1 | sed 's/.*: //')"
+              if [ -f "client/jstack_$attempt.txt" ]; then
+                echo "--- client threads 25 s after joining (attempt $attempt)"
+                awk '/^"Render thread"/,/^$/' "client/jstack_$attempt.txt" | head -n 45
+                awk '/^"Netty Client IO/,/^$/' "client/jstack_$attempt.txt" | head -n 20
+              fi
+              echo "--- end of the client log"
+              tail -n 30 client/logs/latest.log | cut -c1-300
               kill $PMC 2>/dev/null; pkill -f "forgeclient" 2>/dev/null; pkill -f "\-u TycoonCI" 2>/dev/null; sleep 10
               continue
             fi
