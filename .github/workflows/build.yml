@@ -102,6 +102,8 @@ jobs:
             sleep 30
             cat ../.github/scripts/v715_check.txt
             sleep 3
+            cat ../.github/scripts/dusk_prep.txt
+            sleep 6
             cat ../.github/scripts/dusk_test.txt
             sleep 8
             cat ../.github/scripts/dusk_unload.txt
@@ -829,6 +831,60 @@ jobs:
             shot 173_squad_d 7
             echo "kill @e[tag=csquad]" | cmd
             echo "kill @e[tag=csquadt]" | cmd
+            # Dusk Legion: level up to 5 (the dead answer), the screen, binding a zombie and an armed undead, a fight
+            echo "gamemode survival TycoonCI" | cmd
+            echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
+            echo "effect give TycoonCI minecraft:saturation 1000 1 true" | cmd
+            echo "time set 6000" | cmd
+            echo "tp TycoonCI 1200.5 -60 1200.5 0 0" | cmd
+            echo "dusk admin level TycoonCI 4" | cmd
+            sleep 2
+            echo "dusk admin xp TycoonCI 400" | cmd
+            shot 180_dusk_level_up 1.2
+            shot 181_dusk_unlock 3
+            xdotool key j; sleep 1.5
+            shot 182_dusk_ascension 0.3
+            xdotool mousemove 1011 240; sleep 0.3; xdotool click 1; sleep 0.4; xdotool click 1; sleep 0.4
+            xdotool mousemove 1011 321; sleep 0.3; xdotool click 1; sleep 0.6
+            shot 183_dusk_spent 0.3
+            xdotool key Escape; sleep 1
+            echo "dusk admin level TycoonCI 25" | cmd
+            echo "summon minecraft:zombie 1200.5 -60 1204.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"dzc\"]}" | cmd
+            sleep 1
+            xdotool mousemove 640 360; sleep 0.3
+            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1200.5 -59.6 1204.5" | cmd
+            sleep 1
+            echo "damage @e[tag=dzc,limit=1] 200 minecraft:player_attack by TycoonCI" | cmd
+            shot 184_dusk_echo 1.2
+            xdotool keydown x; sleep 0.9
+            shot 185_dusk_binding 0.1
+            sleep 1.6; xdotool keyup x
+            shot 186_dusk_bound 0.6
+            echo "summon tacztycoon:soldier_zombie 1203.5 -60 1206.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"dsc\"]}" | cmd
+            sleep 1
+            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1203.5 -59.6 1206.5" | cmd
+            sleep 1
+            echo "damage @e[tag=dsc,limit=1] 500 minecraft:player_attack by TycoonCI" | cmd
+            sleep 0.8
+            xdotool keydown x; sleep 3.2; xdotool keyup x
+            shot 187_dusk_bound_soldier 1
+            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1200.5 -60 1214" | cmd
+            for i in 0 1 2 3; do
+              echo "summon minecraft:husk $((1196 + i * 3)).5 -60 1216.5 {PersistenceRequired:1b,Tags:[\"dfight\"]}" | cmd
+            done
+            shot 188_dusk_fight_a 3
+            shot 189_dusk_fight_b 2
+            shot 190_dusk_fight_c 2
+            echo "kill @e[tag=dfight]" | cmd
+            echo "tp TycoonCI 1200.5 -60 1200.5 facing 1201 -59 1203" | cmd
+            shot 191_dusk_shadow_close 2
+            xdotool key j; sleep 1.2
+            xdotool mousemove 876 87; sleep 0.3; xdotool click 1; sleep 0.8
+            shot 192_dusk_legion 0.3
+            xdotool mousemove 180 200; sleep 0.3; xdotool click 1; sleep 0.6
+            shot 193_dusk_legion_selected 0.3
+            xdotool key Escape; sleep 1
+            echo "kill @e[type=dusklegion:echo]" | cmd
             # a tip on the death screen
             echo "kill TycoonCI" | cmd
             shot 107_death_tip 4
@@ -893,6 +949,16 @@ jobs:
           grep -q "TycoonCI pinged an enemy at" "$LOG" || { echo "::error::the ping key did not mark the husk in front of the player"; exit 1; }
           grep -q "TycoonCI pinged " "$LOG" || { echo "::error::the ping key pinged nothing"; exit 1; }
           grep -q "has reached the goal \[Danger Close\]" "$LOG" || { echo "::error::the airstrike advancement was not granted"; exit 1; }
+      - name: Check Dusk Legion (server log)
+        run: |
+          LOG=server/logs/latest.log
+          grep -q "TycoonCI joined the game" "$LOG" || { echo "::warning::client never joined; skipping"; exit 0; }
+          grep -E "Dusk Legion" "$LOG" | cut -c1-220 | head -n 30 || true
+          grep -q "Dusk Legion: TycoonCI reached level 5" "$LOG" || { echo "::error::the player did not level up to 5"; exit 1; }
+          grep -q "Dusk Legion: an echo of minecraft:zombie lingers" "$LOG" || { echo "::error::killing a zombie left no echo"; exit 1; }
+          grep -q "Dusk Legion: TycoonCI bound minecraft:zombie" "$LOG" || { echo "::error::holding Bind on the echo did not bind it"; exit 1; }
+          grep -q "Dusk Legion: TycoonCI bound tacztycoon:soldier_zombie" "$LOG" || echo "::warning::the armed undead was not bound"
+          if grep -E "ERROR|Exception" client/logs/latest.log | grep -i dusklegion; then echo "::error::Dusk Legion logged a client error"; exit 1; fi
       - name: Check the vehicles (server log)
         run: |
           LOG=server/logs/latest.log
