@@ -49,3 +49,14 @@ Umbra is spent, and it either rises as your shadow or breaks apart.
 
 `/dusk stats`; admins: `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,
 `/dusk admin raise <mob> <owner uuid>`, `/dusk admin umbra <player>`.
+
+## Settings
+
+`config/dusklegion-common.toml` (server): `xpRate`, `levelCap`, `pointsPerLevel`, `bindUnlockLevel`, `echoSeconds`,
+`bindChanceScale`, `restSeconds`, `shadowsHurtPlayers`, `shadowExplosionsBreakBlocks`, `unbindable` (mob ids) and
+`bossMinLevel`.
+
+`config/dusklegion-client.toml`: `hud` (the level and Umbra bars), `hudCorner`, `hudX` and `hudY` (move the bars clear of
+another mod's display), and `shadowEyes` (ember eyes and ash, off for slow machines with a big legion).
+
+Shadows are drawn with their own shader. With an Oculus/Iris shader pack switched on they fall back to a dark tint.

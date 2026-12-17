@@ -60,10 +60,20 @@ public final class DLConfig {
     public static final class Client {
         public final ForgeConfigSpec.BooleanValue hud;
         public final ForgeConfigSpec.BooleanValue shadowEyes;
+        public final ForgeConfigSpec.EnumValue<Corner> hudCorner;
+        public final ForgeConfigSpec.IntValue hudX;
+        public final ForgeConfigSpec.IntValue hudY;
 
         Client(ForgeConfigSpec.Builder b) {
             hud = b.comment("Show the level, experience and Umbra bars.").define("hud", true);
+            hudCorner = b.comment("Which corner of the screen the level and Umbra bars sit in.").defineEnum("hudCorner", Corner.BOTTOM_LEFT);
+            hudX = b.comment("Move the bars this many pixels in from the side (to clear another mod's display).").defineInRange("hudX", 0, 0, 2000);
+            hudY = b.comment("Move the bars this many pixels in from the top or bottom.").defineInRange("hudY", 0, 0, 2000);
             shadowEyes = b.comment("Shadows' ember eyes and ash (turn off on slow machines with a big legion).").define("shadowEyes", true);
         }
+    }
+
+    public enum Corner {
+        TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
     }
 }

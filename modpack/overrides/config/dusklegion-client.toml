@@ -1,0 +1,6 @@
+# Ammunition Hill: the Dusk Legion bars sit just above the TaCZ Tycoon balance in the bottom-left corner.
+hud = true
+shadowEyes = true
+hudCorner = "BOTTOM_LEFT"
+hudX = 0
+hudY = 35

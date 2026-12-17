@@ -31,7 +31,11 @@ public final class Hud {
             return;
         }
         Font font = mc.font;
-        int x = 4, y = h - 33;
+        com.dusklegion.config.DLConfig.Corner corner = DLConfig.CLIENT.hudCorner.get();
+        boolean right = corner == com.dusklegion.config.DLConfig.Corner.TOP_RIGHT || corner == com.dusklegion.config.DLConfig.Corner.BOTTOM_RIGHT;
+        boolean bottom = corner == com.dusklegion.config.DLConfig.Corner.BOTTOM_LEFT || corner == com.dusklegion.config.DLConfig.Corner.BOTTOM_RIGHT;
+        int x = right ? w - 108 - DLConfig.CLIENT.hudX.get() : 4 + DLConfig.CLIENT.hudX.get();
+        int y = bottom ? h - 33 - DLConfig.CLIENT.hudY.get() : 2 + DLConfig.CLIENT.hudY.get();
         long now = ClientState.now();
         float glow = ClientState.bannerKind == EventPacket.LEVEL ? Math.max(0.0F, 1.0F - (now - ClientState.bannerAt + pt) / 40.0F) : 0.0F;
         RenderSystem.enableBlend();
