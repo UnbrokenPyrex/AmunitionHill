@@ -3,6 +3,10 @@
 A Forge 1.20.1 mod: level up from the fight, then bind the echoes of what you kill into a legion of ash-dark shadows
 that fight at your side. Built for the *Ammunition Hill - Last Stand* pack (and works on its own).
 
+![A legion at dusk](../docs/dusk_legion.jpg)
+
+![The Legion screen](../docs/dusk_legion_screen.jpg)
+
 ## The climb
 
 - **Levels 1 to 100.** Every kill earns experience: about a third of its health (animals a quarter of that, bosses three

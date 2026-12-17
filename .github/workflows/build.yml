@@ -915,6 +915,7 @@ jobs:
             shot 197_dusk_legion_night 1.5
             xdotool key F1
             echo "time set 6000" | cmd
+            sleep 4
             xdotool key j; sleep 1.2
             xdotool mousemove 876 87; sleep 0.3; xdotool click 1; sleep 0.8
             shot 192_dusk_legion 0.3

@@ -220,8 +220,7 @@ public class LegionScreen extends Screen {
                 GuiDraw.diamond(g, cx + 7 + r * 5, cy + 6, 1.8F, r <= e.rank() ? 0xFFE9873A : 0xFF3A3034);
             }
             // name, health or state
-            String name = font.plainSubstrByWidth(e.name(), 50);
-            small(g, name, cx + 27 - font.width(name) / 4, cy + 52, GuiDraw.TEXT, false);
+            cardName(g, e.name(), cx + 27, cy + 52);
             if (e.restTicks() > 0) {
                 small(g, Component.translatable("screen.dusklegion.reforming", (e.restTicks() + 19) / 20).getString(), cx + 4, cy + 60, 0xFF9C9087, false);
             } else {
@@ -439,6 +438,21 @@ public class LegionScreen extends Screen {
 
     private void click() {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(DLSounds.UI_CLICK.get(), 1.0F, 0.5F));
+    }
+
+    /** A shadow's name centred on its card: shrunk a little to fit, and cut with an ellipsis only if it still does not. */
+    private void cardName(GuiGraphics g, String name, int centre, int y) {
+        float room = 50.0F;
+        float scale = Mth.clamp(room / Math.max(1, font.width(name)), 0.58F, 0.75F);
+        String shown = name;
+        if (font.width(shown) * scale > room) {
+            shown = font.plainSubstrByWidth(name, (int) (room / scale) - font.width("..")) + "..";
+        }
+        g.pose().pushPose();
+        g.pose().translate(centre - font.width(shown) * scale / 2.0F, y + (0.75F - scale) * 6.0F, 0);
+        g.pose().scale(scale, scale, 1.0F);
+        g.drawString(font, shown, 0, 0, GuiDraw.TEXT, false);
+        g.pose().popPose();
     }
 
     private void small(GuiGraphics g, String s, int x, int y, int color, boolean rightAlign) {

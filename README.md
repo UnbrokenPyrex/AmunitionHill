@@ -271,6 +271,8 @@ Bombs and shells never hurt players, villagers, the Tycoon NPCs, tame pets, vehi
 The Ammunition Hill pack ships a second mod from this repo, **Dusk Legion** (`dusklegion/`, its own jar, no other mods needed):
 levelling for the player, and a legion of the risen dead.
 
+![A Dusk Legion at dusk: a spider, a wolf, a skeleton, armed undead and a juggernaut risen as shadows](docs/dusk_legion.jpg)
+
 - **Ascension**: every kill gives XP (bosses more, spawner mobs and passive animals less). The curve is steep: level 10 is a few
   nights, level 50 is a long campaign. Each level gives 3 points for **Might**, **Vigor**, **Swiftness**, **Focus** and **Dominion**.
 - **Binding**: from level 5, a creature you kill leaves an **echo** for 9 seconds. Hold **X** on it to bind it. The chance
