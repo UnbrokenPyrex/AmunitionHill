@@ -193,8 +193,15 @@ public final class Hud {
         // a dark band with ember rules, the title scaled up
         int bw = Math.max(font.width(big) * 2, font.width(small)) + 60;
         RenderSystem.enableBlend();
-        g.fillGradient(cx - bw / 2, y - 6, cx, y + 34, 0x00000000, (int) (a * 170) << 24);
-        g.fillGradient(cx, y - 6, cx + bw / 2, y + 34, (int) (a * 170) << 24, 0x00000000);
+        // fades out toward both ends (drawn in thin strips: GUI gradients only run top to bottom)
+        int half = bw / 2;
+        for (int dx = 0; dx < half; dx += 2) {
+            // 0 at the outer ends, full from a third of the way in
+            float k = Mth.clamp((float) dx / half * 1.6F, 0.0F, 1.0F);
+            int col = (int) (a * 180 * k * k) << 24 | 0x0B0809;
+            g.fill(cx - half + dx, y - 6, cx - half + dx + 2, y + 34, col);
+            g.fill(cx + half - dx - 2, y - 6, cx + half - dx, y + 34, col);
+        }
         g.fill(cx - bw / 2 + 20, y - 6, cx + bw / 2 - 20, y - 5, (int) (a * 200) << 24 | 0xB08A5A);
         g.fill(cx - bw / 2 + 20, y + 33, cx + bw / 2 - 20, y + 34, (int) (a * 200) << 24 | 0xB08A5A);
         GuiDraw.diamond(g, cx - bw / 2 + 18, y - 5.5F, 2.5F, (int) (a * 255) << 24 | 0xE9873A);
