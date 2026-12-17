@@ -36,7 +36,7 @@ foreach ($line in $lines) {
         throw "Download of $($p[0]) is damaged, run the script again"
     }
 }
-Get-ChildItem mods -Filter *.jar | Where-Object { -not $names.ContainsKey($_.Name) -and -not $_.Name.StartsWith('tacztycoon-') } | ForEach-Object {
+Get-ChildItem mods -Filter *.jar | Where-Object { -not $names.ContainsKey($_.Name) -and -not $_.Name.StartsWith('tacztycoon-') -and -not $_.Name.StartsWith('dusklegion-') } | ForEach-Object {
     Write-Host "removing old $($_.Name)"
     Remove-Item $_.FullName
 }
