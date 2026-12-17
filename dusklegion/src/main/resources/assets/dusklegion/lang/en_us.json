@@ -81,7 +81,7 @@
   "screen.dusklegion.empty_locked": "The dead do not answer you yet. Reach level %s and the echoes of what you kill will.",
   "screen.dusklegion.experience": "Experience",
   "screen.dusklegion.kills": "%s kills",
-  "screen.dusklegion.legion_line": "Legion: %s of %s out, %s kept",
+  "screen.dusklegion.legion_line": "In the field %s / %s  \u00b7  legion %s",
   "screen.dusklegion.points": "Unspent points: %s",
   "screen.dusklegion.power_line": "Bind power: %s",
   "screen.dusklegion.reforming": "Re-forming %ss",

@@ -454,7 +454,7 @@ LANG = {
     'screen.dusklegion.waiting': 'Listening for the dark...',
     'screen.dusklegion.experience': 'Experience', 'screen.dusklegion.umbra': 'Umbra',
     'screen.dusklegion.points': 'Unspent points: %s',
-    'screen.dusklegion.legion_line': 'Legion: %s of %s out, %s kept',
+    'screen.dusklegion.legion_line': 'In the field %s / %s  ·  legion %s',
     'screen.dusklegion.power_line': 'Bind power: %s',
     'screen.dusklegion.empty': 'No shadows yet. Kill something, then hold the Bind key on the echo it leaves behind.',
     'screen.dusklegion.empty_locked': 'The dead do not answer you yet. Reach level %s and the echoes of what you kill will.',
