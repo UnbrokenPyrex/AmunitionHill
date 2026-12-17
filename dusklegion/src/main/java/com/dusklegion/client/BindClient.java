@@ -40,14 +40,33 @@ public final class BindClient {
             return;
         }
         looking = findEcho(mc);
+        // Keys another mod also uses only reach one of them through Minecraft's key handling, so each key is also read
+        // straight from the keyboard: a press works whatever else shares the key.
+        boolean legion = pressed(mc, LEGION, 0);
+        boolean toggle = pressed(mc, TOGGLE, 1);
         while (LEGION.consumeClick()) {
-            mc.setScreen(new LegionScreen());
+            legion = true;
         }
         while (TOGGLE.consumeClick()) {
+            toggle = true;
+        }
+        if (legion && mc.screen == null) {
+            mc.setScreen(new LegionScreen());
+        }
+        if (toggle && mc.screen == null) {
             DLNetwork.sendToServer(new ActionPacket(ActionPacket.TOGGLE_ALL, 0, ActionPacket.NONE));
         }
         // X also switches seats in a vehicle: no binding from a seat
-        boolean down = BIND.isDown() && mc.screen == null && !mc.player.isPassenger();
+        boolean held = BIND.isDown() || held(mc, BIND);
+        if (held != lastHeld) {
+            lastHeld = held;
+            if (held && logs < 4) {
+                logs++;
+                DuskLegion.LOGGER.info("Dusk Legion client: bind key down (echo {}, seated {}, screen {})", looking, mc.player.isPassenger(),
+                        mc.screen == null ? "none" : mc.screen.getClass().getSimpleName());
+            }
+        }
+        boolean down = held && mc.screen == null && !mc.player.isPassenger();
         if (down && !sent && looking >= 0) {
             DLNetwork.sendToServer(new BindPacket(looking, true));
             sent = true;
@@ -60,6 +79,34 @@ public final class BindClient {
         while (BIND.consumeClick()) {
             // handled through isDown
         }
+    }
+
+    private static final boolean[] WAS = new boolean[2];
+    private static boolean lastHeld;
+    private static int logs;
+
+    /** Whether the key is physically held (keyboard or mouse), for a plain binding with no modifier. */
+    static boolean held(Minecraft mc, KeyMapping key) {
+        if (key.isUnbound() || key.getKeyModifier() != net.minecraftforge.client.settings.KeyModifier.NONE) {
+            return false;
+        }
+        InputConstants.Key k = key.getKey();
+        long window = mc.getWindow().getWindow();
+        if (k.getType() == InputConstants.Type.KEYSYM) {
+            return InputConstants.isKeyDown(window, k.getValue());
+        }
+        if (k.getType() == InputConstants.Type.MOUSE) {
+            return GLFW.glfwGetMouseButton(window, k.getValue()) == GLFW.GLFW_PRESS;
+        }
+        return false;
+    }
+
+    /** A fresh press of the key since the last tick (out of any screen and chat). */
+    private static boolean pressed(Minecraft mc, KeyMapping key, int slot) {
+        boolean now = held(mc, key);
+        boolean fresh = now && !WAS[slot] && mc.screen == null;
+        WAS[slot] = now;
+        return fresh;
     }
 
     /** The echo under the crosshair (its likeness, a little generous), else the one nearest the centre of view within 6 blocks. */

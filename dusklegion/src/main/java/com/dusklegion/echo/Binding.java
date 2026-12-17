@@ -43,15 +43,23 @@ public final class Binding {
 
     public static void start(ServerPlayer player, int echoId) {
         if (CHANNELS.containsKey(player.getUUID())) {
-            return;
+            Channel c = CHANNELS.get(player.getUUID());
+            Entity was = player.level().getEntity(c.echo());
+            if (was instanceof EchoEntity w && w.isAlive() && w.channelling()) {
+                return;
+            }
+            // a channel left over from an echo that is gone: let it go
+            CHANNELS.remove(player.getUUID());
         }
         Entity e = player.level().getEntity(echoId);
         if (!(e instanceof EchoEntity echo) || !echo.isAlive() || echo.channelling()) {
+            com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion: {} reached for echo {}, which is gone or taken", player.getScoreboardName(), echoId);
             return;
         }
         Profile p = DuskData.profile(player.server, player.getUUID());
         String denied = check(player, p, echo);
         if (denied != null) {
+            com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion: {} cannot bind {} ({})", player.getScoreboardName(), echo.typeId(), denied);
             DLNetwork.sendTo(player, new EventPacket(EventPacket.DENIED, echoId, 0, 0.0F, denied));
             return;
         }
