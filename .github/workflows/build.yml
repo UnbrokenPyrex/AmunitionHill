@@ -103,7 +103,7 @@ jobs:
             cat ../.github/scripts/v715_check.txt
             sleep 3
             cat ../.github/scripts/dusk_prep.txt
-            sleep 6
+            sleep 12
             cat ../.github/scripts/dusk_test.txt
             sleep 8
             cat ../.github/scripts/dusk_unload.txt
