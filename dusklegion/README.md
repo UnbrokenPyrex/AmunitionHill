@@ -38,7 +38,7 @@ Umbra is spent, and it either rises as your shadow or breaks apart.
 - **Ranks**: Wisp, Shade (10 kills), Wraith (40), Revenant (120), Dread (300); each +15% health and damage.
 - **Field and keep**: one shadow in the field at level 5, +1 every 6 levels, +1 per 8 Dominion; keep 8 + level/2 in
   the legion. A shadow struck down re-forms after 60 s. Shadows come and go with you through log-outs, deaths and
-  portals. **H** summons or dismisses them all; the Legion tab does it one by one, or releases one.
+  portals. **O** summons or dismisses them all; the Legion tab does it one by one, or releases one.
 
 ## Commands
 

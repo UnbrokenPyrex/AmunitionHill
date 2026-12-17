@@ -24,7 +24,7 @@ public final class BindClient {
     public static final KeyMapping LEGION = new KeyMapping("key.dusklegion.legion", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_J, "key.categories.dusklegion");
     public static final KeyMapping TOGGLE = new KeyMapping("key.dusklegion.toggle", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_H, "key.categories.dusklegion");
+            GLFW.GLFW_KEY_O, "key.categories.dusklegion");
 
     /** The echo the player is looking at (-1: none). */
     public static int looking = -1;
@@ -46,7 +46,8 @@ public final class BindClient {
         while (TOGGLE.consumeClick()) {
             DLNetwork.sendToServer(new ActionPacket(ActionPacket.TOGGLE_ALL, 0, ActionPacket.NONE));
         }
-        boolean down = BIND.isDown() && mc.screen == null;
+        // X also switches seats in a vehicle: no binding from a seat
+        boolean down = BIND.isDown() && mc.screen == null && !mc.player.isPassenger();
         if (down && !sent && looking >= 0) {
             DLNetwork.sendToServer(new BindPacket(looking, true));
             sent = true;

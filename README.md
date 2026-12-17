@@ -279,7 +279,7 @@ levelling for the player, and a legion of the risen dead.
 - **Any creature, the way it fought in life**: zombies, skeletons, spiders, creepers, golems, animals, modded mobs, and the
   armed undead, which keep their guns and shoot your enemies. Shadows rank up with kills (Wisp to Dread), follow you
   between dimensions, rest for a minute when they fall, and never hurt you, villagers or your pets.
-- **The Legion screen** (**J**): spend points, and summon, dismiss or release each shadow. **H** calls or sends back the whole legion.
+- **The Legion screen** (**J**): spend points, and summon, dismiss or release each shadow. **O** calls or sends back the whole legion.
 - A **Dusk Legion** quest chapter, 11 advancements and two Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec).
 
 Full details: [dusklegion/README.md](dusklegion/README.md).
