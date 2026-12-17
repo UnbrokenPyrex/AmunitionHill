@@ -30,13 +30,14 @@ while IFS=$'\t' read -r file hash url; do
   [ "$(sha1 "mods/$file")" = "$hash" ] || { echo "Download of $file is damaged, run the script again"; rm -f "mods/$file"; exit 1; }
 done < server-mods.tsv
 
-# drop mods left over from an older version of the pack (anything not in the list, except TaCZ Tycoon)
+# drop mods left over from an older version of the pack (anything not in the list, except the pack's own TaCZ Tycoon and Dusk Legion)
 for f in mods/*.jar; do
   name=$(basename "$f")
-  case "$name" in tacztycoon-*) continue ;; esac
+  case "$name" in tacztycoon-*|dusklegion-*) continue ;; esac
   cut -f1 server-mods.tsv | grep -qxF -- "$name" || { echo "removing old $name"; rm -f "$f"; }
 done
 ls mods/tacztycoon-*.jar >/dev/null 2>&1 && [ "$(ls mods/tacztycoon-*.jar | wc -l)" -gt 1 ] && echo "Note: more than one tacztycoon jar in mods/, keep only the newest"
+ls mods/dusklegion-*.jar >/dev/null 2>&1 && [ "$(ls mods/dusklegion-*.jar | wc -l)" -gt 1 ] && echo "Note: more than one dusklegion jar in mods/, keep only the newest"
 
 if ! grep -q "eula=true" eula.txt 2>/dev/null; then
   if [ "${ACCEPT_EULA:-}" = "yes" ]; then answer=y; else
