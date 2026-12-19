@@ -106,6 +106,9 @@ public final class Abilities {
     }
 
     private static void deny(ServerPlayer player, int slot, String why, int n) {
+        if (logged++ < 20) {
+            DuskLegion.LOGGER.info("Dusk Legion: {} could not use slot {}: {}", player.getScoreboardName(), slot + 1, why);
+        }
         DLNetwork.sendTo(player, new EventPacket(EventPacket.CAST_DENIED, slot, n, 0.0F, why));
     }
 
@@ -152,12 +155,12 @@ public final class Abilities {
         if (to == null) {
             return "no_room";
         }
-        trail(level, from.add(0, 1, 0), to.add(0, 1, 0));
-        puff(level, from, false);
+        trail(level, player, from.add(0, 1, 0), to.add(0, 1, 0));
+        puff(level, player, from, false);
         player.teleportTo(to.x, to.y, to.z);
         player.resetFallDistance();
         SOFT_LANDING.put(player.getUUID(), now(player) + 60L);
-        puff(level, to, true);
+        puff(level, player, to, true);
         sound(level, from, SoundEvents.ENDERMAN_TELEPORT, 0.35F, 0.6F);
         sound(level, to, SoundEvents.ENDERMAN_TELEPORT, 0.35F, 0.75F);
         return null;
@@ -194,8 +197,11 @@ public final class Abilities {
         for (Mob m : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(40.0D), m -> m.getTarget() == player)) {
             Shadows.setTarget(m, null);
         }
-        level.sendParticles(DLParticles.ASH.get(), player.getX(), player.getY() + 1.0D, player.getZ(), 50, 0.5D, 0.9D, 0.5D, 0.02D);
-        level.sendParticles(ParticleTypes.LARGE_SMOKE, player.getX(), player.getY() + 0.8D, player.getZ(), 16, 0.4D, 0.6D, 0.4D, 0.01D);
+        others(level, player, DLParticles.ASH.get(), player.getX(), player.getY() + 1.0D, player.getZ(), 50, 0.5D, 0.9D, 0.5D, 0.02D);
+        others(level, player, ParticleTypes.LARGE_SMOKE, player.getX(), player.getY() + 0.8D, player.getZ(), 16, 0.4D, 0.6D, 0.4D, 0.01D);
+        // what the caster sees: ash curling off their own edges, low and to the sides
+        player.connection.send(new net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket(DLParticles.ASH.get(), false,
+                player.getX(), player.getY() + 0.2D, player.getZ(), 1.2F, 0.1F, 1.2F, 0.01F, 24));
         sound(level, player.position(), SoundEvents.PHANTOM_FLAP, 0.45F, 0.5F);
         return null;
     }
@@ -219,13 +225,13 @@ public final class Abilities {
         }
         Vec3 me = player.position();
         Vec3 it = best.position();
-        puff(level, me, false);
-        puff(level, it, false);
+        puff(level, player, me, false);
+        puff(level, player, it, false);
         best.teleportTo(me.x, me.y, me.z);
         best.getNavigation().stop();
         player.teleportTo(it.x, it.y, it.z);
         player.resetFallDistance();
-        trail(level, me.add(0, 1, 0), it.add(0, 1, 0));
+        trail(level, player, me.add(0, 1, 0), it.add(0, 1, 0));
         sound(level, me, SoundEvents.ENDERMAN_TELEPORT, 0.35F, 1.25F);
         sound(level, it, SoundEvents.ENDERMAN_TELEPORT, 0.35F, 1.4F);
         return null;
@@ -249,7 +255,11 @@ public final class Abilities {
             level.sendParticles(ParticleTypes.SCULK_SOUL, player.getX() + Math.cos(a) * 2.5D, player.getY() + 0.6D,
                     player.getZ() + Math.sin(a) * 2.5D, 1, Math.cos(a) * 0.3D, 0.02D, Math.sin(a) * 0.3D, 0.25D);
         }
-        level.sendParticles(DLParticles.ASH.get(), player.getX(), player.getY() + 1.0D, player.getZ(), 40, r * 0.3D, 0.5D, r * 0.3D, 0.05D);
+        for (int i = 0; i < 32; i++) {
+            double a = i * Math.PI * 2.0D / 32.0D;
+            level.sendParticles(DLParticles.ASH.get(), player.getX() + Math.cos(a) * 4.0D, player.getY() + 0.4D, player.getZ() + Math.sin(a) * 4.0D,
+                    2, 0.3D, 0.3D, 0.3D, 0.03D);
+        }
         sound(level, player.position(), SoundEvents.RAVAGER_ROAR, 0.45F, 0.55F);
         player.displayClientMessage(Component.translatable("message.dusklegion.cried", hit), true);
         return null;
@@ -303,26 +313,57 @@ public final class Abilities {
             end = wall.getLocation();
         }
         AABB box = player.getBoundingBox().expandTowards(end.subtract(eye)).inflate(1.5D);
-        EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, player, eye, end, box,
-                e -> e instanceof LivingEntity le && le.isAlive() && !e.isSpectator() && !Shadows.allied(player, e), 0.3F);
-        return hit != null && hit.getEntity() instanceof LivingEntity le ? le : null;
+        java.util.function.Predicate<Entity> ok = e -> e instanceof LivingEntity le && le.isAlive() && !e.isSpectator()
+                && !Shadows.allied(player, e) && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand);
+        EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, player, eye, end, box, ok, 0.3F);
+        if (hit != null && hit.getEntity() instanceof LivingEntity le) {
+            return le;
+        }
+        // nothing exactly under the crosshair: the creature closest to it within a narrow cone, in plain view
+        Vec3 look = player.getLookAngle();
+        LivingEntity best = null;
+        double bestDot = 0.965D;
+        for (Entity e : level.getEntities(player, player.getBoundingBox().inflate(reach), ok)) {
+            Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
+            double dist = to.length();
+            if (dist > reach || dist < 0.5D) {
+                continue;
+            }
+            double dot = look.dot(to.scale(1.0D / dist));
+            if (dot > bestDot && player.hasLineOfSight(e)) {
+                bestDot = dot;
+                best = (LivingEntity) e;
+            }
+        }
+        return best;
     }
 
-    private static void trail(ServerLevel level, Vec3 a, Vec3 b) {
+    /** Ash along a path, for everyone but the caster (from inside it, it is just a face full of ash). */
+    private static void trail(ServerLevel level, ServerPlayer caster, Vec3 a, Vec3 b) {
         Vec3 d = b.subtract(a);
         int n = (int) Math.max(4, d.length() * 3);
         for (int i = 0; i <= n; i++) {
             Vec3 c = a.add(d.scale(i / (double) n));
-            level.sendParticles(DLParticles.ASH.get(), c.x, c.y, c.z, 2, 0.15D, 0.3D, 0.15D, 0.01D);
+            others(level, caster, DLParticles.ASH.get(), c.x, c.y, c.z, 2, 0.15D, 0.3D, 0.15D, 0.01D);
             if (i % 3 == 0) {
                 level.sendParticles(DLParticles.EMBER.get(), c.x, c.y, c.z, 1, 0.1D, 0.2D, 0.1D, 0.01D);
             }
         }
     }
 
-    private static void puff(ServerLevel level, Vec3 at, boolean arriving) {
-        level.sendParticles(DLParticles.ASH.get(), at.x, at.y + 1.0D, at.z, arriving ? 30 : 20, 0.35D, 0.8D, 0.35D, 0.02D);
-        level.sendParticles(ParticleTypes.SQUID_INK, at.x, at.y + 0.9D, at.z, 6, 0.3D, 0.6D, 0.3D, 0.02D);
+    private static void puff(ServerLevel level, ServerPlayer caster, Vec3 at, boolean arriving) {
+        others(level, caster, DLParticles.ASH.get(), at.x, at.y + 1.0D, at.z, arriving ? 30 : 20, 0.35D, 0.8D, 0.35D, 0.02D);
+        others(level, caster, ParticleTypes.SQUID_INK, at.x, at.y + 0.9D, at.z, 6, 0.3D, 0.6D, 0.3D, 0.02D);
+    }
+
+    /** Particles for every player in the level except one. */
+    private static void others(ServerLevel level, ServerPlayer except, net.minecraft.core.particles.ParticleOptions p, double x, double y,
+                               double z, int count, double dx, double dy, double dz, double speed) {
+        for (ServerPlayer sp : level.players()) {
+            if (sp != except) {
+                level.sendParticles(sp, p, false, x, y, z, count, dx, dy, dz, speed);
+            }
+        }
     }
 
     private static void sound(ServerLevel level, Vec3 at, SoundEvent ev, float volume, float pitch) {

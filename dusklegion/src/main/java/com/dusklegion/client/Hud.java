@@ -66,7 +66,8 @@ public final class Hud {
             GuiDraw.diamond(g, 132 - 5, 3.5F, 3.0F, 0xFFE9873A);
         }
         g.pose().popPose();
-        abilityBar(g, font, p, right ? x - 92 : x + 108, y + 5, pt);
+        // the ability bar sits just above the emblem (below it in a top corner), clear of the hotbar
+        abilityBar(g, font, p, right ? x + 16 : x + 2, bottom ? y - 25 : y + 36, pt);
     };
 
     /** The ability bar: four slots with the art's icon, its cooldown and its key; hold the bind key and press 1-4. */

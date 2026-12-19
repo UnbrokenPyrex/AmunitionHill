@@ -104,7 +104,8 @@ public final class BindClient {
             lastHeld = held;
             if (held && logs < 4) {
                 logs++;
-                DuskLegion.LOGGER.info("Dusk Legion client: bind key down (echo {}, seated {}, screen {})", looking, mc.player.isPassenger(),
+                DuskLegion.LOGGER.info("Dusk Legion client: bind key down (echo {}, seated on {}, screen {})", looking,
+                        mc.player.getVehicle() == null ? "nothing" : mc.player.getVehicle().getType().getDescriptionId() + " #" + mc.player.getVehicle().getId(),
                         mc.screen == null ? "none" : mc.screen.getClass().getSimpleName());
             }
         }
