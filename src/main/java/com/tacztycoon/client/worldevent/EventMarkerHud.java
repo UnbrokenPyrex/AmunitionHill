@@ -19,6 +19,7 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 public class EventMarkerHud implements IGuiOverlay {
     private static final int W = 182;
     private static final float FOV = 90.0F;
+    private static float drop;
 
     @Override
     public void render(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
@@ -40,6 +41,14 @@ public class EventMarkerHud implements IGuiOverlay {
         if (hordeText) {
             y += 24;
         }
+        // step down below Jade's box while it covers the compass (eased, so it slides rather than jumps)
+        int jade = JadeAvoid.bottomIfOver(x0 - 10, x0 + W + 10, y - 1, y + 21);
+        float target = jade > 0 ? jade + 3 - y : 0.0F;
+        drop += (target - drop) * (target > drop ? 0.35F : 0.15F);
+        if (Math.abs(target - drop) < 0.5F) {
+            drop = target;
+        }
+        y += Math.round(drop);
         float yaw = Mth.wrapDegrees(Mth.lerp(partialTick, mc.player.yRotO, mc.player.getYRot()));
         // the strip
         g.fill(x0, y, x0 + W, y + 9, 0x880B1611);

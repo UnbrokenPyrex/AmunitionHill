@@ -35,6 +35,9 @@ public final class ModMenus {
     public static final RegistryObject<MenuType<com.tacztycoon.turret.SentryTurretMenu>> SENTRY_TURRET = MENUS.register("sentry_turret",
             () -> IForgeMenuType.create(com.tacztycoon.turret.SentryTurretMenu::fromNetwork));
 
+    public static final RegistryObject<MenuType<com.tacztycoon.worldevent.CrateMenu>> SUPPLY_CRATE = MENUS.register("supply_crate",
+            () -> IForgeMenuType.create(com.tacztycoon.worldevent.CrateMenu::fromNetwork));
+
     private ModMenus() {
     }
 }

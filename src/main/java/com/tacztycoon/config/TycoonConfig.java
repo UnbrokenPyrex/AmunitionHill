@@ -301,17 +301,17 @@ public final class TycoonConfig {
                     .define("logEnemyShots", false);
             b.pop();
 
-            b.comment("World events between horde nights: supply drops, helicopter crash sites, outbreaks and zombie convoys.",
-                    "Each is announced on the radio, marked on the HUD and listed by the Field Radio.").push("worldEvents");
+            b.comment("World events between horde nights: supply drops, outbreaks and zombie convoys (helicopter crashes are a rare structure).",
+                    "Each is announced on the radio, marked on the HUD and listed by the Field Radio. When one is over, the blocks it changed are put back.").push("worldEvents");
             eventsEnabled = b.comment("Whether world events happen.").define("enabled", true);
             eventsFirstDay = b.comment("No world events before this in-game day (day 0 is the first day).")
                     .defineInRange("firstDay", 1, 0, 100000);
-            eventsMinMinutes = b.comment("Shortest real-time gap between two events, in minutes.").defineInRange("minMinutes", 8, 1, 1440);
-            eventsMaxMinutes = b.comment("Longest real-time gap between two events, in minutes.").defineInRange("maxMinutes", 16, 1, 1440);
+            eventsMinMinutes = b.comment("Shortest real-time gap between two events, in minutes.").defineInRange("minMinutes", 14, 1, 1440);
+            eventsMaxMinutes = b.comment("Longest real-time gap between two events, in minutes.").defineInRange("maxMinutes", 24, 1, 1440);
             eventsMaxActive = b.comment("At most this many events at once.").defineInRange("maxActive", 2, 1, 10);
-            eventsLifetimeMinutes = b.comment("Minutes an event stays open before it is called off (a crate on the ground stays).")
+            eventsLifetimeMinutes = b.comment("Minutes an event stays open before it is called off (its crate and marks are then taken away).")
                     .defineInRange("lifetimeMinutes", 20, 2, 1440);
-            crashFromDay = b.comment("First day a helicopter can go down (crash sites).").defineInRange("crashFromDay", 3, 0, 100000);
+            crashFromDay = b.comment("Unused: helicopter crashes are now a rare structure, not a world event.").defineInRange("crashFromDay", 3, 0, 100000);
             outbreakFromDay = b.comment("First day an outbreak (a zombie nest) can start.").defineInRange("outbreakFromDay", 5, 0, 100000);
             convoyFromDay = b.comment("First day a zombie convoy (zombie-crewed vehicles guarding cargo) can turn up.")
                     .defineInRange("convoyFromDay", 10, 0, 100000);

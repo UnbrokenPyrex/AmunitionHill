@@ -766,7 +766,7 @@ STRUCTURES = OrderedDict([
                      'minecraft:forest', 'minecraft:birch_forest', 'minecraft:snowy_plains', 'minecraft:badlands', 'minecraft:meadow',
                      '#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_savanna', '#minecraft:is_badlands',
                      {'id': '#forge:is_plains', 'required': False}],
-                    'surface_structures', {'absolute': -1}, 'beard_thin', True, 32, 11, 87120365)),
+                    'surface_structures', {'absolute': -1}, 'beard_thin', True, 48, 16, 87120365)),
 ])
 
 

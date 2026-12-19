@@ -1282,15 +1282,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Between horde nights the radio is busy. Every 8 to 16 minutes something happens 60 to 130 blocks from a player:"
+          "text": "Between horde nights the radio is busy. Every 14 to 24 minutes something happens 60 to 130 blocks from a player:"
         },
         {
           "type": "text",
-          "text": "**Supply Drop**: a crate on a parachute with red smoke. **Crash Site**: a burning helicopter and its cargo. **Outbreak** (day 5+): a **Zombie Nest** that keeps sending armed undead until destroyed. **Zombie Convoy** (day 10+): zombie-crewed vehicles guarding a cargo crate."
+          "text": "**Supply Drop**: a crate on a parachute with red smoke. **Outbreak** (day 5+): a **Zombie Nest** that keeps sending armed undead until destroyed. **Zombie Convoy** (day 10+): zombie-crewed vehicles guarding a cargo crate."
         },
         {
           "type": "text",
-          "text": "Each is announced in chat with its distance and direction, and a compass at the top of the screen points to it. Armed undead turn up when you get close. The first player to open the **Supply Crate** (or destroy the nest) secures the event and its cash reward. Events last 20 minutes and never happen on horde nights."
+          "text": "Each is announced in chat with its distance and direction, and a compass at the top of the screen points to it. Armed undead turn up when you get close. The first player to open the **Supply Crate** (or destroy the nest) secures the event and its cash reward. Supply crates only give, and vanish once emptied. Events last 20 minutes and never happen on horde nights; when one is over, the world goes back to how it was."
         },
         {
           "type": "items",

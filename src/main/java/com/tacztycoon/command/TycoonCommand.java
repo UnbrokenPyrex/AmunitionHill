@@ -237,6 +237,10 @@ public final class TycoonCommand {
             src.sendFailure(Component.literal("Unknown event " + type));
             return 0;
         }
+        if (t == com.tacztycoon.worldevent.WorldEventType.CRASH_SITE) {
+            src.sendFailure(Component.literal("Helicopter crashes are a structure now: /place structure tacztycoon:crash_site"));
+            return 0;
+        }
         var ev = com.tacztycoon.worldevent.WorldEventManager.start(src.getServer().overworld(), t, around, exact);
         if (ev == null) {
             src.sendFailure(Component.literal("No site found for a " + type));

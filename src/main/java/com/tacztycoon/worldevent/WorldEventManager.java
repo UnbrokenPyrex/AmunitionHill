@@ -20,6 +20,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -54,9 +56,10 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * World events between horde nights (Overworld): every 8-16 minutes something happens 60-130 blocks from a player - a supply
- * drop, a helicopter crash, an outbreak or a zombie convoy. Each is announced on the radio and shown on the HUD; guards turn
- * up when a player gets close, and the first player to open the cargo (or destroy the nest) secures it and the cash reward.
+ * World events between horde nights (Overworld): every 14-24 minutes something happens 60-130 blocks from a player - a supply
+ * drop, an outbreak or a zombie convoy (helicopter crashes are a rare structure). Each is announced on the radio and shown on
+ * the HUD; guards turn up when a player gets close, and the first player to open the cargo (or destroy the nest) secures it
+ * and the cash reward. When an event is over, every block it changed is put back the way it was.
  */
 @Mod.EventBusSubscriber(modid = TaczTycoon.MODID)
 public final class WorldEventManager {
@@ -113,6 +116,17 @@ public final class WorldEventManager {
                 }
             }
         }
+        boolean cleaned = false;
+        for (Iterator<EventCleanup> it = d.cleanups.iterator(); it.hasNext(); ) {
+            EventCleanup c = it.next();
+            if (now >= c.due && restore(ow, c, now)) {
+                it.remove();
+                cleaned = true;
+            }
+        }
+        if (cleaned) {
+            d.setDirty();
+        }
         if (changed) {
             d.setDirty();
             syncAll(server);
@@ -137,7 +151,8 @@ public final class WorldEventManager {
         long day = ow.getDayTime() / 24000L;
         int[] w = new int[WorldEventType.values().length];
         w[WorldEventType.SUPPLY_DROP.ordinal()] = 4;
-        w[WorldEventType.CRASH_SITE.ordinal()] = day >= TycoonConfig.COMMON.crashFromDay.get() ? 3 : 0;
+        // helicopter crashes are a rare structure now (tacztycoon:crash_site), not a world event
+        w[WorldEventType.CRASH_SITE.ordinal()] = 0;
         w[WorldEventType.OUTBREAK.ordinal()] = day >= TycoonConfig.COMMON.outbreakFromDay.get() ? 3 : 0;
         w[WorldEventType.CONVOY.ordinal()] = day >= TycoonConfig.COMMON.convoyFromDay.get() && TycoonConfig.COMMON.enemyVehicles.get() ? 2 : 0;
         int total = 0;
@@ -189,9 +204,7 @@ public final class WorldEventManager {
             case FALLING -> {
                 // the crate should be down after a minute and a half: if its chunk unloaded mid-air, put it down by hand
                 if (now - ev.created > 20L * 120L && ow.isLoaded(ev.pos)) {
-                    BlockPos p = ground(ow, ev.pos);
-                    placeCrate(ow, p, LOOT_SUPPLY, ev.id);
-                    ev.target = p;
+                    ev.target = placeCrate(ow, ev, ground(ow, ev.pos), LOOT_SUPPLY);
                     ev.stage = WorldEvent.PLACED;
                     return true;
                 }
@@ -225,25 +238,22 @@ public final class WorldEventManager {
                         return;
                     }
                 }
-                placeCrate(ow, g, LOOT_SUPPLY, ev.id);
-                ev.target = g;
+                ev.target = placeCrate(ow, ev, g, LOOT_SUPPLY);
                 ev.stage = WorldEvent.PLACED;
             }
             case CRASH_SITE -> {
-                scorch(ow, g, 5, r);
+                scorch(ow, ev, g, 5, r);
                 WreckEntity w = WreckEntity.place(ow, ModEntities.WRECK.get(), "evac_helicopter", g.getX() + 0.5D, g.getY(), g.getZ() + 0.5D);
                 if (w != null) {
                     w.setRoll((r.nextBoolean() ? 1 : -1) * Mth.randomBetween(r, 18.0F, 32.0F));
                     w.setBurning(TycoonConfig.COMMON.eventsLifetimeMinutes.get() * 1200 / 2);
                 }
                 Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(r);
-                BlockPos c = ground(ow, g.relative(side, 4).relative(side.getClockWise(), 1));
-                placeCrate(ow, c, LOOT_CRASH, ev.id);
-                ev.target = c;
+                ev.target = placeCrate(ow, ev, ground(ow, g.relative(side, 4).relative(side.getClockWise(), 1)), LOOT_CRASH);
                 for (int i = 0; i < 2; i++) {
                     BlockPos f = ground(ow, g.offset(r.nextInt(9) - 4, 0, r.nextInt(9) - 4));
                     if (ow.getBlockState(f).canBeReplaced() && ow.getBlockState(f.below()).isFaceSturdy(ow, f.below(), Direction.UP)) {
-                        ow.setBlock(f, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true), 3);
+                        put(ow, ev, f, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true));
                     }
                 }
                 ow.playSound(null, g, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 6.0F, 0.6F);
@@ -251,8 +261,8 @@ public final class WorldEventManager {
                 ev.stage = WorldEvent.PLACED;
             }
             case OUTBREAK -> {
-                infest(ow, g, 4, r);
-                ow.setBlock(g, ModBlocks.ZOMBIE_NEST.get().defaultBlockState(), 3);
+                infest(ow, ev, g, 4, r);
+                put(ow, ev, g, ModBlocks.ZOMBIE_NEST.get().defaultBlockState());
                 if (ow.getBlockEntity(g) instanceof ZombieNestBlockEntity nest) {
                     nest.setEvent(ev.id);
                 }
@@ -260,8 +270,7 @@ public final class WorldEventManager {
                 ev.stage = WorldEvent.GUARDED; // the nest spawns its own guards
             }
             case CONVOY -> {
-                placeCrate(ow, g, LOOT_CONVOY, ev.id);
-                ev.target = g;
+                ev.target = placeCrate(ow, ev, g, LOOT_CONVOY);
                 long day = ow.getDayTime() / 24000L;
                 List<VehicleType> plan = new ArrayList<>();
                 plan.add(VehicleType.TECHNICAL);
@@ -361,19 +370,45 @@ public final class WorldEventManager {
         return v;
     }
 
-    private static void placeCrate(ServerLevel ow, BlockPos p, ResourceLocation loot, UUID event) {
+    /** Puts the event's cargo crate down at (or just above) a spot and returns where it went. */
+    private static BlockPos placeCrate(ServerLevel ow, WorldEvent ev, BlockPos p, ResourceLocation loot) {
         if (!ow.getBlockState(p).canBeReplaced()) {
             p = p.above();
         }
-        ow.setBlock(p, ModBlocks.SUPPLY_CRATE.get().defaultBlockState().setValue(SupplyCrateBlock.SIGNAL, true), 3);
+        BlockState was = ow.getBlockState(p);
+        put(ow, ev, p, ModBlocks.SUPPLY_CRATE.get().defaultBlockState().setValue(SupplyCrateBlock.SIGNAL, true));
         if (ow.getBlockEntity(p) instanceof SupplyCrateBlockEntity be) {
             be.setLootTable(loot, ow.random.nextLong());
-            be.setEvent(event);
+            be.setEvent(ev.id);
+            be.setUnder(was);
         }
+        return p;
+    }
+
+    /** Changes a block for an event, remembering what was there so it can be put back when the event is over. */
+    static void put(ServerLevel ow, WorldEvent ev, BlockPos pos, BlockState state) {
+        remember(ev, pos, ow.getBlockState(pos), state);
+        ow.setBlock(pos, state, 3);
+    }
+
+    static void remember(WorldEvent ev, BlockPos pos, BlockState was, BlockState placed) {
+        long key = pos.asLong();
+        String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(placed.getBlock()));
+        for (CompoundTag c : ev.changes) {
+            if (c.getLong("Pos") == key) {
+                c.putString("Placed", id); // changed again: keep the first original, expect the newest block
+                return;
+            }
+        }
+        CompoundTag c = new CompoundTag();
+        c.putLong("Pos", key);
+        c.put("Was", NbtUtils.writeBlockState(was));
+        c.putString("Placed", id);
+        ev.changes.add(c);
     }
 
     /** Burnt ground around a crash. */
-    private static void scorch(ServerLevel ow, BlockPos c, int r, RandomSource rand) {
+    private static void scorch(ServerLevel ow, WorldEvent ev, BlockPos c, int r, RandomSource rand) {
         for (int dx = -r; dx <= r; dx++) {
             for (int dz = -r; dz <= r; dz++) {
                 if (dx * dx + dz * dz > r * r || rand.nextInt(3) == 0) {
@@ -382,9 +417,9 @@ public final class WorldEventManager {
                 BlockPos top = ground(ow, c.offset(dx, 0, dz)).below();
                 BlockState s = ow.getBlockState(top);
                 if (s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.SAND) || s.is(Blocks.PODZOL) || s.is(Blocks.SNOW_BLOCK)) {
-                    ow.setBlock(top, rand.nextBoolean() ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.GRAVEL.defaultBlockState(), 3);
+                    put(ow, ev, top, rand.nextBoolean() ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.GRAVEL.defaultBlockState());
                     if (ow.getBlockState(top.above()).is(Blocks.GRASS) || ow.getBlockState(top.above()).is(Blocks.SNOW)) {
-                        ow.removeBlock(top.above(), false);
+                        put(ow, ev, top.above(), Blocks.AIR.defaultBlockState());
                     }
                 }
             }
@@ -392,7 +427,7 @@ public final class WorldEventManager {
     }
 
     /** Diseased ground around a nest. */
-    private static void infest(ServerLevel ow, BlockPos c, int r, RandomSource rand) {
+    private static void infest(ServerLevel ow, WorldEvent ev, BlockPos c, int r, RandomSource rand) {
         for (int dx = -r; dx <= r; dx++) {
             for (int dz = -r; dz <= r; dz++) {
                 if (dx * dx + dz * dz > r * r || rand.nextInt(4) == 0) {
@@ -401,15 +436,15 @@ public final class WorldEventManager {
                 BlockPos top = ground(ow, c.offset(dx, 0, dz)).below();
                 BlockState s = ow.getBlockState(top);
                 if (s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.PODZOL) || s.is(Blocks.SAND) || s.is(Blocks.COARSE_DIRT)) {
-                    ow.setBlock(top, rand.nextInt(3) == 0 ? Blocks.SOUL_SOIL.defaultBlockState() : Blocks.MYCELIUM.defaultBlockState(), 3);
+                    put(ow, ev, top, rand.nextInt(3) == 0 ? Blocks.SOUL_SOIL.defaultBlockState() : Blocks.MYCELIUM.defaultBlockState());
                     if (ow.getBlockState(top.above()).is(Blocks.GRASS)) {
-                        ow.removeBlock(top.above(), false);
+                        put(ow, ev, top.above(), Blocks.AIR.defaultBlockState());
                     }
                 }
                 if (rand.nextInt(14) == 0 && (dx != 0 || dz != 0)) {
                     BlockPos w = ground(ow, c.offset(dx, 0, dz));
                     if (ow.getBlockState(w).canBeReplaced()) {
-                        ow.setBlock(w, Blocks.COBWEB.defaultBlockState(), 3);
+                        put(ow, ev, w, Blocks.COBWEB.defaultBlockState());
                     }
                 }
             }
@@ -427,6 +462,7 @@ public final class WorldEventManager {
             return;
         }
         d.events.remove(ev);
+        finish(server, ev, true);
         d.setDirty();
         pay(server, ev, player);
         syncAll(server);
@@ -439,6 +475,7 @@ public final class WorldEventManager {
             return;
         }
         d.events.remove(ev);
+        finish(server, ev, player != null);
         d.setDirty();
         ServerLevel ow = server.overworld();
         if (player != null) {
@@ -488,20 +525,91 @@ public final class WorldEventManager {
                     be.setEvent(null);
                 }
                 ow.setBlock(ev.target, s.setValue(SupplyCrateBlock.SIGNAL, false), 3);
-            } else if (s.is(ModBlocks.ZOMBIE_NEST.get())) {
-                ow.removeBlock(ev.target, false); // the nest withers away
             }
         }
+        finish(ow.getServer(), ev, false); // the crate or nest and everything around it are put back
+
         say(ow.getServer(), radio().append(Component.translatable("message.tacztycoon.event.expired",
                 Component.translatable("event.tacztycoon." + ev.type.id)).withStyle(ChatFormatting.GRAY)));
         TaczTycoon.LOGGER.info("TaCZ Tycoon world event: {} at {} expired", ev.type.id, ev.target.toShortString());
+    }
+
+    /** The event is over: queue putting the world back the way it was. */
+    private static void finish(MinecraftServer server, WorldEvent ev, boolean secured) {
+        long now = server.overworld().getGameTime();
+        // secured: give the winner a minute, then put things back; their crate stays until emptied, or 10 minutes more
+        EventCleanup c = new EventCleanup(ev.type.id, ev.target, now + (secured ? 1200L : 0L), now + (secured ? 13200L : 2400L), secured);
+        c.changes.addAll(ev.changes);
+        if (c.changes.isEmpty() && ev.stage != WorldEvent.ANNOUNCED) {
+            // an event from before blocks were remembered: at least take its crate or nest away
+            CompoundTag t = new CompoundTag();
+            t.putLong("Pos", ev.target.asLong());
+            t.put("Was", NbtUtils.writeBlockState(Blocks.AIR.defaultBlockState()));
+            t.putString("Placed", String.valueOf(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(
+                    ev.type == WorldEventType.OUTBREAK ? ModBlocks.ZOMBIE_NEST.get() : ModBlocks.SUPPLY_CRATE.get())));
+            c.changes.add(t);
+        }
+        WorldEventData d = WorldEventData.get(server);
+        d.cleanups.add(c);
+        d.setDirty();
+    }
+
+    /**
+     * Puts back what an event changed, newest first. A block somebody has since changed is left as it is. Waits while the
+     * spot is unloaded or someone is standing in it (until {@link EventCleanup#hardDue}); a secured crate that still holds
+     * loot stays until its owner empties it (it then vanishes by itself) or until the hard deadline. True when done.
+     */
+    private static boolean restore(ServerLevel ow, EventCleanup c, long now) {
+        boolean hard = now >= c.hardDue;
+        if (!ow.isLoaded(c.target) || (!hard && anyoneNear(ow, c.target, 24.0D))) {
+            return false;
+        }
+        for (CompoundTag t : c.changes) {
+            if (!ow.isLoaded(BlockPos.of(t.getLong("Pos")))) {
+                return false;
+            }
+        }
+        net.minecraft.core.HolderGetter<net.minecraft.world.level.block.Block> blocks = ow.holderLookup(net.minecraft.core.registries.Registries.BLOCK);
+        int put = 0;
+        int left = 0;
+        boolean waiting = false;
+        for (int i = c.changes.size() - 1; i >= 0; i--) {
+            CompoundTag t = c.changes.get(i);
+            BlockPos pos = BlockPos.of(t.getLong("Pos"));
+            BlockState current = ow.getBlockState(pos);
+            net.minecraft.world.level.block.Block placed = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+                    new ResourceLocation(t.getString("Placed")));
+            if (placed == null || !current.is(placed)) {
+                c.changes.remove(i); // gone already, or someone built or dug here since: leave it be
+                left++;
+                continue;
+            }
+            if (ow.getBlockEntity(pos) instanceof SupplyCrateBlockEntity be) {
+                boolean keep = c.secured && !be.emptyNow() && !(hard && !anyoneNear(ow, pos, 32.0D));
+                if (keep) {
+                    waiting = true;
+                    continue;
+                }
+                be.discardContents();
+            }
+            ow.setBlock(pos, NbtUtils.readBlockState(blocks, t.getCompound("Was")), 3);
+            c.changes.remove(i);
+            put++;
+        }
+        if (put > 0) {
+            ow.sendParticles(ParticleTypes.POOF, c.target.getX() + 0.5D, c.target.getY() + 0.5D, c.target.getZ() + 0.5D, 12, 1.5D, 0.3D,
+                    1.5D, 0.01D);
+            TaczTycoon.LOGGER.info("TaCZ Tycoon world event: put back {} blocks of the {} at {} ({} changed since, left as they are)",
+                    put, c.type, c.target.toShortString(), left);
+        }
+        return !waiting && c.changes.isEmpty();
     }
 
     public static boolean active(@Nullable MinecraftServer server, UUID id) {
         return server != null && find(WorldEventData.get(server), id) != null;
     }
 
-    public static void landed(@Nullable MinecraftServer server, UUID id, BlockPos pos) {
+    public static void landed(@Nullable MinecraftServer server, UUID id, BlockPos pos, BlockState was) {
         if (server == null) {
             return;
         }
@@ -509,6 +617,7 @@ public final class WorldEventManager {
         WorldEvent ev = find(d, id);
         if (ev != null) {
             ev.target = pos;
+            remember(ev, pos, was, ModBlocks.SUPPLY_CRATE.get().defaultBlockState());
             ev.stage = WorldEvent.PLACED;
             d.setDirty();
             syncAll(server);

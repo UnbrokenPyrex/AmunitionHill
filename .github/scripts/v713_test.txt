@@ -7,7 +7,6 @@ place structure tacztycoon:crash_site 1336 100 1000
 forceload add 600 600 700 700
 fill 600 200 600 700 200 700 minecraft:grass_block
 tycoon admin event at supply_drop 620 201 620
-tycoon admin event at crash_site 650 201 620
 tycoon admin event at outbreak 680 201 620
 tycoon admin event at convoy 650 201 675
 setblock 610 201 690 tacztycoon:landmine

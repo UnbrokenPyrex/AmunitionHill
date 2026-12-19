@@ -324,7 +324,7 @@ jobs:
           sleep 3; xdotool key u; sleep 1; shot 09_quests_opening; sleep 3; shot 09_quests
           xdotool key Tab; sleep 2; shot 09a_quests_boot_camp
           xdotool key n; sleep 2; shot 09c_next_objective
-          xdotool key Escape; sleep 2; xdotool key j; sleep 1
+          xdotool key Escape; sleep 2; xdotool key j; sleep 1; xdotool key Escape; sleep 1
           # the title screen panorama (only when modpack/art/CAPTURE_PANORAMA exists): build the outpost scene, then six
           # 90-degree pictures from its middle tower
           [ -f modpack/art/CAPTURE_PANORAMA ] && while IFS= read -r line; do
@@ -348,6 +348,10 @@ jobs:
           echo "effect give TycoonCI minecraft:resistance 1000 4 true" | cmd
           echo "tycoon admin event start supply_drop TycoonCI" | cmd
           sleep 4; shot 09e_event_called
+          # looking at the ground brings up Jade's box at the top: the event compass should slide down below it
+          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ ~ 65" | cmd
+          sleep 2; shot 09e2_compass_under_jade
+          echo "execute as TycoonCI at @s run tp @s ~ ~ ~ ~ 0" | cmd
           echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:field_radio" | cmd
           sleep 1; xdotool mousemove 640 360; xdotool click 3; sleep 2.5; shot 09f_field_radio
           xdotool key Escape; sleep 1

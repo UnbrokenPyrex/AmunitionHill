@@ -26,7 +26,8 @@ import org.joml.Vector3f;
 
 /**
  * A military supply crate from a world event. While nobody has opened it, a red signal flare smokes on top (seen from far
- * away). The first player to open it secures the event and its cash reward.
+ * away). The first player to open it secures the event and its cash reward. Loot only comes out: nothing goes in, and an
+ * emptied crate vanishes.
  */
 public class SupplyCrateBlock extends BaseEntityBlock {
     public static final BooleanProperty SIGNAL = BooleanProperty.create("signal");
@@ -68,10 +69,20 @@ public class SupplyCrateBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         if (level.getBlockEntity(pos) instanceof SupplyCrateBlockEntity be && player instanceof ServerPlayer sp) {
+            boolean crash = be.holdsCrashLoot();
             sp.openMenu(be);
-            be.opened(sp);
+            be.opened(sp, crash);
         }
         return InteractionResult.CONSUME;
+    }
+
+    /** An emptied crate goes (see {@link SupplyCrateBlockEntity#setChanged}). */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof SupplyCrateBlockEntity be) {
+            be.checkEmpty();
+        }
     }
 
     @Override

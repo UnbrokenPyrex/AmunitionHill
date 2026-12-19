@@ -25,10 +25,10 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   events, wrecks and survivor journals), Fire Support (airstrikes, artillery, the UAV, night ops and weapon
   mastery), Operation Last Stand (the end goal), Industry (Create, Mekanism, quarries, AE2,
   Mystical Agriculture) and Beyond (the End and space). New players get the book; press **U** to open it.
-- **A world that moves between hordes.** Supply drops come down on parachutes with red smoke, helicopters crash,
-  outbreaks spawn zombie nests and zombie convoys guard cargo. The radio calls them out, a compass at the top of the
+- **A world that moves between hordes.** Supply drops come down on parachutes with red smoke, outbreaks spawn
+  zombie nests and zombie convoys guard cargo; once an event is over the world goes back to how it was. The radio calls them out, a compass at the top of the
   screen points the way and the Field Radio (in the starting kit) shows them all on a radar. Get there first: the dead
-  are on their way too. Ruined houses, gas stations, roadblocks, quarantine camps and crash sites hold supplies,
+  are on their way too. Ruined houses, gas stations, roadblocks, quarantine camps and rare helicopter crash sites hold supplies,
   wrecks to strip for parts and the journals of the people who did not make it.
 - **A base worth building.** From the second horde night (night 21) the horde beats down wooden doors to get at you;
   steel gates hold. Barbed wire funnels them onto landmines and claymores, sandbags and concrete shrug off their
