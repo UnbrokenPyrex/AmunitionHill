@@ -41,7 +41,7 @@ public class TomeItem extends Item {
             Ascension.applyStats(sp, p);
             Ascension.sync(sp);
             sp.displayClientMessage(Component.translatable("message.dusklegion.tome_read", spent).withStyle(ChatFormatting.GOLD), false);
-            level.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.0F, 0.7F);
+            level.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.6F, 0.7F);
             if (!sp.getAbilities().instabuild) {
                 stack.shrink(1);
             }

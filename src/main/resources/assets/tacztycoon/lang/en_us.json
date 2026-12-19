@@ -540,7 +540,7 @@
   "advancements.tacztycoon.supply_drop.title": "Care Package",
   "advancements.tacztycoon.supply_drop.description": "Get to a supply drop before the dead do.",
   "advancements.tacztycoon.crash_site.title": "Black Box",
-  "advancements.tacztycoon.crash_site.description": "Open the cargo crate at an old helicopter crash site (a rare find).",
+  "advancements.tacztycoon.crash_site.description": "Find an old helicopter crash site (a rare structure) and open its cargo crate.",
   "advancements.tacztycoon.outbreak.title": "Burn It Down",
   "advancements.tacztycoon.outbreak.description": "Destroy a zombie nest.",
   "advancements.tacztycoon.convoy.title": "Highway Robbery",
@@ -1344,5 +1344,6 @@
   "block.tacztycoon.flashlight_glow": "Flashlight Glow",
   "key.tacztycoon.ping": "Ping (mark a spot or an enemy)",
   "ping.tacztycoon.enemy": "ENEMY  %sm",
-  "ping.tacztycoon.spot": "%s  %sm"
+  "ping.tacztycoon.spot": "%s  %sm",
+  "message.tacztycoon.backpack_ammo": "+%s %s from your backpack"
 }

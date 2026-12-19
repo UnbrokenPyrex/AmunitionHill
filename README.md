@@ -66,6 +66,8 @@ Every gun has **one blueprint**, and the parts you build it from decide how good
 * **Upgrade later at the Gunsmith Bench:** put the gun and a new part in, take the upgraded gun out, and the old part comes back to you. The bench shows the gun lying on it, plus its parts, quality, value and traits.
 * The gun's tooltip lists its quality, parts and traits.
 
+**Ammo in a backpack still counts.** TaCZ only reloads from your own inventory, so when the gun in your hand is not full and your pockets hold nothing it takes, Tycoon moves a magazine's worth of rounds out of the ammo and ammo boxes in a backpack you carry (Sophisticated Backpacks, or any carried item with an inventory). The boxes stay in the backpack and just get lighter (`tacz.backpackAmmo`).
+
 ## Drafting Table: craft any blueprint
 
 The **Drafting Table** (crafting table + paper + 2 blue dye + planks, or $250 from the Shopkeeper) draws blueprints without needing the gun. Open it, pick a tab (Scrap, Standard, Military-Grade, Elite, Tycoon Arms, Elemental Arms, Legendary) or type in the search box, and click a gun. The cost comes out of your inventory; red icons are the materials you are missing.
@@ -280,7 +282,9 @@ levelling for the player, and a legion of the risen dead.
 - **Any creature, the way it fought in life**: zombies, skeletons, spiders, creepers, golems, animals, modded mobs, and the
   armed undead, which keep their guns and shoot your enemies. Shadows rank up with kills (Wisp to Dread), follow you
   between dimensions, rest for a minute when they fall, and never hurt you, villagers or your pets.
-- **The Legion screen** (**J**): spend points, and summon, dismiss or release each shadow. **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
+- **Abilities** from level 10: Shadow Step, Rallying Mark, Ashen Veil, Exchange, Dread Cry and Umbral Surge. Hold **X** and
+  press **1-4** to use the four on your ability bar (shown next to the level emblem, with cooldowns).
+- **The Legion screen** (**J**): spend points, set your ability bar, and summon, dismiss or release each shadow. **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
 - A **Dusk Legion** quest chapter, 11 advancements and two Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec).
 
 Full details: [dusklegion/README.md](dusklegion/README.md).
@@ -608,7 +612,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-7.16.0.jar` (and, if you want it, `dusklegion-1.0.0.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-7.16.0.jar` (and, if you want it, `dusklegion-1.1.0.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Ammunition Hill - Last Stand modpack

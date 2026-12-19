@@ -124,7 +124,7 @@ public final class Legion {
         }
         mob.setHealth(health > 0.0F ? Math.min(health, mob.getMaxHealth()) : mob.getMaxHealth());
         puff(mob, true);
-        level.playSound(null, at.x, at.y, at.z, DLSounds.SUMMON.get(), SoundSource.PLAYERS, 1.0F, 0.9F + level.random.nextFloat() * 0.2F);
+        sound(level, at.x, at.y, at.z, DLSounds.SUMMON.get(), 0.9F + level.random.nextFloat() * 0.2F);
         if (logged++ < 12) {
             DuskLegion.LOGGER.info("Dusk Legion: a shadow {} rises at {}, {}, {}", r.type, Math.round(at.x), Math.round(at.y), Math.round(at.z));
         }
@@ -142,7 +142,7 @@ public final class Legion {
                 r.nbt = nbt;
                 puff(mob, false);
                 if (mob.level() instanceof ServerLevel sl) {
-                    sl.playSound(null, mob.getX(), mob.getY(), mob.getZ(), DLSounds.DISMISS.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
+                    sound(sl, mob.getX(), mob.getY(), mob.getZ(), DLSounds.DISMISS.get(), 1.0F);
                 }
                 mob.discard();
             }
@@ -152,6 +152,21 @@ public final class Legion {
     }
 
     /** A dark burst where a shadow comes or goes. */
+    private static long soundTick = -1;
+    private static int soundsThisTick;
+
+    /** At most two summon / dismiss sounds a tick: calling out a whole legion should not be a wall of noise. */
+    private static void sound(ServerLevel level, double x, double y, double z, net.minecraft.sounds.SoundEvent ev, float pitch) {
+        long t = level.getGameTime();
+        if (t != soundTick) {
+            soundTick = t;
+            soundsThisTick = 0;
+        }
+        if (soundsThisTick++ < 2) {
+            level.playSound(null, x, y, z, ev, SoundSource.PLAYERS, 0.8F, pitch);
+        }
+    }
+
     public static void puff(Entity e, boolean arriving) {
         if (e.level() instanceof ServerLevel sl) {
             double h = e.getBbHeight();
@@ -276,6 +291,15 @@ public final class Legion {
                 } else {
                     summonAll(player);
                 }
+            }
+            case ActionPacket.CAST -> {
+                com.dusklegion.ability.Abilities.cast(player, m.stat());
+                return;
+            }
+            case ActionPacket.EQUIP -> {
+                com.dusklegion.ability.Abilities.equip(player, m.stat() & 3,
+                        com.dusklegion.ability.Ability.byIndex((m.stat() >> 2) - 1));
+                return;
             }
             case ActionPacket.OPEN -> {
             }

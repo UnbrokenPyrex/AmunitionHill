@@ -370,6 +370,16 @@ jobs:
           xdotool key j; sleep 1.5; shot 09h_dusk_screen
           xdotool key Escape; sleep 1
           echo "kill @e[type=!minecraft:player]" | cmd
+          # ammo kept in a backpack still feeds the gun: an empty Glock in hand, a box of 9mm stashed in a Sophisticated Backpack
+          echo "clear TycoonCI" | cmd
+          echo "gamemode survival TycoonCI" | cmd
+          echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacz:glock_17\",GunCurrentAmmoCount:0,GunFireMode:\"SEMI\",HasBulletInBarrel:0b}" | cmd
+          echo "give TycoonCI sophisticatedbackpacks:backpack" | cmd
+          echo "item replace entity TycoonCI weapon.offhand with tacz:ammo_box{AmmoId:\"tacz:9mm\",AmmoCount:120}" | cmd
+          echo "tycoon admin stash TycoonCI" | cmd
+          sleep 2; shot 09i_backpack_ammo
+          xdotool key r; sleep 3; shot 09j_reloaded_from_backpack
+          echo "clear TycoonCI" | cmd
           echo "gamemode creative TycoonCI" | cmd
           # a quest finishing: the toast, then the reward waiting in the book
           echo "tycoon admin quests complete TycoonCI last_stand/logs" | cmd
@@ -435,6 +445,13 @@ jobs:
           grep -hq "gave TycoonCI the quest book" srv/logs/latest.log srv/logs/kubejs/server.log 2>/dev/null || { echo "::error::no quest book on first join"; exit 1; }
           grep -q "Create World screen locked to Hardcore" client/logs/latest.log || echo "::warning::the Create World screen was not reached"
           grep -q "TycoonCI cannot sleep, the horde is coming" srv/logs/latest.log || { echo "::error::a bed worked on a horde night"; exit 1; }
+          echo "===== Backpack ammo ====="
+          grep -h "stashed\|rounds out of a backpack\|No backpack" srv/logs/latest.log | cut -c1-200 | head -n 5 || true
+          if grep -q "stashed [1-9]" srv/logs/latest.log; then
+            grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of a backpack" srv/logs/latest.log || { echo "::error::ammo in the backpack did not reach the pockets"; exit 1; }
+          else
+            echo "::warning::the test could not stash the ammo box in a backpack"
+          fi
           echo "===== Dusk Legion ====="
           grep -h "Dusk Legion" srv/logs/latest.log client/logs/latest.log 2>/dev/null | cut -c1-200 | head -n 12 || true
           grep -q "Dusk Legion: a shadow minecraft:zombie rises" srv/logs/latest.log || { echo "::error::Dusk Legion raised no shadow in the pack"; exit 1; }

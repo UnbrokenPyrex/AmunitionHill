@@ -210,6 +210,9 @@ public final class TycoonCommand {
                                         .then(Commands.argument("pos", BlockPosArgument.blockPos())
                                                 .executes(ctx -> open(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                                         BlockPosArgument.getLoadedBlockPos(ctx, "pos"))))))
+                        .then(Commands.literal("stash")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> stash(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
                         .then(Commands.literal("interact")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("target", EntityArgument.entity())
@@ -408,6 +411,34 @@ public final class TycoonCommand {
                 Money.format(after.balance), Money.format(after.lifetime)), true);
         EconomyService.sync(target);
         return 1;
+    }
+
+    /** Puts the player's off-hand item into the first carried item with an inventory (a backpack), for testing. */
+    private static int stash(CommandSourceStack source, ServerPlayer player) {
+        net.minecraft.world.item.ItemStack held = player.getOffhandItem();
+        if (held.isEmpty()) {
+            source.sendFailure(Component.literal("Nothing in the off hand"));
+            return 0;
+        }
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.items.size(); i++) {
+            net.minecraft.world.item.ItemStack bag = inv.items.get(i);
+            var h = bag.isEmpty() ? null
+                    : bag.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
+            if (h == null) {
+                continue;
+            }
+            int before = held.getCount();
+            net.minecraft.world.item.ItemStack left = net.minecraftforge.items.ItemHandlerHelper.insertItem(h, held.copy(), false);
+            player.setItemInHand(InteractionHand.OFF_HAND, left);
+            int n = before - left.getCount();
+            String bagName = bag.getHoverName().getString();
+            com.tacztycoon.TaczTycoon.LOGGER.info("TaCZ Tycoon: stashed {} into {} for {}", n, bagName, player.getScoreboardName());
+            source.sendSuccess(() -> Component.literal("Stashed " + n + " into " + bagName), false);
+            return n > 0 ? 1 : 0;
+        }
+        source.sendFailure(Component.literal("No backpack (no carried item with an inventory)"));
+        return 0;
     }
 
     private static int open(CommandSourceStack source, ServerPlayer player, BlockPos pos) {

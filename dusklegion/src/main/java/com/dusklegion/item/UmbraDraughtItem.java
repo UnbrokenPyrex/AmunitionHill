@@ -38,7 +38,7 @@ public class UmbraDraughtItem extends Item {
             Profile p = DuskData.profile(sp.server, sp.getUUID());
             p.umbra = Math.min(p.maxUmbra(), p.umbra + 60.0F);
             Ascension.sync(sp);
-            level.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 0.6F, 0.6F);
+            level.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 0.4F, 0.6F);
             if (!sp.getAbilities().instabuild) {
                 stack.shrink(1);
             }

@@ -30,6 +30,7 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.DoubleValue shippingCrateRate;
         public final ForgeConfigSpec.DoubleValue rankThresholdMultiplier;
         public final ForgeConfigSpec.BooleanValue lockGunSmithTables;
+        public final ForgeConfigSpec.BooleanValue backpackAmmo;
         public final ForgeConfigSpec.BooleanValue removeGunSmithTableRecipes;
         public final ForgeConfigSpec.BooleanValue convertOtherTableRecipes;
         public final ForgeConfigSpec.DoubleValue bountyPerKill;
@@ -189,6 +190,10 @@ public final class TycoonConfig {
                     .defineList("lockedBlocks",
                             List.of("tacz:gun_smith_table", "tacz:workbench_a", "tacz:workbench_b", "tacz:workbench_c"),
                             o -> o instanceof String);
+            backpackAmmo = b.comment("Ammo and ammo boxes kept in a backpack (any carried item with an inventory, such as a Sophisticated",
+                            "Backpack) still feed your gun: when the gun in your hand needs a reload and your pockets hold no ammo for it,",
+                            "a magazine's worth of rounds is moved from the backpack into your inventory.")
+                    .define("backpackAmmo", true);
             b.pop();
 
             b.comment("Gun enchantments").push("enchantments");

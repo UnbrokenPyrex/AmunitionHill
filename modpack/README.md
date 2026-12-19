@@ -45,6 +45,9 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   shadow that fights at your side, keeping its own way of fighting: a skeleton shoots, an armed undead keeps its rifle,
   takes cover and flanks for you. Shadows rank up with kills (Wisp to Dread); bosses only answer a strong caller.
   J opens the Dusk Legion screen, X (hold) binds an echo, mouse button 5 (the side button) calls or sends back the whole legion.
+  From level 10 six abilities open up (Shadow Step, Rallying Mark, Ashen Veil, Exchange, Dread Cry, Umbral Surge): hold X and press 1-4.
+- **Ammo in your backpack works.** Keep ammo boxes in a Sophisticated Backpack: when your gun needs a reload and your
+  pockets are empty, a magazine's worth comes out of the backpack on its own.
 - **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op
   pings (mouse button 4) that mark a spot or an enemy for your squad.
 - **Weapon mastery.** Every gun counts its kills and ranks up from Bronze (25) to Diamond (750); its name takes the

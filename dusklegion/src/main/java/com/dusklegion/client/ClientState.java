@@ -17,6 +17,34 @@ import java.util.Map;
 public final class ClientState {
     @Nullable
     public static ProfilePacket profile;
+    /** When the last profile arrived (cooldowns count down from it). */
+    public static long profileAt;
+    /** Per ability-bar slot: when it was last used, and the last refusal. */
+    public static final long[] castAt = {-1000L, -1000L, -1000L, -1000L};
+    public static int deniedSlot = -1;
+    public static long deniedAt = -1000L;
+    public static String deniedWhy = "";
+    public static int deniedN;
+
+    public static void profile(ProfilePacket m) {
+        profile = m;
+        profileAt = now();
+    }
+
+    /** Ticks until the ability in a slot is ready (0 = ready). */
+    public static int coolingLeft(int slot) {
+        ProfilePacket p = profile;
+        if (p == null || p.cooling() == null || slot >= p.cooling().length) {
+            return 0;
+        }
+        return (int) Math.max(0L, p.cooling()[slot] - (now() - profileAt));
+    }
+
+    /** The ability index in a slot, or -1. */
+    public static int slotAbility(int slot) {
+        ProfilePacket p = profile;
+        return p == null || p.slots() == null || slot >= p.slots().length ? -1 : p.slots()[slot];
+    }
     public static List<LegionPacket.Entry> legion = new ArrayList<>();
     /** Entity id -> shadow info, for the shadow look. */
     public static final Map<Integer, Shadow> SHADOWS = new HashMap<>();
@@ -103,6 +131,26 @@ public final class ClientState {
                 bindResultAt = now;
                 bindResultText = m.text();
             }
+            case EventPacket.CAST -> {
+                if (m.b() >= 0 && m.b() < castAt.length) {
+                    castAt[m.b()] = now;
+                }
+            }
+            case EventPacket.CAST_DENIED -> {
+                deniedSlot = m.a();
+                deniedAt = now;
+                deniedWhy = m.text();
+                deniedN = m.b();
+                play(DLSounds.UI_CLICK.get(), 0.5F);
+            }
+            case EventPacket.ABILITY -> {
+                bannerKind = m.kind();
+                bannerAt = now;
+                bannerA = m.a();
+                bannerB = 0;
+                bannerText = "";
+                play(DLSounds.RANK_UP.get(), 1.2F);
+            }
             case EventPacket.DENIED -> {
                 bindEcho = -1;
                 bindResult = 4;
@@ -119,7 +167,7 @@ public final class ClientState {
     }
 
     private static void play(net.minecraft.sounds.SoundEvent sound, float pitch) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, 0.6F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, 0.45F));
     }
 
     public static void clear() {

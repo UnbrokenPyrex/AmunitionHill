@@ -20,6 +20,12 @@ public class Profile {
     public final List<LegionRecord> legion = new ArrayList<>();
     /** Seen the "your echoes answer" message. */
     public boolean awakened;
+    /** The ability bar: ability ids (null = empty). */
+    public final String[] slots = new String[com.dusklegion.ability.Ability.SLOTS];
+    /** Ability id -> game time it is ready again. */
+    public final java.util.Map<String, Long> ready = new java.util.HashMap<>();
+    /** Abilities the bar has already been offered (so one taken off the bar is not put back on). */
+    public final java.util.Set<String> offered = new java.util.HashSet<>();
 
     public int stat(Stat s) {
         return stats[s.ordinal()];
@@ -67,6 +73,25 @@ public class Profile {
         return null;
     }
 
+    /** Newly unlocked abilities go into the first empty slot of the bar, once. True if the bar changed. */
+    public boolean fillSlots() {
+        boolean changed = false;
+        for (com.dusklegion.ability.Ability a : com.dusklegion.ability.Ability.values()) {
+            if (!a.unlocked(level) || offered.contains(a.id)) {
+                continue;
+            }
+            offered.add(a.id);
+            for (int i = 0; i < slots.length; i++) {
+                if (slots[i] == null) {
+                    slots[i] = a.id;
+                    changed = true;
+                    break;
+                }
+            }
+        }
+        return changed;
+    }
+
     public CompoundTag save() {
         CompoundTag t = new CompoundTag();
         t.putInt("Level", level);
@@ -80,6 +105,21 @@ public class Profile {
             list.add(r.save());
         }
         t.put("Legion", list);
+        CompoundTag bar = new CompoundTag();
+        for (int i = 0; i < slots.length; i++) {
+            if (slots[i] != null) {
+                bar.putString(String.valueOf(i), slots[i]);
+            }
+        }
+        t.put("Slots", bar);
+        CompoundTag rd = new CompoundTag();
+        ready.forEach(rd::putLong);
+        t.put("Ready", rd);
+        ListTag of = new ListTag();
+        for (String o : offered) {
+            of.add(net.minecraft.nbt.StringTag.valueOf(o));
+        }
+        t.put("Offered", of);
         return t;
     }
 
@@ -94,6 +134,18 @@ public class Profile {
         p.awakened = t.getBoolean("Awakened");
         for (Tag e : t.getList("Legion", Tag.TAG_COMPOUND)) {
             p.legion.add(LegionRecord.load((CompoundTag) e));
+        }
+        CompoundTag bar = t.getCompound("Slots");
+        for (int i = 0; i < p.slots.length; i++) {
+            String id = bar.getString(String.valueOf(i));
+            p.slots[i] = com.dusklegion.ability.Ability.byId(id) != null ? id : null;
+        }
+        CompoundTag rd = t.getCompound("Ready");
+        for (String k : rd.getAllKeys()) {
+            p.ready.put(k, rd.getLong(k));
+        }
+        for (Tag o : t.getList("Offered", Tag.TAG_STRING)) {
+            p.offered.add(o.getAsString());
         }
         return p;
     }

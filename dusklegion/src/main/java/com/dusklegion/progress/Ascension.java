@@ -92,6 +92,13 @@ public final class Ascension {
     }
 
     private static void levelUp(ServerPlayer player, Profile p, int gained, boolean unlocked) {
+        for (com.dusklegion.ability.Ability a : com.dusklegion.ability.Ability.values()) {
+            if (a.level > p.level - gained && a.level <= p.level) {
+                DLNetwork.sendTo(player, new EventPacket(EventPacket.ABILITY, a.ordinal(), 0, 0.0F, ""));
+                player.sendSystemMessage(Component.translatable("message.dusklegion.ability_unlocked",
+                        Component.translatable("ability.dusklegion." + a.id)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
+        }
         applyStats(player, p);
         Awards.level(player, p.level);
         p.umbra = p.maxUmbra();
@@ -151,9 +158,25 @@ public final class Ascension {
 
     public static void sync(ServerPlayer player) {
         Profile p = DuskData.profile(player.server, player.getUUID());
+        if (p.fillSlots()) {
+            DuskData.dirty(player.server);
+        }
+        long now = player.server.overworld().getGameTime();
+        com.dusklegion.ability.Ability[] all = com.dusklegion.ability.Ability.values();
+        int[] slots = new int[com.dusklegion.ability.Ability.SLOTS];
+        int[] cooling = new int[slots.length];
+        for (int i = 0; i < slots.length; i++) {
+            com.dusklegion.ability.Ability a = com.dusklegion.ability.Ability.byId(p.slots[i]);
+            slots[i] = a == null ? -1 : a.ordinal();
+            cooling[i] = a == null ? 0 : (int) Math.max(0L, p.ready.getOrDefault(a.id, 0L) - now);
+        }
+        int[] cooldowns = new int[all.length];
+        for (int i = 0; i < all.length; i++) {
+            cooldowns[i] = all[i].cooldown(p);
+        }
         DLNetwork.sendTo(player, new ProfilePacket(p.level, p.xp, Progression.xpToNext(p.level), p.points, p.stats.clone(), p.umbra,
                 p.maxUmbra(), Progression.umbraRegen(p), p.capacity(), p.deployedCount(), p.legion.size(), p.canBind(),
-                Progression.bindPower(p), Progression.mightMultiplier(p)));
+                Progression.bindPower(p), Progression.mightMultiplier(p), slots, cooling, cooldowns));
     }
 
     public static void syncLegion(ServerPlayer player) {
