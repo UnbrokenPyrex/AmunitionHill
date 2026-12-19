@@ -34,7 +34,8 @@ done < server-mods.tsv
 for f in mods/*.jar; do
   name=$(basename "$f")
   case "$name" in tacztycoon-*|dusklegion-*) continue ;; esac
-  cut -f1 server-mods.tsv | grep -qxF -- "$name" || { echo "removing old $name"; rm -f "$f"; }
+  # awk reads the whole list itself (a cut | grep -q pipe can break early and, with pipefail, drop a good mod)
+  awk -F'\t' -v n="$name" '$1 == n { found = 1 } END { exit !found }' server-mods.tsv || { echo "removing old $name"; rm -f "$f"; }
 done
 ls mods/tacztycoon-*.jar >/dev/null 2>&1 && [ "$(ls mods/tacztycoon-*.jar | wc -l)" -gt 1 ] && echo "Note: more than one tacztycoon jar in mods/, keep only the newest"
 ls mods/dusklegion-*.jar >/dev/null 2>&1 && [ "$(ls mods/dusklegion-*.jar | wc -l)" -gt 1 ] && echo "Note: more than one dusklegion jar in mods/, keep only the newest"
