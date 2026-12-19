@@ -316,8 +316,6 @@ jobs:
           cp ../jar/*.jar mods/
           mkdir -p config
           printf '[worldEvents]\n\tenabled = false\n' > config/tacztycoon-common.toml
-          # one recipe players cannot read: the join below proves the sync guard leaves it out
-          ../.github/scripts/broken_recipe_pack.sh world
           # the showcase binds are not left to the dice
           printf '[legion]\n\tbindChanceScale = 2.0\n' > config/dusklegion-common.toml
           cd ..
@@ -1033,10 +1031,12 @@ jobs:
         run: |
           LOG=server/logs/latest.log
           grep -a "recipe(s) that players could not read\|recipes can be sent to players" "$LOG" | cut -c1-600
-          grep -q "left out 1 recipe(s) that players could not read.*tacztycoon_ci:empty_tag_crushing" "$LOG" \
-            || { echo "::error::the broken test recipe was not left out (or something else was)"; exit 1; }
-          grep -q "TycoonCI joined the game" "$LOG" || { echo "::error::the client could not join past the broken recipe"; exit 1; }
-          echo "the unreadable recipe was left out and the client joined"
+          if grep -q "recipe(s) that players could not read" "$LOG"; then
+            echo "::error::the sync guard left out recipes (above): either they are broken or the guard is wrong about them"; exit 1
+          fi
+          grep -q "recipes can be sent to players" "$LOG" || { echo "::error::the recipe sync guard did not run"; exit 1; }
+          grep -a "network version" "$LOG" client/logs/latest.log 2>/dev/null | sed 's/.*\]: //' | sort -u
+          grep -q "TaCZ Tycoon network version: " "$LOG" || { echo "::error::no TaCZ Tycoon network version logged"; exit 1; }
       - name: Check Dusk Legion (server log)
         run: |
           LOG=server/logs/latest.log

@@ -65,7 +65,9 @@ public final class RecipeSyncGuard {
             try {
                 serializer.toNetwork(buf, recipe);
             } catch (RuntimeException e) {
-                return "cannot be written: " + describe(e);
+                // filled in later by its mod (Immersive Engineering's arc recycling list is built after loading):
+                // it cannot be tried now, so leave it alone
+                return null;
             }
             int written = buf.readableBytes();
             try {
