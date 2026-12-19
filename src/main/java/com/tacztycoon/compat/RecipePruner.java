@@ -36,7 +36,8 @@ import java.util.TreeSet;
  *     <li>turns any other table recipe (from extra gun packs) into an Arms Fabricator recipe, so nothing
  *     becomes unobtainable, and keeps the few that cannot be converted,</li>
  *     <li>drops Tycoon recipes whose gun / ammo / attachment is not in the installed TaCZ version,</li>
- *     <li>logs a coverage report: every gun, ammo and attachment TaCZ knows about, and whether it can be made.</li>
+ *     <li>logs a coverage report: every gun, ammo and attachment TaCZ knows about, and whether it can be made,</li>
+ *     <li>leaves out any recipe (from any mod) that joining players could not read ({@link RecipeSyncGuard}).</li>
  * </ol>
  * It runs on {@link TagsUpdatedEvent} at the lowest priority, after TaCZ has built its indexes and
  * before the recipe list is sent to players.
@@ -72,6 +73,12 @@ public final class RecipePruner {
             prune(manager, event.getRegistryAccess());
         } catch (RuntimeException e) {
             TaczTycoon.LOGGER.error("TaCZ Tycoon recipe pruning failed", e);
+        }
+        // last: every recipe left must be readable by joining players, or they get "Connection Lost"
+        try {
+            RecipeSyncGuard.check(manager);
+        } catch (RuntimeException e) {
+            TaczTycoon.LOGGER.error("TaCZ Tycoon recipe sync check failed", e);
         }
     }
 

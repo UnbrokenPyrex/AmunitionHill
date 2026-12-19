@@ -447,6 +447,20 @@ jobs:
           grep -hq "gave TycoonCI the quest book" srv/logs/latest.log srv/logs/kubejs/server.log 2>/dev/null || { echo "::error::no quest book on first join"; exit 1; }
           grep -q "Create World screen locked to Hardcore" client/logs/latest.log || echo "::warning::the Create World screen was not reached"
           grep -q "TycoonCI cannot sleep, the horde is coming" srv/logs/latest.log || { echo "::error::a bed worked on a horde night"; exit 1; }
+          echo "===== Recipe sync guard ====="
+          grep -a "recipe(s) that players could not read\|recipes can be sent to players" srv/logs/latest.log | cut -c1-1500
+          if grep -q "recipe(s) that players could not read" srv/logs/latest.log; then
+            echo "::error::the sync guard left out pack recipes (above): either they are broken or the guard is wrong about them"; exit 1
+          fi
+          grep -q "recipes can be sent to players" srv/logs/latest.log || { echo "::error::the recipe sync guard did not run"; exit 1; }
+          echo "===== Network versions (a friend on another pack version is refused with Forge's mismatch screen) ====="
+          V=$(cat modpack/VERSION)
+          grep -ah "network version" srv/logs/latest.log client/logs/latest.log 2>/dev/null | sed 's/.*\]: //' | sort | uniq -c
+          for side in srv client; do
+            for mod in "TaCZ Tycoon" "Dusk Legion"; do
+              grep -q "$mod network version: .*(Ammunition Hill $V)" $side/logs/latest.log || { echo "::error::$side: $mod does not carry the pack version $V in its network version"; exit 1; }
+            done
+          done
           echo "===== Backpack ammo ====="
           grep -h "stashed\|rounds out of a backpack\|No backpack" srv/logs/latest.log | cut -c1-200 | head -n 5 || true
           if grep -q "stashed [1-9]" srv/logs/latest.log; then

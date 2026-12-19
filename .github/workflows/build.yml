@@ -1027,6 +1027,16 @@ jobs:
           grep -q "TycoonCI pinged an enemy at" "$LOG" || { echo "::error::the ping key did not mark the husk in front of the player"; exit 1; }
           grep -q "TycoonCI pinged " "$LOG" || { echo "::error::the ping key pinged nothing"; exit 1; }
           grep -q "has reached the goal \[Danger Close\]" "$LOG" || { echo "::error::the airstrike advancement was not granted"; exit 1; }
+      - name: Check the recipe sync guard (server log)
+        run: |
+          LOG=server/logs/latest.log
+          grep -a "recipe(s) that players could not read\|recipes can be sent to players" "$LOG" | cut -c1-600
+          if grep -q "recipe(s) that players could not read" "$LOG"; then
+            echo "::error::the sync guard left out recipes (above): either they are broken or the guard is wrong about them"; exit 1
+          fi
+          grep -q "recipes can be sent to players" "$LOG" || { echo "::error::the recipe sync guard did not run"; exit 1; }
+          grep -a "network version" "$LOG" client/logs/latest.log 2>/dev/null | sed 's/.*\]: //' | sort -u
+          grep -q "TaCZ Tycoon network version: " "$LOG" || { echo "::error::no TaCZ Tycoon network version logged"; exit 1; }
       - name: Check Dusk Legion (server log)
         run: |
           LOG=server/logs/latest.log

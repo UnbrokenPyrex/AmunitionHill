@@ -134,7 +134,9 @@ Shaders are off by default. Turn them on in *Options → Video Settings → Shad
 
 The pack includes Essential. Open your world, press **Esc** and choose **Host World** (or **Invite**) to let your
 friends in over the internet: no server, no port forwarding, no cost. Your friends need the same pack version and an
-Essential friend request from you (the Essential menu on the title screen). The world stays hardcore for everyone,
+Essential friend request from you (the Essential menu on the title screen). A friend on another pack version is
+stopped at the door with a list of what does not match (TaCZ Tycoon and Dusk Legion show both pack versions): update
+everyone to the same version and try again. The world stays hardcore for everyone,
 knocked-out friends can be revived, and Simple Voice Chat works through it. The world is only online while the host
 is playing; for a world that is always on, host a server instead.
 
