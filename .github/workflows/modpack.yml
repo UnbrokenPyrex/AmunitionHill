@@ -278,6 +278,8 @@ jobs:
           echo "client joined"
           # a random world can put spawn under water: keep the test player breathing until the scenes move it
           echo "effect give TycoonCI minecraft:water_breathing 180 0 true" | cmd
+          # stray mobs must not kill the test player before the scripted death (/kill still goes through)
+          echo "effect give TycoonCI minecraft:resistance 1000000 4 true" | cmd
           echo "gamerule doDaylightCycle false" | cmd
           echo "time set 6000" | cmd
           echo "gamerule doMobSpawning false" | cmd
