@@ -51,6 +51,9 @@ public final class ClientSetup {
         event.register(BindClient.BIND);
         event.register(BindClient.LEGION);
         event.register(BindClient.TOGGLE);
+        for (net.minecraft.client.KeyMapping k : BindClient.ABILITY) {
+            event.register(k);
+        }
     }
 
     @SubscribeEvent

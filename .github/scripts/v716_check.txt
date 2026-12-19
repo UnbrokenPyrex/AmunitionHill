@@ -1,0 +1,9 @@
+execute unless block 680 201 620 tacztycoon:zombie_nest run say Event test: nest gone after the event
+execute if block 680 200 620 minecraft:grass_block run say Event test: ground under the nest put back
+execute if block 620 201 620 minecraft:air run say Event test: expired supply crate taken away
+execute if block 650 201 675 minecraft:air run say Event test: expired convoy crate taken away
+execute if block 690 201 640 minecraft:air run say Crate test: emptied crate vanished
+execute if data block 690 200 640 Items[{id:"minecraft:apple",Count:2b}] run say Crate test: the loot came out
+execute if block 694 201 640 tacztycoon:supply_crate run say Crate test: a crate with loot left stays
+execute if data block 694 202 640 Items[{id:"minecraft:stone"}] run say Crate test: nothing can be put in
+tycoon admin event at crash_site 650 201 640

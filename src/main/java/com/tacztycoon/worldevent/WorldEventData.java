@@ -13,6 +13,8 @@ import java.util.List;
 public final class WorldEventData extends SavedData {
     private static final String NAME = "tacztycoon_world_events";
     public final List<WorldEvent> events = new ArrayList<>();
+    /** Events that are over, waiting to put the world back. */
+    public final List<EventCleanup> cleanups = new ArrayList<>();
     /** Game time of the next event (0 = not planned yet). */
     public long next;
     public int started;
@@ -31,6 +33,9 @@ public final class WorldEventData extends SavedData {
                 d.events.add(e);
             }
         }
+        for (Tag t : tag.getList("Cleanups", Tag.TAG_COMPOUND)) {
+            d.cleanups.add(EventCleanup.load((CompoundTag) t));
+        }
         return d;
     }
 
@@ -43,6 +48,11 @@ public final class WorldEventData extends SavedData {
             list.add(e.save());
         }
         tag.put("Events", list);
+        ListTag cl = new ListTag();
+        for (EventCleanup c : cleanups) {
+            cl.add(c.save());
+        }
+        tag.put("Cleanups", cl);
         return tag;
     }
 }

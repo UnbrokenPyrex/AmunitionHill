@@ -1,55 +1,82 @@
 {
   "bind_channel": {
     "sounds": [
-      "dusklegion:bind_channel"
+      {
+        "name": "dusklegion:bind_channel",
+        "volume": 0.42
+      }
     ],
     "subtitle": "subtitles.dusklegion.bind_channel"
   },
   "bind_success": {
     "sounds": [
-      "dusklegion:bind_success"
+      {
+        "name": "dusklegion:bind_success",
+        "volume": 0.42
+      }
     ],
     "subtitle": "subtitles.dusklegion.bind_success"
   },
   "bind_fail": {
     "sounds": [
-      "dusklegion:bind_fail"
+      {
+        "name": "dusklegion:bind_fail",
+        "volume": 0.42
+      }
     ],
     "subtitle": "subtitles.dusklegion.bind_fail"
   },
   "level_up": {
     "sounds": [
-      "dusklegion:level_up"
+      {
+        "name": "dusklegion:level_up",
+        "volume": 0.42
+      }
     ],
     "subtitle": "subtitles.dusklegion.level_up"
   },
   "summon": {
     "sounds": [
-      "dusklegion:summon"
+      {
+        "name": "dusklegion:summon",
+        "volume": 0.35
+      }
     ],
     "subtitle": "subtitles.dusklegion.summon"
   },
   "dismiss": {
     "sounds": [
-      "dusklegion:dismiss"
+      {
+        "name": "dusklegion:dismiss",
+        "volume": 0.35
+      }
     ],
     "subtitle": "subtitles.dusklegion.dismiss"
   },
   "echo": {
     "sounds": [
-      "dusklegion:echo"
+      {
+        "name": "dusklegion:echo",
+        "volume": 0.35
+      }
     ],
     "subtitle": "subtitles.dusklegion.echo"
   },
   "rank_up": {
     "sounds": [
-      "dusklegion:rank_up"
+      {
+        "name": "dusklegion:rank_up",
+        "volume": 0.42
+      }
     ],
     "subtitle": "subtitles.dusklegion.rank_up"
   },
   "ui_click": {
     "sounds": [
-      "dusklegion:ui_click"
+      {
+        "name": "dusklegion:ui_click",
+        "volume": 0.3
+      }
     ],
     "subtitle": "subtitles.dusklegion.ui_click"
   }

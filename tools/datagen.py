@@ -2940,11 +2940,11 @@ ADVANCEMENTS = OrderedDict([
                    'challenge', {'c': ev('evacuated')})),
 ])
 ADVANCEMENTS.update(OrderedDict([
-    ('world_event', ('first_kill', m('field_radio'), 'Answer the Radio', 'Secure a world event: a supply drop, a crash site, an '
-                     'outbreak or a convoy.', 'task', {'c': ev('world_event', 1)})),
+    ('world_event', ('first_kill', m('field_radio'), 'Answer the Radio', 'Secure a world event: a supply drop, an outbreak or a '
+                     'convoy.', 'task', {'c': ev('world_event', 1)})),
     ('supply_drop', ('world_event', m('supply_crate'), 'Care Package', 'Get to a supply drop before the dead do.', 'task',
                      {'c': ev('supply_drop')})),
-    ('crash_site', ('world_event', 'minecraft:campfire', 'Black Box', 'Recover the cargo from a helicopter crash.', 'task',
+    ('crash_site', ('world_event', 'minecraft:campfire', 'Black Box', 'Find an old helicopter crash site (a rare structure) and open its cargo crate.', 'task',
                     {'c': ev('crash_site')})),
     ('outbreak', ('world_event', m('zombie_nest'), 'Burn It Down', 'Destroy a zombie nest.', 'goal', {'c': ev('outbreak')})),
     ('convoy', ('world_event', m('apc_kit'), 'Highway Robbery', 'Take the cargo from a zombie convoy.', 'goal', {'c': ev('convoy')})),
@@ -3689,13 +3689,14 @@ def write_manual():
                  '(40 blocks), follows it and gives it a glowing outline every player can see, through walls. Redstone turns it off.'),
             recipe(m('spotlight')))
     chapter('events', 'World Events', m('field_radio'),
-            text('Between horde nights the radio is busy. Every 8 to 16 minutes something happens 60 to 130 blocks from a player:'),
-            text('**Supply Drop**: a crate on a parachute with red smoke. **Crash Site**: a burning helicopter and its cargo. '
+            text('Between horde nights the radio is busy. Every 14 to 24 minutes something happens 60 to 130 blocks from a player:'),
+            text('**Supply Drop**: a crate on a parachute with red smoke. '
                  '**Outbreak** (day 5+): a **Zombie Nest** that keeps sending armed undead until destroyed. **Zombie Convoy** '
                  '(day 10+): zombie-crewed vehicles guarding a cargo crate.'),
             text('Each is announced in chat with its distance and direction, and a compass at the top of the screen points to it. '
                  'Armed undead turn up when you get close. The first player to open the **Supply Crate** (or destroy the nest) '
-                 'secures the event and its cash reward. Events last 20 minutes and never happen on horde nights.'),
+                 'secures the event and its cash reward. Supply crates only give, and vanish once emptied. Events last 20 minutes and '
+                 'never happen on horde nights; when one is over, the world goes back to how it was.'),
             items(m('field_radio'), m('supply_crate'), m('zombie_nest')),
             text('The **Field Radio** lists every event around you on a radar, with its distance, time left and reward. Click one '
                  'and the compass points to it.'),
@@ -3785,6 +3786,7 @@ QUEST_LANG = {
     'quest.tacztycoon.title': 'FIELD OPS // QUEST LOG',
     'quest.tacztycoon.toast': 'QUEST COMPLETE',
     'quest.tacztycoon.empty': 'No quests on this server.',
+    'message.tacztycoon.backpack_ammo': '+%s %s from your backpack',
     'quest.tacztycoon.search': 'Search quests',
     'quest.tacztycoon.chapters': 'CHAPTERS',
     'quest.tacztycoon.next': 'NEXT OBJECTIVE \u25b6',

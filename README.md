@@ -29,7 +29,7 @@ Everything in it is real gameplay, recorded on a test server.
 
 ## Install
 
-1. Download `tacztycoon-7.15.1.jar` (see *Download* below).
+1. Download `tacztycoon-7.16.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -65,6 +65,8 @@ Every gun has **one blueprint**, and the parts you build it from decide how good
 * **Traits:** every Tinkers' metal or Chlorophyte barrel, receiver or trigger adds its metal's trait to the gun.
 * **Upgrade later at the Gunsmith Bench:** put the gun and a new part in, take the upgraded gun out, and the old part comes back to you. The bench shows the gun lying on it, plus its parts, quality, value and traits.
 * The gun's tooltip lists its quality, parts and traits.
+
+**Ammo in a backpack still counts.** TaCZ only reloads from your own inventory, so when the gun in your hand is not full and your pockets hold nothing it takes, Tycoon moves a magazine's worth of rounds out of the ammo and ammo boxes in a backpack you carry (Sophisticated Backpacks, or any carried item with an inventory). The boxes stay in the backpack and just get lighter (`tacz.backpackAmmo`).
 
 ## Drafting Table: craft any blueprint
 
@@ -232,16 +234,15 @@ From the **second horde night** (`defence.breachFromHorde`), armed undead in a h
 
 ## World events
 
-Between horde nights the radio is busy: every 8 to 16 minutes (`worldEvents.minMinutes`/`maxMinutes`, at most `maxActive` at once, never on horde nights or during a wave or the final siege) something happens 60 to 130 blocks from a player.
+Between horde nights the radio is busy: every 14 to 24 minutes (`worldEvents.minMinutes`/`maxMinutes`, at most `maxActive` at once, never on horde nights or during a wave or the final siege) something happens 60 to 130 blocks from a player.
 
 | Event | From | What happens | Pays |
 |---|---|---|---|
 | **Supply Drop** | day 1 | A crate comes down on a parachute trailing red smoke; armed undead come for it when you get close | $200 + ammo, food, parts, defences |
-| **Crash Site** | day 3 | A helicopter goes down: a burning wreck, its cargo crate, and soldier zombies (a juggernaut later) | $500 + military blueprints, parts, armour, intel |
 | **Outbreak** | day 5 | A **Zombie Nest** on diseased ground keeps sending armed undead while anyone is near, until it is broken | $600 + a rare drop |
 | **Zombie Convoy** | day 10 | Zombie-crewed technicals (trucks and APCs later) guarding a cargo crate | $1,000 + elite parts, blueprints, lots of ammo |
 
-Each event is announced in chat with its distance and direction, and a **compass strip** at the top of the screen points to it. The **Field Radio** shows every event on a sweeping radar with its distance, time left and reward; click one to make the compass point there. The first player to open the **Supply Crate** (or break the nest) secures the event and its cash (`worldEvents.rewardMultiplier`). Events last 20 minutes (`lifetimeMinutes`). Admins: `/tycoon admin event list|clear|next|start <type> <player>|at <type> <pos>`.
+Each event is announced in chat with its distance and direction, and a **compass strip** at the top of the screen points to it. The **Field Radio** shows every event on a sweeping radar with its distance, time left and reward; click one to make the compass point there. The first player to open the **Supply Crate** (or break the nest) secures the event and its cash (`worldEvents.rewardMultiplier`). Supply crates only give: nothing can be put in (by hand, hopper or pipe), and an emptied crate vanishes. Events last 20 minutes (`lifetimeMinutes`). When an event is over, the world is put back the way it was: the crate, the nest, scorched or diseased ground and cobwebs go once nobody is standing there (a secured crate stays until you empty it, or 10 more minutes). If Jade's info box covers the compass, the compass slides down below it. Helicopter crashes are not an event: the **old crash site** is a rare structure (see the wasteland below). Admins: `/tycoon admin event list|clear|next|start <type> <player>|at <type> <pos>`.
 
 ## Fire support
 
@@ -281,7 +282,9 @@ levelling for the player, and a legion of the risen dead.
 - **Any creature, the way it fought in life**: zombies, skeletons, spiders, creepers, golems, animals, modded mobs, and the
   armed undead, which keep their guns and shoot your enemies. Shadows rank up with kills (Wisp to Dread), follow you
   between dimensions, rest for a minute when they fall, and never hurt you, villagers or your pets.
-- **The Legion screen** (**J**): spend points, and summon, dismiss or release each shadow. **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
+- **Abilities** from level 10: Shadow Step, Rallying Mark, Ashen Veil, Exchange, Dread Cry and Umbral Surge. Hold **X** and
+  press **1-4** to use the four on your ability bar (shown next to the level emblem, with cooldowns).
+- **The Legion screen** (**J**): spend points, set your ability bar, and summon, dismiss or release each shadow. **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
 - A **Dusk Legion** quest chapter, 11 advancements and two Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec).
 
 Full details: [dusklegion/README.md](dusklegion/README.md).
@@ -609,7 +612,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-7.15.1.jar` (and, if you want it, `dusklegion-1.0.0.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-7.16.0.jar` (and, if you want it, `dusklegion-1.1.0.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Ammunition Hill - Last Stand modpack

@@ -61,12 +61,12 @@ the Overlord's shield takes off 20% of damage instead of 40%.
 
 | What | When | Setting (`[worldEvents]` / `[defence]`) |
 |---|---|---|
-| World events | from day 2, every 8-16 minutes, at most 2 at once, never on horde nights | `firstDay`, `minMinutes`, `maxMinutes`, `maxActive` |
+| World events | from day 2, every 14-24 minutes, at most 2 at once, never on horde nights | `firstDay`, `minMinutes`, `maxMinutes`, `maxActive` |
 | Supply drops | day 2+; 2 gunners, plus one per week, up to 7 (soldiers from day 3) | |
-| Crash sites | day 4+; 3 soldiers plus one per 8 days, up to 7; a juggernaut from day 12 | `crashFromDay` |
+| Crash sites | not an event: a rare structure (about one per 48x48 chunks) | |
 | Outbreaks | day 7+; the nest keeps 3 armed undead out (+1 per 10 days, up to 8), one every 8-13 s | `outbreakFromDay` |
 | Convoys | day 25+; a technical, a utility truck from day 35, an APC from day 50 | `convoyFromDay` |
-| Rewards | $200 / $500 / $600 / $1,000, doubled in endless mode | `rewardMultiplier` |
+| Rewards | $200 / $600 / $1,000 (supply drop, outbreak, convoy), doubled in endless mode | `rewardMultiplier` |
 | The horde breaks doors | from horde night 21; wooden doors only (never other blocks, iron doors or steel gates); 9 s per door, half for heavies | `breachFromHorde`, `breachMaxHardness`, `breachTicksPerHardness` |
 
 ## Where the settings live

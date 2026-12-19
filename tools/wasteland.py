@@ -388,7 +388,7 @@ LANG = OrderedDict({
     'direction.tacztycoon.w': 'west', 'direction.tacztycoon.nw': 'north-west',
     'radio.tacztycoon.title': 'FIELD RADIO',
     'radio.tacztycoon.band': 'LIFELINE NET  41.25 MHz',
-    'radio.tacztycoon.quiet': 'Nothing on the band. Supply drops, crashes, outbreaks and convoys come every few minutes '
+    'radio.tacztycoon.quiet': 'Nothing on the band. Supply drops, outbreaks and convoys come every quarter of an hour or so '
                               'between horde nights; you will hear it here first.',
     'radio.tacztycoon.track': 'Click to point the HUD here',
     'radio.tacztycoon.tracking': 'The HUD points here (click to stop)',

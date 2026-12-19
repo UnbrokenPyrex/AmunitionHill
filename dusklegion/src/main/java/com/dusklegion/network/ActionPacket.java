@@ -7,9 +7,13 @@ import net.minecraftforge.network.NetworkEvent;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-/** Client -> server: spend a stat point, or summon / dismiss / release a shadow (or all of them). */
+/**
+ * Client -> server: spend a stat point, summon / dismiss / release a shadow (or all of them), use an ability (CAST: stat = slot),
+ * or set one into the bar (EQUIP: stat = slot + 4 * (ability index + 1), 0 above the slot = clear it).
+ */
 public record ActionPacket(int action, int stat, UUID record) {
-    public static final int SPEND = 0, SUMMON = 1, DISMISS = 2, RELEASE = 3, SUMMON_ALL = 4, DISMISS_ALL = 5, TOGGLE_ALL = 6, OPEN = 7;
+    public static final int SPEND = 0, SUMMON = 1, DISMISS = 2, RELEASE = 3, SUMMON_ALL = 4, DISMISS_ALL = 5, TOGGLE_ALL = 6, OPEN = 7,
+            CAST = 8, EQUIP = 9;
     public static final UUID NONE = new UUID(0L, 0L);
 
     public static void encode(ActionPacket m, FriendlyByteBuf b) {

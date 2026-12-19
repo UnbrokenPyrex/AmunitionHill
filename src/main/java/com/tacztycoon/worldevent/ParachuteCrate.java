@@ -66,14 +66,16 @@ public class ParachuteCrate extends Entity {
         }
         boolean live = eventId != null && WorldEventManager.active(level().getServer(), eventId);
         BlockState crate = ModBlocks.SUPPLY_CRATE.get().defaultBlockState().setValue(SupplyCrateBlock.SIGNAL, live);
-        if (level().getBlockState(p).canBeReplaced() && level().setBlock(p, crate, 3)
+        BlockState was = level().getBlockState(p);
+        if (was.canBeReplaced() && level().setBlock(p, crate, 3)
                 && level().getBlockEntity(p) instanceof SupplyCrateBlockEntity be) {
             if (loot != null) {
                 be.setLootTable(loot, random.nextLong());
             }
+            be.setUnder(was);
             if (live) {
                 be.setEvent(eventId);
-                WorldEventManager.landed(level().getServer(), eventId, p);
+                WorldEventManager.landed(level().getServer(), eventId, p, was);
             }
         }
         level().playSound(null, p, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.5F, 0.7F);

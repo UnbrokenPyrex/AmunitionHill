@@ -117,6 +117,16 @@ public final class GuiDraw {
     }
 
     /** One of the atlas icons (16x16 cells): stats 0-4, then emblem pieces. */
+    /** A square slot: dark well with a bronze bevel (ember when lit). */
+    public static void slot(GuiGraphics g, int x, int y, int size, boolean lit) {
+        g.fill(x, y, x + size, y + size, 0xFF0A080B);
+        g.fill(x + 1, y + 1, x + size - 1, y + 2, lit ? EMBER : 0xFF8A6C47);
+        g.fill(x + 1, y + 1, x + 2, y + size - 1, lit ? EMBER : 0xFF7A5E3E);
+        g.fill(x + 1, y + size - 2, x + size - 1, y + size - 1, 0xFF3A2C20);
+        g.fill(x + size - 2, y + 1, x + size - 1, y + size - 1, 0xFF3A2C20);
+        g.fill(x + 2, y + 2, x + size - 2, y + size - 2, 0xFF15121A);
+    }
+
     public static void icon(GuiGraphics g, int index, int x, int y, int size) {
         int u = (index % 8) * 32, v = (index / 8) * 32;
         g.blit(ATLAS, x, y, size, size, u, v, 32, 32, 256, 256);

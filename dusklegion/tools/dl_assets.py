@@ -192,6 +192,89 @@ def stat_icons():
     return [outline(down(to_pil(s), 32)) for s in icons]
 
 
+def ability_icons():
+    """32x32 icons for the six arts, in the stat icons' style: a dark round plate, a bronze ring, the sign in its colour."""
+    S = 256
+    out = []
+
+    def plate(c, ring=(176, 138, 90), inner=(26, 20, 32)):
+        c.arc(128, 128, 116, 0, 2 * math.pi); rgb(c, (8, 6, 10)); c.fill()
+        c.arc(128, 128, 108, 0, 2 * math.pi)
+        lin(c, 0, 20, 0, 236, [(0, (226, 190, 136), 1), (0.5, ring, 1), (1, (70, 52, 36), 1)]); c.fill()
+        c.arc(128, 128, 94, 0, 2 * math.pi)
+        rad(c, 128, 150, 10, 110, [(0, (inner[0] + 26, inner[1] + 18, inner[2] + 30), 1), (1, inner, 1)]); c.fill()
+
+    # Shadow Step: a figure-shaped streak leaping right, with fading after-images and an ember spark ahead
+    surf, c = canvas(S, S); plate(c)
+    for i, a in enumerate((0.18, 0.35, 0.6)):
+        x = 62 + i * 26
+        c.move_to(x, 70); c.curve_to(x + 30, 80, x + 30, 170, x + 4, 188); c.line_to(x - 10, 188); c.curve_to(x + 8, 160, x + 6, 96, x - 12, 76)
+        c.close_path(); rgb(c, DUSK, a); c.fill()
+    c.move_to(150, 62); c.curve_to(196, 84, 196, 160, 160, 192); c.line_to(140, 192); c.curve_to(168, 156, 166, 98, 128, 72); c.close_path()
+    lin(c, 128, 0, 196, 0, [(0, (110, 90, 220), 1), (1, (210, 200, 255), 1)]); c.fill()
+    c.arc(196, 126, 9, 0, 2 * math.pi); rgb(c, EMBER_HOT); c.fill()
+    out.append(surf)
+
+    # Rallying Mark: an ember reticle with a bronze diamond at its heart
+    surf, c = canvas(S, S); plate(c)
+    rgb(c, EMBER); c.set_line_width(12)
+    c.arc(128, 128, 56, 0, 2 * math.pi); c.stroke()
+    for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+        c.move_to(128 + dx * 40, 128 + dy * 40); c.line_to(128 + dx * 86, 128 + dy * 86); c.stroke()
+    c.move_to(128, 104); c.line_to(152, 128); c.line_to(128, 152); c.line_to(104, 128); c.close_path()
+    rad(c, 128, 128, 2, 26, [(0, (255, 236, 190), 1), (1, BRONZE, 1)]); c.fill()
+    out.append(surf)
+
+    # Ashen Veil: a hood with two ember eyes in the dark, ash drifting off it
+    surf, c = canvas(S, S); plate(c, inner=(30, 28, 36))
+    c.move_to(128, 46); c.curve_to(204, 60, 212, 170, 196, 214); c.line_to(60, 214); c.curve_to(44, 170, 52, 60, 128, 46); c.close_path()
+    lin(c, 0, 46, 0, 214, [(0, (170, 162, 184), 1), (1, (70, 64, 80), 1)]); c.fill()
+    c.move_to(128, 92); c.curve_to(168, 98, 172, 160, 160, 190); c.line_to(96, 190); c.curve_to(84, 160, 88, 98, 128, 92); c.close_path()
+    rgb(c, (10, 8, 14)); c.fill()
+    for x in (110, 146):
+        c.arc(x, 136, 8, 0, 2 * math.pi); rgb(c, EMBER_HOT); c.fill()
+    for x, y, r in ((196, 70, 7), (210, 96, 5), (60, 80, 6)):
+        c.arc(x, y, r, 0, 2 * math.pi); rgb(c, (200, 194, 210), 0.7); c.fill()
+    out.append(surf)
+
+    # Exchange: two curved arrows chasing each other round, dusk and ember
+    surf, c = canvas(S, S); plate(c)
+    def arrow(start, colour):
+        c.save(); c.translate(128, 128); c.rotate(start)
+        c.set_line_width(18); rgb(c, colour)
+        c.arc(0, 0, 58, math.radians(200), math.radians(330)); c.stroke()
+        a = math.radians(330)
+        x, y = math.cos(a) * 58, math.sin(a) * 58
+        c.move_to(x + 22, y - 22); c.line_to(x + 18, y + 26); c.line_to(x - 26, y + 6); c.close_path(); c.fill()
+        c.restore()
+    arrow(0.0, (150, 132, 255)); arrow(math.pi, EMBER)
+    out.append(surf)
+
+    # Dread Cry: a jagged open maw with three red rings breaking out of it
+    surf, c = canvas(S, S); plate(c, inner=(36, 16, 20))
+    for i, a in enumerate((0.9, 0.6, 0.35)):
+        c.arc(96, 128, 44 + i * 30, math.radians(-50), math.radians(50)); rgb(c, (234, 80, 60), a); c.set_line_width(10); c.stroke()
+    c.move_to(50, 92); c.line_to(104, 110); c.line_to(104, 146); c.line_to(50, 164); c.curve_to(30, 140, 30, 116, 50, 92); c.close_path()
+    rgb(c, (220, 206, 190)); c.fill()
+    c.move_to(58, 112); c.line_to(96, 120); c.line_to(96, 136); c.line_to(58, 144); c.close_path(); rgb(c, (30, 8, 10)); c.fill()
+    for x in (66, 78, 90):
+        c.move_to(x, 118); c.line_to(x + 5, 126); c.line_to(x + 10, 118); rgb(c, (230, 220, 210)); c.fill()
+    out.append(surf)
+
+    # Umbral Surge: a rising violet flame with an ember heart, sparks flying up
+    surf, c = canvas(S, S); plate(c)
+    c.move_to(128, 40); c.curve_to(176, 92, 200, 140, 170, 192); c.curve_to(156, 214, 100, 214, 86, 192)
+    c.curve_to(56, 140, 80, 92, 128, 40); c.close_path()
+    lin(c, 0, 40, 0, 210, [(0, (220, 210, 255), 1), (0.5, DUSK, 1), (1, (70, 50, 160), 1)]); c.fill()
+    c.move_to(128, 110); c.curve_to(152, 140, 158, 170, 140, 196); c.line_to(116, 196); c.curve_to(98, 170, 104, 140, 128, 110); c.close_path()
+    rad(c, 128, 176, 2, 50, [(0, (255, 246, 210), 1), (1, EMBER, 1)]); c.fill()
+    for x, y, r in ((70, 70, 7), (188, 58, 6), (200, 104, 5)):
+        c.arc(x, y, r, 0, 2 * math.pi); rgb(c, EMBER_HOT); c.fill()
+    out.append(surf)
+
+    return [outline(down(to_pil(s), 32)) for s in out]
+
+
 def emblem(glow=False):
     """The level emblem, 64x64: a bronze-rimmed hexagon round a coal-dark, ember-lit heart. glow: the warm overlay."""
     S = 512
@@ -232,6 +315,8 @@ def atlas():
         img.alpha_composite(icon, ((i % 8) * 32, (i // 8) * 32))
     img.alpha_composite(emblem(False), (0, 64))
     img.alpha_composite(emblem(True), (64, 64))
+    for i, icon in enumerate(ability_icons()):
+        img.alpha_composite(icon, (i * 32, 128))
     save(img, 'textures/gui/atlas.png')
     return img
 
@@ -422,8 +507,11 @@ def sounds():
     subtitles = {'bind_channel': 'An echo is being bound', 'bind_success': 'A shadow rises', 'bind_fail': 'An echo breaks apart',
                  'level_up': 'Level gained', 'summon': 'A shadow steps out of the dark', 'dismiss': 'A shadow sinks into the dark',
                  'echo': 'An echo lingers', 'rank_up': 'A shadow grows stronger', 'ui_click': 'Click'}
+    # played quietly: the files are mastered loud, and a legion makes a lot of them at once
+    volume = {'ui_click': 0.3, 'echo': 0.35, 'summon': 0.35, 'dismiss': 0.35}
     write_json(os.path.join(ASSETS, 'sounds.json'), {
-        k: {'sounds': [f'dusklegion:{k}'], 'subtitle': f'subtitles.dusklegion.{k}'} for k in subtitles})
+        k: {'sounds': [{'name': f'dusklegion:{k}', 'volume': volume.get(k, 0.42)}], 'subtitle': f'subtitles.dusklegion.{k}'}
+        for k in subtitles})
     return subtitles
 
 
@@ -451,6 +539,39 @@ LANG = {
     'stat.dusklegion.dominion': 'Dominion', 'stat.dusklegion.dominion.effect': '%s shadow power, more shadows',
     'screen.dusklegion.title': 'DUSK LEGION',
     'screen.dusklegion.tab.ascension': 'Ascension', 'screen.dusklegion.tab.legion': 'Legion', 'screen.dusklegion.tab.guide': 'Guide',
+    'screen.dusklegion.tab.abilities': 'Abilities',
+    'screen.dusklegion.ability_cost': '%s Umbra  -  %s s',
+    'screen.dusklegion.ability_locked': 'Unlocks at level %s',
+    'screen.dusklegion.ability_bar': 'Ability bar (click to set)',
+    'screen.dusklegion.ability_hint': 'Hold %s, press 1-4',
+    'hud.dusklegion.armed': '1-4: use an ability',
+    'cast.dusklegion.empty': 'Empty slot: set one in the Legion screen (%2$s)',
+    'cast.dusklegion.locked': 'Unlocks at level %s',
+    'cast.dusklegion.cooling': 'Ready in %s s',
+    'cast.dusklegion.no_umbra': 'Needs %s Umbra',
+    'cast.dusklegion.no_target': 'Nothing in your sights',
+    'cast.dusklegion.no_shadow': 'No shadow of yours close by',
+    'cast.dusklegion.no_room': 'No room to step there',
+    'banner.dusklegion.ability': '%s',
+    'banner.dusklegion.ability_sub': 'A new art of the dusk. Hold %s and press its number; set the bar in the Legion screen (%s).',
+    'message.dusklegion.ability_unlocked': 'A new art awakens: %s. It is on your ability bar: hold the bind key and press its number.',
+    'message.dusklegion.marked': 'Your legion turns on %s (%s shadows)',
+    'message.dusklegion.cried': '%s of the dead recoil',
+    'message.dusklegion.surged': '%s shadows surge',
+    'key.dusklegion.ability_1': 'Use ability 1', 'key.dusklegion.ability_2': 'Use ability 2',
+    'key.dusklegion.ability_3': 'Use ability 3', 'key.dusklegion.ability_4': 'Use ability 4',
+    'ability.dusklegion.shadow_step': 'Shadow Step',
+    'ability.dusklegion.shadow_step.desc': 'Blink up to 12 blocks the way you are looking, stopping short of walls. No fall damage for 3 seconds after.',
+    'ability.dusklegion.rallying_mark': 'Rallying Mark',
+    'ability.dusklegion.rallying_mark.desc': 'Mark the creature in your sights (up to 48 blocks): every shadow you have out turns on it, and it glows for 8 seconds.',
+    'ability.dusklegion.ashen_veil': 'Ashen Veil',
+    'ability.dusklegion.ashen_veil.desc': 'Vanish for 6 seconds (longer with Focus) and move faster. The dead lose you; your first strike from the veil deals half again as much and lifts it.',
+    'ability.dusklegion.exchange': 'Exchange',
+    'ability.dusklegion.exchange.desc': 'Change places with the shadow of yours nearest your crosshair, up to 40 blocks away.',
+    'ability.dusklegion.dread_cry': 'Dread Cry',
+    'ability.dusklegion.dread_cry.desc': 'Hostile creatures within 10 blocks are thrown back, slowed and weakened for 6 seconds (more with Dominion).',
+    'ability.dusklegion.umbral_surge': 'Umbral Surge',
+    'ability.dusklegion.umbral_surge.desc': 'Your shadows within 48 blocks mend half their wounds and fight with strength, speed and resistance for 10 seconds.',
     'screen.dusklegion.waiting': 'Listening for the dark...',
     'screen.dusklegion.experience': 'Experience', 'screen.dusklegion.umbra': 'Umbra',
     'screen.dusklegion.points': 'Unspent points: %s',

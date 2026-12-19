@@ -66,7 +66,85 @@ public final class Hud {
             GuiDraw.diamond(g, 132 - 5, 3.5F, 3.0F, 0xFFE9873A);
         }
         g.pose().popPose();
+        // the ability bar sits just above the emblem (below it in a top corner), clear of the hotbar
+        abilityBar(g, font, p, right ? x + 16 : x + 2, bottom ? y - 25 : y + 36, pt);
     };
+
+    /** The ability bar: four slots with the art's icon, its cooldown and its key; hold the bind key and press 1-4. */
+    private static void abilityBar(GuiGraphics g, Font font, ProfilePacket p, int x, int y, float pt) {
+        if (p.slots() == null || p.level() < com.dusklegion.ability.Ability.values()[0].level) {
+            return;
+        }
+        long now = ClientState.now();
+        boolean armed = BindClient.armed();
+        g.fill(x - 2, y - 1, x + 88, y + 23, 0x9C0C0A0E);
+        g.fill(x - 2, y - 1, x + 88, y, 0x50B08A5A);
+        for (int i = 0; i < com.dusklegion.ability.Ability.SLOTS; i++) {
+            int sx = x + i * 22;
+            int sy = y + 1;
+            com.dusklegion.ability.Ability a = com.dusklegion.ability.Ability.byIndex(ClientState.slotAbility(i));
+            boolean denied = ClientState.deniedSlot == i && now - ClientState.deniedAt < 12;
+            if (denied) {
+                sx += (int) (Mth.sin((now - ClientState.deniedAt + pt) * 2.2F) * 2.0F);
+            }
+            // the frame: dark well, bronze bevel (ember while the bind key is held)
+            g.fill(sx, sy, sx + 20, sy + 20, 0xFF0A080B);
+            g.fill(sx + 1, sy + 1, sx + 19, sy + 2, armed ? GuiDraw.EMBER : 0xFF8A6C47);
+            g.fill(sx + 1, sy + 1, sx + 2, sy + 19, armed ? GuiDraw.EMBER : 0xFF7A5E3E);
+            g.fill(sx + 1, sy + 18, sx + 19, sy + 19, 0xFF3A2C20);
+            g.fill(sx + 18, sy + 1, sx + 19, sy + 19, 0xFF3A2C20);
+            g.fill(sx + 2, sy + 2, sx + 18, sy + 18, 0xFF15121A);
+            if (a != null) {
+                GuiDraw.icon(g, com.dusklegion.ability.Ability.ICON_BASE + a.ordinal(), sx + 2, sy + 2, 16);
+                int left = ClientState.coolingLeft(i);
+                int total = p.cooldowns() != null && a.ordinal() < p.cooldowns().length ? Math.max(1, p.cooldowns()[a.ordinal()]) : 1;
+                if (left > 0) {
+                    int hgt = Mth.clamp(Math.round(16.0F * left / total), 1, 16);
+                    g.fill(sx + 2, sy + 2, sx + 18, sy + 2 + hgt, 0xB8000000);
+                    String secs = String.valueOf((left + 19) / 20);
+                    g.pose().pushPose();
+                    g.pose().translate(sx + 10 - font.width(secs) * 0.375F, sy + 7, 0);
+                    g.pose().scale(0.75F, 0.75F, 1.0F);
+                    g.drawString(font, secs, 0, 0, 0xFFEDE3D6, true);
+                    g.pose().popPose();
+                } else if (p.umbra() < a.cost) {
+                    g.fill(sx + 2, sy + 2, sx + 18, sy + 18, 0x70300A12);
+                }
+                float flash = 1.0F - (now - ClientState.castAt[i] + pt) / 10.0F;
+                if (flash > 0.0F) {
+                    g.fill(sx + 2, sy + 2, sx + 18, sy + 18, (int) (flash * 150) << 24 | 0xFFE0B0);
+                }
+            }
+            if (denied) {
+                g.fill(sx, sy, sx + 20, sy + 1, 0xFFE0503C);
+                g.fill(sx, sy + 19, sx + 20, sy + 20, 0xFFE0503C);
+                g.fill(sx, sy, sx + 1, sy + 20, 0xFFE0503C);
+                g.fill(sx + 19, sy, sx + 20, sy + 20, 0xFFE0503C);
+            }
+            // the key, in the corner
+            g.pose().pushPose();
+            g.pose().translate(sx + 15, sy + 13.5F, 0);
+            g.pose().scale(0.5F, 0.5F, 1.0F);
+            g.drawString(font, String.valueOf(i + 1), 0, 0, armed ? GuiDraw.EMBER_HOT : 0xFFB0A090, true);
+            g.pose().popPose();
+        }
+        // why the last try did not work, just above the bar
+        if (now - ClientState.deniedAt < 40 && !ClientState.deniedWhy.isEmpty()) {
+            Component why = Component.translatable("cast.dusklegion." + ClientState.deniedWhy, ClientState.deniedN,
+                    BindClient.LEGION.getTranslatedKeyMessage());
+            g.pose().pushPose();
+            g.pose().translate(x, y - 8, 0);
+            g.pose().scale(0.75F, 0.75F, 1.0F);
+            g.drawString(font, why, 0, 0, 0xFFE8A090, true);
+            g.pose().popPose();
+        } else if (armed) {
+            g.pose().pushPose();
+            g.pose().translate(x, y - 8, 0);
+            g.pose().scale(0.75F, 0.75F, 1.0F);
+            g.drawString(font, Component.translatable("hud.dusklegion.armed"), 0, 0, GuiDraw.EMBER_HOT, true);
+            g.pose().popPose();
+        }
+    }
 
     public static final IGuiOverlay RING = (ForgeGui gui, GuiGraphics g, float pt, int w, int h) -> {
         Minecraft mc = Minecraft.getInstance();
@@ -188,6 +266,13 @@ public final class Hud {
                 big = Component.translatable("banner.dusklegion.unlock");
                 small = Component.translatable("banner.dusklegion.unlock_sub", BindClient.BIND.getTranslatedKeyMessage());
             }
+            case EventPacket.ABILITY -> {
+                com.dusklegion.ability.Ability ab = com.dusklegion.ability.Ability.byIndex(ClientState.bannerA);
+                big = Component.translatable("banner.dusklegion.ability",
+                        Component.translatable("ability.dusklegion." + (ab == null ? "unknown" : ab.id)));
+                small = Component.translatable("banner.dusklegion.ability_sub", BindClient.BIND.getTranslatedKeyMessage(),
+                        BindClient.LEGION.getTranslatedKeyMessage());
+            }
             default -> {
                 big = Component.translatable("banner.dusklegion.rank", ClientState.bannerText,
                         Component.translatable("rank.dusklegion." + Progression.RANKS[Mth.clamp(ClientState.bannerA, 0, 4)]));
@@ -217,5 +302,11 @@ public final class Hud {
         g.drawString(font, big, -font.width(big) / 2, 0, 0xFFC46B | alpha, true);
         g.pose().popPose();
         GuiDraw.centered(g, font, small, cx, y + 22, 0xD9CFC2 | alpha);
+        if (ClientState.bannerKind == EventPacket.ABILITY) {
+            // the new art's icon above the band
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, a);
+            GuiDraw.icon(g, com.dusklegion.ability.Ability.ICON_BASE + ClientState.bannerA, cx - 12, y - 32, 24);
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        }
     };
 }

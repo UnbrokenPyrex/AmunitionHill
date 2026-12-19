@@ -1,5 +1,6 @@
 package com.dusklegion.client;
 
+import com.dusklegion.ability.Ability;
 import com.dusklegion.data.Progression;
 import com.dusklegion.data.Stat;
 import com.dusklegion.network.ActionPacket;
@@ -32,7 +33,7 @@ import java.util.UUID;
  */
 public class LegionScreen extends Screen {
     private static final int W = 320, H = 210;
-    private static final String[] TABS = {"ascension", "legion", "guide"};
+    private static final String[] TABS = {"ascension", "legion", "abilities", "guide"};
     private static int tab;
     private int left, top;
     private int page;
@@ -98,6 +99,7 @@ public class LegionScreen extends Screen {
         switch (tab) {
             case 0 -> ascension(g, p, mx, my);
             case 1 -> legion(g, p, mx, my, pt);
+            case 2 -> abilities(g, p, mx, my);
             default -> guide(g);
         }
         super.render(g, mx, my, pt);
@@ -294,6 +296,133 @@ public class LegionScreen extends Screen {
         return like;
     }
 
+    // ------------------------------------------------------------------------------------------ abilities
+
+    private static int chosen;
+
+    private void abilities(GuiGraphics g, ProfilePacket p, int mx, int my) {
+        Font font = this.font;
+        Ability[] all = Ability.values();
+        int lx = left + 14, ly = top + 32;
+        GuiDraw.well(g, lx, ly, 180, 166);
+        for (int i = 0; i < all.length; i++) {
+            Ability a = all[i];
+            int ry = ly + 4 + i * 27;
+            boolean open = a.unlocked(p.level());
+            boolean sel = i == chosen;
+            if (sel) {
+                g.fill(lx + 3, ry, lx + 177, ry + 25, 0x48E9873A);
+                g.fill(lx + 3, ry, lx + 4, ry + 25, GuiDraw.EMBER);
+            } else if (hit(mx, my, lx + 3, ry, 174, 25)) {
+                g.fill(lx + 3, ry, lx + 177, ry + 25, 0x24E9873A);
+            }
+            GuiDraw.slot(g, lx + 6, ry + 2, 21, false);
+            GuiDraw.icon(g, Ability.ICON_BASE + i, lx + 8, ry + 4, 17);
+            if (!open) {
+                g.fill(lx + 8, ry + 4, lx + 25, ry + 21, 0xB0000000);
+            }
+            g.drawString(font, Component.translatable("ability.dusklegion." + a.id), lx + 31, ry + 3, open ? 0xFF000000 | a.color : GuiDraw.TEXT_DIM, true);
+            String sub = open ? Component.translatable("screen.dusklegion.ability_cost", a.cost, seconds(p, a)).getString()
+                    : Component.translatable("screen.dusklegion.ability_locked", a.level).getString();
+            small(g, sub, lx + 31, ry + 15, open ? GuiDraw.TEXT_DIM : 0xFFB06A5A, false);
+            int at = barSlotOf(p, i);
+            if (at >= 0) {
+                String k = String.valueOf(at + 1);
+                GuiDraw.slot(g, lx + 162, ry + 6, 12, true);
+                g.drawString(font, k, lx + 168 - font.width(k) / 2, ry + 8, GuiDraw.EMBER_HOT, false);
+            }
+        }
+        // the chosen art
+        int dx = left + 200, dy = top + 32;
+        GuiDraw.well(g, dx, dy, 106, 166);
+        Ability a = all[chosen];
+        boolean open = a.unlocked(p.level());
+        GuiDraw.slot(g, dx + 35, dy + 5, 36, open);
+        GuiDraw.icon(g, Ability.ICON_BASE + chosen, dx + 37, dy + 7, 32);
+        if (!open) {
+            g.fill(dx + 37, dy + 7, dx + 69, dy + 39, 0xA0000000);
+        }
+        GuiDraw.centered(g, font, Component.translatable("ability.dusklegion." + a.id).withStyle(ChatFormatting.BOLD), dx + 53, dy + 45,
+                0xFF000000 | a.color);
+        String state = open ? Component.translatable("screen.dusklegion.ability_cost", a.cost, seconds(p, a)).getString()
+                : Component.translatable("screen.dusklegion.ability_locked", a.level).getString();
+        int sw = Math.round(font.width(state) * 0.75F);
+        small(g, state, dx + 53 - sw / 2, dy + 57, open ? 0xFFB8A9FF : 0xFFB06A5A, false);
+        int ty = dy + 68;
+        for (FormattedCharSequence line : font.split(Component.translatable("ability.dusklegion." + a.id + ".desc"), 128)) {
+            g.pose().pushPose();
+            g.pose().translate(dx + 6, ty, 0);
+            g.pose().scale(0.75F, 0.75F, 1.0F);
+            g.drawString(font, line, 0, 0, GuiDraw.TEXT, false);
+            g.pose().popPose();
+            ty += 8;
+        }
+        // the bar: click a slot to put the chosen art there (click it again to take it off)
+        small(g, Component.translatable("screen.dusklegion.ability_bar").getString(), dx + 6, dy + 126, GuiDraw.EMBER_HOT, false);
+        for (int k = 0; k < Ability.SLOTS; k++) {
+            int sx = dx + 7 + k * 24, sy = dy + 134;
+            boolean hover = open && hit(mx, my, sx, sy, 21, 21);
+            GuiDraw.slot(g, sx, sy, 21, hover);
+            Ability in = Ability.byIndex(p.slots() == null ? -1 : p.slots()[k]);
+            if (in != null) {
+                GuiDraw.icon(g, Ability.ICON_BASE + in.ordinal(), sx + 2, sy + 2, 17);
+            }
+            g.pose().pushPose();
+            g.pose().translate(sx + 16, sy + 14.5F, 0);
+            g.pose().scale(0.5F, 0.5F, 1.0F);
+            g.drawString(font, String.valueOf(k + 1), 0, 0, GuiDraw.EMBER_HOT, true);
+            g.pose().popPose();
+        }
+        Component hint = Component.translatable("screen.dusklegion.ability_hint", BindClient.BIND.getTranslatedKeyMessage());
+        int hw = Math.round(font.width(hint) * 0.75F);
+        g.pose().pushPose();
+        g.pose().translate(dx + 53 - hw / 2.0F, dy + 158, 0);
+        g.pose().scale(0.75F, 0.75F, 1.0F);
+        g.drawString(font, hint, 0, 0, GuiDraw.TEXT_DIM, false);
+        g.pose().popPose();
+    }
+
+    private static int barSlotOf(ProfilePacket p, int ability) {
+        if (p.slots() != null) {
+            for (int k = 0; k < p.slots().length; k++) {
+                if (p.slots()[k] == ability) {
+                    return k;
+                }
+            }
+        }
+        return -1;
+    }
+
+    private static String seconds(ProfilePacket p, Ability a) {
+        int t = p.cooldowns() != null && a.ordinal() < p.cooldowns().length ? p.cooldowns()[a.ordinal()] : a.cooldown;
+        return String.format(java.util.Locale.ROOT, t % 20 == 0 ? "%.0f" : "%.1f", t / 20.0F);
+    }
+
+    private boolean abilitiesClick(ProfilePacket p, double mx, double my) {
+        int lx = left + 14, ly = top + 32;
+        for (int i = 0; i < Ability.values().length; i++) {
+            if (hit(mx, my, lx + 3, ly + 4 + i * 27, 174, 25)) {
+                chosen = i;
+                click();
+                return true;
+            }
+        }
+        int dx = left + 200, dy = top + 32;
+        Ability a = Ability.values()[chosen];
+        if (!a.unlocked(p.level())) {
+            return false;
+        }
+        for (int k = 0; k < Ability.SLOTS; k++) {
+            if (hit(mx, my, dx + 7 + k * 24, dy + 134, 21, 21)) {
+                boolean already = p.slots() != null && p.slots()[k] == chosen;
+                DLNetwork.sendToServer(new ActionPacket(ActionPacket.EQUIP, k | (already ? 0 : (chosen + 1) << 2), ActionPacket.NONE));
+                click();
+                return true;
+            }
+        }
+        return false;
+    }
+
     // ------------------------------------------------------------------------------------------ guide
 
     private void guide(GuiGraphics g) {
@@ -338,7 +467,11 @@ public class LegionScreen extends Screen {
         if (p == null) {
             return super.mouseClicked(mx, my, button);
         }
-        if (tab == 0) {
+        if (tab == 2) {
+            if (abilitiesClick(p, mx, my)) {
+                return true;
+            }
+        } else if (tab == 0) {
             int sx = left + 136, sy = top + 34;
             for (int i = 0; i < Stat.values().length; i++) {
                 int bx = sx + 140, by = sy + 22 + i * 27 + 1;
@@ -437,7 +570,7 @@ public class LegionScreen extends Screen {
     }
 
     private void click() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(DLSounds.UI_CLICK.get(), 1.0F, 0.5F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(DLSounds.UI_CLICK.get(), 1.0F, 0.4F));
     }
 
     /** A shadow's name centred on its card: shrunk a little to fit, and cut with an ellipsis only if it still does not. */

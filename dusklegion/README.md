@@ -45,6 +45,25 @@ Umbra is spent, and it either rises as your shadow or breaks apart.
   the legion. A shadow struck down re-forms after 60 s. Shadows come and go with you through log-outs, deaths and
   portals. **O** summons or dismisses them all; the Legion tab does it one by one, or releases one.
 
+## Abilities
+
+From level 10 the legion's arts open up, one every few levels. Each costs Umbra and has a cooldown (Focus shortens it by up
+to 40%). Four sit on the **ability bar** next to the level emblem: **hold the bind key (X) and press 1-4** to use one (the
+number keys do not switch the hotbar while X is held), or bind the four *Use ability* keys in Controls. Set the bar in the
+Legion screen's **Abilities** tab: pick an art, click a slot.
+
+| Ability | Level | Umbra | Cooldown | What it does |
+|---|---|---|---|---|
+| **Shadow Step** | 10 | 20 | 6 s | Blink up to 12 blocks the way you look, short of walls; no fall damage for 3 s after |
+| **Rallying Mark** | 15 | 10 | 4 s | Every shadow you have out turns on the creature in your sights (48 blocks); it glows |
+| **Ashen Veil** | 20 | 30 | 30 s | 6 s unseen and faster (longer with Focus); the dead lose you; your first strike from it deals +50% |
+| **Exchange** | 25 | 15 | 8 s | Change places with your shadow nearest the crosshair (40 blocks) |
+| **Dread Cry** | 30 | 35 | 20 s | Hostiles within 10 blocks are thrown back, slowed and weakened for 6 s (more with Dominion) |
+| **Umbral Surge** | 40 | 45 | 45 s | Your shadows within 48 blocks heal half their health and get strength, speed and resistance for 10 s |
+
+A new art is announced with a banner and goes into the first empty slot. The bar shows each art's cooldown, dims the ones
+you lack the Umbra for, and says why a press did nothing.
+
 ## Commands
 
 `/dusk stats`; admins: `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,

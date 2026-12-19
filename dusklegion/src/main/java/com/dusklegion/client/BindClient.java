@@ -26,9 +26,52 @@ public final class BindClient {
     public static final KeyMapping TOGGLE = new KeyMapping("key.dusklegion.toggle", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_O, "key.categories.dusklegion");
 
+    /** Optional direct keys for the four ability slots (unbound: hold Bind and press 1-4 instead). */
+    public static final KeyMapping[] ABILITY = new KeyMapping[4];
+
+    static {
+        for (int i = 0; i < ABILITY.length; i++) {
+            ABILITY[i] = new KeyMapping("key.dusklegion.ability_" + (i + 1), KeyConflictContext.IN_GAME, InputConstants.UNKNOWN,
+                    "key.categories.dusklegion");
+        }
+    }
+
     /** The echo the player is looking at (-1: none). */
     public static int looking = -1;
     private static boolean sent;
+    private static boolean armedNow;
+
+    /** The bind key is held (outside screens): the number keys use abilities instead of switching the hotbar. */
+    public static boolean armed() {
+        return armedNow;
+    }
+
+    /**
+     * Before Minecraft handles its keys this tick: while Bind is held, a hotbar key (1-4) uses that ability slot and does not
+     * change the selected hotbar slot. Unbound by default, the four ability keys work on their own too.
+     */
+    @SubscribeEvent
+    public static void onClientTickStart(TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.phase != TickEvent.Phase.START || mc.player == null || mc.level == null) {
+            return;
+        }
+        armedNow = mc.screen == null && (BIND.isDown() || held(mc, BIND));
+        for (int i = 0; i < ABILITY.length; i++) {
+            boolean cast = false;
+            if (armedNow) {
+                while (mc.options.keyHotbarSlots[i].consumeClick()) {
+                    cast = true;
+                }
+            }
+            while (ABILITY[i].consumeClick()) {
+                cast = true;
+            }
+            if (cast && mc.screen == null) {
+                DLNetwork.sendToServer(new ActionPacket(ActionPacket.CAST, i, ActionPacket.NONE));
+            }
+        }
+    }
 
     private BindClient() {
     }
@@ -61,7 +104,8 @@ public final class BindClient {
             lastHeld = held;
             if (held && logs < 4) {
                 logs++;
-                DuskLegion.LOGGER.info("Dusk Legion client: bind key down (echo {}, seated {}, screen {})", looking, mc.player.isPassenger(),
+                DuskLegion.LOGGER.info("Dusk Legion client: bind key down (echo {}, seated on {}, screen {})", looking,
+                        mc.player.getVehicle() == null ? "nothing" : mc.player.getVehicle().getType().getDescriptionId() + " #" + mc.player.getVehicle().getId(),
                         mc.screen == null ? "none" : mc.screen.getClass().getSimpleName());
             }
         }

@@ -6,7 +6,7 @@ import net.minecraft.ChatFormatting;
 public enum WorldEventType {
     /** A cargo plane drops a crate on a parachute; its red flare draws the dead. */
     SUPPLY_DROP("supply_drop", 200.0D, 0xFFB020, ChatFormatting.GOLD),
-    /** A helicopter went down: a burning wreck, its cargo, and the dead that came for it. */
+    /** A helicopter went down. No longer started (crashes are the rare tacztycoon:crash_site structure); kept for old saves. */
     CRASH_SITE("crash_site", 500.0D, 0xFF5A3A, ChatFormatting.RED),
     /** A zombie nest: it keeps sending armed undead until someone destroys it. */
     OUTBREAK("outbreak", 600.0D, 0xB45CFF, ChatFormatting.LIGHT_PURPLE),

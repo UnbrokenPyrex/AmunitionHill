@@ -46,6 +46,8 @@ public final class ClientModEvents {
             MenuScreens.register(ModMenus.GUNSMITH_BENCH.get(), GunsmithBenchScreen::new);
             MenuScreens.register(ModMenus.DRAFTING_TABLE.get(), DraftingTableScreen::new);
             MenuScreens.register(ModMenus.SENTRY_TURRET.get(), com.tacztycoon.client.screen.SentryTurretScreen::new);
+            MenuScreens.<net.minecraft.world.inventory.ChestMenu, net.minecraft.client.gui.screens.inventory.ContainerScreen>register(
+                    ModMenus.SUPPLY_CRATE.get(), net.minecraft.client.gui.screens.inventory.ContainerScreen::new);
             com.tacztycoon.client.vehicle.VehicleClient.init();
         });
     }

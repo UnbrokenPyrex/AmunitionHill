@@ -868,7 +868,7 @@
       "title": "Answer the Radio",
       "subtitle": "",
       "text": [
-        "Secure a world event: a supply drop, a crash site, an outbreak or a convoy."
+        "Secure a world event: a supply drop, an outbreak or a convoy."
       ],
       "needs": [
         "first_kill"
@@ -920,7 +920,7 @@
       "title": "Black Box",
       "subtitle": "",
       "text": [
-        "Recover the cargo from a helicopter crash."
+        "Find an old helicopter crash site (a rare structure) and open its cargo crate."
       ],
       "needs": [
         "world_event"

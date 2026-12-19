@@ -92,6 +92,10 @@ jobs:
             sleep 35
             cat ../.github/scripts/v713_check.txt
             sleep 3
+            cat ../.github/scripts/v716_test.txt
+            sleep 6
+            cat ../.github/scripts/v716_check.txt
+            sleep 3
             cat ../.github/scripts/v714_test.txt
             sleep 40
             cat ../.github/scripts/v714_check.txt
@@ -196,12 +200,20 @@ jobs:
           grep -q "Cover test: barred room unhurt" logs/latest.log || { echo "::error::an armed undead hurt a villager behind iron bars"; exit 1; }
           echo "===== 7.13: world events, base defence, horde breaching ====="
           grep -E "world event|world events:|Event test|Defence test|breach test|broke through|goes for|breaks no door|620, 201, 620 has the following block data|Juggernaut has the following|Villager has the following|villager in the box" logs/latest.log | cut -c1-300 || true
-          for ev in supply_drop crash_site outbreak convoy; do
+          for ev in supply_drop outbreak convoy; do
             grep -q "TaCZ Tycoon world event: $ev at" logs/latest.log || { echo "::error::the $ev event did not start"; exit 1; }
           done
+          echo "===== 7.16: the world put back after events; take-only crates ====="
+          grep -E "put back|Crate test|supply crate at|nest gone|taken away|ground under" logs/latest.log | cut -c1-260 || true
+          for t in "nest gone after the event" "ground under the nest put back" "expired supply crate taken away" \
+                   "expired convoy crate taken away" "emptied crate vanished" "the loot came out" "a crate with loot left stays" \
+                   "nothing can be put in"; do
+            grep -q "$t" logs/latest.log || { echo "::error::7.16 check failed: $t"; exit 1; }
+          done
+          grep -q "put back [0-9]* blocks of the outbreak" logs/latest.log || { echo "::error::the outbreak's ground was not put back"; exit 1; }
+          if grep -q "TaCZ Tycoon world event: crash_site at" logs/latest.log; then echo "::error::a crash site event still started"; exit 1; fi
           grep "620, 201, 620 has the following block data" logs/latest.log | grep -q "tacztycoon:gameplay/supply_drop" || { echo "::error::the supply drop crate has no cargo"; exit 1; }
           grep -q "Event test: nest placed" logs/latest.log || { echo "::error::the outbreak placed no nest"; exit 1; }
-          grep -q "Event test: crash wreck placed" logs/latest.log || { echo "::error::the crash site has no wreck"; exit 1; }
           grep -q "Event test: convoy placed" logs/latest.log || { echo "::error::the convoy has no vehicles"; exit 1; }
           grep -q "world events: supply_drop at" logs/latest.log || { echo "::error::the event list does not show the supply drop"; exit 1; }
           grep -q "Defence test: landmine went off" logs/latest.log || { echo "::error::the landmine did not go off under a husk"; exit 1; }
@@ -645,9 +657,6 @@ jobs:
             shot 124_supply_drop_low 9
             echo "tp TycoonCI 540.5 -59 479.5 facing 540 -59 486" | cmd
             shot 125_supply_crate 6
-            echo "tycoon admin event at crash_site 572 -60 470" | cmd
-            echo "tp TycoonCI 560.5 -56 456.5 facing 572 -59 470" | cmd
-            shot 126_crash_site 5
             echo "tycoon admin event at outbreak 520 -60 470" | cmd
             echo "tp TycoonCI 520.5 -57 462.5 facing 520 -60 470" | cmd
             shot 127_outbreak 5
@@ -666,7 +675,11 @@ jobs:
             sleep 1
             echo "tycoon admin open TycoonCI 540 -60 486" | cmd
             shot 132_crate_open 3
-            xdotool key Escape; sleep 1
+            # take everything out (as if by hand), close it: the emptied crate vanishes
+            echo "data merge block 540 -60 486 {Items:[]}" | cmd
+            shot 132b_crate_emptied 1.5
+            xdotool key Escape
+            shot 133_crate_gone 0.4
             echo "summon tacztycoon:wreck 534.5 -60 470.5 {Variant:\"battle_tank\",Tags:[\"scavtest\"]}" | cmd
             sleep 2
             echo "tycoon admin interact TycoonCI @e[tag=scavtest,limit=1]" | cmd
@@ -917,12 +930,38 @@ jobs:
             echo "time set 6000" | cmd
             sleep 4
             xdotool key j; sleep 1.2
-            xdotool mousemove 876 87; sleep 0.3; xdotool click 1; sleep 0.8
+            xdotool mousemove 729 87; sleep 0.3; xdotool click 1; sleep 0.8
             shot 192_dusk_legion 0.3
             xdotool mousemove 290 290; sleep 0.3; xdotool click 1; sleep 0.6
             shot 193_dusk_legion_selected 0.3
             xdotool key Escape; sleep 1
             echo "kill @e[type=dusklegion:echo]" | cmd
+            # Dusk Legion abilities: level 40 opens all six arts; the Abilities tab; set Dread Cry into slot 4
+            echo "dusk admin level TycoonCI 40" | cmd
+            sleep 7
+            xdotool key j; sleep 1.2
+            xdotool mousemove 880 87; sleep 0.3; xdotool click 1; sleep 0.8
+            shot 198_dusk_abilities 0.3
+            xdotool mousemove 450 513; sleep 0.3; xdotool click 1; sleep 0.5
+            xdotool mousemove 1026 573; sleep 0.3; xdotool click 1; sleep 0.8
+            shot 199_dusk_ability_set 0.3
+            xdotool key Escape; sleep 1
+            # the bar in use: hold the bind key and press 1-4 (a husk among the frozen legion to mark)
+            echo "summon minecraft:husk 1202.0 -60 1207.0 {NoAI:1b,PersistenceRequired:1b,Tags:[\"dmark\"],Attributes:[{Name:\"minecraft:generic.max_health\",Base:500.0d}],Health:500.0f}" | cmd
+            echo "tp TycoonCI 1200.5 -60 1199.5 facing 1202 -61 1207" | cmd
+            sleep 1
+            xdotool keydown x; sleep 0.5
+            shot 200_dusk_ability_bar 0.2
+            xdotool key 2; sleep 0.5
+            shot 201_dusk_rallying_mark 0.6
+            xdotool key 4; sleep 0.3
+            shot 202_dusk_dread_cry 0.3
+            xdotool key 3; sleep 0.6
+            xdotool key 1; sleep 0.3
+            shot 203_dusk_shadow_step 0.4
+            xdotool keyup x; sleep 0.4
+            shot 204_dusk_cooldowns 0.6
+            echo "kill @e[tag=dmark]" | cmd
             # a tip on the death screen
             echo "kill TycoonCI" | cmd
             shot 107_death_tip 4
@@ -967,6 +1006,7 @@ jobs:
           grep -E "world event|stripped a|TycoonCI (was|died|fell|blew|hit|lost connection)|Flying is not|Used Supply|Interacted with" "$LOG" | cut -c1-220 || true
           grep -q "world event: the supply drop landed at" "$LOG" || { echo "::error::the supply drop never landed"; exit 1; }
           grep -q "world event: supply_drop secured by TycoonCI" "$LOG" || { echo "::error::opening the crate did not secure the event"; exit 1; }
+          grep -q "an emptied supply crate at 540, -60, 486 is gone" "$LOG" || { echo "::error::the emptied supply crate did not vanish"; exit 1; }
           grep -q "guards came for the" "$LOG" || { echo "::error::no guards turned up at an event"; exit 1; }
           grep -q "TycoonCI stripped a battle_tank wreck" "$LOG" || { echo "::error::scavenging a wreck failed"; exit 1; }
           grep -E "breach test|goes for|broke through|breaks no door" "$LOG" | cut -c1-220 | tail -n 8 || true
@@ -1002,6 +1042,11 @@ jobs:
           grep -q "Dusk Legion client: drawing" client/logs/latest.log || { echo "::error::no shadow was drawn in the shadow look"; exit 1; }
           grep -q "Dusk Legion client: shadow shader loaded" client/logs/latest.log || { echo "::error::the shadow shader did not load"; exit 1; }
           if grep -q "cannot read render type textures" client/logs/latest.log; then echo "::error::shadow render types fell back to tinting"; exit 1; fi
+          grep -E "Dusk Legion: TycoonCI used" "$LOG" | cut -c1-200 || true
+          for a in rallying_mark dread_cry ashen_veil; do
+            grep -q "Dusk Legion: TycoonCI used $a" "$LOG" || { echo "::error::the $a ability was not used (hold X + number)"; exit 1; }
+          done
+          grep -q "Dusk Legion: TycoonCI used shadow_step" "$LOG" || echo "::warning::Shadow Step did not go off"
       - name: Check the vehicles (server log)
         run: |
           LOG=server/logs/latest.log

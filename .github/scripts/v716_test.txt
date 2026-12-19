@@ -1,0 +1,7 @@
+tycoon admin event clear
+fill 688 200 638 697 203 642 minecraft:grass_block
+fill 688 201 638 697 203 642 minecraft:air
+setblock 690 201 640 tacztycoon:supply_crate{Scavenge:1b,Items:[{Slot:0b,id:"minecraft:apple",Count:2b}]}
+setblock 690 200 640 minecraft:hopper[facing=down]
+setblock 694 201 640 tacztycoon:supply_crate{Scavenge:1b,Items:[{Slot:0b,id:"minecraft:apple",Count:1b}]}
+setblock 694 202 640 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:stone",Count:1b}]}

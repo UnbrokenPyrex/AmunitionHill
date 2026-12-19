@@ -28,6 +28,8 @@ public final class WorldEvent {
     /** Where the cargo crate (or nest) ended up. */
     public BlockPos target;
     public final List<UUID> mobs = new ArrayList<>();
+    /** Every block the event changed: {Pos, Was (the block state before), Placed (block id)}, oldest first. */
+    public final List<CompoundTag> changes = new ArrayList<>();
 
     public WorldEvent(UUID id, WorldEventType type, BlockPos pos, long created, long expires) {
         this.id = id;
@@ -52,6 +54,9 @@ public final class WorldEvent {
             list.add(NbtUtils.createUUID(u));
         }
         t.put("Mobs", list);
+        ListTag ch = new ListTag();
+        ch.addAll(changes);
+        t.put("Changes", ch);
         return t;
     }
 
@@ -66,6 +71,9 @@ public final class WorldEvent {
         e.stage = t.getInt("Stage");
         for (Tag m : t.getList("Mobs", Tag.TAG_INT_ARRAY)) {
             e.mobs.add(NbtUtils.loadUUID(m));
+        }
+        for (Tag c : t.getList("Changes", Tag.TAG_COMPOUND)) {
+            e.changes.add((CompoundTag) c);
         }
         return e;
     }

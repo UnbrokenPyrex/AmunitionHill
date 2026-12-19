@@ -355,7 +355,7 @@ Abandoned arms-trade sites generate in new chunks. Their chests hold blueprints 
 | **Gas Station** (`tacztycoon:gas_station`) | Plains, deserts, savanna, badlands, snowy plains | Fuel canisters, food, ammo, scrap parts; a truck wreck |
 | **Military Roadblock** (`tacztycoon:roadblock`) | Plains, deserts, savanna, taiga, forests, snowy plains | Ammo, grenades, sandbags, wire, mines, military parts; two wrecks |
 | **Quarantine Camp** (`tacztycoon:quarantine_camp`) | Plains, forests, taiga, meadows | Medicine, food, ammo, intel, survivor journals; a spotlight on the watchtower |
-| **Old Crash Site** (`tacztycoon:crash_site`) | Most land biomes | Military blueprints and parts, intel; the helicopter wreck to strip |
+| **Old Crash Site** (`tacztycoon:crash_site`) | Most land biomes (rare) | Military blueprints and parts, intel; the helicopter wreck to strip |
 
 ## Armed undead and horde nights
 
