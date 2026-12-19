@@ -195,6 +195,8 @@ jobs:
           # no random world events during the screenshots (the test starts one itself)
           sed -i '/^\[worldEvents\]/,/^\[/ s/^\tenabled = true/\tenabled = false/' config/tacztycoon-common.toml
           grep -A2 "^\[worldEvents\]" config/tacztycoon-common.toml
+          # one recipe players cannot read: the join proves the sync guard leaves it out (and nothing else)
+          ../.github/scripts/broken_recipe_pack.sh world
           cd ..
           mkdir -p client/mods
           python3 .github/scripts/modpack_client.py build/Ammunition-Hill-*.mrpack client
@@ -447,6 +449,10 @@ jobs:
           grep -hq "gave TycoonCI the quest book" srv/logs/latest.log srv/logs/kubejs/server.log 2>/dev/null || { echo "::error::no quest book on first join"; exit 1; }
           grep -q "Create World screen locked to Hardcore" client/logs/latest.log || echo "::warning::the Create World screen was not reached"
           grep -q "TycoonCI cannot sleep, the horde is coming" srv/logs/latest.log || { echo "::error::a bed worked on a horde night"; exit 1; }
+          echo "===== Recipe sync guard ====="
+          grep -a "recipe(s) that players could not read\|recipes can be sent to players" srv/logs/latest.log | cut -c1-1500
+          grep -q "left out 1 recipe(s) that players could not read.*tacztycoon_ci:empty_tag_crushing" srv/logs/latest.log \
+            || { echo "::error::the guard did not leave out exactly the broken test recipe (anything else listed above is a pack recipe players could not read)"; exit 1; }
           echo "===== Backpack ammo ====="
           grep -h "stashed\|rounds out of a backpack\|No backpack" srv/logs/latest.log | cut -c1-200 | head -n 5 || true
           if grep -q "stashed [1-9]" srv/logs/latest.log; then
