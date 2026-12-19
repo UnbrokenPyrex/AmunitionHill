@@ -37,8 +37,14 @@ public class EvacScreen extends Screen {
 
     public static void open(long[] stats, boolean first) {
         Minecraft mc = Minecraft.getInstance();
-        mc.setScreen(new EvacScreen(stats, first));
-        mc.getMusicManager().startPlaying(Musics.CREDITS);
+        mc.execute(() -> {
+            // you are off the helicopter now: make sure this side knows it (it could stay "seated" on the departed helicopter)
+            if (mc.player != null && mc.player.getVehicle() instanceof com.tacztycoon.finale.EvacHelicopter) {
+                mc.player.removeVehicle();
+            }
+            mc.setScreen(new EvacScreen(stats, first));
+            mc.getMusicManager().startPlaying(Musics.CREDITS);
+        });
     }
 
     private long stat(int i) {
