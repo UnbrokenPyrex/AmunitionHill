@@ -87,7 +87,11 @@ public final class BackpackAmmo {
         if (!inv.add(rounds) && !rounds.isEmpty()) {
             p.drop(rounds, false); // should not happen (a free slot was checked), but never lose rounds
         }
-        p.displayClientMessage(Component.translatable("message.tacztycoon.backpack_ammo", got, rounds(wanted, 1).getHoverName())
+        // TaCZ names its rounds on the client, so send the ammo's own translation key (e.g. "tacz.ammo.9mm.name")
+        ItemStack one = rounds(wanted, 1);
+        String key = com.tacztycoon.compat.TaczCompat.nameKey(one);
+        Component name = key != null ? Component.translatable(key) : one.getHoverName();
+        p.displayClientMessage(Component.translatable("message.tacztycoon.backpack_ammo", got, name)
                 .withStyle(ChatFormatting.GRAY), true);
         if (logged++ < 10) {
             TaczTycoon.LOGGER.info("TaCZ Tycoon: {} took {} {} rounds out of a backpack", p.getScoreboardName(), got, wanted);
