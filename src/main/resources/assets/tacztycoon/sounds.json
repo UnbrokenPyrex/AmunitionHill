@@ -155,7 +155,7 @@
     "subtitle": "subtitles.tacztycoon.engine_diesel",
     "sounds": [
       {
-        "name": "tacztycoon:engine_diesel"
+        "name": "tacztycoon:vehicle/engine_diesel_idle"
       }
     ]
   },
@@ -163,7 +163,7 @@
     "subtitle": "subtitles.tacztycoon.engine_tank",
     "sounds": [
       {
-        "name": "tacztycoon:engine_tank"
+        "name": "tacztycoon:vehicle/engine_tank_idle"
       }
     ]
   },
@@ -171,7 +171,13 @@
     "subtitle": "subtitles.tacztycoon.tank_cannon",
     "sounds": [
       {
-        "name": "tacztycoon:tank_cannon"
+        "name": "tacztycoon:vehicle/tank_cannon_1"
+      },
+      {
+        "name": "tacztycoon:vehicle/tank_cannon_2"
+      },
+      {
+        "name": "tacztycoon:vehicle/tank_cannon_3"
       }
     ]
   },
@@ -179,7 +185,13 @@
     "subtitle": "subtitles.tacztycoon.autocannon",
     "sounds": [
       {
-        "name": "tacztycoon:autocannon"
+        "name": "tacztycoon:vehicle/autocannon_1"
+      },
+      {
+        "name": "tacztycoon:vehicle/autocannon_2"
+      },
+      {
+        "name": "tacztycoon:vehicle/autocannon_3"
       }
     ]
   },
@@ -187,7 +199,22 @@
     "subtitle": "subtitles.tacztycoon.vehicle_mg",
     "sounds": [
       {
-        "name": "tacztycoon:vehicle_mg"
+        "name": "tacztycoon:vehicle/mg_1"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_2"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_3"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_4"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_5"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_6"
       }
     ]
   },
@@ -260,6 +287,136 @@
     "sounds": [
       {
         "name": "tacztycoon:ping"
+      }
+    ]
+  },
+  "engine_tank_drive": {
+    "subtitle": "subtitles.tacztycoon.engine_tank_drive",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/engine_tank_drive"
+      }
+    ]
+  },
+  "tracks": {
+    "subtitle": "subtitles.tacztycoon.tracks",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/tracks"
+      }
+    ]
+  },
+  "engine_diesel_drive": {
+    "subtitle": "subtitles.tacztycoon.engine_diesel_drive",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/engine_diesel_drive"
+      }
+    ]
+  },
+  "engine_truck": {
+    "subtitle": "subtitles.tacztycoon.engine_truck",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/engine_truck"
+      }
+    ]
+  },
+  "turret_servo": {
+    "subtitle": "subtitles.tacztycoon.turret_servo",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/turret_servo"
+      }
+    ]
+  },
+  "shell_explode": {
+    "subtitle": "subtitles.tacztycoon.shell_explode",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/shell_explode_1"
+      },
+      {
+        "name": "tacztycoon:vehicle/shell_explode_2"
+      },
+      {
+        "name": "tacztycoon:vehicle/shell_explode_3"
+      }
+    ]
+  },
+  "vehicle_explode": {
+    "subtitle": "subtitles.tacztycoon.vehicle_explode",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/vehicle_explode"
+      }
+    ]
+  },
+  "ricochet": {
+    "subtitle": "subtitles.tacztycoon.ricochet",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/ricochet_1"
+      },
+      {
+        "name": "tacztycoon:vehicle/ricochet_2"
+      },
+      {
+        "name": "tacztycoon:vehicle/ricochet_3"
+      },
+      {
+        "name": "tacztycoon:vehicle/ricochet_4"
+      },
+      {
+        "name": "tacztycoon:vehicle/ricochet_5"
+      },
+      {
+        "name": "tacztycoon:vehicle/ricochet_6"
+      }
+    ]
+  },
+  "armor_hit": {
+    "subtitle": "subtitles.tacztycoon.armor_hit",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/armor_hit_1"
+      },
+      {
+        "name": "tacztycoon:vehicle/armor_hit_2"
+      },
+      {
+        "name": "tacztycoon:vehicle/armor_hit_3"
+      },
+      {
+        "name": "tacztycoon:vehicle/armor_hit_4"
+      },
+      {
+        "name": "tacztycoon:vehicle/armor_hit_5"
+      },
+      {
+        "name": "tacztycoon:vehicle/armor_hit_6"
+      }
+    ]
+  },
+  "cannon_reload": {
+    "subtitle": "subtitles.tacztycoon.cannon_reload",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/cannon_reload"
+      }
+    ]
+  },
+  "vehicle_hmg": {
+    "subtitle": "subtitles.tacztycoon.vehicle_hmg",
+    "sounds": [
+      {
+        "name": "tacztycoon:vehicle/hmg_1"
+      },
+      {
+        "name": "tacztycoon:vehicle/hmg_2"
+      },
+      {
+        "name": "tacztycoon:vehicle/hmg_3"
       }
     ]
   },

@@ -35,6 +35,95 @@ public final class VehicleClient {
 
     public static void init() {
         VehicleEntity.ClientHooks.install(VehicleClient::readInput, VehicleClient::engine);
+        VehicleEntity.ClientHooks.installFired(VehicleClient::fired);
+    }
+
+    /**
+     * A weapon fired (every client near the vehicle): the muzzle blast. The tank gun gets a white flash, a cone of
+     * smoke down the line of fire, side jets from the muzzle brake and a ring of dust thrown off the ground around the
+     * hull; the autocannon a short flash and smoke; machine guns a flicker.
+     */
+    static void fired(VehicleEntity v, int i) {
+        if (i >= v.weapons().size()) {
+            return;
+        }
+        VehicleGeometry.Weapon w = v.weapons().get(i);
+        VehicleType.Gun g = VehicleType.Gun.of(w.kind());
+        net.minecraft.world.level.Level lvl = v.level();
+        net.minecraft.util.RandomSource r = lvl.random;
+        net.minecraft.world.phys.Vec3 m = v.muzzle(w);
+        net.minecraft.world.phys.Vec3 d = v.aimDir(w);
+        net.minecraft.world.phys.Vec3 side = new net.minecraft.world.phys.Vec3(d.z, 0, -d.x).normalize();
+        switch (g) {
+            case CANNON -> {
+                // seen from inside (any crew seat, first person) the cloud starts further out and is lighter, so it
+                // clears the sight instead of filling it with smoke sprites; the HUD's haze does the rest
+                net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+                VehicleViews.Kind seen = mc.player != null && mc.player.getVehicle() == v && mc.options.getCameraType().isFirstPerson()
+                        ? VehicleViews.localKind() : null;
+                boolean inside = seen == VehicleViews.Kind.SIGHT || seen == VehicleViews.Kind.PERISCOPE;
+                lvl.addParticle(net.minecraft.core.particles.ParticleTypes.FLASH, m.x, m.y, m.z, 0, 0, 0);
+                if (!inside) {
+                    lvl.addParticle(net.minecraft.core.particles.ParticleTypes.EXPLOSION, m.x + d.x * 0.8, m.y + d.y * 0.8, m.z + d.z * 0.8, 0, 0, 0);
+                }
+                for (int k = 0; k < (inside ? 0 : 10); k++) {
+                    double sp = 0.2D + r.nextDouble() * 0.5D;
+                    lvl.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, m.x, m.y, m.z,
+                            d.x * sp + r.nextGaussian() * 0.04, d.y * sp + r.nextGaussian() * 0.04, d.z * sp + r.nextGaussian() * 0.04);
+                }
+                // through the glass the blast is the haze the HUD draws; the cloud is for everyone looking on
+                int puffs = inside ? 0 : 34;
+                double out = 0.0D;
+                for (int k = 0; k < puffs; k++) {
+                    double sp = (inside ? 0.35D : 0.12D) + r.nextDouble() * 0.6D;
+                    double j = 0.28D;
+                    boolean light = inside || k % 3 == 0;
+                    lvl.addParticle(light ? net.minecraft.core.particles.ParticleTypes.CLOUD : net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE,
+                            m.x + d.x * out, m.y + d.y * out, m.z + d.z * out,
+                            (d.x + r.nextGaussian() * j) * sp, (d.y + r.nextGaussian() * j) * sp + 0.02, (d.z + r.nextGaussian() * j) * sp);
+                }
+                // muzzle brake: two jets out sideways
+                for (int sgn = -1; sgn <= 1; sgn += 2) {
+                    for (int k = 0; k < 8; k++) {
+                        double sp = 0.25D + r.nextDouble() * 0.35D;
+                        lvl.addParticle(net.minecraft.core.particles.ParticleTypes.POOF, m.x, m.y, m.z,
+                                side.x * sgn * sp + d.x * 0.1, r.nextGaussian() * 0.03, side.z * sgn * sp + d.z * 0.1);
+                    }
+                }
+                // the blast lifts dust off the ground all round the hull
+                net.minecraft.core.BlockPos below = net.minecraft.core.BlockPos.containing(v.getX(), v.getY() - 0.2D, v.getZ());
+                net.minecraft.world.level.block.state.BlockState st = lvl.getBlockState(below);
+                net.minecraft.core.particles.ParticleOptions dust = st.isAir() || st.getRenderShape() == net.minecraft.world.level.block.RenderShape.INVISIBLE
+                        ? net.minecraft.core.particles.ParticleTypes.POOF
+                        : new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, st);
+                double rad = v.type().width * 0.9D;
+                for (int k = 0; k < 48; k++) {
+                    double a = r.nextDouble() * Math.PI * 2.0D;
+                    double cx = Math.cos(a), cz = Math.sin(a);
+                    lvl.addParticle(dust, v.getX() + cx * rad, v.getY() + 0.15D, v.getZ() + cz * rad, cx * 0.35D, 0.06D, cz * 0.35D);
+                }
+                VehicleViews.nearbyShot(v, 1.0F);
+            }
+            case AUTOCANNON -> {
+                for (int k = 0; k < 4; k++) {
+                    double sp = 0.15D + r.nextDouble() * 0.3D;
+                    lvl.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, m.x, m.y, m.z, d.x * sp, d.y * sp, d.z * sp);
+                }
+                for (int k = 0; k < 6; k++) {
+                    double sp = 0.08D + r.nextDouble() * 0.25D;
+                    lvl.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, m.x, m.y, m.z,
+                            (d.x + r.nextGaussian() * 0.2) * sp, (d.y + r.nextGaussian() * 0.2) * sp + 0.01, (d.z + r.nextGaussian() * 0.2) * sp);
+                }
+                VehicleViews.nearbyShot(v, 0.3F);
+            }
+            default -> {
+                lvl.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, m.x, m.y, m.z, d.x * 0.12, d.y * 0.12, d.z * 0.12);
+                if (r.nextInt(3) == 0) {
+                    lvl.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, m.x, m.y, m.z, d.x * 0.05, 0.01, d.z * 0.05);
+                }
+                VehicleViews.nearbyShot(v, g == VehicleType.Gun.HMG ? 0.1F : 0.05F);
+            }
+        }
     }
 
     static void readInput(VehicleEntity v) {
@@ -69,12 +158,180 @@ public final class VehicleClient {
     }
 
     static void engine(VehicleEntity v) {
-        if (v.isZombie() || v.getControllingPassenger() != null || v.speed() != 0) {
-            if (!(v.engineSound() instanceof EngineSound s) || s.isStopped()) {
-                EngineSound s2 = new EngineSound(v);
-                v.setEngineSound(s2);
-                Minecraft.getInstance().getSoundManager().play(s2);
+        boolean running = v.isZombie() || v.getControllingPassenger() != null || Math.abs(v.speed()) > 0.01D;
+        if (!running) {
+            return;
+        }
+        if (!(v.engineSound() instanceof EngineAudio a) || a.stopped()) {
+            v.setEngineSound(new EngineAudio(v));
+        }
+        ((EngineAudio) v.engineSound()).tick();
+        exhaust(v);
+    }
+
+    /** Where each vehicle's exhaust comes out (vehicle frame: +x left, +z forward) and which way it blows. */
+    private static final java.util.Map<String, double[][]> EXHAUSTS = java.util.Map.of(
+            // x, y, z, dx, dy, dz
+            "battle_tank", new double[][]{{1.15, 1.72, -3.55, 0.0, 0.05, -0.12}, {-1.15, 1.72, -3.55, 0.0, 0.05, -0.12}},
+            "apc", new double[][]{{-1.62, 1.55, -2.6, -0.1, 0.06, -0.04}},
+            "utility_truck", new double[][]{{0.85, 0.48, -2.66, 0.0, 0.0, -0.1}},
+            "technical", new double[][]{{0.7, 0.42, -2.58, 0.0, 0.0, -0.1}});
+
+    /** Diesel smoke (a thick puff when it pulls away) and dust and clods thrown up behind the tracks or wheels. */
+    static void exhaust(VehicleEntity v) {
+        net.minecraft.world.level.Level lvl = v.level();
+        net.minecraft.util.RandomSource r = lvl.random;
+        double sp = Math.abs(v.seenSpeed());
+        float thr = v.getControllingPassenger() == Minecraft.getInstance().player ? Math.abs(v.throttleNow) : (v.pulling() > 0.25F ? 1.0F : 0.0F);
+        boolean heavy = v.type().tracked || v.type() == com.tacztycoon.vehicle.VehicleType.APC;
+        double[][] pts = EXHAUSTS.get(v.type().id);
+        if (pts != null && !v.isInWater()) {
+            // working hard (throttle on, still slow) = black smoke; cruising = a thin grey wisp now and then
+            boolean pulling = (thr > 0.1F && sp < v.type().maxSpeed * 0.55D) || v.pulling() > 0.6F;
+            int every = pulling ? 1 : thr > 0.1F ? 3 : 7;
+            if (v.tickCount % every == 0) {
+                for (double[] e : pts) {
+                    net.minecraft.world.phys.Vec3 at = v.partTransformWorld(e[0], e[1], e[2]);
+                    net.minecraft.world.phys.Vec3 dir = v.dirWorld(e[3], e[4], e[5]);
+                    net.minecraft.core.particles.ParticleOptions kind = pulling && heavy
+                            ? net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE : net.minecraft.core.particles.ParticleTypes.SMOKE;
+                    lvl.addParticle(kind, at.x, at.y, at.z, dir.x + r.nextGaussian() * 0.01, dir.y + 0.02, dir.z + r.nextGaussian() * 0.01);
+                }
             }
+        }
+        // ground thrown up behind the running gear
+        if (sp > 0.08D && v.onGround()) {
+            net.minecraft.core.BlockPos below = net.minecraft.core.BlockPos.containing(v.getX(), v.getY() - 0.2D, v.getZ());
+            net.minecraft.world.level.block.state.BlockState st = lvl.getBlockState(below);
+            if (!st.isAir() && st.getRenderShape() != net.minecraft.world.level.block.RenderShape.INVISIBLE) {
+                net.minecraft.core.particles.BlockParticleOption dust =
+                        new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, st);
+                double half = v.type().width * 0.42D;
+                int n = (int) Math.min(4, Math.round(sp * (heavy ? 9.0D : 5.0D)));
+                double back = v.seenSpeed() > 0 ? -1.0D : 1.0D;
+                for (int k = 0; k < n; k++) {
+                    double side = (k % 2 == 0 ? 1 : -1) * half;
+                    net.minecraft.world.phys.Vec3 at = v.partTransformWorld(side, 0.15D, back * (v.type().width * 0.95D));
+                    net.minecraft.world.phys.Vec3 kick = v.dirWorld(r.nextGaussian() * 0.05D, 0.12D + r.nextDouble() * 0.12D, back * (0.08D + sp * 0.3D));
+                    lvl.addParticle(dust, at.x, at.y, at.z, kick.x, kick.y, kick.z);
+                }
+            }
+        }
+    }
+
+    /**
+     * A vehicle's running sound: an idle loop and a working loop crossfaded by a smoothed "rpm" (throttle and speed),
+     * track clatter on tanks with speed, and the turret motor while it traverses. Each layer fades with distance on its
+     * own curve (heavy vehicles carry further), so a tank is heard coming from 70 blocks.
+     */
+    static final class EngineAudio {
+        private final VehicleEntity v;
+        private final Loop idle;
+        private final Loop work;
+        private final Loop tracks;
+        private final Loop servo;
+        private float rpm;
+        private float servoLevel;
+
+        EngineAudio(VehicleEntity v) {
+            this.v = v;
+            boolean tank = v.type() == VehicleType.BATTLE_TANK;
+            boolean apc = v.type() == VehicleType.APC;
+            net.minecraft.sounds.SoundEvent idleEv = tank ? ModSounds.ENGINE_TANK.get() : apc ? ModSounds.ENGINE_DIESEL.get() : ModSounds.ENGINE_TRUCK.get();
+            net.minecraft.sounds.SoundEvent workEv = tank ? ModSounds.ENGINE_TANK_DRIVE.get() : apc ? ModSounds.ENGINE_DIESEL_DRIVE.get() : ModSounds.ENGINE_TRUCK.get();
+            idle = Loop.start(v, idleEv);
+            work = Loop.start(v, workEv);
+            tracks = v.type().tracked ? Loop.start(v, ModSounds.TRACKS.get()) : null;
+            servo = v.type().part("turret") != null && (tank || apc) ? Loop.start(v, ModSounds.TURRET_SERVO.get()) : null;
+        }
+
+        boolean stopped() {
+            return idle.isStopped();
+        }
+
+        void tick() {
+            double max = v.type().maxSpeed;
+            double moving = Math.hypot(v.getX() - v.xo, v.getZ() - v.zo);
+            float speedFrac = (float) Mth.clamp((v.isControlledByLocalInstance() ? Math.abs(v.speed()) : moving) / max, 0.0D, 1.0D);
+            float load = Math.max(speedFrac, Math.abs(v.throttleNow) * 0.8F);
+            rpm += (load - rpm) * (load > rpm ? 0.12F : 0.06F);
+            float range = switch (v.type()) {
+                case BATTLE_TANK -> 72.0F;
+                case APC -> 56.0F;
+                default -> 40.0F;
+            };
+            // a notch under full scale: the engine runs all the time, so it should sit under the guns, not over them
+            float near = distanceGain(range) * 0.75F;
+            // trucks have one engine recording: it just revs up; armour crossfades idle into a working engine
+            boolean single = v.type() == VehicleType.UTILITY_TRUCK || v.type() == VehicleType.TECHNICAL;
+            idle.set(near * (single ? 0.85F : 0.9F - rpm * 0.55F), 0.92F + rpm * (single ? 0.55F : 0.2F));
+            work.set(single ? 0.0F : near * (0.1F + rpm * 0.9F), 0.85F + rpm * 0.35F);
+            if (tracks != null) {
+                tracks.set(near * Mth.clamp(speedFrac * 1.4F, 0.0F, 1.0F), 0.75F + speedFrac * 0.45F);
+            }
+            if (servo != null) {
+                float turn = Math.abs(Mth.wrapDegrees(v.turretYaw() - v.prevTurretYaw)) + Math.abs(v.gunPitch() - v.prevGunPitch) * 0.6F;
+                float want = Mth.clamp(turn / Math.max(0.5F, v.type().turretSpeed), 0.0F, 1.0F);
+                servoLevel += (want - servoLevel) * 0.35F;
+                servo.set(distanceGain(20.0F) * servoLevel * 0.55F, 0.85F + servoLevel * 0.3F);
+            }
+        }
+
+        private float distanceGain(float range) {
+            net.minecraft.client.Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
+            double d = cam.getPosition().distanceTo(v.position());
+            float f = (float) Mth.clamp(1.0D - d / range, 0.0D, 1.0D);
+            return f * f * (3.0F - 2.0F * f);
+        }
+    }
+
+    /** One looping layer at the vehicle; the owner sets its level and pitch every tick. Distance is handled by the owner. */
+    static final class Loop extends AbstractTickableSoundInstance {
+        private final VehicleEntity v;
+        private float wantVol;
+        private float wantPitch = 1.0F;
+
+        private Loop(VehicleEntity v, net.minecraft.sounds.SoundEvent ev) {
+            super(ev, SoundSource.NEUTRAL, SoundInstance.createUnseededRandom());
+            this.v = v;
+            this.looping = true;
+            this.delay = 0;
+            this.volume = 0.001F;
+            this.attenuation = SoundInstance.Attenuation.NONE;
+            this.x = v.getX();
+            this.y = v.getY();
+            this.z = v.getZ();
+        }
+
+        static Loop start(VehicleEntity v, net.minecraft.sounds.SoundEvent ev) {
+            Loop l = new Loop(v, ev);
+            Minecraft.getInstance().getSoundManager().play(l);
+            return l;
+        }
+
+        void set(float vol, float pitch) {
+            wantVol = vol;
+            wantPitch = pitch;
+        }
+
+        @Override
+        public boolean canStartSilent() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            boolean running = v.isZombie() || v.getControllingPassenger() != null || Math.abs(v.speed()) > 0.01D
+                    || Math.hypot(v.getX() - v.xo, v.getZ() - v.zo) > 0.01D;
+            if (v.isRemoved() || !running) {
+                stop();
+                return;
+            }
+            this.x = v.getX();
+            this.y = v.getY() + 1.0D;
+            this.z = v.getZ();
+            this.volume += (Math.max(0.0005F, wantVol) - this.volume) * 0.3F;
+            this.pitch += (wantPitch - this.pitch) * 0.3F;
         }
     }
 
@@ -160,42 +417,6 @@ public final class VehicleClient {
                 event.setCanceled(true);
                 event.setSwingHand(false);
             }
-        }
-    }
-
-    /** The looping engine: louder and higher as the vehicle speeds up. */
-    static final class EngineSound extends AbstractTickableSoundInstance {
-        private final VehicleEntity v;
-
-        EngineSound(VehicleEntity v) {
-            super(v.type() == VehicleType.BATTLE_TANK ? ModSounds.ENGINE_TANK.get() : ModSounds.ENGINE_DIESEL.get(),
-                    SoundSource.NEUTRAL, SoundInstance.createUnseededRandom());
-            this.v = v;
-            this.looping = true;
-            this.delay = 0;
-            this.volume = 0.6F;
-            this.x = v.getX();
-            this.y = v.getY();
-            this.z = v.getZ();
-        }
-
-        @Override
-        public void tick() {
-            boolean running = v.isZombie() || v.getControllingPassenger() != null || Math.abs(v.speed()) > 0.01D;
-            if (v.isRemoved() || !running) {
-                stop();
-                return;
-            }
-            double rel = Mth.clamp(Math.abs(v.speed()) / v.type().maxSpeed, 0.0D, 1.0D);
-            // other players' vehicles: speed comes from how far they moved
-            if (!v.isControlledByLocalInstance()) {
-                rel = Mth.clamp(Math.hypot(v.getX() - v.xo, v.getZ() - v.zo) / v.type().maxSpeed, 0.0D, 1.0D);
-            }
-            this.x = v.getX();
-            this.y = v.getY();
-            this.z = v.getZ();
-            this.pitch = (float) (0.8D + rel * 0.55D);
-            this.volume = (float) (0.55D + rel * 0.6D) * (v.type() == VehicleType.BATTLE_TANK ? 1.4F : 1.0F);
         }
     }
 

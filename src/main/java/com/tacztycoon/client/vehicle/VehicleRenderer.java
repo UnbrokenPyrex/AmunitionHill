@@ -42,9 +42,13 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
         int overlay = OverlayTexture.pack(OverlayTexture.u(0.0F), OverlayTexture.v(v.hurtFlash > 0));
         float bodyYaw = Mth.rotLerp(pt, v.yRotO, v.getYRot());
         pose.pushPose();
+        // ride: steps become ramps, the hull leans with the ground, squats under throttle and shivers when running
+        pose.translate(0.0F, v.rideOffset(pt), 0.0F);
         pose.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
+        applyLean(v, pt, pose);
         // hull
         draw(model, "hull", pose, vc, light, overlay);
+        net.minecraft.world.phys.Vec3 eye = VehicleViews.localEye(v);
         // turret, gun and commander's MG
         float tYaw = Mth.rotLerp(pt, v.prevTurretYaw, v.turretYaw());
         float gPitch = Mth.lerp(pt, v.prevGunPitch, v.gunPitch());
@@ -59,7 +63,19 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
                 pose.pushPose();
                 pose.translate(gun.x() - turret.x(), gun.y() - turret.y(), gun.z() - turret.z());
                 pose.mulPose(Axis.XP.rotationDegrees(gPitch));
-                draw(model, "gun", pose, vc, light, overlay);
+                // the barrel slides back on its cradle when it fires
+                float kick = Mth.lerp(pt, v.prevRecoil[0], v.recoil[0]);
+                if (kick > 0.001F && !v.weapons().isEmpty()) {
+                    float travel = switch (com.tacztycoon.vehicle.VehicleType.Gun.of(v.weapons().get(0).kind())) {
+                        case CANNON -> 0.5F;
+                        case AUTOCANNON -> 0.14F;
+                        default -> 0.05F;
+                    };
+                    pose.translate(0.0F, 0.0F, -travel * kick * kick);
+                }
+                if (!VehicleViews.hides(v, "gun", eye)) {
+                    draw(model, "gun", pose, vc, light, overlay);
+                }
                 pose.popPose();
             }
             VehicleGeometry.Part cmg = v.type().part("cmg");
@@ -106,6 +122,23 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
         }
         pose.popPose();
         super.render(v, yaw, pt, pose, buffers, light);
+    }
+
+    /** Lean with the ground and the throttle, around the middle of the footprint (also used for the crew's eyes). */
+    static void applyLean(VehicleEntity v, float pt, PoseStack pose) {
+        float pitch = Mth.lerp(pt, v.prevTiltPitch, v.tiltPitch) + Mth.lerp(pt, v.prevSquat, v.squat);
+        float roll = Mth.lerp(pt, v.prevTiltRoll, v.tiltRoll);
+        // a running engine shivers the hull a little; a moving one more
+        if (v.getControllingPassenger() != null || v.isZombie()) {
+            float t = (v.tickCount + pt);
+            float amp = 0.12F + 0.25F * Math.abs(v.throttleNow);
+            pitch += Mth.sin(t * 2.7F) * amp * 0.5F;
+            roll += Mth.sin(t * 3.9F + 1.3F) * amp * 0.4F;
+        }
+        if (pitch != 0.0F || roll != 0.0F) {
+            pose.mulPose(Axis.XP.rotationDegrees(-pitch));
+            pose.mulPose(Axis.ZP.rotationDegrees(roll));
+        }
     }
 
     private static void draw(VehicleModels.Model model, String part, PoseStack pose, VertexConsumer vc, int light, int overlay) {

@@ -29,7 +29,7 @@ Everything in it is real gameplay, recorded on a test server.
 
 ## Install
 
-1. Download `tacztycoon-7.17.1.jar` (see *Download* below).
+1. Download `tacztycoon-7.18.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -315,6 +315,24 @@ turn to where the gunner looks and the guns elevate.
   the main gun with the left mouse button and the coaxial MG with the right; the tank commander works the roof MG.
   Shells explode on impact (no block damage unless `vehicles.shellsBreakBlocks`); machine guns leave tracers.
   Crew in armoured seats are safe from bullets and blasts; vehicles run mobs over.
+- **How they drive**: the engine pulls hard from a standstill and runs out of breath near top speed; pressing the other
+  way brakes before it reverses; letting go coasts; hills slow you going up. Turning builds up and settles. Wheels only
+  steer while rolling and understeer when fast; tracks pivot on the spot. The hull leans with the ground, squats when
+  it pulls away and dips when it brakes, and one-block steps become short ramps instead of jolts.
+- **Crew views**: in first person each seat looks out of the right place. The driver looks through a periscope slit
+  over the glacis, the gunner through a ranging sight beside the gun (scroll to zoom 1x, 2.5x, 5x), the tank commander
+  from the cupola behind his machine gun, truck crews from inside the cab or standing at the pintle gun, and APC
+  passengers out of the roof hatches. Taking the wheel turns you to face down the hull. A marker shows where the barrel really points while the turret catches up with
+  your view, with the tank gun's reload under it, and a small plan view shows which way the hull and the turret face.
+  Gunners and commanders keep their aim on the world while the hull turns under them.
+- **Sound and fury**: real recordings: a Leopard 2 diesel for the tank (idle and working, crossfaded by the throttle),
+  heavy diesels and a truck engine for the others, clattering tracks, the turret motor, howitzer blasts for the tank gun
+  with a rolling tail, machine guns shot by shot (a recorded MG for the light guns, a .50 BMG for the heavy ones), shell
+  explosions, bullets ringing off armour and ricocheting, and the breech closing on the next round (credits:
+  [SOUND_CREDITS.md](SOUND_CREDITS.md)). The tank gun throws a flash, a cone of smoke, side jets from the muzzle brake
+  and a ring of dust off the ground; the barrel recoils, the hull rocks, everyone close feels it, and the gunner's sight
+  whites out for a moment. Diesels smoke black when they pull away, and tracks and wheels throw up the ground behind
+  them.
 - **Keep it running**: right-click with Fuel Canisters or diesel, gasoline and biodiesel buckets from other mods
   (`vehicles.fuelUse` sets the burn rate, 0 turns fuel off), with Tank Shells, Autocannon Rounds or Heavy MG Belts
   to load (the crew also reload from their own inventory) and with Vehicle Repair Kits. A HUD shows armour, fuel,
@@ -617,7 +635,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-7.17.1.jar` (and, if you want it, `dusklegion-1.1.2.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-7.18.0.jar` (and, if you want it, `dusklegion-1.1.2.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Ammunition Hill - Last Stand modpack

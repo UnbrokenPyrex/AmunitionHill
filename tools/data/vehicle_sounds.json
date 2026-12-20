@@ -1,0 +1,137 @@
+{
+ "engine_tank": {
+  "subtitle": "Tank engine",
+  "files": [
+   "vehicle/engine_tank_idle"
+  ],
+  "loop": true
+ },
+ "engine_tank_drive": {
+  "subtitle": "Tank engine",
+  "files": [
+   "vehicle/engine_tank_drive"
+  ],
+  "loop": true
+ },
+ "tracks": {
+  "subtitle": "Tank tracks clatter",
+  "files": [
+   "vehicle/tracks"
+  ],
+  "loop": true
+ },
+ "engine_diesel": {
+  "subtitle": "Diesel engine",
+  "files": [
+   "vehicle/engine_diesel_idle"
+  ],
+  "loop": true
+ },
+ "engine_diesel_drive": {
+  "subtitle": "Diesel engine",
+  "files": [
+   "vehicle/engine_diesel_drive"
+  ],
+  "loop": true
+ },
+ "engine_truck": {
+  "subtitle": "Truck engine",
+  "files": [
+   "vehicle/engine_truck"
+  ],
+  "loop": true
+ },
+ "turret_servo": {
+  "subtitle": "Turret traverses",
+  "files": [
+   "vehicle/turret_servo"
+  ],
+  "loop": true
+ },
+ "tank_cannon": {
+  "subtitle": "Tank gun fires",
+  "files": [
+   "vehicle/tank_cannon_1",
+   "vehicle/tank_cannon_2",
+   "vehicle/tank_cannon_3"
+  ],
+  "loop": true
+ },
+ "autocannon": {
+  "subtitle": "Autocannon fires",
+  "files": [
+   "vehicle/autocannon_1",
+   "vehicle/autocannon_2",
+   "vehicle/autocannon_3"
+  ],
+  "loop": true
+ },
+ "shell_explode": {
+  "subtitle": "Shell explodes",
+  "files": [
+   "vehicle/shell_explode_1",
+   "vehicle/shell_explode_2",
+   "vehicle/shell_explode_3"
+  ],
+  "loop": true
+ },
+ "vehicle_explode": {
+  "subtitle": "Vehicle explodes",
+  "files": [
+   "vehicle/vehicle_explode"
+  ],
+  "loop": true
+ },
+ "ricochet": {
+  "subtitle": "Ricochet",
+  "files": [
+   "vehicle/ricochet_1",
+   "vehicle/ricochet_2",
+   "vehicle/ricochet_3",
+   "vehicle/ricochet_4",
+   "vehicle/ricochet_5",
+   "vehicle/ricochet_6"
+  ],
+  "loop": true
+ },
+ "armor_hit": {
+  "subtitle": "Bullet hits armour",
+  "files": [
+   "vehicle/armor_hit_1",
+   "vehicle/armor_hit_2",
+   "vehicle/armor_hit_3",
+   "vehicle/armor_hit_4",
+   "vehicle/armor_hit_5",
+   "vehicle/armor_hit_6"
+  ],
+  "loop": true
+ },
+ "cannon_reload": {
+  "subtitle": "Gun breech closes",
+  "files": [
+   "vehicle/cannon_reload"
+  ],
+  "loop": true
+ },
+ "vehicle_mg": {
+  "subtitle": "Machine gun fires",
+  "files": [
+   "vehicle/mg_1",
+   "vehicle/mg_2",
+   "vehicle/mg_3",
+   "vehicle/mg_4",
+   "vehicle/mg_5",
+   "vehicle/mg_6"
+  ],
+  "loop": true
+ },
+ "vehicle_hmg": {
+  "subtitle": "Heavy machine gun fires",
+  "files": [
+   "vehicle/hmg_1",
+   "vehicle/hmg_2",
+   "vehicle/hmg_3"
+  ],
+  "loop": true
+ }
+}

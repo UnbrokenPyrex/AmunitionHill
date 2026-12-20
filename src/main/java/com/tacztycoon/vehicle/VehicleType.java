@@ -9,10 +9,10 @@ import java.util.List;
  */
 public enum VehicleType {
     //            id               width height  hp   bullets expl.  speed  accel   turn tracked step  fuel  burn   turret  amphib
-    BATTLE_TANK("battle_tank", 3.4F, 2.7F, 900.0F, 0.04F, 0.55F, 0.36D, 0.014D, 2.4F, true, 1.6F, 4000, 0.45D, 2.2F, false),
-    APC("apc", 3.0F, 2.4F, 480.0F, 0.12F, 0.8F, 0.5D, 0.02D, 2.8F, false, 1.25F, 3500, 0.3D, 4.0F, true),
-    UTILITY_TRUCK("utility_truck", 2.3F, 2.0F, 240.0F, 0.3F, 1.0F, 0.62D, 0.028D, 4.2F, false, 1.1F, 3000, 0.22D, 6.0F, false),
-    TECHNICAL("technical", 2.1F, 1.9F, 150.0F, 0.7F, 1.2F, 0.7D, 0.034D, 4.8F, false, 1.05F, 2000, 0.18D, 7.0F, false);
+    BATTLE_TANK("battle_tank", 3.4F, 2.7F, 900.0F, 0.04F, 0.55F, 0.4D, 0.015D, 2.6F, true, 1.6F, 4000, 0.45D, 2.4F, false),
+    APC("apc", 3.0F, 2.4F, 480.0F, 0.12F, 0.8F, 0.55D, 0.021D, 3.0F, false, 1.25F, 3500, 0.3D, 4.0F, true),
+    UTILITY_TRUCK("utility_truck", 2.3F, 2.0F, 240.0F, 0.3F, 1.0F, 0.68D, 0.03D, 4.2F, false, 1.1F, 3000, 0.22D, 6.0F, false),
+    TECHNICAL("technical", 2.1F, 1.9F, 150.0F, 0.7F, 1.2F, 0.78D, 0.036D, 4.8F, false, 1.05F, 2000, 0.18D, 7.0F, false);
 
     public final String id;
     public final float width;

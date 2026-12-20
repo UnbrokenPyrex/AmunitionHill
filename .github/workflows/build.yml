@@ -554,6 +554,14 @@ jobs:
             sleep 2
             echo "ride TycoonCI mount @e[type=tacztycoon:battle_tank,limit=1]" | cmd
             sleep 2; away; shot 97_tank_driver
+            # the crew views: the gunner's sight (then zoomed in), firing through it, the commander's cupola
+            xdotool key x; sleep 1.5; shot 97b_tank_gunner_sight
+            xdotool click 4; sleep 0.3; xdotool click 4; sleep 0.8; shot 97c_tank_gunner_zoom
+            xdotool mousedown 1; sleep 0.2; xdotool mouseup 1; sleep 0.1; shot 97d_tank_gunner_fire
+            sleep 0.5; shot 97d2_tank_gunner_fire_after
+            xdotool click 5; sleep 0.2; xdotool click 5; sleep 0.3
+            xdotool key x; sleep 1.5; shot 97e_tank_commander
+            xdotool key x; sleep 1.2
             echo "data get entity @e[type=tacztycoon:battle_tank,limit=1] Pos" | cmd
             xdotool keydown w; sleep 2.5; xdotool keyup w
             xdotool keydown a; sleep 1.0; xdotool keyup a
@@ -563,6 +571,19 @@ jobs:
             xdotool mousedown 1; sleep 0.25; xdotool mouseup 1; sleep 0.15; shot 99_tank_fire
             sleep 1; shot 99_tank_fire_after 0.6
             xdotool key F5; sleep 0.3; xdotool key F5; sleep 0.5
+            echo "ride TycoonCI dismount" | cmd
+            sleep 1
+            # inside the trucks: the utility truck's cab, the technical's pintle gun
+            echo "ride TycoonCI mount @e[type=tacztycoon:utility_truck,limit=1]" | cmd
+            sleep 2; shot 97f_truck_driver
+            echo "ride TycoonCI dismount" | cmd
+            sleep 0.5
+            echo "ride TycoonCI mount @e[type=tacztycoon:technical,limit=1]" | cmd
+            sleep 1.5; xdotool key x; sleep 1.5; shot 97g_technical_gunner
+            echo "ride TycoonCI dismount" | cmd
+            sleep 0.5
+            echo "ride TycoonCI mount @e[type=tacztycoon:apc,limit=1]" | cmd
+            sleep 2; shot 97h_apc_driver
             echo "ride TycoonCI dismount" | cmd
             sleep 1
             echo "kill @e[tag=vshow]" | cmd

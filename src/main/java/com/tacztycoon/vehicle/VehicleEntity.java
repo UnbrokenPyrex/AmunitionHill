@@ -111,6 +111,26 @@ public class VehicleEntity extends Entity {
     public float prevCmgPitch;
     public int hurtFlash;
     private Object engineSound;
+    // ---- client feel: smoothed ride height (steps become ramps), terrain tilt, squat, gun recoil, camera shake
+    public float smoothY;
+    public float prevSmoothY;
+    public float tiltPitch;
+    public float prevTiltPitch;
+    public float tiltRoll;
+    public float prevTiltRoll;
+    public float squat;
+    public float prevSquat;
+    public final float[] recoil = new float[3];
+    public final float[] prevRecoil = new float[3];
+    public float shake;
+    /** Ticks since each weapon last fired here (client), for effects that follow a shot. */
+    public final int[] sinceShot = {999, 999, 999};
+    private boolean smoothInit;
+    private double lastSpeedSeen;
+    // ---- driving state shared by the driver's client and the server
+    private float yawVel;
+    /** Throttle as last applied (for the engine sound and exhaust), -1..1. */
+    public float throttleNow;
     // ---- server
     private final int[] cooldown = new int[3];
     private final Map<UUID, Integer> buttons = new HashMap<>();
@@ -236,6 +256,16 @@ public class VehicleEntity extends Entity {
 
     public double speed() {
         return speed;
+    }
+
+    /** Client: signed speed as seen here (the driver's own, or measured from movement for everyone else's). */
+    public double seenSpeed() {
+        return lastSpeedSeen;
+    }
+
+    /** Client: how hard it is pulling away right now (the nose-up squat), 0 when cruising or idle. */
+    public float pulling() {
+        return Math.max(0.0F, squat);
     }
 
     private boolean creativeDriver() {
@@ -384,10 +414,15 @@ public class VehicleEntity extends Entity {
             local = turretTransform(local, turretYaw());
         }
         Vec3 w = toWorld(local);
+        if (level().isClientSide) {
+            w = w.add(0, rideOffset(1.0F), 0);
+        }
         move.accept(passenger, w.x, w.y, w.z);
-        // riders turn with the hull
+        // the driver and passengers turn with the hull; gunners and commanders keep their aim on the world (a
+        // stabilised turret: it traverses to hold where they look while the hull turns under it)
         float dy = Mth.wrapDegrees(getYRot() - lastYaw);
-        if (dy != 0.0F && level().isClientSide) {
+        boolean stabilised = seat.role().equals("gunner") || seat.role().equals("commander");
+        if (dy != 0.0F && level().isClientSide && !stabilised) {
             passenger.setYRot(passenger.getYRot() + dy);
             passenger.setYHeadRot(passenger.getYHeadRot() + dy);
         }
@@ -444,7 +479,7 @@ public class VehicleEntity extends Entity {
     }
 
     /** A point (or with dir = true, a direction) on a part, moved by the part's current rotation, in the vehicle frame. */
-    Vec3 partTransform(String part, Vec3 p, boolean dir) {
+    public Vec3 partTransform(String part, Vec3 p, boolean dir) {
         Vec3 v = p;
         if (part.equals("gun")) {
             Vec3 piv = dir ? Vec3.ZERO : pivot("gun");
@@ -468,6 +503,16 @@ public class VehicleEntity extends Entity {
 
     Vec3 dirToWorld(Vec3 local) {
         return rotY(local, -getYRot());
+    }
+
+    /** A point of the hull (vehicle frame) in the world, for effects. */
+    public Vec3 partTransformWorld(double x, double y, double z) {
+        return toWorld(new Vec3(x, y, z));
+    }
+
+    /** A direction in the vehicle frame turned into the world. */
+    public Vec3 dirWorld(double x, double y, double z) {
+        return dirToWorld(new Vec3(x, y, z));
     }
 
     public Vec3 muzzle(VehicleGeometry.Weapon w) {
@@ -497,6 +542,9 @@ public class VehicleEntity extends Entity {
         if (hurtFlash > 0) {
             hurtFlash--;
         }
+        if (tickCount % 2 == 0 || isControlledByLocalInstance()) {
+            measureGround();
+        }
         if (level().isClientSide) {
             if (isControlledByLocalInstance()) {
                 lerpSteps = 0;
@@ -507,6 +555,7 @@ public class VehicleEntity extends Entity {
                 tickLerp();
             }
             animate(ox, oz, oyaw);
+            feel();
             ClientHooks.engine(this);
             if (getHealth() < type.maxHealth * 0.3F && random.nextInt(3) == 0) {
                 Vec3 p = toWorld(new Vec3(0, type.height * 0.8, -type.width * 0.2));
@@ -529,21 +578,48 @@ public class VehicleEntity extends Entity {
         }
     }
 
-    /** Throttle -1..1, steer -1 (right) .. 1 (left), brake. */
+    /**
+     * Throttle -1..1, steer -1 (right) .. 1 (left), brake (space).
+     * <p>
+     * Feels like a heavy vehicle rather than a cursor: the engine pulls hard from a standstill and runs out of breath near
+     * top speed, pressing the other way brakes before it reverses, letting go coasts down, hills slow it going up and
+     * speed it going down, and turning builds up and settles instead of snapping. Wheels steer only when rolling and
+     * understeer at speed; tracks pivot on the spot and turn slower the faster they go.
+     */
     void drive(float throttle, float steer, boolean brake) {
         if (needsFuel() && getFuel() <= 0 && !creativeDriver()) {
             throttle = 0.0F;
         }
-        double target = throttle > 0 ? type.maxSpeed * throttle : (throttle < 0 ? type.maxSpeed * 0.45D * throttle : 0.0D);
-        if (throttle != 0.0F) {
-            speed += Mth.clamp(target - speed, -type.accel * 1.6D, type.accel);
+        throttleNow = throttle;
+        double max = type.maxSpeed;
+        double reverseMax = max * 0.45D;
+        double a = type.accel;
+        double frac = Mth.clamp(Math.abs(speed) / max, 0.0D, 1.0D);
+        if (throttle > 0.0F) {
+            if (speed < -0.005D) {
+                speed = Math.min(0.0D, speed + a * 2.6D); // braking out of reverse
+            } else {
+                speed += a * throttle * (1.25D - 0.95D * frac * frac);
+            }
+        } else if (throttle < 0.0F) {
+            if (speed > 0.005D) {
+                speed = Math.max(0.0D, speed - a * 2.6D); // brakes first
+            } else {
+                double rf = Mth.clamp(-speed / reverseMax, 0.0D, 1.0D);
+                speed -= a * 0.7D * -throttle * (1.1D - rf * rf);
+            }
         } else {
-            speed *= 0.93D;
+            // coasting: rolling resistance and engine braking (tracks bite harder)
+            speed *= type.tracked ? 0.935D : 0.965D;
+            speed -= Math.signum(speed) * Math.min(Math.abs(speed), a * 0.15D);
         }
         if (brake) {
-            speed *= 0.8D;
+            speed -= Math.signum(speed) * Math.min(Math.abs(speed), a * 3.5D);
         }
-        if (Math.abs(speed) < 0.002D) {
+        // hills: climbing costs speed, rolling down gains it
+        speed -= Math.sin(Math.toRadians(groundPitch)) * 0.012D;
+        speed = Mth.clamp(speed, -reverseMax, max);
+        if (Math.abs(speed) < 0.0015D && throttle == 0.0F) {
             speed = 0.0D;
         }
         double depth = getFluidHeight(FluidTags.WATER);
@@ -551,13 +627,20 @@ public class VehicleEntity extends Entity {
         if (deep) {
             speed = type.amphibious ? Mth.clamp(speed, -0.08D, 0.16D) : speed * 0.6D;
         }
-        float turn;
+        // steering: a yaw rate that builds up and settles
+        float want;
         if (type.tracked) {
-            turn = steer * type.turnRate * (Math.abs(speed) > 0.05D ? 0.8F : 1.0F);
+            want = steer * type.turnRate * (float) (1.0D - 0.4D * frac);
         } else {
-            turn = steer * type.turnRate * (float) Mth.clamp(Math.abs(speed) / 0.18D, 0.0D, 1.0D) * (speed < 0 ? -1.0F : 1.0F);
+            double roll = Mth.clamp(Math.abs(speed) / (max * 0.22D), 0.0D, 1.0D);   // needs to roll to steer
+            double under = 1.0D - 0.45D * Math.max(0.0D, frac - 0.4D) / 0.6D;         // understeer at speed
+            want = steer * type.turnRate * (float) (roll * under) * (speed < 0 ? -1.0F : 1.0F);
         }
-        setYRot(getYRot() - turn);
+        yawVel += (want - yawVel) * (type.tracked ? 0.22F : 0.3F);
+        if (Math.abs(yawVel) < 0.01F && steer == 0.0F) {
+            yawVel = 0.0F;
+        }
+        setYRot(getYRot() - yawVel);
         float yawRad = getYRot() * Mth.DEG_TO_RAD;
         Vec3 fwd = new Vec3(-Mth.sin(yawRad), 0.0D, Mth.cos(yawRad));
         double vy = getDeltaMovement().y;
@@ -574,6 +657,43 @@ public class VehicleEntity extends Entity {
         if (horizontalCollision) {
             speed *= 0.55D;
         }
+    }
+
+    /** Ground slope under the vehicle along its length, degrees (nose up positive); both sides compute it. */
+    private float groundPitch;
+    /** Ground slope across, degrees (left side up positive). */
+    private float groundRoll;
+
+    /** Height of the ground under a point of the vehicle (vehicle frame), searching a little above and below. */
+    private double groundAt(double lx, double lz) {
+        Vec3 w = toWorld(new Vec3(lx, 0, lz));
+        int bx = Mth.floor(w.x), bz = Mth.floor(w.z);
+        int top = Mth.floor(getY() + type.step + 0.5D);
+        for (int y = top; y >= Mth.floor(getY()) - 3; y--) {
+            BlockPos pos = new BlockPos(bx, y, bz);
+            BlockState st = level().getBlockState(pos);
+            if (!st.isAir()) {
+                net.minecraft.world.phys.shapes.VoxelShape shape = st.getCollisionShape(level(), pos);
+                if (!shape.isEmpty()) {
+                    return y + shape.max(net.minecraft.core.Direction.Axis.Y);
+                }
+            }
+        }
+        return getY() - 1.5D;
+    }
+
+    private void measureGround() {
+        double halfL = type.width * (type == VehicleType.BATTLE_TANK || type == VehicleType.APC ? 0.95D : 0.85D);
+        double halfW = type.width * 0.36D;
+        double f = Math.max(groundAt(-halfW, halfL), groundAt(halfW, halfL));
+        double b = Math.max(groundAt(-halfW, -halfL), groundAt(halfW, -halfL));
+        double l = Math.max(groundAt(halfW, halfL * 0.6D), groundAt(halfW, -halfL * 0.6D));
+        double r = Math.max(groundAt(-halfW, halfL * 0.6D), groundAt(-halfW, -halfL * 0.6D));
+        // a body resting on its highest points: clamp to what the hull could actually lean
+        float p = (float) Math.toDegrees(Math.atan2(f - b, halfL * 2.0D));
+        float ro = (float) Math.toDegrees(Math.atan2(l - r, halfW * 2.0D));
+        groundPitch = Mth.clamp(p, -24.0F, 24.0F);
+        groundRoll = Mth.clamp(ro, -18.0F, 18.0F);
     }
 
     public void setInput(float throttle, float steer, boolean brake) {
@@ -593,6 +713,69 @@ public class VehicleEntity extends Entity {
         distRight += (float) (forward - turn);
         float targetSteer = Mth.clamp(-dYaw * 7.0F * (forward < 0 ? -1 : 1), -30.0F, 30.0F);
         steerAngle += (targetSteer - steerAngle) * 0.35F;
+    }
+
+    /** Client: smooth the ride (a 1-block step becomes a short ramp), lean with the ground, squat under throttle. */
+    private void feel() {
+        prevSmoothY = smoothY;
+        prevTiltPitch = tiltPitch;
+        prevTiltRoll = tiltRoll;
+        prevSquat = squat;
+        for (int i = 0; i < recoil.length; i++) {
+            prevRecoil[i] = recoil[i];
+            recoil[i] *= i == 0 && !weapons.isEmpty() && VehicleType.Gun.of(weapons.get(0).kind()) == VehicleType.Gun.CANNON ? 0.82F : 0.6F;
+            if (sinceShot[i] < 999) {
+                sinceShot[i]++;
+            }
+        }
+        shake *= 0.8F;
+        float y = (float) getY();
+        if (!smoothInit || Math.abs(y - smoothY) > 4.0F) {
+            smoothY = prevSmoothY = y;
+            smoothInit = true;
+        } else {
+            float d = y - smoothY;
+            // climb a step over a few ticks, drop a little faster (it fell)
+            smoothY += d > 0 ? Math.min(d, Math.max(0.12F, d * 0.32F)) : Math.max(d, Math.min(-0.2F, d * 0.5F));
+        }
+        tiltPitch += (groundPitch - tiltPitch) * 0.25F;
+        tiltRoll += (groundRoll - tiltRoll) * 0.25F;
+        double sp = isControlledByLocalInstance() ? speed : Math.hypot(getX() - xo, getZ() - zo)
+                * Math.signum(((getX() - xo) * -Mth.sin(getYRot() * Mth.DEG_TO_RAD) + (getZ() - zo) * Mth.cos(getYRot() * Mth.DEG_TO_RAD)));
+        double accel = sp - lastSpeedSeen;
+        lastSpeedSeen = sp;
+        // nose lifts when it pulls away, dips when it brakes
+        float target = (float) Mth.clamp(accel * (type.tracked ? 90.0D : 60.0D), -3.0D, 3.0D);
+        squat += (target - squat) * 0.2F;
+    }
+
+    /** Client: a weapon fired here (entity event): recoil, a jolt for the crew. */
+    public void onFired(int weapon) {
+        if (weapon < 0 || weapon >= recoil.length) {
+            return;
+        }
+        recoil[weapon] = 1.0F;
+        sinceShot[weapon] = 0;
+        VehicleType.Gun g = weapon < weapons.size() ? VehicleType.Gun.of(weapons.get(weapon).kind()) : VehicleType.Gun.MG;
+        shake = Math.max(shake, switch (g) {
+            case CANNON -> 1.0F;
+            case AUTOCANNON -> 0.35F;
+            case HMG -> 0.12F;
+            default -> 0.06F;
+        });
+        if (g == VehicleType.Gun.CANNON) {
+            squat -= 2.5F; // the whole tank rocks back
+        }
+        ClientHooks.fired(this, weapon);
+    }
+
+    /** Visual ride height offset (client), for the renderer and the crew's eyes. */
+    public float rideOffset(float pt) {
+        return Mth.lerp(pt, prevSmoothY, smoothY) - (float) Mth.lerp(pt, yo, getY());
+    }
+
+    public float groundPitch() {
+        return groundPitch;
     }
 
     private void tickLerp() {
@@ -622,6 +805,11 @@ public class VehicleEntity extends Entity {
         for (int i = 0; i < cooldown.length; i++) {
             if (cooldown[i] > 0) {
                 cooldown[i]--;
+                // the loader slams the next round home a moment before the gun is ready
+                if (cooldown[i] == 22 && i < weapons.size() && VehicleType.Gun.of(weapons.get(i).kind()) == VehicleType.Gun.CANNON) {
+                    level().playSound(null, getX(), getY() + 1.5D, getZ(), ModSounds.CANNON_RELOAD.get(), SoundSource.HOSTILE, 1.1F,
+                            0.95F + random.nextFloat() * 0.1F);
+                }
             }
         }
         if (!weapons.isEmpty()) {
@@ -749,6 +937,7 @@ public class VehicleEntity extends Entity {
             setAmmo(i, ammo(i) - 1);
         }
         cooldown[i] = g.cooldown;
+        level().broadcastEntityEvent(this, (byte) (20 + i));
         Vec3 from = muzzle(w);
         Vec3 dir = aimPoint != null ? aimPoint.subtract(from).normalize() : aimDir(w);
         dir = spread(dir, g.spread);
@@ -760,8 +949,6 @@ public class VehicleEntity extends Entity {
                 shell.setPos(from.x, from.y, from.z);
                 shell.setDeltaMovement(dir.scale(g.speed));
                 sl.addFreshEntity(shell);
-                sl.sendParticles(ParticleTypes.EXPLOSION, from.x, from.y, from.z, 1, 0, 0, 0, 0);
-                sl.sendParticles(ParticleTypes.LARGE_SMOKE, from.x, from.y, from.z, g == VehicleType.Gun.CANNON ? 14 : 3, 0.3, 0.3, 0.3, 0.05);
                 sl.playSound(null, from.x, from.y, from.z, g == VehicleType.Gun.CANNON ? ModSounds.TANK_CANNON.get() : ModSounds.AUTOCANNON.get(),
                         SoundSource.HOSTILE, g == VehicleType.Gun.CANNON ? 6.0F : 3.0F, 0.95F + random.nextFloat() * 0.1F);
                 if (g == VehicleType.Gun.CANNON) {
@@ -806,9 +993,8 @@ public class VehicleEntity extends Entity {
             Vec3 p = from.add(d.scale(k / (double) n));
             sl.sendParticles(ModParticles.TRACER.get(), p.x, p.y, p.z, 1, 0, 0, 0, 0);
         }
-        sl.sendParticles(ParticleTypes.FLAME, from.x, from.y, from.z, 1, 0.02, 0.02, 0.02, 0.0);
-        sl.playSound(null, from.x, from.y, from.z, ModSounds.VEHICLE_MG.get(), SoundSource.HOSTILE, g == VehicleType.Gun.HMG ? 2.5F : 1.8F,
-                (g == VehicleType.Gun.HMG ? 0.9F : 1.15F) + random.nextFloat() * 0.1F);
+        sl.playSound(null, from.x, from.y, from.z, g == VehicleType.Gun.HMG ? ModSounds.VEHICLE_HMG.get() : ModSounds.VEHICLE_MG.get(),
+                SoundSource.HOSTILE, g == VehicleType.Gun.HMG ? 3.0F : 2.2F, 0.95F + random.nextFloat() * 0.1F);
     }
 
     static Item item(String id) {
@@ -1076,6 +1262,10 @@ public class VehicleEntity extends Entity {
             Vec3 p = source.getSourcePosition();
             Vec3 hit = getBoundingBox().getCenter().add(p.subtract(getBoundingBox().getCenter()).normalize().scale(type.width * 0.45D));
             sl.sendParticles(ParticleTypes.CRIT, hit.x, hit.y, hit.z, 4, 0.1, 0.1, 0.1, 0.25);
+            sl.playSound(null, hit.x, hit.y, hit.z, ModSounds.ARMOR_HIT.get(), SoundSource.HOSTILE, 1.2F, 0.9F + random.nextFloat() * 0.25F);
+            if (random.nextFloat() < 0.35F) {
+                sl.playSound(null, hit.x, hit.y, hit.z, ModSounds.RICOCHET.get(), SoundSource.HOSTILE, 1.0F, 0.9F + random.nextFloat() * 0.3F);
+            }
         }
         if (getHealth() <= 0.0F) {
             destroy(source);
@@ -1087,6 +1277,8 @@ public class VehicleEntity extends Entity {
     public void handleEntityEvent(byte id) {
         if (id == 2) {
             hurtFlash = 6;
+        } else if (id >= 20 && id < 23) {
+            onFired(id - 20);
         } else {
             super.handleEntityEvent(id);
         }
@@ -1108,6 +1300,7 @@ public class VehicleEntity extends Entity {
             default -> 3.0F;
         };
         sl.explode(this, getX(), getY() + type.height * 0.5D, getZ(), power, false, Level.ExplosionInteraction.NONE);
+        sl.playSound(null, getX(), getY() + 1.0D, getZ(), ModSounds.VEHICLE_EXPLODE.get(), SoundSource.HOSTILE, 7.0F, 0.9F + random.nextFloat() * 0.15F);
         if (isZombie()) {
             com.tacztycoon.wave.WaveManager.vehicleDestroyed(this);
             Entity killer = source != null ? source.getEntity() : null;
@@ -1339,6 +1532,16 @@ public class VehicleEntity extends Entity {
         };
         static java.util.function.Consumer<VehicleEntity> engine = v -> {
         };
+        static java.util.function.ObjIntConsumer<VehicleEntity> fired = (v, w) -> {
+        };
+
+        public static void installFired(java.util.function.ObjIntConsumer<VehicleEntity> onFired) {
+            fired = onFired;
+        }
+
+        static void fired(VehicleEntity v, int weapon) {
+            fired.accept(v, weapon);
+        }
 
         public static void install(java.util.function.Consumer<VehicleEntity> readInput, java.util.function.Consumer<VehicleEntity> engineSound) {
             input = readInput;

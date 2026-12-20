@@ -2607,6 +2607,8 @@ LANG.update({
     'hud.tacztycoon.vehicle_armour': 'Armour %s / %s', 'hud.tacztycoon.vehicle_fuel': 'Fuel %s / %s',
     'hud.tacztycoon.vehicle_fuel_off': 'No fuel needed', 'hud.tacztycoon.vehicle_speed': '%s km/h',
     'hud.tacztycoon.vehicle_keys': '%s: switch seat   Shift: get out',
+    'hud.tacztycoon.vehicle_zoom': 'Scroll: zoom the sight',
+    'hud.tacztycoon.vehicle_ready': 'READY',
     'key.tacztycoon.switch_seat': 'Switch vehicle seat', 'key.categories.tacztycoon': 'TaCZ Tycoon',
     'message.tacztycoon.enemy_vehicle': 'A zombie %s joins the horde!',
     'message.tacztycoon.vehicle_bounty': 'Wrecked a zombie %s: +%s',
@@ -4064,6 +4066,14 @@ def write_v7(write_3d, item_model, tex_dir):
     sounds = OrderedDict()
     for snd, sub in SOUND_SUBTITLES.items():
         sounds[snd] = {'subtitle': f'subtitles.{MODID}.{snd}', 'sounds': [{'name': f'{MODID}:{snd}'}]}
+    # vehicles: outside recordings, cut by tools/vehicle_sounds.py (they replace the synthesized engines and guns)
+    vpath = os.path.join(os.path.dirname(__file__), 'data', 'vehicle_sounds.json')
+    if os.path.exists(vpath):
+        for ev, spec in json.load(open(vpath)).items():
+            sounds[ev] = {'subtitle': f'subtitles.{MODID}.{ev}',
+                          'sounds': [dict({'name': f'{MODID}:{f}'}, **({} if spec['loop'] else {'attenuation_distance': 64}))
+                                     for f in spec['files']]}
+            LANG[f'subtitles.{MODID}.{ev}'] = spec['subtitle']
     sounds['music.horde_night'] = {'sounds': [{'name': f'{MODID}:music/horde_night', 'stream': True}]}
     write_json(os.path.join(ASSETS, 'sounds.json'), sounds)
     if not os.path.exists(os.path.join(ASSETS, 'sounds', 'music', 'horde_night.ogg')):
