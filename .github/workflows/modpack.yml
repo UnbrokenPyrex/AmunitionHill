@@ -198,6 +198,8 @@ jobs:
           cd ..
           mkdir -p client/mods
           python3 .github/scripts/modpack_client.py build/Ammunition-Hill-*.mrpack client
+          # a leftover pack-version file from 2.14.2-2.15.0 (it made identical installs refuse each other): must be ignored now
+          printf '0.0.0-stale\n' > client/config/ammunition_hill_version.txt
           ls client/mods | wc -l
           mkdir -p client/kubejs/client_scripts
           cat > client/kubejs/client_scripts/ci_keys.js <<'JS'
@@ -455,13 +457,13 @@ jobs:
             echo "::error::the sync guard left out pack recipes (above): either they are broken or the guard is wrong about them"; exit 1
           fi
           grep -q "recipes can be sent to players" srv/logs/latest.log || { echo "::error::the recipe sync guard did not run"; exit 1; }
-          echo "===== Network versions (a friend on another pack version is refused with Forge's mismatch screen) ====="
-          V=$(cat modpack/VERSION)
+          echo "===== Network versions (both sides must agree; a stale pack-version file on the client must not matter) ====="
           grep -ah "network version" srv/logs/latest.log client/logs/latest.log 2>/dev/null | sed 's/.*\]: //' | sort | uniq -c
-          for side in srv client; do
-            for mod in "TaCZ Tycoon" "Dusk Legion"; do
-              grep -q "$mod network version: .*(Ammunition Hill $V)" $side/logs/latest.log || { echo "::error::$side: $mod does not carry the pack version $V in its network version"; exit 1; }
-            done
+          for mod in "TaCZ Tycoon" "Dusk Legion"; do
+            a=$(grep -ah "$mod network version: " srv/logs/latest.log | sed 's/.*network version: //' | head -n 1)
+            b=$(grep -ah "$mod network version: " client/logs/latest.log | sed 's/.*network version: //' | head -n 1)
+            [ -n "$a" ] && [ "$a" = "$b" ] || { echo "::error::$mod network versions differ or are missing: server '$a', client '$b'"; exit 1; }
+            case "$a" in *"("*) echo "::error::$mod network version still carries more than the jar version: $a"; exit 1 ;; esac
           done
           echo "===== Backpack ammo ====="
           grep -h "stashed\|rounds out of their\|No backpack" srv/logs/latest.log | cut -c1-200 | head -n 5 || true
