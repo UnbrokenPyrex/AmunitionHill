@@ -1,0 +1,24 @@
+{
+  "_about": "Outside recordings used for vehicle sounds. Freesound entries are fetched as their public preview by .github/scripts/fetch_sounds.py, which records each one's author and licence (CC0 and CC BY only). Credits: SOUND_CREDITS.md.",
+  "freesound": [
+    161897, 161892, 161888, 161895, 161890, 161887, 161886, 161894,
+    161896, 161893, 161891, 161889,
+    161340, 161341, 161342, 161343, 161344, 161345,
+    855898, 855896, 855893, 855798,
+    486047, 486049, 486045, 486044, 486042,
+    675955, 675953, 675946, 675949, 675951,
+    152908, 345336, 425845, 276477,
+    127733, 127724,
+    485355, 366123, 322021,
+    568003
+  ],
+  "files": [
+    {"key": "kenney_impact", "url": "https://codeload.github.com/Loppansson/kenney-impact-sounds-for-godot/zip/refs/heads/main",
+     "fallback": "https://codeload.github.com/Loppansson/kenney-impact-sounds-for-godot/zip/refs/heads/master",
+     "author": "Kenney (kenney.nl)", "license": "CC0", "page": "https://kenney.nl/assets/impact-sounds"},
+    {"key": "oga_metal_interactions", "url": "https://opengameart.org/sites/default/files/metal_interactions.7z",
+     "author": "qubodup (Iwan Gabovitch)", "license": "CC0", "page": "https://opengameart.org/content/metal-interactions"},
+    {"key": "oga_qubodup_impact", "url": "https://opengameart.org/sites/default/files/qubodupImpact.7z",
+     "author": "qubodup (Iwan Gabovitch)", "license": "CC0", "page": "https://opengameart.org/content/impact"}
+  ]
+}

@@ -1,0 +1,39 @@
+name: Fetch outside sounds
+# Downloads the recordings listed in tools/sound_sources.json (with their licences) onto the sound-raw branch,
+# where tools/vehicle_sounds.py picks them up. Runs when the list changes.
+on:
+  push:
+    paths: ['tools/sound_sources.json', '.github/scripts/fetch_sounds.py', '.github/workflows/fetch-sounds.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: python3 .github/scripts/fetch_sounds.py tools/sound_sources.json /tmp/raw
+      - name: Unpack archives
+        run: |
+          cd /tmp/raw
+          for z in *.zip; do [ -f "$z" ] && mkdir -p "${z%.zip}" && unzip -q -o "$z" -d "${z%.zip}" && rm "$z"; done
+          for z in *.7z; do [ -f "$z" ] && mkdir -p "${z%.7z}" && 7z x -y -o"${z%.7z}" "$z" > /dev/null && rm "$z"; done
+          find . -type f | sort | head -n 400
+          du -sh .
+      - name: Store on sound-raw
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git fetch origin sound-raw || true
+          mkdir -p /tmp/w && cd /tmp/w
+          if git -C $GITHUB_WORKSPACE rev-parse --verify origin/sound-raw >/dev/null 2>&1; then
+            git -C $GITHUB_WORKSPACE worktree add /tmp/w/b origin/sound-raw
+            cd /tmp/w/b && git checkout -b sound-raw
+          else
+            git -C $GITHUB_WORKSPACE worktree add --detach /tmp/w/b
+            cd /tmp/w/b && git checkout --orphan sound-raw && git rm -rf -q . || true
+          fi
+          rm -rf raw && cp -r /tmp/raw raw
+          git add -A raw
+          git commit -q -m "Outside sounds from ${GITHUB_SHA::8}" || echo "nothing new"
+          git push origin sound-raw
