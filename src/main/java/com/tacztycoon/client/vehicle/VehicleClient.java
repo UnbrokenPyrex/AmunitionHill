@@ -56,18 +56,28 @@ public final class VehicleClient {
         net.minecraft.world.phys.Vec3 side = new net.minecraft.world.phys.Vec3(d.z, 0, -d.x).normalize();
         switch (g) {
             case CANNON -> {
+                // seen from inside (any crew seat, first person) the cloud starts further out and is lighter, so it
+                // clears the sight instead of filling it with smoke sprites; the HUD's haze does the rest
+                net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+                boolean inside = mc.player != null && mc.player.getVehicle() == v && mc.options.getCameraType().isFirstPerson();
                 lvl.addParticle(net.minecraft.core.particles.ParticleTypes.FLASH, m.x, m.y, m.z, 0, 0, 0);
-                lvl.addParticle(net.minecraft.core.particles.ParticleTypes.EXPLOSION, m.x + d.x * 0.8, m.y + d.y * 0.8, m.z + d.z * 0.8, 0, 0, 0);
+                if (!inside) {
+                    lvl.addParticle(net.minecraft.core.particles.ParticleTypes.EXPLOSION, m.x + d.x * 0.8, m.y + d.y * 0.8, m.z + d.z * 0.8, 0, 0, 0);
+                }
                 for (int k = 0; k < 10; k++) {
                     double sp = 0.2D + r.nextDouble() * 0.5D;
                     lvl.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, m.x, m.y, m.z,
                             d.x * sp + r.nextGaussian() * 0.04, d.y * sp + r.nextGaussian() * 0.04, d.z * sp + r.nextGaussian() * 0.04);
                 }
-                for (int k = 0; k < 34; k++) {
-                    double sp = 0.12D + r.nextDouble() * 0.6D;
+                int puffs = inside ? 14 : 34;
+                double out = inside ? 2.5D : 0.0D;
+                for (int k = 0; k < puffs; k++) {
+                    double sp = (inside ? 0.35D : 0.12D) + r.nextDouble() * 0.6D;
                     double j = 0.28D;
-                    lvl.addParticle(k % 3 == 0 ? net.minecraft.core.particles.ParticleTypes.CLOUD : net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE,
-                            m.x, m.y, m.z, (d.x + r.nextGaussian() * j) * sp, (d.y + r.nextGaussian() * j) * sp + 0.02, (d.z + r.nextGaussian() * j) * sp);
+                    boolean light = inside || k % 3 == 0;
+                    lvl.addParticle(light ? net.minecraft.core.particles.ParticleTypes.CLOUD : net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE,
+                            m.x + d.x * out, m.y + d.y * out, m.z + d.z * out,
+                            (d.x + r.nextGaussian() * j) * sp, (d.y + r.nextGaussian() * j) * sp + 0.02, (d.z + r.nextGaussian() * j) * sp);
                 }
                 // muzzle brake: two jets out sideways
                 for (int sgn = -1; sgn <= 1; sgn += 2) {

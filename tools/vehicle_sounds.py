@@ -259,18 +259,49 @@ def hits():
     write('cannon_reload', fade(peak_norm(low_shelf(y, 300, 3.0), -2)), ['oga_metal_interactions'])
 
 
+def shot_peaks(x, min_gap=0.07, below=18.0):
+    """Times of the individual shots in a burst: local peaks of a fine envelope, min_gap apart."""
+    e = 20 * np.log10(env(x, 0.003))
+    top = e.max()
+    out = []
+    i = 1
+    while i < len(e) - 1:
+        if e[i] > top - below and e[i] >= e[i - 1] and e[i] >= e[i + 1]:
+            j = i + int(min_gap / 0.003)
+            k = i + int(np.argmax(e[i:j])) if j > i else i
+            if not out or (k - out[-1]) * 0.003 >= min_gap:
+                out.append(k)
+            i = j
+        else:
+            i += 1
+    return [k * 0.003 for k in out]
+
+
 def guns(raw_has):
-    """Machine guns: single shots from the M240 and .50 recordings when present; the vintage bursts otherwise."""
+    """Machine guns, one shot per sound (the game fires them in quick succession, so bursts build themselves):
+    shots cut out of a clean recorded burst for the light MGs, a .50 BMG single shot for the heavy ones."""
     print('machine guns')
-    if raw_has('fs_854347'):
-        x = trim_onset(load('fs_854347'))
-        for i, r in enumerate([1.0, 0.96, 1.05], start=1):
-            write(f'mg_{i}', fade(peak_norm(decay_to(pitch(x, r), 0.45, 0.25), -2)), ['fs_854347'])
+    if raw_has('fs_482122'):
+        x = load('fs_482122')
+        times = shot_peaks(x)
+        n = 0
+        for t, nxt in zip(times, times[1:] + [times[-1] + 0.12]):
+            s0 = max(0, int((t - 0.004) * SR))
+            span = min(nxt - t, 0.12)
+            seg = fade(x[s0:s0 + int(span * SR)], 0.002, 0.02)
+            if len(seg) < 0.05 * SR:
+                continue
+            y = reverb_tail(peak_norm(low_shelf(seg, 180, 2.0)), 0.45, 0.3, seed=20 + n, lp=4000)
+            n += 1
+            write(f'mg_{n}', fade(peak_norm(decay_to(y, 0.5, 0.3), -2)), ['fs_482122'])
+            if n == 6:
+                break
     if raw_has('fs_668071'):
         x = trim_onset(load('fs_668071'))
-        x = low_shelf(x, 150, 3.0)
-        for i, r in enumerate([1.0, 0.95, 1.06], start=1):
-            write(f'hmg_{i}', fade(peak_norm(decay_to(pitch(x, r), 0.6, 0.3), -1)), ['fs_668071'])
+        x = low_shelf(decay_to(x, 0.3, 0.18), 140, 4.0)
+        for i, r in enumerate([1.0, 0.94, 1.06], start=1):
+            y = reverb_tail(peak_norm(pitch(x, r)), 0.4, 0.16, seed=30 + i, lp=3000)
+            write(f'hmg_{i}', fade(peak_norm(decay_to(y, 0.5, 0.3), -1)), ['fs_668071'])
 
 
 SOUND_EVENTS = {

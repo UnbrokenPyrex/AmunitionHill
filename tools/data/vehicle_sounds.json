@@ -113,10 +113,24 @@
   ],
   "loop": true
  },
+ "vehicle_mg": {
+  "subtitle": "Machine gun fires",
+  "files": [
+   "vehicle/mg_1",
+   "vehicle/mg_2",
+   "vehicle/mg_3",
+   "vehicle/mg_4",
+   "vehicle/mg_5",
+   "vehicle/mg_6"
+  ],
+  "loop": true
+ },
  "vehicle_hmg": {
   "subtitle": "Heavy machine gun fires",
   "files": [
-   "vehicle_mg"
+   "vehicle/hmg_1",
+   "vehicle/hmg_2",
+   "vehicle/hmg_3"
   ],
   "loop": true
  }

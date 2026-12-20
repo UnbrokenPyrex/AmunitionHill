@@ -14,7 +14,9 @@ Vehicle sounds in TaCZ Tycoon are cut, looped and mixed from these recordings (m
 | [WAR-TANK-ENGINE STAND BY-Heavy diesel engine-0004.wav](https://freesound.org/people/JoniHeinonen/sounds/161896/) | JoniHeinonen | CC BY 3.0 | engine_diesel_idle |
 | [WAR-TANK, LEOPARD-ENGINE STAND BY-Leopard 2A4 48000 cc diesel engine close by-0003.wav](https://freesound.org/people/JoniHeinonen/sounds/161897/) | JoniHeinonen | CC BY 3.0 | engine_tank_idle |
 | [RFX_Truck Engine.wav](https://freesound.org/people/willybilly1984/sounds/345336/) | willybilly1984 | CC BY 4.0 | engine_truck |
+| [Clean Machine Gun Burst](https://freesound.org/people/qubodup/sounds/482122/) | qubodup | CC0 1.0 | mg_1, mg_2, mg_3, mg_4, mg_5, mg_6 |
 | [Motor, Small, Fast, Front, 04-01, LOOP.wav](https://freesound.org/people/InspectorJ/sounds/485355/) | InspectorJ | CC BY 4.0 | turret_servo |
+| [50 cal shot.wav](https://freesound.org/people/ajhartman42295/sounds/668071/) | ajhartman42295 | CC0 1.0 | hmg_1, hmg_2, hmg_3 |
 | [S31-15 Shooting gallery; hitting metal targets.wav](https://freesound.org/people/craigsmith/sounds/675951/) | craigsmith | CC0 1.0 | armor_hit_1, armor_hit_2, armor_hit_3, armor_hit_4, armor_hit_5, armor_hit_6 |
 | [S20-02 Rifle ricochets.wav](https://freesound.org/people/craigsmith/sounds/675955/) | craigsmith | CC0 1.0 | ricochet_1, ricochet_2, ricochet_3, ricochet_4, ricochet_5, ricochet_6 |
 | [EOD Explosion](https://freesound.org/people/qubodup/sounds/855798/) | qubodup | CC0 1.0 | shell_explode_1, vehicle_explode |

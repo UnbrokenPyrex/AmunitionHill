@@ -199,7 +199,22 @@
     "subtitle": "subtitles.tacztycoon.vehicle_mg",
     "sounds": [
       {
-        "name": "tacztycoon:vehicle_mg"
+        "name": "tacztycoon:vehicle/mg_1"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_2"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_3"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_4"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_5"
+      },
+      {
+        "name": "tacztycoon:vehicle/mg_6"
       }
     ]
   },
@@ -395,7 +410,13 @@
     "subtitle": "subtitles.tacztycoon.vehicle_hmg",
     "sounds": [
       {
-        "name": "tacztycoon:vehicle_mg"
+        "name": "tacztycoon:vehicle/hmg_1"
+      },
+      {
+        "name": "tacztycoon:vehicle/hmg_2"
+      },
+      {
+        "name": "tacztycoon:vehicle/hmg_3"
       }
     ]
   },

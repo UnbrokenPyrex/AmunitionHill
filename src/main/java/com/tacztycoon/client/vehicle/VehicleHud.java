@@ -24,6 +24,13 @@ public class VehicleHud implements IGuiOverlay {
         Font font = mc.font;
         // what the seat looks through: the gunner's sight or the driver's periscope, under everything else
         VehicleViews.Kind view = VehicleViews.localKind();
+        float haze = VehicleViews.haze(partialTick);
+        if (haze > 0.0F && (view == VehicleViews.Kind.SIGHT || view == VehicleViews.Kind.PERISCOPE)) {
+            // the blast's own smoke and dust in front of the glass: a quick white-out that clears
+            float a = haze * (view == VehicleViews.Kind.SIGHT ? 0.85F : 0.5F);
+            int c = (Math.round(a * 255) << 24) | 0xC8C2B4;
+            g.fill(0, 0, sw, sh, c);
+        }
         if (view == VehicleViews.Kind.SIGHT) {
             sight(g, font, sw, sh);
         } else if (view == VehicleViews.Kind.PERISCOPE) {
@@ -95,9 +102,11 @@ public class VehicleHud implements IGuiOverlay {
         g.fill(0, 0, x0, sh, 0xFF050505);
         g.fill(x0 + size, 0, sw, sh, 0xFF050505);
         String z = String.format("%.1fx", VehicleViews.zoom());
-        g.drawString(font, z, x0 + size / 2 + size / 4, sh / 2 + size / 4, 0xFFE8B13A, false);
-        Component hint = Component.translatable("hud.tacztycoon.vehicle_zoom").withStyle(ChatFormatting.DARK_GRAY);
-        g.drawString(font, hint, x0 + (size - font.width(hint)) / 2, sh - 14, 0xFF777777, false);
+        int zx = x0 + size / 2 + size / 4, zy = sh / 2 + size / 4;
+        g.drawString(font, z, zx, zy, 0xFFE8B13A, false);
+        Component hint = Component.translatable("hud.tacztycoon.vehicle_zoom");
+        int hx = Math.min(zx + font.width(z) / 2 - font.width(hint) / 2, x0 + size - 8 - font.width(hint));
+        g.drawString(font, hint, Math.max(hx, x0 + size / 2 + 8), zy + 11, 0xFF8A8070, false);
     }
 
     /** The driver's periscope: a wide vision slit in a dark armoured frame. */
@@ -149,12 +158,24 @@ public class VehicleHud implements IGuiOverlay {
         int x = Math.round(sp[0]), y = Math.round(sp[1]);
         boolean onTarget = Math.abs(x - sw / 2) <= 3 && Math.abs(y - sh / 2) <= 3;
         int col = onTarget ? 0xFF7CE07C : 0xFFE8B13A;
-        // a broken ring
-        int r = 6;
-        g.fill(x - r, y - 1, x - 2, y, col);
-        g.fill(x + 3, y - 1, x + r + 1, y, col);
-        g.fill(x, y - r, x + 1, y - 2, col);
-        g.fill(x, y + 3, x + 1, y + r + 1, col);
+        boolean inSight = VehicleViews.localKind() == VehicleViews.Kind.SIGHT;
+        if (inSight) {
+            // the reticle is the cross; this just marks where the round really lands
+            g.fill(x - 1, y - 1, x + 2, y + 2, 0xC0101010);
+            g.fill(x, y, x + 1, y + 1, col);
+        } else {
+            // a broken ring
+            int r = 6;
+            g.fill(x - r, y - 1, x - 2, y, col);
+            g.fill(x + 3, y - 1, x + r + 1, y, col);
+            g.fill(x, y - r, x + 1, y - 2, col);
+            g.fill(x, y + 3, x + 1, y + r + 1, col);
+        }
+        if (inSight) {
+            // the gun's state sits in the sight's lower left, opposite the magnification
+            x = (sw - sh) / 2 + sh / 4 + 12;
+            y = sh / 2 + sh / 4 - 9;
+        }
         // reload: a bar under the marker that fills; READY when it is
         VehicleType.Gun gun = VehicleType.Gun.of(wp.kind());
         if (wi == 0 && gun == VehicleType.Gun.CANNON) {

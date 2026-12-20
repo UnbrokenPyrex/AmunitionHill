@@ -61,7 +61,7 @@ public final class VehicleViews {
                     new Eye("hull", -0.45, 1.55, -0.72, Kind.OPEN)),
             "technical", List.of(
                     new Eye("hull", 0.42, 1.42, 0.42, Kind.OPEN),
-                    new Eye("turret", 0.0, 2.28, -2.58, Kind.OPEN),
+                    new Eye("turret", 0.0, 2.52, -2.62, Kind.OPEN),
                     new Eye("hull", -0.42, 1.42, 0.42, Kind.OPEN)));
 
     /** Gunner's sight magnification, cycled with the scroll wheel. */
@@ -71,6 +71,11 @@ public final class VehicleViews {
     private static double lastFov = 70.0D;
     /** Camera shake from guns firing nearby (any vehicle). */
     private static float worldShake;
+    /** Smoke and dust thrown up in front of your own vision block when your vehicle's big gun fires, fading. */
+    private static float haze, prevHaze;
+    /** The seat the local player had last tick, to face the driver forward when they take the wheel. */
+    private static int lastSeat = -1;
+    private static int lastVehicle = -1;
 
     private VehicleViews() {
     }
@@ -193,6 +198,37 @@ public final class VehicleViews {
         double d = mc.player.distanceTo(v);
         float s = mc.player.getVehicle() == v ? strength : strength * (float) Mth.clamp(1.0D - d / 28.0D, 0.0D, 1.0D) * 0.6F;
         worldShake = Math.max(worldShake, s);
+        if (mc.player.getVehicle() == v && strength >= 1.0F) {
+            haze = 1.0F;
+            prevHaze = 1.0F;
+        }
+    }
+
+    /** How much blast haze to draw over the view now (0 to 1). */
+    public static float haze(float pt) {
+        return Mth.lerp(pt, prevHaze, haze);
+    }
+
+    /** Getting into the driver's seat (or switching to it) points your view down the hull, so W goes where you look. */
+    private static void faceForwardOnTakingTheWheel() {
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (p == null || !(p.getVehicle() instanceof VehicleEntity v)) {
+            lastSeat = -1;
+            lastVehicle = -1;
+            return;
+        }
+        int seat = v.seatOf(p);
+        if (seat != lastSeat || v.getId() != lastVehicle) {
+            lastSeat = seat;
+            lastVehicle = v.getId();
+            if (seat == 0 && seat < v.seats().size() && v.seats().get(0).role().equals("driver")) {
+                p.setYRot(v.getYRot());
+                p.yRotO = v.getYRot();
+                p.setYHeadRot(v.getYRot());
+                p.setXRot(8.0F);
+                p.xRotO = 8.0F;
+            }
+        }
     }
 
     @Mod.EventBusSubscriber(modid = TaczTycoon.MODID, value = Dist.CLIENT)
@@ -278,6 +314,9 @@ public final class VehicleViews {
                 if (worldShake < 0.01F) {
                     worldShake = 0.0F;
                 }
+                prevHaze = haze;
+                haze = haze > 0.02F ? haze * 0.86F : 0.0F;
+                faceForwardOnTakingTheWheel();
                 if (localKind() != Kind.SIGHT) {
                     zoom = 0;
                 }
