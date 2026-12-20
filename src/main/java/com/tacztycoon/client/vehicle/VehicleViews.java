@@ -315,7 +315,7 @@ public final class VehicleViews {
                     worldShake = 0.0F;
                 }
                 prevHaze = haze;
-                haze = haze > 0.02F ? haze * 0.86F : 0.0F;
+                haze = haze > 0.02F ? haze * 0.9F : 0.0F;
                 faceForwardOnTakingTheWheel();
                 if (localKind() != Kind.SIGHT) {
                     zoom = 0;

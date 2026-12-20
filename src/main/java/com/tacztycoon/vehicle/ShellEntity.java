@@ -84,7 +84,8 @@ public class ShellEntity extends Projectile implements ItemSupplier {
                 double f = k / (double) n;
                 level().addParticle(com.tacztycoon.registry.ModParticles.TRACER.get(), getX() - v.x * f, getY() - v.y * f, getZ() - v.z * f, 0, 0, 0);
             }
-            if (life % (big() ? 1 : 2) == 0) {
+            // the smoke trail starts clear of the gun, so it does not hang in front of the gunner's sight
+            if (life >= 4 && life % (big() ? 1 : 2) == 0) {
                 level().addParticle(big() ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, getX() - v.x * 0.5, getY() - v.y * 0.5, getZ() - v.z * 0.5, 0, 0, 0);
             }
         }

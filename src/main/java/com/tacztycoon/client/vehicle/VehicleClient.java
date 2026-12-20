@@ -59,18 +59,21 @@ public final class VehicleClient {
                 // seen from inside (any crew seat, first person) the cloud starts further out and is lighter, so it
                 // clears the sight instead of filling it with smoke sprites; the HUD's haze does the rest
                 net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-                boolean inside = mc.player != null && mc.player.getVehicle() == v && mc.options.getCameraType().isFirstPerson();
+                VehicleViews.Kind seen = mc.player != null && mc.player.getVehicle() == v && mc.options.getCameraType().isFirstPerson()
+                        ? VehicleViews.localKind() : null;
+                boolean inside = seen == VehicleViews.Kind.SIGHT || seen == VehicleViews.Kind.PERISCOPE;
                 lvl.addParticle(net.minecraft.core.particles.ParticleTypes.FLASH, m.x, m.y, m.z, 0, 0, 0);
                 if (!inside) {
                     lvl.addParticle(net.minecraft.core.particles.ParticleTypes.EXPLOSION, m.x + d.x * 0.8, m.y + d.y * 0.8, m.z + d.z * 0.8, 0, 0, 0);
                 }
-                for (int k = 0; k < 10; k++) {
+                for (int k = 0; k < (inside ? 0 : 10); k++) {
                     double sp = 0.2D + r.nextDouble() * 0.5D;
                     lvl.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, m.x, m.y, m.z,
                             d.x * sp + r.nextGaussian() * 0.04, d.y * sp + r.nextGaussian() * 0.04, d.z * sp + r.nextGaussian() * 0.04);
                 }
-                int puffs = inside ? 14 : 34;
-                double out = inside ? 2.5D : 0.0D;
+                // through the glass the blast is the haze the HUD draws; the cloud is for everyone looking on
+                int puffs = inside ? 0 : 34;
+                double out = 0.0D;
                 for (int k = 0; k < puffs; k++) {
                     double sp = (inside ? 0.35D : 0.12D) + r.nextDouble() * 0.6D;
                     double j = 0.28D;
