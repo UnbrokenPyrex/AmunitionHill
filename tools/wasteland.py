@@ -229,6 +229,29 @@ def field_radio():
 
 
 
+def ammo_pouch():
+    """An olive-drab canvas ammo pouch: three rounds tucked in loops on top, a flap with a brass snap, webbing straps."""
+    cv = TX.Canvas(32)
+    for x in (9, 14, 19):                                        # the rounds, standing in their loops
+        cv.ascii(['.CC.', 'CccC', 'AAAa', 'BAAa', 'BAAa', 'BAAa', 'BAAa', 'aaaa'], ox=x, oy=2)
+    cv.rect(6, 11, 25, 28, fill='m', hi='l', lo='d')            # pouch body
+    cv.rect(5, 8, 26, 17, fill='l', hi='h', lo='d')             # flap over the top
+    for x, y in ((5, 17), (26, 17)):
+        cv.set(x, y, '.')                                       # rounded flap corners
+    cv.line(7, 9, 24, 9, 'h')
+    cv.rect(14, 14, 17, 17, fill='A', hi='B', lo='a')           # brass snap
+    cv.set(15, 15, 'B')
+    for y in (21, 25):                                          # webbing straps with stitching
+        cv.rect(6, y, 25, y + 1, fill='w', hi='W', lo='w')
+        for x in range(8, 25, 3):
+            cv.set(x, y, 'h')
+    cv.line(7, 27, 24, 27, 'd')
+    cv.outline()
+    return cv.render(TX.pal('#11160c', '#2c3620', '#46552f', '#5f7140', '#7e9258', k='#090c06',
+                            a='#8a6420', A='#c99a3a', B='#f1d27a', w='#30351f', W='#4b5235',
+                            extra={'c': '#a24f2c', 'C': '#d97a4a'}))
+
+
 def uav_uplink():
     """A rugged handheld uplink: a dark tablet with a green radar sweep, a stub antenna and a grip."""
     cv = TX.Canvas(32)
@@ -361,6 +384,16 @@ LANG = OrderedDict({
     'block.tacztycoon.supply_crate.desc': 'Event cargo. The first player to open it secures the event and its cash reward.',
     'block.tacztycoon.zombie_nest': 'Zombie Nest',
     'block.tacztycoon.zombie_nest.desc': 'Keeps sending armed undead while players are near. Destroy it.',
+    'item.tacztycoon.ammo_pouch': 'Ammo Pouch',
+    'item.tacztycoon.ammo_pouch.desc': 'Carries 9 ammo boxes. Keep it anywhere in your inventory: the gun in your hand reloads '
+                                       'straight from it.',
+    'item.tacztycoon.ammo_pouch.boxes': '%s / %s ammo boxes',
+    'item.tacztycoon.ammo_pouch.line': '  %s: %s',
+    'item.tacztycoon.ammo_pouch.unlimited': 'unlimited',
+    'item.tacztycoon.ammo_pouch.any': 'Any ammo',
+    'item.tacztycoon.ammo_pouch.hint': 'Right-click to open it, or right-click an ammo box onto it in your inventory.',
+    'container.tacztycoon.ammo_pouch.boxes': 'Boxes',
+    'container.tacztycoon.ammo_pouch.empty': 'Empty',
     'item.tacztycoon.field_radio': 'Field Radio',
     'item.tacztycoon.field_radio.desc': 'Lists the world events around you: where they are, how long they last and what they pay. '
                                         'Pick one for the HUD to point to.',

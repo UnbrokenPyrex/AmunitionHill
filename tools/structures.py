@@ -760,7 +760,7 @@ STRUCTURES = OrderedDict([
                           'minecraft:birch_forest', 'minecraft:taiga', '#minecraft:is_forest', '#minecraft:is_taiga',
                           {'id': '#forge:is_plains', 'required': False}],
                          'surface_structures', {'absolute': -1}, 'beard_thin', True, 38, 13, 87120364)),
-    ('crash_site', ('Old Crash Site', 'Most land biomes',
+    ('crash_site', ('Old Crash Site', 'Most land biomes (rare)',
                     'Military blueprints and parts, intel; the helicopter wreck to strip', crash_site,
                     ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:desert', 'minecraft:savanna', 'minecraft:taiga',
                      'minecraft:forest', 'minecraft:birch_forest', 'minecraft:snowy_plains', 'minecraft:badlands', 'minecraft:meadow',

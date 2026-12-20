@@ -854,6 +854,20 @@
         },
         {
           "type": "heading",
+          "text": "Carrying it"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:ammo_pouch"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Ammo Pouch**: holds 9 ammo boxes. Right-click it to open, or right-click a box onto it in your inventory. Anywhere in your inventory it feeds the gun in your hand: when the magazine runs low and your pockets hold no rounds that fit, a magazine's worth comes out of the pouch (backpacks work the same way, after pouches)."
+        },
+        {
+          "type": "heading",
           "text": "Grenades"
         },
         {

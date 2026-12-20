@@ -270,6 +270,35 @@
    ]
   },
   {
+   "id": "bc_pouch",
+   "x": 7,
+   "y": 3,
+   "icon": "tacztycoon:ammo_pouch",
+   "title": "Ammo Pouch",
+   "subtitle": "9 boxes on your belt",
+   "text": [
+    "Five leather, a string and an iron nugget sew an Ammo Pouch: it carries 9 ammo boxes.",
+    "Keep it anywhere in your inventory: when your gun runs low it reloads straight from the pouch."
+   ],
+   "needs": [
+    "bc_ammo"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:ammo_pouch",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacz:ammo_box",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "bc_ready",
    "x": 8,
    "y": 2,

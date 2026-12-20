@@ -70,14 +70,23 @@ public final class BackpackAmmo {
         }
         int need = Math.max(1, Math.min(mag, rounds.getMaxStackSize()));
         int got = 0;
-        for (int i = 0; i < inv.getContainerSize() && got < need; i++) {
-            ItemStack bag = inv.getItem(i);
-            if (bag.isEmpty() || TaczCompat.isGun(bag) || TurretAmmo.isAmmo(bag)) {
-                continue;
-            }
-            IItemHandler h = bag.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
-            if (h != null) {
-                got += pull(h, wanted, need - got);
+        ItemStack from = ItemStack.EMPTY;
+        // Ammo Pouches first (that is what they are for), then anything else that carries items (backpacks)
+        for (int pass = 0; pass < 2 && got < need; pass++) {
+            for (int i = 0; i < inv.getContainerSize() && got < need; i++) {
+                ItemStack bag = inv.getItem(i);
+                if (bag.isEmpty() || TaczCompat.isGun(bag) || TurretAmmo.isAmmo(bag)
+                        || (bag.getItem() instanceof com.tacztycoon.item.AmmoPouchItem) != (pass == 0)) {
+                    continue;
+                }
+                IItemHandler h = bag.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
+                if (h != null) {
+                    int n = pull(h, wanted, need - got);
+                    if (n > 0 && from.isEmpty()) {
+                        from = bag;
+                    }
+                    got += n;
+                }
             }
         }
         if (got <= 0) {
@@ -91,10 +100,11 @@ public final class BackpackAmmo {
         ItemStack one = rounds(wanted, 1);
         String key = com.tacztycoon.compat.TaczCompat.nameKey(one);
         Component name = key != null ? Component.translatable(key) : one.getHoverName();
-        p.displayClientMessage(Component.translatable("message.tacztycoon.backpack_ammo", got, name)
+        p.displayClientMessage(Component.translatable("message.tacztycoon.backpack_ammo", got, name, from.getHoverName())
                 .withStyle(ChatFormatting.GRAY), true);
         if (logged++ < 10) {
-            TaczTycoon.LOGGER.info("TaCZ Tycoon: {} took {} {} rounds out of a backpack", p.getScoreboardName(), got, wanted);
+            TaczTycoon.LOGGER.info("TaCZ Tycoon: {} took {} {} rounds out of their {}", p.getScoreboardName(), got, wanted,
+                    from.getHoverName().getString());
         }
     }
 

@@ -962,6 +962,22 @@ jobs:
             xdotool keyup x; sleep 0.4
             shot 204_dusk_cooldowns 0.6
             echo "kill @e[tag=dmark]" | cmd
+            # the Ammo Pouch: open it (a box of 9mm and one of 5.56 inside), then an empty Glock reloads out of it
+            echo "clear TycoonCI" | cmd
+            echo "gamemode survival TycoonCI" | cmd
+            echo "effect give TycoonCI minecraft:resistance 120 4 true" | cmd
+            echo 'item replace entity TycoonCI hotbar.0 with tacz:modern_kinetic_gun{GunId:"tacz:glock_17",GunCurrentAmmoCount:0,GunFireMode:"SEMI",HasBulletInBarrel:0b}' | cmd
+            echo 'item replace entity TycoonCI hotbar.1 with tacztycoon:ammo_pouch{Pouch:{Size:9,Items:[{Slot:0,id:"tacz:ammo_box",Count:1b,tag:{AmmoId:"tacz:9mm",AmmoCount:120}},{Slot:4,id:"tacz:ammo_box",Count:1b,tag:{AmmoId:"tacz:556x45",AmmoCount:90}}]}}' | cmd
+            sleep 1; xdotool key 2; sleep 0.6
+            xdotool click 3; sleep 1.2
+            shot 205_ammo_pouch 0.3
+            xdotool mousemove 753 186; sleep 0.8
+            shot 205b_ammo_pouch_hover 0.2
+            xdotool key Escape; sleep 0.6
+            xdotool key 1; sleep 2.5
+            shot 206_pouch_reload 0.3
+            echo "clear TycoonCI" | cmd
+            echo "gamemode creative TycoonCI" | cmd
             # a tip on the death screen
             echo "kill TycoonCI" | cmd
             shot 107_death_tip 4
@@ -1037,6 +1053,12 @@ jobs:
           grep -q "recipes can be sent to players" "$LOG" || { echo "::error::the recipe sync guard did not run"; exit 1; }
           grep -a "network version" "$LOG" client/logs/latest.log 2>/dev/null | sed 's/.*\]: //' | sort -u
           grep -q "TaCZ Tycoon network version: " "$LOG" || { echo "::error::no TaCZ Tycoon network version logged"; exit 1; }
+      - name: Check the Ammo Pouch (server log)
+        run: |
+          LOG=server/logs/latest.log
+          grep -a "rounds out of their" "$LOG" | cut -c1-200 | head -3 || true
+          grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of their Ammo Pouch" "$LOG" \
+            || { echo "::error::the empty Glock did not reload out of the Ammo Pouch"; exit 1; }
       - name: Check Dusk Legion (server log)
         run: |
           LOG=server/logs/latest.log
