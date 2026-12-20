@@ -33,9 +33,12 @@ def licence(html):
 def main(src, out):
     os.makedirs(out, exist_ok=True)
     spec = json.load(open(src))
-    meta = {}
+    old = os.path.join(out, 'meta.json')
+    meta = json.load(open(old)) if os.path.exists(old) else {}
     for sid in spec['freesound']:
         key = f'fs_{sid}'
+        if key in meta and (meta[key].get('file') or meta[key].get('skipped')):
+            continue  # fetched (or refused) on an earlier run
         try:
             final, body = get(f'https://freesound.org/s/{sid}/')
             html = body.decode('utf-8', 'replace')
@@ -67,6 +70,8 @@ def main(src, out):
             print(key, 'ERROR', repr(e))
         time.sleep(1.0)
     for f in spec.get('files', []):
+        if f['key'] in meta and meta[f['key']].get('file'):
+            continue
         row = {k: f[k] for k in ('author', 'license', 'page')}
         for url in (f['url'], f.get('fallback')):
             if not url:

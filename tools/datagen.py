@@ -2607,6 +2607,8 @@ LANG.update({
     'hud.tacztycoon.vehicle_armour': 'Armour %s / %s', 'hud.tacztycoon.vehicle_fuel': 'Fuel %s / %s',
     'hud.tacztycoon.vehicle_fuel_off': 'No fuel needed', 'hud.tacztycoon.vehicle_speed': '%s km/h',
     'hud.tacztycoon.vehicle_keys': '%s: switch seat   Shift: get out',
+    'hud.tacztycoon.vehicle_zoom': 'Scroll: zoom the sight',
+    'hud.tacztycoon.vehicle_ready': 'READY',
     'key.tacztycoon.switch_seat': 'Switch vehicle seat', 'key.categories.tacztycoon': 'TaCZ Tycoon',
     'message.tacztycoon.enemy_vehicle': 'A zombie %s joins the horde!',
     'message.tacztycoon.vehicle_bounty': 'Wrecked a zombie %s: +%s',

@@ -34,6 +34,18 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> VEHICLE_MG = reg("vehicle_mg");
     public static final RegistryObject<SoundEvent> ENGINE_DIESEL = reg("engine_diesel");
     public static final RegistryObject<SoundEvent> ENGINE_TANK = reg("engine_tank");
+    // vehicles, from outside recordings (see SOUND_CREDITS.md)
+    public static final RegistryObject<SoundEvent> ENGINE_TANK_DRIVE = reg("engine_tank_drive");
+    public static final RegistryObject<SoundEvent> ENGINE_DIESEL_DRIVE = reg("engine_diesel_drive");
+    public static final RegistryObject<SoundEvent> ENGINE_TRUCK = reg("engine_truck");
+    public static final RegistryObject<SoundEvent> TRACKS = reg("tracks");
+    public static final RegistryObject<SoundEvent> TURRET_SERVO = reg("turret_servo");
+    public static final RegistryObject<SoundEvent> VEHICLE_HMG = reg("vehicle_hmg");
+    public static final RegistryObject<SoundEvent> CANNON_RELOAD = reg("cannon_reload");
+    public static final RegistryObject<SoundEvent> SHELL_EXPLODE = reg("shell_explode");
+    public static final RegistryObject<SoundEvent> ARMOR_HIT = reg("armor_hit");
+    public static final RegistryObject<SoundEvent> RICOCHET = reg("ricochet");
+    public static final RegistryObject<SoundEvent> VEHICLE_EXPLODE = reg("vehicle_explode");
     public static final RegistryObject<SoundEvent> HELI_ROTOR = reg("heli_rotor");
     public static final RegistryObject<SoundEvent> RADIO = reg("radio");
     public static final RegistryObject<SoundEvent> JET_FLYBY = reg("jet_flyby");

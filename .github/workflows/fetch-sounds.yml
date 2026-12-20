@@ -11,6 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Start from what sound-raw already has
+        run: |
+          mkdir -p /tmp/raw
+          if git fetch -q origin sound-raw; then
+            git archive origin/sound-raw raw | tar -x -C /tmp && ls /tmp/raw | wc -l
+          fi
       - name: Download
         run: python3 .github/scripts/fetch_sounds.py tools/sound_sources.json /tmp/raw
       - name: Unpack archives

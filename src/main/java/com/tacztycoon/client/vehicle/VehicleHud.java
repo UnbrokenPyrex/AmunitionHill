@@ -22,6 +22,15 @@ public class VehicleHud implements IGuiOverlay {
             return;
         }
         Font font = mc.font;
+        // what the seat looks through: the gunner's sight or the driver's periscope, under everything else
+        VehicleViews.Kind view = VehicleViews.localKind();
+        if (view == VehicleViews.Kind.SIGHT) {
+            sight(g, font, sw, sh);
+        } else if (view == VehicleViews.Kind.PERISCOPE) {
+            periscope(g, sw, sh);
+        }
+        aimMarker(g, font, v, sw, sh, partialTick);
+        compass(g, v, sw - 6 - 34, 6 + 52 + v.weapons().size() * 10 + 16, partialTick);
         int w = 150;
         List<VehicleGeometry.Weapon> weapons = v.weapons();
         int h = 52 + weapons.size() * 10;
@@ -72,14 +81,136 @@ public class VehicleHud implements IGuiOverlay {
                     .withStyle(ChatFormatting.GRAY);
             g.drawString(font, hint, sw - 6 - font.width(hint), y + h + 3, 0xFFAAAAAA, true);
         }
-        // a simple gun sight for the gunner
-        if (VehicleClient.crewsWeapon(mc.player, v) && mc.options.getCameraType().isFirstPerson()) {
-            int cx = sw / 2, cy = sh / 2;
-            int c = 0xC0E8E0C8;
-            g.fill(cx - 14, cy, cx - 5, cy + 1, c);
-            g.fill(cx + 6, cy, cx + 15, cy + 1, c);
-            g.fill(cx, cy + 6, cx + 1, cy + 14, c);
+    }
+
+    private static final net.minecraft.resources.ResourceLocation SIGHT =
+            new net.minecraft.resources.ResourceLocation("tacztycoon", "textures/gui/vehicle_sight.png");
+
+    /** The gunner's sight: a round field of view with a ranging reticle; the rest of the screen is dark. */
+    private static void sight(GuiGraphics g, Font font, int sw, int sh) {
+        int size = sh;
+        int x0 = (sw - size) / 2;
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.blit(SIGHT, x0, 0, 0, 0, size, size, size, size);
+        g.fill(0, 0, x0, sh, 0xFF050505);
+        g.fill(x0 + size, 0, sw, sh, 0xFF050505);
+        String z = String.format("%.1fx", VehicleViews.zoom());
+        g.drawString(font, z, x0 + size / 2 + size / 4, sh / 2 + size / 4, 0xFFE8B13A, false);
+        Component hint = Component.translatable("hud.tacztycoon.vehicle_zoom").withStyle(ChatFormatting.DARK_GRAY);
+        g.drawString(font, hint, x0 + (size - font.width(hint)) / 2, sh - 14, 0xFF777777, false);
+    }
+
+    /** The driver's periscope: a wide vision slit in a dark armoured frame. */
+    private static void periscope(GuiGraphics g, int sw, int sh) {
+        int top = Math.round(sh * 0.2F);
+        int bottom = Math.round(sh * 0.74F);
+        g.fill(0, 0, sw, top, 0xF0080A08);
+        g.fill(0, bottom, sw, sh, 0xF0080A08);
+        g.fillGradient(0, top, sw, top + 10, 0xC0080A08, 0x00080A08);
+        g.fillGradient(0, bottom - 10, sw, bottom, 0x00080A08, 0xC0080A08);
+        g.fill(0, top, sw, top + 1, 0xFF3A4130);
+        g.fill(0, bottom - 1, sw, bottom, 0xFF3A4130);
+        // the slit's frame posts
+        int post = Math.max(6, sw / 60);
+        g.fill(0, top, post, bottom, 0xF0101410);
+        g.fill(sw - post, top, sw, bottom, 0xF0101410);
+    }
+
+    /** Where the barrel really points (the turret lags behind your view while it traverses), and the reload. */
+    private static void aimMarker(GuiGraphics g, Font font, VehicleEntity v, int sw, int sh, float pt) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!VehicleClient.crewsWeapon(mc.player, v)) {
+            return;
         }
+        int seat = v.seatOf(mc.player);
+        String role = seat < v.seats().size() ? v.seats().get(seat).role() : "driver";
+        int wi = 0;
+        if (role.equals("commander")) {
+            for (int i = 0; i < v.weapons().size(); i++) {
+                if (v.weapons().get(i).part().equals("cmg")) {
+                    wi = i;
+                }
+            }
+        }
+        if (wi >= v.weapons().size()) {
+            return;
+        }
+        VehicleGeometry.Weapon wp = v.weapons().get(wi);
+        net.minecraft.world.phys.Vec3 m = v.muzzle(wp);
+        net.minecraft.world.phys.Vec3 d = v.aimDir(wp);
+        net.minecraft.world.phys.Vec3 end = m.add(d.scale(220.0D));
+        net.minecraft.world.phys.BlockHitResult hit = v.level().clip(new net.minecraft.world.level.ClipContext(m, end,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, v));
+        net.minecraft.world.phys.Vec3 at = hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? end : hit.getLocation();
+        float[] sp = project(at, sw, sh);
+        if (sp == null) {
+            return;
+        }
+        int x = Math.round(sp[0]), y = Math.round(sp[1]);
+        boolean onTarget = Math.abs(x - sw / 2) <= 3 && Math.abs(y - sh / 2) <= 3;
+        int col = onTarget ? 0xFF7CE07C : 0xFFE8B13A;
+        // a broken ring
+        int r = 6;
+        g.fill(x - r, y - 1, x - 2, y, col);
+        g.fill(x + 3, y - 1, x + r + 1, y, col);
+        g.fill(x, y - r, x + 1, y - 2, col);
+        g.fill(x, y + 3, x + 1, y + r + 1, col);
+        // reload: a bar under the marker that fills; READY when it is
+        VehicleType.Gun gun = VehicleType.Gun.of(wp.kind());
+        if (wi == 0 && gun == VehicleType.Gun.CANNON) {
+            int rl = v.reload();
+            if (rl > 0) {
+                float f = 1.0F - rl / (float) gun.cooldown;
+                g.fill(x - 12, y + 10, x + 12, y + 12, 0xA0101010);
+                g.fill(x - 12, y + 10, x - 12 + Math.round(24 * f), y + 12, 0xFFE8B13A);
+            } else {
+                Component ready = Component.translatable("hud.tacztycoon.vehicle_ready");
+                g.drawString(font, ready, x - font.width(ready) / 2, y + 9, 0xFF7CE07C, false);
+            }
+        }
+    }
+
+    /** World point to screen (GUI pixels), or null when behind the camera. */
+    @javax.annotation.Nullable
+    static float[] project(net.minecraft.world.phys.Vec3 world, int sw, int sh) {
+        net.minecraft.client.Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
+        net.minecraft.world.phys.Vec3 rel = world.subtract(cam.getPosition());
+        org.joml.Vector3f f = cam.getLookVector(), u = cam.getUpVector(), l = cam.getLeftVector();
+        double z = rel.x * f.x() + rel.y * f.y() + rel.z * f.z();
+        if (z < 0.2D) {
+            return null;
+        }
+        double x = rel.x * l.x() + rel.y * l.y() + rel.z * l.z();
+        double y = rel.x * u.x() + rel.y * u.y() + rel.z * u.z();
+        double focal = (sh / 2.0D) / Math.tan(Math.toRadians(VehicleViews.lastFov() / 2.0D));
+        return new float[]{(float) (sw / 2.0D - x / z * focal), (float) (sh / 2.0D - y / z * focal)};
+    }
+
+    /** Which way the hull and the turret point, seen from above with your view straight up. */
+    private static void compass(GuiGraphics g, VehicleEntity v, int x, int y, float pt) {
+        int s = 34;
+        g.fill(x, y, x + s, y + s, 0xA0101410);
+        g.fill(x, y, x + s, y + 1, 0xFF3A4130);
+        float camYaw = Minecraft.getInstance().gameRenderer.getMainCamera().getYRot();
+        float hull = net.minecraft.util.Mth.rotLerp(pt, v.yRotO, v.getYRot());
+        float turret = net.minecraft.util.Mth.rotLerp(pt, v.prevTurretYaw, v.turretYaw());
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(x + s / 2.0F, y + s / 2.0F, 0.0F);
+        pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(hull - camYaw));
+        // hull: a box with a front notch; tracks or wheels down the sides
+        g.fill(-6, -10, 6, 10, 0xFF6B8F3A);
+        g.fill(-7, -10, -5, 10, 0xFF2E3A22);
+        g.fill(5, -10, 7, 10, 0xFF2E3A22);
+        g.fill(-2, -10, 2, -8, 0xFFE8E0C8);
+        if (v.type().part("turret") != null) {
+            pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(turret));
+            g.fill(-4, -3, 4, 4, 0xFFB8C890);
+            g.fill(-1, -14, 1, -3, 0xFFE8E0C8);
+        }
+        pose.popPose();
+        // you: a tick at the top
+        g.fill(x + s / 2, y + 2, x + s / 2 + 1, y + 5, 0xFFE8B13A);
     }
 
     private static void bar(GuiGraphics g, int x, int y, int w, float f, int color) {
