@@ -84,7 +84,7 @@ public final class VehicleClient {
                 }
                 // muzzle brake: two jets out sideways
                 for (int sgn = -1; sgn <= 1; sgn += 2) {
-                    for (int k = 0; k < 8; k++) {
+                    for (int k = 0; k < (inside ? 0 : 8); k++) {
                         double sp = 0.25D + r.nextDouble() * 0.35D;
                         lvl.addParticle(net.minecraft.core.particles.ParticleTypes.POOF, m.x, m.y, m.z,
                                 side.x * sgn * sp + d.x * 0.1, r.nextGaussian() * 0.03, side.z * sgn * sp + d.z * 0.1);
