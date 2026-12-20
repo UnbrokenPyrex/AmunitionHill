@@ -257,7 +257,8 @@ public final class VehicleClient {
                 case APC -> 56.0F;
                 default -> 40.0F;
             };
-            float near = distanceGain(range);
+            // a notch under full scale: the engine runs all the time, so it should sit under the guns, not over them
+            float near = distanceGain(range) * 0.75F;
             // trucks have one engine recording: it just revs up; armour crossfades idle into a working engine
             boolean single = v.type() == VehicleType.UTILITY_TRUCK || v.type() == VehicleType.TECHNICAL;
             idle.set(near * (single ? 0.85F : 0.9F - rpm * 0.55F), 0.92F + rpm * (single ? 0.55F : 0.2F));
