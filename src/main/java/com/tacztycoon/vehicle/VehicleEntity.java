@@ -258,6 +258,16 @@ public class VehicleEntity extends Entity {
         return speed;
     }
 
+    /** Client: signed speed as seen here (the driver's own, or measured from movement for everyone else's). */
+    public double seenSpeed() {
+        return lastSpeedSeen;
+    }
+
+    /** Client: how hard it is pulling away right now (the nose-up squat), 0 when cruising or idle. */
+    public float pulling() {
+        return Math.max(0.0F, squat);
+    }
+
     private boolean creativeDriver() {
         return getControllingPassenger() instanceof Player p && p.getAbilities().instabuild;
     }
@@ -493,6 +503,16 @@ public class VehicleEntity extends Entity {
 
     Vec3 dirToWorld(Vec3 local) {
         return rotY(local, -getYRot());
+    }
+
+    /** A point of the hull (vehicle frame) in the world, for effects. */
+    public Vec3 partTransformWorld(double x, double y, double z) {
+        return toWorld(new Vec3(x, y, z));
+    }
+
+    /** A direction in the vehicle frame turned into the world. */
+    public Vec3 dirWorld(double x, double y, double z) {
+        return dirToWorld(new Vec3(x, y, z));
     }
 
     public Vec3 muzzle(VehicleGeometry.Weapon w) {

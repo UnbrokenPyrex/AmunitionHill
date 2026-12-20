@@ -163,6 +163,57 @@ public final class VehicleClient {
             v.setEngineSound(new EngineAudio(v));
         }
         ((EngineAudio) v.engineSound()).tick();
+        exhaust(v);
+    }
+
+    /** Where each vehicle's exhaust comes out (vehicle frame: +x left, +z forward) and which way it blows. */
+    private static final java.util.Map<String, double[][]> EXHAUSTS = java.util.Map.of(
+            // x, y, z, dx, dy, dz
+            "battle_tank", new double[][]{{1.15, 1.72, -3.55, 0.0, 0.05, -0.12}, {-1.15, 1.72, -3.55, 0.0, 0.05, -0.12}},
+            "apc", new double[][]{{-1.62, 1.55, -2.6, -0.1, 0.06, -0.04}},
+            "utility_truck", new double[][]{{0.85, 0.48, -2.66, 0.0, 0.0, -0.1}},
+            "technical", new double[][]{{0.7, 0.42, -2.58, 0.0, 0.0, -0.1}});
+
+    /** Diesel smoke (a thick puff when it pulls away) and dust and clods thrown up behind the tracks or wheels. */
+    static void exhaust(VehicleEntity v) {
+        net.minecraft.world.level.Level lvl = v.level();
+        net.minecraft.util.RandomSource r = lvl.random;
+        double sp = Math.abs(v.seenSpeed());
+        float thr = v.getControllingPassenger() == Minecraft.getInstance().player ? Math.abs(v.throttleNow) : (v.pulling() > 0.25F ? 1.0F : 0.0F);
+        boolean heavy = v.type().tracked || v.type() == com.tacztycoon.vehicle.VehicleType.APC;
+        double[][] pts = EXHAUSTS.get(v.type().id);
+        if (pts != null && !v.isInWater()) {
+            // working hard (throttle on, still slow) = black smoke; cruising = a thin grey wisp now and then
+            boolean pulling = (thr > 0.1F && sp < v.type().maxSpeed * 0.55D) || v.pulling() > 0.6F;
+            int every = pulling ? 1 : thr > 0.1F ? 3 : 7;
+            if (v.tickCount % every == 0) {
+                for (double[] e : pts) {
+                    net.minecraft.world.phys.Vec3 at = v.partTransformWorld(e[0], e[1], e[2]);
+                    net.minecraft.world.phys.Vec3 dir = v.dirWorld(e[3], e[4], e[5]);
+                    net.minecraft.core.particles.ParticleOptions kind = pulling && heavy
+                            ? net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE : net.minecraft.core.particles.ParticleTypes.SMOKE;
+                    lvl.addParticle(kind, at.x, at.y, at.z, dir.x + r.nextGaussian() * 0.01, dir.y + 0.02, dir.z + r.nextGaussian() * 0.01);
+                }
+            }
+        }
+        // ground thrown up behind the running gear
+        if (sp > 0.08D && v.onGround()) {
+            net.minecraft.core.BlockPos below = net.minecraft.core.BlockPos.containing(v.getX(), v.getY() - 0.2D, v.getZ());
+            net.minecraft.world.level.block.state.BlockState st = lvl.getBlockState(below);
+            if (!st.isAir() && st.getRenderShape() != net.minecraft.world.level.block.RenderShape.INVISIBLE) {
+                net.minecraft.core.particles.BlockParticleOption dust =
+                        new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, st);
+                double half = v.type().width * 0.42D;
+                int n = (int) Math.min(4, Math.round(sp * (heavy ? 9.0D : 5.0D)));
+                double back = v.seenSpeed() > 0 ? -1.0D : 1.0D;
+                for (int k = 0; k < n; k++) {
+                    double side = (k % 2 == 0 ? 1 : -1) * half;
+                    net.minecraft.world.phys.Vec3 at = v.partTransformWorld(side, 0.15D, back * (v.type().width * 0.95D));
+                    net.minecraft.world.phys.Vec3 kick = v.dirWorld(r.nextGaussian() * 0.05D, 0.12D + r.nextDouble() * 0.12D, back * (0.08D + sp * 0.3D));
+                    lvl.addParticle(dust, at.x, at.y, at.z, kick.x, kick.y, kick.z);
+                }
+            }
+        }
     }
 
     /**
