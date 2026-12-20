@@ -16,25 +16,14 @@ public final class TycoonNetwork {
     }
 
     /**
-     * The network version both sides must share: this mod's version, plus the Ammunition Hill pack version when
-     * the pack wrote one (config/ammunition_hill_version.txt). A friend on another version then gets Forge's
-     * "mod versions do not match" screen, showing both versions, instead of joining and having recipes or
-     * packets read wrong (which shows up as odd decoding errors like "cannot be created using the empty ingredient").
+     * The network version both sides must share: this mod's own version, read from its jar. Players with a different
+     * version get Forge's "mod versions do not match" screen (which shows exactly these versions) instead of joining
+     * and having recipes or packets read wrong. (2.14.2 also mixed in the pack version from a config file; launchers
+     * do not always update config files, so identical installs were refused. Only the jar decides now.)
      */
     private static String protocol(String modId, String name) {
-        String mod = net.minecraftforge.fml.ModList.get().getModContainerById(modId)
+        String version = net.minecraftforge.fml.ModList.get().getModContainerById(modId)
                 .map(c -> c.getModInfo().getVersion().toString()).orElse("?");
-        String pack = null;
-        java.nio.file.Path file = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("ammunition_hill_version.txt");
-        try {
-            if (java.nio.file.Files.isRegularFile(file)) {
-                String v = java.nio.file.Files.readString(file).trim();
-                pack = v.isEmpty() || v.length() > 32 ? null : v;
-            }
-        } catch (java.io.IOException | RuntimeException ignored) {
-            // no pack version: the mod version alone decides
-        }
-        String version = pack == null ? mod : mod + " (Ammunition Hill " + pack + ")";
         org.slf4j.LoggerFactory.getLogger(name).info("{} network version: {}", name, version);
         return version;
     }

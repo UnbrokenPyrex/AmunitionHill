@@ -306,8 +306,6 @@ def mrpack(records, forge, version, tycoon):
         for jar in tycoon:
             z.write(jar, f'overrides/mods/{os.path.basename(jar)}')
         add_tree(z, os.path.join(HERE, 'overrides'), 'overrides')
-        # read by TaCZ Tycoon and Dusk Legion: players on another pack version are told so instead of joining
-        z.writestr('overrides/config/ammunition_hill_version.txt', version + '\n')
     return path
 
 
@@ -338,7 +336,6 @@ def server_pack(records, forge, version, tycoon):
         z.write(os.path.join(OUT, 'server-mods.tsv'), 'server-mods.tsv')
         for jar in tycoon:
             z.write(jar, f'mods/{os.path.basename(jar)}')
-        z.writestr('config/ammunition_hill_version.txt', version + '\n')   # must match the players' pack version
         for folder in ('config', 'kubejs', 'defaultconfigs'):   # what a server needs from the overrides
             add_tree(z, os.path.join(HERE, 'overrides', folder), folder, skip=('assets', 'client_scripts'))
     return path, len(server)
