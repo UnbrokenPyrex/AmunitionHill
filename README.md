@@ -315,6 +315,22 @@ turn to where the gunner looks and the guns elevate.
   the main gun with the left mouse button and the coaxial MG with the right; the tank commander works the roof MG.
   Shells explode on impact (no block damage unless `vehicles.shellsBreakBlocks`); machine guns leave tracers.
   Crew in armoured seats are safe from bullets and blasts; vehicles run mobs over.
+- **How they drive**: the engine pulls hard from a standstill and runs out of breath near top speed; pressing the other
+  way brakes before it reverses; letting go coasts; hills slow you going up. Turning builds up and settles. Wheels only
+  steer while rolling and understeer when fast; tracks pivot on the spot. The hull leans with the ground, squats when
+  it pulls away and dips when it brakes, and one-block steps become short ramps instead of jolts.
+- **Crew views**: in first person each seat looks out of the right place. The driver looks through a periscope slit
+  over the glacis, the gunner through a ranging sight beside the gun (scroll to zoom 1x, 2.5x, 5x), the tank commander
+  from the cupola behind his machine gun, truck crews from inside the cab or standing at the pintle gun, and APC
+  passengers out of the roof hatches. A marker shows where the barrel really points while the turret catches up with
+  your view, with the tank gun's reload under it, and a small plan view shows which way the hull and the turret face.
+  Gunners and commanders keep their aim on the world while the hull turns under them.
+- **Sound and fury**: real recordings: a Leopard 2 diesel for the tank (idle and working, crossfaded by the throttle),
+  heavy diesels and a truck engine for the others, clattering tracks, the turret motor, howitzer blasts for the tank gun
+  with a rolling tail, machine guns, shell explosions, bullets ringing off armour and ricocheting, and the breech
+  closing on the next round (credits: [SOUND_CREDITS.md](SOUND_CREDITS.md)). The tank gun throws a flash, a cone of
+  smoke, side jets from the muzzle brake and a ring of dust off the ground; the barrel recoils and the hull rocks;
+  everyone close feels it.
 - **Keep it running**: right-click with Fuel Canisters or diesel, gasoline and biodiesel buckets from other mods
   (`vehicles.fuelUse` sets the burn rate, 0 turns fuel off), with Tank Shells, Autocannon Rounds or Heavy MG Belts
   to load (the crew also reload from their own inventory) and with Vehicle Repair Kits. A HUD shows armour, fuel,

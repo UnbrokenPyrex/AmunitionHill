@@ -4066,6 +4066,14 @@ def write_v7(write_3d, item_model, tex_dir):
     sounds = OrderedDict()
     for snd, sub in SOUND_SUBTITLES.items():
         sounds[snd] = {'subtitle': f'subtitles.{MODID}.{snd}', 'sounds': [{'name': f'{MODID}:{snd}'}]}
+    # vehicles: outside recordings, cut by tools/vehicle_sounds.py (they replace the synthesized engines and guns)
+    vpath = os.path.join(os.path.dirname(__file__), 'data', 'vehicle_sounds.json')
+    if os.path.exists(vpath):
+        for ev, spec in json.load(open(vpath)).items():
+            sounds[ev] = {'subtitle': f'subtitles.{MODID}.{ev}',
+                          'sounds': [dict({'name': f'{MODID}:{f}'}, **({} if spec['loop'] else {'attenuation_distance': 64}))
+                                     for f in spec['files']]}
+            LANG[f'subtitles.{MODID}.{ev}'] = spec['subtitle']
     sounds['music.horde_night'] = {'sounds': [{'name': f'{MODID}:music/horde_night', 'stream': True}]}
     write_json(os.path.join(ASSETS, 'sounds.json'), sounds)
     if not os.path.exists(os.path.join(ASSETS, 'sounds', 'music', 'horde_night.ogg')):

@@ -785,6 +785,11 @@ public class VehicleEntity extends Entity {
         for (int i = 0; i < cooldown.length; i++) {
             if (cooldown[i] > 0) {
                 cooldown[i]--;
+                // the loader slams the next round home a moment before the gun is ready
+                if (cooldown[i] == 22 && i < weapons.size() && VehicleType.Gun.of(weapons.get(i).kind()) == VehicleType.Gun.CANNON) {
+                    level().playSound(null, getX(), getY() + 1.5D, getZ(), ModSounds.CANNON_RELOAD.get(), SoundSource.HOSTILE, 1.1F,
+                            0.95F + random.nextFloat() * 0.1F);
+                }
             }
         }
         if (!weapons.isEmpty()) {
@@ -968,8 +973,8 @@ public class VehicleEntity extends Entity {
             Vec3 p = from.add(d.scale(k / (double) n));
             sl.sendParticles(ModParticles.TRACER.get(), p.x, p.y, p.z, 1, 0, 0, 0, 0);
         }
-        sl.playSound(null, from.x, from.y, from.z, ModSounds.VEHICLE_MG.get(), SoundSource.HOSTILE, g == VehicleType.Gun.HMG ? 2.5F : 1.8F,
-                (g == VehicleType.Gun.HMG ? 0.9F : 1.15F) + random.nextFloat() * 0.1F);
+        sl.playSound(null, from.x, from.y, from.z, g == VehicleType.Gun.HMG ? ModSounds.VEHICLE_HMG.get() : ModSounds.VEHICLE_MG.get(),
+                SoundSource.HOSTILE, g == VehicleType.Gun.HMG ? 3.0F : 2.2F, 0.95F + random.nextFloat() * 0.1F);
     }
 
     static Item item(String id) {
@@ -1237,6 +1242,10 @@ public class VehicleEntity extends Entity {
             Vec3 p = source.getSourcePosition();
             Vec3 hit = getBoundingBox().getCenter().add(p.subtract(getBoundingBox().getCenter()).normalize().scale(type.width * 0.45D));
             sl.sendParticles(ParticleTypes.CRIT, hit.x, hit.y, hit.z, 4, 0.1, 0.1, 0.1, 0.25);
+            sl.playSound(null, hit.x, hit.y, hit.z, ModSounds.ARMOR_HIT.get(), SoundSource.HOSTILE, 1.2F, 0.9F + random.nextFloat() * 0.25F);
+            if (random.nextFloat() < 0.35F) {
+                sl.playSound(null, hit.x, hit.y, hit.z, ModSounds.RICOCHET.get(), SoundSource.HOSTILE, 1.0F, 0.9F + random.nextFloat() * 0.3F);
+            }
         }
         if (getHealth() <= 0.0F) {
             destroy(source);
@@ -1271,6 +1280,7 @@ public class VehicleEntity extends Entity {
             default -> 3.0F;
         };
         sl.explode(this, getX(), getY() + type.height * 0.5D, getZ(), power, false, Level.ExplosionInteraction.NONE);
+        sl.playSound(null, getX(), getY() + 1.0D, getZ(), ModSounds.VEHICLE_EXPLODE.get(), SoundSource.HOSTILE, 7.0F, 0.9F + random.nextFloat() * 0.15F);
         if (isZombie()) {
             com.tacztycoon.wave.WaveManager.vehicleDestroyed(this);
             Entity killer = source != null ? source.getEntity() : null;

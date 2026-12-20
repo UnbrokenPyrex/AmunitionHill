@@ -30,7 +30,7 @@ public class VehicleHud implements IGuiOverlay {
             periscope(g, sw, sh);
         }
         aimMarker(g, font, v, sw, sh, partialTick);
-        compass(g, v, sw - 6 - 34, 6 + 52 + v.weapons().size() * 10 + 16, partialTick);
+        compass(g, v, sw - 6 - 44, 6 + 52 + v.weapons().size() * 10 + 16, partialTick);
         int w = 150;
         List<VehicleGeometry.Weapon> weapons = v.weapons();
         int h = 52 + weapons.size() * 10;
@@ -188,29 +188,33 @@ public class VehicleHud implements IGuiOverlay {
 
     /** Which way the hull and the turret point, seen from above with your view straight up. */
     private static void compass(GuiGraphics g, VehicleEntity v, int x, int y, float pt) {
-        int s = 34;
-        g.fill(x, y, x + s, y + s, 0xA0101410);
+        int s = 44;
+        g.fill(x, y, x + s, y + s, 0xB0101410);
         g.fill(x, y, x + s, y + 1, 0xFF3A4130);
+        g.fill(x, y + s - 1, x + s, y + s, 0xFF3A4130);
         float camYaw = Minecraft.getInstance().gameRenderer.getMainCamera().getYRot();
         float hull = net.minecraft.util.Mth.rotLerp(pt, v.yRotO, v.getYRot());
         float turret = net.minecraft.util.Mth.rotLerp(pt, v.prevTurretYaw, v.turretYaw());
         var pose = g.pose();
         pose.pushPose();
-        pose.translate(x + s / 2.0F, y + s / 2.0F, 0.0F);
+        pose.translate(x + s / 2.0F, y + s / 2.0F + 1.0F, 0.0F);
         pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(hull - camYaw));
-        // hull: a box with a front notch; tracks or wheels down the sides
-        g.fill(-6, -10, 6, 10, 0xFF6B8F3A);
-        g.fill(-7, -10, -5, 10, 0xFF2E3A22);
-        g.fill(5, -10, 7, 10, 0xFF2E3A22);
-        g.fill(-2, -10, 2, -8, 0xFFE8E0C8);
+        // hull outline, running gear down the sides, the bow marked
+        g.fill(-9, -14, 9, 14, 0xFF1B2214);
+        g.fill(-8, -13, 8, 13, 0xFF6B8F3A);
+        g.fill(-9, -13, -6, 13, 0xFF2E3A22);
+        g.fill(6, -13, 9, 13, 0xFF2E3A22);
+        g.fill(-3, -13, 3, -10, 0xFFE8E0C8);
         if (v.type().part("turret") != null) {
             pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(turret));
-            g.fill(-4, -3, 4, 4, 0xFFB8C890);
-            g.fill(-1, -14, 1, -3, 0xFFE8E0C8);
+            g.fill(-5, -4, 5, 6, 0xFF1B2214);
+            g.fill(-4, -3, 4, 5, 0xFFB8C890);
+            g.fill(-1, -19, 1, -3, 0xFFE8E0C8);
         }
         pose.popPose();
-        // you: a tick at the top
-        g.fill(x + s / 2, y + 2, x + s / 2 + 1, y + 5, 0xFFE8B13A);
+        // you: which way the camera looks
+        g.fill(x + s / 2 - 2, y + 2, x + s / 2 + 3, y + 3, 0xFFE8B13A);
+        g.fill(x + s / 2, y + 3, x + s / 2 + 1, y + 6, 0xFFE8B13A);
     }
 
     private static void bar(GuiGraphics g, int x, int y, int w, float f, int color) {

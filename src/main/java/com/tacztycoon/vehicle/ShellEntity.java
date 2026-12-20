@@ -78,7 +78,15 @@ public class ShellEntity extends Projectile implements ItemSupplier {
         setDeltaMovement(v.x * 0.995D, v.y * 0.995D - (big() ? 0.025D : 0.02D), v.z * 0.995D);
         ProjectileUtil.rotateTowardsMovement(this, 1.0F);
         if (level().isClientSide) {
-            level().addParticle(big() ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, getX() - v.x * 0.5, getY() - v.y * 0.5, getZ() - v.z * 0.5, 0, 0, 0);
+            // a glowing tracer streak along this tick's path, and a thin smoke trail behind it
+            int n = big() ? 6 : 3;
+            for (int k = 0; k < n; k++) {
+                double f = k / (double) n;
+                level().addParticle(com.tacztycoon.registry.ModParticles.TRACER.get(), getX() - v.x * f, getY() - v.y * f, getZ() - v.z * f, 0, 0, 0);
+            }
+            if (life % (big() ? 1 : 2) == 0) {
+                level().addParticle(big() ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, getX() - v.x * 0.5, getY() - v.y * 0.5, getZ() - v.z * 0.5, 0, 0, 0);
+            }
         }
     }
 
@@ -110,8 +118,13 @@ public class ShellEntity extends Projectile implements ItemSupplier {
             Level.ExplosionInteraction mode = TycoonConfig.COMMON.vehicleShellsBreakBlocks.get() && big()
                     ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE;
             level().explode(this, getX(), getY(), getZ(), power, false, mode);
-            if (level() instanceof ServerLevel sl && big()) {
-                sl.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY(), getZ(), 20, 0.8, 0.6, 0.8, 0.04);
+            if (level() instanceof ServerLevel sl) {
+                sl.playSound(null, getX(), getY(), getZ(), com.tacztycoon.registry.ModSounds.SHELL_EXPLODE.get(),
+                        net.minecraft.sounds.SoundSource.HOSTILE, big() ? 6.0F : 2.5F, (big() ? 0.9F : 1.25F) + random.nextFloat() * 0.15F);
+                if (big()) {
+                    sl.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY(), getZ(), 20, 0.8, 0.6, 0.8, 0.04);
+                    sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY(), getZ(), 1, 0, 0, 0, 0);
+                }
             }
             discard();
         }
