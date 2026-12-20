@@ -66,8 +66,11 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   demolishers around day 22). The first horde comes on night 14, then every 7th night, and hordes ramp up slowly:
   2 small waves on nights 14 and 21, a wave more every second horde night up to 6, the first Warlord on night 42 and
   the Overlord from night 63. You can't sleep through a horde night.
-- **Armoured vehicles.** Buy or build a technical, a utility truck, an APC or a battle tank. The dead
-  bring vehicles of their own to the hordes from night 35.
+- **Armoured vehicles.** Buy or build a technical, a utility truck, an APC or a battle tank. They drive with
+  weight (they build speed, brake before reversing, lean on slopes). Each crew seat has its own view: a periscope
+  for the driver, a zooming gunner's sight, an open hatch for the commander. They sound like the real thing,
+  from recorded diesels, tracks, cannon and machine-gun fire. The dead bring vehicles of their own to the hordes
+  from night 35.
 - **Dodge the shots.** Every enemy burst is announced by a red laser and a rising whine; when the gun flashes, move or
   duck: the burst goes where you were.
 - **They fight as a squad.** The armed undead duck behind cover and peek out to shoot, send one in three round your
