@@ -37,6 +37,8 @@ public final class ModMenus {
 
     public static final RegistryObject<MenuType<com.tacztycoon.worldevent.CrateMenu>> SUPPLY_CRATE = MENUS.register("supply_crate",
             () -> IForgeMenuType.create(com.tacztycoon.worldevent.CrateMenu::fromNetwork));
+    public static final RegistryObject<MenuType<com.tacztycoon.menu.AmmoPouchMenu>> AMMO_POUCH = MENUS.register("ammo_pouch",
+            () -> IForgeMenuType.create(com.tacztycoon.menu.AmmoPouchMenu::fromNetwork));
 
     private ModMenus() {
     }

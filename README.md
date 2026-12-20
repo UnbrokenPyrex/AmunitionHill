@@ -29,7 +29,7 @@ Everything in it is real gameplay, recorded on a test server.
 
 ## Install
 
-1. Download `tacztycoon-7.16.2.jar` (see *Download* below).
+1. Download `tacztycoon-7.17.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -67,6 +67,11 @@ Every gun has **one blueprint**, and the parts you build it from decide how good
 * The gun's tooltip lists its quality, parts and traits.
 
 **Ammo in a backpack still counts.** TaCZ only reloads from your own inventory, so when the gun in your hand is not full and your pockets hold nothing it takes, Tycoon moves a magazine's worth of rounds out of the ammo and ammo boxes in a backpack you carry (Sophisticated Backpacks, or any carried item with an inventory). The boxes stay in the backpack and just get lighter (`tacz.backpackAmmo`).
+
+**Ammo Pouch.** Five leather, a string and an iron nugget make a pouch that carries 9 TaCZ ammo boxes (right-click it
+to open the 3x3 grid, or right-click a box onto it in your inventory, like a bundle). Kept anywhere in your inventory it
+feeds the gun in your hand the same way a backpack does, and it is checked first. Its tooltip and screen show the
+rounds it carries, by type.
 
 ## Drafting Table: craft any blueprint
 
@@ -612,7 +617,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-7.16.2.jar` (and, if you want it, `dusklegion-1.1.1.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-7.17.0.jar` (and, if you want it, `dusklegion-1.1.1.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Ammunition Hill - Last Stand modpack

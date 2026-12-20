@@ -3312,6 +3312,9 @@ shaped('defence/spotlight', ['IGI', 'ILI', ' B '], {'I': T('forge:ingots/iron'),
 shaped('defence/field_radio', ['  C', 'IRI', 'IQI'], {'C': T('forge:ingots/copper'), 'I': T('forge:ingots/iron'),
                                                      'R': T('forge:dusts/redstone'), 'Q': T('forge:gems/quartz')},
        result(m('field_radio')))
+shaped('gear/ammo_pouch', [' S ', 'LNL', 'LLL'], {'S': I('minecraft:string'), 'L': T('forge:leather'),
+                                                  'N': T('forge:nuggets/iron')},
+       result(m('ammo_pouch')))
 
 SURVIVOR_LOG = [lt_item('minecraft:written_book', 1, nbt=WL.log_nbt(_i)) for _i in range(len(WL.LOGS))]
 _FOOD = [lt_item('minecraft:bread', 3, (2, 5)), lt_item('minecraft:cooked_beef', 2, (1, 4)), lt_item('minecraft:apple', 2, (2, 5)),
@@ -3616,6 +3619,11 @@ def write_manual():
                  'Nitro Propellant gives the most rounds per batch. The Ammunition Plant multiblock loads 8 batches at once.'),
             items(m('pistol_casings'), m('rifle_casings'), m('heavy_casings'), m('shotgun_hulls'), m('smokeless_powder'),
                   m('nitro_propellant')),
+            head('Carrying it'),
+            items(m('ammo_pouch')),
+            text('**Ammo Pouch**: holds 9 ammo boxes. Right-click it to open, or right-click a box onto it in your inventory. '
+                 'Anywhere in your inventory it feeds the gun in your hand: when the magazine runs low and your pockets hold no '
+                 'rounds that fit, a magazine\'s worth comes out of the pouch (backpacks work the same way, after pouches).'),
             head('Grenades'),
             items(*[m(g) for g in GRENADES]),
             *[text(f'**{v[0]}**: {v[-1]}') for g, v in GRENADES.items()])
@@ -3786,7 +3794,7 @@ QUEST_LANG = {
     'quest.tacztycoon.title': 'FIELD OPS // QUEST LOG',
     'quest.tacztycoon.toast': 'QUEST COMPLETE',
     'quest.tacztycoon.empty': 'No quests on this server.',
-    'message.tacztycoon.backpack_ammo': '+%s %s from your backpack',
+    'message.tacztycoon.backpack_ammo': '+%s %s from your %s',
     'quest.tacztycoon.search': 'Search quests',
     'quest.tacztycoon.chapters': 'CHAPTERS',
     'quest.tacztycoon.next': 'NEXT OBJECTIVE \u25b6',
@@ -3968,6 +3976,8 @@ def write_wasteland(write_3d, item_model, tex_dir, bdir, mdir, self_drop):
     # the radio and the parachute
     WL.field_radio().save(os.path.join(tex_dir, 'field_radio.png'))
     item_model('field_radio')
+    WL.ammo_pouch().save(os.path.join(tex_dir, 'ammo_pouch.png'))
+    item_model('ammo_pouch')
     # the Tactical Flashlight's light: an invisible block (no item)
     write_json(os.path.join(ASSETS, 'blockstates/flashlight_glow.json'), {'variants': {'': {'model': f'{MODID}:block/flashlight_glow'}}})
     write_json(os.path.join(ASSETS, 'models/block/flashlight_glow.json'), {'textures': {'particle': 'minecraft:block/glass'}})

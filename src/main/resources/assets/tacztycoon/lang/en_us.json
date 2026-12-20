@@ -1269,6 +1269,15 @@
   "block.tacztycoon.supply_crate.desc": "Event cargo. The first player to open it secures the event and its cash reward.",
   "block.tacztycoon.zombie_nest": "Zombie Nest",
   "block.tacztycoon.zombie_nest.desc": "Keeps sending armed undead while players are near. Destroy it.",
+  "item.tacztycoon.ammo_pouch": "Ammo Pouch",
+  "item.tacztycoon.ammo_pouch.desc": "Carries 9 ammo boxes. Keep it anywhere in your inventory: the gun in your hand reloads straight from it.",
+  "item.tacztycoon.ammo_pouch.boxes": "%s / %s ammo boxes",
+  "item.tacztycoon.ammo_pouch.line": "  %s: %s",
+  "item.tacztycoon.ammo_pouch.unlimited": "unlimited",
+  "item.tacztycoon.ammo_pouch.any": "Any ammo",
+  "item.tacztycoon.ammo_pouch.hint": "Right-click to open it, or right-click an ammo box onto it in your inventory.",
+  "container.tacztycoon.ammo_pouch.boxes": "Boxes",
+  "container.tacztycoon.ammo_pouch.empty": "Empty",
   "item.tacztycoon.field_radio": "Field Radio",
   "item.tacztycoon.field_radio.desc": "Lists the world events around you: where they are, how long they last and what they pay. Pick one for the HUD to point to.",
   "entity.tacztycoon.parachute_crate": "Supply Drop",
@@ -1309,6 +1318,7 @@
   "quest.tacztycoon.title": "FIELD OPS // QUEST LOG",
   "quest.tacztycoon.toast": "QUEST COMPLETE",
   "quest.tacztycoon.empty": "No quests on this server.",
+  "message.tacztycoon.backpack_ammo": "+%s %s from your %s",
   "quest.tacztycoon.search": "Search quests",
   "quest.tacztycoon.chapters": "CHAPTERS",
   "quest.tacztycoon.next": "NEXT OBJECTIVE ▶",
@@ -1344,6 +1354,5 @@
   "block.tacztycoon.flashlight_glow": "Flashlight Glow",
   "key.tacztycoon.ping": "Ping (mark a spot or an enemy)",
   "ping.tacztycoon.enemy": "ENEMY  %sm",
-  "ping.tacztycoon.spot": "%s  %sm",
-  "message.tacztycoon.backpack_ammo": "+%s %s from your backpack"
+  "ping.tacztycoon.spot": "%s  %sm"
 }

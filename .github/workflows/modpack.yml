@@ -464,9 +464,9 @@ jobs:
             done
           done
           echo "===== Backpack ammo ====="
-          grep -h "stashed\|rounds out of a backpack\|No backpack" srv/logs/latest.log | cut -c1-200 | head -n 5 || true
+          grep -h "stashed\|rounds out of their\|No backpack" srv/logs/latest.log | cut -c1-200 | head -n 5 || true
           if grep -q "stashed [1-9]" srv/logs/latest.log; then
-            grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of a backpack" srv/logs/latest.log || { echo "::error::ammo in the backpack did not reach the pockets"; exit 1; }
+            grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of their Backpack" srv/logs/latest.log || { echo "::error::ammo in the backpack did not reach the pockets"; exit 1; }
           else
             echo "::warning::the test could not stash the ammo box in a backpack"
           fi

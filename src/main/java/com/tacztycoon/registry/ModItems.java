@@ -109,6 +109,8 @@ public final class ModItems {
     public static final RegistryObject<Item> SPOTLIGHT = described("spotlight", ModBlocks.SPOTLIGHT);
     public static final RegistryObject<Item> SUPPLY_CRATE = described("supply_crate", ModBlocks.SUPPLY_CRATE);
     public static final RegistryObject<Item> ZOMBIE_NEST = described("zombie_nest", ModBlocks.ZOMBIE_NEST);
+    public static final RegistryObject<Item> AMMO_POUCH = ITEMS.register("ammo_pouch",
+            () -> new com.tacztycoon.item.AmmoPouchItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> FIELD_RADIO = ITEMS.register("field_radio",
             () -> new com.tacztycoon.worldevent.FieldRadioItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
