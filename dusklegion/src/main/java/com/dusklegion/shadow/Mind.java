@@ -143,7 +143,11 @@ public final class Mind {
         if (t != null && !t.isAlive()) {
             t = null;
         }
-        if (t != null) {
+        // the little shadows an art calls up (a swarm) only bite: they never call swarms of their own
+        boolean little = Shadows.isTransient(mob);
+        if (t != null && little) {
+            s.lastFight = now;
+        } else if (t != null) {
             s.lastFight = now;
             if (!ridden && s.dash <= 0) {
                 maybeLeap(mob, s, t, owner, stance, now, level);
@@ -151,7 +155,7 @@ public final class Mind {
             if (now >= s.artReady && mob.tickCount % 4 == 0 && Arts.tryUse(mob, n.art(), t, owner, s)) {
                 s.artReady = now + Arts.cooldown(mob, n.art());
             }
-        } else if (Arts.support(n.art()) && now >= s.artReady && mob.tickCount % 10 == 0 && Arts.tryUse(mob, n.art(), null, owner, s)) {
+        } else if (!little && Arts.support(n.art()) && now >= s.artReady && mob.tickCount % 10 == 0 && Arts.tryUse(mob, n.art(), null, owner, s)) {
             s.artReady = now + Arts.cooldown(mob, n.art());
         }
         // creatures of the water swim through the air beside their caller

@@ -487,6 +487,12 @@ public final class Legion {
         if (type == null || owner == null) {
             return null;
         }
+        // never more than eight little shadows of one caller about at once
+        UUID own = owner;
+        if (level.getEntitiesOfClass(Mob.class, summoner.getBoundingBox().inflate(32.0D),
+                m -> Shadows.isTransient(m) && own.equals(Shadows.owner(m))).size() >= 8) {
+            return null;
+        }
         Entity e = type.create(level);
         if (!(e instanceof Mob mob)) {
             if (e != null) {
