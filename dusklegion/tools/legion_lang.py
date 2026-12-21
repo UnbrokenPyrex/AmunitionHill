@@ -20,7 +20,7 @@ STRINGS = {
     'screen.dusklegion.state_reforming': 're-forming', 'screen.dusklegion.state_arisen': 'arisen',
     'screen.dusklegion.state_shadow': 'in your shadow', 'screen.dusklegion.state_out': 'out', 'screen.dusklegion.state_rest': 'resting',
     'screen.dusklegion.rise': 'Call up', 'screen.dusklegion.use_gift': 'Gift',
-    'screen.dusklegion.legion_hint': 'Click a shadow to see its art and its gift. Touch one of your shadows in the world to use its gift (sneak to touch it the ordinary way). Hold %s and turn the mouse wheel to change stance.',
+    'screen.dusklegion.legion_hint': 'Click a shadow to see its skill and its gift. Touch one of your shadows in the world to use its gift (sneak to touch it the ordinary way). Hold %s and turn the mouse wheel to change stance.',
     'message.dusklegion.stance': 'Your legion: %s',
     'message.dusklegion.into_shadow': '%s shadows wait in your shadow',
     'message.dusklegion.shadow_reborn': '%s bursts into ash and re-forms in your shadow',

@@ -961,7 +961,7 @@
   "screen.dusklegion.experience": "Experience",
   "screen.dusklegion.gift": "Gift",
   "screen.dusklegion.kills": "%s kills",
-  "screen.dusklegion.legion_hint": "Click a shadow to see its art and its gift. Touch one of your shadows in the world to use its gift (sneak to touch it the ordinary way). Hold %s and turn the mouse wheel to change stance.",
+  "screen.dusklegion.legion_hint": "Click a shadow to see its skill and its gift. Touch one of your shadows in the world to use its gift (sneak to touch it the ordinary way). Hold %s and turn the mouse wheel to change stance.",
   "screen.dusklegion.legion_line": "Field %s / %s  ·  legion %s",
   "screen.dusklegion.points": "Unspent points: %s",
   "screen.dusklegion.power_line": "Bind power: %s",

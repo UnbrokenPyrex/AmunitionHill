@@ -656,8 +656,8 @@ public final class Arts {
                 }
                 int amp = a.i("amp", 0);
                 for (LivingEntity ally : allies(mob, owner, 16.0D)) {
-                    ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 160, amp, false, true));
-                    ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 0, false, true));
+                    ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 160, amp, false, false, true));
+                    ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 0, false, false, true));
                     level.sendParticles(DLParticles.EMBER.get(), ally.getX(), ally.getY() + ally.getBbHeight() * 0.6, ally.getZ(), 8, 0.3, 0.4, 0.3, 0.02);
                 }
                 burst(level, mob.getEyePosition(), DLParticles.EMBER.get(), 24, 0.4);
@@ -688,8 +688,8 @@ public final class Arts {
                 if (!danger) {
                     return false;
                 }
-                owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1, false, true));
-                owner.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 1, false, true));
+                owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1, false, false, true));
+                owner.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 1, false, false, true));
                 ring(level, owner.position().add(0, 1, 0), 1.0D, ParticleTypes.ENCHANTED_HIT, 20);
                 return true;
             }
