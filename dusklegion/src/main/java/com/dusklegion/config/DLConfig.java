@@ -36,6 +36,10 @@ public final class DLConfig {
         public final ForgeConfigSpec.IntValue bossMinLevel;
         public final ForgeConfigSpec.IntValue maxField;
         public final ForgeConfigSpec.BooleanValue undeadScent;
+        public final ForgeConfigSpec.BooleanValue gates;
+        public final ForgeConfigSpec.DoubleValue gateChance;
+        public final ForgeConfigSpec.IntValue gateMinutes;
+        public final ForgeConfigSpec.IntValue maxGates;
 
         Common(ForgeConfigSpec.Builder b) {
             b.push("ascension");
@@ -59,6 +63,14 @@ public final class DLConfig {
                     .defineInRange("maxField", 30, 1, 200);
             undeadScent = b.comment("The zombie's gift (One of Us): the dead do not notice its caller from beyond 8 blocks. Off makes it 16.")
                     .define("undeadScent", true);
+            b.pop();
+            b.push("gates");
+            gates = b.comment("Gates open on their own near players who can bind. Off: only /dusk admin gate opens them.").define("gates", true);
+            gateChance = b.comment("Every five minutes, the chance a gate opens near each player who can bind (if fewer than maxGates are open near them).")
+                    .defineInRange("gateChance", 0.25D, 0.0D, 1.0D);
+            gateMinutes = b.comment("How long a gate stays open. When its time is up it closes quietly: nothing ever comes out of a gate.")
+                    .defineInRange("gateMinutes", 30, 3, 600);
+            maxGates = b.comment("At most this many open gates within 1000 blocks of a player.").defineInRange("maxGates", 3, 1, 20);
             b.pop();
         }
     }

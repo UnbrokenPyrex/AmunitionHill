@@ -71,6 +71,16 @@ public final class ClientState {
     public static int bannerB;
     public static String bannerText = "";
     public static long legionVersion;
+    /** Open gates near the player (or the one they are in), and when the list came. */
+    public static List<com.dusklegion.network.GatesPacket.Entry> gates = new ArrayList<>();
+    public static long gatesAt;
+    public static float bannerF;
+
+    public static void gates(List<com.dusklegion.network.GatesPacket.Entry> list) {
+        gates = new ArrayList<>(list);
+        gatesAt = now();
+    }
+
     /** The last thing a shadow said, and when. */
     @Nullable
     public static Component whisper;
@@ -156,6 +166,15 @@ public final class ClientState {
                 bannerText = "";
                 play(DLSounds.RANK_UP.get(), 1.2F);
             }
+            case EventPacket.GATE_OPEN, EventPacket.GATE_ENTER, EventPacket.GATE_CLEAR -> {
+                bannerKind = m.kind();
+                bannerAt = now;
+                bannerA = m.a();
+                bannerB = m.b();
+                bannerF = m.f();
+                bannerText = m.text();
+                play(m.kind() == EventPacket.GATE_CLEAR ? DLSounds.RANK_UP.get() : DLSounds.SUMMON.get(), m.kind() == EventPacket.GATE_OPEN ? 0.6F : 0.8F);
+            }
             case EventPacket.WHISPER -> {
                 if (com.dusklegion.config.DLConfig.CLIENT.whispers.get()) {
                     String[] parts = m.text().split("\u0001");
@@ -188,6 +207,7 @@ public final class ClientState {
 
     public static void clear() {
         SHADOWS.clear();
+        gates = new ArrayList<>();
         profile = null;
         legion = new ArrayList<>();
         bindEcho = -1;

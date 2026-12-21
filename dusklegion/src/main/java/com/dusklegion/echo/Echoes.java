@@ -64,20 +64,23 @@ public final class Echoes {
 
     /** An echo of the dead creature, holding its state. */
     public static EchoEntity spawn(ServerLevel level, Mob victim, UUID owner) {
+        // a gate's creatures leave their gate strength behind: the echo holds the creature itself
+        boolean master = com.dusklegion.gate.DungeonRun.isMaster(victim);
+        com.dusklegion.gate.DungeonRun.strip(victim);
         CompoundTag nbt = snapshot(victim);
         String type = String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(victim.getType()));
         EchoEntity echo = new EchoEntity(level);
         echo.moveTo(victim.getX(), victim.getY(), victim.getZ(), victim.getYRot(), 0.0F);
         echo.snapshot = nbt;
         echo.maxHealth = victim.getMaxHealth();
-        echo.boss = com.dusklegion.progress.Ascension.isBoss(victim);
+        echo.boss = !master && com.dusklegion.progress.Ascension.isBoss(victim);
         CompoundTag look = new CompoundTag();
         for (String key : new String[]{"HandItems", "ArmorItems", "Size", "Variant", "variant", "Type", "VillagerData", "IsBaby", "Age"}) {
             if (nbt.contains(key)) {
                 look.put(key, nbt.get(key).copy());
             }
         }
-        echo.setup(type, power(victim), owner, DLConfig.COMMON.echoSeconds.get() * 20, look, victim.getName().getString());
+        echo.setup(type, master ? power(victim) * 0.6F : power(victim), owner, DLConfig.COMMON.echoSeconds.get() * 20, look, victim.getName().getString());
         level.addFreshEntity(echo);
         level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), DLSounds.ECHO.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
         if (logged++ < 8) {

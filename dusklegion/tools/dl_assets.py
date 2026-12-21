@@ -716,6 +716,8 @@ def main():
     cur.update(legion_lang.STRINGS)
     write_json(lang_path, dict(sorted(cur.items())))
     natures.main()
+    import gates_data
+    gates_data.main()
     print('Dusk Legion assets written')
 
 

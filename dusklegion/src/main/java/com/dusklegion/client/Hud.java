@@ -72,9 +72,57 @@ public final class Hud {
         }
         g.pose().popPose();
         whisper(g, font, x, bottom ? y - 36 : y + 62, pt);
+        gateLine(g, font, x, bottom ? y - 47 : y + 73);
         // the ability bar sits just above the emblem (below it in a top corner), clear of the hotbar
         abilityBar(g, font, p, right ? x + 16 : x + 2, bottom ? y - 25 : y + 36, pt);
     };
+
+    /** The gate you are in (its halls and time), else the nearest open gate: its kind, distance, way and time left. */
+    private static void gateLine(GuiGraphics g, Font font, int x, int y) {
+        Minecraft mc = Minecraft.getInstance();
+        if (ClientState.gates.isEmpty() || mc.player == null) {
+            return;
+        }
+        long elapsed = (ClientState.now() - ClientState.gatesAt) / 20L;
+        com.dusklegion.network.GatesPacket.Entry show = null;
+        double best = Double.MAX_VALUE;
+        for (com.dusklegion.network.GatesPacket.Entry e : ClientState.gates) {
+            if (e.here()) {
+                show = e;
+                break;
+            }
+            double d = mc.player.position().distanceToSqr(e.x() + 0.5D, e.y(), e.z() + 0.5D);
+            if (d < best && d < 700.0D * 700.0D) {
+                best = d;
+                show = e;
+            }
+        }
+        if (show == null) {
+            return;
+        }
+        com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(show.tier());
+        long left = Math.max(0L, show.secondsLeft() - elapsed);
+        String time = String.format(java.util.Locale.ROOT, "%d:%02d", left / 60L, left % 60L);
+        Component name = Component.translatable("gate.dusklegion." + gt.id);
+        Component text;
+        if (show.here()) {
+            text = show.cleared() ? Component.translatable("hud.dusklegion.gate_cleared", name, time)
+                    : Component.translatable("hud.dusklegion.gate_inside", name, show.hallsDone(), show.halls(), time);
+        } else {
+            double dx = show.x() + 0.5D - mc.player.getX(), dz = show.z() + 0.5D - mc.player.getZ();
+            String[] dirs = {"north", "north_east", "east", "south_east", "south", "south_west", "west", "north_west"};
+            int i = (int) Math.floorMod(Math.round(Math.toDegrees(Math.atan2(dx, -dz)) / 45.0D), 8);
+            text = Component.translatable("hud.dusklegion.gate", name, Math.round(Math.sqrt(best)), Component.translatable("dir.dusklegion." + dirs[i]), time);
+        }
+        int w = (int) (font.width(text) * 0.75F);
+        g.fill(x, y - 2, x + w + 14, y + 8, 0x900C0A0E);
+        GuiDraw.diamond(g, x + 5, y + 3, 2.5F, 0xFF000000 | gt.color);
+        g.pose().pushPose();
+        g.pose().translate(x + 10, y, 0);
+        g.pose().scale(0.75F, 0.75F, 1.0F);
+        g.drawString(font, text, 0, 0, 0xFF000000 | gt.color, true);
+        g.pose().popPose();
+    }
 
     /** What a shadow just said, fading after a few seconds. */
     private static void whisper(GuiGraphics g, Font font, int x, int y, float pt) {
@@ -296,6 +344,22 @@ public final class Hud {
                 small = Component.translatable("banner.dusklegion.ability_sub", BindClient.BIND.getTranslatedKeyMessage(),
                         BindClient.LEGION.getTranslatedKeyMessage());
             }
+            case EventPacket.GATE_OPEN -> {
+                com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA);
+                big = Component.translatable("banner.dusklegion.gate_open", Component.translatable("gate.dusklegion." + gt.id).getString().toUpperCase());
+                small = Component.translatable("banner.dusklegion.gate_open_sub", ClientState.bannerB, Component.translatable(ClientState.bannerText),
+                        gt.level, Math.round(ClientState.bannerF));
+            }
+            case EventPacket.GATE_ENTER -> {
+                com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA);
+                big = Component.translatable("banner.dusklegion.gate_enter", Component.translatable("gate.dusklegion." + gt.id).getString().toUpperCase());
+                small = Component.translatable("banner.dusklegion.gate_enter_sub", ClientState.bannerText, ClientState.bannerB);
+            }
+            case EventPacket.GATE_CLEAR -> {
+                big = Component.translatable("banner.dusklegion.gate_clear");
+                small = Component.translatable("banner.dusklegion.gate_clear_sub", ClientState.bannerText, ClientState.bannerB,
+                        Math.round(ClientState.bannerF));
+            }
             default -> {
                 big = Component.translatable("banner.dusklegion.rank", ClientState.bannerText,
                         Component.translatable("rank.dusklegion." + Progression.RANKS[Mth.clamp(ClientState.bannerA, 0, 4)]));
@@ -322,7 +386,9 @@ public final class Hud {
         g.pose().pushPose();
         g.pose().translate(cx, y + 2, 0.0F);
         g.pose().scale(2.0F * swell, 2.0F * swell, 1.0F);
-        g.drawString(font, big, -font.width(big) / 2, 0, 0xFFC46B | alpha, true);
+        int bigColor = ClientState.bannerKind == EventPacket.GATE_OPEN || ClientState.bannerKind == EventPacket.GATE_ENTER
+                ? com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA).color : 0xFFC46B;
+        g.drawString(font, big, -font.width(big) / 2, 0, bigColor | alpha, true);
         g.pose().popPose();
         GuiDraw.centered(g, font, small, cx, y + 22, 0xD9CFC2 | alpha);
         if (ClientState.bannerKind == EventPacket.ABILITY) {
