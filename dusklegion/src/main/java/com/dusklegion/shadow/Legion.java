@@ -4,7 +4,6 @@ import com.dusklegion.DuskLegion;
 import com.dusklegion.data.DuskData;
 import com.dusklegion.data.LegionRecord;
 import com.dusklegion.data.Profile;
-import com.dusklegion.data.Stat;
 import com.dusklegion.echo.EchoEntity;
 import com.dusklegion.echo.Echoes;
 import com.dusklegion.network.ActionPacket;
@@ -25,13 +24,17 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.UUID;
 
-/** A player's legion: binding an echo into it, and summoning, dismissing and releasing its shadows. */
+/**
+ * A player's legion: binding an echo into it; summoning, dismissing and releasing its shadows; sinking them into the
+ * caller's shadow and raising them again (beside the caller, or out of the ground behind a foe); stances; Arise.
+ */
 public final class Legion {
     private static int logged;
 
@@ -40,18 +43,19 @@ public final class Legion {
 
     /** How many shadows a player can keep in the legion (deployed or not). */
     public static int maxKept(Profile p) {
-        return 8 + p.level / 2 + p.stat(Stat.DOMINION) / 2;
+        return 8 + p.level / 2 + p.stat(com.dusklegion.data.Stat.DOMINION) / 2;
     }
 
     public static String nameFor(String type, String creature) {
         return creature;
     }
 
-    /** A bound echo joins the legion, and rises at once if there is room in the field. */
+    /** A bound echo joins the legion and rises at once; in the Lurk stance it sinks into its caller's shadow once things are quiet. */
     public static String bind(ServerPlayer player, EchoEntity echo) {
         Profile p = DuskData.profile(player.server, player.getUUID());
         CompoundTag nbt = echo.snapshot == null ? new CompoundTag() : echo.snapshot;
         LegionRecord r = new LegionRecord(echo.typeId(), nbt, echo.displayName(), echo.maxHealth, echo.power());
+        r.given = Names.fresh(p, player.getRandom());
         p.legion.add(r);
         Vec3 at = echo.position();
         echo.discard();
@@ -63,19 +67,24 @@ public final class Legion {
         if (!hands.isEmpty() && hands.getCompound(0).getString("id").startsWith("tacz:")) {
             com.dusklegion.progress.Awards.award(player, "armed_shadow");
         }
-        if (p.deployedCount() < p.capacity()) {
-            deploy(player.serverLevel(), player.getUUID(), r, at);
+        if (p.fieldCount() < p.capacity()) {
+            deploy(player.serverLevel(), player.getUUID(), r, at, false);
         } else {
-            player.displayClientMessage(Component.translatable("message.dusklegion.bound_stored", r.name).withStyle(ChatFormatting.GRAY), true);
+            player.displayClientMessage(Component.translatable("message.dusklegion.bound_stored", r.label()).withStyle(ChatFormatting.GRAY), true);
         }
         DuskData.dirty(player.server);
         Ascension.syncLegion(player);
-        return r.name;
+        return r.label();
     }
 
-    /** Raise a shadow from its record at a spot (a bound echo's place, or beside its caller). */
     @Nullable
     public static Mob deploy(ServerLevel level, UUID owner, LegionRecord r, Vec3 at) {
+        return deploy(level, owner, r, at, false);
+    }
+
+    /** Raise a shadow from its record at a spot (a bound echo's place, beside its caller, behind a foe). */
+    @Nullable
+    public static Mob deploy(ServerLevel level, UUID owner, LegionRecord r, Vec3 at, boolean quiet) {
         EntityType<?> type = EntityType.byString(r.type).orElse(null);
         if (type == null) {
             return null;
@@ -86,6 +95,9 @@ public final class Legion {
                 e.discard();
             }
             return null;
+        }
+        if (r.given == null || r.given.isEmpty()) {
+            r.given = Names.fresh(DuskData.profile(level.getServer(), owner), level.random);
         }
         CompoundTag nbt = r.nbt.copy();
         float health = nbt.contains("Health") ? nbt.getFloat("Health") : -1.0F;
@@ -110,6 +122,7 @@ public final class Legion {
         mob.setHealth(health > 0.0F ? health : mob.getMaxHealth());
         mob.clearFire();
         r.deployed = true;
+        r.submerged = false;
         r.entity = mob.getUUID();
         level.addFreshEntity(mob);
         // tell everyone close by at once (tracking does too, but a shadow should never show up undressed)
@@ -124,8 +137,10 @@ public final class Legion {
         }
         mob.setHealth(health > 0.0F ? Math.min(health, mob.getMaxHealth()) : mob.getMaxHealth());
         puff(mob, true);
-        sound(level, at.x, at.y, at.z, DLSounds.SUMMON.get(), 0.9F + level.random.nextFloat() * 0.2F);
-        if (logged++ < 12) {
+        if (!quiet) {
+            sound(level, at.x, at.y, at.z, DLSounds.SUMMON.get(), 0.9F + level.random.nextFloat() * 0.2F);
+        }
+        if (logged++ < 16) {
             DuskLegion.LOGGER.info("Dusk Legion: a shadow {} rises at {}, {}, {}", r.type, Math.round(at.x), Math.round(at.y), Math.round(at.z));
         }
         return mob;
@@ -133,29 +148,100 @@ public final class Legion {
 
     /** Put a deployed shadow back into the legion, keeping its state (and its wounds). */
     public static void stow(ServerLevel level, LegionRecord r, boolean stayDeployed) {
-        if (r.entity != null) {
-            Entity e = Shadows.find(level.getServer(), r.entity);
+        UUID id = r.entity;
+        r.entity = null;
+        if (id != null) {
+            Entity e = Shadows.find(level.getServer(), id);
             if (e instanceof Mob mob && mob.isAlive()) {
-                CompoundTag nbt = Echoes.snapshot(mob);
-                nbt.putFloat("Health", mob.getHealth());
-                nbt.remove("ForgeData");
-                r.nbt = nbt;
+                save(r, mob);
                 puff(mob, false);
                 if (mob.level() instanceof ServerLevel sl) {
                     sound(sl, mob.getX(), mob.getY(), mob.getZ(), DLSounds.DISMISS.get(), 1.0F);
                 }
+                mob.ejectPassengers();
                 mob.discard();
             }
         }
-        r.entity = null;
         r.deployed = stayDeployed;
+        if (!stayDeployed) {
+            r.submerged = false;
+            r.tempUntil = 0L;
+        }
     }
 
-    /** A dark burst where a shadow comes or goes. */
+    private static void save(LegionRecord r, Mob mob) {
+        CompoundTag nbt = Echoes.snapshot(mob);
+        nbt.putFloat("Health", mob.getHealth());
+        nbt.remove("ForgeData");
+        nbt.remove("NoGravity");
+        r.nbt = nbt;
+    }
+
+    /** A shadow that sank (Mind): it waits in its caller's shadow, still in the field. */
+    static void submerge(ServerLevel level, LegionRecord r, Mob mob) {
+        save(r, mob);
+        r.entity = null;
+        r.submerged = true;
+        r.deployed = true;
+        mob.ejectPassengers();
+        mob.discard();
+        ServerPlayer owner = level.getServer().getPlayerList().getPlayer(Shadows.owner(mob) == null ? new UUID(0, 0) : Shadows.owner(mob));
+        if (owner != null) {
+            Ascension.syncLegion(owner);
+        }
+    }
+
+    /** Up out of the ground beside its caller (the stance changed, it was called by hand). */
+    @Nullable
+    public static Mob riseBeside(ServerPlayer player, LegionRecord r) {
+        Profile p = DuskData.profile(player.server, player.getUUID());
+        Vec3 at = spotNear(player, p.legion.indexOf(r));
+        Mob mob = deploy(player.serverLevel(), player.getUUID(), r, at, true);
+        if (mob != null) {
+            Mind.rise(mob);
+        }
+        return mob;
+    }
+
+    /** Out of the ground behind a foe, already turned on it (a shooter rises beside its caller instead). */
+    @Nullable
+    public static Mob surfaceAt(ServerPlayer player, LegionRecord r, LivingEntity foe) {
+        ServerLevel level = player.serverLevel();
+        Vec3 away = com.dusklegion.nature.Arts.flat(foe.position().subtract(player.position()));
+        Vec3 at = null;
+        for (int i = 0; i < 8 && at == null; i++) {
+            double ang = (i - 3.5D) * 0.6D;
+            Vec3 dir = new Vec3(away.x * Math.cos(ang) - away.z * Math.sin(ang), 0, away.x * Math.sin(ang) + away.z * Math.cos(ang));
+            at = groundAt(level, null, foe.position().add(dir.scale(foe.getBbWidth() * 0.5D + 1.4D)), foe.getY());
+        }
+        if (at == null) {
+            at = spotNear(player, r.id.hashCode() & 7);
+        }
+        Mob mob = deploy(level, player.getUUID(), r, at, true);
+        if (mob == null) {
+            return null;
+        }
+        if (Shadows.ranged(mob)) {
+            Vec3 near = spotNear(player, r.id.hashCode() & 7);
+            mob.moveTo(near.x, near.y, near.z, mob.getYRot(), 0.0F);
+        } else if (!fits(mob, mob.position())) {
+            Vec3 near = spotNear(player, r.id.hashCode() & 7);
+            mob.moveTo(near.x, near.y, near.z, mob.getYRot(), 0.0F);
+        }
+        float yaw = (float) (Math.toDegrees(Math.atan2(foe.getZ() - mob.getZ(), foe.getX() - mob.getX())) - 90.0D);
+        mob.setYRot(yaw);
+        mob.setYHeadRot(yaw);
+        mob.setYBodyRot(yaw);
+        Mind.rise(mob);
+        Shadows.setTarget(mob, foe);
+        Mind.state(mob).lastFight = level.getGameTime();
+        return mob;
+    }
+
+    /** At most two summon / dismiss sounds a tick: calling out a whole legion should not be a wall of noise. */
     private static long soundTick = -1;
     private static int soundsThisTick;
 
-    /** At most two summon / dismiss sounds a tick: calling out a whole legion should not be a wall of noise. */
     private static void sound(ServerLevel level, double x, double y, double z, net.minecraft.sounds.SoundEvent ev, float pitch) {
         long t = level.getGameTime();
         if (t != soundTick) {
@@ -163,10 +249,11 @@ public final class Legion {
             soundsThisTick = 0;
         }
         if (soundsThisTick++ < 2) {
-            level.playSound(null, x, y, z, ev, SoundSource.PLAYERS, 0.8F, pitch);
+            level.playSound(null, x, y, z, ev, SoundSource.PLAYERS, 0.55F, pitch);
         }
     }
 
+    /** A dark burst where a shadow comes or goes. */
     public static void puff(Entity e, boolean arriving) {
         if (e.level() instanceof ServerLevel sl) {
             double h = e.getBbHeight();
@@ -179,7 +266,7 @@ public final class Legion {
         }
     }
 
-    /** Summon a resting shadow beside its caller. */
+    /** Summon a resting shadow: into its caller's shadow when the legion lurks, else up beside them. */
     public static boolean summon(ServerPlayer player, LegionRecord r) {
         Profile p = DuskData.profile(player.server, player.getUUID());
         long now = player.server.overworld().getGameTime();
@@ -190,9 +277,16 @@ public final class Legion {
             DLNetwork.sendTo(player, new EventPacket(EventPacket.DENIED, 0, (int) (r.restUntil - now), 0.0F, "resting"));
             return false;
         }
-        if (p.deployedCount() >= p.capacity()) {
+        if (p.fieldCount() >= p.capacity()) {
             DLNetwork.sendTo(player, new EventPacket(EventPacket.DENIED, 0, 0, 0.0F, "capacity"));
             return false;
+        }
+        if (p.stance() == Stance.LURK) {
+            r.deployed = true;
+            r.submerged = true;
+            r.entity = null;
+            player.serverLevel().sendParticles(DLParticles.ASH.get(), player.getX(), player.getY() + 0.1D, player.getZ(), 20, 0.4D, 0.05D, 0.4D, 0.01D);
+            return true;
         }
         Vec3 at = spotNear(player, p.deployedCount());
         return deploy(player.serverLevel(), player.getUUID(), r, at) != null;
@@ -214,16 +308,45 @@ public final class Legion {
         return player.position();
     }
 
+    /** Standing ground near a point (within a few blocks up or down of a height), with room for this mob if one is given. */
+    @Nullable
+    public static Vec3 groundAt(ServerLevel level, @Nullable Mob mob, Vec3 spot, double nearY) {
+        BlockPos col = BlockPos.containing(spot.x, nearY + 2.0D, spot.z);
+        for (int dy = 0; dy > -6; dy--) {
+            BlockPos p = col.above(dy);
+            if (!level.getBlockState(p.below()).getCollisionShape(level, p.below()).isEmpty()
+                    && level.getBlockState(p).getCollisionShape(level, p).isEmpty()
+                    && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()) {
+                Vec3 at = new Vec3(spot.x, p.getY(), spot.z);
+                if (mob == null || fits(mob, at)) {
+                    return at;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Would this mob fit standing at that point? */
+    public static boolean fits(Mob mob, Vec3 at) {
+        AABB box = mob.getBoundingBox().move(at.x - mob.getX(), at.y - mob.getY(), at.z - mob.getZ());
+        return mob.level().noCollision(mob, box);
+    }
+
     public static void summonAll(ServerPlayer player) {
         Profile p = DuskData.profile(player.server, player.getUUID());
+        int n = 0;
         for (LegionRecord r : new ArrayList<>(p.legion)) {
-            if (p.deployedCount() >= p.capacity()) {
+            if (p.fieldCount() >= p.capacity()) {
                 break;
             }
             long now = player.server.overworld().getGameTime();
-            if (!r.deployed && r.restUntil <= now) {
-                summon(player, r);
+            if (!r.deployed && r.restUntil <= now && summon(player, r)) {
+                n++;
             }
+        }
+        if (n > 0 && p.stance() == Stance.LURK) {
+            player.displayClientMessage(Component.translatable("message.dusklegion.into_shadow", p.fieldCount())
+                    .withStyle(ChatFormatting.GRAY), true);
         }
     }
 
@@ -236,13 +359,27 @@ public final class Legion {
         }
     }
 
-    /** After a log-in, a respawn or a portal: bring back the shadows that were out. */
+    /** After a log-in, a respawn or a portal: bring back the shadows that were out (sunk ones stay sunk). */
     public static void redeploy(ServerPlayer player) {
         Profile p = DuskData.profile(player.server, player.getUUID());
+        if (Names.fill(p, player.getRandom())) {
+            DuskData.dirty(player.server);
+        }
         int i = 0;
         long now = player.server.overworld().getGameTime();
         for (LegionRecord r : p.legion) {
-            if (r.deployed && r.entity == null) {
+            if (r.tempUntil > 0L) {
+                r.tempUntil = 0L;
+                r.deployed = false;
+                r.submerged = false;
+                r.entity = null;
+                continue;
+            }
+            if (r.deployed && r.entity == null && !r.submerged) {
+                if (p.stance() == Stance.LURK) {
+                    r.submerged = true;
+                    continue;
+                }
                 r.deployed = false;
                 if (i < p.capacity() && r.restUntil <= now) {
                     deploy(player.serverLevel(), player.getUUID(), r, spotNear(player, i++));
@@ -253,12 +390,136 @@ public final class Legion {
         Ascension.syncLegion(player);
     }
 
+    /** Change how the legion carries itself. */
+    public static void setStance(ServerPlayer player, Stance stance) {
+        Profile p = DuskData.profile(player.server, player.getUUID());
+        p.stance = stance.ordinal();
+        if (stance == Stance.GUARD) {
+            p.post = player.blockPosition();
+            p.postDim = player.level().dimension().location().toString();
+        }
+        if (stance == Stance.LURK) {
+            for (LegionRecord r : p.legion) {
+                if (r.deployed && r.entity != null && r.tempUntil == 0L) {
+                    Entity e = Shadows.find(player.server, r.entity);
+                    if (e instanceof Mob mob && mob.getFirstPassenger() != player && mob.getTarget() == null) {
+                        Mind.sink(mob);
+                    }
+                }
+            }
+        }
+        player.displayClientMessage(Component.translatable("message.dusklegion.stance",
+                Component.translatable("stance.dusklegion." + stance.id)).withStyle(ChatFormatting.GRAY), true);
+        if (logged++ < 30) {
+            DuskLegion.LOGGER.info("Dusk Legion: {}'s legion takes the {} stance", player.getScoreboardName(), stance.id);
+        }
+        DuskData.dirty(player.server);
+        Ascension.sync(player);
+    }
+
+    /** Call a sunk (or resting-in-the-field) shadow up beside its caller by hand: it stays up a minute. */
+    @Nullable
+    public static Mob callUp(ServerPlayer player, LegionRecord r) {
+        long now = player.server.overworld().getGameTime();
+        if (r.restUntil > now) {
+            DLNetwork.sendTo(player, new EventPacket(EventPacket.DENIED, 0, (int) (r.restUntil - now), 0.0F, "resting"));
+            return null;
+        }
+        r.heldUntil = now + 1200L;
+        if (r.entity != null) {
+            Entity e = Shadows.find(player.server, r.entity);
+            if (e instanceof Mob mob) {
+                return mob;
+            }
+        }
+        if (!r.deployed) {
+            Profile p = DuskData.profile(player.server, player.getUUID());
+            if (p.fieldCount() >= p.capacity()) {
+                DLNetwork.sendTo(player, new EventPacket(EventPacket.DENIED, 0, 0, 0.0F, "capacity"));
+                return null;
+            }
+        }
+        return riseBeside(player, r);
+    }
+
+    /**
+     * Arise: every shadow of the legion that is not out and not re-forming rises round its caller for thirty seconds,
+     * past the field limit. Returns how many rose.
+     */
+    public static int arise(ServerPlayer player) {
+        Profile p = DuskData.profile(player.server, player.getUUID());
+        long now = player.server.overworld().getGameTime();
+        int n = 0;
+        for (LegionRecord r : p.legion) {
+            if (r.restUntil > now) {
+                continue;
+            }
+            if (r.deployed && r.submerged) {
+                if (riseBeside(player, r) != null) {
+                    n++;
+                }
+                continue;
+            }
+            if (r.deployed) {
+                continue;
+            }
+            double a = n * 2.39996D;
+            double rad = 3.0D + (n % 4) * 1.3D;
+            Vec3 spot = groundAt(player.serverLevel(), null, player.position().add(Math.cos(a) * rad, 0, Math.sin(a) * rad), player.getY());
+            Mob mob = deploy(player.serverLevel(), player.getUUID(), r, spot == null ? spotNear(player, n) : spot, true);
+            if (mob != null) {
+                r.tempUntil = now + 600L;
+                Mind.rise(mob);
+                n++;
+            }
+        }
+        DuskData.dirty(player.server);
+        Ascension.sync(player);
+        Ascension.syncLegion(player);
+        return n;
+    }
+
+    /** A short-lived shadow called by an art (a bee's swarm, a silverfish's infestation): no record, gone when its time is up. */
+    @Nullable
+    public static Mob spawnTransient(ServerLevel level, Mob summoner, String typeId, Vec3 at, int lifetime, @Nullable LivingEntity target) {
+        EntityType<?> type = EntityType.byString(typeId).orElse(null);
+        UUID owner = Shadows.owner(summoner);
+        if (type == null || owner == null) {
+            return null;
+        }
+        Entity e = type.create(level);
+        if (!(e instanceof Mob mob)) {
+            if (e != null) {
+                e.discard();
+            }
+            return null;
+        }
+        Vec3 spot = groundAt(level, null, at, at.y);
+        if (spot == null) {
+            spot = at;
+        }
+        mob.moveTo(spot.x, spot.y, spot.z, level.random.nextFloat() * 360.0F, 0.0F);
+        Shadows.tagTransient(mob, owner, level.getGameTime() + lifetime, Shadows.rank(summoner));
+        mob.setPersistenceRequired();
+        level.addFreshEntity(mob);
+        for (ServerPlayer sp : level.players()) {
+            if (sp.distanceToSqr(mob) < 160.0D * 160.0D) {
+                DLNetwork.sendTo(sp, new com.dusklegion.network.ShadowInfoPacket(mob.getId(), true, sp.getUUID().equals(owner), Shadows.rank(summoner)));
+            }
+        }
+        puff(mob, true);
+        if (target != null && Shadows.mayAttack(mob, target)) {
+            Shadows.setTarget(mob, target);
+        }
+        return mob;
+    }
+
     public static void action(ServerPlayer player, ActionPacket m) {
         Profile p = DuskData.profile(player.server, player.getUUID());
         LegionRecord r = p.record(m.record());
         switch (m.action()) {
             case ActionPacket.SPEND -> {
-                Stat[] all = Stat.values();
+                com.dusklegion.data.Stat[] all = com.dusklegion.data.Stat.values();
                 if (m.stat() >= 0 && m.stat() < all.length) {
                     Ascension.spend(player, all[m.stat()]);
                 }
@@ -279,8 +540,14 @@ public final class Legion {
                     if (r.deployed) {
                         stow(player.serverLevel(), r, false);
                     }
+                    for (net.minecraft.nbt.Tag t : r.pack) {
+                        net.minecraft.world.item.ItemStack st = net.minecraft.world.item.ItemStack.of((CompoundTag) t);
+                        if (!st.isEmpty()) {
+                            net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(player, st);
+                        }
+                    }
                     p.legion.remove(r);
-                    player.displayClientMessage(Component.translatable("message.dusklegion.released", r.name).withStyle(ChatFormatting.GRAY), true);
+                    player.displayClientMessage(Component.translatable("message.dusklegion.released", r.label()).withStyle(ChatFormatting.GRAY), true);
                 }
             }
             case ActionPacket.SUMMON_ALL -> summonAll(player);
@@ -301,6 +568,21 @@ public final class Legion {
                         com.dusklegion.ability.Ability.byIndex((m.stat() >> 2) - 1));
                 return;
             }
+            case ActionPacket.STANCE -> {
+                Stance now = p.stance();
+                Stance next = m.stat() >= 100 ? now.step(m.stat() == 100 ? 1 : -1) : Stance.byIndex(m.stat());
+                setStance(player, next);
+            }
+            case ActionPacket.GIFT -> {
+                if (r != null) {
+                    com.dusklegion.nature.Gifts.useFromScreen(player, r);
+                }
+            }
+            case ActionPacket.RISE -> {
+                if (r != null) {
+                    callUp(player, r);
+                }
+            }
             case ActionPacket.OPEN -> {
             }
             default -> {
@@ -309,6 +591,18 @@ public final class Legion {
         }
         DuskData.dirty(player.server);
         Ascension.sync(player);
+        Ascension.syncLegion(player);
+    }
+
+    public static void rename(ServerPlayer player, UUID record, String name) {
+        Profile p = DuskData.profile(player.server, player.getUUID());
+        LegionRecord r = p.record(record);
+        String clean = name == null ? "" : name.replaceAll("[^\\p{L}\\p{N} '\\-]", "").trim();
+        if (r == null || clean.isEmpty() || clean.length() > 20) {
+            return;
+        }
+        r.given = clean;
+        DuskData.dirty(player.server);
         Ascension.syncLegion(player);
     }
 

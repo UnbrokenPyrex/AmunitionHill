@@ -1,0 +1,2563 @@
+{
+ "alexsmobs:alligator_snapping_turtle": {
+  "art": {
+   "id": "snare"
+  },
+  "gift": {
+   "id": "steady"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:anaconda": {
+  "art": {
+   "id": "snare",
+   "p": 1.4
+  },
+  "gift": {
+   "id": "steady"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:anteater": {
+  "art": {
+   "id": "tongue"
+  },
+  "gift": {
+   "effects": [
+    [
+     "haste",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "graze"
+ },
+ "alexsmobs:bald_eagle": {
+  "art": {
+   "id": "dive",
+   "p": 1.6
+  },
+  "gift": {
+   "id": "lookout"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:banana_slug": {
+  "art": {
+   "id": "snare"
+  },
+  "gift": {
+   "id": "bouncy"
+  },
+  "temper": "heel"
+ },
+ "alexsmobs:bison": {
+  "art": {
+   "id": "charge",
+   "p": 1.6
+  },
+  "gift": {
+   "id": "polar"
+  },
+  "temper": "graze"
+ },
+ "alexsmobs:blobfish": {
+  "art": {
+   "id": "puff"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:blue_jay": {
+  "art": {
+   "id": "scare"
+  },
+  "gift": {
+   "id": "lookout"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:bone_serpent": {
+  "art": {
+   "id": "charge",
+   "p": 1.4
+  },
+  "gift": {
+   "effects": [
+    [
+     "fire_resistance",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:bunfungus": {
+  "art": {
+   "id": "spores"
+  },
+  "gift": {
+   "id": "stew"
+  },
+  "temper": "heel"
+ },
+ "alexsmobs:cachalot_whale": {
+  "art": {
+   "id": "sonic",
+   "p": 2.4
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ],
+    [
+     "conduit_power",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:caiman": {
+  "art": {
+   "id": "pounce"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:capuchin_monkey": {
+  "art": {
+   "id": "volley",
+   "n": 2
+  },
+  "gift": {
+   "id": "fetch",
+   "r": 12
+  },
+  "temper": "scout"
+ },
+ "alexsmobs:catfish": {
+  "art": {
+   "id": "tongue"
+  },
+  "gift": {
+   "id": "fetch",
+   "r": 10
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:centipede_head": {
+  "art": {
+   "amp": 1,
+   "id": "venom"
+  },
+  "gift": {
+   "effects": [
+    [
+     "speed",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:cockroach": {
+  "art": {
+   "id": "swarm",
+   "mob": "minecraft:silverfish",
+   "n": 3
+  },
+  "gift": {
+   "effects": [
+    [
+     "resistance",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "scout"
+ },
+ "alexsmobs:comb_jelly": {
+  "art": {
+   "id": "chain",
+   "n": 3
+  },
+  "gift": {
+   "effects": [
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:cosmaw": {
+  "art": {
+   "id": "tongue"
+  },
+  "gift": {
+   "id": "pack"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:cosmic_cod": {
+  "art": {
+   "id": "swarm",
+   "mob": "minecraft:cod",
+   "n": 3
+  },
+  "gift": {
+   "effects": [
+    [
+     "slow_falling",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:crimson_mosquito": {
+  "art": {
+   "id": "drain"
+  },
+  "gift": {
+   "id": "feast"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:crocodile": {
+  "art": {
+   "id": "pounce"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:crow": {
+  "art": {
+   "id": "peck"
+  },
+  "gift": {
+   "id": "lookout"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:devils_hole_pupfish": {
+  "art": {
+   "id": "peck"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:dropbear": {
+  "art": {
+   "id": "dive"
+  },
+  "gift": {
+   "id": "stealth"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:elephant": {
+  "art": {
+   "id": "quake",
+   "p": 1.6
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "alexsmobs:emu": {
+  "art": {
+   "id": "kick"
+  },
+  "gift": {
+   "effects": [
+    [
+     "speed",
+     1
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "graze"
+ },
+ "alexsmobs:endergrade": {
+  "art": {
+   "id": "levitate"
+  },
+  "gift": {
+   "effects": [
+    [
+     "slow_falling",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:enderiophage": {
+  "art": {
+   "id": "swarm",
+   "mob": "minecraft:endermite",
+   "n": 3
+  },
+  "gift": {
+   "every": 600,
+   "id": "trickle",
+   "item": "minecraft:ender_pearl",
+   "max": 4
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:farseer": {
+  "art": {
+   "id": "sonic",
+   "p": 2.6
+  },
+  "gift": {
+   "id": "sense",
+   "r": 48
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:flutter": {
+  "art": {
+   "cd": 14,
+   "id": "mend"
+  },
+  "gift": {
+   "effects": [
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:fly": {
+  "art": {
+   "id": "peck"
+  },
+  "gift": {
+   "id": "lookout"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:flying_fish": {
+  "art": {
+   "id": "lunge"
+  },
+  "gift": {
+   "effects": [
+    [
+     "slow_falling",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:frilled_shark": {
+  "art": {
+   "id": "gore"
+  },
+  "gift": {
+   "effects": [
+    [
+     "night_vision",
+     0
+    ],
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:froststalker": {
+  "art": {
+   "id": "frost"
+  },
+  "gift": {
+   "cold": true,
+   "effects": [
+    "slowness"
+   ],
+   "id": "immune"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:gazelle": {
+  "art": {
+   "id": "kick"
+  },
+  "gift": {
+   "effects": [
+    [
+     "speed",
+     0
+    ],
+    [
+     "jump_boost",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "graze"
+ },
+ "alexsmobs:gelada_monkey": {
+  "art": {
+   "id": "roar"
+  },
+  "gift": {
+   "id": "forage",
+   "table": "pig"
+  },
+  "temper": "sentinel"
+ },
+ "alexsmobs:giant_squid": {
+  "art": {
+   "id": "snare",
+   "p": 1.6
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ],
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:gorilla": {
+  "art": {
+   "id": "stomp",
+   "r": 4
+  },
+  "gift": {
+   "effects": [
+    [
+     "strength",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "sentinel"
+ },
+ "alexsmobs:grizzly_bear": {
+  "art": {
+   "id": "stomp"
+  },
+  "gift": {
+   "id": "forage",
+   "table": "honey"
+  },
+  "temper": "heel"
+ },
+ "alexsmobs:guster": {
+  "art": {
+   "id": "scare"
+  },
+  "gift": {
+   "effects": [
+    [
+     "speed",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:hammerhead_shark": {
+  "art": {
+   "id": "gore"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ],
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:hummingbird": {
+  "art": {
+   "cd": 14,
+   "id": "mend"
+  },
+  "gift": {
+   "id": "grow"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:jerboa": {
+  "art": {
+   "id": "peck"
+  },
+  "gift": {
+   "effects": [
+    [
+     "jump_boost",
+     1
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "scout"
+ },
+ "alexsmobs:kangaroo": {
+  "art": {
+   "id": "kick"
+  },
+  "gift": {
+   "id": "pack"
+  },
+  "temper": "heel"
+ },
+ "alexsmobs:komodo_dragon": {
+  "art": {
+   "amp": 1,
+   "id": "venom"
+  },
+  "gift": {
+   "id": "feast"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:laviathan": {
+  "art": {
+   "fx": "fire",
+   "id": "stomp",
+   "r": 5
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:leafcutter_ant": {
+  "art": {
+   "id": "swarm",
+   "mob": "minecraft:silverfish",
+   "n": 3
+  },
+  "gift": {
+   "id": "grow"
+  },
+  "temper": "scout"
+ },
+ "alexsmobs:lobster": {
+  "art": {
+   "id": "snare"
+  },
+  "gift": {
+   "every": 240,
+   "id": "trickle",
+   "item": "minecraft:cooked_cod",
+   "max": 16
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:maned_wolf": {
+  "art": {
+   "id": "lunge"
+  },
+  "gift": {
+   "id": "sense",
+   "r": 20
+  },
+  "temper": "scout"
+ },
+ "alexsmobs:mantis_shrimp": {
+  "art": {
+   "id": "frenzy",
+   "p": 1.2
+  },
+  "gift": {
+   "effects": [
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:mimic_octopus": {
+  "art": {
+   "id": "ink"
+  },
+  "gift": {
+   "id": "veil"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:mimicube": {
+  "art": {
+   "id": "mirror"
+  },
+  "gift": {
+   "id": "pack"
+  },
+  "temper": "heel"
+ },
+ "alexsmobs:moose": {
+  "art": {
+   "id": "charge",
+   "p": 1.6
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "alexsmobs:mudskipper": {
+  "art": {
+   "id": "lunge"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:mungus": {
+  "art": {
+   "id": "spores"
+  },
+  "gift": {
+   "id": "stew"
+  },
+  "temper": "graze"
+ },
+ "alexsmobs:murmur": {
+  "art": {
+   "id": "grasp"
+  },
+  "gift": {
+   "id": "stealth"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:orca": {
+  "art": {
+   "id": "charge",
+   "p": 1.8
+  },
+  "gift": {
+   "effects": [
+    [
+     "dolphins_grace",
+     0
+    ],
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:platypus": {
+  "art": {
+   "id": "venom"
+  },
+  "gift": {
+   "id": "forage",
+   "table": "platypus"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:potoo": {
+  "art": {
+   "id": "scare"
+  },
+  "gift": {
+   "id": "insomnia"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:raccoon": {
+  "art": {
+   "id": "lunge"
+  },
+  "gift": {
+   "id": "fetch",
+   "r": 12
+  },
+  "temper": "scout"
+ },
+ "alexsmobs:rain_frog": {
+  "art": {
+   "id": "tongue"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "heel"
+ },
+ "alexsmobs:rattlesnake": {
+  "art": {
+   "amp": 1,
+   "id": "venom"
+  },
+  "gift": {
+   "effects": [
+    "poison"
+   ],
+   "id": "immune"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:rhinoceros": {
+  "art": {
+   "id": "charge",
+   "p": 2.0
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "alexsmobs:roadrunner": {
+  "art": {
+   "id": "peck"
+  },
+  "gift": {
+   "effects": [
+    [
+     "speed",
+     1
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "scout"
+ },
+ "alexsmobs:rocky_roller": {
+  "art": {
+   "id": "charge",
+   "p": 1.4
+  },
+  "gift": {
+   "amp": 0,
+   "id": "bulwark"
+  },
+  "temper": "heel"
+ },
+ "alexsmobs:seagull": {
+  "art": {
+   "id": "peck"
+  },
+  "gift": {
+   "id": "fetch",
+   "r": 12
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:seal": {
+  "art": {
+   "id": "charge"
+  },
+  "gift": {
+   "id": "polar"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:shoebill": {
+  "art": {
+   "id": "peck",
+   "p": 1.4
+  },
+  "gift": {
+   "every": 240,
+   "id": "trickle",
+   "item": "minecraft:cod",
+   "max": 16
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:skelewag": {
+  "art": {
+   "id": "frenzy"
+  },
+  "gift": {
+   "effects": [
+    [
+     "dolphins_grace",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:skreecher": {
+  "art": {
+   "id": "scare"
+  },
+  "gift": {
+   "id": "deep",
+   "r": 24
+  },
+  "temper": "sentinel"
+ },
+ "alexsmobs:skunk": {
+  "art": {
+   "id": "spores"
+  },
+  "gift": {
+   "id": "ward"
+  },
+  "temper": "scout"
+ },
+ "alexsmobs:snow_leopard": {
+  "art": {
+   "id": "pounce"
+  },
+  "gift": {
+   "id": "stealth"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:soul_vulture": {
+  "art": {
+   "id": "dive"
+  },
+  "gift": {
+   "id": "feast"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:spectre": {
+  "art": {
+   "id": "blink"
+  },
+  "gift": {
+   "effects": [
+    [
+     "slow_falling",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:straddler": {
+  "art": {
+   "id": "volley",
+   "n": 3
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "sentinel"
+ },
+ "alexsmobs:stradpole": {
+  "art": {
+   "id": "peck"
+  },
+  "gift": {
+   "effects": [
+    [
+     "fire_resistance",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:sugar_glider": {
+  "art": {
+   "id": "lunge"
+  },
+  "gift": {
+   "effects": [
+    [
+     "slow_falling",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:sunbird": {
+  "art": {
+   "id": "ember",
+   "n": 4
+  },
+  "gift": {
+   "id": "insomnia"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:tarantula_hawk": {
+  "art": {
+   "amp": 1,
+   "id": "venom"
+  },
+  "gift": {
+   "id": "sense",
+   "r": 20
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:tasmanian_devil": {
+  "art": {
+   "id": "frenzy"
+  },
+  "gift": {
+   "id": "feast"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:terrapin": {
+  "art": {
+   "cd": 18,
+   "id": "shell"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:tiger": {
+  "art": {
+   "id": "pounce",
+   "p": 1.5
+  },
+  "gift": {
+   "id": "stealth"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:toucan": {
+  "art": {
+   "id": "peck"
+  },
+  "gift": {
+   "id": "forage",
+   "table": "fruit"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:triops": {
+  "art": {
+   "id": "peck"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "alexsmobs:tusklin": {
+  "art": {
+   "id": "gore"
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "alexsmobs:underminer": {
+  "art": {
+   "id": "quake"
+  },
+  "gift": {
+   "effects": [
+    [
+     "haste",
+     1
+    ],
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "scout"
+ },
+ "alexsmobs:void_worm": {
+  "art": {
+   "id": "blink",
+   "p": 2.0
+  },
+  "gift": {
+   "id": "ender"
+  },
+  "temper": "hover"
+ },
+ "alexsmobs:warped_mosco": {
+  "art": {
+   "id": "frenzy",
+   "p": 1.4
+  },
+  "gift": {
+   "id": "feast"
+  },
+  "temper": "stalk"
+ },
+ "alexsmobs:warped_toad": {
+  "art": {
+   "id": "tongue"
+  },
+  "gift": {
+   "effects": [
+    [
+     "jump_boost",
+     1
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "heel"
+ },
+ "archetype:beast": {
+  "art": {
+   "cd": 7,
+   "id": "charge"
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "archetype:blazing": {
+  "art": {
+   "cd": 6,
+   "id": "ember"
+  },
+  "gift": {
+   "effects": [
+    [
+     "fire_resistance",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "archetype:crawler": {
+  "art": {
+   "cd": 6,
+   "id": "venom"
+  },
+  "gift": {
+   "effects": [
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "stalk"
+ },
+ "archetype:critter": {
+  "art": {
+   "cd": 5,
+   "id": "peck"
+  },
+  "gift": {
+   "id": "forage",
+   "table": "critter"
+  },
+  "temper": "scout"
+ },
+ "archetype:fiend": {
+  "art": {
+   "cd": 5,
+   "id": "lunge"
+  },
+  "gift": {
+   "id": "sense",
+   "r": 20
+  },
+  "temper": "stalk"
+ },
+ "archetype:gunner": {
+  "art": {
+   "cd": 8,
+   "id": "suppress"
+  },
+  "gift": {
+   "every": 120,
+   "id": "scavenge",
+   "n": 1
+  },
+  "temper": "sentinel"
+ },
+ "archetype:kin": {
+  "art": {
+   "cd": 14,
+   "id": "mend"
+  },
+  "gift": {
+   "id": "trade"
+  },
+  "temper": "graze"
+ },
+ "archetype:raider": {
+  "art": {
+   "cd": 6,
+   "id": "frenzy"
+  },
+  "gift": {
+   "id": "wrath"
+  },
+  "temper": "sentinel"
+ },
+ "archetype:revenant": {
+  "art": {
+   "cd": 7,
+   "id": "grasp"
+  },
+  "gift": {
+   "id": "scent"
+  },
+  "temper": "stalk"
+ },
+ "archetype:tide": {
+  "art": {
+   "cd": 8,
+   "id": "ink"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "archetype:tyrant": {
+  "art": {
+   "cd": 8,
+   "id": "stomp",
+   "p": 2.0,
+   "r": 6
+  },
+  "gift": {
+   "id": "dread",
+   "r": 12
+  },
+  "temper": "sentinel"
+ },
+ "archetype:wing": {
+  "art": {
+   "cd": 6,
+   "id": "dive"
+  },
+  "gift": {
+   "effects": [
+    [
+     "slow_falling",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "minecraft:allay": {
+  "art": {
+   "cd": 12,
+   "id": "mend"
+  },
+  "gift": {
+   "id": "fetch",
+   "r": 16
+  },
+  "temper": "hover"
+ },
+ "minecraft:armadillo": {
+  "art": {
+   "cd": 18,
+   "id": "shell"
+  },
+  "gift": {
+   "id": "steady"
+  },
+  "temper": "heel"
+ },
+ "minecraft:axolotl": {
+  "art": {
+   "cd": 7,
+   "id": "drain"
+  },
+  "gift": {
+   "id": "regen"
+  },
+  "temper": "heel"
+ },
+ "minecraft:bat": {
+  "art": {
+   "cd": 10,
+   "id": "scare"
+  },
+  "gift": {
+   "effects": [
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "minecraft:bee": {
+  "art": {
+   "cd": 16,
+   "id": "swarm",
+   "mob": "minecraft:bee",
+   "n": 3
+  },
+  "gift": {
+   "id": "grow"
+  },
+  "temper": "hover"
+ },
+ "minecraft:blaze": {
+  "art": {
+   "cd": 5,
+   "id": "ember",
+   "n": 3
+  },
+  "gift": {
+   "id": "smelt"
+  },
+  "temper": "hover"
+ },
+ "minecraft:camel": {
+  "art": {
+   "cd": 6,
+   "id": "kick"
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "minecraft:cat": {
+  "art": {
+   "cd": 6,
+   "id": "pounce"
+  },
+  "gift": {
+   "id": "ward"
+  },
+  "temper": "heel"
+ },
+ "minecraft:cave_spider": {
+  "art": {
+   "amp": 1,
+   "cd": 6,
+   "id": "venom"
+  },
+  "gift": {
+   "effects": [
+    "poison"
+   ],
+   "id": "immune"
+  },
+  "temper": "stalk"
+ },
+ "minecraft:chicken": {
+  "art": {
+   "cd": 6,
+   "id": "peck"
+  },
+  "gift": {
+   "id": "hen"
+  },
+  "temper": "graze"
+ },
+ "minecraft:cod": {
+  "art": {
+   "cd": 14,
+   "id": "swarm",
+   "mob": "minecraft:cod",
+   "n": 4
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "minecraft:cow": {
+  "art": {
+   "cd": 8,
+   "id": "charge"
+  },
+  "gift": {
+   "id": "milk"
+  },
+  "temper": "graze"
+ },
+ "minecraft:creeper": {
+  "art": {
+   "id": "rebirth"
+  },
+  "gift": {
+   "every": 180,
+   "id": "trickle",
+   "item": "minecraft:gunpowder",
+   "max": 32
+  },
+  "temper": "stalk"
+ },
+ "minecraft:dolphin": {
+  "art": {
+   "cd": 6,
+   "id": "charge"
+  },
+  "gift": {
+   "effects": [
+    [
+     "dolphins_grace",
+     0
+    ],
+    [
+     "water_breathing",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "minecraft:donkey": {
+  "art": {
+   "cd": 6,
+   "id": "kick"
+  },
+  "gift": {
+   "id": "pack"
+  },
+  "temper": "graze"
+ },
+ "minecraft:drowned": {
+  "art": {
+   "cd": 5,
+   "id": "trident"
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ],
+    [
+     "conduit_power",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "stalk"
+ },
+ "minecraft:elder_guardian": {
+  "art": {
+   "cd": 8,
+   "fx": "mining_fatigue",
+   "id": "beam",
+   "p": 3.0
+  },
+  "gift": {
+   "effects": [
+    [
+     "conduit_power",
+     0
+    ],
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:ender_dragon": {
+  "art": {
+   "cd": 14,
+   "id": "breath"
+  },
+  "gift": {
+   "id": "dread",
+   "r": 12
+  },
+  "temper": "hover"
+ },
+ "minecraft:enderman": {
+  "art": {
+   "cd": 5,
+   "id": "blink"
+  },
+  "gift": {
+   "id": "ender"
+  },
+  "temper": "stalk"
+ },
+ "minecraft:endermite": {
+  "art": {
+   "cd": 14,
+   "id": "swarm",
+   "mob": "minecraft:endermite",
+   "n": 3
+  },
+  "gift": {
+   "every": 600,
+   "id": "trickle",
+   "item": "minecraft:ender_pearl",
+   "max": 4
+  },
+  "temper": "scout"
+ },
+ "minecraft:evoker": {
+  "art": {
+   "cd": 6,
+   "id": "fangs"
+  },
+  "gift": {
+   "id": "totem"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:fox": {
+  "art": {
+   "cd": 5,
+   "id": "pounce"
+  },
+  "gift": {
+   "id": "forage",
+   "table": "fox"
+  },
+  "temper": "scout"
+ },
+ "minecraft:frog": {
+  "art": {
+   "cd": 6,
+   "id": "tongue"
+  },
+  "gift": {
+   "effects": [
+    [
+     "jump_boost",
+     2
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "heel"
+ },
+ "minecraft:ghast": {
+  "art": {
+   "cd": 6,
+   "id": "blast",
+   "p": 1.6
+  },
+  "gift": {
+   "id": "regen"
+  },
+  "temper": "hover"
+ },
+ "minecraft:giant": {
+  "art": {
+   "cd": 8,
+   "id": "stomp",
+   "p": 2.0,
+   "r": 8
+  },
+  "gift": {
+   "amp": 1,
+   "id": "bulwark"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:glow_squid": {
+  "art": {
+   "cd": 8,
+   "fx": "glowing",
+   "id": "ink"
+  },
+  "gift": {
+   "every": 180,
+   "id": "trickle",
+   "item": "minecraft:glow_ink_sac",
+   "max": 16
+  },
+  "temper": "swim"
+ },
+ "minecraft:goat": {
+  "art": {
+   "cd": 7,
+   "id": "ram"
+  },
+  "gift": {
+   "id": "goat"
+  },
+  "temper": "graze"
+ },
+ "minecraft:guardian": {
+  "art": {
+   "cd": 6,
+   "id": "beam",
+   "p": 2.2
+  },
+  "gift": {
+   "effects": [
+    [
+     "water_breathing",
+     0
+    ],
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:hoglin": {
+  "art": {
+   "cd": 6,
+   "id": "toss"
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "minecraft:horse": {
+  "art": {
+   "cd": 6,
+   "id": "kick"
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "minecraft:husk": {
+  "art": {
+   "cd": 7,
+   "fx": "hunger",
+   "id": "grasp"
+  },
+  "gift": {
+   "id": "fed"
+  },
+  "temper": "stalk"
+ },
+ "minecraft:illusioner": {
+  "art": {
+   "cd": 10,
+   "id": "mirror"
+  },
+  "gift": {
+   "id": "stealth"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:iron_golem": {
+  "art": {
+   "cd": 5,
+   "id": "toss",
+   "p": 1.6
+  },
+  "gift": {
+   "amp": 0,
+   "id": "bulwark"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:llama": {
+  "art": {
+   "cd": 5,
+   "id": "spit",
+   "n": 3
+  },
+  "gift": {
+   "id": "pack"
+  },
+  "temper": "graze"
+ },
+ "minecraft:magma_cube": {
+  "art": {
+   "cd": 6,
+   "fx": "fire",
+   "id": "stomp"
+  },
+  "gift": {
+   "effects": [
+    [
+     "fire_resistance",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "heel"
+ },
+ "minecraft:mooshroom": {
+  "art": {
+   "cd": 8,
+   "id": "spores"
+  },
+  "gift": {
+   "id": "stew"
+  },
+  "temper": "graze"
+ },
+ "minecraft:mule": {
+  "art": {
+   "cd": 6,
+   "id": "kick"
+  },
+  "gift": {
+   "id": "pack"
+  },
+  "temper": "graze"
+ },
+ "minecraft:ocelot": {
+  "art": {
+   "cd": 4,
+   "id": "lunge"
+  },
+  "gift": {
+   "effects": [
+    [
+     "speed",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "scout"
+ },
+ "minecraft:panda": {
+  "art": {
+   "cd": 7,
+   "id": "charge"
+  },
+  "gift": {
+   "id": "lazy"
+  },
+  "temper": "graze"
+ },
+ "minecraft:parrot": {
+  "art": {
+   "cd": 10,
+   "id": "scare"
+  },
+  "gift": {
+   "id": "lookout"
+  },
+  "temper": "hover"
+ },
+ "minecraft:phantom": {
+  "art": {
+   "cd": 6,
+   "id": "dive"
+  },
+  "gift": {
+   "id": "insomnia"
+  },
+  "temper": "hover"
+ },
+ "minecraft:pig": {
+  "art": {
+   "cd": 7,
+   "id": "charge",
+   "p": 1.2
+  },
+  "gift": {
+   "id": "forage",
+   "table": "pig"
+  },
+  "temper": "graze"
+ },
+ "minecraft:piglin": {
+  "art": {
+   "cd": 5,
+   "id": "volley",
+   "n": 3
+  },
+  "gift": {
+   "id": "barter"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:piglin_brute": {
+  "art": {
+   "cd": 7,
+   "id": "frenzy"
+  },
+  "gift": {
+   "effects": [
+    [
+     "strength",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:pillager": {
+  "art": {
+   "cd": 5,
+   "id": "volley",
+   "n": 4
+  },
+  "gift": {
+   "every": 180,
+   "id": "trickle",
+   "item": "minecraft:firework_rocket",
+   "max": 16
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:polar_bear": {
+  "art": {
+   "cd": 7,
+   "id": "stomp",
+   "r": 4
+  },
+  "gift": {
+   "id": "polar"
+  },
+  "temper": "heel"
+ },
+ "minecraft:pufferfish": {
+  "art": {
+   "cd": 7,
+   "id": "puff"
+  },
+  "gift": {
+   "id": "thorns"
+  },
+  "temper": "swim"
+ },
+ "minecraft:rabbit": {
+  "art": {
+   "cd": 6,
+   "id": "frenzy",
+   "p": 0.8
+  },
+  "gift": {
+   "effects": [
+    [
+     "speed",
+     0
+    ],
+    [
+     "jump_boost",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "scout"
+ },
+ "minecraft:ravager": {
+  "art": {
+   "cd": 9,
+   "id": "roar",
+   "r": 6
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:salmon": {
+  "art": {
+   "cd": 6,
+   "id": "charge",
+   "p": 1.1
+  },
+  "gift": {
+   "effects": [
+    [
+     "dolphins_grace",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "minecraft:sheep": {
+  "art": {
+   "cd": 20,
+   "id": "shell"
+  },
+  "gift": {
+   "id": "shear"
+  },
+  "temper": "graze"
+ },
+ "minecraft:shulker": {
+  "art": {
+   "cd": 5,
+   "id": "levitate"
+  },
+  "gift": {
+   "id": "pack"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:silverfish": {
+  "art": {
+   "cd": 14,
+   "id": "swarm",
+   "mob": "minecraft:silverfish",
+   "n": 4
+  },
+  "gift": {
+   "effects": [
+    [
+     "haste",
+     1
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "scout"
+ },
+ "minecraft:skeleton": {
+  "art": {
+   "cd": 4,
+   "id": "volley",
+   "n": 3
+  },
+  "gift": {
+   "every": 30,
+   "id": "trickle",
+   "item": "minecraft:arrow",
+   "max": 64
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:skeleton_horse": {
+  "art": {
+   "cd": 6,
+   "id": "kick"
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "minecraft:slime": {
+  "art": {
+   "cd": 6,
+   "id": "stomp",
+   "r": 3
+  },
+  "gift": {
+   "id": "bouncy"
+  },
+  "temper": "heel"
+ },
+ "minecraft:sniffer": {
+  "art": {
+   "cd": 8,
+   "id": "quake"
+  },
+  "gift": {
+   "id": "seeds"
+  },
+  "temper": "graze"
+ },
+ "minecraft:snow_golem": {
+  "art": {
+   "cd": 6,
+   "id": "frost"
+  },
+  "gift": {
+   "id": "snow"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:spider": {
+  "art": {
+   "cd": 7,
+   "id": "snare"
+  },
+  "gift": {
+   "id": "sense",
+   "night": true,
+   "r": 16
+  },
+  "temper": "stalk"
+ },
+ "minecraft:squid": {
+  "art": {
+   "cd": 8,
+   "id": "ink"
+  },
+  "gift": {
+   "id": "veil"
+  },
+  "temper": "swim"
+ },
+ "minecraft:stray": {
+  "art": {
+   "cd": 5,
+   "fx": "slowness",
+   "id": "volley",
+   "n": 3
+  },
+  "gift": {
+   "every": 60,
+   "id": "trickle",
+   "item": "minecraft:tipped_arrow",
+   "max": 32,
+   "potion": "minecraft:slowness"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:strider": {
+  "art": {
+   "cd": 6,
+   "id": "ember"
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "heel"
+ },
+ "minecraft:tadpole": {
+  "art": {
+   "cd": 5,
+   "id": "peck",
+   "p": 0.6
+  },
+  "gift": {
+   "id": "metamorph"
+  },
+  "temper": "swim"
+ },
+ "minecraft:trader_llama": {
+  "art": {
+   "cd": 5,
+   "id": "spit",
+   "n": 2
+  },
+  "gift": {
+   "id": "pack"
+  },
+  "temper": "graze"
+ },
+ "minecraft:tropical_fish": {
+  "art": {
+   "cd": 5,
+   "id": "peck",
+   "p": 0.5
+  },
+  "gift": {
+   "effects": [
+    [
+     "luck",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "swim"
+ },
+ "minecraft:turtle": {
+  "art": {
+   "cd": 18,
+   "id": "shell"
+  },
+  "gift": {
+   "id": "steady"
+  },
+  "temper": "heel"
+ },
+ "minecraft:vex": {
+  "art": {
+   "cd": 4,
+   "id": "blink",
+   "p": 1.4
+  },
+  "gift": {
+   "id": "sense",
+   "r": 32
+  },
+  "temper": "hover"
+ },
+ "minecraft:villager": {
+  "art": {
+   "cd": 14,
+   "id": "mend"
+  },
+  "gift": {
+   "id": "trade"
+  },
+  "temper": "graze"
+ },
+ "minecraft:vindicator": {
+  "art": {
+   "cd": 6,
+   "id": "frenzy"
+  },
+  "gift": {
+   "id": "wrath"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:wandering_trader": {
+  "art": {
+   "cd": 12,
+   "id": "mirror"
+  },
+  "gift": {
+   "id": "trade"
+  },
+  "temper": "graze"
+ },
+ "minecraft:warden": {
+  "art": {
+   "cd": 7,
+   "id": "sonic",
+   "p": 3.0
+  },
+  "gift": {
+   "id": "deep",
+   "r": 24
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:witch": {
+  "art": {
+   "cd": 6,
+   "id": "hex"
+  },
+  "gift": {
+   "id": "brew"
+  },
+  "temper": "sentinel"
+ },
+ "minecraft:wither": {
+  "art": {
+   "cd": 8,
+   "id": "skulls",
+   "n": 4
+  },
+  "gift": {
+   "id": "withering",
+   "r": 8
+  },
+  "temper": "hover"
+ },
+ "minecraft:wither_skeleton": {
+  "art": {
+   "cd": 6,
+   "id": "wither",
+   "r": 2.5
+  },
+  "gift": {
+   "effects": [
+    "wither"
+   ],
+   "fire": true,
+   "id": "immune"
+  },
+  "temper": "stalk"
+ },
+ "minecraft:wolf": {
+  "art": {
+   "cd": 20,
+   "id": "howl"
+  },
+  "gift": {
+   "id": "sense",
+   "r": 24
+  },
+  "temper": "heel"
+ },
+ "minecraft:zoglin": {
+  "art": {
+   "cd": 6,
+   "id": "charge",
+   "p": 1.6
+  },
+  "gift": {
+   "id": "feast"
+  },
+  "temper": "stalk"
+ },
+ "minecraft:zombie": {
+  "art": {
+   "cd": 7,
+   "id": "grasp"
+  },
+  "gift": {
+   "id": "scent"
+  },
+  "temper": "stalk"
+ },
+ "minecraft:zombie_horse": {
+  "art": {
+   "cd": 6,
+   "id": "kick"
+  },
+  "gift": {
+   "id": "mount"
+  },
+  "temper": "graze"
+ },
+ "minecraft:zombie_villager": {
+  "art": {
+   "cd": 7,
+   "id": "drain"
+  },
+  "gift": {
+   "id": "hero"
+  },
+  "temper": "stalk"
+ },
+ "minecraft:zombified_piglin": {
+  "art": {
+   "cd": 20,
+   "id": "howl"
+  },
+  "gift": {
+   "every": 120,
+   "id": "trickle",
+   "item": "minecraft:gold_nugget",
+   "max": 64
+  },
+  "temper": "stalk"
+ },
+ "mowziesmobs:baby_foliaath": {
+  "art": {
+   "cd": 6,
+   "id": "venom"
+  },
+  "gift": {
+   "id": "grow"
+  },
+  "temper": "heel"
+ },
+ "mowziesmobs:bluff": {
+  "art": {
+   "cd": 5,
+   "id": "peck"
+  },
+  "gift": {
+   "effects": [
+    [
+     "speed",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "scout"
+ },
+ "mowziesmobs:ferrous_wroughtnaut": {
+  "art": {
+   "cd": 8,
+   "id": "stomp",
+   "p": 1.8,
+   "r": 5
+  },
+  "gift": {
+   "amp": 1,
+   "id": "bulwark"
+  },
+  "temper": "sentinel"
+ },
+ "mowziesmobs:foliaath": {
+  "art": {
+   "cd": 6,
+   "id": "snare"
+  },
+  "gift": {
+   "id": "grow"
+  },
+  "temper": "sentinel"
+ },
+ "mowziesmobs:frostmaw": {
+  "art": {
+   "cd": 6,
+   "id": "frost",
+   "p": 1.8,
+   "r": 4
+  },
+  "gift": {
+   "cold": true,
+   "effects": [
+    "slowness"
+   ],
+   "id": "immune"
+  },
+  "temper": "sentinel"
+ },
+ "mowziesmobs:grottol": {
+  "art": {
+   "cd": 6,
+   "id": "charge"
+  },
+  "gift": {
+   "effects": [
+    [
+     "haste",
+     1
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "scout"
+ },
+ "mowziesmobs:lantern": {
+  "art": {
+   "cd": 12,
+   "id": "mend"
+  },
+  "gift": {
+   "effects": [
+    [
+     "night_vision",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "mowziesmobs:naga": {
+  "art": {
+   "cd": 5,
+   "id": "spit",
+   "n": 2
+  },
+  "gift": {
+   "effects": [
+    [
+     "slow_falling",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "hover"
+ },
+ "mowziesmobs:sculptor": {
+  "art": {
+   "cd": 8,
+   "id": "quake",
+   "p": 1.6
+  },
+  "gift": {
+   "amp": 0,
+   "id": "bulwark"
+  },
+  "temper": "sentinel"
+ },
+ "mowziesmobs:umvuthana": {
+  "art": {
+   "cd": 6,
+   "id": "frenzy"
+  },
+  "gift": {
+   "id": "sun"
+  },
+  "temper": "stalk"
+ },
+ "mowziesmobs:umvuthana_crane": {
+  "art": {
+   "cd": 12,
+   "id": "mend"
+  },
+  "gift": {
+   "id": "sun"
+  },
+  "temper": "stalk"
+ },
+ "mowziesmobs:umvuthana_raptor": {
+  "art": {
+   "cd": 18,
+   "id": "howl"
+  },
+  "gift": {
+   "id": "sun"
+  },
+  "temper": "stalk"
+ },
+ "mowziesmobs:umvuthi": {
+  "art": {
+   "cd": 8,
+   "id": "blast",
+   "p": 2.0
+  },
+  "gift": {
+   "id": "sun"
+  },
+  "temper": "stalk"
+ },
+ "mowziesmobs:wroughtnaut": {
+  "art": {
+   "cd": 8,
+   "id": "stomp",
+   "p": 1.8,
+   "r": 5
+  },
+  "gift": {
+   "amp": 1,
+   "id": "bulwark"
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:blaze_trooper": {
+  "art": {
+   "cd": 6,
+   "id": "ember",
+   "n": 4
+  },
+  "gift": {
+   "effects": [
+    [
+     "fire_resistance",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:demolisher": {
+  "art": {
+   "cd": 9,
+   "id": "blast",
+   "p": 2.0
+  },
+  "gift": {
+   "every": 120,
+   "id": "trickle",
+   "item": "minecraft:gunpowder",
+   "max": 32
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:frost_raider": {
+  "art": {
+   "cd": 6,
+   "id": "frost",
+   "p": 1.4
+  },
+  "gift": {
+   "cold": true,
+   "effects": [
+    "slowness"
+   ],
+   "id": "immune"
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:gunner_zombie": {
+  "art": {
+   "cd": 8,
+   "id": "suppress"
+  },
+  "gift": {
+   "every": 120,
+   "id": "scavenge",
+   "n": 1
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:juggernaut": {
+  "art": {
+   "cd": 12,
+   "id": "taunt"
+  },
+  "gift": {
+   "amp": 1,
+   "id": "bulwark"
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:overlord": {
+  "art": {
+   "cd": 8,
+   "id": "stomp",
+   "p": 2.0,
+   "r": 6
+  },
+  "gift": {
+   "id": "totem"
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:shock_trooper": {
+  "art": {
+   "cd": 7,
+   "id": "chain",
+   "n": 4
+  },
+  "gift": {
+   "effects": [
+    [
+     "speed",
+     0
+    ],
+    [
+     "haste",
+     0
+    ]
+   ],
+   "id": "aura"
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:soldier_zombie": {
+  "art": {
+   "cd": 10,
+   "id": "grenade",
+   "p": 1.4
+  },
+  "gift": {
+   "every": 90,
+   "id": "scavenge",
+   "n": 2
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:soul_reaper": {
+  "art": {
+   "cd": 7,
+   "id": "drain",
+   "p": 2.0
+  },
+  "gift": {
+   "id": "sense",
+   "r": 48
+  },
+  "temper": "sentinel"
+ },
+ "tacztycoon:warlord": {
+  "art": {
+   "amp": 1,
+   "cd": 18,
+   "id": "howl"
+  },
+  "gift": {
+   "id": "dread",
+   "r": 12
+  },
+  "temper": "sentinel"
+ }
+}

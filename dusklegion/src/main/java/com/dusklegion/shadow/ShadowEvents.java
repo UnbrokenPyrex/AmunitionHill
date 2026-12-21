@@ -55,7 +55,12 @@ public final class ShadowEvents {
         if (event.getLevel().isClientSide || !(event.getEntity() instanceof Mob mob)) {
             return;
         }
-        if (Shadows.isShadow(mob)) {
+        if (Shadows.isTransient(mob)) {
+            Shadows.adopt(mob);
+            if (event.getLevel().getGameTime() > Shadows.expires(mob)) {
+                event.setCanceled(true);
+            }
+        } else if (Shadows.isShadow(mob)) {
             Shadows.adopt(mob);
             LegionRecord r = Legion.recordOf(mob);
             if (Shadows.profileOf(mob) != null && (r == null || r.entity == null || !r.entity.equals(mob.getUUID()))) {
@@ -137,7 +142,13 @@ public final class ShadowEvents {
         if (mob.isOnFire() && !mob.isInLava()) {
             mob.clearFire();
         }
-        if (mob.tickCount % 20 != 0) {
+        if (Shadows.isTransient(mob) && mob.level().getGameTime() > Shadows.expires(mob)) {
+            Legion.puff(mob, false);
+            mob.discard();
+            return;
+        }
+        Mind.tick(mob);
+        if (mob.isRemoved() || mob.tickCount % 20 != 0) {
             return;
         }
         ServerPlayer owner = Shadows.ownerPlayer(mob);
@@ -188,13 +199,13 @@ public final class ShadowEvents {
         LegionRecord r = Legion.recordOf(dead);
         Legion.puff(dead, false);
         if (r != null) {
-            r.deployed = false;
-            r.entity = null;
-            r.restUntil = dead.getServer().overworld().getGameTime() + DLConfig.COMMON.restSeconds.get() * 20L;
+            struckDown(dead, r);
             DuskData.dirty(dead.getServer());
             ServerPlayer owner = Shadows.ownerPlayer(dead);
             if (owner != null) {
-                owner.displayClientMessage(Component.translatable("message.dusklegion.shadow_down", r.name, DLConfig.COMMON.restSeconds.get())
+                owner.displayClientMessage(r.submerged
+                        ? Component.translatable("message.dusklegion.shadow_reborn", r.label()).withStyle(ChatFormatting.DARK_GRAY)
+                        : Component.translatable("message.dusklegion.shadow_down", r.label(), DLConfig.COMMON.restSeconds.get())
                         .withStyle(ChatFormatting.DARK_GRAY), true);
                 Ascension.sync(owner);
                 Ascension.syncLegion(owner);
@@ -202,6 +213,23 @@ public final class ShadowEvents {
         }
         if (killLog++ < 12) {
             DuskLegion.LOGGER.info("Dusk Legion: a shadow {} was struck down and returns to its legion", dead.getType().getDescriptionId());
+        }
+    }
+
+    /**
+     * A shadow is gone from the field (struck down, or burst like a creeper): it re-forms in its legion after a rest, or
+     * at once in its caller's shadow if its art is Ash Rebirth.
+     */
+    static void struckDown(Entity dead, LegionRecord r) {
+        r.entity = null;
+        long now = dead.getServer().overworld().getGameTime();
+        if ("rebirth".equals(com.dusklegion.nature.Natures.of(dead).art().id()) && r.deployed) {
+            r.submerged = true;
+            r.restUntil = now + 160L;
+        } else {
+            r.deployed = false;
+            r.submerged = false;
+            r.restUntil = now + DLConfig.COMMON.restSeconds.get() * 20L;
         }
     }
 
@@ -228,7 +256,7 @@ public final class ShadowEvents {
             }
             ServerPlayer owner = Shadows.ownerPlayer(shadow);
             if (owner != null) {
-                DLNetwork.sendTo(owner, new EventPacket(EventPacket.RANK, rank, 0, 0.0F, r.name));
+                DLNetwork.sendTo(owner, new EventPacket(EventPacket.RANK, rank, 0, 0.0F, r.label()));
                 if (rank >= 2) {
                     com.dusklegion.progress.Awards.award(owner, "rank_wraith");
                 }
@@ -306,5 +334,134 @@ public final class ShadowEvents {
         if (event.getEntity() instanceof ServerPlayer sp && !event.isEndConquered()) {
             Legion.redeploy(sp);
         }
+    }
+    // ---------------------------------------------------------------------------------- the mind, gifts and stances
+
+    /** A shadow left the world: forget what it was doing; if it simply vanished (a creeper's burst), it is struck down. */
+    @SubscribeEvent
+    public static void onLeave(net.minecraftforge.event.entity.EntityLeaveLevelEvent event) {
+        if (event.getLevel().isClientSide || !(event.getEntity() instanceof Mob mob) || !Shadows.isShadow(mob)) {
+            return;
+        }
+        Mind.forget(mob.getUUID());
+        if (Shadows.isTransient(mob) || mob.getRemovalReason() != net.minecraft.world.entity.Entity.RemovalReason.DISCARDED) {
+            return;
+        }
+        LegionRecord r = Legion.recordOf(mob);
+        if (r != null && mob.getUUID().equals(r.entity) && mob.getServer() != null) {
+            struckDown(mob, r);
+            DuskData.dirty(mob.getServer());
+            ServerPlayer owner = Shadows.ownerPlayer(mob);
+            if (owner != null) {
+                Ascension.sync(owner);
+                Ascension.syncLegion(owner);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || !(event.player instanceof ServerPlayer sp)) {
+            return;
+        }
+        if (sp.tickCount % 4 == 0) {
+            Lurk.tick(sp);
+        }
+        if (sp.tickCount % 20 == 7) {
+            com.dusklegion.nature.Gifts.tick(sp);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
+        if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) {
+            com.dusklegion.nature.Arts.runDue();
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+        com.dusklegion.nature.Arts.clear();
+        Mind.clear();
+    }
+
+    /** Touching your own shadow uses its gift (sneak to touch it the ordinary way); other players cannot use your shadows. */
+    @SubscribeEvent
+    public static void onInteract(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+        if (event.getLevel().isClientSide || !(event.getTarget() instanceof Mob mob) || !Shadows.isShadow(mob)
+                || !(event.getEntity() instanceof ServerPlayer sp)) {
+            return;
+        }
+        if (!Shadows.allied(sp, mob)) {
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+            return;
+        }
+        if (sp.isShiftKeyDown()) {
+            return;
+        }
+        if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) {
+            if (!com.dusklegion.nature.Natures.of(mob).gift().is("trade")) {
+                event.setCanceled(true);
+                event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            }
+            return;
+        }
+        net.minecraft.world.InteractionResult res = com.dusklegion.nature.Gifts.touch(sp, mob, event.getHand());
+        if (res != net.minecraft.world.InteractionResult.PASS) {
+            event.setCanceled(true);
+            event.setCancellationResult(res);
+            DuskData.dirty(sp.server);
+        }
+    }
+
+    /** The evoker's bargain: a killing blow taken in its caller's place. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onOwnerDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer sp && !event.isCanceled() && com.dusklegion.nature.Gifts.saveFromDeath(sp)) {
+            event.setCanceled(true);
+        }
+        if (event.getSource().getEntity() instanceof ServerPlayer killer && event.getEntity() != killer) {
+            com.dusklegion.nature.Gifts.onOwnerKill(killer);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onOwnerHurt(LivingHurtEvent event) {
+        if (event.getEntity() instanceof ServerPlayer sp && event.getAmount() > 0.0F) {
+            com.dusklegion.nature.Gifts.onOwnerHurt(sp, event.getSource(), event.getAmount());
+        }
+    }
+
+    /** No falls for the caller of a slime (or the rider of a shadow). */
+    @SubscribeEvent
+    public static void onFall(net.minecraftforge.event.entity.living.LivingFallEvent event) {
+        if (event.getEntity() instanceof ServerPlayer sp && com.dusklegion.nature.Gifts.noFallDamage(sp)) {
+            event.setDamageMultiplier(0.0F);
+        }
+    }
+
+    /** A rider is not hurt when its shadow mount lands hard. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onRiderFall(LivingAttackEvent event) {
+        if (event.getEntity() instanceof ServerPlayer sp && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FALL)
+                && sp.getVehicle() != null && Shadows.isShadow(sp.getVehicle()) && Shadows.allied(sp.getVehicle(), sp)) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** Gifts that keep mobs from setting their sights on the caller (the dead's kinship, a cat, stealth, a piglin, an enderman). */
+    @SubscribeEvent
+    public static void onVeil(LivingChangeTargetEvent event) {
+        if (event.getNewTarget() instanceof ServerPlayer sp && event.getEntity() instanceof Mob m && !Shadows.isShadow(m)
+                && com.dusklegion.nature.Gifts.veils(m, sp)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onForget(PlayerEvent.PlayerLoggedOutEvent event) {
+        Lurk.forget(event.getEntity().getUUID());
+        com.dusklegion.nature.Gifts.forget(event.getEntity().getUUID());
     }
 }

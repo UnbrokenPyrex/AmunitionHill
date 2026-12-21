@@ -61,14 +61,37 @@ public final class Hud {
         g.pose().scale(0.5F, 0.5F, 1.0F);
         g.drawString(font, um, 0, 0, 0xFFB8A9FF, true);
         if (p.capacity() > 0) {
-            String l = p.deployed() + "/" + p.capacity();
+            String l = p.field() + "/" + p.capacity();
             g.drawString(font, l, 132 - font.width(l) - 10, 0, 0xFFD9CFC2, true);
             GuiDraw.diamond(g, 132 - 5, 3.5F, 3.0F, 0xFFE9873A);
+            // the legion's stance, between the Umbra and the field count
+            com.dusklegion.shadow.Stance st = com.dusklegion.shadow.Stance.byIndex(p.stance());
+            String sn = Component.translatable("stance.dusklegion." + st.id + ".short").getString().toUpperCase();
+            int sx = font.width(um) + 8;
+            g.drawString(font, sn, sx, 0, st.color, true);
         }
         g.pose().popPose();
+        whisper(g, font, x, bottom ? y - 36 : y + 62, pt);
         // the ability bar sits just above the emblem (below it in a top corner), clear of the hotbar
         abilityBar(g, font, p, right ? x + 16 : x + 2, bottom ? y - 25 : y + 36, pt);
     };
+
+    /** What a shadow just said, fading after a few seconds. */
+    private static void whisper(GuiGraphics g, Font font, int x, int y, float pt) {
+        long age = ClientState.now() - ClientState.whisperAt;
+        if (ClientState.whisper == null || age > 100 || !DLConfig.CLIENT.whispers.get()) {
+            return;
+        }
+        float a = age < 5 ? (age + pt) / 5.0F : age > 80 ? Math.max(0.0F, 1.0F - (age - 80 + pt) / 20.0F) : 1.0F;
+        int alpha = Mth.clamp((int) (a * 255), 8, 255) << 24;
+        int w = font.width(ClientState.whisper);
+        g.fill(x, y - 2, x + (int) (w * 0.75F) + 6, y + 8, (int) (a * 150) << 24 | 0x0C0A0E);
+        g.pose().pushPose();
+        g.pose().translate(x + 3, y, 0);
+        g.pose().scale(0.75F, 0.75F, 1.0F);
+        g.drawString(font, ClientState.whisper, 0, 0, alpha | 0xC8BEDC, true);
+        g.pose().popPose();
+    }
 
     /** The ability bar: four slots with the art's icon, its cooldown and its key; hold the bind key and press 1-4. */
     private static void abilityBar(GuiGraphics g, Font font, ProfilePacket p, int x, int y, float pt) {

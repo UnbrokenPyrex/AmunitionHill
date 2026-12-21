@@ -41,6 +41,7 @@ public final class DuskCommand {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
         d.register(Commands.literal("dusk")
                 .then(Commands.literal("stats").executes(ctx -> stats(ctx.getSource(), ctx.getSource().getPlayerOrException())))
+                .then(stanceTree(Commands.literal("stance"), false))
                 .then(Commands.literal("admin").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("level").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("level", IntegerArgumentType.integer(1, 1000)).executes(ctx -> setLevel(ctx.getSource(),
@@ -56,6 +57,12 @@ public final class DuskCommand {
                         .then(Commands.literal("raise").then(Commands.argument("target", EntityArgument.entity())
                                 .then(Commands.argument("owner", UuidArgument.uuid()).executes(ctx -> raise(ctx.getSource(),
                                         EntityArgument.getEntity(ctx, "target"), UuidArgument.getUuid(ctx, "owner"))))))
+                        .then(Commands.literal("stance").then(stanceTree(Commands.argument("player", EntityArgument.player()), true)))
+                        .then(Commands.literal("arise").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
+                            int n = com.dusklegion.shadow.Legion.arise(EntityArgument.getPlayer(ctx, "player"));
+                            ctx.getSource().sendSuccess(() -> Component.literal(n + " shadows arise"), true);
+                            return n;
+                        })))
                         .then(Commands.literal("umbra").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                             ServerPlayer sp = EntityArgument.getPlayer(ctx, "player");
                             Profile p = DuskData.profile(sp.server, sp.getUUID());
@@ -63,6 +70,18 @@ public final class DuskCommand {
                             Ascension.sync(sp);
                             return 1;
                         })))));
+    }
+
+    /** /dusk stance <lurk|escort|hunt|guard|stand_down> for yourself, or /dusk admin stance <player> <stance>. */
+    private static <T extends com.mojang.brigadier.builder.ArgumentBuilder<CommandSourceStack, T>> T stanceTree(T node, boolean forPlayer) {
+        for (com.dusklegion.shadow.Stance st : com.dusklegion.shadow.Stance.values()) {
+            node.then(Commands.literal(st.id).executes(ctx -> {
+                ServerPlayer sp = forPlayer ? EntityArgument.getPlayer(ctx, "player") : ctx.getSource().getPlayerOrException();
+                com.dusklegion.shadow.Legion.setStance(sp, st);
+                return 1;
+            }));
+        }
+        return node;
     }
 
     private static int stats(CommandSourceStack src, ServerPlayer sp) {

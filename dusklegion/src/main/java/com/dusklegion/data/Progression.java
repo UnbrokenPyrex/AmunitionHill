@@ -48,7 +48,9 @@ public final class Progression {
             return 0;
         }
         int unlock = DLConfig.COMMON.bindUnlockLevel.get();
-        return 1 + Math.max(0, p.level - unlock) / 6 + p.stat(Stat.DOMINION) / 8;
+        // two from the start, one more every three levels and every four points of Dominion (12 at level 35, 22 at 65)
+        int n = 2 + Math.max(0, p.level - unlock) / 3 + p.stat(Stat.DOMINION) / 4;
+        return Math.min(n, DLConfig.COMMON.maxField.get());
     }
 
     /** How strong an echo this player can bind: an echo's power must stay under 1.25x of it. */

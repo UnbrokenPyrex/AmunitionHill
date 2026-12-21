@@ -32,7 +32,7 @@ import java.util.UUID;
  * shadow as a card with its likeness, rank and state, to summon, dismiss or release) and a short Guide.
  */
 public class LegionScreen extends Screen {
-    private static final int W = 320, H = 210;
+    private static final int W = 320, H = 238;
     private static final String[] TABS = {"ascension", "legion", "abilities", "guide"};
     private static int tab;
     private int left, top;
@@ -41,6 +41,9 @@ public class LegionScreen extends Screen {
     private long releaseArmed = -1000L;
     private final Map<UUID, Entity> previews = new HashMap<>();
     private long previewVersion = -1;
+    private net.minecraft.client.gui.components.EditBox renaming;
+    private UUID renamingId;
+    private int guideScroll;
 
     public LegionScreen() {
         super(Component.translatable("screen.dusklegion.title"));
@@ -172,15 +175,38 @@ public class LegionScreen extends Screen {
 
     // ------------------------------------------------------------------------------------------ legion
 
+    private static final int CARD_Y = 48;
+
     private void legion(GuiGraphics g, ProfilePacket p, int mx, int my, float pt) {
         Font font = this.font;
         List<LegionPacket.Entry> all = ClientState.legion;
         if (previewVersion != ClientState.legionVersion) {
             previewVersion = ClientState.legionVersion;
         }
-        int gx = left + 16, gy = top + 32;
+        // the stance row
+        int sx = left + 16, sy = top + 30;
+        small(g, Component.translatable("screen.dusklegion.stance").getString(), sx, sy + 4, GuiDraw.TEXT_DIM, false);
+        sx += 34;
+        com.dusklegion.shadow.Stance cur = com.dusklegion.shadow.Stance.byIndex(p.stance());
+        Component tip = null;
+        for (com.dusklegion.shadow.Stance st : com.dusklegion.shadow.Stance.values()) {
+            Component label = Component.translatable("stance.dusklegion." + st.id + ".short");
+            int w = font.width(label) + 10;
+            boolean on = st == cur;
+            boolean hover = hit(mx, my, sx, sy, w, 13);
+            g.fill(sx, sy, sx + w, sy + 13, on ? 0xC0241B1A : hover ? 0x90201A22 : 0x60120F13);
+            g.fill(sx, sy + 12, sx + w, sy + 13, on ? st.color : 0x403A3034);
+            g.drawString(font, label, sx + 5, sy + 3, on ? st.color : hover ? GuiDraw.TEXT : GuiDraw.TEXT_DIM, false);
+            if (hover) {
+                tip = Component.translatable("stance.dusklegion." + st.id + ".desc");
+            }
+            sx += w + 3;
+        }
+        String counts = Component.translatable("screen.dusklegion.legion_line", p.field(), p.capacity(), p.legionSize()).getString();
+        small(g, counts, left + W - 16 - Math.round(font.width(counts) * 0.75F), sy + 4, GuiDraw.TEXT_DIM, false);
+        int gx = left + 16, gy = top + CARD_Y;
         if (all.isEmpty()) {
-            GuiDraw.well(g, gx, gy, W - 32, 140);
+            GuiDraw.well(g, gx, gy, W - 32, 132);
             List<FormattedCharSequence> lines = font.split(Component.translatable(p.canBind() ? "screen.dusklegion.empty"
                     : "screen.dusklegion.empty_locked", com.dusklegion.config.DLConfig.COMMON.bindUnlockLevel.get()), W - 80);
             int ly = gy + 60 - lines.size() * 5;
@@ -192,7 +218,7 @@ public class LegionScreen extends Screen {
         int perPage = 10;
         int pages = Math.max(1, (all.size() + perPage - 1) / perPage);
         page = Mth.clamp(page, 0, pages - 1);
-        long now = ClientState.now();
+        LegionPacket.Entry hovered = null;
         for (int i = 0; i < perPage; i++) {
             int idx = page * perPage + i;
             if (idx >= all.size()) {
@@ -202,13 +228,16 @@ public class LegionScreen extends Screen {
             int cx = gx + (i % 5) * 58, cy = gy + (i / 5) * 67;
             boolean sel = e.id().equals(selected);
             boolean hover = mx >= cx && mx < cx + 54 && my >= cy && my < cy + 64;
+            if (hover) {
+                hovered = e;
+            }
             g.fill(cx, cy, cx + 54, cy + 64, sel ? 0xE0241B1A : hover ? 0xD01C1719 : 0xC0120F13);
-            int edge = sel ? GuiDraw.EMBER : e.deployed() ? 0xFF8A6A40 : 0xFF3A3034;
+            int edge = sel ? GuiDraw.EMBER : e.deployed() ? (e.submerged() ? 0xFF6C5AB0 : 0xFF8A6A40) : 0xFF3A3034;
             g.fill(cx, cy, cx + 54, cy + 1, edge);
             g.fill(cx, cy + 63, cx + 54, cy + 64, edge);
             g.fill(cx, cy, cx + 1, cy + 64, edge);
             g.fill(cx + 53, cy, cx + 54, cy + 64, edge);
-            // likeness
+            // likeness (dim while it waits in your shadow)
             Entity like = preview(e);
             if (like instanceof LivingEntity le) {
                 float size = Math.max(le.getBbHeight(), le.getBbWidth() * 1.2F);
@@ -216,53 +245,121 @@ public class LegionScreen extends Screen {
                 g.enableScissor(cx + 1, cy + 1, cx + 53, cy + 49);
                 InventoryScreen.renderEntityInInventoryFollowsMouse(g, cx + 27, cy + 45, scale, cx + 27 - mx, cy + 22 - my, le);
                 g.disableScissor();
+                if (e.submerged()) {
+                    g.fill(cx + 1, cy + 1, cx + 53, cy + 49, 0x50100C1C);
+                }
             }
             // rank pips
             for (int r = 0; r < 5; r++) {
                 GuiDraw.diamond(g, cx + 7 + r * 5, cy + 6, 1.8F, r <= e.rank() ? 0xFFE9873A : 0xFF3A3034);
             }
-            // name, health or state
-            cardName(g, e.name(), cx + 27, cy + 50);
+            cardName(g, e.given(), cx + 27, cy + 50);
             if (e.restTicks() > 0) {
                 small(g, Component.translatable("screen.dusklegion.reforming", (e.restTicks() + 19) / 20).getString(), cx + 4, cy + 57, 0xFF9C9087, false);
             } else {
-                GuiDraw.bar(g, cx + 4, cy + 59, 46, 2, e.health() / Math.max(1.0F, e.maxHealth()) / Math.max(1.0F, 1.0F),
+                GuiDraw.bar(g, cx + 4, cy + 59, 46, 2, e.health() / Math.max(1.0F, e.maxHealth()),
                         e.deployed() ? 0xFFE07A6A : 0xFF8A5A5A, e.deployed() ? 0xFFB8403A : 0xFF5A3A3A);
             }
             if (e.deployed()) {
-                GuiDraw.diamond(g, cx + 48, cy + 6, 2.5F, 0xFFFFC46B);
+                GuiDraw.diamond(g, cx + 48, cy + 6, 2.5F, e.temp() ? GuiDraw.EMBER_HOT : e.submerged() ? 0xFF9C8BFF : 0xFFFFC46B);
             }
         }
         if (pages > 1) {
             String pg = (page + 1) + " / " + pages;
-            g.drawString(font, pg, left + W / 2 - font.width(pg) / 2, top + 167, GuiDraw.TEXT_DIM, false);
-            button(g, left + W / 2 - 40, top + 164, 14, "<", page > 0, mx, my);
-            button(g, left + W / 2 + 26, top + 164, 14, ">", page < pages - 1, mx, my);
+            g.drawString(font, pg, left + W / 2 - font.width(pg) / 2, top + CARD_Y + 135, GuiDraw.TEXT_DIM, false);
+            button(g, left + W / 2 - 40, top + CARD_Y + 132, 14, "<", page > 0, mx, my);
+            button(g, left + W / 2 + 26, top + CARD_Y + 132, 14, ">", page < pages - 1, mx, my);
         }
-        // the selected shadow's details and orders
+        // the selected shadow: what it is, its art and gift, and its orders
         LegionPacket.Entry sel = find(selected);
-        int by = top + H - 24;
-        g.fill(left + 12, by - 6, left + W - 12, by - 5, 0x60B08A5A);
+        int by = top + H - 46;
+        g.fill(left + 12, by - 5, left + W - 12, by - 4, 0x60B08A5A);
         if (sel != null) {
+            String nk = "nature.dusklegion." + sel.nature().replace(':', '.');
+            if (renaming == null || !sel.id().equals(renamingId)) {
+                g.drawString(font, sel.given(), left + 16, by, GuiDraw.TEXT, true);
+                if (hit(mx, my, left + 16, by - 1, font.width(sel.given()), 10)) {
+                    tip = Component.translatable("screen.dusklegion.rename_hint");
+                }
+            }
             int next = sel.rank() < 4 ? Progression.RANK_KILLS[sel.rank() + 1] : -1;
             String rank = Component.translatable("rank.dusklegion." + Progression.RANKS[sel.rank()]).getString();
-            String info = rank + " · " + Component.translatable("screen.dusklegion.kills", sel.kills()).getString()
-                    + (next > 0 ? " (" + next + ")" : "") + " · " + Math.round(sel.health()) + "/" + Math.round(sel.maxHealth()) + " ♥";
-            g.drawString(font, sel.name(), left + 16, by, GuiDraw.TEXT, true);
+            String state = Component.translatable(sel.restTicks() > 0 ? "screen.dusklegion.state_reforming" : sel.temp() ? "screen.dusklegion.state_arisen"
+                    : sel.submerged() ? "screen.dusklegion.state_shadow" : sel.deployed() ? "screen.dusklegion.state_out" : "screen.dusklegion.state_rest").getString();
+            String info = sel.name() + " · " + rank + " · " + Component.translatable("screen.dusklegion.kills", sel.kills()).getString()
+                    + (next > 0 ? " (" + next + ")" : "") + " · " + Math.round(sel.health()) + "/" + Math.round(sel.maxHealth()) + " ♥ · " + state;
             small(g, info, left + 16, by + 10, GuiDraw.TEXT_DIM, false);
+            tip = natureLine(g, "screen.dusklegion.art", nk + ".art", left + 16, by + 19, 0xFFE9873A, mx, my, tip);
+            tip = natureLine(g, "screen.dusklegion.gift", nk + ".gift", left + 16, by + 28, 0xFF9C8BFF, mx, my, tip);
+            // orders, right to left
             int bx = left + W - 16;
+            long now = ClientState.now();
             boolean armed = now - releaseArmed < 60;
-            bx = textButton(g, bx, by, Component.translatable(armed ? "screen.dusklegion.confirm" : "screen.dusklegion.release"), true, mx, my,
-                    armed ? 0xFFE07A6A : GuiDraw.TEXT_DIM);
-            textButton(g, bx - 4, by, Component.translatable(sel.deployed() ? "screen.dusklegion.dismiss" : "screen.dusklegion.summon"),
-                    sel.deployed() || sel.restTicks() == 0, mx, my, GuiDraw.EMBER_HOT);
+            bx = textButton(g, bx, by - 1, Component.translatable(armed ? "screen.dusklegion.confirm" : "screen.dusklegion.release"), true, mx, my,
+                    armed ? 0xFFE07A6A : GuiDraw.TEXT_DIM) - 4;
+            bx = textButton(g, bx, by - 1, Component.translatable(sel.deployed() ? "screen.dusklegion.dismiss" : "screen.dusklegion.summon"),
+                    sel.deployed() || sel.restTicks() == 0, mx, my, GuiDraw.EMBER_HOT) - 4;
+            if (sel.submerged() && sel.restTicks() == 0) {
+                bx = textButton(g, bx, by - 1, Component.translatable("screen.dusklegion.rise"), true, mx, my, 0xFF9C8BFF) - 4;
+            }
+            textButton(g, bx, by - 1, Component.translatable("screen.dusklegion.use_gift"), sel.restTicks() == 0, mx, my, 0xFFB8A9FF);
         } else {
             int bx = left + W - 16;
-            bx = textButton(g, bx, by, Component.translatable("screen.dusklegion.dismiss_all"), p.deployed() > 0, mx, my, GuiDraw.TEXT_DIM);
-            textButton(g, bx - 4, by, Component.translatable("screen.dusklegion.summon_all"), p.legionSize() > p.deployed(), mx, my, GuiDraw.EMBER_HOT);
-            small(g, Component.translatable("screen.dusklegion.legion_line", p.deployed(), p.capacity(), p.legionSize()).getString(), left + 16, by + 4,
-                    GuiDraw.TEXT_DIM, false);
+            bx = textButton(g, bx, by - 1, Component.translatable("screen.dusklegion.dismiss_all"), p.deployed() > 0, mx, my, GuiDraw.TEXT_DIM);
+            textButton(g, bx - 4, by - 1, Component.translatable("screen.dusklegion.summon_all"), p.legionSize() > p.deployed(), mx, my, GuiDraw.EMBER_HOT);
+            int ty = by + 12;
+            for (FormattedCharSequence l : font.split(Component.translatable("screen.dusklegion.legion_hint", BindClient.BIND.getTranslatedKeyMessage()),
+                    (int) ((W - 36) / 0.75F))) {
+                g.pose().pushPose();
+                g.pose().translate(left + 16, ty, 0);
+                g.pose().scale(0.75F, 0.75F, 1.0F);
+                g.drawString(font, l, 0, 0, GuiDraw.TEXT_DIM, false);
+                g.pose().popPose();
+                ty += 8;
+            }
         }
+        if (hovered != null && tip == null) {
+            List<Component> lines = new java.util.ArrayList<>();
+            lines.add(Component.literal(hovered.given()).withStyle(ChatFormatting.GOLD));
+            lines.add(Component.literal(hovered.name()).withStyle(ChatFormatting.GRAY));
+            com.dusklegion.nature.Nature n = com.dusklegion.nature.Natures.byKey(hovered.nature());
+            String nk = "nature.dusklegion." + hovered.nature().replace(':', '.');
+            lines.add(Component.translatable("screen.dusklegion.art").append(": ").append(Component.translatable(nk + ".art")).withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("screen.dusklegion.gift").append(": ").append(Component.translatable(nk + ".gift"))
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+            if (n != null) {
+                lines.add(Component.translatable("temper.dusklegion." + n.temper()).withStyle(ChatFormatting.DARK_GRAY));
+            }
+            g.renderComponentTooltip(font, lines, mx, my);
+        } else if (tip != null) {
+            g.renderTooltip(font, font.split(tip, 220), mx, my);
+        }
+    }
+
+    /** "ART  Name - what it does", cut to the line; the whole of it on hover. */
+    private Component natureLine(GuiGraphics g, String head, String key, int x, int y, int color, int mx, int my, Component tip) {
+        Component h = Component.translatable(head);
+        small(g, h.getString().toUpperCase(), x, y, color, false);
+        int hx = x + 30;
+        Component name = Component.translatable(key);
+        Component desc = Component.translatable(key + ".desc");
+        String line = name.getString() + " - " + desc.getString();
+        int max = (int) ((W - 32 - 30) / 0.75F);
+        String cut = line;
+        if (font.width(cut) > max) {
+            cut = font.plainSubstrByWidth(line, max - font.width("...")) + "...";
+        }
+        g.pose().pushPose();
+        g.pose().translate(hx, y, 0);
+        g.pose().scale(0.75F, 0.75F, 1.0F);
+        int nw = font.width(name.getString());
+        g.drawString(font, name.getString(), 0, 0, GuiDraw.TEXT, false);
+        g.drawString(font, cut.length() > name.getString().length() ? cut.substring(name.getString().length()) : "", nw, 0, GuiDraw.TEXT_DIM, false);
+        g.pose().popPose();
+        if (hit(mx, my, x, y - 1, W - 32, 8)) {
+            return Component.empty().append(name.copy().withStyle(ChatFormatting.GOLD)).append(": ").append(desc);
+        }
+        return tip;
     }
 
     private LegionPacket.Entry find(UUID id) {
@@ -304,7 +401,7 @@ public class LegionScreen extends Screen {
         Font font = this.font;
         Ability[] all = Ability.values();
         int lx = left + 14, ly = top + 32;
-        GuiDraw.well(g, lx, ly, 180, 166);
+        GuiDraw.well(g, lx, ly, 180, H - 44);
         for (int i = 0; i < all.length; i++) {
             Ability a = all[i];
             int ry = ly + 4 + i * 27;
@@ -334,7 +431,7 @@ public class LegionScreen extends Screen {
         }
         // the chosen art
         int dx = left + 200, dy = top + 32;
-        GuiDraw.well(g, dx, dy, 106, 166);
+        GuiDraw.well(g, dx, dy, 106, H - 44);
         Ability a = all[chosen];
         boolean open = a.unlocked(p.level());
         GuiDraw.slot(g, dx + 35, dy + 5, 36, open);
@@ -358,9 +455,9 @@ public class LegionScreen extends Screen {
             ty += 8;
         }
         // the bar: click a slot to put the chosen art there (click it again to take it off)
-        small(g, Component.translatable("screen.dusklegion.ability_bar").getString(), dx + 6, dy + 126, GuiDraw.EMBER_HOT, false);
+        small(g, Component.translatable("screen.dusklegion.ability_bar").getString(), dx + 6, dy + 152, GuiDraw.EMBER_HOT, false);
         for (int k = 0; k < Ability.SLOTS; k++) {
-            int sx = dx + 7 + k * 24, sy = dy + 134;
+            int sx = dx + 7 + k * 24, sy = dy + 160;
             boolean hover = open && hit(mx, my, sx, sy, 21, 21);
             GuiDraw.slot(g, sx, sy, 21, hover);
             Ability in = Ability.byIndex(p.slots() == null ? -1 : p.slots()[k]);
@@ -376,7 +473,7 @@ public class LegionScreen extends Screen {
         Component hint = Component.translatable("screen.dusklegion.ability_hint", BindClient.BIND.getTranslatedKeyMessage());
         int hw = Math.round(font.width(hint) * 0.75F);
         g.pose().pushPose();
-        g.pose().translate(dx + 53 - hw / 2.0F, dy + 158, 0);
+        g.pose().translate(dx + 53 - hw / 2.0F, dy + 184, 0);
         g.pose().scale(0.75F, 0.75F, 1.0F);
         g.drawString(font, hint, 0, 0, GuiDraw.TEXT_DIM, false);
         g.pose().popPose();
@@ -413,7 +510,7 @@ public class LegionScreen extends Screen {
             return false;
         }
         for (int k = 0; k < Ability.SLOTS; k++) {
-            if (hit(mx, my, dx + 7 + k * 24, dy + 134, 21, 21)) {
+            if (hit(mx, my, dx + 7 + k * 24, dy + 160, 21, 21)) {
                 boolean already = p.slots() != null && p.slots()[k] == chosen;
                 DLNetwork.sendToServer(new ActionPacket(ActionPacket.EQUIP, k | (already ? 0 : (chosen + 1) << 2), ActionPacket.NONE));
                 click();
@@ -427,20 +524,29 @@ public class LegionScreen extends Screen {
 
     private void guide(GuiGraphics g) {
         Font font = this.font;
-        int x = left + 18, y = top + 34;
         GuiDraw.well(g, left + 12, top + 30, W - 24, H - 42);
-        String[] keys = {"climb", "bind", "legion", "ranks", "stats"};
+        int x = left + 18;
+        int top0 = top + 34, bottom = top + H - 16;
+        g.enableScissor(left + 13, top + 31, left + W - 13, top + H - 13);
+        int y = top0 - guideScroll;
+        String[] keys = {"climb", "bind", "legion", "stances", "natures", "ranks", "stats"};
         for (String k : keys) {
             g.drawString(font, Component.translatable("guide.dusklegion." + k + ".head"), x, y, GuiDraw.EMBER_HOT, true);
             y += 11;
             for (FormattedCharSequence l : font.split(Component.translatable("guide.dusklegion." + k,
                     BindClient.BIND.getTranslatedKeyMessage(), BindClient.TOGGLE.getTranslatedKeyMessage()), W - 40)) {
-                g.pose().pushPose();
                 g.drawString(font, l, x + 4, y, GuiDraw.TEXT, false);
-                g.pose().popPose();
                 y += 10;
             }
             y += 4;
+        }
+        g.disableScissor();
+        int total = y + guideScroll - top0;
+        guideScroll = Mth.clamp(guideScroll, 0, Math.max(0, total - (bottom - top0)));
+        if (total > bottom - top0) {
+            float f = guideScroll / (float) Math.max(1, total - (bottom - top0));
+            int bar = top0 + (int) (f * (bottom - top0 - 20));
+            g.fill(left + W - 17, bar, left + W - 15, bar + 20, 0x80B08A5A);
         }
     }
 
@@ -482,8 +588,19 @@ public class LegionScreen extends Screen {
                 }
             }
         } else if (tab == 1) {
+            // stance row
+            int sx = left + 16 + 34, sy = top + 30;
+            for (com.dusklegion.shadow.Stance st : com.dusklegion.shadow.Stance.values()) {
+                int w = font.width(Component.translatable("stance.dusklegion." + st.id + ".short")) + 10;
+                if (hit(mx, my, sx, sy, w, 13)) {
+                    DLNetwork.sendToServer(new ActionPacket(ActionPacket.STANCE, st.ordinal(), ActionPacket.NONE));
+                    click();
+                    return true;
+                }
+                sx += w + 3;
+            }
             List<LegionPacket.Entry> all = ClientState.legion;
-            int gx = left + 16, gy = top + 32;
+            int gx = left + 16, gy = top + CARD_Y;
             for (int i = 0; i < 10; i++) {
                 int idx = page * 10 + i;
                 if (idx >= all.size()) {
@@ -494,12 +611,13 @@ public class LegionScreen extends Screen {
                     UUID id = all.get(idx).id();
                     selected = id.equals(selected) ? null : id;
                     releaseArmed = -1000L;
+                    stopRenaming(false);
                     click();
                     return true;
                 }
             }
             int pages = Math.max(1, (all.size() + 9) / 10);
-            if (pages > 1 && my >= top + 164 && my < top + 178) {
+            if (pages > 1 && my >= top + CARD_Y + 132 && my < top + CARD_Y + 146) {
                 if (mx >= left + W / 2 - 40 && mx < left + W / 2 - 26 && page > 0) {
                     page--;
                     click();
@@ -511,15 +629,20 @@ public class LegionScreen extends Screen {
                     return true;
                 }
             }
-            int by = top + H - 24;
+            int by = top + H - 46;
             LegionPacket.Entry sel = find(selected);
             int bx = left + W - 16;
             if (sel != null) {
+                if (renaming == null && hit(mx, my, left + 16, by - 1, font.width(sel.given()), 10)) {
+                    startRenaming(sel, by);
+                    click();
+                    return true;
+                }
                 long now = ClientState.now();
                 boolean armed = now - releaseArmed < 60;
                 Component rel = Component.translatable(armed ? "screen.dusklegion.confirm" : "screen.dusklegion.release");
                 int w1 = font.width(rel) + 12;
-                if (hit(mx, my, bx - w1, by - 3, w1, 15)) {
+                if (hit(mx, my, bx - w1, by - 4, w1, 15)) {
                     if (armed) {
                         DLNetwork.sendToServer(new ActionPacket(ActionPacket.RELEASE, 0, sel.id()));
                         selected = null;
@@ -529,24 +652,41 @@ public class LegionScreen extends Screen {
                     click();
                     return true;
                 }
+                bx -= w1 + 4;
                 Component act = Component.translatable(sel.deployed() ? "screen.dusklegion.dismiss" : "screen.dusklegion.summon");
                 int w2 = font.width(act) + 12;
-                if (hit(mx, my, bx - w1 - 4 - w2, by - 3, w2, 15)) {
+                if (hit(mx, my, bx - w2, by - 4, w2, 15)) {
                     DLNetwork.sendToServer(new ActionPacket(sel.deployed() ? ActionPacket.DISMISS : ActionPacket.SUMMON, 0, sel.id()));
+                    click();
+                    return true;
+                }
+                bx -= w2 + 4;
+                if (sel.submerged() && sel.restTicks() == 0) {
+                    int w3 = font.width(Component.translatable("screen.dusklegion.rise")) + 12;
+                    if (hit(mx, my, bx - w3, by - 4, w3, 15)) {
+                        DLNetwork.sendToServer(new ActionPacket(ActionPacket.RISE, 0, sel.id()));
+                        click();
+                        return true;
+                    }
+                    bx -= w3 + 4;
+                }
+                int w4 = font.width(Component.translatable("screen.dusklegion.use_gift")) + 12;
+                if (hit(mx, my, bx - w4, by - 4, w4, 15) && sel.restTicks() == 0) {
+                    DLNetwork.sendToServer(new ActionPacket(ActionPacket.GIFT, 0, sel.id()));
                     click();
                     return true;
                 }
             } else {
                 Component d = Component.translatable("screen.dusklegion.dismiss_all");
                 int w1 = font.width(d) + 12;
-                if (hit(mx, my, bx - w1, by - 3, w1, 15)) {
+                if (hit(mx, my, bx - w1, by - 4, w1, 15)) {
                     DLNetwork.sendToServer(new ActionPacket(ActionPacket.DISMISS_ALL, 0, ActionPacket.NONE));
                     click();
                     return true;
                 }
-                Component s = Component.translatable("screen.dusklegion.summon_all");
-                int w2 = font.width(s) + 12;
-                if (hit(mx, my, bx - w1 - 4 - w2, by - 3, w2, 15)) {
+                Component sm = Component.translatable("screen.dusklegion.summon_all");
+                int w2 = font.width(sm) + 12;
+                if (hit(mx, my, bx - w1 - 4 - w2, by - 4, w2, 15)) {
                     DLNetwork.sendToServer(new ActionPacket(ActionPacket.SUMMON_ALL, 0, ActionPacket.NONE));
                     click();
                     return true;
@@ -556,8 +696,51 @@ public class LegionScreen extends Screen {
         return super.mouseClicked(mx, my, button);
     }
 
+    private void startRenaming(LegionPacket.Entry sel, int by) {
+        stopRenaming(false);
+        renaming = new net.minecraft.client.gui.components.EditBox(font, left + 15, by - 2, 110, 12, Component.empty());
+        renaming.setMaxLength(20);
+        renaming.setValue(sel.given());
+        renamingId = sel.id();
+        addRenderableWidget(renaming);
+        setFocused(renaming);
+        renaming.setFocused(true);
+    }
+
+    private void stopRenaming(boolean save) {
+        if (renaming == null) {
+            return;
+        }
+        if (save && renamingId != null && !renaming.getValue().isBlank()) {
+            DLNetwork.sendToServer(new com.dusklegion.network.RenamePacket(renamingId, renaming.getValue().trim()));
+        }
+        removeWidget(renaming);
+        renaming = null;
+        renamingId = null;
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double delta) {
+        if (tab == 3) {
+            guideScroll = Math.max(0, guideScroll - (int) Math.signum(delta) * 20);
+            return true;
+        }
+        return super.mouseScrolled(mx, my, delta);
+    }
+
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (renaming != null) {
+            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER || key == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER) {
+                stopRenaming(true);
+                return true;
+            }
+            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+                stopRenaming(false);
+                return true;
+            }
+            return renaming.keyPressed(key, scan, mods) || renaming.canConsumeInput() || super.keyPressed(key, scan, mods);
+        }
         if (BindClient.LEGION.matches(key, scan)) {
             onClose();
             return true;

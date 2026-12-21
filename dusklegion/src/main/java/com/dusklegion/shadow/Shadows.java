@@ -71,6 +71,23 @@ public final class Shadows {
         return e.getPersistentData().getCompound(KEY).getInt("Rank");
     }
 
+    /** A short-lived shadow called up by an art: belongs to a caller, has no record, fades at a game time. */
+    public static void tagTransient(Entity e, UUID owner, long expires, int rank) {
+        CompoundTag t = new CompoundTag();
+        t.putUUID("Owner", owner);
+        t.putLong("Expires", expires);
+        t.putInt("Rank", rank);
+        e.getPersistentData().put(KEY, t);
+    }
+
+    public static boolean isTransient(Entity e) {
+        return isShadow(e) && e.getPersistentData().getCompound(KEY).contains("Expires");
+    }
+
+    public static long expires(Entity e) {
+        return e.getPersistentData().getCompound(KEY).getLong("Expires");
+    }
+
     public static void tag(Entity e, UUID owner, UUID record, int rank) {
         CompoundTag t = new CompoundTag();
         t.putUUID("Owner", owner);
@@ -166,7 +183,27 @@ public final class Shadows {
         }
         mob.setPersistenceRequired();
         mob.setCanPickUpLoot(false);
+        // a shadow makes no sound of its own: no groans, steps or cries to mistake for an enemy
+        mob.setSilent(true);
         applyModifiers(mob);
+    }
+
+    /** Does this mob fight from range (a bow, a crossbow, a gun, fireballs)? */
+    public static boolean ranged(Mob mob) {
+        if (mob instanceof net.minecraft.world.entity.monster.RangedAttackMob) {
+            return true;
+        }
+        if (String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(mob.getMainHandItem().getItem())).startsWith("tacz:")) {
+            return true;
+        }
+        for (WrappedGoal w : mob.goalSelector.getAvailableGoals()) {
+            String n = w.getGoal().getClass().getSimpleName();
+            if (n.contains("Ranged") || n.contains("Bow") || n.contains("Crossbow") || n.contains("Gun") || n.contains("Shoot")
+                    || n.contains("Fireball")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Goals that would let a shadow wreck its caller's base: breaking doors, breaching, taking blocks, raiding crops. */
@@ -174,7 +211,7 @@ public final class Shadows {
         String n = g.getClass().getName();
         return n.contains("BreakDoor") || n.contains("Breach") || n.contains("DoorBreak") || n.contains("TakeBlock")
                 || n.contains("LeaveBlock") || n.contains("RaidGarden") || n.contains("MergeWithStone") || n.contains("RemoveBlock")
-                || n.contains("Dig");
+                || n.contains("Dig") || n.contains("EatBlock") || n.contains("EatBerries") || n.contains("Harvest");
     }
 
     /** Does this mob already have a way to fight (a melee, ranged, spell, swell or gun goal, or a brain that attacks)? */

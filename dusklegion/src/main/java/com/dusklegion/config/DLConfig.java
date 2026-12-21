@@ -34,6 +34,8 @@ public final class DLConfig {
         public final ForgeConfigSpec.BooleanValue shadowExplosionsBreakBlocks;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> unbindable;
         public final ForgeConfigSpec.IntValue bossMinLevel;
+        public final ForgeConfigSpec.IntValue maxField;
+        public final ForgeConfigSpec.BooleanValue undeadScent;
 
         Common(ForgeConfigSpec.Builder b) {
             b.push("ascension");
@@ -53,6 +55,10 @@ public final class DLConfig {
                     o -> o instanceof String);
             bossMinLevel = b.comment("The level a player needs before any boss (the Wither, the Warden, the Ender Dragon, Tycoon bosses) answers.")
                     .defineInRange("bossMinLevel", 40, 1, 1000);
+            maxField = b.comment("The most shadows one caller can have in the field at once, however high their level (Arise goes past it for a while).")
+                    .defineInRange("maxField", 30, 1, 200);
+            undeadScent = b.comment("The zombie's gift (One of Us): the dead do not notice its caller from beyond 8 blocks. Off makes it 16.")
+                    .define("undeadScent", true);
             b.pop();
         }
     }
@@ -63,6 +69,7 @@ public final class DLConfig {
         public final ForgeConfigSpec.EnumValue<Corner> hudCorner;
         public final ForgeConfigSpec.IntValue hudX;
         public final ForgeConfigSpec.IntValue hudY;
+        public final ForgeConfigSpec.BooleanValue whispers;
 
         Client(ForgeConfigSpec.Builder b) {
             hud = b.comment("Show the level, experience and Umbra bars.").define("hud", true);
@@ -70,6 +77,7 @@ public final class DLConfig {
             hudX = b.comment("Move the bars this many pixels in from the side (to clear another mod's display).").defineInRange("hudX", 0, 0, 2000);
             hudY = b.comment("Move the bars this many pixels in from the top or bottom.").defineInRange("hudY", 0, 0, 2000);
             shadowEyes = b.comment("Shadows' ember eyes and ash (turn off on slow machines with a big legion).").define("shadowEyes", true);
+            whispers = b.comment("Your shadows speak up now and then (what they sense, when they move to shield you).").define("whispers", true);
         }
     }
 

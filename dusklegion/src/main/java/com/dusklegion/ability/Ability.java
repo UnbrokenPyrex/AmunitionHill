@@ -21,7 +21,9 @@ public enum Ability {
     /** A cry from the grave: hostiles near you are thrown back, slowed and weakened. */
     DREAD_CRY("dread_cry", 30, 35, 400, 0xFFE0503C),
     /** Your shadows near you mend half their wounds and fight stronger and faster for ten seconds. */
-    UMBRAL_SURGE("umbral_surge", 40, 45, 900, 0xFFFFB45A);
+    UMBRAL_SURGE("umbral_surge", 40, 45, 900, 0xFFFFB45A),
+    /** Every shadow of the legion that is not re-forming rises round its caller for thirty seconds, past the field limit. */
+    ARISE("arise", 35, 60, 3600, 0xFFB57BFF);
 
     public static final int SLOTS = 4;
     /** Where the icons start in the GUI atlas (GuiDraw.icon index). */
