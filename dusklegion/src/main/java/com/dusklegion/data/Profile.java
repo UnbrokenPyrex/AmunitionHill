@@ -26,6 +26,18 @@ public class Profile {
     public final java.util.Map<String, Long> ready = new java.util.HashMap<>();
     /** Abilities the bar has already been offered (so one taken off the bar is not put back on). */
     public final java.util.Set<String> offered = new java.util.HashSet<>();
+    /** How the legion carries itself (Stance ordinal): in the caller's shadow by default. */
+    public int stance;
+    /** Where the Guard stance holds, and in which dimension. */
+    @Nullable
+    public net.minecraft.core.BlockPos post;
+    public String postDim = "";
+    /** Game time of the last totem (the evoker's gift) and other once-in-a-while gifts, by gift id. */
+    public final java.util.Map<String, Long> giftTimes = new java.util.HashMap<>();
+
+    public com.dusklegion.shadow.Stance stance() {
+        return com.dusklegion.shadow.Stance.byIndex(stance);
+    }
 
     public int stat(Stat s) {
         return stats[s.ordinal()];
@@ -47,6 +59,17 @@ public class Profile {
         int n = 0;
         for (LegionRecord r : legion) {
             if (r.deployed) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** Shadows counted against the field limit: those called out by Arise do not count. */
+    public int fieldCount() {
+        int n = 0;
+        for (LegionRecord r : legion) {
+            if (r.deployed && r.tempUntil == 0L) {
                 n++;
             }
         }
@@ -120,6 +143,14 @@ public class Profile {
             of.add(net.minecraft.nbt.StringTag.valueOf(o));
         }
         t.put("Offered", of);
+        t.putInt("Stance", stance);
+        if (post != null) {
+            t.putLong("Post", post.asLong());
+            t.putString("PostDim", postDim);
+        }
+        CompoundTag gt = new CompoundTag();
+        giftTimes.forEach(gt::putLong);
+        t.put("GiftTimes", gt);
         return t;
     }
 
@@ -146,6 +177,15 @@ public class Profile {
         }
         for (Tag o : t.getList("Offered", Tag.TAG_STRING)) {
             p.offered.add(o.getAsString());
+        }
+        p.stance = t.contains("Stance") ? t.getInt("Stance") : 0;
+        if (t.contains("Post")) {
+            p.post = net.minecraft.core.BlockPos.of(t.getLong("Post"));
+            p.postDim = t.getString("PostDim");
+        }
+        CompoundTag gt = t.getCompound("GiftTimes");
+        for (String k : gt.getAllKeys()) {
+            p.giftTimes.put(k, gt.getLong(k));
         }
         return p;
     }

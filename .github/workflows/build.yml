@@ -234,6 +234,13 @@ jobs:
           grep -q "Dusk test: the shadow skeleton killed its husk" logs/latest.log || { echo "::error::the shadow skeleton did not shoot"; exit 1; }
           grep -q "Dusk test: the shadow came back with its chunk" logs/latest.log || { echo "::error::a shadow was lost when its chunk unloaded"; exit 1; }
           grep -q "Dusk test: the reloaded shadow still fights" logs/latest.log || { echo "::error::a reloaded shadow lost its shadow AI"; exit 1; }
+          echo "===== Dusk Legion natures ====="
+          grep -E "creature natures|used its art|shadows rise behind|takes the .* stance" logs/latest.log | cut -c1-200 | head -n 40 || true
+          grep -q "creature natures" logs/latest.log || { echo "::error::the natures table did not load"; exit 1; }
+          grep -q "a shadow entity.minecraft.zombie used its art grasp" logs/latest.log || { echo "::error::the shadow zombie never used its art"; exit 1; }
+          grep -q "a shadow entity.minecraft.skeleton used its art volley" logs/latest.log || { echo "::error::the shadow skeleton never used its art"; exit 1; }
+          grep -q "used its art snare" logs/latest.log || echo "::warning::the shadow spider never webbed its husk"
+          grep -q "used its art swarm" logs/latest.log || echo "::warning::the shadow silverfish never called its swarm"
           echo "===== 7.15: squad tactics ====="
           grep -E "TaCZ Tycoon AI|AI test|AI probe|flushtarget|flusher|has the following entity data|Villager .* died" logs/latest.log | cut -c1-260 || true
           grep -q "TaCZ Tycoon AI: soldier_zombie flanks \(left\|right\) with a squad of [3-9]" logs/latest.log || { echo "::error::no soldier in a squad of six went round the flank"; exit 1; }
@@ -880,11 +887,13 @@ jobs:
             shot 181_dusk_unlock 3
             xdotool key j; sleep 1.5
             shot 182_dusk_ascension 0.3
-            xdotool mousemove 1011 240; sleep 0.3; xdotool click 1; sleep 0.4; xdotool click 1; sleep 0.4
-            xdotool mousemove 1011 321; sleep 0.3; xdotool click 1; sleep 0.6
+            xdotool mousemove 1011 210; sleep 0.3; xdotool click 1; sleep 0.4; xdotool click 1; sleep 0.4
+            xdotool mousemove 1011 291; sleep 0.3; xdotool click 1; sleep 0.6
             shot 183_dusk_spent 0.3
             xdotool key Escape; sleep 1
             echo "dusk admin level TycoonCI 25" | cmd
+            # the first scenes are of shadows walking out with their caller (the Lurk stance comes later)
+            echo "dusk admin stance TycoonCI escort" | cmd
             echo "summon minecraft:zombie 1200.5 -60 1204.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"dzc\"]}" | cmd
             sleep 1
             xdotool mousemove 640 360; sleep 0.3
@@ -951,7 +960,7 @@ jobs:
             echo "time set 6000" | cmd
             sleep 4
             xdotool key j; sleep 1.2
-            xdotool mousemove 729 87; sleep 0.3; xdotool click 1; sleep 0.8
+            xdotool mousemove 729 57; sleep 0.3; xdotool click 1; sleep 0.8
             shot 192_dusk_legion 0.3
             xdotool mousemove 290 290; sleep 0.3; xdotool click 1; sleep 0.6
             shot 193_dusk_legion_selected 0.3
@@ -961,10 +970,10 @@ jobs:
             echo "dusk admin level TycoonCI 40" | cmd
             sleep 7
             xdotool key j; sleep 1.2
-            xdotool mousemove 880 87; sleep 0.3; xdotool click 1; sleep 0.8
+            xdotool mousemove 880 57; sleep 0.3; xdotool click 1; sleep 0.8
             shot 198_dusk_abilities 0.3
             xdotool mousemove 450 513; sleep 0.3; xdotool click 1; sleep 0.5
-            xdotool mousemove 1026 573; sleep 0.3; xdotool click 1; sleep 0.8
+            xdotool mousemove 1026 621; sleep 0.3; xdotool click 1; sleep 0.8
             shot 199_dusk_ability_set 0.3
             xdotool key Escape; sleep 1
             # the bar in use: hold the bind key and press 1-4 (a husk among the frozen legion to mark)
@@ -983,6 +992,35 @@ jobs:
             xdotool keyup x; sleep 0.4
             shot 204_dusk_cooldowns 0.6
             echo "kill @e[tag=dmark]" | cmd
+            # the Lurk stance: the legion sinks into its caller's shadow, then rises out of the ground behind the dead
+            echo "execute as @e[x=1200,y=-60,z=1200,distance=..30,nbt={NoAI:1b}] run data merge entity @s {NoAI:0b}" | cmd
+            sleep 3
+            echo "tp TycoonCI 1200.5 -60 1199.5 facing 1200.5 -60 1214" | cmd
+            echo "dusk admin stance TycoonCI lurk" | cmd
+            shot 205_dusk_lurk_sinking 0.3
+            shot 206_dusk_lurk_sunk 2.5
+            for i in 0 1 2; do
+              echo "summon minecraft:husk $((1197 + i * 3)).5 -60 1213.5 {PersistenceRequired:1b,Tags:[\"dlurk\"]}" | cmd
+            done
+            shot 207_dusk_lurk_rise 1.6
+            shot 208_dusk_lurk_fight 1.4
+            shot 209_dusk_lurk_fight_b 2.5
+            echo "kill @e[tag=dlurk]" | cmd
+            sleep 7
+            shot 210_dusk_lurk_after 0.2
+            # hold the bind key and turn the wheel: the stance changes (the HUD says which)
+            xdotool keydown x; sleep 0.3; xdotool click 5; sleep 0.6
+            shot 211_dusk_stance_wheel 0.2
+            xdotool keyup x; sleep 0.3
+            # the Legion tab: stances, and a shadow's art and gift
+            xdotool key j; sleep 1.2
+            xdotool mousemove 729 57; sleep 0.3; xdotool click 1; sleep 0.8
+            xdotool mousemove 290 290; sleep 0.3; xdotool click 1; sleep 0.6
+            shot 212_dusk_nature 0.3
+            xdotool mousemove 465 290; sleep 0.6
+            shot 213_dusk_nature_hover 0.3
+            xdotool key Escape; sleep 1
+            echo "dusk admin stance TycoonCI escort" | cmd
             # the Ammo Pouch: open it (a box of 9mm and one of 5.56 inside), then an empty Glock reloads out of it
             echo "clear TycoonCI" | cmd
             echo "gamemode survival TycoonCI" | cmd
@@ -1101,6 +1139,10 @@ jobs:
             grep -q "Dusk Legion: TycoonCI used $a" "$LOG" || { echo "::error::the $a ability was not used (hold X + number)"; exit 1; }
           done
           grep -q "Dusk Legion: TycoonCI used shadow_step" "$LOG" || echo "::warning::Shadow Step did not go off"
+          grep -E "takes the .* stance|shadows rise behind|used its art" "$LOG" | cut -c1-200 | head -n 30 || true
+          grep -q "Dusk Legion: TycoonCI's legion takes the lurk stance" "$LOG" || { echo "::error::the Lurk stance was not set"; exit 1; }
+          grep -q "shadows rise behind TycoonCI's foes" "$LOG" || { echo "::error::no shadow rose behind a foe in the Lurk stance"; exit 1; }
+          grep -q "Dusk Legion: shadows are kept off the minimap radar" client/logs/latest.log || echo "::warning::the minimap radar filter did not run (no Xaero's Minimap in this client)"
       - name: Check the vehicles (server log)
         run: |
           LOG=server/logs/latest.log

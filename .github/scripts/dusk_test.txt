@@ -19,3 +19,9 @@ fill 992 200 1592 1008 200 1608 minecraft:grass_block
 fill 992 201 1592 1008 206 1608 minecraft:air
 summon minecraft:zombie 1000.5 201 1600.5 {Tags:["dp"]}
 dusk admin raise @e[tag=dp,limit=1] 00000000-0000-0000-0000-00000000d05c
+summon minecraft:spider 915.5 201 1650.5 {Tags:["dsp"]}
+dusk admin raise @e[tag=dsp,limit=1] 00000000-0000-0000-0000-00000000d05c
+summon minecraft:husk 920.5 201 1650.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dspvictim"]}
+summon minecraft:silverfish 945.5 201 1650.5 {Tags:["dsf"]}
+dusk admin raise @e[tag=dsf,limit=1] 00000000-0000-0000-0000-00000000d05c
+summon minecraft:husk 949.5 201 1650.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dsfvictim"]}

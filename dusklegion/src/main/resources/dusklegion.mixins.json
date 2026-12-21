@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "com.dusklegion.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "dusklegion.refmap.json",
+  "mixins": [],
+  "client": [
+    "XaeroRadarMixin",
+    "XaeroLegacyRadarMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

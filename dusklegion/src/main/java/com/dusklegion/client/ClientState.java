@@ -5,6 +5,7 @@ import com.dusklegion.network.LegionPacket;
 import com.dusklegion.network.ProfilePacket;
 import com.dusklegion.registry.DLSounds;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 
 import javax.annotation.Nullable;
@@ -70,6 +71,10 @@ public final class ClientState {
     public static int bannerB;
     public static String bannerText = "";
     public static long legionVersion;
+    /** The last thing a shadow said, and when. */
+    @Nullable
+    public static Component whisper;
+    public static long whisperAt = -1000L;
 
     private ClientState() {
     }
@@ -150,6 +155,17 @@ public final class ClientState {
                 bannerB = 0;
                 bannerText = "";
                 play(DLSounds.RANK_UP.get(), 1.2F);
+            }
+            case EventPacket.WHISPER -> {
+                if (com.dusklegion.config.DLConfig.CLIENT.whispers.get()) {
+                    String[] parts = m.text().split("\u0001");
+                    Object[] args = new Object[parts.length - 1];
+                    for (int i = 1; i < parts.length; i++) {
+                        args[i - 1] = parts[i].startsWith("#") ? Component.translatable(parts[i].substring(1)) : parts[i];
+                    }
+                    whisper = Component.translatable(parts[0], args);
+                    whisperAt = now;
+                }
             }
             case EventPacket.DENIED -> {
                 bindEcho = -1;

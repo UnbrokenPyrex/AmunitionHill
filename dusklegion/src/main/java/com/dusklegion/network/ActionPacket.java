@@ -9,11 +9,12 @@ import java.util.function.Supplier;
 
 /**
  * Client -> server: spend a stat point, summon / dismiss / release a shadow (or all of them), use an ability (CAST: stat = slot),
- * or set one into the bar (EQUIP: stat = slot + 4 * (ability index + 1), 0 above the slot = clear it).
+ * or set one into the bar (EQUIP: stat = slot + 4 * (ability index + 1), 0 above the slot = clear it); STANCE (stat = stance,
+ * 100 = next, 101 = previous); GIFT (use a shadow's gift from the Legion screen); RISE (call a sunk shadow up beside you).
  */
 public record ActionPacket(int action, int stat, UUID record) {
     public static final int SPEND = 0, SUMMON = 1, DISMISS = 2, RELEASE = 3, SUMMON_ALL = 4, DISMISS_ALL = 5, TOGGLE_ALL = 6, OPEN = 7,
-            CAST = 8, EQUIP = 9;
+            CAST = 8, EQUIP = 9, STANCE = 10, GIFT = 11, RISE = 12;
     public static final UUID NONE = new UUID(0L, 0L);
 
     public static void encode(ActionPacket m, FriendlyByteBuf b) {

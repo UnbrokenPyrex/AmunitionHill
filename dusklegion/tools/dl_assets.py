@@ -272,6 +272,22 @@ def ability_icons():
         c.arc(x, y, r, 0, 2 * math.pi); rgb(c, EMBER_HOT); c.fill()
     out.append(surf)
 
+    # Arise: three hooded shades rising out of a dark ground line, ember eyes, ash lifting off them
+    surf, c = canvas(S, S); plate(c, inner=(24, 18, 34))
+    for x, h, a in ((84, 96, 0.7), (172, 96, 0.7), (128, 128, 1.0)):
+        top = 196 - h
+        c.move_to(x, top); c.curve_to(x + 34, top + 8, x + 38, 170, x + 34, 196); c.line_to(x - 34, 196)
+        c.curve_to(x - 38, 170, x - 34, top + 8, x, top); c.close_path()
+        lin(c, 0, top, 0, 196, [(0, (184, 160, 255), a), (1, (60, 44, 120), a)]); c.fill()
+        c.move_to(x, top + 22); c.curve_to(x + 18, top + 26, x + 20, top + 52, x + 16, top + 64); c.line_to(x - 16, top + 64)
+        c.curve_to(x - 20, top + 52, x - 18, top + 26, x, top + 22); c.close_path(); rgb(c, (10, 8, 14)); c.fill()
+        for ex in (x - 7, x + 7):
+            c.arc(ex, top + 44, 4.5, 0, 2 * math.pi); rgb(c, EMBER_HOT); c.fill()
+    c.rectangle(40, 194, 176, 10); rgb(c, (8, 6, 10)); c.fill()
+    for x, y, r in ((60, 70, 6), (200, 64, 7), (128, 44, 5)):
+        c.arc(x, y, r, 0, 2 * math.pi); rgb(c, EMBER, 0.8); c.fill()
+    out.append(surf)
+
     return [outline(down(to_pil(s), 32)) for s in out]
 
 
@@ -691,6 +707,15 @@ def main():
     items_and_data()
     advancements()
     write_json(os.path.join(ASSETS, 'lang/en_us.json'), dict(sorted({**LANG, **{f'subtitles.dusklegion.{k}': v for k, v in subs.items()}}.items())))
+    # the legion's stances and words, and every creature's nature
+    import legion_lang
+    import natures
+    lang_path = os.path.join(ASSETS, 'lang/en_us.json')
+    with open(lang_path) as f:
+        cur = json.load(f)
+    cur.update(legion_lang.STRINGS)
+    write_json(lang_path, dict(sorted(cur.items())))
+    natures.main()
     print('Dusk Legion assets written')
 
 

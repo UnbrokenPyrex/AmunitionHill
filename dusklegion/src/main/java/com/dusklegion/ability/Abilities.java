@@ -123,6 +123,7 @@ public final class Abilities {
             case EXCHANGE -> exchange(player, level, p);
             case DREAD_CRY -> cry(player, level, p);
             case UMBRAL_SURGE -> surge(player, level, p);
+            case ARISE -> arise(player, level);
         };
     }
 
@@ -166,6 +167,19 @@ public final class Abilities {
         return null;
     }
 
+    /** Arise: the whole legion rises round its caller for thirty seconds, past the field limit. */
+    @Nullable
+    private static String arise(ServerPlayer player, ServerLevel level) {
+        int n = com.dusklegion.shadow.Legion.arise(player);
+        if (n == 0) {
+            return "no_legion";
+        }
+        level.sendParticles(DLParticles.EMBER.get(), player.getX(), player.getY() + 0.1D, player.getZ(), 120, 4.0D, 0.1D, 4.0D, 0.08D);
+        level.sendParticles(DLParticles.ASH.get(), player.getX(), player.getY() + 1.0D, player.getZ(), 80, 3.0D, 1.0D, 3.0D, 0.03D);
+        player.displayClientMessage(Component.translatable("message.dusklegion.arise", n), true);
+        return null;
+    }
+
     @Nullable
     private static String mark(ServerPlayer player, ServerLevel level) {
         LivingEntity target = sighted(player, level, 48.0D);
@@ -177,7 +191,7 @@ public final class Abilities {
         int turned = 0;
         for (Mob shadow : shadowsOut(player, level, 64.0D)) {
             if (Shadows.mayAttack(shadow, target)) {
-                Shadows.setTarget(shadow, target);
+                com.dusklegion.shadow.Mind.command(shadow, target, now(player));
                 turned++;
             }
         }

@@ -176,7 +176,7 @@ public final class Ascension {
         }
         DLNetwork.sendTo(player, new ProfilePacket(p.level, p.xp, Progression.xpToNext(p.level), p.points, p.stats.clone(), p.umbra,
                 p.maxUmbra(), Progression.umbraRegen(p), p.capacity(), p.deployedCount(), p.legion.size(), p.canBind(),
-                Progression.bindPower(p), Progression.mightMultiplier(p), slots, cooling, cooldowns));
+                Progression.bindPower(p), Progression.mightMultiplier(p), slots, cooling, cooldowns, p.stance, p.fieldCount()));
     }
 
     public static void syncLegion(ServerPlayer player) {
@@ -200,8 +200,9 @@ public final class Ascension {
                     look.put(key, r.nbt.get(key).copy());
                 }
             }
+            String nature = com.dusklegion.nature.Gifts.natureOf(player.serverLevel(), r).key();
             list.add(new LegionPacket.Entry(r.id, r.type, r.name, r.kills, r.rank, r.maxHealth, health, r.power,
-                    (int) Math.max(0L, r.restUntil - now), r.deployed, look));
+                    (int) Math.max(0L, r.restUntil - now), r.deployed, look, r.label(), nature, r.submerged, r.tempUntil > 0L));
         }
         DLNetwork.sendTo(player, new LegionPacket(list));
     }

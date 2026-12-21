@@ -76,6 +76,38 @@ public final class BindClient {
     private BindClient() {
     }
 
+    /** Hold the bind key and turn the mouse wheel: the legion changes stance (the hotbar does not move). */
+    @SubscribeEvent
+    public static void onScroll(net.minecraftforge.client.event.InputEvent.MouseScrollingEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.screen != null || !(BIND.isDown() || held(mc, BIND)) || ClientState.profile == null
+                || ClientState.profile.capacity() <= 0) {
+            return;
+        }
+        event.setCanceled(true);
+        long now = ClientState.now();
+        if (now - lastScroll < 3) {
+            return;
+        }
+        lastScroll = now;
+        DLNetwork.sendToServer(new ActionPacket(ActionPacket.STANCE, event.getScrollDelta() > 0 ? 101 : 100, ActionPacket.NONE));
+    }
+
+    private static long lastScroll;
+
+    /** Touching your own shadow is handled by the server (its gift); keep the client from guessing at the creature's own reaction. */
+    @SubscribeEvent
+    public static void onInteract(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+        if (!event.getLevel().isClientSide || event.getEntity().isShiftKeyDown()) {
+            return;
+        }
+        ClientState.Shadow info = ClientState.shadowInfo(event.getTarget().getId());
+        if (info != null && info.mine() && !(event.getTarget() instanceof net.minecraft.world.entity.npc.AbstractVillager)) {
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        }
+    }
+
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getInstance();
