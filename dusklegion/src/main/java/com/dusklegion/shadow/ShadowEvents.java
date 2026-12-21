@@ -203,7 +203,8 @@ public final class ShadowEvents {
             DuskData.dirty(dead.getServer());
             ServerPlayer owner = Shadows.ownerPlayer(dead);
             if (owner != null) {
-                owner.displayClientMessage(r.submerged
+                boolean rebirth = "rebirth".equals(com.dusklegion.nature.Natures.of(dead).art().id());
+                owner.displayClientMessage(rebirth
                         ? Component.translatable("message.dusklegion.shadow_reborn", r.label()).withStyle(ChatFormatting.DARK_GRAY)
                         : Component.translatable("message.dusklegion.shadow_down", r.label(), DLConfig.COMMON.restSeconds.get())
                         .withStyle(ChatFormatting.DARK_GRAY), true);
@@ -223,14 +224,17 @@ public final class ShadowEvents {
     static void struckDown(Entity dead, LegionRecord r) {
         r.entity = null;
         long now = dead.getServer().overworld().getGameTime();
-        if ("rebirth".equals(com.dusklegion.nature.Natures.of(dead).art().id()) && r.deployed) {
-            r.submerged = true;
-            r.restUntil = now + 160L;
-        } else {
+        boolean rebirth = "rebirth".equals(com.dusklegion.nature.Natures.of(dead).art().id());
+        if (r.tempUntil > 0L) {
+            // one of Arise's extras: back to the legion
             r.deployed = false;
             r.submerged = false;
-            r.restUntil = now + DLConfig.COMMON.restSeconds.get() * 20L;
+            r.tempUntil = 0L;
+        } else if (r.deployed) {
+            // it re-forms in its caller's shadow and comes back by itself (beside them, unless the legion lurks)
+            r.submerged = true;
         }
+        r.restUntil = now + (rebirth ? 160L : DLConfig.COMMON.restSeconds.get() * 20L);
     }
 
     private static void credit(Entity shadow, LivingEntity victim) {
