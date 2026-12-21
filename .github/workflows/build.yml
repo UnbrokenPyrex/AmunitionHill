@@ -1041,13 +1041,14 @@ jobs:
             echo "dusk admin hall TycoonCI master" | cmd
             shot 220_dungeon_master 3.0
             shot 221_dungeon_master_fight 3.0
-            echo "kill @e[type=!minecraft:player,type=!dusklegion:gate,type=!dusklegion:echo,distance=..40,nbt={ForgeData:{dusklegion_gate_master:1b}}]" | cmd
+            echo "kill @e[nbt={ForgeData:{dusklegion_gate_master:1b}}]" | cmd
             shot 222_dungeon_cleared 2.5
             # out through the way-out gate by the spoils
             echo "execute as TycoonCI at TycoonCI at @e[type=dusklegion:gate,limit=1,sort=nearest] run tp TycoonCI ~ ~ ~" | cmd
             sleep 4
+            echo "dusk admin stance TycoonCI lurk" | cmd
             echo "tp TycoonCI 1230.5 -60 1195.5 facing 1230.5 -58 1202.5" | cmd
-            shot 223_gate_after 1.0
+            shot 223_gate_after 2.5
             echo "dusk admin closegate 1" | cmd
             shot 224_gate_closed 2.0
             echo "time set 6000" | cmd

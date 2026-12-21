@@ -104,6 +104,32 @@ Some skills call up **little shadows** for ten seconds (a bee's swarm, a silverf
 whispers from your shadows (what they sense and where, a present at dawn, a find) show for a moment above the
 ability bar (`whispers` in the client config turns them off).
 
+## Gates
+
+Now and then a **gate** opens somewhere near a player who can bind (every five minutes, a one in four chance, at most
+three open within 1000 blocks): a tall ring of swirling dark with a light climbing from it, seen from far off. A banner
+says which way and how far; the HUD keeps the nearest gate's distance, direction and time left; `/dusk gates` lists them.
+Its colour is its strength, and your level sets which colours you tend to meet:
+
+| Gate | For level | Halls | Its master | Spoils |
+|---|---|---|---|---|
+| **Pale** | 5+ | 4 | Ser Hollowmere (a vindicator) | Iron, gold, emeralds, an enchanted book, Umbra Draughts |
+| **Amber** | 15+ | 5 | Gorrask the Sunscarred (a piglin brute) | Gold, diamonds, emeralds, enchanted books, Umbra Draughts |
+| **Crimson** | 30+ | 6 | Varkath the Red Maw (a ravager, or Mowzie's Ferrous Wroughtnaut) | Diamonds, golden apples, enchanted books, ancient debris, a Tome of Unmaking |
+| **Violet** | 50+ | 7 | Ilsyne of the Hollow Choir (an evoker, or Mowzie's Frostmaw) | Diamonds, netherite scrap, totems, enchanted books, now and then an enchanted golden apple |
+| **Black** | 70+ | 8 | Nhaal, Who Waits Below (a wither, or the Overlord) | Netherite, diamond blocks, totems, enchanted golden apples, now and then a nether star |
+
+Walk into a gate and you are in its **dungeon**: a run of halls in the gate's own stone, linked by corridors, built the first
+time anyone steps through. Your legion comes with you. Step into a hall and it wakes: its doorways close with bars and its
+dead rise round you (TaCZ Tycoon's armed undead among them in the stronger gates). The bars lift when the hall's dead are
+all gone. The last hall holds the **master**, with a boss bar; beat it and a chest of spoils appears, with experience for
+everyone inside, the master's echo to bind, and a way-out gate beside it. The first hall has a way-out gate too.
+
+**A gate never breaks.** Nothing in a dungeon ever comes out: not through the gate, not any other way. When a gate's time is
+up (30 minutes, or 3 minutes after its master falls) it closes quietly; anyone still inside is set down beside where it
+stood. A dungeon's walls cannot be broken, built on, flooded or blown open. Leave a dungeon empty for 30 seconds and the
+half-fought halls settle and wait to be tried again.
+
 ## Abilities
 
 From level 10 the legion's arts open up, one every few levels. Each costs Umbra and has a cooldown (Focus shortens it by up
@@ -126,7 +152,9 @@ you lack the Umbra for, and says why a press did nothing.
 
 ## Commands
 
-`/dusk stats`, `/dusk stance <lurk|escort|hunt|guard|stand_down>`; admins: `/dusk admin stance <player> <stance>`,
+`/dusk stats`, `/dusk gates`, `/dusk stance <lurk|escort|hunt|guard|stand_down>`; admins: `/dusk admin stance <player> <stance>`,
+`/dusk admin gate <player> <pale|amber|crimson|violet|black>` (opens one in front of them), `/dusk admin closegate <id>`,
+`/dusk admin hall <player> <n|master>` (to a hall of the dungeon they are in),
 `/dusk admin arise <player>`, `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,
 `/dusk admin raise <mob> <owner uuid>`, `/dusk admin umbra <player>`.
 
@@ -134,7 +162,8 @@ you lack the Umbra for, and says why a press did nothing.
 
 `config/dusklegion-common.toml` (server): `xpRate`, `levelCap`, `pointsPerLevel`, `bindUnlockLevel`, `echoSeconds`,
 `bindChanceScale`, `restSeconds`, `shadowsHurtPlayers`, `shadowExplosionsBreakBlocks`, `unbindable` (mob ids),
-`bossMinLevel`, `maxField` and `undeadScent` (the zombie's gift: off makes the dead notice you from 16 blocks).
+`bossMinLevel`, `maxField` and `undeadScent` (the zombie's gift: off makes the dead notice you from 16 blocks); under
+`[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
 
 `config/dusklegion-client.toml`: `hud` (the level and Umbra bars), `hudCorner`, `hudX` and `hudY` (move the bars clear of
 another mod's display), `shadowEyes` (ember eyes and ash, off for slow machines with a big legion) and `whispers`.
