@@ -91,7 +91,10 @@ public final class DungeonRun {
                 }
                 continue;
             }
-            // fighting
+            // fighting (a hall no one is near enough to keep loaded waits as it is: its dead are not gone, only asleep)
+            if (!level.isPositionEntityTicking(room.centre())) {
+                continue;
+            }
             int alive = 0;
             for (UUID u : room.mobs) {
                 Entity e = level.getEntity(u);

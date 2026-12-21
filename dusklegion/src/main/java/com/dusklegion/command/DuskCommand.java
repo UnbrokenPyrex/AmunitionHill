@@ -65,15 +65,19 @@ public final class DuskCommand {
                             return n;
                         })))
                         .then(gateTree())
+                        .then(Commands.literal("hall").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.literal("master").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -1)))
+                                .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
+                                        EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
                         .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
-                            com.dusklegion.gate.Dungeon d = com.dusklegion.gate.DungeonData.get(ctx.getSource().getServer())
+                            com.dusklegion.gate.Dungeon dg = com.dusklegion.gate.DungeonData.get(ctx.getSource().getServer())
                                     .byId(IntegerArgumentType.getInteger(ctx, "id"));
-                            if (d == null || d.closed) {
+                            if (dg == null || dg.closed) {
                                 ctx.getSource().sendFailure(Component.literal("No such open gate"));
                                 return 0;
                             }
-                            com.dusklegion.gate.Gates.close(ctx.getSource().getServer(), d, "command");
-                            ctx.getSource().sendSuccess(() -> Component.literal("Gate #" + d.id + " closes"), true);
+                            com.dusklegion.gate.Gates.close(ctx.getSource().getServer(), dg, "command");
+                            ctx.getSource().sendSuccess(() -> Component.literal("Gate #" + dg.id + " closes"), true);
                             return 1;
                         })))
                         .then(Commands.literal("umbra").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
@@ -110,6 +114,20 @@ public final class DuskCommand {
             }));
         }
         return Commands.literal("gate").then(who);
+    }
+
+    /** /dusk admin hall <player> <n|master>: to a hall of the dungeon they are in (0 is the first, where the way out is). */
+    private static int hall(CommandSourceStack src, ServerPlayer sp, int n) {
+        com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.dungeonAt(sp);
+        if (d == null) {
+            src.sendFailure(Component.literal(sp.getScoreboardName() + " is not inside a gate"));
+            return 0;
+        }
+        int i = n < 0 ? d.rooms.size() - 1 : Math.min(n, d.rooms.size() - 1);
+        net.minecraft.core.BlockPos c = d.rooms.get(i).centre();
+        sp.teleportTo(sp.serverLevel(), c.getX() + 0.5D, d.rooms.get(i).floorY + 1.0D, c.getZ() + 2.5D, sp.getYRot(), 0.0F);
+        src.sendSuccess(() -> Component.literal("To hall " + i + " of gate #" + d.id), true);
+        return i;
     }
 
     /** /dusk gates: the open gates near you. */
