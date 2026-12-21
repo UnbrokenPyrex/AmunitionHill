@@ -1268,16 +1268,6 @@
   },
   "temper": "hover"
  },
- "minecraft:armadillo": {
-  "art": {
-   "cd": 18,
-   "id": "shell"
-  },
-  "gift": {
-   "id": "steady"
-  },
-  "temper": "heel"
- },
  "minecraft:axolotl": {
   "art": {
    "cd": 7,

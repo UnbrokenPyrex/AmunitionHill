@@ -34,16 +34,75 @@ Umbra is spent, and it either rises as your shadow or breaks apart.
 
 - A shadow keeps **its own way of fighting** (a zombie bites, a skeleton shoots, a creeper blows up without breaking
   blocks, a piglin swings, an armed undead keeps its rifle and squad tactics) and gets a plain strike if it never
-  fought (a cow charges). It fights what hurts you, what you hit, and hostiles going for you or near you.
+  fought (a cow charges).
 - **No friendly fire**: shadows never hurt you, each other, players (configurable), villagers, golems or pets; you
-  cannot hurt your own shadows. Hostile mobs fight shadows back. Shadows never break doors or blocks, pick up items or
-  raid crops, and their explosions break nothing.
+  cannot hurt your own shadows. Hostile mobs fight shadows back. Shadows never break doors or blocks, pick up items,
+  raid crops or eat grass, and their explosions break nothing.
 - **Made of ash**: water, air, falls, fire, lava, cold, hunger and walls do nothing to a shadow, so a bound squid
-  never dries out on land and a blaze never drowns. Only enemies can strike it down.
-- **Ranks**: Wisp, Shade (10 kills), Wraith (40), Revenant (120), Dread (300); each +15% health and damage.
-- **Field and keep**: one shadow in the field at level 5, +1 every 6 levels, +1 per 8 Dominion; keep 8 + level/2 in
-  the legion. A shadow struck down re-forms after 60 s. Shadows come and go with you through log-outs, deaths and
-  portals. **O** summons or dismisses them all; the Legion tab does it one by one, or releases one.
+  never dries out on land (it swims through the air beside you) and a blaze never drowns. Only enemies can strike it
+  down.
+- **Silent and off the map**: shadows make no sound of their own (no groans or steps to mistake for an enemy), and
+  Xaero's Minimap and World Map leave them off the radar.
+- **Names**: every shadow rises with a name of its own (Vorath, Silvek, Nyxis...). Click the name in the Legion tab to
+  change it.
+- **Ranks**: Wisp, Shade (10 kills), Wraith (40), Revenant (120), Dread (300); each +15% health and damage, and its skill
+  comes round a little faster.
+- **Field and keep**: two shadows in the field from level 5, +1 every 3 levels, +1 per 4 Dominion (12 at level 35, 22
+  at level 65; `maxField`, 30, caps it); keep 8 + level/2 in the legion. A shadow struck down re-forms after 60 s.
+  Shadows come and go with you through log-outs, deaths and portals. **O** summons or dismisses them all; the Legion tab
+  does it one by one, or releases one (whatever its pack held comes back to you).
+- **Stepping through the dark**: a shadow whose foe is out of reach (too far, or no way through) leaves in a puff of ash
+  and rises out of the ground behind it; a shooter finds a vantage with a clear line instead.
+
+## Stances
+
+Hold **X** and turn the mouse wheel to change how the legion carries itself (or pick one in the Legion tab); the HUD
+shows the stance next to your Umbra.
+
+| Stance | What the legion does |
+|---|---|
+| **Lurk** (in your shadow, the default) | Your shadows wait sunk in your shadow: no entities, nothing following you about. The moment a fight starts (you are hurt, you strike something, something goes for you or your shadows) they rise out of the ground behind each foe, already on it. A few seconds after the last foe is gone, they sink back. |
+| **Escort** | They walk with you, each in its own way, and fall on anything within 16 blocks. |
+| **Hunt** | They range wide and run down every hostile within 32 blocks of you. |
+| **Guard** | They hold the spot where you chose it, keep watch outward and defend everything within 20 blocks of it. |
+| **Hold** (stand down) | They walk with you and start no fights: they strike only what strikes you or them, or what you mark. |
+
+Out of a fight each shadow keeps its **temper**: a wolf stays at heel, a zombie prowls behind you and watches the
+flanks, a fox or spider ranges ahead and comes back, a cow ambles about and grazes, a skeleton or golem takes a post and
+keeps watch outward, a bat or vex circles overhead. They glance where you look. When you are badly hurt and the dead
+are close, one of them says it is moving to shield you.
+
+## Natures: a skill and a gift for every creature
+
+Every creature has its own **skill**, a move it uses by itself in a fight on its own cooldown, and its own **gift**,
+something it does for you outside the fight. All of them, for vanilla, TaCZ Tycoon's armed undead, Mowzie's Mobs and
+Alex's Mobs, are in [NATURES.md](NATURES.md); creatures from any other mod get one from what they are (undead,
+arthropod, illager, aquatic, flying, a beast, a boss, armed...). A few:
+
+| Creature | Skill | Gift |
+|---|---|---|
+| Zombie | **Grave Grasp**: ash hands rise and hold its foe | **One of Us**: while you sneak, the dead do not notice you beyond 8 blocks |
+| Cow | **Stampede**: charges through its foes | **Ashen Milk**: milk from a bucket, or touch it to be cleansed of harmful effects |
+| Spider | **Web Snare**: its foe can barely move | **Eight Eyes**: night vision; hostiles within 16 blocks glow for you |
+| Enderman | **Void Step**: behind its foe, two blows | **Pocket of the Void**: your ender chest anywhere; endermen stop minding your gaze |
+| Donkey, mule, llama, shulker | kicks, spit, bolts | **A pack**: 27 slots it carries for you |
+| Horse, camel, hoglin, ravager, strider | kicks, tosses, a roar | **A mount**: touch it to ride |
+| Chicken | **Pecking Order**: blinds | **Featherfall Clutch**: you fall gently; eggs now and then |
+| Evoker | **Fang Rows** | **Bargain with Death**: takes a killing blow for you once every 20 minutes |
+| Blaze | **Ember Volley** | **Forge Heart**: touch it holding ore or food, the whole stack is smelted |
+| Warden | **Sonic Boom** | **Deep Sense**: darkness and blindness cannot touch you; hostiles within 24 glow |
+| Soldier zombie | **Frag Out**: a grenade (no blocks broken) | **Ammo Runner**: rounds for the gun in your hand every 90 s |
+| Creeper | **Ash Rebirth**: bursts and re-forms in your shadow in seconds | **Powder Keg**: gunpowder every 3 minutes |
+
+**Passive gifts** (auras, things brought to you, the dead's kinship) work while the shadow is in the field and with
+you, even waiting in your shadow; each kind counts once however many shadows carry it. **Gifts you use** (milk, a pack,
+an ender chest, trades, a mount, a potion, smelting) by touching (right-clicking) your shadow, or the **Gift** button in
+the Legion tab, which calls a sunk shadow up beside you when it needs to be there (to ride, to trade). Sneak to touch a
+shadow the ordinary way. Other players cannot use your shadows.
+
+Some skills call up **little shadows** for ten seconds (a bee's swarm, a silverfish's infestation, a shoal of cod);
+whispers from your shadows (what they sense and where, a present at dawn, a find) show for a moment above the
+ability bar (`whispers` in the client config turns them off).
 
 ## Abilities
 
@@ -59,6 +118,7 @@ Legion screen's **Abilities** tab: pick an art, click a slot.
 | **Ashen Veil** | 20 | 30 | 30 s | 6 s unseen and faster (longer with Focus); the dead lose you; your first strike from it deals +50% |
 | **Exchange** | 25 | 15 | 8 s | Change places with your shadow nearest the crosshair (40 blocks) |
 | **Dread Cry** | 30 | 35 | 20 s | Hostiles within 10 blocks are thrown back, slowed and weakened for 6 s (more with Dominion) |
+| **Arise** | 35 | 60 | 180 s | Every shadow of your legion that is not re-forming rises round you for 30 s, past the field limit |
 | **Umbral Surge** | 40 | 45 | 45 s | Your shadows within 48 blocks heal half their health and get strength, speed and resistance for 10 s |
 
 A new art is announced with a banner and goes into the first empty slot. The bar shows each art's cooldown, dims the ones
@@ -66,16 +126,17 @@ you lack the Umbra for, and says why a press did nothing.
 
 ## Commands
 
-`/dusk stats`; admins: `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,
+`/dusk stats`, `/dusk stance <lurk|escort|hunt|guard|stand_down>`; admins: `/dusk admin stance <player> <stance>`,
+`/dusk admin arise <player>`, `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,
 `/dusk admin raise <mob> <owner uuid>`, `/dusk admin umbra <player>`.
 
 ## Settings
 
 `config/dusklegion-common.toml` (server): `xpRate`, `levelCap`, `pointsPerLevel`, `bindUnlockLevel`, `echoSeconds`,
-`bindChanceScale`, `restSeconds`, `shadowsHurtPlayers`, `shadowExplosionsBreakBlocks`, `unbindable` (mob ids) and
-`bossMinLevel`.
+`bindChanceScale`, `restSeconds`, `shadowsHurtPlayers`, `shadowExplosionsBreakBlocks`, `unbindable` (mob ids),
+`bossMinLevel`, `maxField` and `undeadScent` (the zombie's gift: off makes the dead notice you from 16 blocks).
 
 `config/dusklegion-client.toml`: `hud` (the level and Umbra bars), `hudCorner`, `hudX` and `hudY` (move the bars clear of
-another mod's display), and `shadowEyes` (ember eyes and ash, off for slow machines with a big legion).
+another mod's display), `shadowEyes` (ember eyes and ash, off for slow machines with a big legion) and `whispers`.
 
 Shadows are drawn with their own shader. With an Oculus/Iris shader pack switched on they fall back to a dark tint.

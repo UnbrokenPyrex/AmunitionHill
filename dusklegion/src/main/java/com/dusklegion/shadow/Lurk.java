@@ -48,7 +48,8 @@ public final class Lurk {
         LivingEntity hit = owner.getLastHurtMob();
         if (hit != null && hit.isAlive() && owner.tickCount - owner.getLastHurtMobTimestamp() < 80 && !Shadows.allied(owner, hit)
                 && hit.level() == owner.level() && hit.distanceTo(owner) < 40.0D && !(hit instanceof net.minecraft.world.entity.player.Player)
-                && !(hit instanceof net.minecraft.world.entity.npc.AbstractVillager)) {
+                && !(hit instanceof net.minecraft.world.entity.npc.AbstractVillager)
+                && !(hit instanceof net.minecraft.world.entity.animal.Animal && !(hit instanceof net.minecraft.world.entity.monster.Enemy))) {
             out.add(hit);
         }
         for (Mob m : owner.level().getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(18.0D, 8.0D, 18.0D))) {

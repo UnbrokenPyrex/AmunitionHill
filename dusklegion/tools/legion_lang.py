@@ -15,7 +15,7 @@ STRINGS = {
     'stance.dusklegion.stand_down.desc': 'Your shadows walk with you but start no fights: they strike only what strikes you or them, or what you mark.',
     'screen.dusklegion.stance': 'STANCE',
     'screen.dusklegion.legion_line': 'Field %s / %s  ·  legion %s',
-    'screen.dusklegion.art': 'Art', 'screen.dusklegion.gift': 'Gift',
+    'screen.dusklegion.art': 'Skill', 'screen.dusklegion.gift': 'Gift',
     'screen.dusklegion.rename_hint': 'Click to rename',
     'screen.dusklegion.state_reforming': 're-forming', 'screen.dusklegion.state_arisen': 'arisen',
     'screen.dusklegion.state_shadow': 'in your shadow', 'screen.dusklegion.state_out': 'out', 'screen.dusklegion.state_rest': 'resting',
@@ -52,8 +52,8 @@ STRINGS = {
     'guide.dusklegion.legion': 'Two shadows can be in the field from the start, one more every three levels and every four points of Dominion; Arise (level 35) calls the whole legion for a while. Shadows never hurt your side and keep their own way of fighting. Press %2$s to call them all or send them back. A shadow struck down re-forms after a minute.',
     'guide.dusklegion.stances.head': 'Stances',
     'guide.dusklegion.stances': 'Hold %1$s and turn the mouse wheel (or use the Legion tab). Lurk: they wait in your shadow and rise behind your foes when a fight starts. Escort: they walk with you. Hunt: they run down everything within 32 blocks. Guard: they hold the spot where you chose it. Hold: they fight only what strikes you or them.',
-    'guide.dusklegion.natures.head': 'Natures',
-    'guide.dusklegion.natures': 'Every creature has its own art, which it uses by itself in a fight (a spider webs, an enderman steps behind its foe, a warden booms), and its own gift: milk from a cow, a pack on a donkey, your ender chest from an enderman, a horse to ride, eggs from a chicken, night vision from a bat. Passive gifts work while the shadow is in the field, even waiting in your shadow. Touch a shadow (or use the Legion tab) for its gift. Shadows step through the dark onto foes out of reach, make no sound, and do not show on your minimap.',
+    'guide.dusklegion.natures.head': 'Skills and gifts',
+    'guide.dusklegion.natures': 'Every creature has its own skill, which it uses by itself in a fight (a spider webs, an enderman steps behind its foe, a warden booms), and its own gift: milk from a cow, a pack on a donkey, your ender chest from an enderman, a horse to ride, eggs from a chicken, night vision from a bat. Passive gifts work while the shadow is in the field, even waiting in your shadow. Touch a shadow (or use the Legion tab) for its gift. Shadows step through the dark onto foes out of reach, make no sound, and do not show on your minimap.',
 }
 
 if __name__ == '__main__':

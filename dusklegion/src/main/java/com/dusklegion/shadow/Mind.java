@@ -60,6 +60,7 @@ public final class Mind {
         Vec3 idleSpot;
         long idleUntil;
         long whisperAt;
+        boolean wasRidden;
 
         public void dash(String kind, LivingEntity target, int ticks, Vec3 dir, float damage) {
             dashKind = kind;
@@ -124,7 +125,17 @@ public final class Mind {
         boolean ridden = owner != null && mob.getFirstPassenger() == owner;
         if (ridden) {
             Mounts.drive(mob, owner);
+            if (mob.getTarget() != null) {
+                Shadows.setTarget(mob, null);
+            }
+        } else if (s.wasRidden) {
+            // its rider got off: in the Lurk stance it lingers a few seconds, then sinks
+            LegionRecord held = Legion.recordOf(mob);
+            if (held != null) {
+                held.heldUntil = now + 200L;
+            }
         }
+        s.wasRidden = ridden;
         if (s.dash > 0) {
             Arts.dashTick(mob, s);
         }

@@ -32,7 +32,7 @@ import java.util.UUID;
  * shadow as a card with its likeness, rank and state, to summon, dismiss or release) and a short Guide.
  */
 public class LegionScreen extends Screen {
-    private static final int W = 320, H = 238;
+    private static final int W = 320, H = 230;
     private static final String[] TABS = {"ascension", "legion", "abilities", "guide"};
     private static int tab;
     private int left, top;
@@ -175,7 +175,7 @@ public class LegionScreen extends Screen {
 
     // ------------------------------------------------------------------------------------------ legion
 
-    private static final int CARD_Y = 48;
+    private static final int CARD_Y = 46;
 
     private void legion(GuiGraphics g, ProfilePacket p, int mx, int my, float pt) {
         Font font = this.font;
@@ -184,7 +184,7 @@ public class LegionScreen extends Screen {
             previewVersion = ClientState.legionVersion;
         }
         // the stance row
-        int sx = left + 16, sy = top + 30;
+        int sx = left + 16, sy = top + 29;
         small(g, Component.translatable("screen.dusklegion.stance").getString(), sx, sy + 4, GuiDraw.TEXT_DIM, false);
         sx += 34;
         com.dusklegion.shadow.Stance cur = com.dusklegion.shadow.Stance.byIndex(p.stance());
@@ -203,7 +203,6 @@ public class LegionScreen extends Screen {
             sx += w + 3;
         }
         String counts = Component.translatable("screen.dusklegion.legion_line", p.field(), p.capacity(), p.legionSize()).getString();
-        small(g, counts, left + W - 16 - Math.round(font.width(counts) * 0.75F), sy + 4, GuiDraw.TEXT_DIM, false);
         int gx = left + 16, gy = top + CARD_Y;
         if (all.isEmpty()) {
             GuiDraw.well(g, gx, gy, W - 32, 132);
@@ -265,14 +264,16 @@ public class LegionScreen extends Screen {
             }
         }
         if (pages > 1) {
-            String pg = (page + 1) + " / " + pages;
-            g.drawString(font, pg, left + W / 2 - font.width(pg) / 2, top + CARD_Y + 135, GuiDraw.TEXT_DIM, false);
-            button(g, left + W / 2 - 40, top + CARD_Y + 132, 14, "<", page > 0, mx, my);
-            button(g, left + W / 2 + 26, top + CARD_Y + 132, 14, ">", page < pages - 1, mx, my);
+            // the pager sits at the end of the stance row
+            String pg = (page + 1) + "/" + pages;
+            int px = left + W - 16 - 14;
+            button(g, px, sy, 14, ">", page < pages - 1, mx, my);
+            g.drawString(font, pg, px - 4 - font.width(pg), sy + 3, GuiDraw.TEXT_DIM, false);
+            button(g, px - 8 - font.width(pg) - 14, sy, 14, "<", page > 0, mx, my);
         }
         // the selected shadow: what it is, its art and gift, and its orders
         LegionPacket.Entry sel = find(selected);
-        int by = top + H - 46;
+        int by = top + H - 44;
         g.fill(left + 12, by - 5, left + W - 12, by - 4, 0x60B08A5A);
         if (sel != null) {
             String nk = "nature.dusklegion." + sel.nature().replace(':', '.');
@@ -307,6 +308,7 @@ public class LegionScreen extends Screen {
             int bx = left + W - 16;
             bx = textButton(g, bx, by - 1, Component.translatable("screen.dusklegion.dismiss_all"), p.deployed() > 0, mx, my, GuiDraw.TEXT_DIM);
             textButton(g, bx - 4, by - 1, Component.translatable("screen.dusklegion.summon_all"), p.legionSize() > p.deployed(), mx, my, GuiDraw.EMBER_HOT);
+            g.drawString(font, counts, left + 16, by, GuiDraw.TEXT, true);
             int ty = by + 12;
             for (FormattedCharSequence l : font.split(Component.translatable("screen.dusklegion.legion_hint", BindClient.BIND.getTranslatedKeyMessage()),
                     (int) ((W - 36) / 0.75F))) {
@@ -401,7 +403,7 @@ public class LegionScreen extends Screen {
         Font font = this.font;
         Ability[] all = Ability.values();
         int lx = left + 14, ly = top + 32;
-        GuiDraw.well(g, lx, ly, 180, H - 44);
+        GuiDraw.well(g, lx, ly, 180, H - 40);
         for (int i = 0; i < all.length; i++) {
             Ability a = all[i];
             int ry = ly + 4 + i * 27;
@@ -431,7 +433,7 @@ public class LegionScreen extends Screen {
         }
         // the chosen art
         int dx = left + 200, dy = top + 32;
-        GuiDraw.well(g, dx, dy, 106, H - 44);
+        GuiDraw.well(g, dx, dy, 106, H - 40);
         Ability a = all[chosen];
         boolean open = a.unlocked(p.level());
         GuiDraw.slot(g, dx + 35, dy + 5, 36, open);
@@ -589,7 +591,7 @@ public class LegionScreen extends Screen {
             }
         } else if (tab == 1) {
             // stance row
-            int sx = left + 16 + 34, sy = top + 30;
+            int sx = left + 16 + 34, sy = top + 29;
             for (com.dusklegion.shadow.Stance st : com.dusklegion.shadow.Stance.values()) {
                 int w = font.width(Component.translatable("stance.dusklegion." + st.id + ".short")) + 10;
                 if (hit(mx, my, sx, sy, w, 13)) {
@@ -617,19 +619,22 @@ public class LegionScreen extends Screen {
                 }
             }
             int pages = Math.max(1, (all.size() + 9) / 10);
-            if (pages > 1 && my >= top + CARD_Y + 132 && my < top + CARD_Y + 146) {
-                if (mx >= left + W / 2 - 40 && mx < left + W / 2 - 26 && page > 0) {
-                    page--;
-                    click();
-                    return true;
-                }
-                if (mx >= left + W / 2 + 26 && mx < left + W / 2 + 40 && page < pages - 1) {
+            if (pages > 1 && my >= sy && my < sy + 14) {
+                String pg = (page + 1) + "/" + pages;
+                int px = left + W - 16 - 14;
+                if (mx >= px && mx < px + 14 && page < pages - 1) {
                     page++;
                     click();
                     return true;
                 }
+                int lx = px - 8 - font.width(pg) - 14;
+                if (mx >= lx && mx < lx + 14 && page > 0) {
+                    page--;
+                    click();
+                    return true;
+                }
             }
-            int by = top + H - 46;
+            int by = top + H - 44;
             LegionPacket.Entry sel = find(selected);
             int bx = left + W - 16;
             if (sel != null) {

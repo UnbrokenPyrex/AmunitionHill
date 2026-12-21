@@ -93,6 +93,8 @@ public final class Gifts {
     private static final Map<UUID, Map<String, Part>> PARTS = new HashMap<>();
     private static final Map<UUID, Vec3> LAST_POS = new HashMap<>();
     private static final Map<UUID, Map<Integer, Long>> SEEN = new HashMap<>();
+    /** Creature type -> nature key, for types the table does not name (worked out once from a probe). */
+    private static final Map<String, String> PROBED = new HashMap<>();
     private static int logged;
 
     private Gifts() {
@@ -115,6 +117,10 @@ public final class Gifts {
         if (n != null) {
             return n;
         }
+        String known = PROBED.get(r.type);
+        if (known != null && Natures.byKey(known) != null) {
+            return Natures.byKey(known);
+        }
         EntityType<?> type = EntityType.byString(r.type).orElse(null);
         Entity probe = type == null ? null : type.create(level);
         if (probe == null) {
@@ -127,6 +133,7 @@ public final class Gifts {
         }
         Nature out = Natures.of(probe);
         probe.discard();
+        PROBED.put(r.type, out.key());
         return out;
     }
 
@@ -409,7 +416,7 @@ public final class Gifts {
         if (provoked) {
             return false;
         }
-        if (has(player, "scent") && m.getMobType() == MobType.UNDEAD
+        if (has(player, "scent") && player.isShiftKeyDown() && m.getMobType() == MobType.UNDEAD
                 && d > (com.dusklegion.config.DLConfig.COMMON.undeadScent.get() ? 8.0D : 16.0D)) {
             return true;
         }

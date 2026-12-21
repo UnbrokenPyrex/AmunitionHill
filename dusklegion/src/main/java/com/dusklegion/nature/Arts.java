@@ -87,7 +87,7 @@ public final class Arts {
             }
             return false;
         }
-        if (used && logged++ < 40) {
+        if (used && logged++ < 150) {
             com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion: a shadow {} used its art {}", mob.getType().getDescriptionId(), art.id());
         }
         return used;
@@ -445,7 +445,7 @@ public final class Arts {
                 return true;
             }
             case "grasp" -> {
-                if (t == null || d > 14.0D || !t.onGround()) {
+                if (t == null || d > 14.0D) {
                     return false;
                 }
                 effect(t, MobEffects.MOVEMENT_SLOWDOWN, 55, 6);

@@ -87,11 +87,11 @@ GIFT_WORDS = {
     'sense': 'Hostiles within {r} blocks glow for you every few seconds, and it tells you where they are.',
     'lookout': 'Warns you when hostiles close in, and says where they are.',
     'ward': 'Creepers and phantoms keep away from you; at dawn it brings you a present.',
-    'scent': 'The dead take you for one of their own: they will not notice you from beyond 8 blocks.',
+    'scent': 'While you sneak, the dead take you for one of their own: they will not notice you from beyond 8 blocks.',
     'stealth': 'While you sneak, hostiles only notice you within 6 blocks.',
     'totem': 'Once every 20 minutes it takes a killing blow in your place.',
     'veil': 'Touch it to turn invisible for 30 seconds.',
-    'grow': 'Crops around you grow a stage every 20 seconds.',
+    'grow': 'Crops around you grow a little every 20 seconds.',
     'insomnia': 'Phantoms never come for you, and you fall gently.',
     'hero': 'Hero of the Village whenever villagers are near: better prices.',
     'fed': 'You hunger far more slowly.',
@@ -147,7 +147,7 @@ N['minecraft:bat'] = ('hover', art('scare', 'Echo Scream', 'A shriek in the dark
                            effects=[['night_vision', 0]]))
 N['minecraft:bee'] = ('hover', art('swarm', 'Hive Call', 'Calls three ash bees to sting its foes for ten seconds.', cd=16, n=3,
                                    mob='minecraft:bee'),
-                      gift('grow', 'Pollinate', 'Crops around you grow a stage every 20 seconds.'))
+                      gift('grow', 'Pollinate', 'Crops around you grow a little every 20 seconds.'))
 N['minecraft:camel'] = ('graze', art('kick', 'Desert Kick', 'Lashes out with both hind legs, sending a foe flying.', cd=6),
                         gift('mount', 'Caravan', 'Touch it to ride it: tall, steady, and nothing on the ground can reach you.'))
 N['minecraft:cat'] = ('heel', art('pounce', 'Night Hunter', 'Pounces from nowhere and pins its prey.', cd=6),
@@ -307,7 +307,7 @@ N['minecraft:wolf'] = ('heel', art('howl', 'Pack Howl', 'Rallies you and your sh
 N['minecraft:zoglin'] = ('stalk', art('charge', 'Rampage', 'A mindless rampage through its foes.', cd=6, p=1.6),
                          gift('feast', 'Undying Hunger', 'Every kill you make heals you a little.'))
 N['minecraft:zombie'] = ('stalk', art('grasp', 'Grave Grasp', 'Hands of ash rise from the ground and hold its foe fast.', cd=7),
-                         gift('scent', 'One of Us', 'The dead take you for one of their own: they will not notice you from beyond 8 blocks.'))
+                         gift('scent', 'One of Us', 'While you sneak, the dead take you for one of their own: they will not notice you from beyond 8 blocks.'))
 N['minecraft:zombie_horse'] = ('graze', art('kick', 'Rotten Kick', 'A kick that sends a foe flying.', cd=6),
                                gift('mount', 'Dead Steed', 'Touch it to ride a horse that cannot die of a fall.'))
 N['minecraft:zombie_villager'] = ('stalk', art('drain', 'Gnaw', 'Gnaws its foe and feeds the life to you.', cd=7),
@@ -321,9 +321,6 @@ N['minecraft:creeper'] = ('stalk', art('rebirth', 'Ash Rebirth', 'Bursts into sh
                                max=32))
 N['minecraft:blaze'] = ('hover', art('ember', 'Ember Volley', 'Hurls three embers that set its foes alight.', cd=5, n=3),
                         gift('smelt', 'Forge Heart', 'Touch it holding something that smelts: the whole stack is done at once.'))
-N['minecraft:armadillo'] = ('heel', art('shell', 'Roll Up', 'Curls round you when you are in danger: absorption and resistance.', cd=18),
-                            gift('steady', 'Armoured Hide', 'You are much harder to knock back while it is with you.'))
-
 # --------------------------------------------------------------------------------------- TaCZ Tycoon's armed undead
 T = 'tacztycoon:'
 N[T + 'gunner_zombie'] = ('sentinel', art('suppress', 'Suppressing Fire', 'Rakes the area round its foe: foes there are slowed and weakened.',
@@ -525,6 +522,36 @@ def words_for(part, table, kind_words):
                     every=part.get('every', 60), max=part.get('max', 64))
 
 
+TEMPER_WORDS = {'heel': 'at heel', 'stalk': 'prowls behind', 'scout': 'ranges ahead', 'graze': 'grazes near', 'sentinel': 'keeps watch',
+                'hover': 'circles above', 'swim': 'swims through the air'}
+
+
+def write_doc(out, lang):
+    """NATURES.md: every creature's skill and gift, by mod."""
+    groups = [('Minecraft', 'minecraft:'), ('TaCZ Tycoon (the armed undead)', 'tacztycoon:'), ("Mowzie's Mobs", 'mowziesmobs:'),
+              ("Alex's Mobs", 'alexsmobs:'), ('Any other mod (chosen from what the creature is)', 'archetype:')]
+    lines = ['# Shadow natures', '',
+             'Every creature bound into the legion keeps its own way of fighting and gains a **skill** (a move it uses by itself in a '
+             'fight, on its own cooldown) and a **gift** (something it does for its caller outside the fight). Passive gifts work while '
+             'the shadow is in the field, even sunk in your shadow; each kind counts once, however many shadows carry it. Touch your '
+             'shadow (right-click), or use the Legion screen, for gifts you use by hand. Written by `tools/natures.py`.', '']
+    for title, prefix in groups:
+        keys = sorted(k for k in out if k.startswith(prefix))
+        if not keys:
+            continue
+        lines += ['## ' + title, '', '| Creature | Skill | Gift | Temper |', '|---|---|---|---|']
+        for k in keys:
+            lk = 'nature.dusklegion.' + k.replace(':', '.')
+            name = k.split(':')[1].replace('_', ' ')
+            name = name[0].upper() + name[1:]
+            art_txt = '**' + lang[lk + '.art'] + '**: ' + lang[lk + '.art.desc']
+            gift_txt = '**' + lang[lk + '.gift'] + '**: ' + lang[lk + '.gift.desc']
+            lines.append(f"| {name} | {art_txt} | {gift_txt} | {TEMPER_WORDS[out[k]['temper']]} |")
+        lines.append('')
+    with open(os.path.join(HERE, '..', 'NATURES.md'), 'w') as f:
+        f.write('\n'.join(lines))
+
+
 def main():
     out = {}
     lang = {}
@@ -553,6 +580,7 @@ def main():
     with open(LANG, 'w') as f:
         json.dump(dict(sorted(cur.items())), f, indent=2, ensure_ascii=False)
         f.write('\n')
+    write_doc(out, lang)
     arts = sorted({v['art']['id'] for v in out.values()})
     gifts = sorted({v['gift']['id'] for v in out.values()})
     print(len(out), 'natures;', len(arts), 'arts:', ' '.join(arts))

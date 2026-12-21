@@ -29,7 +29,7 @@ public class ShadowTargetGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (--recheck > 0) {
+        if (--recheck > 0 || Mind.riddenByOwner(mob)) {
             return false;
         }
         recheck = 10;
@@ -39,7 +39,7 @@ public class ShadowTargetGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        if (chosen == null || !Shadows.mayAttack(mob, chosen) || mob.distanceToSqr(chosen) > 48.0D * 48.0D) {
+        if (chosen == null || !Shadows.mayAttack(mob, chosen) || mob.distanceToSqr(chosen) > 48.0D * 48.0D || Mind.riddenByOwner(mob)) {
             return false;
         }
         // a guard does not chase far from its post
