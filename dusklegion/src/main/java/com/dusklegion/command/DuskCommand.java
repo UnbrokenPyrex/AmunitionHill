@@ -42,6 +42,7 @@ public final class DuskCommand {
         d.register(Commands.literal("dusk")
                 .then(Commands.literal("stats").executes(ctx -> stats(ctx.getSource(), ctx.getSource().getPlayerOrException())))
                 .then(stanceTree(Commands.literal("stance"), false))
+                .then(Commands.literal("gates").executes(ctx -> gates(ctx.getSource(), ctx.getSource().getPlayerOrException())))
                 .then(Commands.literal("admin").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("level").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("level", IntegerArgumentType.integer(1, 1000)).executes(ctx -> setLevel(ctx.getSource(),
@@ -63,6 +64,22 @@ public final class DuskCommand {
                             ctx.getSource().sendSuccess(() -> Component.literal(n + " shadows arise"), true);
                             return n;
                         })))
+                        .then(gateTree())
+                        .then(Commands.literal("hall").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.literal("master").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -1)))
+                                .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
+                                        EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
+                        .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
+                            com.dusklegion.gate.Dungeon dg = com.dusklegion.gate.DungeonData.get(ctx.getSource().getServer())
+                                    .byId(IntegerArgumentType.getInteger(ctx, "id"));
+                            if (dg == null || dg.closed) {
+                                ctx.getSource().sendFailure(Component.literal("No such open gate"));
+                                return 0;
+                            }
+                            com.dusklegion.gate.Gates.close(ctx.getSource().getServer(), dg, "command");
+                            ctx.getSource().sendSuccess(() -> Component.literal("Gate #" + dg.id + " closes"), true);
+                            return 1;
+                        })))
                         .then(Commands.literal("umbra").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                             ServerPlayer sp = EntityArgument.getPlayer(ctx, "player");
                             Profile p = DuskData.profile(sp.server, sp.getUUID());
@@ -70,6 +87,69 @@ public final class DuskCommand {
                             Ascension.sync(sp);
                             return 1;
                         })))));
+    }
+
+    /** /dusk admin gate <player> <pale|amber|crimson|violet|black>: a gate opens a few blocks in front of them. */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> gateTree() {
+        var who = Commands.argument("player", EntityArgument.player());
+        for (com.dusklegion.gate.GateTier t : com.dusklegion.gate.GateTier.values()) {
+            who.then(Commands.literal(t.id).executes(ctx -> {
+                ServerPlayer sp = EntityArgument.getPlayer(ctx, "player");
+                ServerLevel level = sp.serverLevel();
+                if (com.dusklegion.gate.Gates.isDungeon(level)) {
+                    ctx.getSource().sendFailure(Component.literal("Not inside a gate"));
+                    return 0;
+                }
+                net.minecraft.world.phys.Vec3 look = sp.getLookAngle().multiply(1.0D, 0.0D, 1.0D).normalize();
+                net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(sp.getX() + look.x * 6.0D, sp.getY(), sp.getZ() + look.z * 6.0D);
+                // face the gate back at the player
+                float yaw = (float) Math.toDegrees(Math.atan2(look.x, -look.z));
+                com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.open(level, at, t, yaw);
+                if (d == null) {
+                    ctx.getSource().sendFailure(Component.literal("The gate would not open"));
+                    return 0;
+                }
+                ctx.getSource().sendSuccess(() -> Component.literal("A " + t.id + " gate (#" + d.id + ") opens"), true);
+                return d.id;
+            }));
+        }
+        return Commands.literal("gate").then(who);
+    }
+
+    /** /dusk admin hall <player> <n|master>: to a hall of the dungeon they are in (0 is the first, where the way out is). */
+    private static int hall(CommandSourceStack src, ServerPlayer sp, int n) {
+        com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.dungeonAt(sp);
+        if (d == null) {
+            src.sendFailure(Component.literal(sp.getScoreboardName() + " is not inside a gate"));
+            return 0;
+        }
+        int i = n < 0 ? d.rooms.size() - 1 : Math.min(n, d.rooms.size() - 1);
+        net.minecraft.core.BlockPos c = d.rooms.get(i).centre();
+        sp.teleportTo(sp.serverLevel(), c.getX() + 0.5D, d.rooms.get(i).floorY + 1.0D, c.getZ() + 2.5D, sp.getYRot(), 0.0F);
+        src.sendSuccess(() -> Component.literal("To hall " + i + " of gate #" + d.id), true);
+        return i;
+    }
+
+    /** /dusk gates: the open gates near you. */
+    private static int gates(CommandSourceStack src, ServerPlayer sp) {
+        long now = sp.server.overworld().getGameTime();
+        int n = 0;
+        for (com.dusklegion.gate.Dungeon d : com.dusklegion.gate.DungeonData.get(sp.server).dungeons.values()) {
+            if (d.closed || !d.gateDim.equals(sp.level().dimension().location().toString())) {
+                continue;
+            }
+            int dist = (int) Math.sqrt(d.gatePos.distSqr(sp.blockPosition()));
+            long left = Math.max(0L, (d.openUntil - now) / 20L);
+            String line = String.format(java.util.Locale.ROOT, "#%d %s gate at %d %d %d (%d blocks) - level %d+, %s, closes in %d:%02d", d.id,
+                    d.tier.id, d.gatePos.getX(), d.gatePos.getY(), d.gatePos.getZ(), dist, d.tier.level, d.cleared ? "cleared" : "master waiting",
+                    left / 60L, left % 60L);
+            src.sendSuccess(() -> Component.literal(line).withStyle(s -> s.withColor(d.tier.color)), false);
+            n++;
+        }
+        if (n == 0) {
+            src.sendSuccess(() -> Component.literal("No gates are open in this world right now."), false);
+        }
+        return n;
     }
 
     /** /dusk stance <lurk|escort|hunt|guard|stand_down> for yourself, or /dusk admin stance <player> <stance>. */

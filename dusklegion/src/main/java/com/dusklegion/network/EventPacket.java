@@ -14,7 +14,8 @@ import java.util.function.Supplier;
  */
 public record EventPacket(int kind, int a, int b, float f, String text) {
     public static final int LEVEL = 0, UNLOCK = 1, BIND_START = 2, BIND_DONE = 3, BIND_FAIL = 4, DENIED = 5, RANK = 6, FORMED = 7,
-            CAST = 8, CAST_DENIED = 9, ABILITY = 10, WHISPER = 11;
+            CAST = 8, CAST_DENIED = 9, ABILITY = 10, WHISPER = 11, GATE_OPEN = 12,
+            GATE_ENTER = 13, GATE_CLEAR = 14;
 
     public static void encode(EventPacket m, FriendlyByteBuf buf) {
         buf.writeByte(m.kind);

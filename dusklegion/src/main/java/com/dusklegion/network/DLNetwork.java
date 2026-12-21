@@ -42,6 +42,8 @@ public final class DLNetwork {
                 .encoder(BindPacket::encode).decoder(BindPacket::decode).consumerMainThread(BindPacket::handle).add();
         CHANNEL.messageBuilder(ActionPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(ActionPacket::encode).decoder(ActionPacket::decode).consumerMainThread(ActionPacket::handle).add();
+        CHANNEL.messageBuilder(GatesPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(GatesPacket::encode).decoder(GatesPacket::decode).consumerMainThread(GatesPacket::handle).add();
         CHANNEL.messageBuilder(RenamePacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(RenamePacket::encode).decoder(RenamePacket::decode).consumerMainThread(RenamePacket::handle).add();
     }

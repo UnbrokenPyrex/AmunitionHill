@@ -50,6 +50,9 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   from an enderman, a horse to ride, rounds for your gun from an armed undead): see Dusk Legion's NATURES.md. By default the
   legion waits sunk in your shadow and rises out of the ground behind your foes when a fight starts; hold X and turn the
   mouse wheel for Escort, Hunt, Guard or Hold. Shadows are silent and stay off the minimap.
+  **Gates** open near you now and then (Pale, Amber, Crimson, Violet, Black, by strength): walk in to fight through a
+  dungeon of sealed halls to its named master, for spoils, experience and the master's echo. A gate never breaks: nothing
+  ever comes out of it, and it simply closes when its time is up.
 - **Ammo in your backpack works.** Keep ammo boxes in a Sophisticated Backpack: when your gun needs a reload and your
   pockets are empty, a magazine's worth comes out of the backpack on its own.
 - **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op

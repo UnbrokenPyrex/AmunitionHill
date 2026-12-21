@@ -15,6 +15,10 @@ public final class DLEntities {
             () -> EntityType.Builder.<EchoEntity>of(EchoEntity::new, MobCategory.MISC).sized(0.8F, 1.8F).clientTrackingRange(8)
                     .updateInterval(20).noSummon().fireImmune().build("echo"));
 
+    public static final RegistryObject<EntityType<com.dusklegion.gate.GateEntity>> GATE = ENTITIES.register("gate",
+            () -> EntityType.Builder.<com.dusklegion.gate.GateEntity>of(com.dusklegion.gate.GateEntity::new, MobCategory.MISC).sized(2.4F, 4.2F)
+                    .clientTrackingRange(16).updateInterval(40).noSummon().fireImmune().build("gate"));
+
     private DLEntities() {
     }
 }

@@ -324,7 +324,7 @@ jobs:
           mkdir -p config
           printf '[worldEvents]\n\tenabled = false\n' > config/tacztycoon-common.toml
           # the showcase binds are not left to the dice
-          printf '[legion]\n\tbindChanceScale = 2.0\n' > config/dusklegion-common.toml
+          printf '[legion]\n\tbindChanceScale = 2.0\n[gates]\n\tgates = false\n' > config/dusklegion-common.toml
           cd ..
           python3 .github/scripts/fetch_mods.py server/mods
           cp server/mods/*.jar client/mods/
@@ -1020,6 +1020,38 @@ jobs:
             xdotool mousemove 465 290; sleep 0.6
             shot 213_dusk_nature_hover 0.3
             xdotool key Escape; sleep 1
+            # Gates: one opens a little way off (a banner, a ring of swirling dark, a light climbing from it); step through
+            echo "time set 13000" | cmd
+            echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd
+            sleep 2
+            echo "dusk admin gate TycoonCI crimson" | cmd
+            shot 214_gate_opens 0.8
+            shot 215_gate_open 2.5
+            echo "tp TycoonCI 1240.5 -59 1193.5 facing 1230.5 -57 1202.5" | cmd
+            shot 216_gate_side 1.5
+            echo "dusk gates" | cmd
+            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd
+            sleep 5
+            shot 217_dungeon_entry 0.5
+            # the first hall wakes: its bars drop and its dead rise; the legion goes to work
+            echo "dusk admin hall TycoonCI 1" | cmd
+            shot 218_dungeon_hall_wakes 2.5
+            shot 219_dungeon_hall_fight 3.0
+            # the master's hall
+            echo "dusk admin hall TycoonCI master" | cmd
+            shot 220_dungeon_master 3.0
+            shot 221_dungeon_master_fight 3.0
+            echo "kill @e[nbt={ForgeData:{dusklegion_gate_master:1b}}]" | cmd
+            shot 222_dungeon_cleared 2.5
+            # out through the way-out gate by the spoils
+            echo "execute as TycoonCI at TycoonCI at @e[type=dusklegion:gate,limit=1,sort=nearest] run tp TycoonCI ~ ~ ~" | cmd
+            sleep 4
+            echo "dusk admin stance TycoonCI lurk" | cmd
+            echo "tp TycoonCI 1230.5 -60 1195.5 facing 1230.5 -58 1202.5" | cmd
+            shot 223_gate_after 2.5
+            echo "dusk admin closegate 1" | cmd
+            shot 224_gate_closed 2.0
+            echo "time set 6000" | cmd
             echo "dusk admin stance TycoonCI escort" | cmd
             # the Ammo Pouch: open it (a box of 9mm and one of 5.56 inside), then an empty Glock reloads out of it
             echo "clear TycoonCI" | cmd
@@ -1141,6 +1173,15 @@ jobs:
           grep -q "Dusk Legion: TycoonCI used shadow_step" "$LOG" || echo "::warning::Shadow Step did not go off"
           grep -E "takes the .* stance|shadows rise behind|used its art" "$LOG" | cut -c1-200 | head -n 30 || true
           grep -q "Dusk Legion: TycoonCI's legion takes the lurk stance" "$LOG" || { echo "::error::the Lurk stance was not set"; exit 1; }
+          grep -E "gate|dungeon|room [0-9]+ wakes" "$LOG" | grep "Dusk Legion" | cut -c1-200 | head -n 20 || true
+          grep -q "Dusk Legion: a crimson gate (#1) opens" "$LOG" || { echo "::error::the gate did not open"; exit 1; }
+          grep -q "Dusk Legion: built the crimson dungeon #1" "$LOG" || { echo "::error::the dungeon was not built"; exit 1; }
+          grep -q "Dusk Legion: TycoonCI enters the crimson gate #1" "$LOG" || { echo "::error::walking into the gate did not take the player in"; exit 1; }
+          grep -q "Dusk Legion: gate #1 room 1 wakes" "$LOG" || { echo "::error::the first hall did not wake"; exit 1; }
+          grep -q "the master)" "$LOG" || { echo "::error::the master's hall did not wake"; exit 1; }
+          grep -q "Dusk Legion: the crimson gate #1 is cleared" "$LOG" || { echo "::error::the gate was not cleared when its master died"; exit 1; }
+          grep -q "Dusk Legion: TycoonCI comes back out of gate #1" "$LOG" || { echo "::error::the way-out gate did not bring the player back"; exit 1; }
+          grep -q "Dusk Legion: gate #1 closes (command); nothing comes out" "$LOG" || { echo "::error::the gate did not close"; exit 1; }
           grep -q "shadows rise behind TycoonCI's foes" "$LOG" || { echo "::error::no shadow rose behind a foe in the Lurk stance"; exit 1; }
           grep -q "Dusk Legion: shadows are kept off the minimap radar" client/logs/latest.log || echo "::warning::the minimap radar filter did not run (no Xaero's Minimap in this client)"
       - name: Check the vehicles (server log)

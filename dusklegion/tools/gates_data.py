@@ -1,0 +1,176 @@
+"""Gates: the dungeon dimension, the spoils of each gate, its advancements, the gate's textures and its words.
+
+Run on its own, or from dl_assets.py (which rebuilds everything).
+"""
+import json
+import math
+import os
+
+import cairocffi as cairo
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(HERE, '..', 'src', 'main', 'resources')
+DATA = os.path.join(RES, 'data', 'dusklegion')
+ASSETS = os.path.join(RES, 'assets', 'dusklegion')
+
+
+def write(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as f:
+        json.dump(obj, f, indent=2)
+        f.write('\n')
+
+
+def dimension():
+    write(os.path.join(DATA, 'dimension_type', 'dungeon.json'), {
+        'ultrawarm': False, 'natural': False, 'coordinate_scale': 1.0, 'has_skylight': False, 'has_ceiling': True,
+        'ambient_light': 0.08, 'fixed_time': 18000, 'monster_spawn_light_level': 0, 'monster_spawn_block_light_limit': 0,
+        'piglin_safe': False, 'bed_works': False, 'respawn_anchor_works': False, 'has_raids': False,
+        'logical_height': 256, 'min_y': 0, 'height': 256, 'infiniburn': '#minecraft:infiniburn_overworld',
+        'effects': 'minecraft:the_end'})
+    write(os.path.join(DATA, 'dimension', 'dungeon.json'), {
+        'type': 'dusklegion:dungeon',
+        'generator': {'type': 'minecraft:flat', 'settings': {'biome': 'minecraft:the_void', 'features': False, 'lakes': False,
+                                                              'layers': [], 'structure_overrides': []}}})
+
+
+def item(name, weight, lo=1, hi=1, book=0):
+    e = {'type': 'minecraft:item', 'name': name, 'weight': weight}
+    fns = []
+    if hi > 1:
+        fns.append({'function': 'minecraft:set_count', 'count': {'min': lo, 'max': hi}})
+    if book:
+        fns.append({'function': 'minecraft:enchant_with_levels', 'levels': book, 'treasure': book >= 30})
+    if fns:
+        e['functions'] = fns
+    return e
+
+
+LOOT = {
+    'pale': ((4, 6), [item('minecraft:iron_ingot', 20, 2, 6), item('minecraft:gold_ingot', 12, 1, 4), item('minecraft:bread', 10, 3, 6),
+                      item('minecraft:arrow', 8, 8, 16), item('minecraft:emerald', 8, 1, 3), item('minecraft:book', 6, book=10),
+                      item('dusklegion:umbra_draught', 10, 1, 2), item('minecraft:experience_bottle', 8, 2, 5)]),
+    'amber': ((5, 7), [item('minecraft:gold_ingot', 16, 3, 8), item('minecraft:diamond', 8, 1, 2), item('minecraft:emerald', 10, 2, 5),
+                       item('minecraft:book', 8, book=20), item('dusklegion:umbra_draught', 12, 1, 3), item('minecraft:golden_carrot', 10, 3, 6),
+                       item('minecraft:experience_bottle', 8, 4, 8), item('minecraft:name_tag', 3)]),
+    'crimson': ((5, 8), [item('minecraft:diamond', 12, 2, 4), item('minecraft:gold_block', 6), item('minecraft:book', 10, book=30),
+                         item('minecraft:golden_apple', 8, 1, 2), item('dusklegion:umbra_draught', 12, 2, 4), item('dusklegion:tome_of_unmaking', 3),
+                         item('minecraft:blaze_rod', 6, 2, 6), item('minecraft:experience_bottle', 8, 6, 12), item('minecraft:ancient_debris', 3)]),
+    'violet': ((6, 8), [item('minecraft:diamond', 12, 3, 6), item('minecraft:emerald_block', 6, 1, 2), item('minecraft:book', 12, book=30),
+                        item('minecraft:golden_apple', 8, 2, 3), item('minecraft:enchanted_golden_apple', 2), item('minecraft:totem_of_undying', 4),
+                        item('dusklegion:umbra_draught', 12, 3, 5), item('dusklegion:tome_of_unmaking', 5), item('minecraft:netherite_scrap', 6, 1, 2),
+                        item('minecraft:ender_pearl', 6, 4, 8), item('minecraft:shulker_shell', 4, 1, 2)]),
+    'black': ((7, 9), [item('minecraft:diamond_block', 8, 1, 2), item('minecraft:netherite_ingot', 5), item('minecraft:netherite_scrap', 8, 2, 4),
+                       item('minecraft:enchanted_golden_apple', 5), item('minecraft:totem_of_undying', 6), item('minecraft:book', 12, book=30),
+                       item('dusklegion:umbra_draught', 12, 4, 6), item('dusklegion:tome_of_unmaking', 8), item('minecraft:nether_star', 2),
+                       item('minecraft:echo_shard', 6, 2, 4), item('minecraft:experience_bottle', 8, 16, 32)]),
+}
+
+
+def loot():
+    for tier, ((lo, hi), entries) in LOOT.items():
+        write(os.path.join(DATA, 'loot_tables', 'chests', f'gate_{tier}.json'), {
+            'type': 'minecraft:chest',
+            'pools': [{'rolls': {'min': lo, 'max': hi}, 'entries': entries},
+                      {'rolls': 1, 'entries': [item('dusklegion:umbra_draught', 1)]}]})
+
+
+def advancements():
+    adv = os.path.join(DATA, 'advancements', 'main')
+    for name, icon, frame, parent in (('gate_cleared', 'minecraft:ender_eye', 'goal', 'awaken'),
+                                      ('gate_black', 'minecraft:crying_obsidian', 'challenge', 'gate_cleared')):
+        write(os.path.join(adv, name + '.json'), {
+            'display': {'icon': {'item': icon}, 'title': {'translate': f'advancements.dusklegion.{name}.title'},
+                        'description': {'translate': f'advancements.dusklegion.{name}.description'}, 'frame': frame,
+                        'show_toast': True, 'announce_to_chat': True, 'hidden': False},
+            'criteria': {'done': {'trigger': 'minecraft:impossible'}}, 'parent': f'dusklegion:main/{parent}'})
+
+
+def textures():
+    """The gate: a swirl (white, tinted in game), a glowing ring, and a soft beam."""
+    tex = os.path.join(ASSETS, 'textures', 'entity')
+    os.makedirs(tex, exist_ok=True)
+    S = 256
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    dx, dy = (xx - S / 2 + 0.5) / (S / 2), (yy - S / 2 + 0.5) / (S / 2)
+    r = np.hypot(dx, dy)
+    a = np.arctan2(dy, dx)
+    # swirl: five arms winding in, brightest toward the rim, a dark well in the middle
+    arms = 0.5 + 0.5 * np.cos(5 * a + 9.0 * np.log(r + 0.05))
+    arms = arms ** 2.2
+    body = np.clip(1.0 - r, 0, 1) ** 0.4 * (r < 1)
+    well = np.clip((r - 0.12) / 0.35, 0, 1)
+    lum = np.clip(0.25 + 0.75 * arms, 0, 1) * well
+    alpha = np.clip(body * (0.55 + 0.45 * arms), 0, 1)
+    img = np.zeros((S, S, 4), np.uint8)
+    img[..., 0] = img[..., 1] = img[..., 2] = (lum * 255).astype(np.uint8)
+    img[..., 3] = (alpha * 255).astype(np.uint8)
+    Image.fromarray(img, 'RGBA').resize((128, 128), Image.LANCZOS).save(os.path.join(tex, 'gate_swirl.png'))
+    # ring: a bright band at the rim fading both ways, with flickers
+    band = np.exp(-((r - 0.9) / 0.07) ** 2) + 0.35 * np.exp(-((r - 0.9) / 0.2) ** 2)
+    flick = 0.92 + 0.08 * np.cos(11 * a) * np.cos(5 * a + 1.3)
+    v = np.clip(band * flick, 0, 1)
+    ring = np.zeros((S, S, 4), np.uint8)
+    ring[..., 0] = ring[..., 1] = ring[..., 2] = (v * 255).astype(np.uint8)
+    ring[..., 3] = (v * 255).astype(np.uint8)
+    Image.fromarray(ring, 'RGBA').resize((128, 128), Image.LANCZOS).save(os.path.join(tex, 'gate_ring.png'))
+    # beam: bright down the middle, fading to the sides and toward the top
+    H, W = 128, 16
+    by, bx = np.mgrid[0:H, 0:W].astype(np.float32)
+    side = np.exp(-((bx - W / 2 + 0.5) / (W * 0.22)) ** 2)
+    up = (by / H) ** 1.5
+    bv = np.clip(side * up, 0, 1)
+    beam = np.zeros((H, W, 4), np.uint8)
+    beam[..., 0] = beam[..., 1] = beam[..., 2] = (bv * 255).astype(np.uint8)
+    beam[..., 3] = (bv * 255).astype(np.uint8)
+    Image.fromarray(beam, 'RGBA').save(os.path.join(tex, 'gate_beam.png'))
+
+
+STRINGS = {
+    'entity.dusklegion.gate': 'Gate',
+    'gate.dusklegion.pale': 'Pale Gate', 'gate.dusklegion.amber': 'Amber Gate', 'gate.dusklegion.crimson': 'Crimson Gate',
+    'gate.dusklegion.violet': 'Violet Gate', 'gate.dusklegion.black': 'Black Gate',
+    'banner.dusklegion.gate_open': '%s OPENS',
+    'banner.dusklegion.gate_open_sub': '%1$s blocks %2$s  ·  level %3$s+  ·  open %4$s min  ·  nothing comes out',
+    'banner.dusklegion.gate_enter': '%s',
+    'banner.dusklegion.gate_enter_sub': "%1$s waits past %2$s halls  ·  a hall's bars lift when its dead are gone",
+    'banner.dusklegion.gate_clear': 'GATE CLEARED',
+    'banner.dusklegion.gate_clear_sub': '%1$s falls  ·  +%2$s experience  ·  spoils in the hall  ·  closes in %3$s min',
+    'boss.dusklegion.master': '%1$s, master of the %2$s',
+    'message.dusklegion.room_cleared': 'The bars lift',
+    'message.dusklegion.gate_closing': 'The gate is closing: it lets you out',
+    'hud.dusklegion.gate': '%1$s  ·  %2$s m %3$s  ·  %4$s',
+    'hud.dusklegion.gate_inside': '%1$s  ·  halls %2$s / %3$s  ·  closes in %4$s',
+    'hud.dusklegion.gate_cleared': '%1$s cleared  ·  closes in %2$s',
+    'advancements.dusklegion.gate_cleared.title': 'Through the Gate',
+    'advancements.dusklegion.gate_cleared.description': "Defeat a gate's master",
+    'advancements.dusklegion.gate_black.title': 'Nothing Waits Below',
+    'advancements.dusklegion.gate_black.description': 'Clear a Black Gate',
+    'guide.dusklegion.gates.head': 'Gates',
+    'guide.dusklegion.gates': 'Now and then a gate opens somewhere near you: a ring of swirling dark with a light above it, its colour its strength (Pale, Amber, Crimson, Violet, Black). The HUD shows the nearest and how long it stays open. Walk in: a dungeon of halls waits, each sealing behind you until its dead are gone, and the master at the end. Beat it for spoils, experience, and its echo. A gate closes when its time is up and nothing ever comes out of it. The way-out gate in the first hall takes you back.',
+}
+
+
+def lang():
+    path = os.path.join(ASSETS, 'lang', 'en_us.json')
+    with open(path) as f:
+        cur = json.load(f)
+    cur.update(STRINGS)
+    with open(path, 'w') as f:
+        json.dump(dict(sorted(cur.items())), f, indent=2, ensure_ascii=False)
+        f.write('\n')
+
+
+def main():
+    dimension()
+    loot()
+    advancements()
+    textures()
+    lang()
+    print('gates: dimension, loot, advancements, textures, words')
+
+
+if __name__ == '__main__':
+    main()

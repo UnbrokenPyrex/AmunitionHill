@@ -37,6 +37,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(DLEntities.ECHO.get(), EchoRenderer::new);
+        event.registerEntityRenderer(DLEntities.GATE.get(), GateRenderer::new);
         MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> ClientState.clear());
     }
 
