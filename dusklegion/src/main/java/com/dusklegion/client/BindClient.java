@@ -26,6 +26,10 @@ public final class BindClient {
     public static final KeyMapping TOGGLE = new KeyMapping("key.dusklegion.toggle", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_O, "key.categories.dusklegion");
 
+    /** Dash: a burst in the way you move (a step back standing still), a moment nothing can touch you. */
+    public static final KeyMapping DASH = new KeyMapping("key.dusklegion.dash", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_LEFT_ALT, "key.categories.dusklegion");
+
     /** Optional direct keys for the four ability slots (unbound: hold Bind and press 1-4 instead). */
     public static final KeyMapping[] ABILITY = new KeyMapping[4];
 
@@ -128,6 +132,13 @@ public final class BindClient {
         if (legion && mc.screen == null) {
             mc.setScreen(new LegionScreen());
         }
+        boolean dash = pressed(mc, DASH, 2);
+        while (DASH.consumeClick()) {
+            dash = true;
+        }
+        if (dash && mc.screen == null) {
+            dash(mc);
+        }
         if (toggle && mc.screen == null) {
             DLNetwork.sendToServer(new ActionPacket(ActionPacket.TOGGLE_ALL, 0, ActionPacket.NONE));
         }
@@ -157,7 +168,37 @@ public final class BindClient {
         }
     }
 
-    private static final boolean[] WAS = new boolean[2];
+    private static final boolean[] WAS = new boolean[3];
+    private static long lastDash = -100L;
+
+    /** Moves the player at once (movement is the client's) and tells the server, which charges Umbra and grants the grace. */
+    private static void dash(Minecraft mc) {
+        net.minecraft.client.player.LocalPlayer pl = mc.player;
+        long now = mc.level.getGameTime();
+        if (pl.isSpectator() || pl.getAbilities().flying || pl.isPassenger() || now - lastDash < com.dusklegion.ability.Dash.COOLDOWN) {
+            return;
+        }
+        com.dusklegion.network.ProfilePacket p = ClientState.profile;
+        if (p != null && p.umbra() < com.dusklegion.ability.Dash.COST && !pl.getAbilities().instabuild) {
+            pl.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.dash_umbra"), true);
+            return;
+        }
+        lastDash = now;
+        float f = pl.input.forwardImpulse, l = pl.input.leftImpulse;
+        if (Math.abs(f) < 0.1F && Math.abs(l) < 0.1F) {
+            f = -1.0F; // standing still: a step back
+        }
+        double yaw = Math.toRadians(pl.getYRot());
+        double fx = -Math.sin(yaw), fz = Math.cos(yaw);
+        double lx = Math.cos(yaw), lz = Math.sin(yaw);
+        double dx = fx * f + lx * l, dz = fz * f + lz * l;
+        double len = Math.sqrt(dx * dx + dz * dz);
+        dx /= len;
+        dz /= len;
+        double speed = pl.onGround() ? 1.25D : 0.85D;
+        pl.setDeltaMovement(dx * speed, pl.onGround() ? 0.12D : Math.max(pl.getDeltaMovement().y, 0.0D), dz * speed);
+        DLNetwork.sendToServer(new ActionPacket(ActionPacket.DASH, 0, ActionPacket.NONE));
+    }
     private static boolean lastHeld;
     private static int logs;
 

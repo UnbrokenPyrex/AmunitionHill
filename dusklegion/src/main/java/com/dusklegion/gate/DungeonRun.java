@@ -245,6 +245,14 @@ public final class DungeonRun {
                 bossId = alts.get(level.random.nextInt(alts.size()));
             }
             Mob boss = summon(level, d, room, bossId, true, room.centre(), inside);
+            if (boss instanceof com.dusklegion.boss.GateBoss) {
+                // a true master fights alone (unless the gate is Dreadful): its moves are the fight
+                count = Omen.DREADFUL.in(d.omens) ? 2 : 0;
+                for (ServerPlayer sp : inside) {
+                    com.dusklegion.network.DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.BOSS,
+                            t.bossName, "gate.dusklegion." + t.id, t.ordinal()));
+                }
+            }
             if (boss != null) {
                 d.boss = boss.getUUID();
                 room.mobs.add(boss.getUUID());

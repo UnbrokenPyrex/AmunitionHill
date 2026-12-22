@@ -584,6 +584,7 @@ public final class Legion {
                     com.dusklegion.nature.Gifts.useFromScreen(player, r);
                 }
             }
+            case ActionPacket.DASH -> com.dusklegion.ability.Dash.perform(player);
             case ActionPacket.RISE -> {
                 if (r != null) {
                     callUp(player, r);

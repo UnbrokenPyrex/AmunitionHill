@@ -94,7 +94,7 @@ public final class Ascension {
     private static void levelUp(ServerPlayer player, Profile p, int gained, boolean unlocked) {
         for (com.dusklegion.ability.Ability a : com.dusklegion.ability.Ability.values()) {
             if (a.level > p.level - gained && a.level <= p.level) {
-                DLNetwork.sendTo(player, new EventPacket(EventPacket.ABILITY, a.ordinal(), 0, 0.0F, ""));
+                DLNetwork.sendTo(player, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.SKILL, a.id, "", a.level));
                 player.sendSystemMessage(Component.translatable("message.dusklegion.ability_unlocked",
                         Component.translatable("ability.dusklegion." + a.id)).withStyle(ChatFormatting.LIGHT_PURPLE));
             }
@@ -108,7 +108,15 @@ public final class Ascension {
                 player.getZ(), 60, 0.6D, 1.0D, 0.6D, 0.04D);
         player.serverLevel().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, player.getX(), player.getY() + 0.2D, player.getZ(), 20,
                 0.5D, 0.1D, 0.5D, 0.02D);
-        DLNetwork.sendTo(player, new EventPacket(EventPacket.LEVEL, p.level, gained * DLConfig.COMMON.pointsPerLevel.get(), 0.0F, ""));
+        DLNetwork.sendTo(player, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.LEVEL_UP,
+                String.valueOf(gained * DLConfig.COMMON.pointsPerLevel.get()), com.dusklegion.data.HunterRank.letter(p.level), p.level));
+        int rank = com.dusklegion.data.HunterRank.of(p.level);
+        if (rank > p.hunterRank) {
+            p.hunterRank = rank;
+            DLNetwork.sendTo(player, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.RANK,
+                    com.dusklegion.data.HunterRank.LETTERS[rank], "", rank));
+            DuskLegion.LOGGER.info("Dusk Legion: {} is now an {}-rank hunter", player.getName().getString(), com.dusklegion.data.HunterRank.LETTERS[rank]);
+        }
         if (unlocked && !p.awakened) {
             p.awakened = true;
             DLNetwork.sendTo(player, new EventPacket(EventPacket.UNLOCK, p.level, 0, 0.0F, ""));
