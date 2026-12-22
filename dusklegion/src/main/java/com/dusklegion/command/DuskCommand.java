@@ -65,6 +65,31 @@ public final class DuskCommand {
                             return n;
                         })))
                         .then(gateTree())
+                        .then(Commands.literal("boss").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.literal("pale_knight").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "pale_knight")))
+                                .then(Commands.literal("sunscarred").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "sunscarred")))
+                                .then(Commands.literal("hollow_choir").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "hollow_choir")))))
+                        .then(Commands.literal("bossmove").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("move", IntegerArgumentType.integer(1, 60)).executes(ctx -> bossMove(ctx.getSource(),
+                                        EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "move"))))))
+                        .then(Commands.literal("legion").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.literal("summon").executes(ctx -> {
+                                    com.dusklegion.shadow.Legion.summonAll(EntityArgument.getPlayer(ctx, "player"));
+                                    return 1;
+                                }))
+                                .then(Commands.literal("dismiss").executes(ctx -> {
+                                    com.dusklegion.shadow.Legion.dismissAll(EntityArgument.getPlayer(ctx, "player"), false);
+                                    return 1;
+                                }))))
+                        .then(Commands.literal("quest").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.literal("finish").executes(ctx -> {
+                                    com.dusklegion.progress.DailyQuest.finishNow(EntityArgument.getPlayer(ctx, "player"));
+                                    return 1;
+                                }))
+                                .then(Commands.literal("expire").executes(ctx -> {
+                                    com.dusklegion.progress.DailyQuest.expireNow(EntityArgument.getPlayer(ctx, "player"));
+                                    return 1;
+                                }))))
                         .then(Commands.literal("hall").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("master").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -1)))
                                 .then(Commands.literal("lieutenant").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -2)))
@@ -155,6 +180,50 @@ public final class DuskCommand {
         final int hall = i;
         src.sendSuccess(() -> Component.literal("To hall " + hall + " of gate #" + d.id), true);
         return hall;
+    }
+
+    /** /dusk admin boss <player> <kind>: a gate's master stands up eight blocks in front of them (with its own bar). */
+    private static int boss(CommandSourceStack src, ServerPlayer sp, String kind) {
+        net.minecraft.world.entity.EntityType<?> type = switch (kind) {
+            case "sunscarred" -> com.dusklegion.registry.DLEntities.SUNSCARRED.get();
+            case "hollow_choir" -> com.dusklegion.registry.DLEntities.HOLLOW_CHOIR.get();
+            default -> com.dusklegion.registry.DLEntities.PALE_KNIGHT.get();
+        };
+        net.minecraft.world.entity.Entity e = type.create(sp.serverLevel());
+        if (!(e instanceof com.dusklegion.boss.GateBoss b)) {
+            return 0;
+        }
+        net.minecraft.world.phys.Vec3 look = sp.getLookAngle().multiply(1.0D, 0.0D, 1.0D).normalize();
+        b.moveTo(sp.getX() + look.x * 8.0D, sp.getY(), sp.getZ() + look.z * 8.0D, sp.getYRot() + 180.0F, 0.0F);
+        b.finalizeSpawn(sp.serverLevel(), sp.serverLevel().getCurrentDifficultyAt(b.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
+        sp.serverLevel().addFreshEntity(b);
+        int tier = switch (kind) {
+            case "sunscarred" -> 1;
+            case "hollow_choir" -> 3;
+            default -> 0;
+        };
+        com.dusklegion.network.DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.BOSS, b.nameKey(), "", tier));
+        src.sendSuccess(() -> Component.literal("A " + kind + " stands up"), true);
+        com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion boss: a {} stands up before {}", kind, sp.getName().getString());
+        return 1;
+    }
+
+    /** /dusk admin bossmove <player> <move>: the nearest boss to them uses that move now. */
+    private static int bossMove(CommandSourceStack src, ServerPlayer sp, int move) {
+        java.util.List<com.dusklegion.boss.GateBoss> near = sp.serverLevel().getEntitiesOfClass(com.dusklegion.boss.GateBoss.class,
+                sp.getBoundingBox().inflate(40.0D), b -> b.isAlive());
+        near.sort(java.util.Comparator.comparingDouble(b -> b.distanceToSqr(sp)));
+        if (!near.isEmpty() && move == com.dusklegion.boss.GateBoss.STAGGER) {
+            near.get(0).stagger();
+            com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion boss: {} staggered (by command)", near.get(0).getName().getString());
+            return 1;
+        }
+        if (near.isEmpty() || !near.get(0).force(move)) {
+            src.sendFailure(Component.literal("No boss near with that move"));
+            return 0;
+        }
+        com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion boss: {} uses move {} (by command)", near.get(0).getName().getString(), move);
+        return 1;
     }
 
     /** /dusk gates: the open gates near you. */

@@ -50,6 +50,10 @@ public final class Hud {
         g.pose().scale(0.5F, 0.5F, 1.0F);
         String title = Component.translatable("title.dusklegion." + Progression.TITLES[Progression.titleIndex(p.level())]).getString().toUpperCase();
         g.drawString(font, title, 0, 0, 0xFFD9B98A, true);
+        // the hunter rank, in its colour, after the title
+        int hr = com.dusklegion.data.HunterRank.of(p.level());
+        String rank = com.dusklegion.data.HunterRank.LETTERS[hr] + "-RANK";
+        g.drawString(font, rank, font.width(title) + 6, 0, 0xFF000000 | com.dusklegion.data.HunterRank.COLORS[hr], true);
         String um = Math.round(p.umbra()) + " / " + Math.round(p.maxUmbra());
         if (p.points() > 0) {
             String pts = "+" + p.points();
@@ -103,7 +107,7 @@ public final class Hud {
         com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(show.tier() & 15);
         long left = Math.max(0L, show.secondsLeft() - elapsed);
         String time = String.format(java.util.Locale.ROOT, "%d:%02d", left / 60L, left % 60L);
-        Component name = Component.translatable("gate.dusklegion." + gt.id);
+        Component name = Component.translatable("gate.dusklegion." + gt.id).copy().append(" [" + com.dusklegion.data.HunterRank.LETTERS[gt.ordinal()] + "]");
         Component text;
         if (show.here()) {
             text = show.cleared() ? Component.translatable("hud.dusklegion.gate_cleared", name, time)
@@ -353,7 +357,8 @@ public final class Hud {
             }
             case EventPacket.GATE_OPEN -> {
                 com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA & 15);
-                big = Component.translatable("banner.dusklegion.gate_open", Component.translatable("gate.dusklegion." + gt.id).getString().toUpperCase());
+                big = Component.translatable("banner.dusklegion.gate_open", com.dusklegion.data.HunterRank.LETTERS[gt.ordinal()] + "-RANK "
+                        + Component.translatable("gate.dusklegion." + gt.id).getString().toUpperCase());
                 small = Component.translatable("banner.dusklegion.gate_open_sub", ClientState.bannerB, Component.translatable(ClientState.bannerText),
                         gt.level, Math.round(ClientState.bannerF));
             }

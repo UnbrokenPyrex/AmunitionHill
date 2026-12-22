@@ -14,7 +14,7 @@ key_key.jetpack.toggle_active.description:key.keyboard.left.bracket:NONE
 key_key.voice_chat:key.keyboard.f6:NONE
 key_key.voice_chat_group:key.keyboard.period:NONE
 key_key.mute_microphone:key.keyboard.unknown:NONE
-key_key.parcool.dodge:key.keyboard.left.alt:NONE
+key_key.parcool.dodge:key.keyboard.unknown:NONE
 key_key.parcool.breakfall:key.keyboard.left.alt:NONE
 key_key.parcool.horizontal_wall_run:key.keyboard.left.alt:NONE
 key_key.veinmining.activate.desc:key.keyboard.grave.accent:NONE
@@ -25,4 +25,5 @@ key_key.tacztycoon.nvg:key.keyboard.unknown:NONE
 key_key.dusklegion.bind:key.keyboard.x:NONE
 key_key.dusklegion.legion:key.keyboard.j:NONE
 key_key.dusklegion.toggle:key.mouse.5:NONE
+key_key.dusklegion.dash:key.keyboard.left.alt:NONE
 key_key.loadToolbarActivator:key.keyboard.unknown:NONE

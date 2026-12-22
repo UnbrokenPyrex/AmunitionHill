@@ -28,6 +28,13 @@ public class Profile {
     public final java.util.Set<String> offered = new java.util.HashSet<>();
     /** How the legion carries itself (Stance ordinal): in the caller's shadow by default. */
     public int stance;
+    /** The daily quest: when it runs out (game ticks), how far each task has come, done or not, days in a row. */
+    public long questUntil = -1L;
+    public final int[] quest = new int[4];
+    public boolean questDone;
+    public int questStreak;
+    /** The hunter rank last announced (0 E ... 5 S). */
+    public int hunterRank;
     /** Where the Guard stance holds, and in which dimension. */
     @Nullable
     public net.minecraft.core.BlockPos post;
@@ -144,6 +151,11 @@ public class Profile {
         }
         t.put("Offered", of);
         t.putInt("Stance", stance);
+        t.putLong("QuestUntil", questUntil);
+        t.putIntArray("Quest", quest);
+        t.putBoolean("QuestDone", questDone);
+        t.putInt("QuestStreak", questStreak);
+        t.putInt("HunterRank", hunterRank);
         if (post != null) {
             t.putLong("Post", post.asLong());
             t.putString("PostDim", postDim);
@@ -179,6 +191,12 @@ public class Profile {
             p.offered.add(o.getAsString());
         }
         p.stance = t.contains("Stance") ? t.getInt("Stance") : 0;
+        p.questUntil = t.contains("QuestUntil") ? t.getLong("QuestUntil") : -1L;
+        int[] q = t.getIntArray("Quest");
+        System.arraycopy(q, 0, p.quest, 0, Math.min(q.length, p.quest.length));
+        p.questDone = t.getBoolean("QuestDone");
+        p.questStreak = t.getInt("QuestStreak");
+        p.hunterRank = t.contains("HunterRank") ? t.getInt("HunterRank") : HunterRank.of(p.level);
         if (t.contains("Post")) {
             p.post = net.minecraft.core.BlockPos.of(t.getLong("Post"));
             p.postDim = t.getString("PostDim");

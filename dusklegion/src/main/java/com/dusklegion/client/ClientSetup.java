@@ -34,11 +34,35 @@ public final class ClientSetup {
         }
     }
 
+    public static final net.minecraft.client.model.geom.ModelLayerLocation KNIGHT = new net.minecraft.client.model.geom.ModelLayerLocation(
+            DuskLegion.id("pale_knight"), "main");
+    public static final net.minecraft.client.model.geom.ModelLayerLocation BRUTE = new net.minecraft.client.model.geom.ModelLayerLocation(
+            DuskLegion.id("sunscarred"), "main");
+    public static final net.minecraft.client.model.geom.ModelLayerLocation CHOIR = new net.minecraft.client.model.geom.ModelLayerLocation(
+            DuskLegion.id("hollow_choir"), "main");
+
+    @SubscribeEvent
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(KNIGHT, com.dusklegion.client.boss.BossLayers::paleKnight);
+        event.registerLayerDefinition(BRUTE, com.dusklegion.client.boss.BossLayers::sunscarred);
+        event.registerLayerDefinition(CHOIR, com.dusklegion.client.boss.BossLayers::hollowChoir);
+    }
+
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(DLEntities.ECHO.get(), EchoRenderer::new);
         event.registerEntityRenderer(DLEntities.GATE.get(), GateRenderer::new);
-        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> ClientState.clear());
+        event.registerEntityRenderer(DLEntities.PALE_KNIGHT.get(), ctx -> new com.dusklegion.client.boss.BossRenderer<>(ctx,
+                new com.dusklegion.client.boss.PaleKnightModel(ctx.bakeLayer(KNIGHT)), "pale_knight", 1.45F, 1.0F));
+        event.registerEntityRenderer(DLEntities.SUNSCARRED.get(), ctx -> new com.dusklegion.client.boss.BossRenderer<>(ctx,
+                new com.dusklegion.client.boss.SunscarredModel(ctx.bakeLayer(BRUTE)), "sunscarred", 1.4F, 1.3F));
+        event.registerEntityRenderer(DLEntities.HOLLOW_CHOIR.get(), ctx -> new com.dusklegion.client.boss.BossRenderer<>(ctx,
+                new com.dusklegion.client.boss.HollowChoirModel(ctx.bakeLayer(CHOIR)), "hollow_choir", 1.5F, 0.8F));
+        event.registerEntityRenderer(DLEntities.CHOIR_ORB.get(), com.dusklegion.client.boss.ChoirOrbRenderer::new);
+        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            ClientState.clear();
+            SystemWindows.clear();
+        });
     }
 
     /** A sigil's rune glows in its gate's colour. */
@@ -59,6 +83,7 @@ public final class ClientSetup {
         event.register(BindClient.BIND);
         event.register(BindClient.LEGION);
         event.register(BindClient.TOGGLE);
+        event.register(BindClient.DASH);
         for (net.minecraft.client.KeyMapping k : BindClient.ABILITY) {
             event.register(k);
         }
@@ -69,5 +94,6 @@ public final class ClientSetup {
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "status", Hud.STATUS);
         event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "bind_ring", Hud.RING);
         event.registerAboveAll("banner", Hud.BANNER);
+        event.registerAboveAll("system", SystemWindows.OVERLAY);
     }
 }

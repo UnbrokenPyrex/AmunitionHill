@@ -548,7 +548,7 @@ public class LegionScreen extends Screen {
         int top0 = top + 34, bottom = top + H - 16;
         g.enableScissor(left + 13, top + 31, left + W - 13, top + H - 13);
         int y = top0 - guideScroll;
-        String[] keys = {"climb", "bind", "legion", "stances", "natures", "gates", "ranks", "stats"};
+        String[] keys = {"climb", "bind", "legion", "stances", "natures", "system", "gates", "bosses", "ranks", "stats"};
         for (String k : keys) {
             g.drawString(font, Component.translatable("guide.dusklegion." + k + ".head"), x, y, GuiDraw.EMBER_HOT, true);
             y += 11;

@@ -113,10 +113,10 @@ Its colour is its strength, and your level sets which colours you tend to meet:
 
 | Gate | For level | Halls | Its master | Spoils |
 |---|---|---|---|---|
-| **Pale** | 5+ | 4 | Ser Hollowmere (a vindicator) | Iron, gold, emeralds, an enchanted book, Umbra Draughts |
-| **Amber** | 15+ | 5 | Gorrask the Sunscarred (a piglin brute) | Gold, diamonds, emeralds, enchanted books, Umbra Draughts |
+| **Pale** | 5+ | 4 | Ser Hollowmere, the Pale Knight | Iron, gold, emeralds, an enchanted book, Umbra Draughts |
+| **Amber** | 15+ | 5 | Gorrask the Sunscarred, a giant with a stone maul | Gold, diamonds, emeralds, enchanted books, Umbra Draughts |
 | **Crimson** | 30+ | 6 | Varkath the Red Maw (a ravager, or Mowzie's Ferrous Wroughtnaut) | Diamonds, golden apples, enchanted books, ancient debris, a Tome of Unmaking |
-| **Violet** | 50+ | 7 | Ilsyne of the Hollow Choir (an evoker, or Mowzie's Frostmaw) | Diamonds, netherite scrap, totems, enchanted books, now and then an enchanted golden apple |
+| **Violet** | 50+ | 7 | Ilsyne of the Hollow Choir, a floating wraith of bells | Diamonds, netherite scrap, totems, enchanted books, now and then an enchanted golden apple |
 | **Black** | 70+ | 8 | Nhaal, Who Waits Below (a wither, or the Overlord) | Netherite, diamond blocks, totems, enchanted golden apples, now and then a nether star |
 
 Walk into a gate and you are in its **dungeon**: a run of halls in the gate's own stone, linked by corridors, built the first
@@ -156,6 +156,40 @@ up (30 minutes, or 3 minutes after its master falls) it closes quietly; anyone s
 stood. A dungeon's walls cannot be broken, built on, flooded or blown open. Leave a dungeon empty for 30 seconds and the
 half-fought halls settle and wait to be tried again.
 
+## Masters: fights to learn
+
+The Pale, Amber and Violet masters are Dusk Legion's own creatures, with their own models and animations, and they are
+fought like the bosses of a souls game rather than shot down:
+
+- **Every blow shows on the ground first**: a circle, a cone, a line, a ring racing outward (jump it) or a ring with a safe
+  middle. The mark fills as the blow winds up and flashes white when it lands. Step out of it in time.
+- **Dash** (**Left Alt**, 8 Umbra): a quick step the way you are moving (back, if you are not), and for a moment no blow
+  lands on you. Dash *through* a swing rather than away from it.
+- **Poise**: after each move the master stands open for a moment. Hit it then and its poise breaks: it staggers to a knee
+  and takes a third more damage.
+- **Phase two**: below half its health a master rages (it cannot be hurt while it roars, and the roar throws you back),
+  then fights with new moves.
+
+| Master | Its moves | In phase two |
+|---|---|---|
+| **The Pale Knight** | Cleave (a cone in front), Slam (a circle around it), Lunge (a line from far off) | Leap (a circle where you stand), Soul Ring (two rings to jump), a three-strike combo; soul fire, and faster |
+| **The Sunscarred** | Smash, Sweep (a wide arc), Hurl (a boulder where you stand), Quake (three racing rings) | Fissures (lines of fire across the floor), Charge (a long line) |
+| **The Hollow Choir** | Bolts (a fan of slow orbs you can shoot down), Beams (three lines), Blink (it moves), Hymn (circles under you and all over) | Silence (everything but its feet), two wraiths |
+
+A master's echo can still be bound; as your shadow it keeps its moves (without the marks).
+
+## The System
+
+A blue window of the **System** tells you what happens to you: a level gained, a skill acquired, a rank risen, a quest, a
+warning. Your **hunter rank** rises with your level: **E**, then **D** at 10, **C** at 20, **B** at 35, **A** at 50 and **S**
+at 70; it shows beside your title on the HUD. Gates carry ranks too (Pale E, Amber D, Crimson C, Violet B, Black A).
+
+From level 2 a **daily quest** arrives every in-game day, *Discipline of the Dusk*: sprint so far, defeat so many hostiles
+(your shadows' kills count), crouch and jump so many times (more as you climb). Its window sits at the right of the screen.
+Finish it in time for experience and a stat point (two every seventh day in a row). Let it run out and the **Hunter's
+Fatigue** follows: five minutes slowed and weakened. Logging out pauses nothing, but a quest that ran out while you were
+away is simply replaced.
+
 ## Abilities
 
 From level 10 the legion's arts open up, one every few levels. Each costs Umbra and has a cooldown (Focus shortens it by up
@@ -184,6 +218,8 @@ you lack the Umbra for, and says why a press did nothing.
 `/dusk admin gate <player> <pale|amber|crimson|violet|black>` (opens one in front of them), `/dusk admin closegate <id>`,
 `/dusk admin gate <player> <colour> <omens>` (omens as a number: 1 Frenzied, 2 Ironclad, 4 Swarming, 8 Dreadful, 16 Gilded, added up),
 `/dusk admin hall <player> <n|master|lieutenant|shrine|vault>` (to a hall of the dungeon they are in),
+`/dusk admin boss <player> <pale_knight|sunscarred|hollow_choir>` (one stands up in front of them),
+`/dusk admin bossmove <player> <move>` (the nearest boss uses that move; 60 staggers it), `/dusk admin quest <player> <finish|expire>`,
 `/dusk admin arise <player>`, `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,
 `/dusk admin raise <mob> <owner uuid>`, `/dusk admin umbra <player>`.
 
@@ -192,9 +228,9 @@ you lack the Umbra for, and says why a press did nothing.
 `config/dusklegion-common.toml` (server): `xpRate`, `levelCap`, `pointsPerLevel`, `bindUnlockLevel`, `echoSeconds`,
 `bindChanceScale`, `restSeconds`, `shadowsHurtPlayers`, `shadowExplosionsBreakBlocks`, `unbindable` (mob ids),
 `bossMinLevel`, `maxField` and `undeadScent` (the zombie's gift: off makes the dead notice you from 16 blocks); under
-`[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
+`[system]`: `dailyQuest` and `questPenalty`; under `[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
 
 `config/dusklegion-client.toml`: `hud` (the level and Umbra bars), `hudCorner`, `hudX` and `hudY` (move the bars clear of
-another mod's display), `shadowEyes` (ember eyes and ash, off for slow machines with a big legion) and `whispers`.
+another mod's display), `questTracker` (the daily quest's window), `shadowEyes` (ember eyes and ash, off for slow machines with a big legion) and `whispers`.
 
 Shadows are drawn with their own shader. With an Oculus/Iris shader pack switched on they fall back to a dark tint.

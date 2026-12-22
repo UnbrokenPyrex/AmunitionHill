@@ -37,6 +37,8 @@ public final class DLConfig {
         public final ForgeConfigSpec.IntValue maxField;
         public final ForgeConfigSpec.BooleanValue undeadScent;
         public final ForgeConfigSpec.BooleanValue gates;
+        public final ForgeConfigSpec.BooleanValue dailyQuest;
+        public final ForgeConfigSpec.BooleanValue questPenalty;
         public final ForgeConfigSpec.DoubleValue gateChance;
         public final ForgeConfigSpec.IntValue gateMinutes;
         public final ForgeConfigSpec.IntValue maxGates;
@@ -64,6 +66,12 @@ public final class DLConfig {
             undeadScent = b.comment("The zombie's gift (One of Us): the dead do not notice its caller from beyond 8 blocks. Off makes it 16.")
                     .define("undeadScent", true);
             b.pop();
+            b.push("system");
+            dailyQuest = b.comment("The System's daily quest: a short list of tasks every in-game day, for experience and a stat point.")
+                    .define("dailyQuest", true);
+            questPenalty = b.comment("Letting a daily quest run out brings the Hunter's Fatigue (five minutes of slowness and weakness).")
+                    .define("questPenalty", true);
+            b.pop();
             b.push("gates");
             gates = b.comment("Gates open on their own near players who can bind. Off: only /dusk admin gate opens them.").define("gates", true);
             gateChance = b.comment("Every five minutes, the chance a gate opens near each player who can bind (if fewer than maxGates are open near them).")
@@ -79,6 +87,7 @@ public final class DLConfig {
         public final ForgeConfigSpec.BooleanValue hud;
         public final ForgeConfigSpec.BooleanValue shadowEyes;
         public final ForgeConfigSpec.BooleanValue shadowAuras;
+        public final ForgeConfigSpec.BooleanValue questTracker;
         public final ForgeConfigSpec.EnumValue<Corner> hudCorner;
         public final ForgeConfigSpec.IntValue hudX;
         public final ForgeConfigSpec.IntValue hudY;
@@ -92,6 +101,7 @@ public final class DLConfig {
             shadowEyes = b.comment("Shadows' ember eyes and ash (turn off on slow machines with a big legion).").define("shadowEyes", true);
             shadowAuras = b.comment("Smoke trailing moving shadows, and the smoulder and pale fire round Revenants and Dreads.")
                     .define("shadowAuras", true);
+            questTracker = b.comment("The daily quest's window at the right of the screen.").define("questTracker", true);
             whispers = b.comment("Your shadows speak up now and then (what they sense, when they move to shield you).").define("whispers", true);
         }
     }
