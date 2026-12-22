@@ -28,6 +28,15 @@ public final class DLEntities {
     public static final RegistryObject<EntityType<com.dusklegion.boss.HollowChoir>> HOLLOW_CHOIR = ENTITIES.register("hollow_choir",
             () -> EntityType.Builder.<com.dusklegion.boss.HollowChoir>of(com.dusklegion.boss.HollowChoir::new, MobCategory.MONSTER).sized(1.2F, 3.2F)
                     .clientTrackingRange(10).build("hollow_choir"));
+    public static final RegistryObject<EntityType<com.dusklegion.boss.RedMaw>> RED_MAW = ENTITIES.register("red_maw",
+            () -> EntityType.Builder.<com.dusklegion.boss.RedMaw>of(com.dusklegion.boss.RedMaw::new, MobCategory.MONSTER).sized(2.2F, 2.4F)
+                    .clientTrackingRange(10).build("red_maw"));
+    public static final RegistryObject<EntityType<com.dusklegion.boss.Nhaal>> NHAAL = ENTITIES.register("nhaal",
+            () -> EntityType.Builder.<com.dusklegion.boss.Nhaal>of(com.dusklegion.boss.Nhaal::new, MobCategory.MONSTER).sized(1.6F, 4.6F)
+                    .clientTrackingRange(10).fireImmune().build("nhaal"));
+    public static final RegistryObject<EntityType<com.dusklegion.boss.GateWatcher>> GATE_WATCHER = ENTITIES.register("gate_watcher",
+            () -> EntityType.Builder.<com.dusklegion.boss.GateWatcher>of(com.dusklegion.boss.GateWatcher::new, MobCategory.MONSTER).sized(0.9F, 2.6F)
+                    .clientTrackingRange(10).build("gate_watcher"));
     public static final RegistryObject<EntityType<com.dusklegion.boss.ChoirOrb>> CHOIR_ORB = ENTITIES.register("choir_orb",
             () -> EntityType.Builder.<com.dusklegion.boss.ChoirOrb>of(com.dusklegion.boss.ChoirOrb::new, MobCategory.MISC).sized(0.5F, 0.5F)
                     .clientTrackingRange(6).updateInterval(2).noSummon().build("choir_orb"));

@@ -39,6 +39,7 @@ public final class DLConfig {
         public final ForgeConfigSpec.BooleanValue gates;
         public final ForgeConfigSpec.BooleanValue dailyQuest;
         public final ForgeConfigSpec.BooleanValue questPenalty;
+        public final ForgeConfigSpec.BooleanValue penaltyZone;
         public final ForgeConfigSpec.DoubleValue gateChance;
         public final ForgeConfigSpec.IntValue gateMinutes;
         public final ForgeConfigSpec.IntValue maxGates;
@@ -71,6 +72,8 @@ public final class DLConfig {
                     .define("dailyQuest", true);
             questPenalty = b.comment("Letting a daily quest run out brings the Hunter's Fatigue (five minutes of slowness and weakness).")
                     .define("questPenalty", true);
+            penaltyZone = b.comment("From level 5 the penalty is the Penalty Zone instead: two minutes to survive in the Sands of Penance.")
+                    .define("penaltyZone", true);
             b.pop();
             b.push("gates");
             gates = b.comment("Gates open on their own near players who can bind. Off: only /dusk admin gate opens them.").define("gates", true);

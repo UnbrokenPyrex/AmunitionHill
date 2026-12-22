@@ -115,9 +115,9 @@ Its colour is its strength, and your level sets which colours you tend to meet:
 |---|---|---|---|---|
 | **Pale** | 5+ | 4 | Ser Hollowmere, the Pale Knight | Iron, gold, emeralds, an enchanted book, Umbra Draughts |
 | **Amber** | 15+ | 5 | Gorrask the Sunscarred, a giant with a stone maul | Gold, diamonds, emeralds, enchanted books, Umbra Draughts |
-| **Crimson** | 30+ | 6 | Varkath the Red Maw (a ravager, or Mowzie's Ferrous Wroughtnaut) | Diamonds, golden apples, enchanted books, ancient debris, a Tome of Unmaking |
+| **Crimson** | 30+ | 6 | Varkath, the Red Maw, a crimson hound the size of a cart | Diamonds, golden apples, enchanted books, ancient debris, a Tome of Unmaking |
 | **Violet** | 50+ | 7 | Ilsyne of the Hollow Choir, a floating wraith of bells | Diamonds, netherite scrap, totems, enchanted books, now and then an enchanted golden apple |
-| **Black** | 70+ | 8 | Nhaal, Who Waits Below (a wither, or the Overlord) | Netherite, diamond blocks, totems, enchanted golden apples, now and then a nether star |
+| **Black** | 70+ | 8 | Nhaal, Who Waits Below, a crowned sovereign of the dark | Netherite, diamond blocks, totems, enchanted golden apples, now and then a nether star |
 
 Walk into a gate and you are in its **dungeon**: a run of halls in the gate's own stone, linked by corridors, built the first
 time anyone steps through. Your legion comes with you. Step into a hall and it wakes: its doorways close with bars and its
@@ -135,6 +135,15 @@ everyone inside, the master's echo to bind, and a way-out gate beside it. The fi
   absorption), **Swiftness**, **Mending** (healed whole) or **Umbra** (refilled).
 - **The vault** (half the gates): an ordinary fight, but when its dead are gone a chest of the gate's spoils rises where
   they fell.
+- **The Watchers' gallery** (often): stone knights on plinths down both long walls. When the hall wakes they step down,
+  and they move only while no one is looking at them, fast and hard-hitting; a look holds one still as a statue (and a
+  statue does not strike). Keep your back to a wall and them in front of you, and let the legion break them.
+- **The rune hall** (often): runes are set into its floor, and while its fight is on they light under you (and elsewhere)
+  every few seconds and burn a moment later. Step off a lit rune. The gate's own dead are not touched by them.
+
+Fight halls are dressed now: pilasters and beams, a border to the floor, and a grid of pillars, heaps of fallen stone or a
+pair of braziers. The master waits in a **round arena** with a ring of pillars, braziers by the wall and a throne across
+from the door.
 
 **Omens.** Most gates carry none or one, some two; they show on the opening banner, on the HUD (a coloured diamond each)
 and in `/dusk gates`:
@@ -158,8 +167,8 @@ half-fought halls settle and wait to be tried again.
 
 ## Masters: fights to learn
 
-The Pale, Amber and Violet masters are Dusk Legion's own creatures, with their own models and animations, and they are
-fought like the bosses of a souls game rather than shot down:
+Every gate's master is one of Dusk Legion's own creatures, with its own model and animations, and is fought like the boss
+of a souls game rather than shot down:
 
 - **Every blow shows on the ground first**: a circle, a cone, a line, a ring racing outward (jump it) or a ring with a safe
   middle. The mark fills as the blow winds up and flashes white when it lands. Step out of it in time.
@@ -175,6 +184,8 @@ fought like the bosses of a souls game rather than shot down:
 | **The Pale Knight** | Cleave (a cone in front), Slam (a circle around it), Lunge (a line from far off) | Leap (a circle where you stand), Soul Ring (two rings to jump), a three-strike combo; soul fire, and faster |
 | **The Sunscarred** | Smash, Sweep (a wide arc), Hurl (a boulder where you stand), Quake (three racing rings) | Fissures (lines of fire across the floor), Charge (a long line) |
 | **The Hollow Choir** | Bolts (a fan of slow orbs you can shoot down), Beams (three lines), Blink (it moves), Hymn (circles under you and all over) | Silence (everything but its feet), two wraiths |
+| **The Red Maw** | Bite (a cone), Pounce (a line and where it lands), Tail (a circle all round it), Charge (a long line) | Howl (geysers of blood under you and all over), Frenzy (three pounces, each aimed afresh) |
+| **Nhaal** (three phases) | Sweep (a wide cone), Impale (black spikes up a long line, one after another), Grasp (a circle where you stand: it drags you in) | At two thirds: Blink (behind you, then a cut), his knights, Starfall. At one third: Eclipse (only close about him is safe), Nova (three rings to jump) |
 
 A master's echo can still be bound; as your shadow it keeps its moves (without the marks).
 
@@ -186,8 +197,11 @@ at 70; it shows beside your title on the HUD. Gates carry ranks too (Pale E, Amb
 
 From level 2 a **daily quest** arrives every in-game day, *Discipline of the Dusk*: sprint so far, defeat so many hostiles
 (your shadows' kills count), crouch and jump so many times (more as you climb). Its window sits at the right of the screen.
-Finish it in time for experience and a stat point (two every seventh day in a row). Let it run out and the **Hunter's
-Fatigue** follows: five minutes slowed and weakened. Logging out pauses nothing, but a quest that ran out while you were
+Finish it in time for experience and a stat point (two every seventh day in a row). Let it run out and the penalty
+follows. From level 5 the System takes you to the **Penalty Zone**, the Sands of Penance: a ring of sand under a dead sky
+where you must survive two minutes while the sand-dead come over the walls and burrowers burst out of marked ground under
+you. Live, and you are set back down where you were; fall, and you wake at your bed. Below level 5 the penalty is the
+**Hunter's Fatigue**: five minutes slowed and weakened. Logging out pauses nothing, but a quest that ran out while you were
 away is simply replaced.
 
 ## Abilities
@@ -217,8 +231,9 @@ you lack the Umbra for, and says why a press did nothing.
 `/dusk stats`, `/dusk gates`, `/dusk stance <lurk|escort|hunt|guard|stand_down>`; admins: `/dusk admin stance <player> <stance>`,
 `/dusk admin gate <player> <pale|amber|crimson|violet|black>` (opens one in front of them), `/dusk admin closegate <id>`,
 `/dusk admin gate <player> <colour> <omens>` (omens as a number: 1 Frenzied, 2 Ironclad, 4 Swarming, 8 Dreadful, 16 Gilded, added up),
-`/dusk admin hall <player> <n|master|lieutenant|shrine|vault>` (to a hall of the dungeon they are in),
-`/dusk admin boss <player> <pale_knight|sunscarred|hollow_choir>` (one stands up in front of them),
+`/dusk admin hall <player> <n|master|lieutenant|shrine|vault|watchers|runes>` (to a hall of the dungeon they are in),
+`/dusk admin boss <player> <pale_knight|sunscarred|hollow_choir|red_maw|nhaal>` (one stands up in front of them),
+`/dusk admin penalty <player>` (to the Penalty Zone), `/dusk admin legion <player> <summon|dismiss>`,
 `/dusk admin bossmove <player> <move>` (the nearest boss uses that move; 60 staggers it), `/dusk admin quest <player> <finish|expire>`,
 `/dusk admin arise <player>`, `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,
 `/dusk admin raise <mob> <owner uuid>`, `/dusk admin umbra <player>`.
@@ -228,7 +243,7 @@ you lack the Umbra for, and says why a press did nothing.
 `config/dusklegion-common.toml` (server): `xpRate`, `levelCap`, `pointsPerLevel`, `bindUnlockLevel`, `echoSeconds`,
 `bindChanceScale`, `restSeconds`, `shadowsHurtPlayers`, `shadowExplosionsBreakBlocks`, `unbindable` (mob ids),
 `bossMinLevel`, `maxField` and `undeadScent` (the zombie's gift: off makes the dead notice you from 16 blocks); under
-`[system]`: `dailyQuest` and `questPenalty`; under `[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
+`[system]`: `dailyQuest`, `questPenalty` and `penaltyZone`; under `[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
 
 `config/dusklegion-client.toml`: `hud` (the level and Umbra bars), `hudCorner`, `hudX` and `hudY` (move the bars clear of
 another mod's display), `questTracker` (the daily quest's window), `shadowEyes` (ember eyes and ash, off for slow machines with a big legion) and `whispers`.

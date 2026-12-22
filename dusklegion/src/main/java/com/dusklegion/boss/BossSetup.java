@@ -16,5 +16,8 @@ public final class BossSetup {
         event.put(DLEntities.PALE_KNIGHT.get(), PaleKnight.attributes().build());
         event.put(DLEntities.SUNSCARRED.get(), Sunscarred.attributes().build());
         event.put(DLEntities.HOLLOW_CHOIR.get(), HollowChoir.attributes().build());
+        event.put(DLEntities.RED_MAW.get(), RedMaw.attributes().build());
+        event.put(DLEntities.NHAAL.get(), Nhaal.attributes().build());
+        event.put(DLEntities.GATE_WATCHER.get(), GateWatcher.attributes().build());
     }
 }

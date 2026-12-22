@@ -41,11 +41,22 @@ public final class ClientSetup {
     public static final net.minecraft.client.model.geom.ModelLayerLocation CHOIR = new net.minecraft.client.model.geom.ModelLayerLocation(
             DuskLegion.id("hollow_choir"), "main");
 
+    public static final net.minecraft.client.model.geom.ModelLayerLocation MAW = new net.minecraft.client.model.geom.ModelLayerLocation(
+            DuskLegion.id("red_maw"), "main");
+    public static final net.minecraft.client.model.geom.ModelLayerLocation NHAAL = new net.minecraft.client.model.geom.ModelLayerLocation(
+            DuskLegion.id("nhaal"), "main");
+
+    public static final net.minecraft.client.model.geom.ModelLayerLocation WATCHER = new net.minecraft.client.model.geom.ModelLayerLocation(
+            DuskLegion.id("gate_watcher"), "main");
+
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(KNIGHT, com.dusklegion.client.boss.BossLayers::paleKnight);
         event.registerLayerDefinition(BRUTE, com.dusklegion.client.boss.BossLayers::sunscarred);
         event.registerLayerDefinition(CHOIR, com.dusklegion.client.boss.BossLayers::hollowChoir);
+        event.registerLayerDefinition(MAW, com.dusklegion.client.boss.BossLayers::redMaw);
+        event.registerLayerDefinition(NHAAL, com.dusklegion.client.boss.BossLayers::nhaal);
+        event.registerLayerDefinition(WATCHER, com.dusklegion.client.boss.BossLayers::gateWatcher);
     }
 
     @SubscribeEvent
@@ -58,6 +69,11 @@ public final class ClientSetup {
                 new com.dusklegion.client.boss.SunscarredModel(ctx.bakeLayer(BRUTE)), "sunscarred", 1.4F, 1.3F));
         event.registerEntityRenderer(DLEntities.HOLLOW_CHOIR.get(), ctx -> new com.dusklegion.client.boss.BossRenderer<>(ctx,
                 new com.dusklegion.client.boss.HollowChoirModel(ctx.bakeLayer(CHOIR)), "hollow_choir", 1.5F, 0.8F));
+        event.registerEntityRenderer(DLEntities.RED_MAW.get(), ctx -> new com.dusklegion.client.boss.BossRenderer<>(ctx,
+                new com.dusklegion.client.boss.RedMawModel(ctx.bakeLayer(MAW)), "red_maw", 1.5F, 1.6F));
+        event.registerEntityRenderer(DLEntities.NHAAL.get(), ctx -> new com.dusklegion.client.boss.BossRenderer<>(ctx,
+                new com.dusklegion.client.boss.NhaalModel(ctx.bakeLayer(NHAAL)), "nhaal", 1.6F, 1.2F));
+        event.registerEntityRenderer(DLEntities.GATE_WATCHER.get(), com.dusklegion.client.boss.WatcherRenderer::new);
         event.registerEntityRenderer(DLEntities.CHOIR_ORB.get(), com.dusklegion.client.boss.ChoirOrbRenderer::new);
         MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             ClientState.clear();

@@ -85,9 +85,9 @@ public final class DungeonBuilder {
                 h = 5;
                 room.start = true;
             } else if (i == n - 1) {
-                hx = 9;
-                hz = 9;
-                h = 10;
+                hx = 11;
+                hz = 11;
+                h = 13;
                 room.master = true;
             } else {
                 hx = 5 + r.nextInt(3);
@@ -110,6 +110,9 @@ public final class DungeonBuilder {
         for (Dungeon.Room room : d.rooms) {
             decorate(level, room, th, r);
         }
+        // the master's hall: a round arena with a ring of pillars, braziers, and a throne across from the way in
+        int[] last = cells.get(n - 1), prev = cells.get(n - 2);
+        arena(level, d.rooms.get(n - 1), th, d.tier, r, last[0] - prev[0], last[1] - prev[1]);
         assignHalls(level, d, r);
         // arrive in the middle of the first room, facing the way on
         Dungeon.Room s = d.rooms.get(0);
@@ -153,6 +156,64 @@ public final class DungeonBuilder {
         if (!halls.isEmpty() && r.nextFloat() < 0.5F) {
             d.rooms.get(halls.remove(r.nextInt(halls.size()))).kind = Dungeon.Room.VAULT;
         }
+        // a gallery of stone knights that move while no one looks; a hall whose floor is written with runes that burn
+        if (!halls.isEmpty() && r.nextFloat() < (d.tier.ordinal() >= 1 ? 0.6F : 0.4F)) {
+            convert(level, d, d.rooms.get(halls.remove(r.nextInt(halls.size()))), Dungeon.Room.WATCHERS);
+        }
+        if (!halls.isEmpty() && r.nextFloat() < 0.6F) {
+            convert(level, d, d.rooms.get(halls.remove(r.nextInt(halls.size()))), Dungeon.Room.RUNES);
+        }
+    }
+
+    /** Make a plain fight hall a gallery of Watchers (their plinths) or a rune hall (runes set in its floor). */
+    public static void convert(ServerLevel level, Dungeon d, Dungeon.Room room, int kind) {
+        room.kind = kind;
+        if (kind == Dungeon.Room.WATCHERS) {
+            for (BlockPos p : plinths(room)) {
+                set(level, p.getX(), room.floorY, p.getZ(), theme(d.tier).pillar());
+            }
+        } else if (kind == Dungeon.Room.RUNES) {
+            BlockState rune = rune(d.tier);
+            for (int x = room.minX + 1; x < room.maxX; x += 3) {
+                for (int z = room.minZ + 1; z < room.maxZ; z += 3) {
+                    set(level, x, room.floorY, z, rune);
+                }
+            }
+            BlockPos c = room.centre();
+            set(level, c.getX(), room.floorY, c.getZ(), theme(d.tier).floorLight());
+        }
+    }
+
+    /** The stone set into a rune hall's floor. */
+    public static BlockState rune(GateTier t) {
+        return switch (t) {
+            case PALE -> Blocks.CHISELED_STONE_BRICKS.defaultBlockState();
+            case AMBER -> Blocks.CHISELED_SANDSTONE.defaultBlockState();
+            case CRIMSON -> Blocks.CHISELED_NETHER_BRICKS.defaultBlockState();
+            case VIOLET -> Blocks.PURPUR_PILLAR.defaultBlockState();
+            case BLACK -> Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState();
+        };
+    }
+
+    /** Where a gallery's stone knights stand: a row a step in from each long wall, three apart, clear of the doors. */
+    public static List<BlockPos> plinths(Dungeon.Room room) {
+        List<BlockPos> out = new ArrayList<>();
+        boolean alongX = (room.maxX - room.minX) >= (room.maxZ - room.minZ);
+        if (alongX) {
+            for (int x = room.minX + 2; x <= room.maxX - 2; x += 3) {
+                for (int z : new int[]{room.minZ + 1, room.maxZ - 1}) {
+                    out.add(new BlockPos(x, room.floorY + 1, z));
+                }
+            }
+        } else {
+            for (int z = room.minZ + 2; z <= room.maxZ - 2; z += 3) {
+                for (int x : new int[]{room.minX + 1, room.maxX - 1}) {
+                    out.add(new BlockPos(x, room.floorY + 1, z));
+                }
+            }
+        }
+        out.removeIf(p -> nearDoor(room, p));
+        return out;
     }
 
     /** A shrine: a black altar with a soul lantern on it, lit candles round it, on a dais of polished stone. */
@@ -243,7 +304,7 @@ public final class DungeonBuilder {
         int y0 = rm.floorY, y1 = y0 + rm.height + 1;
         for (int x = rm.minX - 1; x <= rm.maxX + 1; x++) {
             for (int z = rm.minZ - 1; z <= rm.maxZ + 1; z++) {
-                boolean wall = x < rm.minX || x > rm.maxX || z < rm.minZ || z > rm.maxZ;
+                boolean wall = x < rm.minX || x > rm.maxX || z < rm.minZ || z > rm.maxZ || !inRound(rm, x, z);
                 set(level, x, y0, z, pick(th.floor(), r));
                 set(level, x, y1, z, pick(th.wall(), r));
                 for (int y = y0 + 1; y < y1; y++) {
@@ -252,7 +313,7 @@ public final class DungeonBuilder {
             }
         }
         int hx = (rm.maxX - rm.minX) / 2, hz = (rm.maxZ - rm.minZ) / 2;
-        if (hx >= 6 && hz >= 6) {
+        if (hx >= 6 && hz >= 6 && !rm.master) {
             for (int sx = -1; sx <= 1; sx += 2) {
                 for (int sz = -1; sz <= 1; sz += 2) {
                     int px = (rm.minX + rm.maxX) / 2 + sx * (hx - 2), pz = (rm.minZ + rm.maxZ) / 2 + sz * (hz - 2);
@@ -266,6 +327,9 @@ public final class DungeonBuilder {
         boolean hanging = th.light().hasProperty(LanternBlock.HANGING);
         for (int x = rm.minX + 2; x <= rm.maxX - 2; x += 4) {
             for (int z = rm.minZ + 2; z <= rm.maxZ - 2; z += 4) {
+                if (!inRound(rm, x, z)) {
+                    continue;
+                }
                 if (hanging) {
                     set(level, x, y1 - 1, z, th.light());
                 } else {
@@ -285,6 +349,187 @@ public final class DungeonBuilder {
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dz = -1; dz <= 1; dz++) {
                     set(level, cx + dx, y0, cz + dz, th.floorLight());
+                }
+            }
+        }
+    }
+
+    /** The master's hall is round: inside the circle that fits its box. Every other hall is its whole box. */
+    private static boolean inRound(Dungeon.Room rm, int x, int z) {
+        if (!rm.master) {
+            return true;
+        }
+        double cx = (rm.minX + rm.maxX) / 2.0D, cz = (rm.minZ + rm.maxZ) / 2.0D, rad = (rm.maxX - rm.minX) / 2.0D + 0.5D;
+        double dx = x - cx, dz = z - cz;
+        return dx * dx + dz * dz <= rad * rad;
+    }
+
+    /**
+     * The master's arena: a ring of eight pillars, braziers by the wall, a ring of the gate's light round the middle, a
+     * path of dressed stone from the door to a throne on a dais across the hall, and something of the gate's own.
+     */
+    private static void arena(ServerLevel level, Dungeon.Room rm, Theme th, GateTier tier, RandomSource r, int dirX, int dirZ) {
+        int cx = (rm.minX + rm.maxX) / 2, cz = (rm.minZ + rm.maxZ) / 2, y0 = rm.floorY, top = y0 + rm.height;
+        int rad = (rm.maxX - rm.minX) / 2;
+        boolean dark = tier == GateTier.VIOLET || tier == GateTier.BLACK;
+        // the ring of pillars, off the door lines, each topped with a light
+        for (int k = 0; k < 8; k++) {
+            double ang = Math.PI / 8.0D + k * Math.PI / 4.0D;
+            int px = cx + (int) Math.round(Math.cos(ang) * 7.0D), pz = cz + (int) Math.round(Math.sin(ang) * 7.0D);
+            for (int y = y0 + 1; y <= top; y++) {
+                set(level, px, y, pz, th.pillar());
+            }
+            set(level, px, top - 1, pz, th.floorLight());
+            switch (tier) {
+                case PALE -> set(level, px, y0 + 1, pz + 1, Blocks.BONE_BLOCK.defaultBlockState());
+                case VIOLET -> set(level, px, y0 + 1, pz - 1, Blocks.AMETHYST_CLUSTER.defaultBlockState());
+                case BLACK -> {
+                    for (int y = top - 3; y < top; y++) {
+                        set(level, px + 1, y, pz, Blocks.CHAIN.defaultBlockState());
+                    }
+                }
+                default -> {
+                }
+            }
+        }
+        // the ring of light round the middle, dotted
+        for (int k = 0; k < 16; k += 2) {
+            double ang = k * Math.PI / 8.0D;
+            set(level, cx + (int) Math.round(Math.cos(ang) * 4.0D), y0, cz + (int) Math.round(Math.sin(ang) * 4.0D), th.floorLight());
+        }
+        // braziers on the diagonals, close to the wall
+        BlockState brazier = (dark ? Blocks.SOUL_CAMPFIRE : Blocks.CAMPFIRE).defaultBlockState();
+        for (int k = 0; k < 4; k++) {
+            double ang = Math.PI / 4.0D + k * Math.PI / 2.0D;
+            int bx = cx + (int) Math.round(Math.cos(ang) * (rad - 2)), bz = cz + (int) Math.round(Math.sin(ang) * (rad - 2));
+            set(level, bx, y0 + 1, bz, th.pillar());
+            set(level, bx, y0 + 2, bz, brazier);
+        }
+        // a path from the door to the throne, and the throne on its dais across the hall
+        BlockState path = th.wall()[th.wall().length - 1];
+        for (int t = -rad; t <= rad - 3; t++) {
+            for (int w = -1; w <= 1; w++) {
+                int x = cx + dirX * t + (dirX == 0 ? w : 0), z = cz + dirZ * t + (dirZ == 0 ? w : 0);
+                if (Math.abs(t) > 2) {
+                    set(level, x, y0, z, w == 0 ? path : th.pillar());
+                }
+            }
+        }
+        int tx = cx + dirX * (rad - 2), tz = cz + dirZ * (rad - 2);
+        for (int a = -2; a <= 2; a++) {
+            for (int b = 0; b <= 1; b++) {
+                int x = tx + (dirX == 0 ? a : dirX * b), z = tz + (dirZ == 0 ? a : dirZ * b);
+                set(level, x, y0 + 1, z, th.pillar());
+            }
+        }
+        net.minecraft.core.Direction facing = net.minecraft.core.Direction.fromDelta(-dirX, 0, -dirZ);
+        if (facing == null) {
+            facing = net.minecraft.core.Direction.NORTH;
+        }
+        BlockState seat = (dark ? Blocks.POLISHED_BLACKSTONE_STAIRS : Blocks.STONE_BRICK_STAIRS).defaultBlockState()
+                .setValue(net.minecraft.world.level.block.StairBlock.FACING, facing.getOpposite());
+        set(level, tx, y0 + 2, tz, seat);
+        for (int y = y0 + 2; y <= y0 + 5; y++) {
+            set(level, tx + dirX, y, tz + dirZ, th.pillar());
+        }
+        set(level, tx + dirX, y0 + 6, tz + dirZ, th.floorLight());
+        for (int a = -1; a <= 1; a += 2) {
+            int x = tx + (dirX == 0 ? a * 2 : 0), z = tz + (dirZ == 0 ? a * 2 : 0);
+            set(level, x, y0 + 2, z, brazier);
+        }
+        // the gate's own touch
+        for (int i = 0; i < 6; i++) {
+            double ang = r.nextDouble() * Math.PI * 2.0D, d = 3.0D + r.nextDouble() * (rad - 5);
+            int x = cx + (int) Math.round(Math.cos(ang) * d), z = cz + (int) Math.round(Math.sin(ang) * d);
+            switch (tier) {
+                case AMBER -> set(level, x, y0, z, Blocks.SMOOTH_RED_SANDSTONE.defaultBlockState());
+                case CRIMSON -> {
+                    set(level, x, y0, z, Blocks.NETHER_WART_BLOCK.defaultBlockState());
+                    set(level, x, top, z, Blocks.NETHER_WART_BLOCK.defaultBlockState());
+                    for (int y = top - 1; y > top - 4; y--) {
+                        set(level, x, y, z, y == top - 3 ? Blocks.WEEPING_VINES.defaultBlockState() : Blocks.WEEPING_VINES_PLANT.defaultBlockState());
+                    }
+                }
+                case VIOLET -> set(level, x, top - 1, z, Blocks.END_ROD.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.EndRodBlock.FACING, net.minecraft.core.Direction.DOWN));
+                case BLACK -> set(level, x, y0, z, Blocks.CRYING_OBSIDIAN.defaultBlockState());
+                case PALE -> set(level, x, top, z, Blocks.COBWEB.defaultBlockState());
+            }
+        }
+    }
+
+    /**
+     * Every fight hall gets pilasters down its walls, beams across its ceiling and a border to its floor, and one thing
+     * of its own: a grid of pillars, heaps of fallen stone, or a pair of braziers down the middle.
+     */
+    private static void dress(ServerLevel level, Dungeon.Room rm, Theme th, RandomSource r) {
+        int y0 = rm.floorY, y1 = y0 + rm.height + 1;
+        for (int x = rm.minX; x <= rm.maxX; x++) {
+            for (int z = rm.minZ; z <= rm.maxZ; z++) {
+                boolean border = x == rm.minX || x == rm.maxX || z == rm.minZ || z == rm.maxZ;
+                if (border && !nearDoor(rm, new BlockPos(x, y0 + 1, z))) {
+                    set(level, x, y0, z, th.wall()[0]);
+                }
+            }
+        }
+        for (int x = rm.minX + 1; x < rm.maxX; x += 4) {
+            for (int z : new int[]{rm.minZ - 1, rm.maxZ + 1}) {
+                if (!nearDoor(rm, new BlockPos(x, y0 + 1, z))) {
+                    for (int y = y0 + 1; y < y1; y++) {
+                        set(level, x, y, z, th.pillar());
+                    }
+                }
+            }
+            if (rm.height >= 6) {
+                for (int z = rm.minZ; z <= rm.maxZ; z++) {
+                    set(level, x, y1 - 1, z, th.pillar());
+                }
+            }
+        }
+        for (int z = rm.minZ + 1; z < rm.maxZ; z += 4) {
+            for (int x : new int[]{rm.minX - 1, rm.maxX + 1}) {
+                if (!nearDoor(rm, new BlockPos(x, y0 + 1, z))) {
+                    for (int y = y0 + 1; y < y1; y++) {
+                        set(level, x, y, z, th.pillar());
+                    }
+                }
+            }
+        }
+        int cx = (rm.minX + rm.maxX) / 2, cz = (rm.minZ + rm.maxZ) / 2;
+        switch (r.nextInt(3)) {
+            case 0 -> {
+                for (int x = rm.minX + 3; x <= rm.maxX - 3; x += 4) {
+                    for (int z = rm.minZ + 3; z <= rm.maxZ - 3; z += 4) {
+                        if ((Math.abs(x - cx) > 1 || Math.abs(z - cz) > 1) && !nearDoor(rm, new BlockPos(x, y0 + 1, z))) {
+                            for (int y = y0 + 1; y < y1; y++) {
+                                set(level, x, y, z, th.pillar());
+                            }
+                        }
+                    }
+                }
+            }
+            case 1 -> {
+                for (int i = 0; i < 4; i++) {
+                    int x = rm.minX + 1 + r.nextInt(Math.max(1, rm.maxX - rm.minX - 1)), z = rm.minZ + 1 + r.nextInt(Math.max(1, rm.maxZ - rm.minZ - 1));
+                    if (nearDoor(rm, new BlockPos(x, y0 + 1, z)) || (Math.abs(x - cx) <= 1 && Math.abs(z - cz) <= 1)) {
+                        continue;
+                    }
+                    for (int dx = -1; dx <= 1; dx++) {
+                        for (int dz = -1; dz <= 1; dz++) {
+                            if (r.nextInt(3) > 0) {
+                                set(level, x + dx, y0 + 1, z + dz, pick(th.wall(), r));
+                            }
+                        }
+                    }
+                    set(level, x, y0 + 2, z, pick(th.wall(), r));
+                }
+            }
+            default -> {
+                BlockState fire = Blocks.CAMPFIRE.defaultBlockState();
+                for (int a = -1; a <= 1; a += 2) {
+                    int x = (rm.maxX - rm.minX) >= (rm.maxZ - rm.minZ) ? cx + a * 3 : cx, z = (rm.maxX - rm.minX) >= (rm.maxZ - rm.minZ) ? cz : cz + a * 3;
+                    set(level, x, y0 + 1, z, th.pillar());
+                    set(level, x, y0 + 2, z, fire);
                 }
             }
         }
@@ -348,6 +593,9 @@ public final class DungeonBuilder {
     private static void decorate(ServerLevel level, Dungeon.Room rm, Theme th, RandomSource r) {
         if (rm.start) {
             return;
+        }
+        if (!rm.master) {
+            dress(level, rm, th, r);
         }
         int n = 4 + r.nextInt(5);
         for (int i = 0; i < n; i++) {

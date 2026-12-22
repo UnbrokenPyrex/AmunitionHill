@@ -122,6 +122,9 @@ public final class DungeonRun {
                     }
                 }
             }
+            if (room.kind == Dungeon.Room.RUNES && !room.master) {
+                runes(level, d, room, inside, now);
+            }
             if (room.master) {
                 LivingEntity boss = d.boss == null ? null : level.getEntity(d.boss) instanceof LivingEntity le ? le : null;
                 if (bar != null) {
@@ -169,6 +172,60 @@ public final class DungeonRun {
             }
         }
         DungeonData.get(level.getServer()).setDirty();
+    }
+
+    /** Rune halls' marks waiting to go off: where, and the game time they burn. */
+    private static final Map<Long, List<long[]>> RUNE_MARKS = new HashMap<>();
+
+    /**
+     * A rune hall, while its fight is on: every few seconds the runes under some of you (and elsewhere) light, and a
+     * moment later burn. Step off a lit rune. The gate's own dead are not touched by them.
+     */
+    private static void runes(ServerLevel level, Dungeon d, Dungeon.Room room, List<ServerPlayer> inside, long now) {
+        long key = ((long) d.id << 8) | d.rooms.indexOf(room);
+        List<long[]> marks = RUNE_MARKS.computeIfAbsent(key, k -> new ArrayList<>());
+        int color = d.tier.color;
+        if (now % 50L == 0L) {
+            List<BlockPos> at = new ArrayList<>();
+            for (ServerPlayer sp : inside) {
+                if (room.inside().contains(sp.position())) {
+                    at.add(sp.blockPosition());
+                }
+            }
+            for (int i = 0; i < 2 + d.tier.ordinal(); i++) {
+                BlockPos p = spot(level, room);
+                at.add(p);
+            }
+            for (BlockPos p : at) {
+                com.dusklegion.boss.Telegraph.circle(level, new net.minecraft.world.phys.Vec3(p.getX() + 0.5D, room.floorY + 1.0D, p.getZ() + 0.5D),
+                        1.8F, 30, color);
+                marks.add(new long[]{p.asLong(), now + 30L});
+            }
+        }
+        for (java.util.Iterator<long[]> it = marks.iterator(); it.hasNext(); ) {
+            long[] m = it.next();
+            if (now < m[1]) {
+                continue;
+            }
+            it.remove();
+            BlockPos p = BlockPos.of(m[0]);
+            double cx = p.getX() + 0.5D, cz = p.getZ() + 0.5D;
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(cx - 1.8D, room.floorY, cz - 1.8D,
+                    cx + 1.8D, room.floorY + 3.0D, cz + 1.8D))) {
+                if (e.getPersistentData().contains(TAG) || e.distanceToSqr(cx, e.getY(), cz) > 1.8D * 1.8D) {
+                    continue;
+                }
+                e.hurt(level.damageSources().magic(), 3.0F + d.tier.ordinal() * 1.5F);
+                e.setDeltaMovement(e.getDeltaMovement().add(0.0D, 0.5D, 0.0D));
+                e.hurtMarked = true;
+            }
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, cx, room.floorY + 1.2D, cz, 18, 0.6D, 0.4D, 0.6D, 0.03D);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT, cx, room.floorY + 1.5D, cz, 20, 0.5D, 0.6D, 0.5D, 0.5D);
+            level.playSound(null, p, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 0.8F, 0.6F);
+        }
+        if (room.state != 1) {
+            RUNE_MARKS.remove(key);
+        }
     }
 
     /** A vault hall, cleared: a chest of the gate's spoils rises where its dead fell. */
@@ -290,6 +347,32 @@ public final class DungeonRun {
                     old.removeAllPlayers();
                 }
             }
+        }
+        if (room.kind == Dungeon.Room.WATCHERS && !room.master) {
+            // the gallery's stone knights step down from their plinths; a few of the gate's dead come with them
+            List<BlockPos> plinths = DungeonBuilder.plinths(room);
+            java.util.Collections.shuffle(plinths, new java.util.Random(d.seed ^ index));
+            int n = Math.min(plinths.size(), 4 + t.ordinal());
+            for (int i = 0; i < n; i++) {
+                BlockPos at = plinths.get(i);
+                Mob w = summon(level, d, room, "dusklegion:gate_watcher", 0, at, inside);
+                if (w != null) {
+                    w.setYRot(at.getZ() > room.centre().getZ() || at.getX() > room.centre().getX() ? 180.0F : 0.0F);
+                    room.mobs.add(w.getUUID());
+                    level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+                            Blocks.STONE_BRICKS.defaultBlockState()), at.getX() + 0.5D, at.getY() + 1.0D, at.getZ() + 0.5D, 20, 0.3D, 0.8D, 0.3D, 0.05D);
+                }
+            }
+            count = Math.max(1, count / 3);
+            for (ServerPlayer sp : inside) {
+                sp.displayClientMessage(Component.translatable("message.dusklegion.watchers"), true);
+            }
+            DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {}: the statues stir ({})", d.id, index, n);
+        } else if (room.kind == Dungeon.Room.RUNES && !room.master) {
+            for (ServerPlayer sp : inside) {
+                sp.displayClientMessage(Component.translatable("message.dusklegion.runes"), true);
+            }
+            DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {}: the runes wake", d.id, index);
         }
         for (int i = 0; i < count; i++) {
             BlockPos at = spot(level, room);
