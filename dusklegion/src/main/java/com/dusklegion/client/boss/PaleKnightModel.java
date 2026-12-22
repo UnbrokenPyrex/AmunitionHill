@@ -128,5 +128,6 @@ public class PaleKnightModel extends HierarchicalModel<PaleKnight> {
         this.animate(e.anims[PaleKnight.COMBO], COMBO, age);
         this.animate(e.anims[GateBoss.STAGGER], STAGGER, age);
         this.animate(e.anims[GateBoss.RAGE], RAGE, age);
+        this.animate(e.anims[GateBoss.SPAWN], RAGE, age);
     }
 }

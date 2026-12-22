@@ -120,5 +120,6 @@ public class SunscarredModel extends HierarchicalModel<Sunscarred> {
         this.animate(e.anims[Sunscarred.CHARGE], CHARGE, age);
         this.animate(e.anims[GateBoss.STAGGER], STAGGER, age);
         this.animate(e.anims[GateBoss.RAGE], RAGE, age);
+        this.animate(e.anims[GateBoss.SPAWN], RAGE, age);
     }
 }

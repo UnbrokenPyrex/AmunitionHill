@@ -1319,6 +1319,7 @@ jobs:
             grep -q "Dusk Legion boss: a $b stands up" "$LOG" || { echo "::error::the $b was not spawned"; exit 1; }
           done
           grep -q "Dusk Legion boss: .* begins move" "$LOG" || { echo "::error::no boss began a move"; exit 1; }
+          grep -q "Dusk Legion boss: .* rises to fight" "$LOG" || { echo "::error::no boss rose to fight on first sight"; exit 1; }
           grep -q "Dusk Legion boss: .* rages into phase 2" "$LOG" || { echo "::error::the Pale Knight did not rage below half"; exit 1; }
           grep -q "Dusk Legion boss: .* staggers" "$LOG" || { echo "::error::the stagger did not happen"; exit 1; }
           grep -q "a daily quest arrives for TycoonCI" "$LOG" || { echo "::error::no daily quest arrived"; exit 1; }

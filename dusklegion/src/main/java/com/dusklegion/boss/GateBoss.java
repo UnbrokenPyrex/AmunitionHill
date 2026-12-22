@@ -73,6 +73,9 @@ public abstract class GateBoss extends Monster {
     protected float poise;
     private int poiseCalm;
     private int rageTick = -1;
+    /** The first sight of a foe: it rises and roars before it fights (-1: not now). */
+    private int introTick = -1;
+    private boolean introduced;
     private int staggerTick = -1;
     private int lastMoveId = -1;
     @Nullable
@@ -226,6 +229,10 @@ public abstract class GateBoss extends Monster {
             rage();
             return;
         }
+        if (this.introTick >= 0) {
+            intro();
+            return;
+        }
         if (this.staggerTick >= 0) {
             if (++this.staggerTick >= 60) {
                 this.staggerTick = -1;
@@ -251,6 +258,14 @@ public abstract class GateBoss extends Monster {
             return;
         }
         if (target == null) {
+            return;
+        }
+        if (!this.introduced && !shadow()) {
+            this.introduced = true;
+            this.introTick = 0;
+            this.getNavigation().stop();
+            faceTo(target.position());
+            startMove(SPAWN);
             return;
         }
         float[] ph = phases();
@@ -343,6 +358,8 @@ public abstract class GateBoss extends Monster {
             if (a.id() == id) {
                 this.rageTick = -1;
                 this.staggerTick = -1;
+                this.introTick = -1;
+                this.introduced = true;
                 begin(a, getTarget());
                 return true;
             }
@@ -423,8 +440,26 @@ public abstract class GateBoss extends Monster {
         }
     }
 
+    /** It rises: a roar, embers, and nothing hurts it until it has its feet. */
+    private void intro() {
+        int t = this.introTick++;
+        ServerLevel sl = (ServerLevel) level();
+        if (t == 0) {
+            playSound(rageSound(), 1.6F, 0.8F);
+            DuskLegion.LOGGER.info("Dusk Legion boss: {} rises to fight", getName().getString());
+        }
+        if (t % 4 == 0) {
+            sl.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 0.2D, getZ(), 6, getBbWidth() * 0.7D, 0.1D, getBbWidth() * 0.7D, 0.02D);
+        }
+        if (t >= 46) {
+            this.introTick = -1;
+            this.pause = 6;
+            endMove();
+        }
+    }
+
     public boolean raging() {
-        return this.rageTick >= 0 || move() == RAGE;
+        return this.rageTick >= 0 || this.introTick >= 0 || move() == RAGE || move() == SPAWN;
     }
 
     public boolean staggered() {
@@ -669,12 +704,14 @@ public abstract class GateBoss extends Monster {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("BossPhase", phase());
+        tag.putBoolean("BossIntroduced", this.introduced);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.entityData.set(PHASE, tag.getInt("BossPhase"));
+        this.introduced = tag.getBoolean("BossIntroduced");
     }
 
     /** Claims movement and looking while it has a target, so no wandering goal pulls it away mid-fight. */

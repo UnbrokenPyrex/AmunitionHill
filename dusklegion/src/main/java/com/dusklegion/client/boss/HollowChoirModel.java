@@ -110,5 +110,6 @@ public class HollowChoirModel extends HierarchicalModel<HollowChoir> {
         this.animate(e.anims[HollowChoir.WRAITHS], WRAITHS, age);
         this.animate(e.anims[GateBoss.STAGGER], STAGGER, age);
         this.animate(e.anims[GateBoss.RAGE], RAGE, age);
+        this.animate(e.anims[GateBoss.SPAWN], RAGE, age);
     }
 }
