@@ -758,19 +758,21 @@ jobs:
               echo "tp TycoonCI $((x - 6)).5 -50 $((300 - 8)).5 facing $((x + 9)) -60 $((300 + 7))" | cmd
               shot "13${n}_wasteland_$x" 6
             done
-            # the new structures: a forward firebase, a radio tower, an ammunition depot
-            echo "place template tacztycoon:firebase 800 -61 300" | cmd
-            echo "place template tacztycoon:radio_tower 840 -61 300" | cmd
-            echo "place template tacztycoon:ammo_depot 870 -61 300" | cmd
-            sleep 8
+            # the new structures: a forward firebase, a radio tower, an ammunition depot (each placed once its ground is loaded)
             echo "tp TycoonCI 795.5 -48 292.5 facing 810 -60 310" | cmd
-            shot 138_firebase 6
+            sleep 4
+            echo "place template tacztycoon:firebase 800 -61 300" | cmd
+            shot 142_firebase 5
             echo "tp TycoonCI 833.5 -50 290.5 facing 846 -45 306" | cmd
-            shot 139_radio_tower 5
+            sleep 4
+            echo "place template tacztycoon:radio_tower 840 -61 300" | cmd
+            shot 143_radio_tower 5
             echo "tp TycoonCI 866.5 -54 296.5 facing 882 -60 306" | cmd
-            shot 140_ammo_depot 5
+            sleep 4
+            echo "place template tacztycoon:ammo_depot 870 -61 300" | cmd
+            shot 144_ammo_depot 5
             echo "tp TycoonCI 875.5 -60 306.5 facing 890 -59 306" | cmd
-            shot 141_ammo_depot_inside 4
+            shot 145_ammo_depot_inside 4
             # 7.14: fire support
             echo "gamemode creative TycoonCI" | cmd
             echo "time set 6000" | cmd
