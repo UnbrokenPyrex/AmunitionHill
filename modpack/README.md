@@ -55,6 +55,10 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   ever comes out of it, and it simply closes when its time is up. Gates can carry omens (Frenzied, Ironclad, Swarming,
   Dreadful, Gilded); inside wait a named lieutenant, a shrine that blesses you and sometimes a vault; every master leaves a
   Gate Sigil to feed to a shadow. Two new arts: Grave Tide (level 45) and Eclipse (level 55).
+  The Pale, Amber and Violet masters (the Pale Knight, the Sunscarred, the Hollow Choir) are fought like souls bosses:
+  every blow is marked on the ground before it lands, **Left Alt** dashes through a swing untouched, hitting one as it
+  recovers staggers it, and below half its health it rages into a second phase with new moves. The **System** speaks in
+  blue windows (levels, skills, hunter ranks E to S) and sets a daily quest each day, with a penalty if it runs out.
 - **Market demand:** the Arms Dealer wants three guns more each day (+50%), shown beside his screen.
 - **A new look for the Tycoon screens:** gunmetal and brass, a rolling money counter with +$ / -$ popups, mastery chevrons on gun icons.
 - **New world events:** a Radio Relay to hold while the dead come for its signal, and a Bounty Target, a named commander
@@ -100,7 +104,8 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   mode, V melee and zoom, Z attachments) and the quest book (U) work: Villager Recruits uses `;` (commands), `'`
   (team) and `,` (map), Simple Voice Chat's menu is F6 and its group menu `.`, Vein Mining is held on `` ` ``,
   PneumaticCraft's armor options `\`, Create Jetpack's toggle `[`, the Open Parties and Claims party screen `-`, and
-  ParCool's dodge, breakfall and wall run Left Alt.
+  ParCool's breakfall and wall run Left Alt. Left Alt is also Dusk Legion's **Dash** (it takes the place of ParCool's
+  dodge, which starts unbound: the Dash is the dodge that lets a boss's blow pass through you).
   A few that are rarely needed (Curios, Xaero's waypoint keys, Oculus' shader keys, voice mute) start unbound. They are
   only defaults (config/defaultoptions/keybindings.txt): change them any time in Controls.
 

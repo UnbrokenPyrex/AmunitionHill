@@ -296,6 +296,11 @@ levelling for the player, and a legion of the risen dead.
   between dimensions, rest for a minute when they fall, and never hurt you, villagers or your pets.
 - **Abilities** from level 10: Shadow Step, Rallying Mark, Ashen Veil, Exchange, Dread Cry, Arise, Umbral Surge, Grave Tide and Eclipse. Hold **X** and
   press **1-4** to use the four on your ability bar (shown next to the level emblem, with cooldowns).
+- **Gates and their masters**: dungeons of sealed halls behind a ring of dark. The masters are fought like souls bosses:
+  every blow shows on the ground before it lands, **Dash** (Left Alt) steps through a swing untouched, hitting a master
+  while it recovers breaks its poise and staggers it, and below half its health it rages into a second phase.
+- **The System**: blue windows for every level, skill, rank and warning; hunter ranks from E to S; a daily quest with a
+  penalty if it runs out.
 - **The Legion screen** (**J**): spend points, set your ability bar, and summon, dismiss or release each shadow. **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
 - A **Dusk Legion** quest chapter, 11 advancements and two Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec).
 
