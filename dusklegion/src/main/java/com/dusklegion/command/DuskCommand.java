@@ -83,9 +83,6 @@ public final class DuskCommand {
                                     com.dusklegion.shadow.Legion.dismissAll(EntityArgument.getPlayer(ctx, "player"), false);
                                     return 1;
                                 }))))
-                        .then(Commands.literal("penalty").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
-                            return com.dusklegion.progress.Penalty.send(EntityArgument.getPlayer(ctx, "player")) ? 1 : 0;
-                        })))
                         .then(Commands.literal("quest").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("finish").executes(ctx -> {
                                     com.dusklegion.progress.DailyQuest.finishNow(EntityArgument.getPlayer(ctx, "player"));

@@ -197,11 +197,8 @@ at 70; it shows beside your title on the HUD. Gates carry ranks too (Pale E, Amb
 
 From level 2 a **daily quest** arrives every in-game day, *Discipline of the Dusk*: sprint so far, defeat so many hostiles
 (your shadows' kills count), crouch and jump so many times (more as you climb). Its window sits at the right of the screen.
-Finish it in time for experience and a stat point (two every seventh day in a row). Let it run out and the penalty
-follows. From level 5 the System takes you to the **Penalty Zone**, the Sands of Penance: a ring of sand under a dead sky
-where you must survive two minutes while the sand-dead come over the walls and burrowers burst out of marked ground under
-you. Live, and you are set back down where you were; fall, and you wake at your bed. Below level 5 the penalty is the
-**Hunter's Fatigue**: five minutes slowed and weakened. Logging out pauses nothing, but a quest that ran out while you were
+Finish it in time for experience and a stat point (two every seventh day in a row). Let it run out and the **Hunter's
+Fatigue** follows: five minutes slowed and weakened. Logging out pauses nothing, but a quest that ran out while you were
 away is simply replaced.
 
 ## Abilities
@@ -233,7 +230,7 @@ you lack the Umbra for, and says why a press did nothing.
 `/dusk admin gate <player> <colour> <omens>` (omens as a number: 1 Frenzied, 2 Ironclad, 4 Swarming, 8 Dreadful, 16 Gilded, added up),
 `/dusk admin hall <player> <n|master|lieutenant|shrine|vault|watchers|runes>` (to a hall of the dungeon they are in),
 `/dusk admin boss <player> <pale_knight|sunscarred|hollow_choir|red_maw|nhaal>` (one stands up in front of them),
-`/dusk admin penalty <player>` (to the Penalty Zone), `/dusk admin legion <player> <summon|dismiss>`,
+`/dusk admin legion <player> <summon|dismiss>`,
 `/dusk admin bossmove <player> <move>` (the nearest boss uses that move; 60 staggers it), `/dusk admin quest <player> <finish|expire>`,
 `/dusk admin arise <player>`, `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,
 `/dusk admin raise <mob> <owner uuid>`, `/dusk admin umbra <player>`.
@@ -243,7 +240,7 @@ you lack the Umbra for, and says why a press did nothing.
 `config/dusklegion-common.toml` (server): `xpRate`, `levelCap`, `pointsPerLevel`, `bindUnlockLevel`, `echoSeconds`,
 `bindChanceScale`, `restSeconds`, `shadowsHurtPlayers`, `shadowExplosionsBreakBlocks`, `unbindable` (mob ids),
 `bossMinLevel`, `maxField` and `undeadScent` (the zombie's gift: off makes the dead notice you from 16 blocks); under
-`[system]`: `dailyQuest`, `questPenalty` and `penaltyZone`; under `[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
+`[system]`: `dailyQuest` and `questPenalty`; under `[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
 
 `config/dusklegion-client.toml`: `hud` (the level and Umbra bars), `hudCorner`, `hudX` and `hudY` (move the bars clear of
 another mod's display), `questTracker` (the daily quest's window), `shadowEyes` (ember eyes and ash, off for slow machines with a big legion) and `whispers`.

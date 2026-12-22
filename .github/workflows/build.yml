@@ -1260,11 +1260,7 @@ jobs:
             sleep 5.5
             echo "dusk admin quest TycoonCI expire" | cmd
             shot 257_quest_penalty 1.5
-            # level 40: the System takes the player to the Penalty Zone (the Sands of Penance) to survive two minutes
-            shot 258_penalty_zone 5
-            shot 259_penalty_zone_b 6
-            echo "execute in minecraft:overworld run tp TycoonCI 1300.5 -60 1290.5" | cmd
-            sleep 2
+            sleep 4
             echo "effect clear TycoonCI" | cmd
             echo "gamemode creative TycoonCI" | cmd
             # the Ammo Pouch: open it (a box of 9mm and one of 5.56 inside), then an empty Glock reloads out of it
@@ -1426,7 +1422,7 @@ jobs:
           grep -q "a daily quest arrives for TycoonCI" "$LOG" || { echo "::error::no daily quest arrived"; exit 1; }
           grep -q "TycoonCI completes the daily quest" "$LOG" || { echo "::error::the daily quest did not complete"; exit 1; }
           grep -q "TycoonCI fails the daily quest" "$LOG" || { echo "::error::the daily quest did not fail when it ran out"; exit 1; }
-          grep -q "TycoonCI is taken to the penalty zone" "$LOG" || { echo "::error::failing the quest at level 40 did not open the Penalty Zone"; exit 1; }
+          if grep -q "penalty zone" "$LOG"; then echo "::error::there is no Penalty Zone any more"; exit 1; fi
           grep -q "Dusk Legion boss: a nhaal stands up" "$LOG" || { echo "::error::Nhaal was not spawned"; exit 1; }
           grep -q "Varkath the Red Maw begins move" "$LOG" || { echo "::error::the Crimson gate's master is not the Red Maw (or it never moved)"; exit 1; }
           grep -q "the statues stir" "$LOG" || { echo "::error::the Watchers' gallery did not wake"; exit 1; }

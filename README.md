@@ -303,7 +303,7 @@ levelling for the player, and a legion of the risen dead.
   every blow shows on the ground before it lands, **Dash** (Left Alt) steps through a swing untouched, hitting a master
   while it recovers breaks its poise and staggers it, and below half its health it rages into a second phase.
 - **The System**: blue windows for every level, skill, rank and warning; hunter ranks from E to S; a daily quest, and the
-  Penalty Zone (two minutes to survive in the Sands of Penance) if it runs out.
+  Hunter's Fatigue if it runs out.
 - **Dungeons**: round master arenas, dressed halls, galleries of stone Watchers that move only while no one looks at
   them, and rune halls whose floors burn.
 - **The Legion screen** (**J**): spend points, set your ability bar, and summon, dismiss or release each shadow. **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
