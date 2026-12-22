@@ -18,6 +18,8 @@ public final class WorldEvent {
     public static final int PLACED = 1;
     /** Guards are out. */
     public static final int GUARDED = 2;
+    /** Over (a relay's uplink done): taken off the list on the next pass. */
+    public static final int FINISHED = 9;
 
     public final UUID id;
     public final WorldEventType type;

@@ -111,6 +111,10 @@ public final class ClientForgeEvents {
                 ? Component.translatable("tooltip.tacztycoon.sell_value_stack", Money.format(each), Money.format(each * stack.getCount()))
                 : Component.translatable("tooltip.tacztycoon.sell_value", Money.format(each));
         event.getToolTip().add(line.copy().withStyle(ChatFormatting.DARK_GREEN));
+        if (com.tacztycoon.economy.MarketDemand.inDemand(stack)) {
+            event.getToolTip().add(Component.translatable("tooltip.tacztycoon.in_demand",
+                    Math.round(com.tacztycoon.economy.MarketDemand.bonus() * 100.0D)).withStyle(ChatFormatting.GOLD));
+        }
     }
 
     @SubscribeEvent

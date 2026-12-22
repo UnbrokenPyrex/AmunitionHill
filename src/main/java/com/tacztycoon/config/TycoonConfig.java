@@ -85,6 +85,8 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.IntValue bountyFromDay;
         public final ForgeConfigSpec.IntValue relayFromDay;
         public final ForgeConfigSpec.IntValue relayHoldSeconds;
+        public final ForgeConfigSpec.IntValue demandGuns;
+        public final ForgeConfigSpec.DoubleValue demandBonus;
         public final ForgeConfigSpec.DoubleValue eventRewardMultiplier;
         // base defence (defence/)
         public final ForgeConfigSpec.BooleanValue hordeBreaching;
@@ -136,6 +138,10 @@ public final class TycoonConfig {
                     .defineInRange("rankBonusPerRank", 0.05D, 0.0D, 10.0D);
             shippingCrateRate = b.comment("Share of the price paid for items fed into a Shipping Crate (automation tax).")
                     .defineInRange("shippingCrateRate", 0.75D, 0.0D, 10.0D);
+            demandGuns = b.comment("Market demand: how many guns the Arms Dealer wants more of each day (0 turns it off).")
+                    .defineInRange("demandGuns", 3, 0, 20);
+            demandBonus = b.comment("Market demand: extra paid for a gun in demand that day. 0.5 = +50%.")
+                    .defineInRange("demandBonus", 0.5D, 0.0D, 10.0D);
             rankThresholdMultiplier = b.comment("Multiplier on the lifetime earnings needed for each rank (5k / 40k / 200k / 1M).")
                     .defineInRange("rankThresholdMultiplier", 1.0D, 0.0D, 1000.0D);
             prestigeBonus = b.comment("Permanent extra sell bonus per prestige level (/tycoon prestige at the top rank). 0.10 = +10% each.")

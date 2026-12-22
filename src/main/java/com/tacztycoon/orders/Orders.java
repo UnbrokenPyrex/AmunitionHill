@@ -104,7 +104,7 @@ public class Orders extends SavedData {
                 continue;
             }
             ItemStack probe = probe(t.item(), t.nbt());
-            if (!TaczCompat.isAvailable(probe) || PriceTable.server().unitCents(probe) <= 0) {
+            if (!TaczCompat.isAvailable(probe) || PriceTable.server().baseCents(probe) <= 0) {
                 continue;
             }
             pool.add(t);
@@ -127,7 +127,7 @@ public class Orders extends SavedData {
         o.item = t.item();
         o.nbt = t.nbt() == null ? null : t.nbt().copy();
         o.amount = t.min() + rnd.nextInt(t.max() - t.min() + 1);
-        long unit = PriceTable.server().unitCents(probe(o.item, o.nbt));
+        long unit = PriceTable.server().baseCents(probe(o.item, o.nbt));
         double mult = (0.6D + rnd.nextDouble() * 0.5D) * TycoonConfig.COMMON.orderRewardMultiplier.get();
         o.reward = Math.max(100L, Math.round(unit * o.amount * mult / 100.0D) * 100L);
         o.due = today(server) + 2 + rnd.nextInt(3);
@@ -210,7 +210,7 @@ public class Orders extends SavedData {
         Order o = new Order();
         o.item = item;
         o.amount = amount;
-        o.reward = Math.max(100L, PriceTable.server().unitCents(new ItemStack(item)) * amount);
+        o.reward = Math.max(100L, PriceTable.server().baseCents(new ItemStack(item)) * amount);
         o.due = today(server) + 3;
         o.client = 0;
         list.add(o);

@@ -163,6 +163,7 @@ The **Drafting Table** now runs jobs: right-click a blueprint in its list to mak
 
 ## Delivery orders, companies and the player market
 
+* **Market demand.** Each day the Arms Dealer wants three guns more than the rest and pays **+50%** for them, at his counter and through Shipping Crates (`economy.demandGuns`, `economy.demandBonus`). The day's picks come from the world seed, so everyone on a server sees the same list; it changes at dawn. They show in a panel beside the Arms Dealer's screen, with their prices, and in a gun's tooltip.
 * **Delivery orders.** Traders ask for a set amount of something (ammo, parts, guns, grenades, armour) by a deadline and pay a **bonus** on top of the normal price when it is complete. Everything you sell counts (Arms Dealer, Shipping Crates), or hand items in at the **Order Board**. 3 orders at a time (5 with a Contractor License); they refresh every dawn. `/tycoon orders` opens the board anywhere.
 * **Companies.** `/tycoon company create <name>` ($5,000) founds a company with a shared account; invite players, deposit, withdraw (owner), and set a **payroll share** (0-50% of every member's sales goes to the company and still counts towards their own rank). The company account shows under your balance.
 * **Player market.** Hold an item and `/tycoon market sell <price>` (or sneak-use a **Trading Post** with it). Anyone can buy it at a Trading Post or with `/tycoon market` (click twice to buy); sellers are paid even when offline, minus a 5% fee.

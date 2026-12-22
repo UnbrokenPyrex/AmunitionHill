@@ -259,6 +259,13 @@ public class LegionScreen extends Screen {
                 GuiDraw.bar(g, cx + 4, cy + 59, 46, 2, e.health() / Math.max(1.0F, e.maxHealth()),
                         e.deployed() ? 0xFFE07A6A : 0xFF8A5A5A, e.deployed() ? 0xFFB8403A : 0xFF5A3A3A);
             }
+            // its way to the next rank: a thin brass line under the health bar
+            int[] rk = com.dusklegion.data.Progression.RANK_KILLS;
+            int r0 = Mth.clamp(e.rank(), 0, rk.length - 1);
+            float toward = r0 + 1 < rk.length ? (e.kills() - rk[r0]) / (float) Math.max(1, rk[r0 + 1] - rk[r0]) : 1.0F;
+            g.fill(cx + 4, cy + 61, cx + 50, cy + 62, 0x60000000);
+            g.fill(cx + 4, cy + 61, cx + 4 + Math.round(46 * Mth.clamp(toward, 0.0F, 1.0F)), cy + 62,
+                    r0 + 1 < rk.length ? 0xFFC9A052 : GuiDraw.EMBER_HOT);
             if (e.deployed()) {
                 GuiDraw.diamond(g, cx + 48, cy + 6, 2.5F, e.temp() ? GuiDraw.EMBER_HOT : e.submerged() ? 0xFF9C8BFF : 0xFFFFC46B);
             }

@@ -93,6 +93,10 @@ public final class WorldEventManager {
                     if (ev.stage == WorldEvent.GUARDED) {
                         changed |= advance(ow, ev, now); // a bounty's bar and a relay's uplink carry on
                     }
+                    if (ev.stage == WorldEvent.FINISHED) {
+                        it.remove();
+                        changed = true;
+                    }
                     continue; // someone is fighting for it: let them finish
                 }
                 it.remove();
@@ -101,6 +105,10 @@ public final class WorldEventManager {
                 continue;
             }
             changed |= advance(ow, ev, now);
+            if (ev.stage == WorldEvent.FINISHED) {
+                it.remove(); // done during its own tick (a relay): off the list here, not inside the loop's iteration
+                changed = true;
+            }
         }
         if (TycoonConfig.COMMON.eventsEnabled.get() && !ow.players().isEmpty()) {
             if (d.next == 0L) {
@@ -575,7 +583,7 @@ public final class WorldEventManager {
     private static void relayDone(ServerLevel ow, WorldEvent ev) {
         MinecraftServer server = ow.getServer();
         WorldEventData d = WorldEventData.get(server);
-        d.events.remove(ev);
+        ev.stage = WorldEvent.FINISHED; // the tick loop takes it off the list
         Player p = ow.getNearestPlayer(ev.target.getX() + 0.5D, ev.target.getY(), ev.target.getZ() + 0.5D, 24.0D, false);
         ServerPlayer sp = p instanceof ServerPlayer s ? s : null;
         finish(server, ev, sp != null);
@@ -588,7 +596,6 @@ public final class WorldEventManager {
             drop(ow, LOOT_SUPPLY, ev.target.above(), sp);
             pay(server, ev, sp);
         }
-        syncAll(server);
     }
 
     private static void drop(ServerLevel ow, ResourceLocation table, BlockPos pos, ServerPlayer player) {

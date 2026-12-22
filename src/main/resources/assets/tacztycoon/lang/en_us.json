@@ -1374,5 +1374,8 @@
   "message.tacztycoon.event.relay": "A radio relay came down %s m %s of you (%s, %s). Stand by it while it uplinks; its signal will draw the dead. Hold it and the net pays.",
   "bar.tacztycoon.bounty": "Bounty: %s",
   "bar.tacztycoon.relay": "Relay uplink %s%%",
-  "bar.tacztycoon.relay_paused": "Relay uplink %s%%: stand by the relay to carry on"
+  "bar.tacztycoon.relay_paused": "Relay uplink %s%%: stand by the relay to carry on",
+  "gui.tacztycoon.demand": "IN DEMAND TODAY",
+  "gui.tacztycoon.demand_sub": "The dealer pays +%s%% for these",
+  "tooltip.tacztycoon.in_demand": "In demand today: +%s%%"
 }

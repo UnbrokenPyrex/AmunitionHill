@@ -55,6 +55,8 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   ever comes out of it, and it simply closes when its time is up. Gates can carry omens (Frenzied, Ironclad, Swarming,
   Dreadful, Gilded); inside wait a named lieutenant, a shrine that blesses you and sometimes a vault; every master leaves a
   Gate Sigil to feed to a shadow. Two new arts: Grave Tide (level 45) and Eclipse (level 55).
+- **Market demand:** the Arms Dealer wants three guns more each day (+50%), shown beside his screen.
+- **A new look for the Tycoon screens:** gunmetal and brass, a rolling money counter with +$ / -$ popups, mastery chevrons on gun icons.
 - **New world events:** a Radio Relay to hold while the dead come for its signal, and a Bounty Target, a named commander
   of the armed undead with a price on his head.
 - **Ammo in your backpack works.** Keep ammo boxes in a Sophisticated Backpack: when your gun needs a reload and your
