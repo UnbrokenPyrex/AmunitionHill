@@ -109,6 +109,18 @@ public final class SystemWindows {
                 l.add(big(Component.translatable("system.dusklegion.penalty_name"), RED));
                 l.add(line("system.dusklegion.penalty"));
             }
+            case SystemPacket.PENALTY_ZONE -> {
+                head = "system.dusklegion.head.penalty";
+                warn = true;
+                l.add(line("system.dusklegion.penalty_zone_intro"));
+                l.add(big(Component.translatable("system.dusklegion.penalty_zone"), RED));
+                l.add(line("system.dusklegion.penalty_zone_goal", m.n() / 60, String.format(java.util.Locale.ROOT, "%02d", m.n() % 60)));
+                life = 6000L;
+            }
+            case SystemPacket.PENALTY_DONE -> {
+                head = "system.dusklegion.head.notice";
+                l.add(line("system.dusklegion.penalty_done"));
+            }
             case SystemPacket.BOSS -> {
                 head = "system.dusklegion.head.warning";
                 warn = true;

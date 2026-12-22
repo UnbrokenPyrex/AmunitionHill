@@ -18,7 +18,7 @@ public enum GateTier {
     CRIMSON("crimson", 0xE0443A, 30, 6,
             List.of("minecraft:wither_skeleton", "minecraft:blaze", "minecraft:piglin_brute", "minecraft:vindicator", "minecraft:husk"),
             List.of("tacztycoon:soldier_zombie", "tacztycoon:blaze_trooper"),
-            "minecraft:ravager", List.of("mowziesmobs:ferrous_wroughtnaut"), "Varkath the Red Maw", 340.0F, 2500L),
+            "dusklegion:red_maw", List.of(), "Varkath the Red Maw", 340.0F, 2500L),
     VIOLET("violet", 0xB070FF, 50, 7,
             List.of("minecraft:enderman", "minecraft:evoker", "minecraft:vindicator", "minecraft:witch", "minecraft:wither_skeleton"),
             List.of("tacztycoon:shock_trooper", "tacztycoon:frost_raider", "tacztycoon:juggernaut"),
@@ -26,7 +26,7 @@ public enum GateTier {
     BLACK("black", 0x8A5CFF, 70, 8,
             List.of("minecraft:wither_skeleton", "minecraft:enderman", "minecraft:evoker", "minecraft:piglin_brute", "minecraft:ravager"),
             List.of("tacztycoon:juggernaut", "tacztycoon:soul_reaper", "tacztycoon:demolisher"),
-            "minecraft:wither", List.of("tacztycoon:overlord"), "Nhaal, Who Waits Below", 720.0F, 15000L);
+            "dusklegion:nhaal", List.of(), "Nhaal, Who Waits Below", 720.0F, 15000L);
 
     public final String id;
     /** The colour of its ring (RGB). */

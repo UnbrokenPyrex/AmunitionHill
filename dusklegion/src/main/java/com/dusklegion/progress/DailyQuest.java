@@ -201,7 +201,9 @@ public final class DailyQuest {
     private static void fail(ServerPlayer sp, Profile p) {
         p.questStreak = 0;
         DuskData.dirty(sp.server);
-        if (DLConfig.COMMON.questPenalty.get()) {
+        if (DLConfig.COMMON.penaltyZone.get() && p.level >= 5 && Penalty.send(sp)) {
+            // the Sands of Penance (its own window)
+        } else if (DLConfig.COMMON.questPenalty.get()) {
             sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 6000, 0, false, false, true));
             sp.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 6000, 0, false, false, true));
             DLNetwork.sendTo(sp, new SystemPacket(SystemPacket.PENALTY, "", "", 0));

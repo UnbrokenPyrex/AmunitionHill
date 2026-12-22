@@ -1058,10 +1058,33 @@ jobs:
             sleep 1.5
             xdotool keydown shift; sleep 1.5; xdotool keyup shift; sleep 0.3
             shot 219c_dungeon_shrine 0.5
+            # a gallery of Watchers (they move only while no one looks), then a hall of burning runes
+            echo "dusk admin hall TycoonCI watchers" | cmd
+            shot 219d_dungeon_watchers 2.5
+            echo "execute as TycoonCI at TycoonCI run tp @s ~ ~ ~ ~180 ~" | cmd
+            sleep 2.5
+            echo "execute as TycoonCI at TycoonCI run tp @s ~ ~ ~ ~180 ~" | cmd
+            shot 219e_dungeon_watchers_closer 0.6
+            echo "dusk admin hall TycoonCI runes" | cmd
+            shot 219f_dungeon_runes 3.2
+            shot 219g_dungeon_runes_burn 1.4
             # the master's hall
             echo "dusk admin hall TycoonCI master" | cmd
             shot 220_dungeon_master 3.0
             shot 221_dungeon_master_fight 3.0
+            # the Red Maw: a pounce, the tail, the howl's geysers, a frenzy
+            echo "dusk admin bossmove TycoonCI 2" | cmd
+            shot 221b_maw_pounce 0.7
+            sleep 1.6
+            echo "dusk admin bossmove TycoonCI 3" | cmd
+            shot 221c_maw_tail 0.6
+            sleep 1.4
+            echo "dusk admin bossmove TycoonCI 5" | cmd
+            shot 221d_maw_howl 1.8
+            shot 221e_maw_geysers 0.6
+            sleep 1.0
+            echo "dusk admin bossmove TycoonCI 6" | cmd
+            shot 221f_maw_frenzy 1.0
             echo "kill @e[nbt={ForgeData:{dusklegion_gate_master:1b}}]" | cmd
             shot 222_dungeon_cleared 2.5
             # out through the way-out gate by the spoils
@@ -1179,6 +1202,36 @@ jobs:
             shot 254_choir_legion 3
             echo "kill @e[type=dusklegion:hollow_choir]" | cmd
             echo "kill @e[type=minecraft:vex]" | cmd
+            # Nhaal, the Black gate's master: three phases
+            echo "dusk admin legion TycoonCI dismiss" | cmd
+            sleep 2
+            spawnboss nhaal
+            shot 260_nhaal_intro 1.6
+            move nhaal 1
+            shot 261_nhaal_sweep 0.6
+            sleep 1.2
+            move nhaal 2
+            shot 262_nhaal_impale_tell 0.6
+            shot 263_nhaal_impale 0.7
+            sleep 1.2
+            move nhaal 3
+            shot 264_nhaal_grasp 1.0
+            sleep 1.4
+            move nhaal 6
+            shot 265_nhaal_starfall 0.6
+            shot 266_nhaal_starfall_b 0.8
+            sleep 1.6
+            move nhaal 5
+            shot 267_nhaal_legion 1.8
+            sleep 1.0
+            move nhaal 8
+            shot 268_nhaal_nova 1.4
+            sleep 2.2
+            move nhaal 7
+            shot 269_nhaal_eclipse 1.6
+            sleep 1.4
+            echo "kill @e[type=dusklegion:nhaal]" | cmd
+            sleep 1
             echo "fill 1298 -60 1286 1302 -58 1290 minecraft:air" | cmd
             echo "fill 1290 -60 1284 1310 -56 1310 minecraft:air replace minecraft:fire" | cmd
             echo "attribute TycoonCI minecraft:generic.knockback_resistance base set 0" | cmd
@@ -1192,7 +1245,11 @@ jobs:
             sleep 5.5
             echo "dusk admin quest TycoonCI expire" | cmd
             shot 257_quest_penalty 1.5
-            sleep 4
+            # level 40: the System takes the player to the Penalty Zone (the Sands of Penance) to survive two minutes
+            shot 258_penalty_zone 5
+            shot 259_penalty_zone_b 6
+            echo "execute in minecraft:overworld run tp TycoonCI 1300.5 -60 1290.5" | cmd
+            sleep 2
             echo "effect clear TycoonCI" | cmd
             echo "gamemode creative TycoonCI" | cmd
             # the Ammo Pouch: open it (a box of 9mm and one of 5.56 inside), then an empty Glock reloads out of it
@@ -1354,6 +1411,11 @@ jobs:
           grep -q "a daily quest arrives for TycoonCI" "$LOG" || { echo "::error::no daily quest arrived"; exit 1; }
           grep -q "TycoonCI completes the daily quest" "$LOG" || { echo "::error::the daily quest did not complete"; exit 1; }
           grep -q "TycoonCI fails the daily quest" "$LOG" || { echo "::error::the daily quest did not fail when it ran out"; exit 1; }
+          grep -q "TycoonCI is taken to the penalty zone" "$LOG" || { echo "::error::failing the quest at level 40 did not open the Penalty Zone"; exit 1; }
+          grep -q "Dusk Legion boss: a nhaal stands up" "$LOG" || { echo "::error::Nhaal was not spawned"; exit 1; }
+          grep -q "Varkath the Red Maw begins move" "$LOG" || { echo "::error::the Crimson gate's master is not the Red Maw (or it never moved)"; exit 1; }
+          grep -q "the statues stir" "$LOG" || { echo "::error::the Watchers' gallery did not wake"; exit 1; }
+          grep -q "the runes wake" "$LOG" || { echo "::error::the rune hall did not wake"; exit 1; }
           if grep -E "Exception ticking|Encountered an unexpected exception" server/logs/latest.log; then echo "::error::the server hit an exception"; exit 1; fi
           grep -q "Dusk Legion: shadows are kept off the minimap radar" client/logs/latest.log || echo "::warning::the minimap radar filter did not run (no Xaero's Minimap in this client)"
       - name: Check the vehicles (server log)

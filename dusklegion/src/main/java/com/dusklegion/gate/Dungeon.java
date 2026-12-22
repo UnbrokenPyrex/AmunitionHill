@@ -42,7 +42,7 @@ public class Dungeon {
     public int omens;
 
     public static class Room {
-        public static final int NORMAL = 0, SHRINE = 1, VAULT = 2, LIEUTENANT = 3;
+        public static final int NORMAL = 0, SHRINE = 1, VAULT = 2, LIEUTENANT = 3, WATCHERS = 4, RUNES = 5;
         public int minX, minZ, maxX, maxZ, floorY, height;
         public boolean start, master;
         /** A hall's kind: an ordinary fight, a quiet shrine, a fight with a vault behind it, a lieutenant's hall. */

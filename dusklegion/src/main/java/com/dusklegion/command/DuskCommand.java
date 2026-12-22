@@ -68,7 +68,9 @@ public final class DuskCommand {
                         .then(Commands.literal("boss").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("pale_knight").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "pale_knight")))
                                 .then(Commands.literal("sunscarred").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "sunscarred")))
-                                .then(Commands.literal("hollow_choir").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "hollow_choir")))))
+                                .then(Commands.literal("hollow_choir").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "hollow_choir")))
+                                .then(Commands.literal("red_maw").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "red_maw")))
+                                .then(Commands.literal("nhaal").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "nhaal")))))
                         .then(Commands.literal("bossmove").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("move", IntegerArgumentType.integer(1, 60)).executes(ctx -> bossMove(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "move"))))))
@@ -81,6 +83,9 @@ public final class DuskCommand {
                                     com.dusklegion.shadow.Legion.dismissAll(EntityArgument.getPlayer(ctx, "player"), false);
                                     return 1;
                                 }))))
+                        .then(Commands.literal("penalty").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
+                            return com.dusklegion.progress.Penalty.send(EntityArgument.getPlayer(ctx, "player")) ? 1 : 0;
+                        })))
                         .then(Commands.literal("quest").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("finish").executes(ctx -> {
                                     com.dusklegion.progress.DailyQuest.finishNow(EntityArgument.getPlayer(ctx, "player"));
@@ -95,6 +100,8 @@ public final class DuskCommand {
                                 .then(Commands.literal("lieutenant").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -2)))
                                 .then(Commands.literal("shrine").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -3)))
                                 .then(Commands.literal("vault").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -4)))
+                                .then(Commands.literal("watchers").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -5)))
+                                .then(Commands.literal("runes").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -6)))
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
                         .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
@@ -159,12 +166,24 @@ public final class DuskCommand {
         int i = n == -1 ? d.rooms.size() - 1 : Math.min(Math.max(0, n), d.rooms.size() - 1);
         if (n <= -2) {
             int kind = n == -2 ? com.dusklegion.gate.Dungeon.Room.LIEUTENANT : n == -3 ? com.dusklegion.gate.Dungeon.Room.SHRINE
+                    : n == -5 ? com.dusklegion.gate.Dungeon.Room.WATCHERS : n == -6 ? com.dusklegion.gate.Dungeon.Room.RUNES
                     : com.dusklegion.gate.Dungeon.Room.VAULT;
             i = -1;
             for (int k = 0; k < d.rooms.size(); k++) {
                 if (d.rooms.get(k).kind == kind) {
                     i = k;
                     break;
+                }
+            }
+            if (i < 0 && (kind == com.dusklegion.gate.Dungeon.Room.WATCHERS || kind == com.dusklegion.gate.Dungeon.Room.RUNES)) {
+                // none of that kind in this gate: the next untouched plain hall becomes one
+                for (int k = 1; k < d.rooms.size() - 1; k++) {
+                    com.dusklegion.gate.Dungeon.Room rm = d.rooms.get(k);
+                    if (rm.kind == com.dusklegion.gate.Dungeon.Room.NORMAL && rm.state == 0) {
+                        com.dusklegion.gate.DungeonBuilder.convert(sp.serverLevel(), d, rm, kind);
+                        i = k;
+                        break;
+                    }
                 }
             }
             if (i < 0) {
@@ -187,6 +206,8 @@ public final class DuskCommand {
         net.minecraft.world.entity.EntityType<?> type = switch (kind) {
             case "sunscarred" -> com.dusklegion.registry.DLEntities.SUNSCARRED.get();
             case "hollow_choir" -> com.dusklegion.registry.DLEntities.HOLLOW_CHOIR.get();
+            case "red_maw" -> com.dusklegion.registry.DLEntities.RED_MAW.get();
+            case "nhaal" -> com.dusklegion.registry.DLEntities.NHAAL.get();
             default -> com.dusklegion.registry.DLEntities.PALE_KNIGHT.get();
         };
         net.minecraft.world.entity.Entity e = type.create(sp.serverLevel());
@@ -199,7 +220,9 @@ public final class DuskCommand {
         sp.serverLevel().addFreshEntity(b);
         int tier = switch (kind) {
             case "sunscarred" -> 1;
+            case "red_maw" -> 2;
             case "hollow_choir" -> 3;
+            case "nhaal" -> 4;
             default -> 0;
         };
         com.dusklegion.network.DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.BOSS, b.nameKey(), "", tier));
