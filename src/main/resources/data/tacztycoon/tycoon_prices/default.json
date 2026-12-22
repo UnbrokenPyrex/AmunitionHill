@@ -452,6 +452,36 @@
     },
     {
       "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:judge\"}",
+      "price": 230
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:wasp\"}",
+      "price": 340
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:breacher\"}",
+      "price": 860
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:sentinel\"}",
+      "price": 935
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:bastion\"}",
+      "price": 3270
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:harbinger\"}",
+      "price": 3645
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:ember\"}",
       "price": 125
     },

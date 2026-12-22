@@ -62,6 +62,9 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   blue windows (levels, skills, hunter ranks E to S) and sets a daily quest each day; let it run out and it takes you to
   the Penalty Zone, two minutes to survive in the Sands of Penance. Dungeons have round master arenas, dressed halls, a
   gallery of stone Watchers that move only while no one looks, and rune halls whose floors burn.
+- **Six new guns and three new places:** the Judge (hand cannon), Wasp (SMG), Breacher (auto shotgun), Sentinel (carbine),
+  Bastion (150-round machine gun) and Harbinger (anti-materiel rifle) join Tycoon Arms; Forward Firebases, Radio Towers and
+  Ammunition Depots (racks of ammo crates) now generate in the world.
 - **Market demand:** the Arms Dealer wants three guns more each day (+50%), shown beside his screen.
 - **A new look for the Tycoon screens:** gunmetal and brass, a rolling money counter with +$ / -$ popups, mastery chevrons on gun icons.
 - **New world events:** a Radio Relay to hold while the dead come for its signal, and a Bounty Target, a named commander

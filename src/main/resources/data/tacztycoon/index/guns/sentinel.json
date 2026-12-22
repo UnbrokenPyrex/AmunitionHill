@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.sentinel.name",
+  "display": "tacztycoon:sentinel_display",
+  "data": "tacztycoon:sentinel_data",
+  "tooltip": "tacztycoon.gun.sentinel.desc",
+  "type": "rifle",
+  "sort": 815
+}

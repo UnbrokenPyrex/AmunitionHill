@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.wasp.name",
+  "display": "tacztycoon:wasp_display",
+  "data": "tacztycoon:wasp_data",
+  "tooltip": "tacztycoon.gun.wasp.desc",
+  "type": "smg",
+  "sort": 813
+}

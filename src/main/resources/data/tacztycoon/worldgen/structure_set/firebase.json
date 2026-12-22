@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "tacztycoon:firebase",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 87120366,
+    "spacing": 36,
+    "separation": 12
+  }
+}

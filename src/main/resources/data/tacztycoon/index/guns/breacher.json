@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.breacher.name",
+  "display": "tacztycoon:breacher_display",
+  "data": "tacztycoon:breacher_data",
+  "tooltip": "tacztycoon.gun.breacher.desc",
+  "type": "shotgun",
+  "sort": 814
+}

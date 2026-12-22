@@ -531,6 +531,42 @@
     },
     {
       "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:judge\"}",
+      "price": 2000,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:wasp\"}",
+      "price": 2000,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:breacher\"}",
+      "price": 8000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:sentinel\"}",
+      "price": 8000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:bastion\"}",
+      "price": 24000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:harbinger\"}",
+      "price": 24000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:ember\"}",
       "price": 500
     },

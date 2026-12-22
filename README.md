@@ -129,6 +129,9 @@ Abandoned arms-trade sites generate in new chunks, with loot chests full of **bl
 | **Blaze Forge** | The Nether | Elemental Arms blueprints, Blaze parts, an Arms Foundry (guarded by blazes) |
 | **Frozen Outpost** | Snowy biomes | Cryo parts, Glacier and Avalanche blueprints, cryo grenades |
 | **Lost Arms Vault** | Deep underground (follow a Vault Map) | Elite and **Legendary** blueprints, Legendary Cores, bricks of cash (guarded) |
+| **Forward Firebase** | Plains, savanna, deserts, taiga, badlands | Ammo by the crate, a military armoury, grenades; a watchtower with a spotlight, a truck wreck |
+| **Radio Tower** | Hills, meadows, plains, taiga, snowy plains | Intel and military parts, ammo, a crash-site cache under a red-lit mast |
+| **Ammunition Depot** | Plains, deserts, savanna, snowy plains, badlands | Racks of ammo crates, a military armoury, a sentry turret; a truck at the dock |
 
 Find one with `/locate structure tacztycoon:gun_shop` (and so on).
 
@@ -413,7 +416,7 @@ Turn this off with `removeGunSmithTableRecipes = false` (and `lockGunSmithTables
 
 ## Tycoon Arms
 
-Twelve **original** factory-line guns, each with its own 3D model and texture in TaCZ's style and tuned stats (they keep the base gun's sounds and animations). They work on every TaCZ version from 1.1.4. Build them in the Arms Fabricator with their blueprint, any parts and a signature item, or on Mechanical Crafters (a crafting table for Scrap ones). Blueprints are in the Shopkeeper's *Blueprints* tab.
+Eighteen **original** factory-line guns, each with its own 3D model and texture in TaCZ's style and tuned stats (they keep the base gun's sounds and animations). They work on every TaCZ version from 1.1.4. Build them in the Arms Fabricator with their blueprint, any parts and a signature item, or on Mechanical Crafters (a crafting table for Scrap ones). Blueprints are in the Shopkeeper's *Blueprints* tab.
 
 | Gun | Tier | Built on | Signature | Perks |
 |---|---|---|---|---|
@@ -429,6 +432,12 @@ Twelve **original** factory-line guns, each with its own 3D model and texture in
 | **Warden** | Military-Grade | RPK | 4x chain | x1.15 damage, 75-round mag, x0.85 recoil |
 | **Reaper** | Elite | MK14 EBR | 2x phantom membrane | x1.35 damage, pierce 2, 40% armour pierce |
 | **Goliath** | Elite | M107 Sniper Rifle | 1x anvil | x1.3 damage, pierce 4, 50% armour pierce |
+| **Judge** | Standard | Desert Eagle | 4x quartz | x1.35 damage, 9-round mag, x1.8 headshots |
+| **Wasp** | Standard | Vector .45 | 4x feather | x1.2 fire rate, 33-round mag, x0.8 recoil |
+| **Breacher** | Military-Grade | AA-12 | 2x piston | x1.2 damage, 12-shell drum, x0.85 spread |
+| **Sentinel** | Military-Grade | HK416D | 1x observer | x1.15 damage, x0.75 recoil, x0.85 spread |
+| **Bastion** | Elite | M249 | 2x iron block | x1.15 damage, 150-round box, x0.85 recoil |
+| **Harbinger** | Elite | M95 | 4x obsidian | x1.4 damage, pierce 3, 60% armour pierce, x1.3 velocity |
 
 ## Legendary guns
 

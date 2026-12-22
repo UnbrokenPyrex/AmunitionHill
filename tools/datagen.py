@@ -1098,6 +1098,31 @@ TYCOON_ARMS = [
          pattern=['KRBBBY', ' TAX  '], theme=['#080604', '#221a12', '#4a3a28', '#8a7454', '#e2d2b4'],
          lore='The heaviest rifle the factory makes. Punches through walls of enemies.',
          mods=dict(damage=1.3, pierce=4, armor_ignore=0.5)),
+    # the second factory line
+    dict(id='judge', base='deagle', tier='standard', name='Judge', sig=('minecraft:quartz', 4),
+         pattern=['RB', 'TX'], theme=['#0e0c0a', '#34302a', '#7a7064', '#c8bca8', '#fff6e6'],
+         lore='A hand cannon that hands down one verdict. Nine rounds, and a headshot ends the argument.',
+         mods=dict(damage=1.35, headshot=1.8, ammo_amount=9)),
+    dict(id='wasp', base='vector45', tier='standard', name='Wasp', sig=('minecraft:feather', 4),
+         pattern=['RRB', 'TX '], theme=['#0a0a02', '#2a2a0a', '#5a5a14', '#d8d030', '#fffcb0'],
+         lore='A recoil-tamed SMG that empties its long magazine in a heartbeat.',
+         mods=dict(rpm=1.2, ammo_amount=33, recoil=0.8)),
+    dict(id='breacher', base='aa12', tier='military', name='Breacher', sig=('minecraft:piston', 2),
+         pattern=['KRB', 'XTS'], theme=['#0a0604', '#2e1a0e', '#6a3a1a', '#b46a2e', '#f2c08a'],
+         lore='Automatic door-opener. A twelve-shell drum and a tighter choke.',
+         mods=dict(damage=1.2, ammo_amount=12, inaccuracy=0.85)),
+    dict(id='sentinel', base='hk416d', tier='military', name='Sentinel', sig=('minecraft:observer', 1),
+         pattern=['KRBB', ' TX '], theme=['#040608', '#10202a', '#24485a', '#4a8aa6', '#c8eaf6'],
+         lore='The watchman\'s carbine: steady, quiet, and always on target.',
+         mods=dict(damage=1.15, recoil=0.75, inaccuracy=0.85)),
+    dict(id='bastion', base='m249', tier='elite', name='Bastion', sig=('minecraft:iron_block', 2),
+         pattern=['KRBB', ' TAX'], theme=['#080806', '#24241c', '#4e4e3a', '#8e8e68', '#e2e2c4'],
+         lore='Hold-the-line machine gun with a 150-round box. The horde breaks on it.',
+         mods=dict(ammo_amount=150, damage=1.15, recoil=0.85)),
+    dict(id='harbinger', base='m95', tier='elite', name='Harbinger', sig=('minecraft:obsidian', 4),
+         pattern=['KRBBBY', ' TAX  '], theme=['#06040a', '#1c1430', '#3a2c66', '#6e5ab0', '#ded4ff'],
+         lore='Anti-materiel rifle. Its round arrives before the sound, through three of them.',
+         mods=dict(damage=1.4, pierce=3, armor_ignore=0.6, speed=1.3)),
 ]
 # Elemental Arms: guns with an element built in (see GunParts.INTRINSIC in Java - keep the two in step).
 ELEMENTS = OrderedDict([
@@ -1169,7 +1194,9 @@ SIG_COST = {'minecraft:blaze_powder': 7.5, 'minecraft:blaze_rod': 15.0, 'minecra
             'minecraft:ghast_tear': 25.0, 'minecraft:ender_eye': 12.0,
             'minecraft:iron_nugget': 0.7, 'minecraft:honeycomb': 3.0, 'minecraft:gold_nugget': 1.3, 'minecraft:leather': 4.0,
             'minecraft:hay_block': 9.0, 'minecraft:shield': 8.0, 'minecraft:spider_eye': 2.0, 'minecraft:bow': 4.0,
-            'minecraft:tnt': 25.0, 'minecraft:chain': 6.0, 'minecraft:phantom_membrane': 10.0, 'minecraft:anvil': 200.0}
+            'minecraft:tnt': 25.0, 'minecraft:chain': 6.0, 'minecraft:phantom_membrane': 10.0, 'minecraft:anvil': 200.0,
+            'minecraft:quartz': 1.5, 'minecraft:feather': 0.8, 'minecraft:piston': 10.0, 'minecraft:observer': 12.0,
+            'minecraft:iron_block': 90.0, 'minecraft:obsidian': 6.0}
 LEGEND_EXTRA_COST = {'minecraft:gold_block': 108, 'minecraft:crying_obsidian': 20, 'minecraft:lightning_rod': 20,
                      'minecraft:blaze_rod': 15, 'minecraft:tnt': 25, 'minecraft:netherite_scrap': 600,
                      'minecraft:glowstone': 12, 'minecraft:magma_block': 6}

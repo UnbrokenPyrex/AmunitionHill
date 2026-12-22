@@ -47,7 +47,9 @@
                 "tacz:mrad",
                 "tacz:hm50b",
                 "tacztycoon:reaper",
-                "tacztycoon:goliath"
+                "tacztycoon:goliath",
+                "tacztycoon:bastion",
+                "tacztycoon:harbinger"
               ],
               "legendary": false
             }

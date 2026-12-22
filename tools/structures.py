@@ -704,6 +704,136 @@ def crash_site():
 
 
 # id: (name, where (guide), best loot (guide), builder, biomes, step, start height, terrain, heightmap?, spacing, separation, salt)
+def firebase():
+    """A forward firebase the army left in a hurry: a ring of sandbags and wire, two green tents, a watchtower with a
+    spotlight, an armoury crate, stacks of ammo and a truck that never left."""
+    t = Tpl(21, 12, 21, 707)
+    t.fill(0, 0, 0, 20, 0, 20, t.mix(('coarse_dirt', 5), ('gravel', 2), ('packed_mud', 2), ('grass_block', 2)))
+    # the perimeter: sandbags two high with a gap to the south, wire outside it
+    for x in range(1, 20):
+        for z in range(1, 20):
+            edge = x in (1, 19) or z in (1, 19)
+            if not edge or (z == 1 and 9 <= x <= 11):
+                continue
+            t.set(x, 1, z, f'{MODID}:sandbags')
+            if (x + z) % 3:
+                t.set(x, 2, z, f'{MODID}:sandbags')
+    for x in range(0, 21, 2):
+        for z in (0, 20):
+            if not (z == 0 and 8 <= x <= 12):
+                t.set(x, 1, z, f'{MODID}:barbed_wire')
+    for z in range(2, 20, 2):
+        t.set(0, 1, z, f'{MODID}:barbed_wire')
+        t.set(20, 1, z, f'{MODID}:barbed_wire')
+    # two tents (green wool ridges) along the west side
+    for z0 in (4, 11):
+        for z in range(z0, z0 + 5):
+            for x, y in ((3, 1), (7, 1), (4, 2), (6, 2), (5, 3)):
+                t.set(x, y, z, 'green_wool')
+        t.set(4, 1, z0 + 1, 'green_bed[facing=north,part=head,occupied=false]')
+        t.set(4, 1, z0 + 2, 'green_bed[facing=north,part=foot,occupied=false]')
+        barrel_loot(t, 6, 1, z0 + 3, 'ammo_crate')
+    t.chest(6, 1, 5, 'west', 'military_armory')
+    # the watchtower in the north-east corner: four posts, a platform, a roof and a spotlight
+    for (x, z) in ((14, 14), (17, 14), (14, 17), (17, 17)):
+        for y in range(1, 9):
+            t.set(x, y, z, 'stripped_spruce_log[axis=y]')
+    t.fill(14, 8, 14, 17, 8, 17, 'spruce_planks')
+    t.fill(14, 11, 14, 17, 11, 17, 'spruce_slab[type=bottom]')
+    for (x, z) in ((14, 14), (17, 14), (14, 17), (17, 17)):
+        t.set(x, 9, z, 'spruce_fence')
+        t.set(x, 10, z, 'spruce_fence')
+    for x in range(15, 17):
+        t.set(x, 9, 14, 'spruce_fence[east=true,west=true]')
+    t.set(15, 9, 16, f'{MODID}:spotlight')
+    for y in range(1, 8):
+        t.set(16, y, 13, 'ladder[facing=north]')
+    # ammo stacked by the gate, a truck that never left, and a map table
+    for x in range(12, 18):
+        if x % 2 == 0:
+            barrel_loot(t, x, 1, 3, 'ammo_crate')
+        else:
+            t.set(x, 1, 3, 'barrel[facing=up,open=false]')
+    barrel_loot(t, 13, 2, 3, 'ammo_crate')
+    t.wreck(11, 9, 1, 'utility_truck', 180.0 + t.rng.uniform(-15, 15))
+    t.set(10, 1, 15, f'{MODID}:drafting_table[facing=south]')
+    t.set(11, 1, 15, 'spruce_slab[type=top]')
+    t.set(11, 2, 15, 'lantern[hanging=false]')
+    t.sign(8, 1, 0, 'south', ['FIREBASE', 'BRAVO', '', 'abandoned'], wall=False, color='white')
+    t.set(3, 1, 17, f'{MODID}:landmine')
+    t.set(16, 1, 9, f'{MODID}:landmine')
+    return t
+
+
+def radio_tower():
+    """A tall lattice radio mast on a hill, its hut still holding the logbooks and the crates the signal crew left."""
+    t = Tpl(13, 30, 13, 808)
+    t.fill(0, 0, 0, 12, 0, 12, t.mix(('gray_concrete', 4), ('gravel', 2), ('coarse_dirt', 2)))
+    # the mast: four corner legs of iron bars stepping in as it climbs, cross-braced, a red light on top
+    for y in range(1, 27):
+        inset = min(3, y // 7)
+        for (x, z) in ((3 + inset, 3 + inset), (9 - inset, 3 + inset), (3 + inset, 9 - inset), (9 - inset, 9 - inset)):
+            t.set(x, y, z, 'iron_bars')
+        if y % 4 == 0:
+            lo, hi = 3 + inset, 9 - inset
+            for k in range(lo, hi + 1):
+                for (x, z) in ((k, lo), (k, hi), (lo, k), (hi, k)):
+                    t.set(x, y, z, 'iron_bars')
+    t.set(6, 27, 6, 'lightning_rod')
+    t.set(6, 26, 6, 'redstone_lamp[lit=true]')
+    t.set(6, 25, 6, 'redstone_block')
+    # the hut beside it
+    t.fill(0, 1, 0, 4, 4, 3, 'light_gray_concrete', hollow=True)
+    t.fill(1, 1, 1, 3, 3, 2, 'air')
+    t.fill(0, 4, 0, 4, 4, 3, 'smooth_stone_slab[type=double]')
+    t.set(2, 1, 3, 'iron_door[facing=south,half=lower,hinge=left,open=false]')
+    t.set(2, 2, 3, 'iron_door[facing=south,half=upper,hinge=left,open=false]')
+    t.set(1, 1, 1, 'loom[facing=south]')
+    t.set(3, 1, 1, 'redstone_lamp[lit=false]')
+    t.chest(1, 1, 2, 'east', 'crash_site')
+    barrel_loot(t, 3, 1, 2, 'roadblock', 'west')
+    t.set(0, 2, 1, 'glass_pane[north=true,south=true]')
+    t.sign(2, 3, 4, 'south', ['SIGNAL', 'STATION 4', '', 'keep out'], color='white')
+    # a few crates under the mast
+    barrel_loot(t, 6, 1, 6, 'ammo_crate')
+    t.set(7, 1, 6, 'barrel[facing=up,open=false]')
+    return t
+
+
+def ammo_depot():
+    """A long sheet-metal ammunition depot: racks of crates down both sides, a forklift lane, a loading dock and a truck."""
+    t = Tpl(25, 8, 13, 909)
+    t.fill(0, 0, 0, 24, 0, 12, t.mix(('gray_concrete', 5), ('light_gray_concrete', 2), ('andesite', 1)))
+    wall = t.mix(('light_gray_concrete', 3), ('iron_block', 1), ('gray_concrete', 1))
+    t.fill(1, 1, 1, 23, 5, 11, wall, hollow=True)
+    t.fill(2, 1, 2, 22, 4, 10, 'air')
+    # a pitched roof of dark sheet
+    t.fill(1, 6, 1, 23, 6, 11, 'gray_concrete')
+    t.fill(1, 7, 4, 23, 7, 8, 'gray_concrete')
+    # big door at the east end and a loading dock
+    t.fill(23, 1, 4, 23, 4, 8, 'air')
+    t.fill(24, 1, 4, 24, 1, 8, 'smooth_stone_slab[type=bottom]')
+    # racks: shelves of crates down both long walls, every one a barrel of ammo or a supply chest
+    for x in range(3, 22, 2):
+        for z, facing in ((2, 'south'), (10, 'north')):
+            for y in (1, 2, 3):
+                if t.rng.random() < 0.55:
+                    barrel_loot(t, x, y, z, 'ammo_crate', facing)
+                else:
+                    t.set(x, y, z, f'barrel[facing={facing},open=false]')
+            t.set(x + 1, 1, z, 'stripped_spruce_log[axis=y]')
+            t.set(x + 1, 2, z, 'stripped_spruce_log[axis=y]')
+            t.set(x + 1, 3, z, 'stripped_spruce_log[axis=y]')
+    t.chest(3, 1, 6, 'east', 'military_armory')
+    t.chest(12, 1, 6, 'north', 'roadblock')
+    for x in (5, 11, 17):
+        t.set(x, 5, 6, 'lantern[hanging=true]')
+    t.set(2, 1, 9, f'{MODID}:sentry_turret')
+    t.wreck(19, 6, 1, 'utility_truck', 90.0)
+    t.sign(24, 3, 3, 'east', ['AMMUNITION', 'DEPOT 12', '', 'NO NAKED FLAME'], color='red')
+    return t
+
+
 STRUCTURES = OrderedDict([
     ('gun_shop', ('Abandoned Gun Shop', 'Plains, forests, savanna, taiga, meadows',
                   'Scrap and Standard blueprints, parts, ammo, cash', gun_shop,
@@ -767,6 +897,21 @@ STRUCTURES = OrderedDict([
                      '#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_savanna', '#minecraft:is_badlands',
                      {'id': '#forge:is_plains', 'required': False}],
                     'surface_structures', {'absolute': -1}, 'beard_thin', True, 48, 16, 87120365)),
+    ('firebase', ('Forward Firebase', 'Plains, savanna, deserts, taiga, badlands',
+                  'Ammo by the crate, a military armoury, grenades, a truck wreck; a spotlight on the watchtower', firebase,
+                  ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:savanna', 'minecraft:desert', 'minecraft:taiga',
+                   'minecraft:badlands', '#minecraft:is_savanna', '#minecraft:is_badlands', {'id': '#forge:is_plains', 'required': False}],
+                  'surface_structures', {'absolute': -1}, 'beard_thin', True, 36, 12, 87120366)),
+    ('radio_tower', ('Radio Tower', 'Hills, meadows, plains, taiga, snowy plains',
+                     'Intel and military parts, ammo, a crash-site cache; a red light you can see from far off', radio_tower,
+                     ['minecraft:windswept_hills', 'minecraft:windswept_gravelly_hills', 'minecraft:meadow', 'minecraft:plains',
+                      'minecraft:taiga', 'minecraft:snowy_plains', '#minecraft:is_hill', {'id': '#forge:is_plains', 'required': False}],
+                     'surface_structures', {'absolute': -1}, 'beard_thin', True, 40, 14, 87120367)),
+    ('ammo_depot', ('Ammunition Depot', 'Plains, deserts, savanna, snowy plains, badlands',
+                    'Dozens of ammo crates, a military armoury, a sentry turret; a truck at the dock', ammo_depot,
+                    ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:desert', 'minecraft:savanna', 'minecraft:snowy_plains',
+                     'minecraft:badlands', '#minecraft:is_savanna', '#minecraft:is_badlands', {'id': '#forge:is_plains', 'required': False}],
+                    'surface_structures', {'absolute': -1}, 'beard_thin', True, 44, 15, 87120368)),
 ])
 
 
