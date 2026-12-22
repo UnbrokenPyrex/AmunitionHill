@@ -9,7 +9,7 @@ import net.minecraft.client.model.geom.ModelPart;
 /** Varkath, the Red Maw: a crimson hound the size of a cart, a back of bone, four burning eyes. Keyframes from tools/boss_anims.py. */
 public class RedMawModel extends HierarchicalModel<RedMaw> {
     static final AnimationDefinition IDLE = Anim.of(2.4F).looping()
-            .addAnimation("chest", Anim.pos(0F, 0, 0, 0, 1.2F, 0, 0.4, 0, 2.4F, 0, 0, 0))
+            .addAnimation("chest", Anim.pos(0F, 0, 0, 0, 1.2F, 0, 0.4F, 0, 2.4F, 0, 0, 0))
             .addAnimation("tail", Anim.rot(0F, 0, -8, 0, 1.2F, 0, 8, 0, 2.4F, 0, -8, 0))
             .addAnimation("jaw", Anim.rot(0F, 0, 0, 0, 1.2F, 6, 0, 0, 2.4F, 0, 0, 0))
             .addAnimation("neck", Anim.rot(0F, 0, 0, 0, 1.2F, 3, 0, 0, 2.4F, 0, 0, 0))
@@ -19,7 +19,7 @@ public class RedMawModel extends HierarchicalModel<RedMaw> {
             .addAnimation("leg_rl", Anim.rot(0F, 30, 0, 0, 0.35F, -30, 0, 0, 0.7F, 30, 0, 0))
             .addAnimation("leg_fl", Anim.rot(0F, -30, 0, 0, 0.35F, 30, 0, 0, 0.7F, -30, 0, 0))
             .addAnimation("leg_rr", Anim.rot(0F, -30, 0, 0, 0.35F, 30, 0, 0, 0.7F, -30, 0, 0))
-            .addAnimation("chest", Anim.pos(0F, 0, 0, 0, 0.175F, 0, 0.6, 0, 0.35F, 0, 0, 0, 0.525F, 0, 0.6, 0, 0.7F, 0, 0, 0))
+            .addAnimation("chest", Anim.pos(0F, 0, 0, 0, 0.175F, 0, 0.6F, 0, 0.35F, 0, 0, 0, 0.525F, 0, 0.6F, 0, 0.7F, 0, 0, 0))
             .addAnimation("tail", Anim.rot(0F, 10, -12, 0, 0.35F, 10, 12, 0, 0.7F, 10, -12, 0))
             .addAnimation("neck", Anim.rot(0F, 0, 0, 0, 0.35F, 4, 0, 0, 0.7F, 0, 0, 0))
             .build();
@@ -57,7 +57,7 @@ public class RedMawModel extends HierarchicalModel<RedMaw> {
             .addAnimation("leg_rl", Anim.rot(0F, 0, 0, 0, 1.1F, 0, 0, 0, 1.25F, 45, 0, 0, 1.4F, -45, 0, 0, 1.55F, 45, 0, 0, 1.7F, -45, 0, 0, 1.85F, 45, 0, 0, 2F, -45, 0, 0, 2.05F, 0, 0, 0, 3.1F, 0, 0, 0))
             .addAnimation("neck", Anim.rot(0F, 0, 0, 0, 0.3F, 30, 0, 0, 2F, 30, 0, 0, 3.1F, 0, 0, 0))
             .addAnimation("head", Anim.rot(0F, 0, 0, 0, 0.3F, 10, 0, 0, 2F, 10, 0, 0, 3.1F, 0, 0, 0))
-            .addAnimation("body_root", Anim.pos(0F, 0, 0, 0, 0.3F, 0, -1.5, 0, 2F, 0, -1.5, 0, 3.1F, 0, 0, 0))
+            .addAnimation("body_root", Anim.pos(0F, 0, 0, 0, 0.3F, 0, -1.5F, 0, 2F, 0, -1.5F, 0, 3.1F, 0, 0, 0))
             .addAnimation("tail", Anim.rot(0F, 0, 0, 0, 1.1F, 25, 0, 0, 2F, 25, 0, 0, 3.1F, 0, 0, 0))
             .build();
     // rears up and howls (the geysers come at 2.2 s)

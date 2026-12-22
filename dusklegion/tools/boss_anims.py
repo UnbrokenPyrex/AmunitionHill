@@ -4,8 +4,12 @@ import os
 D=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src/main/java/com/dusklegion/client/boss/')
 def ch(kind, part, keys):
     # keys: list of (t, x, y, z)
-    flat=', '.join('%sF, %s, %s, %s'%(fmt(t),fmt(x),fmt(y),fmt(z)) for t,x,y,z in keys)
+    flat=', '.join('%sF, %s, %s, %s'%(fmt(t),num(x),num(y),num(z)) for t,x,y,z in keys)
     return '            .addAnimation("%s", Anim.%s(%s))'%(part,kind,flat)
+def num(v):
+    # a float literal where it is not a whole number (the varargs are float)
+    s=fmt(v)
+    return s if '.' not in s else s+'F'
 def fmt(v):
     s=('%.3f'%v).rstrip('0').rstrip('.')
     return '0' if s in ('-0','') else s

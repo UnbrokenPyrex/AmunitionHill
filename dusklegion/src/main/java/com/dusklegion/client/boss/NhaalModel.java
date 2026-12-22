@@ -20,7 +20,7 @@ public class NhaalModel extends HierarchicalModel<Nhaal> {
             .addAnimation("arm_l", Anim.rot(0F, -12, 0, 0, 0.7F, 12, 0, 0, 1.4F, -12, 0, 0))
             .addAnimation("cloak", Anim.rot(0F, 8, 0, 0, 0.7F, 14, 0, 0, 1.4F, 8, 0, 0))
             .addAnimation("tasset_f", Anim.rot(0F, -8, 0, 0, 0.7F, 6, 0, 0, 1.4F, -8, 0, 0))
-            .addAnimation("hips", Anim.pos(0F, 0, 0, 0, 0.35F, 0, 0.6, 0, 0.7F, 0, 0, 0, 1.05F, 0, 0.6, 0, 1.4F, 0, 0, 0))
+            .addAnimation("hips", Anim.pos(0F, 0, 0, 0, 0.35F, 0, 0.6F, 0, 0.7F, 0, 0, 0, 1.05F, 0, 0.6F, 0, 1.4F, 0, 0, 0))
             .build();
     // a wide sweep from the right (0.9 s)
     static final AnimationDefinition SWEEP = Anim.of(1.9F)
