@@ -1077,9 +1077,14 @@ jobs:
             # The legion is sent back so the fight is the master's alone, the master is held in place (slowness) and the
             # camera stands on a low platform eight blocks off, empty-handed, so the marks on the ground show.
             face() { echo "execute as TycoonCI at TycoonCI facing entity @e[type=dusklegion:$1,limit=1,sort=nearest] feet run tp @s ~ ~ ~ ~ ~" | cmd; }
-            move() { face "$1"; echo "dusk admin bossmove TycoonCI $2" | cmd; }
+            # each move from the same spots: the master nine blocks off, the camera on the platform's front edge
+            move() {
+              echo "tp @e[type=dusklegion:$1] 1300.5 -60 1299.5" | cmd
+              echo "tp TycoonCI 1300.5 -57 1290.7" | cmd
+              face "$1"; echo "dusk admin bossmove TycoonCI $2" | cmd
+            }
             spawnboss() {
-              echo "tp TycoonCI 1300.5 -57 1288.5 facing 1300.5 -60 1297" | cmd; sleep 1
+              echo "tp TycoonCI 1300.5 -57 1290.7 facing 1300.5 -60 1299.5" | cmd; sleep 1
               echo "dusk admin boss TycoonCI $1" | cmd; sleep 0.3
               echo "effect give @e[type=dusklegion:$1] minecraft:slowness 600 255 true" | cmd
             }
@@ -1089,7 +1094,8 @@ jobs:
             echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
             echo "effect give TycoonCI minecraft:resistance 600 4 true" | cmd
             echo "effect give TycoonCI minecraft:saturation 600 0 true" | cmd
-            echo "tp TycoonCI 1300.5 -57 1288.5 facing 1300.5 -60 1297" | cmd
+            echo "attribute TycoonCI minecraft:generic.knockback_resistance base set 1" | cmd
+            echo "tp TycoonCI 1300.5 -57 1290.7 facing 1300.5 -60 1299.5" | cmd
             sleep 3
             spawnboss pale_knight
             shot 230_boss_knight_intro 1.0
@@ -1106,11 +1112,13 @@ jobs:
             sleep 1.2
             echo "dusk admin bossmove TycoonCI 60" | cmd
             shot 235_knight_stagger 0.8
+            echo "tp @e[type=dusklegion:pale_knight] 1300.5 -60 1299.5" | cmd
+            echo "tp TycoonCI 1300.5 -57 1290.7" | cmd
+            face pale_knight
             echo "damage @e[type=dusklegion:pale_knight,limit=1] 80" | cmd
             shot 236_knight_rage 1.0
             shot 237_knight_rage_b 1.4
             sleep 1.4
-            echo "tp TycoonCI 1300.5 -57 1288.5" | cmd
             move pale_knight 5
             shot 238_knight_soul_ring 1.1
             shot 239_knight_soul_ring_b 0.6
@@ -1140,7 +1148,7 @@ jobs:
             shot 248_sunscarred_sweep 0.8
             sleep 1.0
             echo "kill @e[type=dusklegion:sunscarred]" | cmd
-            echo "fill 1290 -60 1286 1310 -59 1310 minecraft:air replace minecraft:fire" | cmd
+            echo "fill 1290 -60 1284 1310 -56 1310 minecraft:air replace minecraft:fire" | cmd
             sleep 2.5
             spawnboss hollow_choir
             shot 249_choir_intro 1.4
@@ -1156,8 +1164,10 @@ jobs:
             move hollow_choir 5
             shot 253_choir_silence 1.4
             sleep 1.2
-            echo "damage @e[type=dusklegion:hollow_choir,limit=1] 260" | cmd
+            echo "tp @e[type=dusklegion:hollow_choir] 1300.5 -60 1299.5" | cmd
+            echo "tp TycoonCI 1300.5 -57 1290.7" | cmd
             face hollow_choir
+            echo "damage @e[type=dusklegion:hollow_choir,limit=1] 260" | cmd
             shot 253b_choir_rage 1.2
             sleep 2.2
             move hollow_choir 6
@@ -1170,6 +1180,8 @@ jobs:
             echo "kill @e[type=dusklegion:hollow_choir]" | cmd
             echo "kill @e[type=minecraft:vex]" | cmd
             echo "fill 1298 -60 1286 1302 -58 1290 minecraft:air" | cmd
+            echo "fill 1290 -60 1284 1310 -56 1310 minecraft:air replace minecraft:fire" | cmd
+            echo "attribute TycoonCI minecraft:generic.knockback_resistance base set 0" | cmd
             sleep 1
             # the System: the daily quest done; a new one; one left to run out (the Hunter's Fatigue)
             echo "dusk admin quest TycoonCI finish" | cmd
