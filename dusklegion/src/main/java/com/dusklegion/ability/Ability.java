@@ -23,7 +23,11 @@ public enum Ability {
     /** Your shadows near you mend half their wounds and fight stronger and faster for ten seconds. */
     UMBRAL_SURGE("umbral_surge", 40, 45, 900, 0xFFFFB45A),
     /** Every shadow of the legion that is not re-forming rises round its caller for thirty seconds, past the field limit. */
-    ARISE("arise", 35, 60, 3600, 0xFFB57BFF);
+    ARISE("arise", 35, 60, 3600, 0xFFB57BFF),
+    /** Hands of ash break the ground in a line the way you look: they hurt and hold every hostile they reach. */
+    GRAVE_TIDE("grave_tide", 45, 50, 600, 0xFF7FE0C0),
+    /** Twelve seconds of a dead sun round you: your shadows fight harder and mend; hostiles near you weaken and are shown. */
+    ECLIPSE("eclipse", 55, 70, 2400, 0xFFFF8A4A);
 
     public static final int SLOTS = 4;
     /** Where the icons start in the GUI atlas (GuiDraw.icon index). */

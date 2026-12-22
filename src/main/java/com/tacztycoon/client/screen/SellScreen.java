@@ -29,10 +29,8 @@ public class SellScreen extends AbstractContainerScreen<SellMenu> {
     @Override
     protected void init() {
         super.init();
-        this.sellButton = this.addRenderableWidget(Button.builder(Component.translatable("gui.tacztycoon.sell_all"),
-                        b -> TycoonNetwork.sendToServer(new SellPacket(this.menu.containerId)))
-                .bounds(this.leftPos + this.imageWidth - 8 - 62, this.topPos + INFO_Y, 62, 20)
-                .build());
+        this.sellButton = this.addRenderableWidget(new TycoonButton(this.leftPos + this.imageWidth - 8 - 62, this.topPos + INFO_Y, 62, 20,
+                Component.translatable("gui.tacztycoon.sell_all"), b -> TycoonNetwork.sendToServer(new SellPacket(this.menu.containerId)), true));
         updateOffer();
     }
 

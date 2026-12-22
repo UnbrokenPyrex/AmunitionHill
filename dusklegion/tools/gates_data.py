@@ -74,7 +74,73 @@ def loot():
         write(os.path.join(DATA, 'loot_tables', 'chests', f'gate_{tier}.json'), {
             'type': 'minecraft:chest',
             'pools': [{'rolls': {'min': lo, 'max': hi}, 'entries': entries},
-                      {'rolls': 1, 'entries': [item('dusklegion:umbra_draught', 1)]}]})
+                      {'rolls': 1, 'entries': [item('dusklegion:umbra_draught', 1)]},
+                      # the gate's sigil: feed it to a shadow
+                      {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'dusklegion:gate_sigil', 'functions': [
+                          {'function': 'minecraft:set_nbt', 'tag': '{Tier:%d}' % TIERS.index(tier)}]}]}]})
+
+
+TIERS = ['pale', 'amber', 'crimson', 'violet', 'black']
+
+
+def sigil():
+    """The Gate Sigil: a dark stone disc in a bronze rim (layer 0) and its rune (layer 1, white: tinted with the gate's colour)."""
+    S = 256
+    out = os.path.join(ASSETS, 'textures', 'item')
+    os.makedirs(out, exist_ok=True)
+
+    def down(surf):
+        buf = surf.get_data()
+        arr = np.frombuffer(buf, np.uint8).reshape(S, S, 4).copy()
+        img = Image.fromarray(arr[:, :, [2, 1, 0, 3]], 'RGBA')
+        # unpremultiply
+        a = np.asarray(img).astype(np.float32)
+        al = a[:, :, 3:4] / 255.0
+        a[:, :, :3] = np.where(al > 0, a[:, :, :3] / np.maximum(al, 1e-6), 0)
+        img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+        return img.resize((16, 16), Image.LANCZOS)
+
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
+    c = cairo.Context(surf)
+    c.translate(128, 128)
+    c.arc(0, 0, 118, 0, 2 * math.pi); c.set_source_rgb(0.04, 0.03, 0.05); c.fill()
+    g = cairo.LinearGradient(0, -110, 0, 110)
+    g.add_color_stop_rgb(0, 0.87, 0.73, 0.51); g.add_color_stop_rgb(0.5, 0.62, 0.45, 0.27); g.add_color_stop_rgb(1, 0.27, 0.2, 0.14)
+    c.arc(0, 0, 108, 0, 2 * math.pi); c.set_source(g); c.fill()
+    g = cairo.RadialGradient(-20, -30, 10, 0, 0, 100)
+    g.add_color_stop_rgb(0, 0.26, 0.24, 0.3); g.add_color_stop_rgb(1, 0.08, 0.07, 0.1)
+    c.arc(0, 0, 88, 0, 2 * math.pi); c.set_source(g); c.fill()
+    for i in range(8):
+        a = i * math.pi / 4
+        c.arc(math.cos(a) * 98, math.sin(a) * 98, 7, 0, 2 * math.pi); c.set_source_rgb(1.0, 0.86, 0.6); c.fill()
+    down(surf).save(os.path.join(out, 'gate_sigil.png'))
+
+    # the rune, drawn by hand at 16 x 16: a gate (an upright ring) with its seam of light down the middle
+    rune = ['................',
+            '................',
+            '................',
+            '.......##.......',
+            '......#..#......',
+            '.....#.##.#.....',
+            '.....#.##.#.....',
+            '.....#.##.#.....',
+            '.....#.##.#.....',
+            '.....#.##.#.....',
+            '......#..#......',
+            '.......##.......',
+            '................',
+            '................',
+            '................',
+            '................']
+    arr = np.zeros((16, 16, 4), np.uint8)
+    for y, row in enumerate(rune):
+        for x, ch in enumerate(row):
+            if ch == '#':
+                arr[y, x] = (255, 255, 255, 255)
+    Image.fromarray(arr, 'RGBA').save(os.path.join(out, 'gate_sigil_rune.png'))
+    write(os.path.join(ASSETS, 'models', 'item', 'gate_sigil.json'), {
+        'parent': 'minecraft:item/generated',
+        'textures': {'layer0': 'dusklegion:item/gate_sigil', 'layer1': 'dusklegion:item/gate_sigil_rune'}})
 
 
 def advancements():
@@ -170,6 +236,12 @@ STRINGS = {
     'blessing.dusklegion.swiftness': 'Swiftness (speed and a lighter step, 4 minutes)',
     'blessing.dusklegion.mending': 'Mending (healed whole, and more)',
     'blessing.dusklegion.umbra': 'Umbra (your Umbra refilled)',
+    'item.dusklegion.gate_sigil': 'Gate Sigil',
+    'item.dusklegion.gate_sigil.tier': '%s Sigil',
+    'item.dusklegion.gate_sigil.desc': "Taken from a gate's master. Use it on one of your shadows: it drinks the gate's strength.",
+    'item.dusklegion.gate_sigil.worth': 'Worth %s kills toward a shadow\'s next rank',
+    'message.dusklegion.sigil_fed': '%1$s drinks the sigil  ·  %2$s kills  ·  %3$s',
+    'message.dusklegion.sigil_full': '%s is already a Dread: the sigil has nothing to give it',
 }
 
 
@@ -188,6 +260,7 @@ def main():
     loot()
     advancements()
     textures()
+    sigil()
     lang()
     print('gates: dimension, loot, advancements, textures, words')
 

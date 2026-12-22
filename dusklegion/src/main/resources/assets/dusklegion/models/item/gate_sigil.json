@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dusklegion:item/gate_sigil",
+    "layer1": "dusklegion:item/gate_sigil_rune"
+  }
+}

@@ -288,6 +288,53 @@ def ability_icons():
         c.arc(x, y, r, 0, 2 * math.pi); rgb(c, EMBER, 0.8); c.fill()
     out.append(surf)
 
+    # Grave Tide: grey hands of ash rising in a row out of cracked ground, the nearest the biggest, a pale teal glow between
+    surf, c = canvas(S, S); plate(c, inner=(20, 30, 32))
+    rad(c, 128, 196, 6, 120, [(0, (127, 224, 192), 0.55), (1, (127, 224, 192), 0.0)]); c.rectangle(20, 90, 216, 130); c.fill()
+    def hand(x, base, h, w, a):
+        c.save(); c.translate(x, base)
+        # palm and fingers reaching up
+        c.move_to(-w * 0.5, 0); c.curve_to(-w * 0.6, -h * 0.4, -w * 0.55, -h * 0.55, -w * 0.42, -h * 0.62)
+        for k, (fx, fh) in enumerate(((-0.34, 1.0), (-0.11, 1.12), (0.12, 1.05), (0.33, 0.9))):
+            c.line_to(fx * w - w * 0.07, -h * 0.62); c.line_to(fx * w - w * 0.05, -h * fh); c.line_to(fx * w + w * 0.07, -h * fh)
+            c.line_to(fx * w + w * 0.09, -h * 0.62)
+        c.line_to(w * 0.48, -h * 0.55); c.line_to(w * 0.62, -h * 0.75); c.line_to(w * 0.7, -h * 0.7); c.line_to(w * 0.5, -h * 0.35)
+        c.curve_to(w * 0.5, -h * 0.15, w * 0.5, -h * 0.05, w * 0.5, 0); c.close_path()
+        lin(c, 0, -h, 0, 0, [(0, (226, 222, 232), a), (1, (96, 90, 104), a)]); c.fill()
+        c.restore()
+    # one great hand of ash reaching up, fingers spread, two smaller ones breaking the ground beside it
+    def claw(x, base, scale, a):
+        c.save(); c.translate(x, base); c.scale(scale, scale)
+        rgb(c, (222, 218, 230), a)
+        c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(17)
+        for ang, ln in ((-38, 62), (-14, 78), (10, 80), (34, 66)):
+            r = math.radians(ang - 90)
+            c.move_to(0, -40); c.line_to(math.cos(r) * ln, -40 + math.sin(r) * ln); c.stroke()
+        c.set_line_width(15)
+        c.move_to(-24, -26); c.line_to(-52, -50); c.stroke()
+        c.arc(0, -26, 30, 0, 2 * math.pi); c.fill()
+        c.rectangle(-22, -26, 44, 30); c.fill()
+        c.restore()
+    claw(70, 200, 0.55, 0.65); claw(188, 200, 0.55, 0.65); claw(128, 202, 1.0, 1.0)
+    rgb(c, (8, 6, 10)); c.rectangle(36, 196, 184, 14); c.fill()
+    rgb(c, (127, 224, 192)); c.set_line_width(4)
+    for x0, x1 in ((50, 92), (110, 150), (168, 208)):
+        c.move_to(x0, 200); c.line_to((x0 + x1) / 2, 206); c.line_to(x1, 200); c.stroke()
+    out.append(surf)
+
+    # Eclipse: a black sun with a burning rim, pale flame licking out round it
+    surf, c = canvas(S, S); plate(c, inner=(34, 18, 14))
+    for i in range(16):
+        a = i * math.pi / 8
+        c.save(); c.translate(128, 128); c.rotate(a)
+        c.move_to(-10, -62); c.curve_to(-6, -84, 8, -92, 0, -104); c.curve_to(14, -90, 12, -76, 10, -62); c.close_path()
+        rgb(c, (255, 170, 90) if i % 2 == 0 else (255, 120, 60), 0.9); c.fill()
+        c.restore()
+    c.arc(128, 128, 64, 0, 2 * math.pi); rad(c, 128, 128, 40, 66, [(0, (255, 230, 170), 1), (1, (255, 138, 74), 1)]); c.fill()
+    c.arc(122, 122, 56, 0, 2 * math.pi); rgb(c, (6, 4, 8)); c.fill()
+    c.arc(108, 108, 9, 0, 2 * math.pi); rgb(c, (60, 50, 70), 0.6); c.fill()
+    out.append(surf)
+
     return [outline(down(to_pil(s), 32)) for s in out]
 
 
@@ -332,7 +379,7 @@ def atlas():
     img.alpha_composite(emblem(False), (0, 64))
     img.alpha_composite(emblem(True), (64, 64))
     for i, icon in enumerate(ability_icons()):
-        img.alpha_composite(icon, (i * 32, 128))
+        img.alpha_composite(icon, ((i % 8) * 32, 128 + (i // 8) * 32))
     save(img, 'textures/gui/atlas.png')
     return img
 

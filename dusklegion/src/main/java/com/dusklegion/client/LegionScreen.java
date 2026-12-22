@@ -404,31 +404,35 @@ public class LegionScreen extends Screen {
         Ability[] all = Ability.values();
         int lx = left + 14, ly = top + 32;
         GuiDraw.well(g, lx, ly, 180, H - 40);
+        int rh = rowH();
         for (int i = 0; i < all.length; i++) {
             Ability a = all[i];
-            int ry = ly + 4 + i * 27;
+            int ry = ly + 4 + i * rh;
             boolean open = a.unlocked(p.level());
             boolean sel = i == chosen;
             if (sel) {
-                g.fill(lx + 3, ry, lx + 177, ry + 25, 0x48E9873A);
-                g.fill(lx + 3, ry, lx + 4, ry + 25, GuiDraw.EMBER);
-            } else if (hit(mx, my, lx + 3, ry, 174, 25)) {
-                g.fill(lx + 3, ry, lx + 177, ry + 25, 0x24E9873A);
+                g.fill(lx + 3, ry, lx + 177, ry + rh - 2, 0x48E9873A);
+                g.fill(lx + 3, ry, lx + 4, ry + rh - 2, GuiDraw.EMBER);
+            } else if (hit(mx, my, lx + 3, ry, 174, rh - 2)) {
+                g.fill(lx + 3, ry, lx + 177, ry + rh - 2, 0x24E9873A);
             }
-            GuiDraw.slot(g, lx + 6, ry + 2, 21, false);
-            GuiDraw.icon(g, Ability.ICON_BASE + i, lx + 8, ry + 4, 17);
+            int box = rh - 6, icon = box - 4;
+            GuiDraw.slot(g, lx + 6, ry + 1, box + 2, false);
+            GuiDraw.icon(g, Ability.ICON_BASE + i, lx + 8, ry + 3, icon + 2);
             if (!open) {
-                g.fill(lx + 8, ry + 4, lx + 25, ry + 21, 0xB0000000);
+                g.fill(lx + 8, ry + 3, lx + 10 + icon, ry + 5 + icon, 0xB0000000);
             }
-            g.drawString(font, Component.translatable("ability.dusklegion." + a.id), lx + 31, ry + 3, open ? 0xFF000000 | a.color : GuiDraw.TEXT_DIM, true);
+            int tx = lx + box + 12;
+            g.drawString(font, Component.translatable("ability.dusklegion." + a.id), tx, ry + (rh >= 24 ? 3 : 1), open ? 0xFF000000 | a.color : GuiDraw.TEXT_DIM, true);
             String sub = open ? Component.translatable("screen.dusklegion.ability_cost", a.cost, seconds(p, a)).getString()
                     : Component.translatable("screen.dusklegion.ability_locked", a.level).getString();
-            small(g, sub, lx + 31, ry + 15, open ? GuiDraw.TEXT_DIM : 0xFFB06A5A, false);
+            small(g, sub, tx, ry + rh - (rh >= 24 ? 12 : 9), open ? GuiDraw.TEXT_DIM : 0xFFB06A5A, false);
             int at = barSlotOf(p, i);
             if (at >= 0) {
                 String k = String.valueOf(at + 1);
-                GuiDraw.slot(g, lx + 162, ry + 6, 12, true);
-                g.drawString(font, k, lx + 168 - font.width(k) / 2, ry + 8, GuiDraw.EMBER_HOT, false);
+                int ky = ry + (rh - 2 - 12) / 2;
+                GuiDraw.slot(g, lx + 162, ky, 12, true);
+                g.drawString(font, k, lx + 168 - font.width(k) / 2, ky + 2, GuiDraw.EMBER_HOT, false);
             }
         }
         // the chosen art
@@ -497,10 +501,16 @@ public class LegionScreen extends Screen {
         return String.format(java.util.Locale.ROOT, t % 20 == 0 ? "%.0f" : "%.1f", t / 20.0F);
     }
 
+    /** Rows shrink to fit every art in the list. */
+    private static int rowH() {
+        return Math.min(27, (H - 48) / Ability.values().length);
+    }
+
     private boolean abilitiesClick(ProfilePacket p, double mx, double my) {
         int lx = left + 14, ly = top + 32;
+        int rh = rowH();
         for (int i = 0; i < Ability.values().length; i++) {
-            if (hit(mx, my, lx + 3, ly + 4 + i * 27, 174, 25)) {
+            if (hit(mx, my, lx + 3, ly + 4 + i * rh, 174, rh - 2)) {
                 chosen = i;
                 click();
                 return true;

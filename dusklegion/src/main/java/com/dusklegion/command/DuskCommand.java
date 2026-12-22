@@ -67,6 +67,9 @@ public final class DuskCommand {
                         .then(gateTree())
                         .then(Commands.literal("hall").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("master").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -1)))
+                                .then(Commands.literal("lieutenant").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -2)))
+                                .then(Commands.literal("shrine").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -3)))
+                                .then(Commands.literal("vault").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -4)))
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
                         .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
@@ -128,11 +131,30 @@ public final class DuskCommand {
             src.sendFailure(Component.literal(sp.getScoreboardName() + " is not inside a gate"));
             return 0;
         }
-        int i = n < 0 ? d.rooms.size() - 1 : Math.min(n, d.rooms.size() - 1);
+        int i = n == -1 ? d.rooms.size() - 1 : Math.min(Math.max(0, n), d.rooms.size() - 1);
+        if (n <= -2) {
+            int kind = n == -2 ? com.dusklegion.gate.Dungeon.Room.LIEUTENANT : n == -3 ? com.dusklegion.gate.Dungeon.Room.SHRINE
+                    : com.dusklegion.gate.Dungeon.Room.VAULT;
+            i = -1;
+            for (int k = 0; k < d.rooms.size(); k++) {
+                if (d.rooms.get(k).kind == kind) {
+                    i = k;
+                    break;
+                }
+            }
+            if (i < 0) {
+                src.sendFailure(Component.literal("Gate #" + d.id + " has no such hall"));
+                return 0;
+            }
+        }
         net.minecraft.core.BlockPos c = d.rooms.get(i).centre();
-        sp.teleportTo(sp.serverLevel(), c.getX() + 0.5D, d.rooms.get(i).floorY + 1.0D, c.getZ() + 2.5D, sp.getYRot(), 0.0F);
-        src.sendSuccess(() -> Component.literal("To hall " + i + " of gate #" + d.id), true);
-        return i;
+        // in front of a shrine's altar, looking at it; elsewhere just off the middle
+        boolean shrine = d.rooms.get(i).kind == com.dusklegion.gate.Dungeon.Room.SHRINE;
+        sp.teleportTo(sp.serverLevel(), c.getX() + 0.5D, d.rooms.get(i).floorY + 1.0D, c.getZ() + 2.5D, shrine ? 180.0F : sp.getYRot(),
+                shrine ? 24.0F : 0.0F);
+        final int hall = i;
+        src.sendSuccess(() -> Component.literal("To hall " + hall + " of gate #" + d.id), true);
+        return hall;
     }
 
     /** /dusk gates: the open gates near you. */

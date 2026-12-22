@@ -433,6 +433,7 @@ public final class WorldEventManager {
         mob.setCustomName(Component.literal(ev.name).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
         mob.setCustomNameVisible(true);
         mob.getPersistentData().putUUID(BOUNTY_TAG, ev.id);
+        mob.getPersistentData().putBoolean("TycoonBountyTarget", true);
         if (!ow.tryAddFreshEntityWithPassengers(mob)) {
             return null;
         }

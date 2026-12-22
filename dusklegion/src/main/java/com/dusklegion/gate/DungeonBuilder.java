@@ -138,7 +138,8 @@ public final class DungeonBuilder {
             d.rooms.get(i).kind = Dungeon.Room.LIEUTENANT;
             halls.remove((Integer) i);
         }
-        if (!halls.isEmpty() && r.nextFloat() < 0.65F) {
+        // the long dungeons (Crimson and up) always keep a shrine; the shorter ones most of the time
+        if (!halls.isEmpty() && (d.tier.rooms >= 6 || r.nextFloat() < 0.65F)) {
             int i = halls.remove(r.nextInt(halls.size()));
             Dungeon.Room room = d.rooms.get(i);
             room.kind = Dungeon.Room.SHRINE;

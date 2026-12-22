@@ -52,7 +52,11 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   mouse wheel for Escort, Hunt, Guard or Hold. Shadows are silent and stay off the minimap.
   **Gates** open near you now and then (Pale, Amber, Crimson, Violet, Black, by strength): walk in to fight through a
   dungeon of sealed halls to its named master, for spoils, experience and the master's echo. A gate never breaks: nothing
-  ever comes out of it, and it simply closes when its time is up.
+  ever comes out of it, and it simply closes when its time is up. Gates can carry omens (Frenzied, Ironclad, Swarming,
+  Dreadful, Gilded); inside wait a named lieutenant, a shrine that blesses you and sometimes a vault; every master leaves a
+  Gate Sigil to feed to a shadow. Two new arts: Grave Tide (level 45) and Eclipse (level 55).
+- **New world events:** a Radio Relay to hold while the dead come for its signal, and a Bounty Target, a named commander
+  of the armed undead with a price on his head.
 - **Ammo in your backpack works.** Keep ammo boxes in a Sophisticated Backpack: when your gun needs a reload and your
   pockets are empty, a magazine's worth comes out of the backpack on its own.
 - **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op

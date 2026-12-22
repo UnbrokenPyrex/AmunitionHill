@@ -246,6 +246,12 @@ public final class ShadowEvents {
             return;
         }
         r.kills++;
+        checkRank(shadow, r);
+        DuskData.dirty(shadow.getServer());
+    }
+
+    /** After its kills go up: a shadow that has earned its next rank takes it (healed, with a banner for its caller). */
+    public static void checkRank(Entity shadow, LegionRecord r) {
         int rank = Progression.rankFor(r.kills);
         if (rank > r.rank) {
             r.rank = rank;
@@ -270,7 +276,6 @@ public final class ShadowEvents {
             }
             DuskLegion.LOGGER.info("Dusk Legion: a shadow {} rose to rank {}", r.type, Progression.RANKS[rank]);
         }
-        DuskData.dirty(shadow.getServer());
     }
 
     @SubscribeEvent
@@ -411,12 +416,50 @@ public final class ShadowEvents {
             }
             return;
         }
+        net.minecraft.world.item.ItemStack held = sp.getMainHandItem();
+        if (held.is(com.dusklegion.registry.DLItems.GATE_SIGIL.get())) {
+            feedSigil(sp, mob, held);
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            return;
+        }
         net.minecraft.world.InteractionResult res = com.dusklegion.nature.Gifts.touch(sp, mob, event.getHand());
         if (res != net.minecraft.world.InteractionResult.PASS) {
             event.setCanceled(true);
             event.setCancellationResult(res);
             DuskData.dirty(sp.server);
         }
+    }
+
+    /** A shadow drinks a gate's sigil: so many kills' worth toward its next rank. */
+    private static void feedSigil(ServerPlayer sp, Mob mob, net.minecraft.world.item.ItemStack held) {
+        LegionRecord r = Legion.recordOf(mob);
+        if (r == null) {
+            return;
+        }
+        if (r.rank >= Progression.RANKS.length - 1) {
+            sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.sigil_full", r.label()), true);
+            return;
+        }
+        int worth = com.dusklegion.item.GateSigilItem.worth(held);
+        r.kills += worth;
+        if (!sp.getAbilities().instabuild) {
+            held.shrink(1);
+        }
+        if (mob.level() instanceof ServerLevel sl) {
+            sl.sendParticles(com.dusklegion.registry.DLParticles.EMBER.get(), mob.getX(), mob.getY() + mob.getBbHeight() * 0.6D, mob.getZ(), 30,
+                    mob.getBbWidth() * 0.5D, mob.getBbHeight() * 0.4D, mob.getBbWidth() * 0.5D, 0.06D);
+            sl.playSound(null, mob.getX(), mob.getY(), mob.getZ(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS,
+                    1.0F, 0.6F);
+        }
+        int next = Progression.rankFor(r.kills) + 1;
+        String toNext = next < Progression.RANK_KILLS.length ? (Progression.RANK_KILLS[next] - r.kills) + " to " + Progression.RANKS[next]
+                : Progression.RANKS[Progression.RANKS.length - 1];
+        checkRank(mob, r);
+        sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.sigil_fed", r.label(), "+" + worth, toNext),
+                true);
+        DuskData.dirty(sp.server);
+        DuskLegion.LOGGER.info("Dusk Legion: {} fed a sigil to a shadow {} (+{} kills, {} now)", sp.getName().getString(), r.type, worth, r.kills);
     }
 
     /** The evoker's bargain: a killing blow taken in its caller's place. */
