@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "RRB",
+    "TX "
+  ],
+  "key": {
+    "B": {
+      "item": "tacztycoon:standard_barrel"
+    },
+    "R": {
+      "item": "tacztycoon:standard_receiver"
+    },
+    "T": {
+      "item": "tacztycoon:standard_trigger_group"
+    },
+    "X": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:wasp\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b,TycoonParts:{receiver:\"tacztycoon:standard_receiver\",barrel:\"tacztycoon:standard_barrel\",barrels:1,trigger:\"tacztycoon:standard_trigger_group\"}}"
+  }
+}

@@ -84,8 +84,12 @@
                 "tacztycoon:longbow",
                 "tacztycoon:thumper",
                 "tacztycoon:warden",
+                "tacztycoon:breacher",
+                "tacztycoon:sentinel",
                 "tacztycoon:reaper",
-                "tacztycoon:goliath"
+                "tacztycoon:goliath",
+                "tacztycoon:bastion",
+                "tacztycoon:harbinger"
               ],
               "legendary": false
             }

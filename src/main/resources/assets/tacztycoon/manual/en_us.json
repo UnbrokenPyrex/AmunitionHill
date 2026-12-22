@@ -784,7 +784,13 @@
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:thumper\"}",
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:warden\"}",
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:reaper\"}",
-            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:goliath\"}"
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:goliath\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:judge\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:wasp\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:breacher\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:sentinel\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:bastion\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:harbinger\"}"
           ]
         },
         {

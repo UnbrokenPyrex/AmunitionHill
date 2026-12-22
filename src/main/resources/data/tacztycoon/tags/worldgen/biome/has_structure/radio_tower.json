@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:meadow",
+    "minecraft:plains",
+    "minecraft:taiga",
+    "minecraft:snowy_plains",
+    "#minecraft:is_hill",
+    {
+      "id": "#forge:is_plains",
+      "required": false
+    }
+  ]
+}

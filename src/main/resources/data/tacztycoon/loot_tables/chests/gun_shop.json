@@ -77,7 +77,9 @@
                 "tacztycoon:hornet",
                 "tacztycoon:marshal",
                 "tacztycoon:bulldog",
-                "tacztycoon:homesteader"
+                "tacztycoon:homesteader",
+                "tacztycoon:judge",
+                "tacztycoon:wasp"
               ],
               "legendary": false
             }

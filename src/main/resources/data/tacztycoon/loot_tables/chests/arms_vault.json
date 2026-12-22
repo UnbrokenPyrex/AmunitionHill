@@ -95,7 +95,9 @@
               "function": "tacztycoon:random_blueprint",
               "guns": [
                 "tacztycoon:reaper",
-                "tacztycoon:goliath"
+                "tacztycoon:goliath",
+                "tacztycoon:bastion",
+                "tacztycoon:harbinger"
               ],
               "legendary": false
             }

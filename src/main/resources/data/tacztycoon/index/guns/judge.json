@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.judge.name",
+  "display": "tacztycoon:judge_display",
+  "data": "tacztycoon:judge_data",
+  "tooltip": "tacztycoon.gun.judge.desc",
+  "type": "pistol",
+  "sort": 812
+}

@@ -63,9 +63,13 @@
                 "tacztycoon:longbow",
                 "tacztycoon:thumper",
                 "tacztycoon:warden",
+                "tacztycoon:breacher",
+                "tacztycoon:sentinel",
                 "tacztycoon:marshal",
                 "tacztycoon:bulldog",
-                "tacztycoon:homesteader"
+                "tacztycoon:homesteader",
+                "tacztycoon:judge",
+                "tacztycoon:wasp"
               ],
               "legendary": false
             }

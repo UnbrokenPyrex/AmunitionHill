@@ -176,7 +176,7 @@ jobs:
           grep -q "drafting: [1-9][0-9]* blueprints" logs/latest.log || { echo "::error::no Drafting Table recipes loaded"; exit 1; }
           n=$(grep -c "Generated structure" logs/latest.log || true)
           echo "structures placed: $n"
-          [ "$n" -ge 11 ] || { echo "::error::only $n of 11 structures could be placed"; grep -iE "place|structure|not loaded|Failed to" logs/latest.log | grep -v "Generated structure" | tail -n 20; exit 1; }
+          [ "$n" -ge 14 ] || { echo "::error::only $n of 14 structures could be placed"; grep -iE "place|structure|not loaded|Failed to" logs/latest.log | grep -v "Generated structure" | tail -n 20; exit 1; }
           grep -q "Test passed" logs/latest.log || { echo "::error::the frag grenade did not go off (armor stand still there)"; grep -i "Test failed" logs/latest.log; exit 1; }
           echo "===== multiblocks and bench automation ====="
           grep -E "Multiblock form at|disassembled OK|blocks restored OK" logs/latest.log | cut -c1-300 || true
@@ -403,7 +403,7 @@ jobs:
             echo "gamemode creative TycoonCI" | cmd
             echo "tp TycoonCI 109.5 100 121.5 180 0" | cmd
             sleep 2
-            for g in vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller; do
+            for g in vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller judge wasp breacher sentinel bastion harbinger; do
               echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacztycoon:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:5,HasBulletInBarrel:1b}" | cmd
               sleep 3; away; shot "40_fp_$g"
               xdotool mousedown 3; sleep 1.6; shot "41_ads_$g"; xdotool mouseup 3; sleep 0.5
@@ -758,6 +758,19 @@ jobs:
               echo "tp TycoonCI $((x - 6)).5 -50 $((300 - 8)).5 facing $((x + 9)) -60 $((300 + 7))" | cmd
               shot "13${n}_wasteland_$x" 6
             done
+            # the new structures: a forward firebase, a radio tower, an ammunition depot
+            echo "place template tacztycoon:firebase 800 -61 300" | cmd
+            echo "place template tacztycoon:radio_tower 840 -61 300" | cmd
+            echo "place template tacztycoon:ammo_depot 870 -61 300" | cmd
+            sleep 8
+            echo "tp TycoonCI 795.5 -48 292.5 facing 810 -60 310" | cmd
+            shot 138_firebase 6
+            echo "tp TycoonCI 833.5 -50 290.5 facing 846 -45 306" | cmd
+            shot 139_radio_tower 5
+            echo "tp TycoonCI 866.5 -54 296.5 facing 882 -60 306" | cmd
+            shot 140_ammo_depot 5
+            echo "tp TycoonCI 875.5 -60 306.5 facing 890 -59 306" | cmd
+            shot 141_ammo_depot_inside 4
             # 7.14: fire support
             echo "gamemode creative TycoonCI" | cmd
             echo "time set 6000" | cmd

@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.bastion.name",
+  "display": "tacztycoon:bastion_display",
+  "data": "tacztycoon:bastion_data",
+  "tooltip": "tacztycoon.gun.bastion.desc",
+  "type": "mg",
+  "sort": 816
+}

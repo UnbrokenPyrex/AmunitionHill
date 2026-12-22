@@ -238,6 +238,12 @@ Original factory-line guns, each with its own 3D model in TaCZ's style and tuned
 | **Warden** (`tacztycoon:warden`) | Military-Grade | RPK | 762x39 | 4x chain | x1.15 damage, 75-round mag, x0.85 recoil | $235 | $950 |
 | **Reaper** (`tacztycoon:reaper`) | Elite | MK14 EBR | 308 | 2x phantom membrane | x1.35 damage, pierce 2, 40% armour pierce | $580 | $3,185 |
 | **Goliath** (`tacztycoon:goliath`) | Elite | M107 Sniper Rifle | 50bmg | 1x anvil | x1.3 damage, pierce 4, 50% armour pierce | $867 | $3,970 |
+| **Judge** (`tacztycoon:judge`) | Standard | Deagle 50 | 50ae | 4x quartz | x1.35 damage, 9-round mag, x1.8 headshots | $45.50 | $230 |
+| **Wasp** (`tacztycoon:wasp`) | Standard | Vector SMG | 45acp | 4x feather | x1.2 fire rate, 33-round mag, x0.8 recoil | $42.70 | $340 |
+| **Breacher** (`tacztycoon:breacher`) | Military-Grade | AA12 Shotgun | 12g | 2x piston | x1.2 damage, 12-round mag, x0.85 spread | $231 | $860 |
+| **Sentinel** (`tacztycoon:sentinel`) | Military-Grade | HK-416A5 | 556x45 | 1x observer | x1.15 damage, x0.75 recoil, x0.85 spread | $223 | $935 |
+| **Bastion** (`tacztycoon:bastion`) | Elite | M249 Machine Gun | 556x45 | 2x iron block | x1.15 damage, 150-round mag, x0.85 recoil | $740 | $3,270 |
+| **Harbinger** (`tacztycoon:harbinger`) | Elite | M95 .50 Cal Antimaterial | 50bmg | 4x obsidian | x1.4 damage, pierce 3, x1.3 velocity, 60% armour pierce | $691 | $3,645 |
 
 - *Rustbucket*: A sawn-off held together with wire and optimism. Hits harder than it looks.
 - *Hornet*: Buzzing machine pistol with a longer magazine and a faster sting.
@@ -251,6 +257,12 @@ Original factory-line guns, each with its own 3D model in TaCZ's style and tuned
 - *Warden*: Squad machine gun with a 75-round drum and a steadier stock.
 - *Reaper*: Marksman rifle whose rounds ignore most armour and keep going.
 - *Goliath*: The heaviest rifle the factory makes. Punches through walls of enemies.
+- *Judge*: A hand cannon that hands down one verdict. Nine rounds, and a headshot ends the argument.
+- *Wasp*: A recoil-tamed SMG that empties its long magazine in a heartbeat.
+- *Breacher*: Automatic door-opener. A twelve-shell drum and a tighter choke.
+- *Sentinel*: The watchman's carbine: steady, quiet, and always on target.
+- *Bastion*: Hold-the-line machine gun with a 150-round box. The horde breaks on it.
+- *Harbinger*: Anti-materiel rifle. Its round arrives before the sound, through three of them.
 
 ## Legendary guns
 
@@ -356,6 +368,9 @@ Abandoned arms-trade sites generate in new chunks. Their chests hold blueprints 
 | **Military Roadblock** (`tacztycoon:roadblock`) | Plains, deserts, savanna, taiga, forests, snowy plains | Ammo, grenades, sandbags, wire, mines, military parts; two wrecks |
 | **Quarantine Camp** (`tacztycoon:quarantine_camp`) | Plains, forests, taiga, meadows | Medicine, food, ammo, intel, survivor journals; a spotlight on the watchtower |
 | **Old Crash Site** (`tacztycoon:crash_site`) | Most land biomes (rare) | Military blueprints and parts, intel; the helicopter wreck to strip |
+| **Forward Firebase** (`tacztycoon:firebase`) | Plains, savanna, deserts, taiga, badlands | Ammo by the crate, a military armoury, grenades, a truck wreck; a spotlight on the watchtower |
+| **Radio Tower** (`tacztycoon:radio_tower`) | Hills, meadows, plains, taiga, snowy plains | Intel and military parts, ammo, a crash-site cache; a red light you can see from far off |
+| **Ammunition Depot** (`tacztycoon:ammo_depot`) | Plains, deserts, savanna, snowy plains, badlands | Dozens of ammo crates, a military armoury, a sentry turret; a truck at the dock |
 
 ## Armed undead and horde nights
 
