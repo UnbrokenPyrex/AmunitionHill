@@ -45,16 +45,16 @@ setblock 21 120 0 minecraft:chest
 setblock 23 121 0 tacztycoon:arms_fabricator
 data merge block 23 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"minecraft:copper_ingot",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
 loot insert 21 120 0 loot tacztycoon:chests/nether_forge
-forceload add 992 992 1290 1040
+forceload add 992 992 1180 1100
 place structure tacztycoon:gun_shop 1000 100 1000
 place structure tacztycoon:military_bunker 1032 100 1000
 place structure tacztycoon:smuggler_camp 1064 100 1000
 place structure tacztycoon:nether_forge 1096 100 1000
 place structure tacztycoon:frozen_outpost 1128 100 1000
 place structure tacztycoon:arms_vault 1160 100 1000
-place structure tacztycoon:firebase 1192 100 1000
-place structure tacztycoon:radio_tower 1224 100 1000
-place structure tacztycoon:ammo_depot 1256 100 1000
+place structure tacztycoon:firebase 1000 100 1064
+place structure tacztycoon:radio_tower 1040 100 1064
+place structure tacztycoon:ammo_depot 1080 100 1064
 forceload add 176 176 264 264
 fill 185 150 185 255 150 255 minecraft:stone
 summon minecraft:iron_golem 220 151 220 {Tags:["wavetest"],PersistenceRequired:1b}
