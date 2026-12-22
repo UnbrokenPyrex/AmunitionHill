@@ -59,8 +59,8 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   phases deep) is fought like a souls boss:
   every blow is marked on the ground before it lands, **Left Alt** dashes through a swing untouched, hitting one as it
   recovers staggers it, and below half its health it rages into a second phase with new moves. The **System** speaks in
-  blue windows (levels, skills, hunter ranks E to S) and sets a daily quest each day; let it run out and it takes you to
-  the Penalty Zone, two minutes to survive in the Sands of Penance. Dungeons have round master arenas, dressed halls, a
+  blue windows (levels, skills, hunter ranks E to S) and sets a daily quest each day; let it run out and the Hunter's
+  Fatigue follows (five minutes slowed and weakened). Dungeons have round master arenas, dressed halls, a
   gallery of stone Watchers that move only while no one looks, and rune halls whose floors burn.
 - **Six new guns and three new places:** the Judge (hand cannon), Wasp (SMG), Breacher (auto shotgun), Sentinel (carbine),
   Bastion (150-round machine gun) and Harbinger (anti-materiel rifle) join Tycoon Arms; Forward Firebases, Radio Towers and
