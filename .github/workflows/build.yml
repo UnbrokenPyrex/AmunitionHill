@@ -1073,33 +1073,44 @@ jobs:
             echo "dusk admin closegate 1" | cmd
             shot 224_gate_closed 2.0
             echo "time set 6000" | cmd
-            # Masters: gate bosses fought like souls bosses (each blow shows on the ground first; phases; a stagger)
+            # Masters: gate bosses fought like souls bosses (each blow shows on the ground first; phases; a stagger).
+            # The legion is sent back so the fight is the master's alone, the master is held in place (slowness) and the
+            # camera stands on a low platform eight blocks off, empty-handed, so the marks on the ground show.
             face() { echo "execute as TycoonCI at TycoonCI facing entity @e[type=dusklegion:$1,limit=1,sort=nearest] feet run tp @s ~ ~ ~ ~ ~" | cmd; }
             move() { face "$1"; echo "dusk admin bossmove TycoonCI $2" | cmd; }
-            echo "dusk admin stance TycoonCI stand_down" | cmd
+            spawnboss() {
+              echo "tp TycoonCI 1300.5 -57 1288.5 facing 1300.5 -60 1297" | cmd; sleep 1
+              echo "dusk admin boss TycoonCI $1" | cmd; sleep 0.3
+              echo "effect give @e[type=dusklegion:$1] minecraft:slowness 600 255 true" | cmd
+            }
+            echo "dusk admin legion TycoonCI dismiss" | cmd
+            echo "fill 1298 -60 1286 1302 -58 1290 minecraft:polished_blackstone_bricks" | cmd
             echo "gamemode survival TycoonCI" | cmd
+            echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
             echo "effect give TycoonCI minecraft:resistance 600 4 true" | cmd
             echo "effect give TycoonCI minecraft:saturation 600 0 true" | cmd
-            echo "tp TycoonCI 1300.5 -60 1290.5 facing 1300.5 -59 1300.5" | cmd
+            echo "tp TycoonCI 1300.5 -57 1288.5 facing 1300.5 -60 1297" | cmd
             sleep 3
-            echo "dusk admin boss TycoonCI pale_knight" | cmd
-            shot 230_boss_knight_intro 1.4
-            xdotool key F5; sleep 0.6
+            spawnboss pale_knight
+            shot 230_boss_knight_intro 1.0
+            shot 230b_boss_knight_roar 0.8
             move pale_knight 2
             shot 231_knight_slam_tell 0.7
             shot 232_knight_slam_strike 0.6
+            sleep 0.6
             move pale_knight 1
             shot 233_knight_cleave_tell 0.5
-            sleep 0.8
+            sleep 0.9
             move pale_knight 3
             shot 234_knight_lunge_tell 0.6
-            sleep 1.0
+            sleep 1.2
             echo "dusk admin bossmove TycoonCI 60" | cmd
             shot 235_knight_stagger 0.8
             echo "damage @e[type=dusklegion:pale_knight,limit=1] 80" | cmd
             shot 236_knight_rage 1.0
             shot 237_knight_rage_b 1.4
             sleep 1.4
+            echo "tp TycoonCI 1300.5 -57 1288.5" | cmd
             move pale_knight 5
             shot 238_knight_soul_ring 1.1
             shot 239_knight_soul_ring_b 0.6
@@ -1113,10 +1124,8 @@ jobs:
             sleep 1.5
             echo "kill @e[type=dusklegion:pale_knight]" | cmd
             sleep 2.5
-            echo "tp TycoonCI 1300.5 -60 1290.5 facing 1300.5 -59 1300.5" | cmd
-            sleep 1
-            echo "dusk admin boss TycoonCI sunscarred" | cmd
-            shot 243_sunscarred_intro 1.6
+            spawnboss sunscarred
+            shot 243_sunscarred_intro 1.4
             move sunscarred 4
             shot 244_sunscarred_quake 1.4
             shot 245_sunscarred_quake_b 0.7
@@ -1131,11 +1140,10 @@ jobs:
             shot 248_sunscarred_sweep 0.8
             sleep 1.0
             echo "kill @e[type=dusklegion:sunscarred]" | cmd
+            echo "fill 1290 -60 1286 1310 -59 1310 minecraft:air replace minecraft:fire" | cmd
             sleep 2.5
-            echo "tp TycoonCI 1300.5 -60 1290.5 facing 1300.5 -59 1300.5" | cmd
-            sleep 1
-            echo "dusk admin boss TycoonCI hollow_choir" | cmd
-            shot 249_choir_intro 1.6
+            spawnboss hollow_choir
+            shot 249_choir_intro 1.4
             move hollow_choir 1
             shot 250_choir_bolts 0.9
             sleep 0.8
@@ -1148,12 +1156,21 @@ jobs:
             move hollow_choir 5
             shot 253_choir_silence 1.4
             sleep 1.2
-            echo "dusk admin stance TycoonCI escort" | cmd
+            echo "damage @e[type=dusklegion:hollow_choir,limit=1] 260" | cmd
             face hollow_choir
-            shot 254_choir_legion 4
+            shot 253b_choir_rage 1.2
+            sleep 2.2
+            move hollow_choir 6
+            shot 253c_choir_wraiths 1.6
+            echo "dusk admin legion TycoonCI summon" | cmd
+            echo "dusk admin stance TycoonCI escort" | cmd
+            sleep 2
+            face hollow_choir
+            shot 254_choir_legion 3
             echo "kill @e[type=dusklegion:hollow_choir]" | cmd
             echo "kill @e[type=minecraft:vex]" | cmd
-            xdotool key F5; sleep 0.3; xdotool key F5; sleep 0.5
+            echo "fill 1298 -60 1286 1302 -58 1290 minecraft:air" | cmd
+            sleep 1
             # the System: the daily quest done; a new one; one left to run out (the Hunter's Fatigue)
             echo "dusk admin quest TycoonCI finish" | cmd
             shot 255_quest_complete 1.0

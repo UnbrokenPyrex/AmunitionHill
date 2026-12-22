@@ -166,11 +166,15 @@ public final class SystemWindows {
                 mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_CHIME.get(), 1.8F, 0.5F));
             }
         }
-        if (showing != null) {
-            window(g, mc.font, showing, now - shownAt, width, height);
-        }
+        // the quest window first: a System window that pops up goes over it
         if (quest != null && quest.active() && com.dusklegion.config.DLConfig.CLIENT.questTracker.get()) {
             tracker(g, mc.font, now, width, height);
+        }
+        if (showing != null) {
+            g.pose().pushPose();
+            g.pose().translate(0.0F, 0.0F, 200.0F);
+            window(g, mc.font, showing, now - shownAt, width, height);
+            g.pose().popPose();
         }
     };
 
@@ -263,7 +267,7 @@ public final class SystemWindows {
         }
     }
 
-    /** The quest window: the day's tasks, how far each has come, the time left. */
+    /** The quest window: the day's tasks, how far each has come, the time left. Small, at the right, under a minimap. */
     private static void tracker(GuiGraphics g, Font font, long now, int width, int height) {
         QuestPacket q = quest;
         if (q.done() && questDoneAt > 0 && now - questDoneAt > 30000L) {
@@ -272,33 +276,36 @@ public final class SystemWindows {
         long leftTicks = Math.max(0L, q.ticksLeft() - (now - questAt) / 50L);
         long secs = leftTicks / 20L;
         String[] keys = {"sprint", "kills", "crouch", "jumps"};
-        int w = 150, rowH = 15;
-        int h = 22 + keys.length * rowH + 6;
-        int x0 = width - w - 6, y0 = (int) (height * 0.30F);
-        panel(g, x0, y0, x0 + w, y0 + h, q.done() ? GREEN : CYAN, 0.92F);
+        final float sc = 0.62F;
+        int w = 112, rowH = 11;
+        int h = 16 + keys.length * rowH + 3;
+        int x0 = width - w - 4, y0 = Math.max(4, (int) (height * 0.40F) - 10);
+        panel(g, x0, y0, x0 + w, y0 + h, q.done() ? GREEN : CYAN, 0.85F);
+        int inner = (int) ((w - 10) / sc);
         g.pose().pushPose();
-        g.pose().translate(x0 + 7, y0 + 6, 0.0F);
-        g.pose().scale(0.75F, 0.75F, 1.0F);
+        g.pose().translate(x0 + 5, y0 + 5, 0.0F);
+        g.pose().scale(sc, sc, 1.0F);
         g.drawString(font, Component.translatable("system.dusklegion.tracker"), 0, 0, 0xFF000000 | CYAN, false);
         String time = q.done() ? Component.translatable("system.dusklegion.tracker_done").getString()
                 : String.format(java.util.Locale.ROOT, "%02d:%02d", secs / 60L, secs % 60L);
-        g.drawString(font, time, (int) ((w - 14) / 0.75F) - font.width(time), 0, 0xFF000000 | (q.done() ? GREEN : secs < 120 ? RED : PALE), false);
+        g.drawString(font, time, inner - font.width(time), 0, 0xFF000000 | (q.done() ? GREEN : secs < 120 ? RED : PALE), false);
         g.pose().popPose();
-        g.fill(x0 + 6, y0 + 16, x0 + w - 6, y0 + 17, 0x805FD0FF);
+        g.fill(x0 + 4, y0 + 12, x0 + w - 4, y0 + 13, 0x805FD0FF);
         for (int i = 0; i < keys.length && i < q.goals().length; i++) {
-            int ry = y0 + 21 + i * rowH;
+            int ry = y0 + 16 + i * rowH;
             int have = q.progress()[i], need = q.goals()[i];
             boolean ok = have >= need;
+            int c = 0xFF000000 | (ok ? GREEN : PALE);
             g.pose().pushPose();
-            g.pose().translate(x0 + 8, ry, 0.0F);
-            g.pose().scale(0.75F, 0.75F, 1.0F);
-            g.drawString(font, Component.translatable("system.dusklegion.task." + keys[i]), 0, 0, 0xFF000000 | (ok ? GREEN : PALE), false);
-            String n = have + " / " + need;
-            g.drawString(font, n, (int) ((w - 16) / 0.75F) - font.width(n), 0, 0xFF000000 | (ok ? GREEN : PALE), false);
+            g.pose().translate(x0 + 5, ry, 0.0F);
+            g.pose().scale(sc, sc, 1.0F);
+            g.drawString(font, Component.translatable("system.dusklegion.task." + keys[i]), 0, 0, c, false);
+            String n = Math.min(have, need) + "/" + need;
+            g.drawString(font, n, inner - font.width(n), 0, c, false);
             g.pose().popPose();
-            int bw = w - 16;
-            g.fill(x0 + 8, ry + 8, x0 + 8 + bw, ry + 10, 0x60000000);
-            g.fill(x0 + 8, ry + 8, x0 + 8 + Math.round(bw * Math.min(1.0F, have / (float) Math.max(1, need))), ry + 10, 0xFF000000 | (ok ? GREEN : CYAN));
+            int bw = w - 10;
+            g.fill(x0 + 5, ry + 6, x0 + 5 + bw, ry + 8, 0x60000000);
+            g.fill(x0 + 5, ry + 6, x0 + 5 + Math.round(bw * Math.min(1.0F, have / (float) Math.max(1, need))), ry + 8, 0xFF000000 | (ok ? GREEN : CYAN));
         }
     }
 }

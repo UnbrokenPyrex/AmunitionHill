@@ -72,6 +72,15 @@ public final class DuskCommand {
                         .then(Commands.literal("bossmove").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("move", IntegerArgumentType.integer(1, 60)).executes(ctx -> bossMove(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "move"))))))
+                        .then(Commands.literal("legion").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.literal("summon").executes(ctx -> {
+                                    com.dusklegion.shadow.Legion.summonAll(EntityArgument.getPlayer(ctx, "player"));
+                                    return 1;
+                                }))
+                                .then(Commands.literal("dismiss").executes(ctx -> {
+                                    com.dusklegion.shadow.Legion.dismissAll(EntityArgument.getPlayer(ctx, "player"), false);
+                                    return 1;
+                                }))))
                         .then(Commands.literal("quest").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("finish").executes(ctx -> {
                                     com.dusklegion.progress.DailyQuest.finishNow(EntityArgument.getPlayer(ctx, "player"));
