@@ -131,7 +131,7 @@ everyone inside, the master's echo to bind, and a way-out gate beside it. The fi
   lieutenant (*the Gatewarden*, *the Marrow Knight*...) leads the hall's dead, with three times the health and its own bar.
   It drops a fifth of the gate's experience for everyone in the hall.
 - **The shrine** (always in Crimson and up, often in the others): a quiet hall with no fight, a black altar, a soul
-  lantern and candles. Use the altar for a blessing, once each: **Might** (strength and haste), **Warding** (resistance and
+  lantern and candles. Use the altar (or crouch beside it, to kneel) for a blessing, once each: **Might** (strength and haste), **Warding** (resistance and
   absorption), **Swiftness**, **Mending** (healed whole) or **Umbra** (refilled).
 - **The vault** (half the gates): an ordinary fight, but when its dead are gone a chest of the gate's spoils rises where
   they fell.

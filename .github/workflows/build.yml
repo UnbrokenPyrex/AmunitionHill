@@ -1037,6 +1037,7 @@ jobs:
             echo "time set 13000" | cmd
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd
             sleep 2
+            echo "effect give TycoonCI minecraft:fire_resistance 900 0 true" | cmd
             echo "dusk admin gate TycoonCI crimson 17" | cmd
             shot 214_gate_opens 0.8
             shot 215_gate_open 2.5
@@ -1055,7 +1056,7 @@ jobs:
             shot 219b_dungeon_lieutenant 3.0
             echo "dusk admin hall TycoonCI shrine" | cmd
             sleep 1.5
-            xdotool mousemove 640 360; sleep 0.3; xdotool click 3; sleep 0.8
+            xdotool keydown shift; sleep 1.5; xdotool keyup shift; sleep 0.3
             shot 219c_dungeon_shrine 0.5
             # the master's hall
             echo "dusk admin hall TycoonCI master" | cmd

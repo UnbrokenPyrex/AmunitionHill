@@ -113,25 +113,32 @@ public final class GateEvents {
             if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) {
                 return;
             }
-            if (room.blessed.contains(sp.getUUID())) {
-                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.shrine_spent"), true);
-                return;
-            }
-            room.blessed.add(sp.getUUID());
-            DungeonData.get(sp.server).setDirty();
-            String b = BLESSINGS[sp.getRandom().nextInt(BLESSINGS.length)];
-            bless(sp, b);
-            ServerLevel level = sp.serverLevel();
-            BlockPos a = room.altar;
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, a.getX() + 0.5D, a.getY() + 1.2D, a.getZ() + 0.5D, 30,
-                    0.6D, 0.6D, 0.6D, 0.04D);
-            level.playSound(null, a, net.minecraft.sounds.SoundEvents.BEACON_POWER_SELECT, net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 0.8F);
-            sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.shrine",
-                    net.minecraft.network.chat.Component.translatable("blessing.dusklegion." + b)
-                            .withStyle(net.minecraft.ChatFormatting.AQUA)), true);
-            DuskLegion.LOGGER.info("Dusk Legion: {} kneels at a shrine in gate #{} ({})", sp.getName().getString(), d.id, b);
+            kneel(sp, d, room, true);
             return;
         }
+    }
+
+    /** A player kneels at a shrine (uses its altar, or crouches beside it): a blessing, once each. */
+    static void kneel(ServerPlayer sp, Dungeon d, Dungeon.Room room, boolean tellIfSpent) {
+        if (room.blessed.contains(sp.getUUID())) {
+            if (tellIfSpent) {
+                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.shrine_spent"), true);
+            }
+            return;
+        }
+        room.blessed.add(sp.getUUID());
+        DungeonData.get(sp.server).setDirty();
+        String b = BLESSINGS[sp.getRandom().nextInt(BLESSINGS.length)];
+        bless(sp, b);
+        ServerLevel level = sp.serverLevel();
+        BlockPos a = room.altar;
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, a.getX() + 0.5D, a.getY() + 1.2D, a.getZ() + 0.5D, 30,
+                0.6D, 0.6D, 0.6D, 0.04D);
+        level.playSound(null, a, net.minecraft.sounds.SoundEvents.BEACON_POWER_SELECT, net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 0.8F);
+        sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.shrine",
+                net.minecraft.network.chat.Component.translatable("blessing.dusklegion." + b)
+                        .withStyle(net.minecraft.ChatFormatting.AQUA)), true);
+        DuskLegion.LOGGER.info("Dusk Legion: {} kneels at a shrine in gate #{} ({})", sp.getName().getString(), d.id, b);
     }
 
     private static void bless(ServerPlayer sp, String b) {

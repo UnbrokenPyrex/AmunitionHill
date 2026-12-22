@@ -139,8 +139,12 @@ public final class DungeonBuilder {
             halls.remove((Integer) i);
         }
         // the long dungeons (Crimson and up) always keep a shrine; the shorter ones most of the time
-        if (!halls.isEmpty() && (d.tier.rooms >= 6 || r.nextFloat() < 0.65F)) {
-            int i = halls.remove(r.nextInt(halls.size()));
+        // (not the first hall either: a gate opens with a fight)
+        List<Integer> later = new ArrayList<>(halls);
+        later.remove((Integer) 1);
+        if (!later.isEmpty() && (d.tier.rooms >= 6 || r.nextFloat() < 0.65F)) {
+            int i = later.get(r.nextInt(later.size()));
+            halls.remove((Integer) i);
             Dungeon.Room room = d.rooms.get(i);
             room.kind = Dungeon.Room.SHRINE;
             room.state = 2; // nothing to fight here

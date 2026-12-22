@@ -186,11 +186,18 @@ public final class DungeonRun {
         DuskLegion.LOGGER.info("Dusk Legion: gate #{} vault opens", d.id);
     }
 
-    /** Shrines glow while someone has yet to kneel at them. */
+    /** Shrines glow while someone has yet to kneel at them; crouching by the altar kneels. */
     static void shrineAmbience(ServerLevel level, Dungeon d, List<ServerPlayer> inside) {
         for (Dungeon.Room room : d.rooms) {
-            if (room.kind == Dungeon.Room.SHRINE && room.altar != null && room.blessed.size() < inside.size()
-                    && level.isPositionEntityTicking(room.altar)) {
+            if (room.kind != Dungeon.Room.SHRINE || room.altar == null) {
+                continue;
+            }
+            for (ServerPlayer sp : inside) {
+                if (sp.isShiftKeyDown() && sp.distanceToSqr(room.altar.getX() + 0.5D, room.altar.getY(), room.altar.getZ() + 0.5D) < 2.6D * 2.6D) {
+                    GateEvents.kneel(sp, d, room, false);
+                }
+            }
+            if (room.blessed.size() < inside.size() && level.isPositionEntityTicking(room.altar)) {
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, room.altar.getX() + 0.5D, room.altar.getY() + 1.6D,
                         room.altar.getZ() + 0.5D, 2, 0.4D, 0.3D, 0.4D, 0.01D);
             }
