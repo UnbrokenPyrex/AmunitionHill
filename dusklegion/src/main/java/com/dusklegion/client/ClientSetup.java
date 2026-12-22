@@ -41,6 +41,13 @@ public final class ClientSetup {
         MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> ClientState.clear());
     }
 
+    /** A sigil's rune glows in its gate's colour. */
+    @SubscribeEvent
+    public static void itemColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item event) {
+        event.register((stack, layer) -> layer == 1 ? 0xFF000000 | com.dusklegion.item.GateSigilItem.tier(stack).color : 0xFFFFFFFF,
+                com.dusklegion.registry.DLItems.GATE_SIGIL.get());
+    }
+
     @SubscribeEvent
     public static void particles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(DLParticles.EMBER.get(), DLParticleTypes.Ember.Provider::new);

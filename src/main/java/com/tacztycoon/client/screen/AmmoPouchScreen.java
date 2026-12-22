@@ -23,8 +23,8 @@ import java.util.Map;
  */
 public class AmmoPouchScreen extends AbstractContainerScreen<AmmoPouchMenu> {
     private static final ResourceLocation BG = new ResourceLocation("minecraft", "textures/gui/container/dispenser.png");
-    private static final int TEXT = 0x404040;
-    private static final int MUTED = 0x6B6B6B;
+    private static final int TEXT = GuiDraw.TEXT;
+    private static final int MUTED = GuiDraw.TEXT_DIM;
     private ItemStack ghost = ItemStack.EMPTY;
 
     public AmmoPouchScreen(AmmoPouchMenu menu, Inventory inv, Component title) {
@@ -62,7 +62,7 @@ public class AmmoPouchScreen extends AbstractContainerScreen<AmmoPouchMenu> {
             g.renderFakeItem(ghost, x, y);
             g.pose().pushPose();
             g.pose().translate(0, 0, 250);
-            g.fill(x, y, x + 16, y + 16, 0xB88B8B8B); // fade it into the slot
+            g.fill(x, y, x + 16, y + 16, 0xB816191D); // fade it into the slot
             g.pose().popPose();
         }
     }

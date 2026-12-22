@@ -11,6 +11,7 @@ import com.dusklegion.progress.Ascension;
 import com.dusklegion.registry.DLParticles;
 import com.dusklegion.shadow.Legion;
 import com.dusklegion.shadow.Shadows;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -124,6 +125,8 @@ public final class Abilities {
             case DREAD_CRY -> cry(player, level, p);
             case UMBRAL_SURGE -> surge(player, level, p);
             case ARISE -> arise(player, level);
+            case GRAVE_TIDE -> tide(player, level, p);
+            case ECLIPSE -> eclipse(player, level, p);
         };
     }
 
@@ -296,6 +299,92 @@ public final class Abilities {
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, player.getX(), player.getY() + 0.2D, player.getZ(), 24, 0.6D, 0.1D, 0.6D, 0.03D);
         sound(level, player.position(), SoundEvents.EVOKER_CAST_SPELL, 0.45F, 0.6F);
         player.displayClientMessage(Component.translatable("message.dusklegion.surged", out.size()), true);
+        return null;
+    }
+
+    /** Hands of ash rise in a line, a block and a half at a time, holding and hurting what they reach. */
+    @Nullable
+    private static String tide(ServerPlayer player, ServerLevel level, Profile p) {
+        Vec3 dir = new Vec3(player.getLookAngle().x, 0.0D, player.getLookAngle().z);
+        if (dir.lengthSqr() < 1.0E-4D) {
+            dir = Vec3.directionFromRotation(0.0F, player.getYRot());
+        }
+        Vec3 step = dir.normalize().scale(1.5D);
+        Vec3 start = player.position();
+        float dmg = 6.0F + 0.25F * p.stat(Stat.MIGHT);
+        int hold = 60 + 2 * p.stat(Stat.DOMINION);
+        java.util.Set<Integer> struck = new java.util.HashSet<>();
+        int[] count = {0};
+        for (int i = 1; i <= 11; i++) {
+            final Vec3 at = start.add(step.scale(i));
+            final boolean last = i == 11;
+            com.dusklegion.nature.Arts.later(level, i * 2, () -> {
+                if (!player.isAlive()) {
+                    return;
+                }
+                BlockPos ground = BlockPos.containing(at.x, at.y, at.z);
+                // find the ground near the line's height
+                for (int dy = 2; dy >= -3; dy--) {
+                    BlockPos b = ground.offset(0, dy, 0);
+                    if (level.getBlockState(b).isAir() && !level.getBlockState(b.below()).isAir()) {
+                        ground = b;
+                        break;
+                    }
+                }
+                level.sendParticles(DLParticles.ASH.get(), at.x, ground.getY() + 0.3D, at.z, 14, 0.5D, 0.5D, 0.5D, 0.06D);
+                level.sendParticles(ParticleTypes.SOUL, at.x, ground.getY() + 0.4D, at.z, 3, 0.4D, 0.2D, 0.4D, 0.02D);
+                level.sendParticles(ParticleTypes.SCULK_SOUL, at.x, ground.getY() + 0.1D, at.z, 2, 0.3D, 0.0D, 0.3D, 0.05D);
+                if (level.random.nextInt(3) == 0) {
+                    sound(level, at, SoundEvents.ROOTED_DIRT_BREAK, 0.6F, 0.6F);
+                }
+                AABB box = new AABB(at.x - 1.8D, ground.getY() - 1.0D, at.z - 1.8D, at.x + 1.8D, ground.getY() + 3.0D, at.z + 1.8D);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box,
+                        e -> e instanceof Enemy && e.isAlive() && !Shadows.isShadow(e) && !struck.contains(e.getId()))) {
+                    struck.add(e.getId());
+                    e.hurt(level.damageSources().indirectMagic(player, player), dmg);
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, hold, 6, false, false));
+                    level.sendParticles(DLParticles.EMBER.get(), e.getX(), e.getY() + 0.4D, e.getZ(), 12, 0.3D, 0.2D, 0.3D, 0.05D);
+                    count[0]++;
+                }
+                if (last) {
+                    player.displayClientMessage(Component.translatable("message.dusklegion.tide", count[0]), true);
+                }
+            });
+        }
+        sound(level, player.position(), SoundEvents.WARDEN_DIG, 0.4F, 1.2F);
+        return null;
+    }
+
+    /** A dead sun for twelve seconds: a ring of pale fire round you each second, your shadows strengthened, hostiles shown. */
+    @Nullable
+    private static String eclipse(ServerPlayer player, ServerLevel level, Profile p) {
+        double r = 16.0D;
+        for (int s = 0; s < 12; s++) {
+            final int sec = s;
+            com.dusklegion.nature.Arts.later(level, s * 20, () -> {
+                if (!player.isAlive() || player.level() != level) {
+                    return;
+                }
+                for (int i = 0; i < 48; i++) {
+                    double a = i * Math.PI * 2.0D / 48.0D + sec * 0.1D;
+                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, player.getX() + Math.cos(a) * r, player.getY() + 0.2D,
+                            player.getZ() + Math.sin(a) * r, 1, 0.05D, 0.15D, 0.05D, 0.01D);
+                }
+                level.sendParticles(DLParticles.EMBER.get(), player.getX(), player.getY() + 2.6D, player.getZ(), 6, 0.4D, 0.2D, 0.4D, 0.02D);
+                for (Mob m : shadowsOut(player, level, 24.0D)) {
+                    m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 30, 1, false, false));
+                    m.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 30, 1, false, false));
+                }
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(r),
+                        e -> e instanceof Enemy && e.isAlive() && !Shadows.isShadow(e) && e.distanceToSqr(player) <= r * r)) {
+                    e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 30, 0, false, false));
+                    e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 30, 0, false, false));
+                }
+            });
+        }
+        sound(level, player.position(), SoundEvents.BEACON_ACTIVATE, 0.8F, 0.5F);
+        sound(level, player.position(), SoundEvents.WITHER_AMBIENT, 0.3F, 0.5F);
+        player.displayClientMessage(Component.translatable("message.dusklegion.eclipse"), true);
         return null;
     }
 

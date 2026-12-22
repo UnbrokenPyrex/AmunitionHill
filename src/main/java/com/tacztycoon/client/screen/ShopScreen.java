@@ -25,7 +25,9 @@ import java.util.List;
 /** Shopkeeper: category tabs, a scrolling list of offers, click to buy. */
 public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
     private static final int ROW_H = 20;
-    private static final int VISIBLE_ROWS = 8;
+    private static final int MAX_ROWS = 8;
+    /** Rows shown: up to eight, fewer when the window is too short for the whole panel. */
+    private int visibleRows = MAX_ROWS;
     private static final int LIST_X = 8;
     private static final int TAB_Y = 29;
     private static final int TABS_PER_ROW = 7;
@@ -49,8 +51,18 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
             }
         }
         this.listY = TAB_Y + tabRows() * (TAB_H + 2) + 2;
-        this.imageHeight = this.listY + VISIBLE_ROWS * ROW_H + 10;
+        this.imageHeight = this.listY + visibleRows * ROW_H + 10;
         refilter();
+    }
+
+    @Override
+    protected void init() {
+        // keep the whole panel on screen: drop rows rather than push the header off the top
+        int room = (this.height - 4 - this.listY - 10) / ROW_H;
+        this.visibleRows = Math.max(4, Math.min(MAX_ROWS, room));
+        this.imageHeight = this.listY + visibleRows * ROW_H + 10;
+        this.scroll = Mth.clamp(this.scroll, 0, maxScroll());
+        super.init();
     }
 
     private void refilter() {
@@ -69,7 +81,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
     }
 
     private int maxScroll() {
-        return Math.max(0, this.visible.size() - VISIBLE_ROWS);
+        return Math.max(0, this.visible.size() - visibleRows);
     }
 
     private int tabRows() {
@@ -103,7 +115,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
     private int rowAt(double mouseX, double mouseY) {
         int x0 = this.leftPos + LIST_X;
         int y0 = this.topPos + this.listY;
-        if (mouseX < x0 || mouseX >= x0 + listWidth() || mouseY < y0 || mouseY >= y0 + VISIBLE_ROWS * ROW_H) {
+        if (mouseX < x0 || mouseX >= x0 + listWidth() || mouseY < y0 || mouseY >= y0 + visibleRows * ROW_H) {
             return -1;
         }
         int row = (int) ((mouseY - y0) / ROW_H) + this.scroll;
@@ -136,24 +148,22 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
             int tx = x + tabX(i);
             int ty = y + tabY(i);
             boolean active = this.categories.get(i).equals(this.selected);
-            int color = active ? 0xFF4C7A52 : (i == hoveredTab ? 0xFF6E6E6E : 0xFF5A5A5A);
-            g.fill(tx, ty, tx + tw - 2, ty + TAB_H, 0xFF202020);
-            g.fill(tx + 1, ty + 1, tx + tw - 3, ty + TAB_H - 1, color);
+            GuiDraw.tab(g, tx, ty, tw - 2, TAB_H, active, i == hoveredTab);
             String label = categoryName(this.categories.get(i)).getString();
             int lw = Math.min(tw - 6, this.font.width(label));
-            GuiDraw.fit(g, this.font, label, tx + (tw - 2 - lw) / 2, ty + 3, tw - 6, active ? 0xFFFFFF : 0xD0D0D0, false);
+            GuiDraw.fit(g, this.font, label, tx + (tw - 2 - lw) / 2, ty + 3, tw - 6, active ? 0xFFF2E3BE : 0xCCD2D8, false);
         }
 
         // list background
         int lx = x + LIST_X;
         int ly = y + this.listY;
-        GuiDraw.inset(g, lx - 1, ly - 1, listWidth() + 2, VISIBLE_ROWS * ROW_H + 2, 0xFF1E1E1E);
+        GuiDraw.inset(g, lx - 1, ly - 1, listWidth() + 2, visibleRows * ROW_H + 2, 0xFF14171A);
 
         int hovered = rowAt(mouseX, mouseY);
         int rank = ClientData.rank();
         long balance = ClientData.balance();
         List<ShopOffer> offers = this.menu.offers();
-        for (int r = 0; r < VISIBLE_ROWS; r++) {
+        for (int r = 0; r < visibleRows; r++) {
             int idx = this.scroll + r;
             if (idx >= this.visible.size()) {
                 break;
@@ -161,8 +171,14 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
             ShopOffer offer = offers.get(this.visible.get(idx));
             boolean locked = rank < offer.minRank();
             int ry = ly + r * ROW_H;
-            int bg = idx == hovered ? (locked ? 0xFF3A2C2C : 0xFF2F4532) : (r % 2 == 0 ? 0xFF2A2A2A : 0xFF303030);
+            int bg = idx == hovered ? (locked ? 0xFF3A2C2C : 0xFF2C4230) : (r % 2 == 0 ? 0xFF1E2226 : 0xFF23282D);
             g.fill(lx, ry, lx + listWidth(), ry + ROW_H, bg);
+            g.fill(lx, ry + ROW_H - 1, lx + listWidth(), ry + ROW_H, 0x18FFFFFF);
+            if (idx == hovered) {
+                g.fill(lx, ry, lx + 2, ry + ROW_H, locked ? 0xFFB05050 : GuiDraw.BRASS);
+            }
+            // a dark well for the item
+            g.fill(lx + 1, ry + 1, lx + 19, ry + 19, 0x40000000);
 
             ItemStack stack = offer.stack();
             g.renderItem(stack, lx + 2, ry + 2);
@@ -173,7 +189,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
             int nameMax = listWidth() - 24 - priceW - 16;
             GuiDraw.fit(g, this.font, stack.getHoverName().getString(), lx + 22, ry + 6, nameMax, locked ? 0x808080 : 0xFFFFFF, false);
 
-            int priceColor = locked ? 0x707070 : (balance >= offer.priceCents() ? 0x7CF07C : 0xF07C7C);
+            int priceColor = locked ? GuiDraw.TEXT_DIM : (balance >= offer.priceCents() ? 0x7CF07C : 0xF07C7C);
             int px = lx + listWidth() - 4 - priceW;
             g.drawString(this.font, price, px, ry + 6, priceColor, false);
             if (locked) {
@@ -183,20 +199,24 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
 
         // scrollbar
         int sx = lx + listWidth() + 2;
-        int trackH = VISIBLE_ROWS * ROW_H;
-        g.fill(sx, ly, sx + SCROLL_W, ly + trackH, 0xFF1E1E1E);
+        int trackH = visibleRows * ROW_H;
         int max = maxScroll();
-        int thumbH = max == 0 ? trackH : Math.max(12, trackH * VISIBLE_ROWS / Math.max(1, this.visible.size()));
+        int thumbH = max == 0 ? trackH : Math.max(12, trackH * visibleRows / Math.max(1, this.visible.size()));
         int thumbY = max == 0 ? ly : ly + (trackH - thumbH) * this.scroll / max;
-        g.fill(sx, thumbY, sx + SCROLL_W, thumbY + thumbH, this.dragging ? 0xFFDDDDDD : 0xFFA0A0A0);
+        GuiDraw.scrollbar(g, sx, ly, SCROLL_W, trackH, thumbY, thumbH, this.dragging);
+
+        // progress to the next rank, under the header
+        long nextAt = ClientData.nextThreshold();
+        float t = nextAt <= 0 ? 1.0F : (float) Math.min(1.0D, ClientData.lifetime() / (double) nextAt);
+        GuiDraw.bar(g, x + 8, y + TAB_Y - 4, this.imageWidth - 16, 3, t, 0xFFE8C277, 0xFF9C7A35);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         String balance = Money.format(ClientData.balance());
         int balanceW = this.font.width(balance);
-        GuiDraw.fit(g, this.font, this.title, 8, 6, this.imageWidth - 16 - balanceW - 6, 0x404040, false);
-        g.drawString(this.font, balance, this.imageWidth - 8 - balanceW, 6, 0x1E6B2A, false);
+        GuiDraw.fit(g, this.font, this.title, 8, 6, this.imageWidth - 16 - balanceW - 6, GuiDraw.TITLE, false);
+        g.drawString(this.font, balance, this.imageWidth - 8 - balanceW, 6, GuiDraw.GOOD, false);
 
         Component rank = Component.translatable("gui.tacztycoon.rank", Ranks.name(ClientData.rank()));
         long next = ClientData.nextThreshold();
@@ -205,10 +225,10 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
                 : Component.translatable("gui.tacztycoon.next_rank", Money.format(next));
         // rank on the left, progress on the right, each in its own half
         int half = (this.imageWidth - 16) / 2 - 3;
-        GuiDraw.fit(g, this.font, rank.getString(), 8, 17, half, 0x404040, false, 0.8F);
+        GuiDraw.fit(g, this.font, rank.getString(), 8, 17, half, GuiDraw.TEXT, false, 0.8F);
         String prog = progress.getString();
         int pw = Math.min(half, Math.round(this.font.width(prog) * 0.8F));
-        GuiDraw.fit(g, this.font, prog, this.imageWidth - 8 - pw, 17, half, 0x606060, false, 0.8F);
+        GuiDraw.fit(g, this.font, prog, this.imageWidth - 8 - pw, 17, half, GuiDraw.TEXT_DIM, false, 0.8F);
     }
 
     @Override
@@ -250,7 +270,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
             }
             int sx = this.leftPos + LIST_X + listWidth() + 2;
             int ly = this.topPos + this.listY;
-            if (mouseX >= sx && mouseX < sx + SCROLL_W && mouseY >= ly && mouseY < ly + VISIBLE_ROWS * ROW_H) {
+            if (mouseX >= sx && mouseX < sx + SCROLL_W && mouseY >= ly && mouseY < ly + visibleRows * ROW_H) {
                 this.dragging = true;
                 scrollTo(mouseY);
                 return true;
@@ -292,7 +312,7 @@ public class ShopScreen extends AbstractContainerScreen<ShopMenu> {
 
     private void scrollTo(double mouseY) {
         int ly = this.topPos + this.listY;
-        float t = (float) ((mouseY - ly) / (VISIBLE_ROWS * ROW_H));
+        float t = (float) ((mouseY - ly) / (visibleRows * ROW_H));
         this.scroll = Mth.clamp(Math.round(t * maxScroll()), 0, maxScroll());
     }
 

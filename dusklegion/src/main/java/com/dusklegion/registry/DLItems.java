@@ -24,12 +24,19 @@ public final class DLItems {
     public static final RegistryObject<Item> TOME_OF_UNMAKING = ITEMS.register("tome_of_unmaking",
             () -> new TomeItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
+    /** A gate master's sigil: feed it to a shadow. */
+    public static final RegistryObject<Item> GATE_SIGIL = ITEMS.register("gate_sigil",
+            () -> new com.dusklegion.item.GateSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.dusklegion"))
             .icon(() -> new ItemStack(UMBRA_DRAUGHT.get()))
             .displayItems((params, out) -> {
                 out.accept(UMBRA_DRAUGHT.get());
                 out.accept(TOME_OF_UNMAKING.get());
+                for (com.dusklegion.gate.GateTier t : com.dusklegion.gate.GateTier.values()) {
+                    out.accept(com.dusklegion.item.GateSigilItem.of(GATE_SIGIL.get(), t));
+                }
             }).build());
 
     private DLItems() {

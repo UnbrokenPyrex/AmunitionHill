@@ -34,7 +34,7 @@ public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
         // flame
         int fx = x + 81;
         int fy = y + 25;
-        g.fill(fx, fy, fx + 14, fy + 14, 0xFF6B6B6B);
+        g.fill(fx, fy, fx + 14, fy + 14, 0xFF15181B);
         int h = (int) (14 * this.menu.burn());
         if (h > 0) {
             g.fillGradient(fx, fy + 14 - h, fx + 14, fy + 14, 0xFFFFD24A, 0xFFE0581E);
@@ -48,13 +48,13 @@ public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16, GuiDraw.TITLE, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, GuiDraw.TEXT, false);
         Component status = this.menu.burn() > 0
                 ? Component.translatable("gui.tacztycoon.generator.burning", GeneratorBlockEntity.GENERATION)
                 : Component.translatable("gui.tacztycoon.generator.idle");
         // in the empty space left of the fuel slot, wrapped if needed
-        GuiDraw.wrap(g, this.font, status, 8, 22, 70, this.menu.burn() > 0 ? 0x2E7D32 : 0x606060, 0.85F, 4);
+        GuiDraw.wrap(g, this.font, status, 8, 22, 70, this.menu.burn() > 0 ? GuiDraw.GOOD : GuiDraw.TEXT_DIM, 0.85F, 4);
     }
 
     @Override

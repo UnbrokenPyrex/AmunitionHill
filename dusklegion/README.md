@@ -125,6 +125,32 @@ dead rise round you (TaCZ Tycoon's armed undead among them in the stronger gates
 all gone. The last hall holds the **master**, with a boss bar; beat it and a chest of spoils appears, with experience for
 everyone inside, the master's echo to bind, and a way-out gate beside it. The first hall has a way-out gate too.
 
+**Not every hall is a plain fight.**
+
+- **The lieutenant's hall** (every Crimson, Violet and Black gate, most of the others; never the first hall): a named
+  lieutenant (*the Gatewarden*, *the Marrow Knight*...) leads the hall's dead, with three times the health and its own bar.
+  It drops a fifth of the gate's experience for everyone in the hall.
+- **The shrine** (always in Crimson and up, often in the others): a quiet hall with no fight, a black altar, a soul
+  lantern and candles. Use the altar (or crouch beside it, to kneel) for a blessing, once each: **Might** (strength and haste), **Warding** (resistance and
+  absorption), **Swiftness**, **Mending** (healed whole) or **Umbra** (refilled).
+- **The vault** (half the gates): an ordinary fight, but when its dead are gone a chest of the gate's spoils rises where
+  they fell.
+
+**Omens.** Most gates carry none or one, some two; they show on the opening banner, on the HUD (a coloured diamond each)
+and in `/dusk gates`:
+
+| Omen | What it means |
+|---|---|
+| **Frenzied** | Its dead move a quarter faster and hit a fifth harder |
+| **Ironclad** | Its dead wear the gate's stone: +8 armour, +3 toughness |
+| **Swarming** | Half as many again in every hall, each a quarter weaker |
+| **Dreadful** | Its master is half as strong again and brings two more |
+| **Gilded** | Half as much experience again, and a second chest of spoils by the master's |
+
+**Gate Sigils.** Every master's chest (and every vault) holds a **Gate Sigil** in the gate's colour. Use it on one of your
+shadows and it drinks the gate's strength: kills toward its next rank, 15 for a Pale sigil, 40 Amber, 100 Crimson, 200
+Violet, 400 Black (a Dread has nothing left to gain).
+
 **A gate never breaks.** Nothing in a dungeon ever comes out: not through the gate, not any other way. When a gate's time is
 up (30 minutes, or 3 minutes after its master falls) it closes quietly; anyone still inside is set down beside where it
 stood. A dungeon's walls cannot be broken, built on, flooded or blown open. Leave a dungeon empty for 30 seconds and the
@@ -146,6 +172,8 @@ Legion screen's **Abilities** tab: pick an art, click a slot.
 | **Dread Cry** | 30 | 35 | 20 s | Hostiles within 10 blocks are thrown back, slowed and weakened for 6 s (more with Dominion) |
 | **Arise** | 35 | 60 | 180 s | Every shadow of your legion that is not re-forming rises round you for 30 s, past the field limit |
 | **Umbral Surge** | 40 | 45 | 45 s | Your shadows within 48 blocks heal half their health and get strength, speed and resistance for 10 s |
+| **Grave Tide** | 45 | 50 | 30 s | Hands of ash break the ground in a line 16 blocks the way you look: every hostile they reach takes 6 damage (+0.25 per Might) and is held fast for 3 s (longer with Dominion) |
+| **Eclipse** | 55 | 70 | 120 s | A dead sun over you for 12 s: your shadows within 24 blocks get strength and regeneration; hostiles within 16 blocks are weakened and glow through walls |
 
 A new art is announced with a banner and goes into the first empty slot. The bar shows each art's cooldown, dims the ones
 you lack the Umbra for, and says why a press did nothing.
@@ -154,7 +182,8 @@ you lack the Umbra for, and says why a press did nothing.
 
 `/dusk stats`, `/dusk gates`, `/dusk stance <lurk|escort|hunt|guard|stand_down>`; admins: `/dusk admin stance <player> <stance>`,
 `/dusk admin gate <player> <pale|amber|crimson|violet|black>` (opens one in front of them), `/dusk admin closegate <id>`,
-`/dusk admin hall <player> <n|master>` (to a hall of the dungeon they are in),
+`/dusk admin gate <player> <colour> <omens>` (omens as a number: 1 Frenzied, 2 Ironclad, 4 Swarming, 8 Dreadful, 16 Gilded, added up),
+`/dusk admin hall <player> <n|master|lieutenant|shrine|vault>` (to a hall of the dungeon they are in),
 `/dusk admin arise <player>`, `/dusk admin level|xp <player> <n>`, `/dusk admin echo <mob> <player>`,
 `/dusk admin raise <mob> <owner uuid>`, `/dusk admin umbra <player>`.
 

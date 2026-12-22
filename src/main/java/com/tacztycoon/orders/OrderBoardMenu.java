@@ -133,7 +133,7 @@ public class OrderBoardMenu extends ServerChestMenu {
             }
             if (o.matches(s)) {
                 int n = Math.min(need, s.getCount());
-                value += PriceTable.server().unitCents(s) * n;
+                value += PriceTable.server().baseCents(s) * n;
                 s.shrink(n);
                 need -= n;
                 took += n;

@@ -117,6 +117,43 @@ public final class ClientModEvents {
         event.registerAboveAll("combat", com.tacztycoon.client.combat.CombatHud.OVERLAY);
     }
 
+    /** A mastered gun shows its rank in a corner of its icon: a bronze, silver, gold or diamond chevron. */
+    @SubscribeEvent
+    public static void onItemDecorations(net.minecraftforge.client.event.RegisterItemDecorationsEvent event) {
+        net.minecraft.world.item.Item gun = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                new net.minecraft.resources.ResourceLocation("tacz", "modern_kinetic_gun"));
+        if (gun == null || gun == net.minecraft.world.item.Items.AIR) {
+            return;
+        }
+        event.register(gun, (g, font, stack, x, y) -> {
+            int rank = com.tacztycoon.nightops.WeaponMastery.rank(com.tacztycoon.nightops.WeaponMastery.kills(stack));
+            if (rank <= 0 || !com.tacztycoon.config.TycoonConfig.COMMON.masteryEnabled.get()) {
+                return false;
+            }
+            int c = 0xFF000000 | com.tacztycoon.nightops.WeaponMastery.COLORS[rank - 1];
+            g.pose().pushPose();
+            g.pose().translate(0.0F, 0.0F, 200.0F);
+            // a chevron, outlined: one stripe for Bronze up to a filled badge for Diamond
+            int bx = x + 1, by = y + 1;
+            int n = Math.min(rank, 3);
+            g.fill(bx - 1, by - 1, bx + 6, by + 3 + 2 * n, 0xB0000000);
+            for (int i = 0; i < n; i++) {
+                int yy = by + i * 2;
+                g.fill(bx, yy, bx + 1, yy + 1, c);
+                g.fill(bx + 1, yy + 1, bx + 2, yy + 2, c);
+                g.fill(bx + 2, yy + 2, bx + 3, yy + 3, c);
+                g.fill(bx + 3, yy + 1, bx + 4, yy + 2, c);
+                g.fill(bx + 4, yy, bx + 5, yy + 1, c);
+            }
+            if (rank >= 4) {
+                // Diamond: a bright spark over the chevrons
+                g.fill(bx + 2, by + 2 * n + 1, bx + 3, by + 2 * n + 2, 0xFFFFFFFF);
+            }
+            g.pose().popPose();
+            return false;
+        });
+    }
+
     @SubscribeEvent
     public static void onReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(com.tacztycoon.client.vehicle.VehicleModels.INSTANCE);

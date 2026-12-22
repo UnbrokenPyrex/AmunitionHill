@@ -78,6 +78,7 @@ public final class DLConfig {
     public static final class Client {
         public final ForgeConfigSpec.BooleanValue hud;
         public final ForgeConfigSpec.BooleanValue shadowEyes;
+        public final ForgeConfigSpec.BooleanValue shadowAuras;
         public final ForgeConfigSpec.EnumValue<Corner> hudCorner;
         public final ForgeConfigSpec.IntValue hudX;
         public final ForgeConfigSpec.IntValue hudY;
@@ -89,6 +90,8 @@ public final class DLConfig {
             hudX = b.comment("Move the bars this many pixels in from the side (to clear another mod's display).").defineInRange("hudX", 0, 0, 2000);
             hudY = b.comment("Move the bars this many pixels in from the top or bottom.").defineInRange("hudY", 0, 0, 2000);
             shadowEyes = b.comment("Shadows' ember eyes and ash (turn off on slow machines with a big legion).").define("shadowEyes", true);
+            shadowAuras = b.comment("Smoke trailing moving shadows, and the smoulder and pale fire round Revenants and Dreads.")
+                    .define("shadowAuras", true);
             whispers = b.comment("Your shadows speak up now and then (what they sense, when they move to shield you).").define("whispers", true);
         }
     }

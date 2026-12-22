@@ -322,7 +322,7 @@ jobs:
           printf 'online-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=5\nsimulation-distance=4\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nallow-flight=true\n' > server.properties
           cp ../jar/*.jar mods/
           mkdir -p config
-          printf '[worldEvents]\n\tenabled = false\n' > config/tacztycoon-common.toml
+          printf '[worldEvents]\n\tenabled = false\n\trelayHoldSeconds = 20\n' > config/tacztycoon-common.toml
           # the showcase binds are not left to the dice
           printf '[legion]\n\tbindChanceScale = 2.0\n[gates]\n\tgates = false\n' > config/dusklegion-common.toml
           cd ..
@@ -691,6 +691,19 @@ jobs:
             echo "tycoon admin event at convoy 580 -60 520" | cmd
             echo "tp TycoonCI 568.5 -55 506.5 facing 580 -60 520" | cmd
             shot 128_convoy 5
+            # a bounty target's camp: the named commander, his guard, his bar; then a radio relay to hold
+            echo "tycoon admin event at bounty 612 -60 492" | cmd
+            echo "tp TycoonCI 600.5 -57 482.5 facing 612 -59 492" | cmd
+            shot 128b_bounty 6
+            shot 128c_bounty_b 2
+            echo "kill @e[nbt={ForgeData:{TycoonBountyTarget:1b}}]" | cmd
+            shot 128d_bounty_paid 2
+            echo "tycoon admin event at relay 560 -60 440" | cmd
+            echo "tp TycoonCI 563.5 -60 443.5 facing 560 -59 440" | cmd
+            shot 128e_relay 6
+            shot 128f_relay_b 8
+            sleep 9
+            shot 128g_relay_done 1
             # the HUD compass and the Field Radio
             echo "tp TycoonCI 540.5 -60 470.5 -120 0" | cmd
             echo "item replace entity TycoonCI weapon.mainhand with tacztycoon:field_radio" | cmd
@@ -972,7 +985,7 @@ jobs:
             xdotool key j; sleep 1.2
             xdotool mousemove 880 57; sleep 0.3; xdotool click 1; sleep 0.8
             shot 198_dusk_abilities 0.3
-            xdotool mousemove 450 513; sleep 0.3; xdotool click 1; sleep 0.5
+            xdotool mousemove 450 393; sleep 0.3; xdotool click 1; sleep 0.5
             xdotool mousemove 1026 621; sleep 0.3; xdotool click 1; sleep 0.8
             shot 199_dusk_ability_set 0.3
             xdotool key Escape; sleep 1
@@ -1024,7 +1037,8 @@ jobs:
             echo "time set 13000" | cmd
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd
             sleep 2
-            echo "dusk admin gate TycoonCI crimson" | cmd
+            echo "effect give TycoonCI minecraft:fire_resistance 900 0 true" | cmd
+            echo "dusk admin gate TycoonCI crimson 17" | cmd
             shot 214_gate_opens 0.8
             shot 215_gate_open 2.5
             echo "tp TycoonCI 1240.5 -59 1193.5 facing 1230.5 -57 1202.5" | cmd
@@ -1037,6 +1051,13 @@ jobs:
             echo "dusk admin hall TycoonCI 1" | cmd
             shot 218_dungeon_hall_wakes 2.5
             shot 219_dungeon_hall_fight 3.0
+            # a lieutenant's hall, and a shrine (kneel at its altar)
+            echo "dusk admin hall TycoonCI lieutenant" | cmd
+            shot 219b_dungeon_lieutenant 3.0
+            echo "dusk admin hall TycoonCI shrine" | cmd
+            sleep 1.5
+            xdotool keydown shift; sleep 1.5; xdotool keyup shift; sleep 0.3
+            shot 219c_dungeon_shrine 0.5
             # the master's hall
             echo "dusk admin hall TycoonCI master" | cmd
             shot 220_dungeon_master 3.0
@@ -1081,6 +1102,16 @@ jobs:
           pkill -f java
           sleep 3
           exit 0
+      - name: Client state at the end (for blank screenshots)
+        if: always()
+        run: |
+          pgrep -a java | cut -c1-160 || echo "no java running"
+          ls client/ 2>/dev/null | head -n 40
+          for f in client/crash-reports/*.txt client/hs_err*.log; do [ -f "$f" ] && { echo "===== $f"; head -n 120 "$f"; }; done
+          echo "----- client log tail"; tail -n 60 client/logs/latest.log 2>/dev/null | cut -c1-260
+          echo "----- client console tail"; tail -n 40 client/console.log 2>/dev/null | cut -c1-260
+          grep -n "lost connection\|Disconnect\|left the game" server/logs/latest.log | tail -n 5 || true
+          grep -n -A12 "Exception ticking\|Encountered an unexpected exception\|ConcurrentModification" server/logs/latest.log | head -n 40 || true
       - name: Check client log
         run: |
           LOG=client/logs/latest.log
@@ -1113,6 +1144,11 @@ jobs:
           grep -E "world event|stripped a|TycoonCI (was|died|fell|blew|hit|lost connection)|Flying is not|Used Supply|Interacted with" "$LOG" | cut -c1-220 || true
           grep -q "world event: the supply drop landed at" "$LOG" || { echo "::error::the supply drop never landed"; exit 1; }
           grep -q "world event: supply_drop secured by TycoonCI" "$LOG" || { echo "::error::opening the crate did not secure the event"; exit 1; }
+          grep -E "world event: (bounty|relay)|bounty target|relay" "$LOG" | cut -c1-200 | head -n 12 || true
+          grep -q "world event: bounty secured by TycoonCI" "$LOG" || { echo "::error::killing the bounty target did not pay"; exit 1; }
+          grep -q "world event: relay uplink complete" "$LOG" || { echo "::error::holding the relay did not finish its uplink"; exit 1; }
+          grep -q "world event: relay secured by TycoonCI" "$LOG" || { echo "::error::the relay did not pay"; exit 1; }
+          grep -q "TaCZ Tycoon market demand for day" "$LOG" || { echo "::error::no market demand was set"; exit 1; }
           grep -q "an emptied supply crate at 540, -60, 486 is gone" "$LOG" || { echo "::error::the emptied supply crate did not vanish"; exit 1; }
           grep -q "guards came for the" "$LOG" || { echo "::error::no guards turned up at an event"; exit 1; }
           grep -q "TycoonCI stripped a battle_tank wreck" "$LOG" || { echo "::error::scavenging a wreck failed"; exit 1; }
@@ -1182,6 +1218,9 @@ jobs:
           grep -q "Dusk Legion: the crimson gate #1 is cleared" "$LOG" || { echo "::error::the gate was not cleared when its master died"; exit 1; }
           grep -q "Dusk Legion: TycoonCI comes back out of gate #1" "$LOG" || { echo "::error::the way-out gate did not bring the player back"; exit 1; }
           grep -q "Dusk Legion: gate #1 closes (command); nothing comes out" "$LOG" || { echo "::error::the gate did not close"; exit 1; }
+          grep -q "under the omens \[frenzied, gilded\]" "$LOG" || { echo "::error::the gate's omens were not set"; exit 1; }
+          grep -q ", a lieutenant)" "$LOG" || { echo "::error::the lieutenant's hall did not wake"; exit 1; }
+          grep -q "kneels at a shrine in gate #1" "$LOG" || { echo "::error::kneeling at the shrine did nothing"; exit 1; }
           grep -q "shadows rise behind TycoonCI's foes" "$LOG" || { echo "::error::no shadow rose behind a foe in the Lurk stance"; exit 1; }
           grep -q "Dusk Legion: shadows are kept off the minimap radar" client/logs/latest.log || echo "::warning::the minimap radar filter did not run (no Xaero's Minimap in this client)"
       - name: Check the vehicles (server log)

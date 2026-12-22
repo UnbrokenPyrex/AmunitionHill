@@ -90,6 +90,9 @@ public final class TycoonNetwork {
         CHANNEL.messageBuilder(PingShowPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(PingShowPacket::encode).decoder(PingShowPacket::decode)
                 .consumerMainThread(PingShowPacket::handle).add();
+        CHANNEL.messageBuilder(DemandPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(DemandPacket::encode).decoder(DemandPacket::decode)
+                .consumerMainThread(DemandPacket::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object message) {

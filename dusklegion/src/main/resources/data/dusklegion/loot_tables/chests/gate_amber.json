@@ -119,6 +119,21 @@
           "weight": 1
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dusklegion:gate_sigil",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{Tier:1}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

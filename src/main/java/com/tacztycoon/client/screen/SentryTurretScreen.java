@@ -37,8 +37,8 @@ public class SentryTurretScreen extends AbstractContainerScreen<SentryTurretMenu
             if (i == SentryTurretBlockEntity.GUN) {
                 GuiDraw.inset(g, x + s.x - 5, y + s.y - 5, 26, 26, GuiDraw.SLOT_FACE);
                 if (!s.hasItem()) {
-                    g.fill(x + s.x + 2, y + s.y + 6, x + s.x + 14, y + s.y + 9, 0x50303030);
-                    g.fill(x + s.x + 2, y + s.y + 9, x + s.x + 5, y + s.y + 13, 0x50303030);
+                    g.fill(x + s.x + 2, y + s.y + 6, x + s.x + 14, y + s.y + 9, 0x50A0A8B0);
+                    g.fill(x + s.x + 2, y + s.y + 9, x + s.x + 5, y + s.y + 13, 0x50A0A8B0);
                 }
             } else {
                 GuiDraw.slot(g, x + s.x - 1, y + s.y - 1);
@@ -63,8 +63,8 @@ public class SentryTurretScreen extends AbstractContainerScreen<SentryTurretMenu
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - 14, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - 14, GuiDraw.TITLE, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, GuiDraw.TEXT, false);
         int status = this.menu.status();
         String key = switch (status) {
             case SentryTurretBlockEntity.STATUS_ENGAGING -> "gui.tacztycoon.turret.engaging";
@@ -75,14 +75,14 @@ public class SentryTurretScreen extends AbstractContainerScreen<SentryTurretMenu
             case SentryTurretBlockEntity.STATUS_RELOADING -> "gui.tacztycoon.turret.reloading";
             default -> "gui.tacztycoon.turret.scanning";
         };
-        int color = status == SentryTurretBlockEntity.STATUS_ENGAGING ? 0xB03020
-                : status == SentryTurretBlockEntity.STATUS_SCANNING || status == SentryTurretBlockEntity.STATUS_RELOADING ? 0x2E7D32 : 0xA03030;
+        int color = status == SentryTurretBlockEntity.STATUS_ENGAGING ? 0xFF6A50
+                : status == SentryTurretBlockEntity.STATUS_SCANNING || status == SentryTurretBlockEntity.STATUS_RELOADING ? GuiDraw.GOOD : GuiDraw.BAD;
         GuiDraw.fit(g, this.font, Component.translatable(key).getString(), 8, 64, ENERGY_X - 12, color, false, 0.8F);
         int tx = 120;
-        GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.turret.kills").getString(), tx, 27, 34, 0x404040, false, 0.7F);
-        GuiDraw.fit(g, this.font, String.valueOf(this.menu.kills()), tx, 35, 34, 0x202020, false, 1.0F);
-        GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.turret.range").getString(), tx, 47, 34, 0x404040, false, 0.7F);
-        GuiDraw.fit(g, this.font, this.menu.range() + "m", tx, 55, 34, 0x202020, false, 1.0F);
+        GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.turret.kills").getString(), tx, 27, 34, GuiDraw.TEXT, false, 0.7F);
+        GuiDraw.fit(g, this.font, String.valueOf(this.menu.kills()), tx, 35, 34, 0xFFFFFF, false, 1.0F);
+        GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.turret.range").getString(), tx, 47, 34, GuiDraw.TEXT, false, 0.7F);
+        GuiDraw.fit(g, this.font, this.menu.range() + "m", tx, 55, 34, 0xFFFFFF, false, 1.0F);
     }
 
     @Override

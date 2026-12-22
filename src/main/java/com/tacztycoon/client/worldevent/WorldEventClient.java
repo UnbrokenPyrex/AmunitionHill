@@ -92,6 +92,8 @@ public final class WorldEventClient {
             case SUPPLY_DROP, CONVOY -> new net.minecraft.world.item.ItemStack(com.tacztycoon.registry.ModItems.SUPPLY_CRATE.get());
             case CRASH_SITE -> new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CAMPFIRE);
             case OUTBREAK -> new net.minecraft.world.item.ItemStack(com.tacztycoon.registry.ModItems.ZOMBIE_NEST.get());
+            case BOUNTY -> new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WITHER_SKELETON_SKULL);
+            case RELAY -> new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LIGHTNING_ROD);
         };
     }
 

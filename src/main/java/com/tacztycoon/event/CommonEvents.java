@@ -51,6 +51,9 @@ public final class CommonEvents {
                 TycoonNetwork.sendTo(player, packet);
             }
         }
+        if (event.getPlayer() == null) {
+            com.tacztycoon.economy.MarketDemand.reloaded(event.getPlayerList().getServer());
+        }
     }
 
     @SubscribeEvent

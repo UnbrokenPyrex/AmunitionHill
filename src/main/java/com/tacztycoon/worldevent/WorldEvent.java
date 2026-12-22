@@ -18,6 +18,8 @@ public final class WorldEvent {
     public static final int PLACED = 1;
     /** Guards are out. */
     public static final int GUARDED = 2;
+    /** Over (a relay's uplink done): taken off the list on the next pass. */
+    public static final int FINISHED = 9;
 
     public final UUID id;
     public final WorldEventType type;
@@ -28,6 +30,10 @@ public final class WorldEvent {
     /** Where the cargo crate (or nest) ended up. */
     public BlockPos target;
     public final List<UUID> mobs = new ArrayList<>();
+    /** A relay's uplink, in seconds held. */
+    public int progress;
+    /** A bounty target's name. */
+    public String name = "";
     /** Every block the event changed: {Pos, Was (the block state before), Placed (block id)}, oldest first. */
     public final List<CompoundTag> changes = new ArrayList<>();
 
@@ -49,6 +55,8 @@ public final class WorldEvent {
         t.putLong("Created", created);
         t.putLong("Expires", expires);
         t.putInt("Stage", stage);
+        t.putInt("Progress", progress);
+        t.putString("Name", name);
         ListTag list = new ListTag();
         for (UUID u : mobs) {
             list.add(NbtUtils.createUUID(u));
@@ -69,6 +77,8 @@ public final class WorldEvent {
                 t.getLong("Expires"));
         e.target = t.contains("Target") ? NbtUtils.readBlockPos(t.getCompound("Target")) : e.pos;
         e.stage = t.getInt("Stage");
+        e.progress = t.getInt("Progress");
+        e.name = t.getString("Name");
         for (Tag m : t.getList("Mobs", Tag.TAG_INT_ARRAY)) {
             e.mobs.add(NbtUtils.loadUUID(m));
         }

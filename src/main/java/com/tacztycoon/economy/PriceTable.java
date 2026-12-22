@@ -37,6 +37,13 @@ public final class PriceTable {
     }
 
     public long unitCents(ItemStack stack) {
+        long base = baseCents(stack);
+        double demand = base > 0 ? MarketDemand.multiplier(stack) : 1.0D;
+        return demand == 1.0D ? base : Math.round(base * demand);
+    }
+
+    /** The price before the day's market demand. */
+    public long baseCents(ItemStack stack) {
         if (stack.isEmpty()) {
             return 0L;
         }

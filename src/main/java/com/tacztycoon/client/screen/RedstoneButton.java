@@ -31,7 +31,7 @@ public final class RedstoneButton {
     public void render(GuiGraphics g, int left, int top, RedstoneMode mode, int mx, int my) {
         int bx = left + x;
         int by = top + y;
-        GuiDraw.inset(g, bx, by, SIZE, SIZE, isOver(mx, my, left, top) ? 0xFF9C9C9C : GuiDraw.SLOT_FACE);
+        GuiDraw.inset(g, bx, by, SIZE, SIZE, isOver(mx, my, left, top) ? GuiDraw.HOVER : GuiDraw.SLOT_FACE);
         g.pose().pushPose();
         g.pose().translate(bx + 1, by + 1, 0);
         g.pose().scale(0.75F, 0.75F, 1.0F);

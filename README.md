@@ -29,7 +29,7 @@ Everything in it is real gameplay, recorded on a test server.
 
 ## Install
 
-1. Download `tacztycoon-7.18.0.jar` (see *Download* below).
+1. Download `tacztycoon-7.19.0.jar` (see *Download* below).
 2. Put it in your `mods` folder next to TaCZ and Create (plus any of Mekanism, Immersive Engineering and Tinkers' Construct).
 3. Start the game. Every player starts with **$250**.
 
@@ -163,6 +163,7 @@ The **Drafting Table** now runs jobs: right-click a blueprint in its list to mak
 
 ## Delivery orders, companies and the player market
 
+* **Market demand.** Each day the Arms Dealer wants three guns more than the rest and pays **+50%** for them, at his counter and through Shipping Crates (`economy.demandGuns`, `economy.demandBonus`). The day's picks come from the world seed, so everyone on a server sees the same list; it changes at dawn. They show in a panel beside the Arms Dealer's screen, with their prices, and in a gun's tooltip.
 * **Delivery orders.** Traders ask for a set amount of something (ammo, parts, guns, grenades, armour) by a deadline and pay a **bonus** on top of the normal price when it is complete. Everything you sell counts (Arms Dealer, Shipping Crates), or hand items in at the **Order Board**. 3 orders at a time (5 with a Contractor License); they refresh every dawn. `/tycoon orders` opens the board anywhere.
 * **Companies.** `/tycoon company create <name>` ($5,000) founds a company with a shared account; invite players, deposit, withdraw (owner), and set a **payroll share** (0-50% of every member's sales goes to the company and still counts towards their own rank). The company account shows under your balance.
 * **Player market.** Hold an item and `/tycoon market sell <price>` (or sneak-use a **Trading Post** with it). Anyone can buy it at a Trading Post or with `/tycoon market` (click twice to buy); sellers are paid even when offline, minus a 5% fee.
@@ -172,6 +173,10 @@ The **Drafting Table** now runs jobs: right-click a blueprint in its list to mak
 * **Business licenses** (Shopkeeper, Licenses tab; use once, permanent): Sales License Bronze/Silver/Gold (+5% on every sale each), Bounty License (+50% bounties), Logistics License (Shipping Crates pay 85% instead of 75%), Contractor License (+2 delivery orders), Defence License (turrets earn the full bounty).
 * **Black Market**: a Shopkeeper tab with six rare offers that change every in-game day (Legendary Cores and blueprints, elite guns and parts, chips, netherite, totems), one of each per player per day.
 * **Prestige**: at Arms Tycoon with $1,000,000 in cash, `/tycoon prestige` trades your cash and rank for a permanent **+10%** on every sale and a star next to your rank. Each prestige needs $1M more.
+
+## The look
+
+Every Tycoon screen (Shopkeeper, Arms Dealer, the machines, Drafting Table, Gunsmith Bench, generator, sentry turret, Ammo Pouch) shares one look: gunmetal panels with brass trim and rivets, dark recessed slots and lists, olive tabs, brass scrollbars. The Shopkeeper shows a bar of your progress to the next rank. The money counter rolls to a new balance, every change floats off it (green **+$45** for a bounty, red **-$300** for a purchase; quick changes in a row add up), and a thin brass line under your rank fills toward the next one.
 
 ## Tycoon Tablet
 
@@ -246,6 +251,8 @@ Between horde nights the radio is busy: every 14 to 24 minutes (`worldEvents.min
 | **Supply Drop** | day 1 | A crate comes down on a parachute trailing red smoke; armed undead come for it when you get close | $200 + ammo, food, parts, defences |
 | **Outbreak** | day 5 | A **Zombie Nest** on diseased ground keeps sending armed undead while anyone is near, until it is broken | $600 + a rare drop |
 | **Zombie Convoy** | day 10 | Zombie-crewed technicals (trucks and APCs later) guarding a cargo crate | $1,000 + elite parts, blueprints, lots of ammo |
+| **Radio Relay** | day 3 | A relay post (an antenna in a ring of sandbags) comes down. Stand within 7 blocks of it for 90 seconds (`relayHoldSeconds`) while it uplinks; its signal draws waves of armed undead every 25 seconds. A green bar shows the uplink (yellow and paused while nobody is by it) | $800 + a supply drop's loot |
+| **Bounty Target** | day 7 | A named commander of the armed undead (*Captain Vane*, *The Butcher of Hill 9*...) camps by a fire under his colours with his guard. He has 2.5x his kind's health (a soldier at first, a juggernaut from day 15, a demolisher from day 30) and a red boss bar with his name. Kill him by any means: the bounty goes to the killer, or the nearest player | $1,500 + a convoy's cargo |
 
 Each event is announced in chat with its distance and direction, and a **compass strip** at the top of the screen points to it. The **Field Radio** shows every event on a sweeping radar with its distance, time left and reward; click one to make the compass point there. The first player to open the **Supply Crate** (or break the nest) secures the event and its cash (`worldEvents.rewardMultiplier`). Supply crates only give: nothing can be put in (by hand, hopper or pipe), and an emptied crate vanishes. Events last 20 minutes (`lifetimeMinutes`). When an event is over, the world is put back the way it was: the crate, the nest, scorched or diseased ground and cobwebs go once nobody is standing there (a secured crate stays until you empty it, or 10 more minutes). If Jade's info box covers the compass, the compass slides down below it. Helicopter crashes are not an event: the **old crash site** is a rare structure (see the wasteland below). Admins: `/tycoon admin event list|clear|next|start <type> <player>|at <type> <pos>`.
 
@@ -270,7 +277,7 @@ Bombs and shells never hurt players, villagers, the Tycoon NPCs, tame pets, vehi
 - **Night-vision goggles**: the Heavy Tactical Helmet's night vision now shows a green twin-tube NVG view when it is dark (toggle with a key in Controls, unbound by default).
 - **Dead Fog nights**: from day 3, about one night in eight (never a horde night) a fog rolls in at dusk: 20 blocks of sight, and extra zombies walk in it until dawn (`nightOps.fogChance`, `fogFromDay`, `fogWalkers`). Admins: `/tycoon admin fog on|off|auto`.
 - **Combat HUD**: red marks around the crosshair point to whatever just hit you; below three hearts the screen edges pulse red with your heartbeat; and the **Ping** key (mouse button 4 by default) marks the spot you look at, or an enemy, for everyone near you (teammates only if you are in a team). Enemy pings are red and follow the enemy. Each can be switched off in the client config (`combat`).
-- **Weapon mastery**: every gun counts the kills made with it: **Bronze** at 25, **Silver** at 100, **Gold** at 250 and **Diamond** at 750. The gun's name takes the rank's colour, its tooltip shows the count and the next rank, and a mastered gun hits harder: +3% at Silver, +6% at Gold, +10% at Diamond (`mastery.enabled`).
+- **Weapon mastery**: every gun counts the kills made with it: **Bronze** at 25, **Silver** at 100, **Gold** at 250 and **Diamond** at 750. The gun's name takes the rank's colour, its tooltip shows the count and the next rank, its icon carries a chevron in the rank's colour (one for Bronze up to three and a spark for Diamond), and a mastered gun hits harder: +3% at Silver, +6% at Gold, +10% at Diamond (`mastery.enabled`).
 
 ## Dusk Legion (companion mod)
 
@@ -287,7 +294,7 @@ levelling for the player, and a legion of the risen dead.
 - **Any creature, the way it fought in life**: zombies, skeletons, spiders, creepers, golems, animals, modded mobs, and the
   armed undead, which keep their guns and shoot your enemies. Shadows rank up with kills (Wisp to Dread), follow you
   between dimensions, rest for a minute when they fall, and never hurt you, villagers or your pets.
-- **Abilities** from level 10: Shadow Step, Rallying Mark, Ashen Veil, Exchange, Dread Cry and Umbral Surge. Hold **X** and
+- **Abilities** from level 10: Shadow Step, Rallying Mark, Ashen Veil, Exchange, Dread Cry, Arise, Umbral Surge, Grave Tide and Eclipse. Hold **X** and
   press **1-4** to use the four on your ability bar (shown next to the level emblem, with cooldowns).
 - **The Legion screen** (**J**): spend points, set your ability bar, and summon, dismiss or release each shadow. **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
 - A **Dusk Legion** quest chapter, 11 advancements and two Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec).
@@ -635,7 +642,7 @@ Run `/reload` to apply changes. Guns from other gun packs sell for a $50 fallbac
 
 ## Download
 
-Grab `tacztycoon-7.18.0.jar` (and, if you want it, `dusklegion-1.3.0.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
+Grab `tacztycoon-7.19.0.jar` (and, if you want it, `dusklegion-1.4.0.jar`) from this repo's **Releases** page (*TaCZ Tycoon Edition and Dusk Legion (latest build)*), or from the `builds` branch.
 Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots real Forge 1.20.1 servers with TaCZ (the newest release and the oldest supported one), Create, Mekanism, Immersive Engineering and Tinkers' Construct. It checks that everything loads without errors, that every gun, round and attachment can be crafted, and that the machines actually build guns, legendaries, attachments, enchanted books, heavy armour and Tinkers' gun parts, and that a thrown frag grenade goes off. Only then is the jar published.
 
 ## Ammunition Hill - Last Stand modpack

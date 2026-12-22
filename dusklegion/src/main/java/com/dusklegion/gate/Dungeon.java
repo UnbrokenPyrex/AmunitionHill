@@ -38,10 +38,21 @@ public class Dungeon {
     /** Game time the last player left (rooms half-fought reset after a while). */
     public long emptySince = -1L;
     public boolean announcedEntry;
+    /** {@link Omen} bits. */
+    public int omens;
 
     public static class Room {
+        public static final int NORMAL = 0, SHRINE = 1, VAULT = 2, LIEUTENANT = 3;
         public int minX, minZ, maxX, maxZ, floorY, height;
         public boolean start, master;
+        /** A hall's kind: an ordinary fight, a quiet shrine, a fight with a vault behind it, a lieutenant's hall. */
+        public int kind;
+        /** A shrine's altar, and who has knelt at it. */
+        @Nullable
+        public BlockPos altar;
+        public final List<UUID> blessed = new ArrayList<>();
+        @Nullable
+        public UUID lieutenant;
         /** Door openings: filled with bars while the room's fight is on. */
         public final List<BlockPos> seals = new ArrayList<>();
         /** 0 untouched, 1 fighting (sealed), 2 cleared. */
@@ -63,6 +74,20 @@ public class Dungeon {
             t.putBoolean("Start", start);
             t.putBoolean("Master", master);
             t.putInt("State", state);
+            t.putInt("Kind", kind);
+            if (altar != null) {
+                t.putLong("Altar", altar.asLong());
+            }
+            if (lieutenant != null) {
+                t.putUUID("Lieutenant", lieutenant);
+            }
+            ListTag bl = new ListTag();
+            for (UUID u : blessed) {
+                CompoundTag c = new CompoundTag();
+                c.putUUID("U", u);
+                bl.add(c);
+            }
+            t.put("Blessed", bl);
             long[] s = new long[seals.size()];
             for (int i = 0; i < s.length; i++) {
                 s[i] = seals.get(i).asLong();
@@ -92,6 +117,12 @@ public class Dungeon {
             r.start = t.getBoolean("Start");
             r.master = t.getBoolean("Master");
             r.state = t.getInt("State");
+            r.kind = t.getInt("Kind");
+            r.altar = t.contains("Altar") ? BlockPos.of(t.getLong("Altar")) : null;
+            r.lieutenant = t.hasUUID("Lieutenant") ? t.getUUID("Lieutenant") : null;
+            for (Tag e : t.getList("Blessed", Tag.TAG_COMPOUND)) {
+                r.blessed.add(((CompoundTag) e).getUUID("U"));
+            }
             for (long l : t.getLongArray("Seals")) {
                 r.seals.add(BlockPos.of(l));
             }
@@ -131,6 +162,7 @@ public class Dungeon {
         CompoundTag t = new CompoundTag();
         t.putInt("Id", id);
         t.putInt("Tier", tier.ordinal());
+        t.putInt("Omens", omens);
         t.putLong("Seed", seed);
         t.putLong("GatePos", gatePos.asLong());
         t.putString("GateDim", gateDim);
@@ -161,6 +193,7 @@ public class Dungeon {
         Dungeon d = new Dungeon();
         d.id = t.getInt("Id");
         d.tier = GateTier.byIndex(t.getInt("Tier"));
+        d.omens = t.getInt("Omens");
         d.seed = t.getLong("Seed");
         d.gatePos = BlockPos.of(t.getLong("GatePos"));
         d.gateDim = t.getString("GateDim");

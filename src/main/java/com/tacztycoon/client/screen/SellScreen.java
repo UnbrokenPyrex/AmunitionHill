@@ -29,10 +29,8 @@ public class SellScreen extends AbstractContainerScreen<SellMenu> {
     @Override
     protected void init() {
         super.init();
-        this.sellButton = this.addRenderableWidget(Button.builder(Component.translatable("gui.tacztycoon.sell_all"),
-                        b -> TycoonNetwork.sendToServer(new SellPacket(this.menu.containerId)))
-                .bounds(this.leftPos + this.imageWidth - 8 - 62, this.topPos + INFO_Y, 62, 20)
-                .build());
+        this.sellButton = this.addRenderableWidget(new TycoonButton(this.leftPos + this.imageWidth - 8 - 62, this.topPos + INFO_Y, 62, 20,
+                Component.translatable("gui.tacztycoon.sell_all"), b -> TycoonNetwork.sendToServer(new SellPacket(this.menu.containerId)), true));
         updateOffer();
     }
 
@@ -67,9 +65,9 @@ public class SellScreen extends AbstractContainerScreen<SellMenu> {
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         String balance = Money.format(ClientData.balance());
         int balanceW = this.font.width(balance);
-        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - balanceW - 6, 0x404040, false);
-        g.drawString(this.font, balance, this.imageWidth - 8 - balanceW, this.titleLabelY, 0x1E6B2A, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - balanceW - 6, GuiDraw.TITLE, false);
+        g.drawString(this.font, balance, this.imageWidth - 8 - balanceW, this.titleLabelY, GuiDraw.GOOD, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, GuiDraw.TEXT, false);
 
         Component offer = Component.translatable("gui.tacztycoon.offer", Money.format(this.offerCents));
         int infoW = this.imageWidth - 14 - 66 - 8;
@@ -85,6 +83,48 @@ public class SellScreen extends AbstractContainerScreen<SellMenu> {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(g);
         super.render(g, mouseX, mouseY, partialTick);
-        this.renderTooltip(g, mouseX, mouseY);
+        java.util.List<String> hot = com.tacztycoon.economy.MarketDemand.hot();
+        net.minecraft.world.item.ItemStack hovered = demandPanel(g, hot, mouseX, mouseY);
+        if (!hovered.isEmpty()) {
+            g.renderTooltip(this.font, hovered, mouseX, mouseY);
+        } else {
+            this.renderTooltip(g, mouseX, mouseY);
+        }
+    }
+
+    /** "In demand today": the day's guns beside the counter, each with its icon and price. Returns the one under the mouse. */
+    private net.minecraft.world.item.ItemStack demandPanel(GuiGraphics g, java.util.List<String> hot, int mx, int my) {
+        net.minecraft.world.item.Item gunItem = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                new net.minecraft.resources.ResourceLocation("tacz", "modern_kinetic_gun"));
+        if (hot.isEmpty() || gunItem == null || gunItem == net.minecraft.world.item.Items.AIR) {
+            return net.minecraft.world.item.ItemStack.EMPTY;
+        }
+        int w = 112, rowH = 20;
+        int h = 30 + hot.size() * rowH + 4;
+        int x = this.leftPos - w - 4, y = this.topPos;
+        if (x < 2) {
+            return net.minecraft.world.item.ItemStack.EMPTY;
+        }
+        GuiDraw.panel(g, x, y, w, h);
+        GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.demand").getString(), x + 8, y + 7, w - 16, GuiDraw.TITLE, false);
+        GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.demand_sub",
+                Math.round(com.tacztycoon.economy.MarketDemand.bonus() * 100.0D)).getString(), x + 8, y + 18, w - 16, GuiDraw.GOOD, false, 0.75F);
+        net.minecraft.world.item.ItemStack under = net.minecraft.world.item.ItemStack.EMPTY;
+        for (int i = 0; i < hot.size(); i++) {
+            net.minecraft.world.item.ItemStack gun = new net.minecraft.world.item.ItemStack(gunItem);
+            gun.getOrCreateTag().putString("GunId", hot.get(i));
+            int ry = y + 28 + i * rowH;
+            GuiDraw.inset(g, x + 6, ry, w - 12, rowH - 2, 0xFF1A1E22);
+            g.renderItem(gun, x + 8, ry + 1);
+            GuiDraw.fit(g, this.font, gun.getHoverName().getString(), x + 27, ry + 2, w - 36, GuiDraw.TEXT, false, 0.75F);
+            long cents = Math.round(ClientData.prices().unitCents(gun) * ClientData.saleMultiplier());
+            if (cents > 0) {
+                GuiDraw.fit(g, this.font, Money.format(cents), x + 27, ry + 10, w - 36, GuiDraw.GOOD, false, 0.7F);
+            }
+            if (mx >= x + 6 && mx < x + w - 6 && my >= ry && my < ry + rowH - 2) {
+                under = gun;
+            }
+        }
+        return under;
     }
 }
