@@ -333,6 +333,11 @@ public abstract class GateBoss extends Monster {
 
     private int logged;
 
+    /** Its name for the System's windows: a gate's own name for it, or the key the client translates. */
+    public String nameKey() {
+        return hasCustomName() ? getCustomName().getString() : getType().getDescriptionId();
+    }
+
     public boolean force(int id) {
         for (BossAttack a : moves()) {
             if (a.id() == id) {
@@ -388,7 +393,7 @@ public abstract class GateBoss extends Monster {
                 for (ServerPlayer sp : sl.players()) {
                     if (sp.distanceToSqr(this) < 40.0D * 40.0D) {
                         com.dusklegion.network.DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.BOSS_RAGE,
-                                getDisplayName().getString(), "", phase()));
+                                nameKey(), "", phase()));
                     }
                 }
             }
@@ -448,7 +453,7 @@ public abstract class GateBoss extends Monster {
     protected void onInterrupt() {
     }
 
-    private void stagger() {
+    public void stagger() {
         onInterrupt();
         this.current = null;
         this.staggerTick = 0;

@@ -70,7 +70,7 @@ public final class DuskCommand {
                                 .then(Commands.literal("sunscarred").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "sunscarred")))
                                 .then(Commands.literal("hollow_choir").executes(ctx -> boss(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), "hollow_choir")))))
                         .then(Commands.literal("bossmove").then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("move", IntegerArgumentType.integer(1, 40)).executes(ctx -> bossMove(ctx.getSource(),
+                                .then(Commands.argument("move", IntegerArgumentType.integer(1, 60)).executes(ctx -> bossMove(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "move"))))))
                         .then(Commands.literal("quest").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("finish").executes(ctx -> {
@@ -188,6 +188,12 @@ public final class DuskCommand {
         b.moveTo(sp.getX() + look.x * 8.0D, sp.getY(), sp.getZ() + look.z * 8.0D, sp.getYRot() + 180.0F, 0.0F);
         b.finalizeSpawn(sp.serverLevel(), sp.serverLevel().getCurrentDifficultyAt(b.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
         sp.serverLevel().addFreshEntity(b);
+        int tier = switch (kind) {
+            case "sunscarred" -> 1;
+            case "hollow_choir" -> 3;
+            default -> 0;
+        };
+        com.dusklegion.network.DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.BOSS, b.nameKey(), "", tier));
         src.sendSuccess(() -> Component.literal("A " + kind + " stands up"), true);
         com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion boss: a {} stands up before {}", kind, sp.getName().getString());
         return 1;
@@ -198,6 +204,11 @@ public final class DuskCommand {
         java.util.List<com.dusklegion.boss.GateBoss> near = sp.serverLevel().getEntitiesOfClass(com.dusklegion.boss.GateBoss.class,
                 sp.getBoundingBox().inflate(40.0D), b -> b.isAlive());
         near.sort(java.util.Comparator.comparingDouble(b -> b.distanceToSqr(sp)));
+        if (!near.isEmpty() && move == com.dusklegion.boss.GateBoss.STAGGER) {
+            near.get(0).stagger();
+            com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion boss: {} staggered (by command)", near.get(0).getName().getString());
+            return 1;
+        }
         if (near.isEmpty() || !near.get(0).force(move)) {
             src.sendFailure(Component.literal("No boss near with that move"));
             return 0;

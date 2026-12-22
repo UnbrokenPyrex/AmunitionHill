@@ -114,14 +114,14 @@ public final class SystemWindows {
                 warn = true;
                 l.add(line("system.dusklegion.boss"));
                 GateTier t = GateTier.byIndex(m.n());
-                l.add(big(Component.literal(m.a()), t.color));
+                l.add(big(name(m.a()), t.color));
                 l.add(line("system.dusklegion.boss_hint"));
                 life = 5200L;
             }
             case SystemPacket.BOSS_RAGE -> {
                 head = "system.dusklegion.head.warning";
                 warn = true;
-                l.add(big(Component.translatable("system.dusklegion.rage", m.a()), RED));
+                l.add(big(Component.translatable("system.dusklegion.rage", name(m.a())), RED));
                 l.add(line("system.dusklegion.rage_hint"));
                 life = 3200L;
             }
@@ -134,6 +134,10 @@ public final class SystemWindows {
         while (QUEUE.size() > 6) {
             QUEUE.poll();
         }
+    }
+
+    private static Component name(String s) {
+        return s.startsWith("entity.") ? Component.translatable(s) : Component.literal(s);
     }
 
     public static void quest(QuestPacket m) {
