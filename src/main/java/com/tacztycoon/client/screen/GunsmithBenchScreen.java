@@ -40,11 +40,11 @@ public class GunsmithBenchScreen extends AbstractContainerScreen<GunsmithBenchMe
         // "+" between gun and part, arrow to the result
         int py = y + GunsmithBenchMenu.GUN_Y + 7;
         int d = GunsmithBenchMenu.GUN_X - 26;
-        g.fill(x + d + 47, py - 1, x + d + 55, py + 1, 0xFF404040);
-        g.fill(x + d + 50, py - 4, x + d + 52, py + 4, 0xFF404040);
-        g.fill(x + d + 84, py - 1, x + d + 104, py + 1, 0xFF404040);
+        g.fill(x + d + 47, py - 1, x + d + 55, py + 1, 0xFF7A838D);
+        g.fill(x + d + 50, py - 4, x + d + 52, py + 4, 0xFF7A838D);
+        g.fill(x + d + 84, py - 1, x + d + 104, py + 1, 0xFF7A838D);
         for (int i = 0; i < 5; i++) {
-            g.fill(x + d + 104 + i, py - 4 + i, x + d + 105 + i, py + 4 - i, 0xFF404040);
+            g.fill(x + d + 104 + i, py - 4 + i, x + d + 105 + i, py + 4 - i, 0xFF7A838D);
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -60,18 +60,18 @@ public class GunsmithBenchScreen extends AbstractContainerScreen<GunsmithBenchMe
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        GuiDraw.fit(g, font, title, 8, 6, PANEL_X - 16 - 16, 0x404040, false);
-        GuiDraw.fit(g, font, Component.translatable("gui.tacztycoon.bench.gun"), GunsmithBenchMenu.GUN_X - 2, GunsmithBenchMenu.GUN_Y - 11, 30, 0x404040, false);
-        GuiDraw.fit(g, font, Component.translatable("gui.tacztycoon.bench.part"), GunsmithBenchMenu.PART_X - 4, GunsmithBenchMenu.PART_Y - 11, 30, 0x404040, false);
-        g.drawString(font, playerInventoryTitle, 8, inventoryLabelY, 0x404040, false);
+        GuiDraw.fit(g, font, title, 8, 6, PANEL_X - 16 - 16, GuiDraw.TITLE, false);
+        GuiDraw.fit(g, font, Component.translatable("gui.tacztycoon.bench.gun"), GunsmithBenchMenu.GUN_X - 2, GunsmithBenchMenu.GUN_Y - 11, 30, GuiDraw.TEXT, false);
+        GuiDraw.fit(g, font, Component.translatable("gui.tacztycoon.bench.part"), GunsmithBenchMenu.PART_X - 4, GunsmithBenchMenu.PART_Y - 11, 30, GuiDraw.TEXT, false);
+        g.drawString(font, playerInventoryTitle, 8, inventoryLabelY, GuiDraw.TEXT, false);
 
         ItemStack result = menu.getSlot(2).getItem();
         int leftW = PANEL_X - 16;
         if (!result.isEmpty()) {
             GuiDraw.wrap(g, font, Component.translatable("gui.tacztycoon.bench.preview").withStyle(ChatFormatting.ITALIC),
-                    8, 59, leftW, 0x2E7D32, 0.75F, 3);
+                    8, 59, leftW, GuiDraw.GOOD, 0.75F, 3);
         } else {
-            GuiDraw.wrap(g, font, Component.translatable("gui.tacztycoon.bench.hint"), 8, 59, leftW, 0x707070, 0.75F, 3);
+            GuiDraw.wrap(g, font, Component.translatable("gui.tacztycoon.bench.hint"), 8, 59, leftW, GuiDraw.TEXT_DIM, 0.75F, 3);
         }
 
         ItemStack gun = result.isEmpty() ? menu.getSlot(0).getItem() : result;

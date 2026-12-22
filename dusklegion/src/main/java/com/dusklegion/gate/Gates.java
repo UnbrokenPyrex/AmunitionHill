@@ -70,6 +70,12 @@ public final class Gates {
     /** Open a gate at a spot (a gate's lower middle), facing a way. */
     @Nullable
     public static Dungeon open(ServerLevel level, BlockPos at, GateTier tier, float yaw) {
+        return open(level, at, tier, yaw, -1);
+    }
+
+    /** As above with the omens given ({@code -1}: rolled). */
+    @Nullable
+    public static Dungeon open(ServerLevel level, BlockPos at, GateTier tier, float yaw, int omens) {
         if (dungeonLevel(level.getServer()) == null) {
             return null;
         }
@@ -83,6 +89,7 @@ public final class Gates {
         d.gateYaw = yaw;
         d.openUntil = level.getGameTime() + DLConfig.COMMON.gateMinutes.get() * 1200L;
         d.origin = new BlockPos(d.id * 1600, 64, 0);
+        d.omens = omens < 0 ? Omen.roll(level.random) : omens;
         GateEntity g = DLEntities.GATE.get().create(level);
         if (g == null) {
             return null;
@@ -99,11 +106,12 @@ public final class Gates {
         for (ServerPlayer sp : level.players()) {
             double dist = Math.sqrt(sp.distanceToSqr(g));
             if (dist < 600.0D) {
-                DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_OPEN, tier.ordinal(), (int) dist,
+                DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_OPEN, tier.ordinal() | d.omens << 4, (int) dist,
                         DLConfig.COMMON.gateMinutes.get(), Whispers.direction(sp, g.getX(), g.getZ()).substring(1)));
             }
         }
-        DuskLegion.LOGGER.info("Dusk Legion: a {} gate (#{}) opens at {}, {}, {}", tier.id, d.id, at.getX(), at.getY(), at.getZ());
+        DuskLegion.LOGGER.info("Dusk Legion: a {} gate (#{}) opens at {}, {}, {}{}", tier.id, d.id, at.getX(), at.getY(), at.getZ(),
+                d.omens == 0 ? "" : " under the omens " + Omen.of(d.omens).stream().map(o -> o.id).toList());
         syncAll(level.getServer());
         return d;
     }
@@ -204,7 +212,7 @@ public final class Gates {
         sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.5F, 0.5F);
         sp.teleportTo(dun, e.getX() + 0.5D, e.getY() + 1.0D, e.getZ() + 0.5D, d.entryYaw, 0.0F);
         COOLDOWN.put(sp.getUUID(), dun.getGameTime() + 60L);
-        DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_ENTER, d.tier.ordinal(), d.rooms.size() - 2, 0.0F, d.tier.bossName));
+        DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_ENTER, d.tier.ordinal() | d.omens << 4, d.rooms.size() - 2, 0.0F, d.tier.bossName));
         if (logged++ < 30) {
             DuskLegion.LOGGER.info("Dusk Legion: {} enters the {} gate #{}", sp.getScoreboardName(), d.tier.id, d.id);
         }
@@ -368,7 +376,7 @@ public final class Gates {
                     }
                 }
             }
-            list.add(new GatesPacket.Entry(d.id, d.gatePos.getX(), d.gatePos.getY(), d.gatePos.getZ(), d.tier.ordinal(),
+            list.add(new GatesPacket.Entry(d.id, d.gatePos.getX(), d.gatePos.getY(), d.gatePos.getZ(), d.tier.ordinal() | d.omens << 4,
                     (int) Math.max(0L, (d.openUntil - now) / 20L), d.cleared, done, d.built ? total : d.tier.rooms + 1, here));
         }
         DLNetwork.sendTo(sp, new GatesPacket(list));

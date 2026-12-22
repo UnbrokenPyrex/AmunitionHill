@@ -112,9 +112,9 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         // progress arrow
         int ax = x + ARROW_X;
         int ay = y + ARROW_Y;
-        g.fill(ax, ay + 3, ax + 20, ay + 7, 0xFF8B8B8B);
-        g.fill(ax + 20, ay, ax + 22, ay + 10, 0xFF8B8B8B);
-        g.fill(ax + 22, ay + 2, ax + 24, ay + 8, 0xFF8B8B8B);
+        g.fill(ax, ay + 3, ax + 20, ay + 7, 0xFF3A4148);
+        g.fill(ax + 20, ay, ax + 22, ay + 10, 0xFF3A4148);
+        g.fill(ax + 22, ay + 2, ax + 24, ay + 8, 0xFF3A4148);
         int fill = (int) (24 * this.menu.progress());
         if (fill > 0) {
             g.fill(ax, ay + 3, ax + Math.min(20, fill), ay + 7, 0xFF3FAE4A);
@@ -143,7 +143,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 int cx = pickerX() + 4 + (i % pickCols()) * 18;
                 int cy = pickerY() + 16 + (i / pickCols()) * 18;
                 boolean sel = this.candidates.get(i).getId().equals(this.menu.selected());
-                GuiDraw.inset(g, cx, cy, 18, 18, sel ? 0xFF4C7A52 : (i == hovered ? 0xFF9C9C9C : GuiDraw.SLOT_FACE));
+                GuiDraw.inset(g, cx, cy, 18, 18, sel ? GuiDraw.SELECTED : (i == hovered ? GuiDraw.HOVER : GuiDraw.SLOT_FACE));
                 ItemStack out = this.candidates.get(i).result();
                 g.renderItem(out, cx + 1, cy + 1);
                 g.renderItemDecorations(this.font, out, cx + 1, cy + 1);
@@ -153,8 +153,8 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - 14, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - 14, GuiDraw.TITLE, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, GuiDraw.TEXT, false);
         String key = switch (this.menu.status()) {
             case MachineBlockEntity.STATUS_WORKING -> "gui.tacztycoon.machine.working";
             case MachineBlockEntity.STATUS_SELECT -> "gui.tacztycoon.machine.select";
@@ -163,8 +163,8 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case MachineBlockEntity.STATUS_REDSTONE -> "gui.tacztycoon.machine.redstone";
             default -> "gui.tacztycoon.machine.idle";
         };
-        int color = this.menu.status() == MachineBlockEntity.STATUS_WORKING ? 0x2E7D32
-                : this.menu.status() == MachineBlockEntity.STATUS_IDLE ? 0x606060 : 0xA03030;
+        int color = this.menu.status() == MachineBlockEntity.STATUS_WORKING ? GuiDraw.GOOD
+                : this.menu.status() == MachineBlockEntity.STATUS_IDLE ? GuiDraw.TEXT_DIM : GuiDraw.BAD;
         Component status = Component.translatable(key);
         if (this.menu.status() == MachineBlockEntity.STATUS_WORKING) {
             status = this.menu.batch() > 1
@@ -175,7 +175,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         GuiDraw.fit(g, this.font, status.getString(), 28, 61, ENERGY_X - 4 - 28, color, false, 0.8F);
         if (showPicker()) {
             GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.machine.pick"), this.imageWidth + 7, 5,
-                    pickCols() * 18, 0x404040, false);
+                    pickCols() * 18, GuiDraw.TEXT, false);
         }
     }
 

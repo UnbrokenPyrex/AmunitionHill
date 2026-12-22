@@ -100,7 +100,7 @@ public final class Hud {
         if (show == null) {
             return;
         }
-        com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(show.tier());
+        com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(show.tier() & 15);
         long left = Math.max(0L, show.secondsLeft() - elapsed);
         String time = String.format(java.util.Locale.ROOT, "%d:%02d", left / 60L, left % 60L);
         Component name = Component.translatable("gate.dusklegion." + gt.id);
@@ -113,6 +113,13 @@ public final class Hud {
             String[] dirs = {"north", "north_east", "east", "south_east", "south", "south_west", "west", "north_west"};
             int i = (int) Math.floorMod(Math.round(Math.toDegrees(Math.atan2(dx, -dz)) / 45.0D), 8);
             text = Component.translatable("hud.dusklegion.gate", name, Math.round(Math.sqrt(best)), Component.translatable("dir.dusklegion." + dirs[i]), time);
+        }
+        if (show.tier() >> 4 != 0) {
+            Component om = Component.empty();
+            for (com.dusklegion.gate.Omen o : com.dusklegion.gate.Omen.of(show.tier() >> 4)) {
+                ((net.minecraft.network.chat.MutableComponent) om).append(Component.literal(" \u25C6").withStyle(st -> st.withColor(o.color)));
+            }
+            text = text.copy().append(om);
         }
         int w = (int) (font.width(text) * 0.75F);
         g.fill(x, y - 2, x + w + 14, y + 8, 0x900C0A0E);
@@ -345,13 +352,13 @@ public final class Hud {
                         BindClient.LEGION.getTranslatedKeyMessage());
             }
             case EventPacket.GATE_OPEN -> {
-                com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA);
+                com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA & 15);
                 big = Component.translatable("banner.dusklegion.gate_open", Component.translatable("gate.dusklegion." + gt.id).getString().toUpperCase());
                 small = Component.translatable("banner.dusklegion.gate_open_sub", ClientState.bannerB, Component.translatable(ClientState.bannerText),
                         gt.level, Math.round(ClientState.bannerF));
             }
             case EventPacket.GATE_ENTER -> {
-                com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA);
+                com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA & 15);
                 big = Component.translatable("banner.dusklegion.gate_enter", Component.translatable("gate.dusklegion." + gt.id).getString().toUpperCase());
                 small = Component.translatable("banner.dusklegion.gate_enter_sub", ClientState.bannerText, ClientState.bannerB);
             }
@@ -387,10 +394,16 @@ public final class Hud {
         g.pose().translate(cx, y + 2, 0.0F);
         g.pose().scale(2.0F * swell, 2.0F * swell, 1.0F);
         int bigColor = ClientState.bannerKind == EventPacket.GATE_OPEN || ClientState.bannerKind == EventPacket.GATE_ENTER
-                ? com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA).color : 0xFFC46B;
+                ? com.dusklegion.gate.GateTier.byIndex(ClientState.bannerA & 15).color : 0xFFC46B;
         g.drawString(font, big, -font.width(big) / 2, 0, bigColor | alpha, true);
         g.pose().popPose();
         GuiDraw.centered(g, font, small, cx, y + 22, 0xD9CFC2 | alpha);
+        if ((ClientState.bannerKind == EventPacket.GATE_OPEN || ClientState.bannerKind == EventPacket.GATE_ENTER) && ClientState.bannerA >> 4 != 0) {
+            Component omens = com.dusklegion.gate.Omen.line(ClientState.bannerA >> 4);
+            int ow = font.width(omens);
+            g.fill(cx - ow / 2 - 6, y + 37, cx + ow / 2 + 6, y + 49, (int) (a * 170) << 24 | 0x0B0809);
+            GuiDraw.centered(g, font, omens, cx, y + 39, 0xFFFFFF | alpha);
+        }
         if (ClientState.bannerKind == EventPacket.ABILITY) {
             // the new art's icon above the band
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, a);

@@ -102,6 +102,34 @@ public final class ShadowLook {
                         e.getY() + mc.level.random.nextDouble() * e.getBbHeight() * 0.6D,
                         e.getZ() + (mc.level.random.nextDouble() - 0.5D) * e.getBbWidth(), 0.0D, 0.015D, 0.0D);
             }
+            if (!DLConfig.CLIENT.shadowAuras.get()) {
+                continue;
+            }
+            net.minecraft.util.RandomSource rnd = mc.level.random;
+            // a moving shadow trails smoke from its feet
+            double speed = e.getDeltaMovement().horizontalDistanceSqr();
+            if (speed > 0.012D && e.tickCount % 2 == 0) {
+                Vec3 back = e.getDeltaMovement().normalize().scale(-e.getBbWidth() * 0.5D);
+                mc.level.addParticle(DLParticles.ASH.get(), e.getX() + back.x + (rnd.nextDouble() - 0.5D) * 0.3D, e.getY() + 0.1D,
+                        e.getZ() + back.z + (rnd.nextDouble() - 0.5D) * 0.3D, 0.0D, 0.02D, 0.0D);
+            }
+            int rank = en.getValue().rank();
+            // a Revenant smoulders at its feet; a Dread burns with a slow ring of pale fire
+            if (rank >= 3 && rnd.nextInt(rank >= 4 ? 2 : 5) == 0) {
+                double a = rnd.nextDouble() * Math.PI * 2.0D;
+                double r = e.getBbWidth() * 0.7D + 0.2D;
+                mc.level.addParticle(DLParticles.EMBER.get(), e.getX() + Math.cos(a) * r, e.getY() + 0.05D, e.getZ() + Math.sin(a) * r,
+                        0.0D, 0.02D + rnd.nextDouble() * 0.02D, 0.0D);
+            }
+            if (rank >= 4 && e.tickCount % 3 == 0) {
+                double a = (e.tickCount * 0.15D) % (Math.PI * 2.0D);
+                double r = e.getBbWidth() * 0.8D + 0.25D;
+                for (int k = 0; k < 2; k++) {
+                    double ak = a + k * Math.PI;
+                    mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, e.getX() + Math.cos(ak) * r, e.getY() + 0.1D,
+                            e.getZ() + Math.sin(ak) * r, 0.0D, 0.01D, 0.0D);
+                }
+            }
         }
     }
 

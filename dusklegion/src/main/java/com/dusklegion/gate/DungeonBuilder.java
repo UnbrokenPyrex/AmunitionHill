@@ -110,6 +110,7 @@ public final class DungeonBuilder {
         for (Dungeon.Room room : d.rooms) {
             decorate(level, room, th, r);
         }
+        assignHalls(level, d, r);
         // arrive in the middle of the first room, facing the way on
         Dungeon.Room s = d.rooms.get(0);
         int dx = cells.get(1)[0] - cells.get(0)[0], dz = cells.get(1)[1] - cells.get(0)[1];
@@ -117,6 +118,57 @@ public final class DungeonBuilder {
         d.entry = c.offset(dx, 0, dz);
         d.entryYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
         d.built = true;
+    }
+
+    /**
+     * Not every hall is a plain fight: a lieutenant guards one (never the first), a quiet shrine waits in another, and
+     * behind a third a vault opens once its dead are gone.
+     */
+    private static void assignHalls(ServerLevel level, Dungeon d, RandomSource r) {
+        List<Integer> halls = new ArrayList<>();
+        for (int i = 1; i < d.rooms.size() - 1; i++) {
+            halls.add(i);
+        }
+        if (halls.size() < 2) {
+            return;
+        }
+        // the lieutenant: anywhere but the first hall
+        if (r.nextFloat() < (d.tier.ordinal() >= 2 ? 1.0F : 0.75F)) {
+            int i = halls.get(1 + r.nextInt(halls.size() - 1));
+            d.rooms.get(i).kind = Dungeon.Room.LIEUTENANT;
+            halls.remove((Integer) i);
+        }
+        if (!halls.isEmpty() && r.nextFloat() < 0.65F) {
+            int i = halls.remove(r.nextInt(halls.size()));
+            Dungeon.Room room = d.rooms.get(i);
+            room.kind = Dungeon.Room.SHRINE;
+            room.state = 2; // nothing to fight here
+            shrine(level, room);
+        }
+        if (!halls.isEmpty() && r.nextFloat() < 0.5F) {
+            d.rooms.get(halls.remove(r.nextInt(halls.size()))).kind = Dungeon.Room.VAULT;
+        }
+    }
+
+    /** A shrine: a black altar with a soul lantern on it, lit candles round it, on a dais of polished stone. */
+    private static void shrine(ServerLevel level, Dungeon.Room room) {
+        BlockPos c = room.centre();
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                set(level, c.getX() + dx, room.floorY, c.getZ() + dz, Math.abs(dx) == 2 || Math.abs(dz) == 2
+                        ? Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState() : Blocks.POLISHED_BLACKSTONE.defaultBlockState());
+                for (int y = 1; y <= 2; y++) {
+                    set(level, c.getX() + dx, room.floorY + y, c.getZ() + dz, Blocks.AIR.defaultBlockState());
+                }
+            }
+        }
+        set(level, c.getX(), c.getY(), c.getZ(), Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState());
+        set(level, c.getX(), c.getY() + 1, c.getZ(), Blocks.SOUL_LANTERN.defaultBlockState());
+        for (int[] o : new int[][]{{-1, -1}, {1, -1}, {-1, 1}, {1, 1}}) {
+            set(level, c.getX() + o[0], c.getY(), c.getZ() + o[1], Blocks.CANDLE.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.CandleBlock.CANDLES, 3).setValue(net.minecraft.world.level.block.CandleBlock.LIT, true));
+        }
+        room.altar = c;
     }
 
     /** Where the way-out gate stands in the first room: against the wall behind you as you arrive. */

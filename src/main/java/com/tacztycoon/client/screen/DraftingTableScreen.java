@@ -242,12 +242,7 @@ public class DraftingTableScreen extends AbstractContainerScreen<DraftingTableMe
             int tx = x + 8 + i * tw;
             int ty = y + TAB_Y;
             boolean active = !searching && this.categories.get(i).equals(this.selected);
-            int color = active ? 0xFF3E5F8A : (i == hoveredTab ? 0xFF6E6E6E : 0xFF5A5A5A);
-            g.fill(tx, ty, tx + tw - 2, ty + TAB_H, 0xFF202020);
-            g.fill(tx + 1, ty + 1, tx + tw - 3, ty + TAB_H - 1, color);
-            if (active) {
-                g.fill(tx + 1, ty + TAB_H - 3, tx + tw - 3, ty + TAB_H - 1, 0xFF8FC2FF);
-            }
+            GuiDraw.tab(g, tx, ty, tw - 2, TAB_H, active, i == hoveredTab);
             g.renderItem(tabIcon(this.categories.get(i)), tx + (tw - 2 - 16) / 2, ty + 1);
         }
 
@@ -296,11 +291,10 @@ public class DraftingTableScreen extends AbstractContainerScreen<DraftingTableMe
         // scrollbar
         int sx = lx + listWidth() + 2;
         int trackH = VISIBLE_ROWS * ROW_H;
-        g.fill(sx, ly, sx + SCROLL_W, ly + trackH, 0xFF1E1E1E);
         int max = maxScroll();
         int thumbH = max == 0 ? trackH : Math.max(12, trackH * VISIBLE_ROWS / Math.max(1, this.visible.size()));
         int thumbY = max == 0 ? ly : ly + (trackH - thumbH) * this.scroll / max;
-        g.fill(sx, thumbY, sx + SCROLL_W, thumbY + thumbH, this.dragging ? 0xFFDDDDDD : 0xFFA0A0A0);
+        GuiDraw.scrollbar(g, sx, ly, SCROLL_W, trackH, thumbY, thumbH, this.dragging);
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -315,7 +309,7 @@ public class DraftingTableScreen extends AbstractContainerScreen<DraftingTableMe
             Slot s = this.menu.slots.get(i);
             GuiDraw.slot(g, x + s.x - 1, y + s.y - 1);
         }
-        GuiDraw.inset(g, x + JOB_X, y + JOB_Y, 18, 18, this.menu.job() != null ? 0xFF4C7A52 : GuiDraw.SLOT_FACE);
+        GuiDraw.inset(g, x + JOB_X, y + JOB_Y, 18, 18, this.menu.job() != null ? GuiDraw.SELECTED : GuiDraw.SLOT_FACE);
         DraftingRecipe job = jobRecipe();
         if (job != null) {
             g.renderItem(icon(job), x + JOB_X + 1, y + JOB_Y + 1);
@@ -346,12 +340,12 @@ public class DraftingTableScreen extends AbstractContainerScreen<DraftingTableMe
         boolean searching = !this.search.getValue().isBlank();
         Component head = searching ? Component.translatable("gui.tacztycoon.drafting.results", this.visible.size())
                 : Component.translatable("gui.tacztycoon.drafting.title", this.title, categoryName(this.selected));
-        GuiDraw.fit(g, this.font, head, 8, 6, this.imageWidth - 16 - 92 - 6, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        GuiDraw.fit(g, this.font, head, 8, 6, this.imageWidth - 16 - 92 - 6, GuiDraw.TITLE, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, GuiDraw.TEXT, false);
         GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.drafting.auto_in").getString(), DraftingTableMenu.AUTO_IN_X - 1,
-                DraftingTableMenu.INV_Y - 10, 36, 0x404040, false, 0.75F);
+                DraftingTableMenu.INV_Y - 10, 36, GuiDraw.TEXT, false, 0.75F);
         GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.drafting.auto_out").getString(), DraftingTableMenu.AUTO_OUT_X - 1,
-                DraftingTableMenu.INV_Y - 10, 36, 0x404040, false, 0.75F);
+                DraftingTableMenu.INV_Y - 10, 36, GuiDraw.TEXT, false, 0.75F);
     }
 
     @Override

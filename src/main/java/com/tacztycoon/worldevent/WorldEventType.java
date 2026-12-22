@@ -11,7 +11,11 @@ public enum WorldEventType {
     /** A zombie nest: it keeps sending armed undead until someone destroys it. */
     OUTBREAK("outbreak", 600.0D, 0xB45CFF, ChatFormatting.LIGHT_PURPLE),
     /** Zombie-crewed vehicles guarding a cargo crate. */
-    CONVOY("convoy", 1000.0D, 0x5CC8FF, ChatFormatting.AQUA);
+    CONVOY("convoy", 1000.0D, 0x5CC8FF, ChatFormatting.AQUA),
+    /** A named commander of the armed undead camps with his guard: kill him for the bounty. */
+    BOUNTY("bounty", 1500.0D, 0xFF5A48, ChatFormatting.RED),
+    /** A downed radio relay: stand by it while it uplinks, against the dead its signal draws. */
+    RELAY("relay", 800.0D, 0x5CFF9A, ChatFormatting.GREEN);
 
     public final String id;
     public final double reward;

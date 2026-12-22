@@ -90,6 +90,9 @@ public final class WorldEventManager {
             WorldEvent ev = it.next();
             if (now > ev.expires) {
                 if (anyoneNear(ow, ev.target, 64.0D)) {
+                    if (ev.stage == WorldEvent.GUARDED) {
+                        changed |= advance(ow, ev, now); // a bounty's bar and a relay's uplink carry on
+                    }
                     continue; // someone is fighting for it: let them finish
                 }
                 it.remove();
@@ -155,6 +158,8 @@ public final class WorldEventManager {
         w[WorldEventType.CRASH_SITE.ordinal()] = 0;
         w[WorldEventType.OUTBREAK.ordinal()] = day >= TycoonConfig.COMMON.outbreakFromDay.get() ? 3 : 0;
         w[WorldEventType.CONVOY.ordinal()] = day >= TycoonConfig.COMMON.convoyFromDay.get() && TycoonConfig.COMMON.enemyVehicles.get() ? 2 : 0;
+        w[WorldEventType.BOUNTY.ordinal()] = day >= TycoonConfig.COMMON.bountyFromDay.get() ? 2 : 0;
+        w[WorldEventType.RELAY.ordinal()] = day >= TycoonConfig.COMMON.relayFromDay.get() ? 3 : 0;
         int total = 0;
         for (int x : w) {
             total += x;
@@ -210,10 +215,25 @@ public final class WorldEventManager {
                 }
             }
             case WorldEvent.PLACED -> {
+                if (ev.type == WorldEventType.RELAY) {
+                    if (anyoneNear(ow, ev.target, RELAY_RANGE)) {
+                        ev.stage = WorldEvent.GUARDED;
+                        TaczTycoon.LOGGER.info("TaCZ Tycoon world event: relay uplink started at {}", ev.target.toShortString());
+                        return true;
+                    }
+                    return false;
+                }
                 if (anyoneNear(ow, ev.target, 72.0D)) {
                     guard(ow, ev);
                     ev.stage = WorldEvent.GUARDED;
                     return true;
+                }
+            }
+            case WorldEvent.GUARDED -> {
+                if (ev.type == WorldEventType.BOUNTY) {
+                    bountyBar(ow, ev);
+                } else if (ev.type == WorldEventType.RELAY) {
+                    return relayTick(ow, ev);
                 }
             }
             default -> {
@@ -291,6 +311,35 @@ public final class WorldEventManager {
                 }
                 ev.stage = WorldEvent.GUARDED;
             }
+            case BOUNTY -> {
+                // his camp: a fire and his colours
+                put(ow, ev, g, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true));
+                for (int i = 0; i < 2; i++) {
+                    BlockPos b = ground(ow, g.offset(i == 0 ? 3 : -3, 0, i == 0 ? 1 : -2));
+                    if (ow.getBlockState(b).canBeReplaced() && ow.getBlockState(b.below()).isFaceSturdy(ow, b.below(), Direction.UP)) {
+                        put(ow, ev, b, Blocks.RED_BANNER.defaultBlockState()
+                                .setValue(net.minecraft.world.level.block.BannerBlock.ROTATION, r.nextInt(16)));
+                    }
+                }
+                ev.target = g;
+                ev.name = BOUNTY_NAMES[r.nextInt(BOUNTY_NAMES.length)];
+                ev.stage = WorldEvent.PLACED;
+            }
+            case RELAY -> {
+                // a relay post: the set on a lodestone, its antenna, sandbags round it
+                put(ow, ev, g, Blocks.LODESTONE.defaultBlockState());
+                put(ow, ev, g.above(), Blocks.LIGHTNING_ROD.defaultBlockState());
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    for (int side = -1; side <= 1; side++) {
+                        BlockPos b = ground(ow, g.relative(dir, 3).relative(dir.getClockWise(), side));
+                        if (ow.getBlockState(b).canBeReplaced() && ow.getBlockState(b.below()).isFaceSturdy(ow, b.below(), Direction.UP)) {
+                            put(ow, ev, b, com.tacztycoon.registry.ModBlocks.SANDBAGS.get().defaultBlockState());
+                        }
+                    }
+                }
+                ev.target = g;
+                ev.stage = WorldEvent.PLACED;
+            }
         }
     }
 
@@ -311,6 +360,16 @@ public final class WorldEventManager {
             }
             if (day >= 12) {
                 kinds.add(EnemyKind.JUGGERNAUT);
+            }
+        }
+        if (ev.type == WorldEventType.BOUNTY) {
+            TycoonEnemy boss = bountyTarget(ow, ev, day, r);
+            int n = (int) Math.min(6, 3 + day / 10);
+            for (int i = 0; i < n; i++) {
+                kinds.add(day >= 12 && r.nextInt(3) == 0 ? EnemyKind.SHOCK_TROOPER : r.nextBoolean() ? EnemyKind.SOLDIER : EnemyKind.GUNNER);
+            }
+            if (boss == null) {
+                kinds.clear();
             }
         }
         Player near = ow.getNearestPlayer(ev.target.getX(), ev.target.getY(), ev.target.getZ(), 96.0D, false);
@@ -339,6 +398,203 @@ public final class WorldEventManager {
         if (!kinds.isEmpty()) {
             TaczTycoon.LOGGER.info("TaCZ Tycoon world event: {} guards came for the {} at {}", ev.mobs.size(), ev.type.id,
                     ev.target.toShortString());
+        }
+    }
+
+    // =================================================================================================================
+    // bounty targets and relays
+    // =================================================================================================================
+    private static final String BOUNTY_TAG = "TycoonBounty";
+    private static final double RELAY_RANGE = 7.0D;
+    private static final String[] BOUNTY_NAMES = {"Sergeant Graves", "Captain Vane", "Lieutenant Ashcroft", "Major Kessler",
+            "Colonel Rusk", "Corporal Hatch", "The Quartermaster", "Captain Morrow", "Sergeant Bleak", "Major Thorne",
+            "The Butcher of Hill 9", "Lieutenant Crane"};
+    private static final java.util.Map<UUID, net.minecraft.server.level.ServerBossEvent> BARS = new java.util.HashMap<>();
+
+    /** The named commander: tougher than his kind (2.5x health), his name over his head, a bounty on him. */
+    @Nullable
+    private static TycoonEnemy bountyTarget(ServerLevel ow, WorldEvent ev, long day, RandomSource r) {
+        EnemyKind k = day >= 30 ? EnemyKind.DEMOLISHER : day >= 15 ? EnemyKind.JUGGERNAUT : EnemyKind.SOLDIER;
+        BlockPos at = WaveManager.findSpot(ow, ev.target, r, 2, 6);
+        TycoonEnemy mob = ModEntities.enemy(k).create(ow);
+        if (at == null || mob == null) {
+            return null;
+        }
+        mob.moveTo(at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D, r.nextFloat() * 360.0F, 0.0F);
+        mob.finalizeSpawn(ow, ow.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+        mob.setPersistenceRequired();
+        var hp = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (hp != null) {
+            hp.removeModifier(TycoonEnemy.WAVE_BOOST);
+            hp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(TycoonEnemy.WAVE_BOOST, "Bounty target", 1.5D,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL));
+            mob.setHealth(mob.getMaxHealth());
+        }
+        mob.setCustomName(Component.literal(ev.name).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        mob.setCustomNameVisible(true);
+        mob.getPersistentData().putUUID(BOUNTY_TAG, ev.id);
+        if (!ow.tryAddFreshEntityWithPassengers(mob)) {
+            return null;
+        }
+        ev.mobs.add(0, mob.getUUID());
+        TaczTycoon.LOGGER.info("TaCZ Tycoon world event: bounty target {} ({}, {} health) at {}", ev.name, k.id, mob.getMaxHealth(),
+                at.toShortString());
+        return mob;
+    }
+
+    private static net.minecraft.server.level.ServerBossEvent bar(WorldEvent ev, Component title,
+                                                                    net.minecraft.world.BossEvent.BossBarColor color) {
+        net.minecraft.server.level.ServerBossEvent bar = BARS.computeIfAbsent(ev.id, k -> new net.minecraft.server.level.ServerBossEvent(
+                title, color, net.minecraft.world.BossEvent.BossBarOverlay.NOTCHED_10));
+        bar.setName(title);
+        bar.setColor(color);
+        return bar;
+    }
+
+    /** Shows a bar to the players within {@code r} of a spot, and only to them. */
+    private static void showBar(ServerLevel ow, net.minecraft.server.level.ServerBossEvent bar, BlockPos at, double r) {
+        for (ServerPlayer p : new ArrayList<>(bar.getPlayers())) {
+            if (p.level() != ow || p.distanceToSqr(at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D) > (r + 8.0D) * (r + 8.0D)) {
+                bar.removePlayer(p);
+            }
+        }
+        for (ServerPlayer p : ow.players()) {
+            if (p.distanceToSqr(at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D) < r * r) {
+                bar.addPlayer(p);
+            }
+        }
+    }
+
+    private static void dropBar(UUID id) {
+        net.minecraft.server.level.ServerBossEvent bar = BARS.remove(id);
+        if (bar != null) {
+            bar.removeAllPlayers();
+        }
+    }
+
+    private static void bountyBar(ServerLevel ow, WorldEvent ev) {
+        Entity e = ev.mobs.isEmpty() ? null : ow.getEntity(ev.mobs.get(0));
+        if (!(e instanceof TycoonEnemy boss) || !boss.isAlive()) {
+            dropBar(ev.id);
+            return;
+        }
+        var bar = bar(ev, Component.translatable("bar.tacztycoon.bounty", ev.name), net.minecraft.world.BossEvent.BossBarColor.RED);
+        bar.setProgress(Math.max(0.0F, boss.getHealth() / boss.getMaxHealth()));
+        showBar(ow, bar, boss.blockPosition(), 56.0D);
+    }
+
+    @SubscribeEvent
+    public static void onBountyDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        Entity dead = event.getEntity();
+        if (dead.level().isClientSide || !dead.getPersistentData().hasUUID(BOUNTY_TAG) || dead.getServer() == null) {
+            return;
+        }
+        UUID id = dead.getPersistentData().getUUID(BOUNTY_TAG);
+        ServerPlayer killer = event.getSource().getEntity() instanceof ServerPlayer sp ? sp : null;
+        if (killer == null) {
+            // a turret, a shadow, a grenade: whoever is nearest gets it
+            Player p = dead.level().getNearestPlayer(dead, 64.0D);
+            killer = p instanceof ServerPlayer sp && !sp.isSpectator() ? sp : null;
+        }
+        bountyKilled(dead.getServer(), id, killer, dead.blockPosition());
+    }
+
+    private static void bountyKilled(MinecraftServer server, UUID id, @Nullable ServerPlayer player, BlockPos pos) {
+        WorldEventData d = WorldEventData.get(server);
+        WorldEvent ev = find(d, id);
+        if (ev == null) {
+            return;
+        }
+        d.events.remove(ev);
+        finish(server, ev, player != null);
+        d.setDirty();
+        ServerLevel ow = server.overworld();
+        TaczTycoon.LOGGER.info("TaCZ Tycoon world event: bounty target {} is dead", ev.name);
+        if (player != null) {
+            drop(ow, LOOT_CONVOY, pos, player);
+            pay(server, ev, player);
+        }
+        syncAll(server);
+    }
+
+    /** A relay's second: it uplinks while someone stands by it, and its signal draws the dead in waves. */
+    private static boolean relayTick(ServerLevel ow, WorldEvent ev) {
+        int need = TycoonConfig.COMMON.relayHoldSeconds.get();
+        boolean held = anyoneNear(ow, ev.target, RELAY_RANGE);
+        if (held) {
+            ev.progress++;
+            ow.sendParticles(ParticleTypes.ELECTRIC_SPARK, ev.target.getX() + 0.5D, ev.target.getY() + 1.9D, ev.target.getZ() + 0.5D, 4,
+                    0.1D, 0.3D, 0.1D, 0.05D);
+            if (ev.progress % 4 == 0) {
+                ow.playSound(null, ev.target, SoundEvents.NOTE_BLOCK_BIT.get(), SoundSource.BLOCKS, 0.6F, 1.6F + (ev.progress % 8) * 0.05F);
+            }
+            if (ev.progress == 1 || ev.progress % 25 == 0) {
+                relayWave(ow, ev);
+            }
+        }
+        float t = Math.min(1.0F, ev.progress / (float) need);
+        var bar = bar(ev, Component.translatable(held ? "bar.tacztycoon.relay" : "bar.tacztycoon.relay_paused", Math.round(t * 100.0F)),
+                held ? net.minecraft.world.BossEvent.BossBarColor.GREEN : net.minecraft.world.BossEvent.BossBarColor.YELLOW);
+        bar.setProgress(t);
+        showBar(ow, bar, ev.target, 64.0D);
+        if (ev.progress >= need) {
+            relayDone(ow, ev);
+        }
+        return held && ev.progress % 10 == 0;
+    }
+
+    private static void relayWave(ServerLevel ow, WorldEvent ev) {
+        long day = ow.getDayTime() / 24000L;
+        RandomSource r = ow.random;
+        int n = (int) Math.min(7, 2 + day / 8 + ev.progress / 30);
+        int made = 0;
+        for (int i = 0; i < n; i++) {
+            EnemyKind k = day >= 20 && r.nextInt(4) == 0 ? EnemyKind.SHOCK_TROOPER : day >= 6 && r.nextInt(3) == 0 ? EnemyKind.SOLDIER
+                    : EnemyKind.GUNNER;
+            BlockPos at = WaveManager.findSpot(ow, ev.target, r, 16, 28);
+            TycoonEnemy mob = at == null ? null : ModEntities.enemy(k).create(ow);
+            if (mob == null) {
+                continue;
+            }
+            mob.moveTo(at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D, r.nextFloat() * 360.0F, 0.0F);
+            if (!ow.noCollision(mob)) {
+                continue;
+            }
+            mob.finalizeSpawn(ow, ow.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+            mob.setPersistenceRequired();
+            mob.getNavigation().moveTo(ev.target.getX() + 0.5D, ev.target.getY(), ev.target.getZ() + 0.5D, 1.1D);
+            if (ow.tryAddFreshEntityWithPassengers(mob)) {
+                ev.mobs.add(mob.getUUID());
+                made++;
+            }
+        }
+        TaczTycoon.LOGGER.info("TaCZ Tycoon world event: the relay's signal drew {} armed undead ({}s held)", made, ev.progress);
+    }
+
+    private static void relayDone(ServerLevel ow, WorldEvent ev) {
+        MinecraftServer server = ow.getServer();
+        WorldEventData d = WorldEventData.get(server);
+        d.events.remove(ev);
+        Player p = ow.getNearestPlayer(ev.target.getX() + 0.5D, ev.target.getY(), ev.target.getZ() + 0.5D, 24.0D, false);
+        ServerPlayer sp = p instanceof ServerPlayer s ? s : null;
+        finish(server, ev, sp != null);
+        d.setDirty();
+        ow.playSound(null, ev.target, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.2F, 1.4F);
+        ow.sendParticles(ParticleTypes.END_ROD, ev.target.getX() + 0.5D, ev.target.getY() + 2.0D, ev.target.getZ() + 0.5D, 40, 0.2D, 1.5D,
+                0.2D, 0.08D);
+        TaczTycoon.LOGGER.info("TaCZ Tycoon world event: relay uplink complete at {}", ev.target.toShortString());
+        if (sp != null) {
+            drop(ow, LOOT_SUPPLY, ev.target.above(), sp);
+            pay(server, ev, sp);
+        }
+        syncAll(server);
+    }
+
+    private static void drop(ServerLevel ow, ResourceLocation table, BlockPos pos, ServerPlayer player) {
+        LootParams params = new LootParams.Builder(ow).withParameter(LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(pos))
+                .withParameter(LootContextParams.THIS_ENTITY, player).withLuck(player.getLuck()).create(LootContextParamSets.GIFT);
+        for (ItemStack st : ow.getServer().getLootData().getLootTable(table).getRandomItems(params)) {
+            net.minecraft.world.Containers.dropItemStack(ow, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, st);
         }
     }
 
@@ -536,11 +792,12 @@ public final class WorldEventManager {
 
     /** The event is over: queue putting the world back the way it was. */
     private static void finish(MinecraftServer server, WorldEvent ev, boolean secured) {
+        dropBar(ev.id);
         long now = server.overworld().getGameTime();
         // secured: give the winner a minute, then put things back; their crate stays until emptied, or 10 minutes more
         EventCleanup c = new EventCleanup(ev.type.id, ev.target, now + (secured ? 1200L : 0L), now + (secured ? 13200L : 2400L), secured);
         c.changes.addAll(ev.changes);
-        if (c.changes.isEmpty() && ev.stage != WorldEvent.ANNOUNCED) {
+        if (c.changes.isEmpty() && ev.stage != WorldEvent.ANNOUNCED && ev.type != WorldEventType.BOUNTY && ev.type != WorldEventType.RELAY) {
             // an event from before blocks were remembered: at least take its crate or nest away
             CompoundTag t = new CompoundTag();
             t.putLong("Pos", ev.target.asLong());

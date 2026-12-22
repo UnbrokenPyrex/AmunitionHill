@@ -1,6 +1,7 @@
 package com.dusklegion.gate;
 
 import com.dusklegion.DuskLegion;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -88,6 +89,81 @@ public final class GateEvents {
                 event.setCanceled(true);
             }
         }
+    }
+
+    private static final String[] BLESSINGS = {"might", "warding", "swiftness", "mending", "umbra"};
+
+    /** Kneeling at a shrine: each player once, a blessing of its choosing. */
+    @SubscribeEvent
+    public static void onShrine(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer sp) || !Gates.isDungeon(sp.level())) {
+            return;
+        }
+        Dungeon d = Gates.dungeonAt(sp);
+        if (d == null) {
+            return;
+        }
+        for (Dungeon.Room room : d.rooms) {
+            if (room.kind != Dungeon.Room.SHRINE || room.altar == null
+                    || !(event.getPos().equals(room.altar) || event.getPos().equals(room.altar.above()))) {
+                continue;
+            }
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) {
+                return;
+            }
+            if (room.blessed.contains(sp.getUUID())) {
+                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.shrine_spent"), true);
+                return;
+            }
+            room.blessed.add(sp.getUUID());
+            DungeonData.get(sp.server).setDirty();
+            String b = BLESSINGS[sp.getRandom().nextInt(BLESSINGS.length)];
+            bless(sp, b);
+            ServerLevel level = sp.serverLevel();
+            BlockPos a = room.altar;
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, a.getX() + 0.5D, a.getY() + 1.2D, a.getZ() + 0.5D, 30,
+                    0.6D, 0.6D, 0.6D, 0.04D);
+            level.playSound(null, a, net.minecraft.sounds.SoundEvents.BEACON_POWER_SELECT, net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 0.8F);
+            sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.shrine",
+                    net.minecraft.network.chat.Component.translatable("blessing.dusklegion." + b)
+                            .withStyle(net.minecraft.ChatFormatting.AQUA)), true);
+            DuskLegion.LOGGER.info("Dusk Legion: {} kneels at a shrine in gate #{} ({})", sp.getName().getString(), d.id, b);
+            return;
+        }
+    }
+
+    private static void bless(ServerPlayer sp, String b) {
+        int four = 4 * 60 * 20;
+        switch (b) {
+            case "might" -> {
+                effect(sp, net.minecraft.world.effect.MobEffects.DAMAGE_BOOST, four, 0);
+                effect(sp, net.minecraft.world.effect.MobEffects.DIG_SPEED, four, 0);
+            }
+            case "warding" -> {
+                effect(sp, net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, four, 0);
+                effect(sp, net.minecraft.world.effect.MobEffects.ABSORPTION, four / 2, 1);
+            }
+            case "swiftness" -> {
+                effect(sp, net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, four, 1);
+                effect(sp, net.minecraft.world.effect.MobEffects.JUMP, four, 0);
+            }
+            case "mending" -> {
+                sp.setHealth(sp.getMaxHealth());
+                effect(sp, net.minecraft.world.effect.MobEffects.REGENERATION, 600, 1);
+                effect(sp, net.minecraft.world.effect.MobEffects.SATURATION, 40, 0);
+            }
+            default -> {
+                com.dusklegion.data.Profile p = com.dusklegion.data.DuskData.profile(sp.server, sp.getUUID());
+                p.umbra = p.maxUmbra();
+                com.dusklegion.progress.Ascension.sync(sp);
+            }
+        }
+    }
+
+    private static void effect(ServerPlayer sp, net.minecraft.world.effect.MobEffect e, int ticks, int amp) {
+        sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(e, ticks, amp, false, false, true));
     }
 
     /** Logging in inside a gate that has since closed: out beside where it stood (or home). */

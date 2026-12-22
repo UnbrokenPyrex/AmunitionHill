@@ -8,20 +8,39 @@ import net.minecraft.util.FormattedCharSequence;
 import java.util.List;
 import java.util.Locale;
 
-/** Vanilla-style panels and slots drawn with plain fills (no texture files needed). */
+/** The Tycoon look: gunmetal panels with brass trim, dark recessed slots, drawn with plain fills (no texture files). */
 public final class GuiDraw {
-    public static final int OUTLINE = 0xFF000000;
-    public static final int LIGHT = 0xFFFFFFFF;
-    public static final int SHADOW = 0xFF555555;
-    public static final int FACE = 0xFFC6C6C6;
-    public static final int SLOT_DARK = 0xFF373737;
-    public static final int SLOT_FACE = 0xFF8B8B8B;
+    public static final int OUTLINE = 0xFF07080A;
+    public static final int LIGHT = 0xFF4B535D;
+    public static final int SHADOW = 0xFF121518;
+    public static final int FACE = 0xFF262B31;
+    public static final int FACE_TOP = 0xFF2E343B;
+    public static final int FACE_BOTTOM = 0xFF1D2125;
+    public static final int SLOT_DARK = 0xFF08090B;
+    public static final int SLOT_FACE = 0xFF16191D;
+    public static final int SLOT_HI = 0xFF434B54;
+    public static final int BRASS = 0xFFC9A052;
+    public static final int BRASS_DARK = 0xFF5E4A26;
+    /** Text on a panel. */
+    public static final int TEXT = 0xE9E2CF;
+    public static final int TEXT_DIM = 0x9AA1A8;
+    public static final int TITLE = 0xE8C277;
+    public static final int GOOD = 0x7CE08A;
+    public static final int BAD = 0xF08070;
+    /** Fill for a hovered button or slot. */
+    public static final int HOVER = 0xFF39414A;
+    public static final int SELECTED = 0xFF3E5C35;
 
     private GuiDraw() {
     }
 
     public static void panel(GuiGraphics g, int x, int y, int w, int h) {
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, FACE);
+        // body: brushed gunmetal, a touch lighter at the top
+        g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, FACE_TOP, FACE_BOTTOM);
+        for (int ly = y + 4; ly < y + h - 3; ly += 3) {
+            g.fill(x + 3, ly, x + w - 3, ly + 1, 0x07FFFFFF);
+        }
+        // outline with clipped corners
         g.fill(x + 2, y, x + w - 2, y + 1, OUTLINE);
         g.fill(x + 2, y + h - 1, x + w - 2, y + h, OUTLINE);
         g.fill(x, y + 2, x + 1, y + h - 2, OUTLINE);
@@ -30,10 +49,26 @@ public final class GuiDraw {
         g.fill(x + w - 2, y + 1, x + w - 1, y + 2, OUTLINE);
         g.fill(x + 1, y + h - 2, x + 2, y + h - 1, OUTLINE);
         g.fill(x + w - 2, y + h - 2, x + w - 1, y + h - 1, OUTLINE);
-        g.fill(x + 2, y + 1, x + w - 3, y + 3, LIGHT);
-        g.fill(x + 1, y + 2, x + 3, y + h - 3, LIGHT);
-        g.fill(x + 3, y + h - 3, x + w - 2, y + h - 1, SHADOW);
-        g.fill(x + w - 3, y + 3, x + w - 1, y + h - 2, SHADOW);
+        // bevel
+        g.fill(x + 2, y + 1, x + w - 2, y + 2, LIGHT);
+        g.fill(x + 1, y + 2, x + 2, y + h - 2, 0xFF3A4148);
+        g.fill(x + 2, y + h - 2, x + w - 2, y + h - 1, SHADOW);
+        g.fill(x + w - 2, y + 2, x + w - 1, y + h - 2, SHADOW);
+        // brass trim along the top and bottom
+        g.fill(x + 4, y + 3, x + w - 4, y + 4, BRASS);
+        g.fill(x + 4, y + 4, x + w - 4, y + 5, BRASS_DARK);
+        g.fill(x + 4, y + h - 4, x + w - 4, y + h - 3, BRASS_DARK);
+        // rivets in the corners
+        rivet(g, x + 3, y + 6);
+        rivet(g, x + w - 6, y + 6);
+        rivet(g, x + 3, y + h - 8);
+        rivet(g, x + w - 6, y + h - 8);
+    }
+
+    private static void rivet(GuiGraphics g, int x, int y) {
+        g.fill(x, y, x + 3, y + 3, 0xFF15181B);
+        g.fill(x, y, x + 2, y + 2, 0xFF6E7781);
+        g.fill(x, y, x + 1, y + 1, 0xFFA9B2BC);
     }
 
     public static void slot(GuiGraphics g, int x, int y) {
@@ -42,10 +77,41 @@ public final class GuiDraw {
 
     public static void inset(GuiGraphics g, int x, int y, int w, int h, int fill) {
         g.fill(x, y, x + w, y + h, fill);
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, 0x30000000);
         g.fill(x, y, x + w - 1, y + 1, SLOT_DARK);
         g.fill(x, y, x + 1, y + h - 1, SLOT_DARK);
-        g.fill(x + 1, y + h - 1, x + w, y + h, LIGHT);
-        g.fill(x + w - 1, y + 1, x + w, y + h, LIGHT);
+        g.fill(x + 1, y + h - 1, x + w, y + h, SLOT_HI);
+        g.fill(x + w - 1, y + 1, x + w, y + h, SLOT_HI);
+    }
+
+    /** A tab or small button face: dark, lighter when hovered, olive with a brass underline when chosen. */
+    public static void tab(GuiGraphics g, int x, int y, int w, int h, boolean active, boolean hovered) {
+        g.fill(x, y, x + w, y + h, OUTLINE);
+        int top = active ? 0xFF4A5E3A : hovered ? 0xFF434B55 : 0xFF31373E;
+        int bottom = active ? 0xFF33442A : hovered ? 0xFF353C44 : 0xFF262B31;
+        g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, top, bottom);
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, active ? 0xFF6C8456 : 0xFF4A525C);
+        if (active) {
+            g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, BRASS);
+        }
+    }
+
+    /** A thin progress bar in a recessed track. */
+    public static void bar(GuiGraphics g, int x, int y, int w, int h, float t, int from, int to) {
+        inset(g, x, y, w, h, 0xFF101215);
+        int fw = Math.round((w - 2) * Math.max(0.0F, Math.min(1.0F, t)));
+        if (fw > 0) {
+            g.fillGradient(x + 1, y + 1, x + 1 + fw, y + h - 1, from, to);
+            g.fill(x + 1, y + 1, x + 1 + fw, y + 2, 0x40FFFFFF);
+        }
+    }
+
+    /** A scrollbar: track and thumb. */
+    public static void scrollbar(GuiGraphics g, int x, int y, int w, int h, int thumbY, int thumbH, boolean dragging) {
+        g.fill(x, y, x + w, y + h, 0xFF101215);
+        g.fill(x, thumbY, x + w, thumbY + thumbH, OUTLINE);
+        g.fill(x + 1, thumbY + 1, x + w - 1, thumbY + thumbH - 1, dragging ? 0xFFD9B66A : 0xFF7A838D);
+        g.fill(x + 1, thumbY + 1, x + w - 1, thumbY + 2, dragging ? 0xFFF2D795 : 0xFFA6AFB9);
     }
 
     /**

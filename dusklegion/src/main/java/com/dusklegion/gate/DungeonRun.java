@@ -45,7 +45,17 @@ public final class DungeonRun {
     public static final String MASTER = "dusklegion_gate_master";
     private static final UUID HP_ID = UUID.fromString("9c1d6e2a-4b3f-4e8a-a1c2-7d6e5f4a3b2c");
     private static final UUID DMG_ID = UUID.fromString("1f2e3d4c-5b6a-4978-8c9d-0e1f2a3b4c5d");
+    private static final UUID OMEN_HP = UUID.fromString("5a7c1e3b-2d4f-4b6a-9e8d-1c2b3a4f5e6d");
+    private static final UUID OMEN_DMG = UUID.fromString("6b8d2f4c-3e5a-4c7b-8f9e-2d3c4b5a6f7e");
+    private static final UUID OMEN_SPD = UUID.fromString("7c9e3a5d-4f6b-4d8c-9a0f-3e4d5c6b7a8f");
+    private static final UUID OMEN_ARM = UUID.fromString("8d0f4b6e-5a7c-4e9d-8b1a-4f5e6d7c8b9a");
+    private static final UUID OMEN_TGH = UUID.fromString("9e1a5c7f-6b8d-4f0e-9c2b-5a6f7e8d9c0b");
+    private static final UUID[] ALL_MODS = {HP_ID, DMG_ID, OMEN_HP, OMEN_DMG, OMEN_SPD, OMEN_ARM, OMEN_TGH};
+    private static final String[] LIEUTENANTS = {"the Gatewarden", "the Ashen Reeve", "the Hollow Sentinel", "the Keeper of Bars",
+            "the Unburied", "the Marrow Knight", "the Pale Herald", "the Grave Steward", "the Cinder Thane", "the Last Watch"};
     private static final Map<Integer, ServerBossEvent> BARS = new HashMap<>();
+    /** Lieutenants' bars, by dungeon. */
+    private static final Map<Integer, ServerBossEvent> LT_BARS = new HashMap<>();
 
     private DungeonRun() {
     }
@@ -69,9 +79,14 @@ public final class DungeonRun {
             if (bar != null) {
                 bar.removeAllPlayers();
             }
+            ServerBossEvent lb = LT_BARS.get(d.id);
+            if (lb != null) {
+                lb.removeAllPlayers();
+            }
             return;
         }
         d.emptySince = -1L;
+        shrineAmbience(level, d, inside);
         for (int i = 0; i < d.rooms.size(); i++) {
             Dungeon.Room room = d.rooms.get(i);
             if (room.start || room.state == 2) {
@@ -120,17 +135,66 @@ public final class DungeonRun {
                 if (boss == null || !boss.isAlive()) {
                     finish(level, d, room, inside, now);
                 }
-            } else if (alive == 0) {
+            } else {
+                ServerBossEvent lb = LT_BARS.get(d.id);
+                if (room.lieutenant != null && lb != null) {
+                    LivingEntity lt = level.getEntity(room.lieutenant) instanceof LivingEntity le ? le : null;
+                    if (lt != null && lt.isAlive()) {
+                        for (ServerPlayer sp : inside) {
+                            lb.addPlayer(sp);
+                        }
+                        lb.setProgress(Math.max(0.0F, lt.getHealth() / Math.max(1.0F, lt.getMaxHealth())));
+                    } else {
+                        LT_BARS.remove(d.id).removeAllPlayers();
+                        for (ServerPlayer sp : inside) {
+                            Ascension.giveXp(sp, d.tier.xp / 5);
+                            sp.displayClientMessage(Component.translatable("message.dusklegion.lieutenant_falls", d.tier.xp / 5), true);
+                        }
+                        level.playSound(null, room.centre(), SoundEvents.WITHER_SKELETON_DEATH, SoundSource.HOSTILE, 1.0F, 0.6F);
+                        DuskLegion.LOGGER.info("Dusk Legion: gate #{} lieutenant falls", d.id);
+                    }
+                }
+            }
+            if (!room.master && alive == 0) {
                 room.state = 2;
                 unseal(level, room);
                 for (ServerPlayer sp : inside) {
                     sp.displayClientMessage(Component.translatable("message.dusklegion.room_cleared"), true);
+                }
+                if (room.kind == Dungeon.Room.VAULT) {
+                    vault(level, d, room, inside);
                 }
                 level.playSound(null, room.centre(), SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 0.8F, 0.7F);
                 Gates.syncAll(level.getServer());
             }
         }
         DungeonData.get(level.getServer()).setDirty();
+    }
+
+    /** A vault hall, cleared: a chest of the gate's spoils rises where its dead fell. */
+    private static void vault(ServerLevel level, Dungeon d, Dungeon.Room room, List<ServerPlayer> inside) {
+        BlockPos c = room.centre();
+        level.setBlock(c, Blocks.CHEST.defaultBlockState(), 3);
+        if (level.getBlockEntity(c) instanceof RandomizableContainerBlockEntity chest) {
+            chest.setLootTable(DuskLegion.id("chests/gate_" + d.tier.id), level.random.nextLong());
+        }
+        level.sendParticles(DLParticles.EMBER.get(), c.getX() + 0.5D, c.getY() + 1.0D, c.getZ() + 0.5D, 40, 1.0D, 0.8D, 1.0D, 0.05D);
+        level.playSound(null, c, SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1.0F, 0.5F);
+        for (ServerPlayer sp : inside) {
+            sp.displayClientMessage(Component.translatable("message.dusklegion.vault_opens"), true);
+        }
+        DuskLegion.LOGGER.info("Dusk Legion: gate #{} vault opens", d.id);
+    }
+
+    /** Shrines glow while someone has yet to kneel at them. */
+    static void shrineAmbience(ServerLevel level, Dungeon d, List<ServerPlayer> inside) {
+        for (Dungeon.Room room : d.rooms) {
+            if (room.kind == Dungeon.Room.SHRINE && room.altar != null && room.blessed.size() < inside.size()
+                    && level.isPositionEntityTicking(room.altar)) {
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, room.altar.getX() + 0.5D, room.altar.getY() + 1.6D,
+                        room.altar.getZ() + 0.5D, 2, 0.4D, 0.3D, 0.4D, 0.01D);
+            }
+        }
     }
 
     private static boolean inDoorway(Dungeon.Room room, List<ServerPlayer> inside) {
@@ -158,8 +222,11 @@ public final class DungeonRun {
             }
         }
         int count = Math.min(10, 3 + t.ordinal() + index / 2);
+        if (Omen.SWARMING.in(d.omens)) {
+            count = Math.min(14, Math.round(count * 1.5F));
+        }
         if (room.master) {
-            count = 1 + t.ordinal();
+            count = 1 + t.ordinal() + (Omen.DREADFUL.in(d.omens) ? 2 : 0);
             String bossId = t.boss;
             List<String> alts = new ArrayList<>();
             for (String a : t.altBosses) {
@@ -185,6 +252,30 @@ public final class DungeonRun {
                 }
             }
         }
+        if (room.kind == Dungeon.Room.LIEUTENANT && !room.master) {
+            // the hall's lieutenant: the toughest of the gate's kinds, named, with its own bar
+            String ltId = switch (t) {
+                case PALE -> "minecraft:husk";
+                case AMBER -> "minecraft:vindicator";
+                case CRIMSON -> "minecraft:wither_skeleton";
+                case VIOLET -> "minecraft:evoker";
+                case BLACK -> EntityType.byString("tacztycoon:juggernaut").isPresent() ? "tacztycoon:juggernaut" : "minecraft:piglin_brute";
+            };
+            Mob lt = summon(level, d, room, ltId, 2, room.centre(), inside);
+            if (lt != null) {
+                room.lieutenant = lt.getUUID();
+                room.mobs.add(lt.getUUID());
+                count = Math.max(2, count - 2);
+                ServerBossEvent bar = new ServerBossEvent(lt.getName().copy(), color(t), BossEvent.BossBarOverlay.PROGRESS);
+                for (ServerPlayer sp : inside) {
+                    bar.addPlayer(sp);
+                }
+                ServerBossEvent old = LT_BARS.put(d.id, bar);
+                if (old != null) {
+                    old.removeAllPlayers();
+                }
+            }
+        }
         for (int i = 0; i < count; i++) {
             BlockPos at = spot(level, room);
             Mob m = summon(level, d, room, pool.get(level.random.nextInt(pool.size())), false, at, inside);
@@ -196,12 +287,20 @@ public final class DungeonRun {
         if (room.master) {
             level.playSound(null, room.centre(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5F, 0.6F + t.ordinal() * 0.1F);
         }
-        DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {} wakes ({} foes{})", d.id, index, room.mobs.size(), room.master ? ", the master" : "");
+        DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {} wakes ({} foes{})", d.id, index, room.mobs.size(),
+                room.master ? ", the master" : room.lieutenant != null ? ", a lieutenant" : "");
         Gates.syncAll(level.getServer());
     }
 
     @Nullable
     private static Mob summon(ServerLevel level, Dungeon d, Dungeon.Room room, String id, boolean master, BlockPos at, List<ServerPlayer> inside) {
+        return summon(level, d, room, id, master ? 1 : 0, at, inside);
+    }
+
+    /** Role 0: one of a hall's dead; 1: the gate's master; 2: a hall's lieutenant. */
+    @Nullable
+    private static Mob summon(ServerLevel level, Dungeon d, Dungeon.Room room, String id, int role, BlockPos at, List<ServerPlayer> inside) {
+        boolean master = role == 1;
         EntityType<?> type = EntityType.byString(id).orElse(null);
         Entity e = type == null ? null : type.create(level);
         if (!(e instanceof Mob m)) {
@@ -224,9 +323,31 @@ public final class DungeonRun {
             boost(m, Attributes.MAX_HEALTH, HP_ID, d.tier.bossHealth - (float) m.getAttributeBaseValue(Attributes.MAX_HEALTH),
                     AttributeModifier.Operation.ADDITION);
             boost(m, Attributes.ATTACK_DAMAGE, DMG_ID, 0.3D + tier * 0.15D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        } else if (role == 2) {
+            String name = LIEUTENANTS[level.random.nextInt(LIEUTENANTS.length)];
+            m.setCustomName(Component.literal(Character.toUpperCase(name.charAt(0)) + name.substring(1)).withStyle(st -> st.withColor(d.tier.color)));
+            m.setCustomNameVisible(true);
+            boost(m, Attributes.MAX_HEALTH, HP_ID, 2.0D + tier * 0.4D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            boost(m, Attributes.ATTACK_DAMAGE, DMG_ID, 0.3D + tier * 0.15D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            boost(m, Attributes.KNOCKBACK_RESISTANCE, OMEN_TGH, 0.6D, AttributeModifier.Operation.ADDITION);
         } else {
             boost(m, Attributes.MAX_HEALTH, HP_ID, tier * 0.2D, AttributeModifier.Operation.MULTIPLY_TOTAL);
             boost(m, Attributes.ATTACK_DAMAGE, DMG_ID, tier * 0.12D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        }
+        // the gate's omens
+        if (Omen.FRENZIED.in(d.omens)) {
+            boost(m, Attributes.MOVEMENT_SPEED, OMEN_SPD, 0.25D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            boost(m, Attributes.ATTACK_DAMAGE, OMEN_DMG, 0.2D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        }
+        if (Omen.IRONCLAD.in(d.omens)) {
+            boost(m, Attributes.ARMOR, OMEN_ARM, 8.0D, AttributeModifier.Operation.ADDITION);
+            boost(m, Attributes.ARMOR_TOUGHNESS, OMEN_TGH, 3.0D, AttributeModifier.Operation.ADDITION);
+        }
+        if (Omen.SWARMING.in(d.omens) && role == 0) {
+            boost(m, Attributes.MAX_HEALTH, OMEN_HP, -0.25D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        }
+        if (Omen.DREADFUL.in(d.omens) && master) {
+            boost(m, Attributes.MAX_HEALTH, OMEN_HP, 0.5D, AttributeModifier.Operation.MULTIPLY_TOTAL);
         }
         m.setHealth(m.getMaxHealth());
         level.addFreshEntity(m);
@@ -246,7 +367,7 @@ public final class DungeonRun {
 
     private static void boost(Mob m, net.minecraft.world.entity.ai.attributes.Attribute attr, UUID id, double amount, AttributeModifier.Operation op) {
         AttributeInstance a = m.getAttribute(attr);
-        if (a != null && amount > 0.0D) {
+        if (a != null && amount != 0.0D) {
             a.removeModifier(id);
             a.addPermanentModifier(new AttributeModifier(id, "dusklegion gate", amount, op));
         }
@@ -259,15 +380,21 @@ public final class DungeonRun {
 
     /** Take a dungeon's strength and marks off a creature (its echo stands up as the ordinary creature it was). */
     public static void strip(LivingEntity e) {
+        boolean gate = e.getPersistentData().contains(TAG) && !e.getPersistentData().getBoolean(MASTER);
         e.getPersistentData().remove(TAG);
         e.getPersistentData().remove(MASTER);
         for (net.minecraft.world.entity.ai.attributes.Attribute attr : new net.minecraft.world.entity.ai.attributes.Attribute[]{Attributes.MAX_HEALTH,
-                Attributes.ATTACK_DAMAGE}) {
+                Attributes.ATTACK_DAMAGE, Attributes.MOVEMENT_SPEED, Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS, Attributes.KNOCKBACK_RESISTANCE}) {
             AttributeInstance a = e.getAttribute(attr);
             if (a != null) {
-                a.removeModifier(HP_ID);
-                a.removeModifier(DMG_ID);
+                for (UUID id : ALL_MODS) {
+                    a.removeModifier(id);
+                }
             }
+        }
+        if (gate && e.hasCustomName() && e.isCustomNameVisible()) {
+            e.setCustomName(null); // a lieutenant's title stays with the gate
+            e.setCustomNameVisible(false);
         }
     }
 
@@ -335,12 +462,20 @@ public final class DungeonRun {
             exit.moveTo(c.getX() + 0.5D, c.getY(), c.getZ() + 4.5D, 0.0F, 0.0F);
             level.addFreshEntity(exit);
         }
+        if (Omen.GILDED.in(d.omens)) {
+            BlockPos c2 = c.east(2);
+            level.setBlock(c2, Blocks.CHEST.defaultBlockState(), 3);
+            if (level.getBlockEntity(c2) instanceof RandomizableContainerBlockEntity chest2) {
+                chest2.setLootTable(DuskLegion.id("chests/gate_" + d.tier.id), level.random.nextLong());
+            }
+        }
         level.sendParticles(DLParticles.EMBER.get(), c.getX() + 0.5D, c.getY() + 1.0D, c.getZ() + 0.5D, 120, 3.0D, 1.5D, 3.0D, 0.08D);
         level.playSound(null, c, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8F, 1.0F);
         d.openUntil = Math.min(d.openUntil, now + 3600L);
+        long xp = Omen.GILDED.in(d.omens) ? d.tier.xp * 3 / 2 : d.tier.xp;
         for (ServerPlayer sp : inside) {
-            Ascension.giveXp(sp, d.tier.xp);
-            DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_CLEAR, d.tier.ordinal(), (int) d.tier.xp, 3.0F, d.tier.bossName));
+            Ascension.giveXp(sp, xp);
+            DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_CLEAR, d.tier.ordinal(), (int) xp, 3.0F, d.tier.bossName));
             com.dusklegion.progress.Awards.award(sp, "gate_cleared");
             if (d.tier == GateTier.BLACK) {
                 com.dusklegion.progress.Awards.award(sp, "gate_black");
@@ -362,7 +497,12 @@ public final class DungeonRun {
                 }
                 room.mobs.clear();
                 room.state = 0;
+                room.lieutenant = null;
                 unseal(level, room);
+                ServerBossEvent lb = LT_BARS.remove(d.id);
+                if (lb != null) {
+                    lb.removeAllPlayers();
+                }
                 if (room.master) {
                     d.boss = null;
                     ServerBossEvent bar = BARS.remove(d.id);
@@ -388,6 +528,10 @@ public final class DungeonRun {
         ServerBossEvent bar = BARS.remove(d.id);
         if (bar != null) {
             bar.removeAllPlayers();
+        }
+        ServerBossEvent lb = LT_BARS.remove(d.id);
+        if (lb != null) {
+            lb.removeAllPlayers();
         }
     }
 

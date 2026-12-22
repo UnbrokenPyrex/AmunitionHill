@@ -67,9 +67,9 @@ public class SellScreen extends AbstractContainerScreen<SellMenu> {
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         String balance = Money.format(ClientData.balance());
         int balanceW = this.font.width(balance);
-        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - balanceW - 6, 0x404040, false);
-        g.drawString(this.font, balance, this.imageWidth - 8 - balanceW, this.titleLabelY, 0x1E6B2A, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        GuiDraw.fit(g, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - 16 - balanceW - 6, GuiDraw.TITLE, false);
+        g.drawString(this.font, balance, this.imageWidth - 8 - balanceW, this.titleLabelY, GuiDraw.GOOD, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, GuiDraw.TEXT, false);
 
         Component offer = Component.translatable("gui.tacztycoon.offer", Money.format(this.offerCents));
         int infoW = this.imageWidth - 14 - 66 - 8;
