@@ -28,3 +28,4 @@ execute if entity @e[type=dusklegion:hive_wasp,tag=dbeast] run say Dusk test: th
 execute if entity @e[type=dusklegion:marsh_frog,tag=dbeast] run say Dusk test: the beast marsh_frog stands
 execute if entity @e[type=dusklegion:plague_rat,tag=dbeast] run say Dusk test: the beast plague_rat stands
 execute unless entity @e[tag=dorcvictim] run say Dusk test: the shadow Gate Brute killed its husk
+dusk admin buildgates

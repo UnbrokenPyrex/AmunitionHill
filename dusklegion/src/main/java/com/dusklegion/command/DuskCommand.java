@@ -158,6 +158,7 @@ public final class DuskCommand {
                                         -100 - com.dusklegion.gate.Dungeon.Room.LIGHTLESS)))
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
+                        .then(Commands.literal("buildgates").executes(ctx -> buildGates(ctx.getSource())))
                         .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
                             com.dusklegion.gate.Dungeon dg = com.dusklegion.gate.DungeonData.get(ctx.getSource().getServer())
                                     .byId(IntegerArgumentType.getInteger(ctx, "id"));
@@ -215,6 +216,40 @@ public final class DuskCommand {
         }
         ctx.getSource().sendSuccess(() -> Component.literal("A " + t.id + " gate (" + d.type.id + ", #" + d.id + ") opens"), true);
         return d.id;
+    }
+
+    /**
+     * /dusk admin buildgates: opens a gate of every kind by the world spawn, builds its dungeon at once and closes it again
+     * (a test that every kind of gate builds).
+     */
+    private static int buildGates(CommandSourceStack src) {
+        ServerLevel level = src.getServer().overworld();
+        ServerLevel dun = com.dusklegion.gate.Gates.dungeonLevel(src.getServer());
+        if (dun == null) {
+            src.sendFailure(Component.literal("No dungeon dimension"));
+            return 0;
+        }
+        net.minecraft.core.BlockPos at = level.getSharedSpawnPos();
+        int ok = 0;
+        for (com.dusklegion.gate.GateType k : com.dusklegion.gate.GateType.values()) {
+            com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.open(level, at, k.tier, k, 0.0F, 0);
+            if (d == null) {
+                continue;
+            }
+            try {
+                long t0 = System.nanoTime();
+                com.dusklegion.gate.DungeonBuilder.build(dun, d);
+                int halls = d.rooms.size();
+                com.dusklegion.DuskLegion.LOGGER.info("Dusk test: built the {} gate ({} rooms, {} ms)", k.id, halls, (System.nanoTime() - t0) / 1000000L);
+                ok++;
+            } catch (RuntimeException e) {
+                com.dusklegion.DuskLegion.LOGGER.error("Dusk test: the {} gate failed to build", k.id, e);
+            }
+            com.dusklegion.gate.Gates.close(src.getServer(), d, "test");
+        }
+        final int built = ok;
+        src.sendSuccess(() -> Component.literal("Built " + built + " of " + com.dusklegion.gate.GateType.values().length + " kinds of gate"), true);
+        return built;
     }
 
     /** /dusk admin hall <player> <n|master>: to a hall of the dungeon they are in (0 is the first, where the way out is). */

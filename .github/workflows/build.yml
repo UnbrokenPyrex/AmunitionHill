@@ -238,6 +238,9 @@ jobs:
           echo "gate beasts standing: $n of 22"
           [ "$n" -ge 22 ] || { echo "::error::only $n of the 22 gate beasts could be summoned and stayed"; exit 1; }
           grep -q "Dusk test: the shadow Gate Brute killed its husk" logs/latest.log || { echo "::error::a gate beast raised as a shadow did not fight"; exit 1; }
+          grep -E "Dusk test: (built the|the .* gate failed)" logs/latest.log | cut -c1-200 || true
+          n=$(grep -c "Dusk test: built the .* gate (" logs/latest.log || true)
+          [ "$n" -ge 25 ] || { echo "::error::only $n of the 25 kinds of gate built"; exit 1; }
           echo "===== Dusk Legion natures ====="
           grep -E "creature natures|used its art|shadows rise behind|takes the .* stance" logs/latest.log | cut -c1-200 | head -n 40 || true
           grep -q "creature natures" logs/latest.log || { echo "::error::the natures table did not load"; exit 1; }
