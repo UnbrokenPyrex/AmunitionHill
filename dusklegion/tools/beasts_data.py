@@ -194,6 +194,7 @@ def loot():
                                                       'looting_multiplier': 0.1}],
                           'entries': [{'type': 'minecraft:item', 'name': f'dusklegion:{trophy}'}]})
         write(os.path.join(DATA, 'loot_tables', 'entities', f'{bid}.json'), {'type': 'minecraft:entity', 'pools': pools})
+    write(os.path.join(DATA, 'tags', 'items', 'trophies.json'), {'replace': False, 'values': [f'dusklegion:{t}' for t in TROPHIES]})
     write(os.path.join(DATA, 'tycoon_prices', 'trophies.json'), {'replace': False, 'entries': [
         {'item': f'dusklegion:{tid}', 'price': price} for tid, (_, price, _) in TROPHIES.items()]})
 

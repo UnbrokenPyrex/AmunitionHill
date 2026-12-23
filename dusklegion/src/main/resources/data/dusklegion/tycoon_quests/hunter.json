@@ -169,7 +169,7 @@
       "title": "Crimson Gate",
       "subtitle": "",
       "text": [
-        "Clear a Crimson gate (level 30+). Its master is Varkath, the Red Maw."
+        "Clear a Crimson gate (level 30+). Five kinds of gate wear the colour, each with its own master."
       ],
       "needs": [
         "amber"
@@ -274,7 +274,7 @@
       "title": "The Black Gate",
       "subtitle": "",
       "text": [
-        "Clear a Black gate (level 70+) and fell Nhaal, Who Waits Below."
+        "Clear a Black gate (level 70+) and fell its master: Nhaal, Who Waits Below, or one of the four who rule the other Black gates."
       ],
       "needs": [
         "violet"
@@ -342,6 +342,61 @@
         {
           "type": "cash",
           "count": 20000
+        }
+      ]
+    },
+    {
+      "id": "gate_beasts",
+      "x": 4,
+      "y": 2,
+      "icon": "dusklegion:ectoplasm",
+      "title": "Gate Beasts",
+      "subtitle": "",
+      "text": [
+        "The gates have beasts of their own, and most leave a trophy. Bring one back: the market buys them, and one held in your off hand tunes a Gate Compass to the kinds of gate its beast comes from."
+      ],
+      "needs": [
+        "first_cores"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "#dusklegion:trophies",
+          "count": 1
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "item": "dusklegion:gate_compass",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophy_hunter",
+      "x": 6,
+      "y": 2,
+      "icon": "dusklegion:drake_scale",
+      "title": "Trophy Hunter",
+      "subtitle": "",
+      "text": [
+        "Bring back ten trophies of the gates' beasts: Ectoplasm, Ember Hearts, Frost Cores, Drake Scales..."
+      ],
+      "needs": [
+        "gate_beasts"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "#dusklegion:trophies",
+          "count": 10
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 2500
         }
       ]
     }
