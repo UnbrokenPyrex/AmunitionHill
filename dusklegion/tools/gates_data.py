@@ -280,6 +280,7 @@ STRINGS = {
     'system.dusklegion.quest_where': 'Follow it in the Legion screen (%s), on the Quests tab.',
     'screen.dusklegion.quest_none': 'The System has no quest for you yet. From level 2 a daily quest arrives every day.',
     'screen.dusklegion.quest_title': 'Daily Quest: %s',
+    'screen.dusklegion.quest_streak': 'Streak: %s day(s) in a row',
     'screen.dusklegion.quest_done': 'COMPLETE. The next one comes with the next day.',
     'screen.dusklegion.quest_time': 'Time left %s',
     'screen.dusklegion.quest_reward': 'Reward: +%s XP, +%s point(s)',

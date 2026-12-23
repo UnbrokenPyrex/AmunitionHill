@@ -296,11 +296,9 @@ public class LegionScreen extends Screen {
                 g.pose().pushPose();
                 g.pose().translate(cx + 27, cy + 14, 0);
                 g.pose().scale(2.0F, 2.0F, 1.0F);
-                g.drawString(font, "\u25C0", -font.width("\u25C0") / 2, 0, hover ? GuiDraw.EMBER_HOT : GuiDraw.TEXT_DIM, false);
+                g.drawString(font, "<", -font.width("<") / 2, 0, hover ? GuiDraw.EMBER_HOT : GuiDraw.TEXT_DIM, false);
                 g.pose().popPose();
                 cardName(g, Component.translatable("screen.dusklegion.stack_back").getString(), cx + 27, cy + 44);
-                small(g, e.name() + " \u00D7" + card.members().size(), cx + 27 - font.width(e.name() + " \u00D7" + card.members().size()) * 3 / 8, cy + 55,
-                        GuiDraw.TEXT_DIM, false);
                 if (hover) {
                     tip = Component.translatable("screen.dusklegion.stack_back_tip");
                 }
@@ -358,12 +356,16 @@ public class LegionScreen extends Screen {
                 // how many, and how they stand together
                 String n = "\u00D7" + card.members().size();
                 int nw = font.width(n);
+                // over the likeness (it is drawn nearer the eye than flat text)
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 300);
                 g.fill(cx + 52 - nw - 4, cy + 2, cx + 52, cy + 12, 0xD0120F13);
                 g.drawString(font, n, cx + 50 - nw, cy + 3, GuiDraw.EMBER_HOT, true);
                 GuiDraw.bar(g, cx + 4, cy + 59, 46, 2, hp / Math.max(1.0F, hpMax), out > 0 ? 0xFFE07A6A : 0xFF8A5A5A, out > 0 ? 0xFFB8403A : 0xFF5A3A3A);
                 if (out > 0) {
                     small(g, Component.translatable("screen.dusklegion.stack_out", out).getString(), cx + 4, cy + 13, 0xFFFFC46B, false);
                 }
+                g.pose().popPose();
                 continue;
             }
             if (e.restTicks() > 0) {
@@ -740,7 +742,7 @@ public class LegionScreen extends Screen {
             Component warn = Component.translatable("system.dusklegion.quest_warn");
             small(g, warn.getString(), x0 + 12, ly + 26, Q_RED, false);
         }
-        small(g, Component.translatable("system.dusklegion.streak", q.streak()).getString(), x0 + 12, ly + 15, Q_PALE, false);
+        small(g, Component.translatable("screen.dusklegion.quest_streak", q.streak()).getString(), x0 + 12, ly + 15, Q_PALE, false);
     }
 
     private void guide(GuiGraphics g) {
