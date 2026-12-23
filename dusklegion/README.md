@@ -124,6 +124,11 @@ illager, an armed undead...) by using it on the shadow, or with the Legion tab's
 to take it back. It fires the gun with its real ballistics. Sentry turrets never shoot your shadows, and a Tycoon enemy
 a shadow kills pays its caller a bounty (`legionBountyRate`, three quarters of the usual).
 
+**With the other mods.** The creatures of Alex's Mobs, Alex's Caves, Mowzie's Mobs, Friends & Foes and The Graveyard
+take callings that fit them (a Ferrous Wroughtnaut or Deep One Knight a Bulwark, a crane-masked Umvuthana a Mender, an
+Iceologer or Wildfire an Arcanist, a Vallumraptor a Stalker...), and their bosses become Heralds. Iron golems, Guard
+Villagers' guards, Villager Recruits and tamed beasts leave your shadows be unless a shadow struck them first.
+
 ## Natures: a skill and a gift for every creature
 
 Every creature has its own **skill**, a move it uses by itself in a fight on its own cooldown, and its own **gift**,

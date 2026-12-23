@@ -79,6 +79,17 @@ public final class ShadowEvents {
             event.setCanceled(true);
             return;
         }
+        // village defenders (iron golems, Guard Villagers' guards, Villager Recruits, tamed beasts) leave a caller's
+        // shadows be unless a shadow struck them first: the legion is not a raid
+        if (!Shadows.isShadow(event.getEntity()) && event.getNewTarget() instanceof Mob tm && Shadows.isShadow(tm) && !Shadows.isTransient(tm)
+                && !(event.getEntity() instanceof net.minecraft.world.entity.monster.Enemy) && !event.getEntity().level().isClientSide) {
+            LivingEntity by = event.getEntity().getLastHurtByMob();
+            boolean provoked = by != null && Shadows.isShadow(by) && event.getEntity().tickCount - event.getEntity().getLastHurtByMobTimestamp() < 200;
+            if (!provoked) {
+                event.setCanceled(true);
+                return;
+            }
+        }
         // a foe held by a Challenge has eyes only for its challenger
         if (!Shadows.isShadow(event.getEntity()) && event.getNewTarget() != null && !event.getEntity().level().isClientSide) {
             java.util.UUID by = Threat.tauntedBy(event.getEntity(), event.getEntity().level().getGameTime());

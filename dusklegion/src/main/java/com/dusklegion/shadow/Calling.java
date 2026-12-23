@@ -58,25 +58,41 @@ public enum Calling {
 
     // creatures that take to a calling by what they were
     private static final Set<String> BULWARKS = Set.of("minecraft:iron_golem", "minecraft:ravager", "minecraft:giant", "minecraft:hoglin",
-            "minecraft:zoglin", "minecraft:polar_bear", "minecraft:turtle", "minecraft:guardian", "minecraft:elder_guardian", "minecraft:warden",
-            "minecraft:shulker", "minecraft:sniffer", "minecraft:armadillo", "minecraft:magma_cube", "minecraft:slime", "minecraft:snow_golem",
+            "minecraft:zoglin", "minecraft:polar_bear", "minecraft:turtle", "minecraft:guardian", "minecraft:elder_guardian",
+            "minecraft:warden",
+            "minecraft:shulker", "minecraft:sniffer", "minecraft:armadillo", "minecraft:magma_cube", "minecraft:slime",
+            "minecraft:snow_golem",
             "minecraft:piglin_brute", "minecraft:camel", "minecraft:panda", "alexsmobs:grizzly_bear", "alexsmobs:elephant",
             "alexsmobs:rhinoceros", "alexsmobs:gorilla", "alexsmobs:bison", "alexsmobs:alligator_snapping_turtle", "alexsmobs:moose",
-            "tacztycoon:juggernaut", "tacztycoon:demolisher");
+            "tacztycoon:juggernaut", "tacztycoon:demolisher",
+            "mowziesmobs:ferrous_wroughtnaut", "mowziesmobs:frostmaw", "mowziesmobs:grottol", "friendsandfoes:tuff_golem",
+            "alexscaves:grottoceratops", "alexscaves:deep_one_knight", "alexscaves:boundroid", "alexscaves:ferrouslime",
+            "alexscaves:atlatitan", "guardvillagers:guard", "graveyard:revenant");
     private static final Set<String> REAVERS = Set.of("minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:vindicator",
             "minecraft:wither_skeleton", "minecraft:zombified_piglin", "minecraft:piglin", "minecraft:zombie_villager", "minecraft:wolf",
             "alexsmobs:tiger", "alexsmobs:komodo_dragon", "alexsmobs:tasmanian_devil", "alexsmobs:crocodile", "alexsmobs:dropbear",
-            "tacztycoon:soldier_zombie", "tacztycoon:soul_reaper", "tacztycoon:shock_trooper");
+            "tacztycoon:soldier_zombie", "tacztycoon:soul_reaper", "tacztycoon:shock_trooper",
+            "mowziesmobs:umvuthana_raptor", "mowziesmobs:umvuthana", "friendsandfoes:mauler", "alexscaves:tremorsaurus",
+            "alexscaves:deep_one", "alexscaves:forsaken", "graveyard:ghoul", "graveyard:corrupted_vindicator", "graveyard:reaper");
     private static final Set<String> MENDERS = Set.of("minecraft:witch", "minecraft:allay", "minecraft:axolotl", "minecraft:bee",
             "minecraft:cow", "minecraft:mooshroom", "minecraft:sheep", "minecraft:goat", "minecraft:villager", "minecraft:wandering_trader",
-            "minecraft:glow_squid", "minecraft:squid", "minecraft:dolphin", "minecraft:sniffer", "alexsmobs:capuchin_monkey");
+            "minecraft:glow_squid", "minecraft:squid", "minecraft:dolphin", "minecraft:sniffer", "alexsmobs:capuchin_monkey",
+            "mowziesmobs:umvuthana_crane", "friendsandfoes:copper_golem", "friendsandfoes:moobloom", "friendsandfoes:glare",
+            "alexscaves:notor");
     private static final Set<String> ARCANISTS = Set.of("minecraft:evoker", "minecraft:illusioner", "minecraft:vex", "minecraft:blaze",
-            "minecraft:enderman", "minecraft:endermite", "minecraft:ender_dragon", "minecraft:wither", "minecraft:ghast", "minecraft:phantom",
-            "minecraft:breeze", "alexsmobs:farseer", "alexsmobs:enderiophage", "alexsmobs:murmur", "alexsmobs:skreecher");
+            "minecraft:enderman", "minecraft:endermite", "minecraft:ender_dragon", "minecraft:wither", "minecraft:ghast",
+            "minecraft:phantom",
+            "minecraft:breeze", "alexsmobs:farseer", "alexsmobs:enderiophage", "alexsmobs:murmur", "alexsmobs:skreecher",
+            "mowziesmobs:umvuthi", "mowziesmobs:lantern", "friendsandfoes:iceologer", "friendsandfoes:illusioner",
+            "friendsandfoes:wildfire", "alexscaves:deep_one_mage", "alexscaves:raycat", "alexscaves:underzealot", "alexscaves:watcher",
+            "alexscaves:magnetron", "graveyard:lich", "graveyard:wraith", "graveyard:nightmare");
     private static final Set<String> STALKERS = Set.of("minecraft:spider", "minecraft:cave_spider", "minecraft:fox", "minecraft:cat",
             "minecraft:ocelot", "minecraft:silverfish", "minecraft:bat", "minecraft:rabbit", "minecraft:creeper", "minecraft:frog",
             "alexsmobs:snow_leopard", "alexsmobs:froststalker", "alexsmobs:anaconda", "alexsmobs:rattlesnake", "alexsmobs:centipede_head",
-            "alexsmobs:underminer", "alexsmobs:raccoon");
+            "alexsmobs:underminer", "alexsmobs:raccoon",
+            "mowziesmobs:foliaath", "mowziesmobs:baby_foliaath", "friendsandfoes:rascal", "alexscaves:vallumraptor",
+            "alexscaves:nucleeper", "alexscaves:corrodent", "alexscaves:vesper", "alexscaves:gloomoth", "graveyard:skeleton_creeper",
+            "graveyard:nameless_hanged");
     private static final Set<String> HERALDS = Set.of("tacztycoon:warlord", "tacztycoon:overlord");
 
     /** The calling a creature takes to: by kind first, then by how it fights and carries itself. */
