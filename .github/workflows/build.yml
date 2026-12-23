@@ -1613,7 +1613,14 @@ jobs:
           grep -E "takes the .* stance|shadows rise behind|used its art" "$LOG" | cut -c1-200 | head -n 30 || true
           grep -q "Dusk Legion: TycoonCI's legion takes the lurk stance" "$LOG" || { echo "::error::the Lurk stance was not set"; exit 1; }
           grep -E "gate|dungeon|room [0-9]+ wakes" "$LOG" | grep "Dusk Legion" | cut -c1-200 | head -n 20 || true
-          grep -q "Dusk Legion: a crimson gate (#1) opens" "$LOG" || { echo "::error::the gate did not open"; exit 1; }
+          grep -q "Dusk Legion: a crimson gate (ember_forge, #1) opens" "$LOG" || { echo "::error::the gate did not open"; exit 1; }
+          n=2
+          for k in "pale sunken_cellar" "pale gnawing_warren" "amber droning_hive" "violet frost_vault" "violet starfallen_spire" "crimson slime_pits"; do
+            set -- $k
+            grep -q "Dusk Legion: built the $1 dungeon #$n ($2," "$LOG" || { echo "::error::the $2 gate (#$n) was not built"; exit 1; }
+            grep -q "Dusk Legion: gate #$n room 1 wakes" "$LOG" || { echo "::error::the first hall of the $2 gate did not wake"; exit 1; }
+            n=$((n + 1))
+          done
           grep -q "Dusk Legion: built the crimson dungeon #1" "$LOG" || { echo "::error::the dungeon was not built"; exit 1; }
           grep -q "Dusk Legion: TycoonCI enters the crimson gate #1" "$LOG" || { echo "::error::walking into the gate did not take the player in"; exit 1; }
           grep -q "Dusk Legion: gate #1 room 1 wakes" "$LOG" || { echo "::error::the first hall did not wake"; exit 1; }
