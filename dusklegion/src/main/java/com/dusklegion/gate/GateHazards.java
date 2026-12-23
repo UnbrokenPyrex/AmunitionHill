@@ -115,7 +115,7 @@ public final class GateHazards {
     }
 
     /** The nearest spot to stand on in a room (searching out from a point). */
-    static BlockPos safe(ServerLevel level, Dungeon.Room r, BlockPos near) {
+    public static BlockPos safe(ServerLevel level, Dungeon.Room r, BlockPos near) {
         BlockPos best = null;
         double bd = Double.MAX_VALUE;
         for (int x = r.minX; x <= r.maxX; x++) {
@@ -137,7 +137,7 @@ public final class GateHazards {
     }
 
     /** Feet here: air to stand in, solid (not liquid, not fire) beneath. */
-    static boolean standable(Level level, BlockPos p) {
+    public static boolean standable(Level level, BlockPos p) {
         BlockState below = level.getBlockState(p.below());
         return level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty()
                 && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()

@@ -327,9 +327,13 @@ public final class DuskCommand {
             }
         }
         net.minecraft.core.BlockPos c = d.rooms.get(i).centre();
-        // in front of a shrine's altar, looking at it; elsewhere just off the middle
+        // in front of a shrine's altar, looking at it; elsewhere just off the middle (on its floor, whatever shape the hall has)
         boolean shrine = d.rooms.get(i).kind == com.dusklegion.gate.Dungeon.Room.SHRINE;
-        sp.teleportTo(sp.serverLevel(), c.getX() + 0.5D, d.rooms.get(i).floorY + 1.0D, c.getZ() + 2.5D, shrine ? 180.0F : sp.getYRot(),
+        net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(c.getX(), d.rooms.get(i).floorY + 1, c.getZ() + 2);
+        if (!shrine && !com.dusklegion.gate.GateHazards.standable(sp.serverLevel(), at)) {
+            at = com.dusklegion.gate.GateHazards.safe(sp.serverLevel(), d.rooms.get(i), at);
+        }
+        sp.teleportTo(sp.serverLevel(), at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D, shrine ? 180.0F : sp.getYRot(),
                 shrine ? 24.0F : 0.0F);
         final int hall = i;
         src.sendSuccess(() -> Component.literal("To hall " + hall + " of gate #" + d.id), true);
