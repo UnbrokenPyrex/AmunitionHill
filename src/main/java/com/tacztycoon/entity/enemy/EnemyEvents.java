@@ -70,6 +70,29 @@ public final class EnemyEvents {
         if (!(event.getEntity() instanceof TycoonEnemy mob)) {
             return;
         }
+        if (mob.getPersistentData().contains("dusklegion_shadow")) {
+            return; // a player's own shadow falling pays nobody
+        }
+        // a Dusk Legion shadow's kill pays its caller (at the legion rate, like a turret's)
+        ServerPlayer caller = event.getSource().getEntity() == null ? null : com.tacztycoon.api.TycoonApi.shadowOwner(event.getSource().getEntity());
+        if (caller != null) {
+            double rate = TycoonConfig.COMMON.legionBountyRate.get();
+            double licence = com.tacztycoon.economy.Bank.get(caller.server).perk(caller.getUUID(), com.tacztycoon.economy.Licenses.BOUNTY) > 0 ? 1.5D : 1.0D;
+            long cents = Money.toCents(mob.kind().bounty * TycoonConfig.COMMON.enemyBountyMultiplier.get() * rate * licence);
+            if (cents > 0) {
+                long paid = EconomyService.payForGoods(caller.server, caller.getUUID(), cents, 1.0D, com.tacztycoon.economy.IncomeLog.Source.BOUNTIES);
+                if (paid > 0) {
+                    caller.displayClientMessage(Component.translatable("message.tacztycoon.legion_bounty", mob.getDisplayName(), Money.format(paid))
+                            .withStyle(ChatFormatting.GOLD), true);
+                    EconomyService.sync(caller);
+                    if (legionLogged++ < 5) {
+                        com.tacztycoon.TaczTycoon.LOGGER.info("TaCZ Tycoon: a shadow of {} kills a {}; {} paid", caller.getScoreboardName(),
+                                mob.kind().id, Money.format(paid));
+                    }
+                }
+            }
+            return;
+        }
         ServerPlayer killer = event.getSource().getEntity() instanceof ServerPlayer p ? p
                 : mob.getKillCredit() instanceof ServerPlayer p2 ? p2 : null;
         double mult = TycoonConfig.COMMON.enemyBountyMultiplier.get();
@@ -87,6 +110,8 @@ public final class EnemyEvents {
             EconomyService.sync(killer);
         }
     }
+
+    private static int legionLogged;
 
     /** No sleeping through a horde night. */
     @SubscribeEvent

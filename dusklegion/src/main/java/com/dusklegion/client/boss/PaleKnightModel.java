@@ -78,6 +78,25 @@ public class PaleKnightModel extends HierarchicalModel<PaleKnight> {
             .addAnimation("sword", Anim.rot(0, 0, 0, 0, 0.5F, -30, 0, 0, 0.6F, 10, 0, 0, 1.2F, 10, 0, 0, 2.0F, 30, 0, 0, 3.1F, 0, 0, 0))
             .addAnimation("hips", Anim.pos(0, 0, 0, 0, 0.6F, 0, -1, -2, 1.2F, 0, -1, -3, 2.0F, 0, -3, -3, 2.6F, 0, -3, -3, 3.1F, 0, 0, 0))
             .build();
+    // the blade held upright before him, two-handed, crouched behind it: the guard (struck in it, he answers)
+    static final AnimationDefinition RIPOSTE = Anim.of(2.7F)
+            .addAnimation("arm_r", Anim.rot(0, 0, 0, 0, 0.35F, -75, -20, -25, 2.1F, -75, -20, -25, 2.7F, 0, 0, 0))
+            .addAnimation("arm_l", Anim.rot(0, 0, 0, 0, 0.35F, -70, 25, 30, 2.1F, -70, 25, 30, 2.7F, 0, 0, 0))
+            .addAnimation("sword", Anim.rot(0, 0, 0, 0, 0.35F, -75, 0, 0, 2.1F, -75, 0, 0, 2.7F, 0, 0, 0))
+            .addAnimation("torso", Anim.rot(0, 0, 0, 0, 0.35F, 10, -15, 0, 2.1F, 10, -15, 0, 2.7F, 0, 0, 0))
+            .addAnimation("hips", Anim.pos(0, 0, 0, 0, 0.35F, 0, -2, 0, 2.1F, 0, -2, 0, 2.7F, 0, 0, 0))
+            .addAnimation("leg_l", Anim.rot(0, 0, 0, 0, 0.35F, -25, 0, 0, 2.1F, -25, 0, 0, 2.7F, 0, 0, 0))
+            .addAnimation("leg_r", Anim.rot(0, 0, 0, 0, 0.35F, 20, 0, 0, 2.1F, 20, 0, 0, 2.7F, 0, 0, 0))
+            .build();
+    // the sword raised and driven down at 1.1 s; held there while the cross burns
+    static final AnimationDefinition CROSS = Anim.of(2.9F)
+            .addAnimation("arm_r", Anim.snap(0, 0, 0, 0, 1.0F, -175, 0, 10, 1.1F, -55, 0, 20, 2.4F, -55, 0, 20, 2.9F, 0, 0, 0))
+            .addAnimation("arm_l", Anim.snap(0, 0, 0, 0, 1.0F, -175, 0, -10, 1.1F, -55, 0, -20, 2.4F, -55, 0, -20, 2.9F, 0, 0, 0))
+            .addAnimation("sword", Anim.rot(0, 0, 0, 0, 1.0F, -15, 0, 0, 1.1F, 65, 0, 0, 2.4F, 65, 0, 0, 2.9F, 0, 0, 0))
+            .addAnimation("torso", Anim.rot(0, 0, 0, 0, 1.0F, -15, 0, 0, 1.1F, 40, 0, 0, 2.4F, 40, 0, 0, 2.9F, 0, 0, 0))
+            .addAnimation("hips", Anim.pos(0, 0, 0, 0, 1.1F, 0, -4, 0, 2.4F, 0, -4, 0, 2.9F, 0, 0, 0))
+            .addAnimation("cape", Anim.rot(0, 0, 0, 0, 1.1F, 35, 0, 0, 2.9F, 0, 0, 0))
+            .build();
     // down on one knee, head bowed: open
     static final AnimationDefinition STAGGER = Anim.of(3.0F)
             .addAnimation("hips", Anim.pos(0, 0, 0, 0, 0.3F, 0, -5, 0, 2.6F, 0, -5, 0, 3.0F, 0, 0, 0))
@@ -126,6 +145,8 @@ public class PaleKnightModel extends HierarchicalModel<PaleKnight> {
         this.animate(e.anims[PaleKnight.LEAP], LEAP, age);
         this.animate(e.anims[PaleKnight.SOUL_RING], SOUL_RING, age);
         this.animate(e.anims[PaleKnight.COMBO], COMBO, age);
+        this.animate(e.anims[PaleKnight.RIPOSTE], RIPOSTE, age);
+        this.animate(e.anims[PaleKnight.CROSS], CROSS, age);
         this.animate(e.anims[GateBoss.STAGGER], STAGGER, age);
         this.animate(e.anims[GateBoss.RAGE], RAGE, age);
         this.animate(e.anims[GateBoss.SPAWN], RAGE, age);

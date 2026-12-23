@@ -119,6 +119,12 @@ public final class Legion {
         mob.yBodyRotO = yaw;
         mob.setDeltaMovement(Vec3.ZERO);
         Shadows.tag(mob, owner, r.id, r.rank);
+        // its calling: the one set for it, else the one its kind takes to
+        Calling natural = Calling.natural(mob);
+        Calling calling = r.calling >= 0 ? Calling.byIndex(r.calling) : natural;
+        CompoundTag ctag = mob.getPersistentData().getCompound(Shadows.KEY);
+        ctag.putInt("Natural", natural.ordinal());
+        ctag.putInt("Calling", calling.ordinal());
         mob.setHealth(health > 0.0F ? health : mob.getMaxHealth());
         mob.clearFire();
         r.deployed = true;
@@ -128,7 +134,8 @@ public final class Legion {
         // tell everyone close by at once (tracking does too, but a shadow should never show up undressed)
         for (ServerPlayer sp : level.players()) {
             if (sp.distanceToSqr(mob) < 160.0D * 160.0D) {
-                DLNetwork.sendTo(sp, new com.dusklegion.network.ShadowInfoPacket(mob.getId(), true, sp.getUUID().equals(owner), r.rank));
+                DLNetwork.sendTo(sp, new com.dusklegion.network.ShadowInfoPacket(mob.getId(), true, sp.getUUID().equals(owner), r.rank,
+                        calling.ordinal()));
             }
         }
         ServerPlayer caller = level.getServer().getPlayerList().getPlayer(owner);
@@ -166,6 +173,62 @@ public final class Legion {
         if (!stayDeployed) {
             r.submerged = false;
             r.tempUntil = 0L;
+        }
+    }
+
+    /** Keep a living shadow's state (what it holds, its wounds) in its record now. */
+    public static void stowState(Mob mob, LegionRecord r) {
+        save(r, mob);
+    }
+
+    private static final java.util.Map<UUID, Boolean> HORDE = new java.util.HashMap<>();
+
+    /** In a TaCZ Tycoon horde fight with a legion out: the legion stands firmer (a Challenge and a war-cry reach half as far again). */
+    public static double hordeBoost(@Nullable ServerPlayer owner) {
+        return owner != null && HORDE.getOrDefault(owner.getUUID(), false) ? 1.5D : 1.0D;
+    }
+
+    /** Twice a second: has a horde come for this caller (or gone)? The System says so once a wave. */
+    public static void hordeCheck(ServerPlayer sp) {
+        boolean in = com.dusklegion.compat.TycoonBridge.inWave(sp) && DuskData.profile(sp.server, sp.getUUID()).deployedCount() > 0;
+        Boolean was = HORDE.put(sp.getUUID(), in);
+        if (in && (was == null || !was)) {
+            DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.HORDE, "", "", 0));
+            DuskLegion.LOGGER.info("Dusk Legion: {}'s legion stands against a horde", sp.getScoreboardName());
+        }
+    }
+
+    /** Set a shadow's calling (or -1: the one its kind takes to). A Herald must be of Wraith rank or better. */
+    public static void setCalling(ServerPlayer player, LegionRecord r, int index, boolean quiet) {
+        Calling c = index < 0 ? null : Calling.byIndex(index);
+        if (c != null && c.minRank > r.rank) {
+            if (!quiet) {
+                player.displayClientMessage(Component.translatable("message.dusklegion.calling_rank", r.label(),
+                        Component.translatable("calling.dusklegion." + c.id), Component.translatable("rank.dusklegion."
+                                + com.dusklegion.data.Progression.RANKS[c.minRank])).withStyle(ChatFormatting.GRAY), true);
+            }
+            return;
+        }
+        r.calling = c == null ? -1 : c.ordinal();
+        Calling eff = Callings.ofRecord(r);
+        if (r.deployed && r.entity != null && Shadows.find(player.server, r.entity) instanceof Mob mob) {
+            CompoundTag tag = mob.getPersistentData().getCompound(Shadows.KEY);
+            eff = c != null ? c : Calling.byIndex(tag.contains("Natural") ? tag.getInt("Natural") : Calling.natural(mob).ordinal());
+            tag.putInt("Calling", eff.ordinal());
+            for (ServerPlayer sp : player.serverLevel().players()) {
+                if (sp.distanceToSqr(mob) < 160.0D * 160.0D) {
+                    DLNetwork.sendTo(sp, new com.dusklegion.network.ShadowInfoPacket(mob.getId(), true, sp.getUUID().equals(Shadows.owner(mob)),
+                            r.rank, eff.ordinal()));
+                }
+            }
+            puff(mob, true);
+        }
+        if (!quiet) {
+            player.displayClientMessage(Component.translatable("message.dusklegion.calling_set", r.label(),
+                    Component.translatable("calling.dusklegion." + eff.id)).withStyle(ChatFormatting.GRAY), true);
+        }
+        if (logged++ < 30) {
+            DuskLegion.LOGGER.info("Dusk Legion: {}'s shadow {} takes the {} calling", player.getScoreboardName(), r.type, eff.id);
         }
     }
 
@@ -591,6 +654,32 @@ public final class Legion {
                 }
             }
             case ActionPacket.OPEN -> {
+            }
+            case ActionPacket.CALLING -> {
+                if (r != null) {
+                    setCalling(player, r, m.stat(), false);
+                }
+            }
+            case ActionPacket.ARM -> {
+                // hand it the TaCZ gun in your hand, or take its gun back
+                if (r != null && r.deployed && r.entity != null && Shadows.find(player.server, r.entity) instanceof Mob mob) {
+                    if (com.dusklegion.compat.TycoonBridge.isGun(player.getMainHandItem())) {
+                        ShadowEvents.arm(player, mob, player.getMainHandItem());
+                    } else if (com.dusklegion.compat.TycoonBridge.isGun(mob.getMainHandItem())) {
+                        ShadowEvents.disarm(player, mob);
+                    }
+                }
+            }
+            case ActionPacket.CALLING_KIND -> {
+                if (r != null) {
+                    int n = 0;
+                    for (LegionRecord o : p.legion) {
+                        if (o.type.equals(r.type)) {
+                            setCalling(player, o, m.stat(), o != r);
+                            n++;
+                        }
+                    }
+                }
             }
             default -> {
                 return;

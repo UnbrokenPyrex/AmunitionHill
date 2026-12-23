@@ -14,7 +14,7 @@ import java.util.function.Supplier;
  */
 public record ActionPacket(int action, int stat, UUID record) {
     public static final int SPEND = 0, SUMMON = 1, DISMISS = 2, RELEASE = 3, SUMMON_ALL = 4, DISMISS_ALL = 5, TOGGLE_ALL = 6, OPEN = 7,
-            CAST = 8, EQUIP = 9, STANCE = 10, GIFT = 11, RISE = 12, DASH = 13;
+            CAST = 8, EQUIP = 9, STANCE = 10, GIFT = 11, RISE = 12, DASH = 13, CALLING = 14, CALLING_KIND = 15, ARM = 16;
     public static final UUID NONE = new UUID(0L, 0L);
 
     public static void encode(ActionPacket m, FriendlyByteBuf b) {

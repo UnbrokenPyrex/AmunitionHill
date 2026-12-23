@@ -59,8 +59,8 @@
     "living_time": 1.0
   },
   "sounds": {
-    "shoot": "tacz:mk14/mk14_shoot",
-    "shoot_3p": "tacz:mk14/mk14_shoot_3p",
+    "shoot": "tacztycoon:guns/reaper_shoot",
+    "shoot_3p": "tacztycoon:guns/reaper_shoot_3p",
     "reload_empty": "tacz:mk14/mk14_reload_empty",
     "reload_tactical": "tacz:mk14/mk14_reload_tactical",
     "inspect": "tacz:mk14/mk14_inspect",

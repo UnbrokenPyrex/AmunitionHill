@@ -58,8 +58,8 @@
     "living_time": 1.0
   },
   "sounds": {
-    "shoot": "tacz:m249/m249_shoot",
-    "shoot_3p": "tacz:m249/m249_shoot_3p",
+    "shoot": "tacztycoon:guns/bastion_shoot",
+    "shoot_3p": "tacztycoon:guns/bastion_shoot_3p",
     "draw": "tacz:m249/m249_draw",
     "put_away": "tacz:m249/m249_put_away",
     "silence": "tacz:m249/m249_silence",

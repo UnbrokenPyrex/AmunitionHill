@@ -177,6 +177,9 @@ public final class Shadows {
                 || g instanceof BreedGoal || g instanceof FleeSunGoal || g instanceof RestrictSunGoal || griefs(g));
         if (mob instanceof PathfinderMob pm) {
             mob.goalSelector.addGoal(1, new ShadowFollowGoal(pm));
+            if (ShadowGunGoal.armed(mob)) {
+                mob.goalSelector.addGoal(1, new ShadowGunGoal(pm));
+            }
             if (!fights(mob)) {
                 mob.goalSelector.addGoal(2, new ShadowStrikeGoal(pm));
             }

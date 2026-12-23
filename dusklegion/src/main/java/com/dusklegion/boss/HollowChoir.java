@@ -29,14 +29,18 @@ import java.util.List;
  * everything but the ring right around her (close in to live), and she calls wraiths to her side.
  */
 public class HollowChoir extends GateBoss {
-    public static final int BOLTS = 1, BEAMS = 2, BLINK = 3, HYMN = 4, SILENCE = 5, WRAITHS = 6;
+    public static final int BOLTS = 1, BEAMS = 2, BLINK = 3, HYMN = 4, SILENCE = 5, WRAITHS = 6, CANON = 7, DIRGE = 8;
     private static final List<BossAttack> MOVES = List.of(
             new BossAttack(BOLTS, 16, 10, 14, 40, 0.0F, 18.0F, 0, 6),
             new BossAttack(BEAMS, 30, 6, 16, 90, 0.0F, 18.0F, 0, 5),
             new BossAttack(BLINK, 14, 2, 10, 100, 0.0F, 6.0F, 0, 4),
             new BossAttack(HYMN, 34, 4, 18, 160, 0.0F, 20.0F, 0, 4),
             new BossAttack(SILENCE, 40, 4, 24, 240, 0.0F, 20.0F, 1, 4),
-            new BossAttack(WRAITHS, 24, 2, 12, 400, 0.0F, 20.0F, 1, 3));
+            new BossAttack(WRAITHS, 24, 2, 12, 400, 0.0F, 20.0F, 1, 3),
+            // two beams from her, back to back, sweeping slowly round the room: keep ahead of them
+            new BossAttack(CANON, 20, 60, 16, 240, 0.0F, 18.0F, 0, 3),
+            // a dirge sung over each of you: a circle follows you and bursts; stand clear of your own side when it does
+            new BossAttack(DIRGE, 20, 50, 16, 300, 0.0F, 20.0F, 1, 3));
 
     private double homeY = Double.NaN;
     private Vec3 spot = Vec3.ZERO;
@@ -109,6 +113,67 @@ public class HollowChoir extends GateBoss {
         Vec3 pos = position();
         Vec3 floor = new Vec3(pos.x, Double.isNaN(this.homeY) ? pos.y : this.homeY, pos.z);
         switch (a.id()) {
+            case CANON -> {
+                if (t == 0) {
+                    this.canonYaw = this.aimYaw;
+                    warnLine(floor, this.canonYaw, 17.0F, 1.4F, a.windup());
+                    warnLine(floor, this.canonYaw + 180.0F, 17.0F, 1.4F, a.windup());
+                    sound(SoundEvents.BEACON_POWER_SELECT, 1.4F, 0.5F);
+                } else if (t >= a.windup() && t < a.windup() + a.active()) {
+                    float yaw = this.canonYaw + (t - a.windup()) * 3.0F;
+                    if (t % 2 == 0) {
+                        for (int k = 0; k < 2; k++) {
+                            float y = yaw + k * 180.0F;
+                            hitLine(floor, y, 17.0F, 1.4F, 0.45F, 0.3D);
+                            double r = Math.toRadians(y);
+                            Vec3 dir = new Vec3(-Math.sin(r), 0.0D, Math.cos(r));
+                            for (int i = 1; i <= 17; i += 2) {
+                                burst(ParticleTypes.END_ROD, floor.add(dir.scale(i)).add(0.0D, 0.8D, 0.0D), 1, 0.1D, 0.0D);
+                            }
+                        }
+                    }
+                    if (t % 6 == 0) {
+                        // where the beams are going next
+                        warnLine(floor, yaw + 18.0F, 17.0F, 1.4F, 6);
+                        warnLine(floor, yaw + 198.0F, 17.0F, 1.4F, 6);
+                    }
+                    if (t % 10 == 0) {
+                        sound(SoundEvents.BEACON_AMBIENT, 1.6F, 1.6F);
+                    }
+                }
+            }
+            case DIRGE -> {
+                if (t == 0) {
+                    this.marked.clear();
+                    for (ServerPlayer sp : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(20.0D), this::canHit)) {
+                        this.marked.add(sp);
+                    }
+                    sound(SoundEvents.BELL_BLOCK, 2.0F, 0.5F);
+                } else if (t > 0 && t < a.windup() + a.active()) {
+                    for (ServerPlayer sp : this.marked) {
+                        if (sp.isAlive() && t % 2 == 0) {
+                            warnCircle(sp.position(), 2.8F, 2);
+                        }
+                        if (t % 5 == 0) {
+                            burst(ParticleTypes.SCULK_SOUL, sp.position().add(0.0D, 2.4D, 0.0D), 1, 0.2D, 0.01D);
+                        }
+                    }
+                    if (t % 20 == 0) {
+                        sound(SoundEvents.BELL_BLOCK, 1.6F, 0.5F + t * 0.01F);
+                    }
+                }
+                if (t == a.windup() + a.active() - 1) {
+                    for (ServerPlayer sp : this.marked) {
+                        if (sp.isAlive()) {
+                            Vec3 at = sp.position();
+                            hitCircle(at, 2.8F, 1.2F, 0.6D);
+                            burst(ParticleTypes.SONIC_BOOM, at.add(0.0D, 1.0D, 0.0D), 1, 0.0D, 0.0D);
+                            burst(ParticleTypes.SCULK_SOUL, at, 30, 1.4D, 0.05D);
+                        }
+                    }
+                    sound(SoundEvents.WARDEN_SONIC_BOOM, 1.2F, 1.2F);
+                }
+            }
             case BOLTS -> {
                 if (t == 0) {
                     this.yaws.clear();
@@ -229,6 +294,9 @@ public class HollowChoir extends GateBoss {
     }
 
     /** Somewhere open 6 to 10 blocks from her target (else stay put). */
+    private float canonYaw;
+    private final List<ServerPlayer> marked = new ArrayList<>();
+
     private Vec3 blinkSpot(@Nullable LivingEntity target, Vec3 floor) {
         Vec3 c = target == null ? floor : new Vec3(target.getX(), floor.y, target.getZ());
         for (int i = 0; i < 12; i++) {

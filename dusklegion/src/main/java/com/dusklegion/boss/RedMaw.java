@@ -33,14 +33,18 @@ import java.util.UUID;
  * together, each one aimed afresh.
  */
 public class RedMaw extends GateBoss {
-    public static final int BITE = 1, POUNCE = 2, TAIL = 3, CHARGE = 4, HOWL = 5, FRENZY = 6;
+    public static final int BITE = 1, POUNCE = 2, TAIL = 3, CHARGE = 4, HOWL = 5, FRENZY = 6, FEINT = 7, ZIGZAG = 8;
     private static final List<BossAttack> MOVES = List.of(
             new BossAttack(BITE, 14, 3, 14, 40, 0.0F, 5.0F, 0, 6),
             new BossAttack(POUNCE, 18, 12, 18, 90, 5.0F, 15.0F, 0, 5),
             new BossAttack(TAIL, 16, 6, 16, 70, 0.0F, 4.5F, 0, 4),
             new BossAttack(CHARGE, 22, 18, 22, 140, 7.0F, 20.0F, 0, 3),
             new BossAttack(HOWL, 24, 36, 14, 260, 0.0F, 20.0F, 1, 3),
-            new BossAttack(FRENZY, 12, 78, 20, 200, 3.0F, 16.0F, 1, 4));
+            new BossAttack(FRENZY, 12, 78, 20, 200, 3.0F, 16.0F, 1, 4),
+            // it shows you a pounce and does not make it: it rears back and the tail sweeps everything round it
+            new BossAttack(FEINT, 16, 16, 16, 170, 0.0F, 9.0F, 0, 3),
+            // three quick dashes, zig and zag, each one shown down its line a breath before
+            new BossAttack(ZIGZAG, 12, 44, 18, 200, 4.0F, 18.0F, 1, 3));
     private static final UUID RAGE_SPEED = UUID.fromString("6f1d2c3b-4a5e-4f60-8b71-92a3b4c5d6e7");
     private static final DustParticleOptions BLOOD = new DustParticleOptions(new Vector3f(0.6F, 0.04F, 0.03F), 1.4F);
     /** A frenzy is three pounces, thirty ticks each: crouch (12), in the air (12), land (6). */
@@ -85,6 +89,46 @@ public class RedMaw extends GateBoss {
     protected void perform(BossAttack a, int t, @Nullable LivingEntity target) {
         Vec3 pos = position();
         switch (a.id()) {
+            case FEINT -> {
+                track(target, t, 8);
+                if (t == 8) {
+                    // the pounce it shows you...
+                    warnLine(pos, this.aimYaw, 10.0F, 2.6F, a.windup() - 8);
+                    sound(SoundEvents.WOLF_GROWL, 1.4F, 0.5F);
+                } else if (t == a.windup()) {
+                    // ...is not the one it makes: it hops back and the tail comes round
+                    move(MoverType.SELF, forward().scale(-1.4D));
+                    warnCircle(position(), 5.0F, 12);
+                } else if (t == a.windup() + 12) {
+                    hitCircle(position(), 5.0F, 1.2F, 1.4D);
+                    burst(ParticleTypes.SWEEP_ATTACK, position().add(0.0D, 0.8D, 0.0D), 8, 2.5D, 0.0D);
+                    burst(BLOOD, position(), 20, 2.5D, 0.02D);
+                    sound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.6F, 0.5F);
+                }
+            }
+            case ZIGZAG -> {
+                for (int k = 0; k < 3; k++) {
+                    int go = a.windup() + k * 14;
+                    if (t == go - 10) {
+                        Vec3 at = target != null ? target.position() : position().add(forward().scale(8.0D));
+                        faceTo(at);
+                        this.aimYaw += (k % 2 == 0 ? 30.0F : -30.0F);
+                        setYRot(this.aimYaw);
+                        this.yBodyRot = this.aimYaw;
+                        this.struck.clear();
+                        warnLine(position(), this.aimYaw, 7.5F, 2.4F, 10);
+                        sound(SoundEvents.WOLF_GROWL, 1.0F, 0.8F);
+                    } else if (t >= go && t < go + 5) {
+                        move(MoverType.SELF, forward().scale(1.5D));
+                        for (LivingEntity e : victims(getBoundingBox().inflate(0.6D, 0.2D, 0.6D))) {
+                            if (this.struck.add(e.getId())) {
+                                hurtOne(e, 1.0F, 1.2D);
+                            }
+                        }
+                        burst(BLOOD, position(), 4, 0.6D, 0.01D);
+                    }
+                }
+            }
             case BITE -> {
                 track(target, t, 6);
                 if (t == 0) {

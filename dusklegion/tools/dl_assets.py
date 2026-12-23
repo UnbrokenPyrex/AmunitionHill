@@ -767,6 +767,8 @@ def main():
     gates_data.main()
     import hunter_data
     hunter_data.main()
+    import army_data
+    army_data.main()
     print('Dusk Legion assets written')
 
 

@@ -12,7 +12,8 @@ import java.util.function.Supplier;
 /** Server -> client: the player's legion, for the Legion screen. */
 public record LegionPacket(List<Entry> entries) {
     public record Entry(UUID id, String type, String name, int kills, int rank, float maxHealth, float health, float power, int restTicks,
-                        boolean deployed, CompoundTag look, String given, String nature, boolean submerged, boolean temp) {
+                        boolean deployed, CompoundTag look, String given, String nature, boolean submerged, boolean temp, int calling,
+                        int natural, boolean chosen) {
     }
 
     public static void encode(LegionPacket m, FriendlyByteBuf b) {
@@ -33,6 +34,9 @@ public record LegionPacket(List<Entry> entries) {
             b.writeUtf(e.nature, 128);
             b.writeBoolean(e.submerged);
             b.writeBoolean(e.temp);
+            b.writeByte(e.calling);
+            b.writeByte(e.natural);
+            b.writeBoolean(e.chosen);
         }
     }
 
@@ -41,7 +45,8 @@ public record LegionPacket(List<Entry> entries) {
         List<Entry> list = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
             list.add(new Entry(b.readUUID(), b.readUtf(), b.readUtf(64), b.readVarInt(), b.readVarInt(), b.readFloat(), b.readFloat(),
-                    b.readFloat(), b.readVarInt(), b.readBoolean(), b.readNbt(), b.readUtf(64), b.readUtf(128), b.readBoolean(), b.readBoolean()));
+                    b.readFloat(), b.readVarInt(), b.readBoolean(), b.readNbt(), b.readUtf(64), b.readUtf(128), b.readBoolean(), b.readBoolean(),
+                    b.readByte(), b.readByte(), b.readBoolean()));
         }
         return new LegionPacket(list);
     }

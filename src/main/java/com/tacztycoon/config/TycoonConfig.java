@@ -125,6 +125,7 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.IntValue turretEnergyPerShot;
         public final ForgeConfigSpec.DoubleValue turretDamage;
         public final ForgeConfigSpec.DoubleValue turretBountyRate;
+        public final ForgeConfigSpec.DoubleValue legionBountyRate;
         public final ForgeConfigSpec.BooleanValue forceHardcore;
         public final ForgeConfigSpec.BooleanValue noReadyMadeTools;
 
@@ -181,6 +182,8 @@ public final class TycoonConfig {
                     .defineInRange("damage", 0.75D, 0.0D, 10.0D);
             turretBountyRate = b.comment("Share of an armed undead's bounty the turret's owner gets for a turret kill (a Defence License makes it 1.0).")
                     .defineInRange("bountyRate", 0.5D, 0.0D, 10.0D);
+            legionBountyRate = b.comment("Share of an armed undead's bounty a Dusk Legion player gets when one of their shadows kills it.")
+                    .defineInRange("legionBountyRate", 0.75D, 0.0D, 10.0D);
             b.pop();
 
             b.comment("Timeless and Classics Zero integration").push("tacz");

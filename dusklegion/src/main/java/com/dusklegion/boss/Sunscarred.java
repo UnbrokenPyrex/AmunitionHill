@@ -30,14 +30,18 @@ import java.util.UUID;
  * In his rage he splits the floor into burning fissures along lines (stand between them) and charges straight through.
  */
 public class Sunscarred extends GateBoss {
-    public static final int SMASH = 1, SWEEP = 2, HURL = 3, QUAKE = 4, FISSURES = 5, CHARGE = 6;
+    public static final int SMASH = 1, SWEEP = 2, HURL = 3, QUAKE = 4, FISSURES = 5, CHARGE = 6, SEIZE = 7, METEORS = 8;
     private static final List<BossAttack> MOVES = List.of(
             new BossAttack(SMASH, 26, 4, 24, 60, 0.0F, 6.0F, 0, 6),
             new BossAttack(SWEEP, 22, 4, 18, 70, 0.0F, 5.5F, 0, 5),
             new BossAttack(HURL, 30, 12, 16, 120, 6.0F, 20.0F, 0, 5),
             new BossAttack(QUAKE, 24, 44, 14, 200, 0.0F, 12.0F, 0, 3),
             new BossAttack(FISSURES, 30, 6, 20, 180, 0.0F, 16.0F, 1, 4),
-            new BossAttack(CHARGE, 20, 16, 22, 160, 6.0F, 18.0F, 1, 4));
+            new BossAttack(CHARGE, 20, 16, 22, 160, 6.0F, 18.0F, 1, 4),
+            // a quick grab with his free hand (shorter wind-up than anything else he does): caught, you are flung
+            new BossAttack(SEIZE, 13, 4, 22, 150, 0.0F, 4.0F, 0, 4),
+            // the maul raised to the sky: burning rocks come down where you stand and all about, one after another
+            new BossAttack(METEORS, 24, 44, 16, 260, 0.0F, 24.0F, 1, 3));
     private static final UUID RAGE_SPEED = UUID.fromString("c6b9f2a3-1d4e-4f6a-8b7c-8d9e0f1a2b3c");
 
     private Vec3 spot = Vec3.ZERO;
@@ -78,6 +82,51 @@ public class Sunscarred extends GateBoss {
     protected void perform(BossAttack a, int t, @Nullable LivingEntity target) {
         Vec3 pos = position();
         switch (a.id()) {
+            case SEIZE -> {
+                track(target, t, 4);
+                if (t == 4) {
+                    warnCone(pos, this.aimYaw, 3.8F, 45.0F, a.windup() - 4);
+                    sound(SoundEvents.RAVAGER_ROAR, 0.8F, 1.4F);
+                } else if (t == a.windup()) {
+                    double fy = Math.toRadians(this.aimYaw);
+                    for (LivingEntity e : victims(getBoundingBox().inflate(4.0D, 1.0D, 4.0D))) {
+                        double dx = e.getX() - pos.x, dz = e.getZ() - pos.z, d = Math.sqrt(dx * dx + dz * dz);
+                        if (d <= 3.8D + e.getBbWidth() * 0.5D && (d < 0.8D || (dx * -Math.sin(fy) + dz * Math.cos(fy)) / d >= Math.cos(Math.toRadians(45.0D)))) {
+                            hurtOne(e, 1.3F, 0.0D);
+                            // flung up and away over his shoulder
+                            e.setDeltaMovement(-Math.sin(fy) * 1.6D, 1.1D, Math.cos(fy) * 1.6D);
+                            e.hurtMarked = true;
+                            e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40, 2));
+                        }
+                    }
+                    sound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.6F, 0.5F);
+                }
+            }
+            case METEORS -> {
+                if (t == 0) {
+                    this.rocks.clear();
+                    for (net.minecraft.world.entity.player.Player pl : level().getEntitiesOfClass(net.minecraft.world.entity.player.Player.class,
+                            getBoundingBox().inflate(24.0D), p -> !p.isSpectator() && !p.isCreative())) {
+                        this.rocks.add(pl.position());
+                    }
+                    for (int k = 0; k < 5; k++) {
+                        double ang = this.random.nextDouble() * Math.PI * 2.0D, r = 3.0D + this.random.nextDouble() * 9.0D;
+                        this.rocks.add(pos.add(Math.cos(ang) * r, 0.0D, Math.sin(ang) * r));
+                    }
+                    for (int k = 0; k < this.rocks.size(); k++) {
+                        warnCircle(this.rocks.get(k), 2.4F, a.windup() + k * 5);
+                    }
+                    sound(SoundEvents.BLAZE_SHOOT, 1.6F, 0.5F);
+                }
+                for (int k = 0; k < this.rocks.size(); k++) {
+                    if (t == a.windup() + k * 5) {
+                        Vec3 at = this.rocks.get(k);
+                        hitCircle(at, 2.4F, 1.4F, 0.8D);
+                        quake(at, 2.4F);
+                        burst(ParticleTypes.LAVA, at, 10, 1.0D, 0.1D);
+                    }
+                }
+            }
             case SMASH -> {
                 if (t == 0) {
                     this.spot = pos.add(forward().scale(3.2D));
@@ -202,6 +251,8 @@ public class Sunscarred extends GateBoss {
             }
         }
     }
+
+    private final List<Vec3> rocks = new ArrayList<>();
 
     private void quake(Vec3 at, float r) {
         sound(SoundEvents.GENERIC_EXPLODE, 1.0F, 0.6F);

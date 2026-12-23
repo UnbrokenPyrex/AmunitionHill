@@ -500,8 +500,15 @@ public final class WorldEventManager {
         }
         UUID id = dead.getPersistentData().getUUID(BOUNTY_TAG);
         ServerPlayer killer = event.getSource().getEntity() instanceof ServerPlayer sp ? sp : null;
+        if (killer == null && event.getSource().getEntity() != null) {
+            // a Dusk Legion shadow's kill is its caller's
+            ServerPlayer o = com.tacztycoon.api.TycoonApi.shadowOwner(event.getSource().getEntity());
+            if (o != null) {
+                killer = o;
+            }
+        }
         if (killer == null) {
-            // a turret, a shadow, a grenade: whoever is nearest gets it
+            // a turret, a grenade: whoever is nearest gets it
             Player p = dead.level().getNearestPlayer(dead, 64.0D);
             killer = p instanceof ServerPlayer sp && !sp.isSpectator() ? sp : null;
         }

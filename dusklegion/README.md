@@ -73,6 +73,62 @@ flanks, a fox or spider ranges ahead and comes back, a cow ambles about and graz
 keeps watch outward, a bat or vex circles overhead. They glance where you look. When you are badly hurt and the dead
 are close, one of them says it is moving to shield you.
 
+## The army: callings, hatred and Bond Arts
+
+Your shadows fight as an army, not a pack of summons. Each one has a **calling**: a place in the battle line it keeps and
+a way of fighting it is best at. It rises with the calling its kind fits (a ravager or golem a Bulwark, a zombie a
+Reaver, a skeleton a Deadeye, a witch or cow a Mender, an evoker an Arcanist, a spider a Stalker, a master's echo a
+Herald), and you can give it another in the Legion tab (click the calling chip, or set a whole stack at once). The
+calling's letter floats over each of your shadows (the HUD roster counts them: B2 R3 D1...).
+
+| Calling | Where it stands | What it does |
+|---|---|---|
+| **Bulwark** | In front of you | Draws the foes onto itself: what hurts you is taunted and the Bulwark leaps on it; every few seconds it **Challenges** everything round it (they must fight it), stands over you when you are low, and takes a third less harm (more in its own calling). |
+| **Reaver** | In the thick of it | Builds **Rage** from every blow it gives and takes. At full rage it goes into a **Frenzy**: a war cry that taunts, half as much damage again, cleaving the foes beside its target and healing from what it deals. |
+| **Deadeye** | Well behind | Fires a **soul lance** (a hitscan bolt; every third one a critical) at range, and **marks** the strongest foe so everyone hits it harder. Hand it a TaCZ gun and it shoots that instead, in bursts, keeping its distance and strafing. |
+| **Mender** | Behind, then with whoever is hurt | Heals the worst-hurt of your side (you too), sends a mending wave when several are hurt, and once a minute pulls a shadow about to fall back up. Foes hate healers: protect it. It fights only what comes close. |
+| **Arcanist** | Behind | **Empowers** three of your shadows (strength and speed), **hexes** foes (slow, weak, and they take more harm) and drops a **dark nova** on clusters. |
+| **Stalker** | Round the edges | Goes for shooters, casters and whatever is after your soft shadows; strikes from behind for half as much again, dodges a quarter of blows, and steps through the dark to the next foe when it kills one. |
+| **Herald** (Wraith rank and up) | Beside you | A **banner** round it: your side deals 15% more and takes 10% less. Needed for a Legion Charge. |
+
+**Hatred.** Every foe keeps a tally of who hurt it, healed against it or taunted it (a Bulwark counts thrice, a Stalker
+half) and turns on whoever it hates most, so a Bulwark can hold them off you and a Mender has to be guarded. Bosses
+shrug off taunts sooner. Against a **horde** (a wave of TaCZ Tycoon's undead, a siege, a crowded hall) the legion
+steels itself: challenges reach half as far again.
+
+**Bond Arts.** Two callings that fight side by side can strike together. When the moment is right (the right foes, the
+right distance, someone hurt) a thread of shadow runs between them and they do it; you hear a chime and see its name.
+Each art you discover goes into the Guide tab.
+
+| Bond Art | Who | What |
+|---|---|---|
+| Anvil and Hammer | Bulwark + Reaver | The Bulwark slams the foe still, the Reaver comes down on it for three times its blow, and the shock throws back everything round it |
+| Pinning Shot | Bulwark + Deadeye | The Bulwark challenges and pins; a lance goes straight through the line, two and a half times on every foe it passes |
+| Aegis | Bulwark + Mender | A dome of ward round the Bulwark for six seconds: foes thrown out, your side inside takes half |
+| Pincer | Bulwark + Stalker | The Bulwark holds the foe, the Stalker comes out of the dark behind it for three times its blow (and finishes it under a quarter of its health, not a master) |
+| Blood Pact | Reaver + Mender | Half the Reaver's health back and straight into a ten-second Frenzy |
+| Unbound Fury | Reaver + Arcanist | Four seconds of spinning strokes that drag the foes round into them, drinking twice as deep |
+| Hexfire Volley | Arcanist + Deadeye | The Deadeye's shot bursts where it lands: twice its blow on everything within four blocks, all of them hexed |
+| Wellspring | Mender + Arcanist | A spring of healing for six seconds; you are cleansed of every harm |
+| Crossfire | two Deadeyes | One foe shot from two sides at once: twice their blow each, and it staggers |
+| Death Mark | Stalker + Deadeye | The foe is marked for death (the legion hits it half again, the Stalker twice) and the Stalker comes for it |
+| Shadow Dance | two Stalkers | They blink from foe to foe by turns, cutting through up to six |
+| Legion Charge | Herald + any two | Every shadow near the banner charges its foe, stronger and quicker for five seconds, and so are you |
+| Hold the Line | Herald + Bulwark | Your side round them takes far less and gains a shield; every foe within eight blocks is challenged to the Bulwark |
+| Black Requiem | Herald + Arcanist | Every foe within ten blocks weakened, slowed and hexed; your side strengthened |
+
+Five discovered gives the advancement *One Will*.
+
+**With TaCZ Tycoon.** Hand a TaCZ gun to one of your shadows that has hands (a zombie, a skeleton, a piglin, an
+illager, an armed undead...) by using it on the shadow, or with the Legion tab's **Arm** button; sneak with an empty hand
+to take it back. It fires the gun with its real ballistics. Sentry turrets never shoot your shadows, and a Tycoon enemy
+a shadow kills pays its caller a bounty (`legionBountyRate`, three quarters of the usual).
+
+**With the other mods.** The creatures of Alex's Mobs, Alex's Caves, Mowzie's Mobs, Friends & Foes and The Graveyard
+take callings that fit them (a Ferrous Wroughtnaut or Deep One Knight a Bulwark, a crane-masked Umvuthana a Mender, an
+Iceologer or Wildfire an Arcanist, a Vallumraptor a Stalker...), and their bosses become Heralds. Iron golems, Guard
+Villagers' guards, Villager Recruits and tamed beasts leave your shadows be unless a shadow struck them first.
+
 ## Natures: a skill and a gift for every creature
 
 Every creature has its own **skill**, a move it uses by itself in a fight on its own cooldown, and its own **gift**,
@@ -159,6 +215,17 @@ blow breaks the pull), and the System gives you one, with two Hunter's Draughts,
 - **The seals**: four pillars with lamps. Watch them light in an order, then step on the glowing stones in front of them
   in that order. A wrong step puts them out, calls up some of the gate's dead, and shows the order again. Breaking the
   seals leaves a chest, not a barrel.
+- **The pyre**: a black hearth with a fire in the middle. Wave after wave the dead make for the fire, and every one that
+  reaches it burns it lower. Keep it alight until the timer runs out (longer in higher gates) and a chest is yours; let
+  it go out and the spoils are lost and one more wave comes.
+- **The mirror hall**: a floor of crying obsidian and tinted glass. The gate makes **reflections of your own legion**:
+  copies of the kinds of shadow you have out, glowing, fighting for the gate.
+- **The lightless hall**: pitch dark, and its dead are unseen until they are close. Four braziers stand in it; stand at
+  one for two seconds to kindle it. Light all four and the dark lifts.
+
+**The gate's dead are not all alike.** Now and then (more often in higher gates) one rises with a role: a
+**Shieldbearer** (a shield in front: strike it from the side or behind), a **Gate Priest** (keeps back, heals and
+strengthens the others: kill it first), an **Ashbound** (runs at you and bursts) or a **Lurker** (unseen until it is close).
 
 **Side rooms.** Short corridors off the way lead to **treasure rooms** (two or three chests; one in three is guarded and
 wakes like a hall) and more sanctuaries: two more side rooms in a Pale gate, six in a Black.
@@ -221,11 +288,11 @@ of a souls game rather than shot down:
 
 | Master | Its moves | In phase two |
 |---|---|---|
-| **The Pale Knight** | Cleave (a cone in front), Slam (a circle around it), Lunge (a line from far off) | Leap (a circle where you stand), Soul Ring (two rings to jump), a three-strike combo; soul fire, and faster |
-| **The Sunscarred** | Smash, Sweep (a wide arc), Hurl (a boulder where you stand), Quake (three racing rings) | Fissures (lines of fire across the floor), Charge (a long line) |
-| **The Hollow Choir** | Bolts (a fan of slow orbs you can shoot down), Beams (three lines), Blink (it moves), Hymn (circles under you and all over) | Silence (everything but its feet), two wraiths |
-| **The Red Maw** | Bite (a cone), Pounce (a line and where it lands), Tail (a circle all round it), Charge (a long line) | Howl (geysers of blood under you and all over), Frenzy (three pounces, each aimed afresh) |
-| **Nhaal** (three phases) | Sweep (a wide cone), Impale (black spikes up a long line, one after another), Grasp (a circle where you stand: it drags you in) | At two thirds: Blink (behind you, then a cut), his knights, Starfall. At one third: Eclipse (only close about him is safe), Nova (three rings to jump) |
+| **The Pale Knight** | Cleave (a cone in front), Slam (a circle around it), Lunge (a line from far off), **Riposte** (it raises its guard: strike it then and it counters hard; wait it out) | Leap (a circle where you stand), Soul Ring (two rings to jump), a three-strike combo, **Cross** (four lines of soul fire, then the diagonals); soul fire, and faster |
+| **The Sunscarred** | Smash, Sweep (a wide arc), Hurl (a boulder where you stand), Quake (three racing rings), **Seize** (it grabs whoever is close and flings them) | Fissures (lines of fire across the floor), Charge (a long line), **Meteors** (falling stones on you and all about) |
+| **The Hollow Choir** | Bolts (a fan of slow orbs you can shoot down), Beams (three lines), Blink (it moves), Hymn (circles under you and all over), **Canon** (two beams that sweep round it) | Silence (everything but its feet), two wraiths, **Dirge** (a circle follows each of you, then bursts) |
+| **The Red Maw** | Bite (a cone), Pounce (a line and where it lands), Tail (a circle all round it), Charge (a long line), **Feint** (it starts a pounce, stops, and its tail sweeps) | Howl (geysers of blood under you and all over), Frenzy (three pounces, each aimed afresh), **Zigzag** (three dashes, each turned) |
+| **Nhaal** (three phases) | Sweep (a wide cone), Impale (black spikes up a long line, one after another), Grasp (a circle where you stand: it drags you in) | At two thirds: Blink (behind you, then a cut), his knights, Starfall, **Decree** (it pulls everyone in, then blasts). At one third: Eclipse (only close about him is safe), Nova (three rings to jump), **Thorns** (the floor is a checkerboard of spikes in three waves) |
 
 A master's echo can still be bound; as your shadow it keeps its moves (without the marks).
 

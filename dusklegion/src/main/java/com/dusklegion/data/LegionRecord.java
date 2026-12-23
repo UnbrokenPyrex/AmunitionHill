@@ -41,6 +41,8 @@ public class LegionRecord {
     public long tempUntil;
     /** Ticks spent in the field (a tadpole grows up). */
     public long fieldTicks;
+    /** Its calling (Calling ordinal), or -1 to keep the one its kind takes to. */
+    public int calling = -1;
 
     /** The name to show: its own, else what it was. */
     public String label() {
@@ -83,6 +85,7 @@ public class LegionRecord {
         t.putLong("TrickleAt", trickleAt);
         t.putLong("TempUntil", tempUntil);
         t.putLong("FieldTicks", fieldTicks);
+        t.putInt("Calling", calling);
         return t;
     }
 
@@ -106,6 +109,7 @@ public class LegionRecord {
         r.trickleAt = t.getLong("TrickleAt");
         r.tempUntil = t.getLong("TempUntil");
         r.fieldTicks = t.getLong("FieldTicks");
+        r.calling = t.contains("Calling") ? t.getInt("Calling") : -1;
         return r;
     }
 }

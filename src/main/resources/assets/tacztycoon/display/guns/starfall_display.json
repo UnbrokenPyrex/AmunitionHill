@@ -59,8 +59,8 @@
     "living_time": 1.0
   },
   "sounds": {
-    "shoot": "tacz:scar_h/scar_h_shoot",
-    "shoot_3p": "tacz:scar_h/scar_h_shoot_3p",
+    "shoot": "tacztycoon:guns/starfall_shoot",
+    "shoot_3p": "tacztycoon:guns/starfall_shoot_3p",
     "silence": "tacz:scar_h/scar_h_silence",
     "silence_3p": "tacz:scar_h/scar_h_silence_3p",
     "dry_fire": "tacz:dry_fire",

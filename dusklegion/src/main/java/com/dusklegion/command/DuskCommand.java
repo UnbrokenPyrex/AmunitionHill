@@ -83,6 +83,40 @@ public final class DuskCommand {
                                     com.dusklegion.shadow.Legion.dismissAll(EntityArgument.getPlayer(ctx, "player"), false);
                                     return 1;
                                 }))))
+                        .then(Commands.literal("calling").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("calling", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(callingWords(), sb))
+                                        .executes(ctx -> calling(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "calling"))))))
+                        .then(Commands.literal("arm").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
+                            // the nearest of the player's shadows with hands takes the gun in their hand
+                            ServerPlayer sp = EntityArgument.getPlayer(ctx, "player");
+                            for (Mob m : sp.serverLevel().getEntitiesOfClass(Mob.class, sp.getBoundingBox().inflate(16.0D),
+                                    e -> com.dusklegion.shadow.Shadows.isShadow(e) && sp.getUUID().equals(com.dusklegion.shadow.Shadows.owner(e))
+                                            && !com.dusklegion.shadow.Shadows.isTransient(e))) {
+                                if (m instanceof net.minecraft.world.entity.monster.Zombie || m instanceof net.minecraft.world.entity.monster.AbstractSkeleton) {
+                                    com.dusklegion.shadow.ShadowEvents.arm(sp, m, sp.getMainHandItem());
+                                    return 1;
+                                }
+                            }
+                            ctx.getSource().sendFailure(Component.literal("No shadow with hands near"));
+                            return 0;
+                        })))
+                        .then(Commands.literal("bond").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("bond", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                java.util.Arrays.stream(com.dusklegion.shadow.Bonds.Bond.values()).map(x -> x.id), sb))
+                                        .executes(ctx -> {
+                                            com.dusklegion.shadow.Bonds.Bond b = com.dusklegion.shadow.Bonds.Bond.byId(
+                                                    com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "bond"));
+                                            boolean ok = b != null && com.dusklegion.shadow.Bonds.force(EntityArgument.getPlayer(ctx, "player"), b);
+                                            if (ok) {
+                                                ctx.getSource().sendSuccess(() -> Component.literal("Bond art " + b.id), true);
+                                            } else {
+                                                ctx.getSource().sendFailure(Component.literal("No pair (or no foe) for that bond art"));
+                                            }
+                                            return ok ? 1 : 0;
+                                        }))))
                         .then(Commands.literal("quest").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("finish").executes(ctx -> {
                                     com.dusklegion.progress.DailyQuest.finishNow(EntityArgument.getPlayer(ctx, "player"));
@@ -116,6 +150,12 @@ public final class DuskCommand {
                                         -100 - com.dusklegion.gate.Dungeon.Room.BALCONY)))
                                 .then(Commands.literal("seals").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                         -100 - com.dusklegion.gate.Dungeon.Room.SEALS)))
+                                .then(Commands.literal("pyre").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.PYRE)))
+                                .then(Commands.literal("mirror").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.MIRROR)))
+                                .then(Commands.literal("lightless").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.LIGHTLESS)))
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
                         .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
@@ -171,6 +211,64 @@ public final class DuskCommand {
     }
 
     /** /dusk admin hall <player> <n|master>: to a hall of the dungeon they are in (0 is the first, where the way out is). */
+    private static java.util.List<String> callingWords() {
+        java.util.List<String> out = new java.util.ArrayList<>(java.util.List.of("mix", "natural"));
+        for (com.dusklegion.shadow.Calling c : com.dusklegion.shadow.Calling.values()) {
+            out.add(c.id);
+        }
+        return out;
+    }
+
+    /**
+     * /dusk admin calling <player> <calling|natural|mix>: every shadow in the field takes it ("mix": one of each calling in
+     * turn; the first is raised to Wraith so it can be the Herald).
+     */
+    private static int calling(CommandSourceStack src, ServerPlayer sp, String what) {
+        com.dusklegion.data.Profile p = com.dusklegion.data.DuskData.profile(sp.server, sp.getUUID());
+        int i = 0;
+        com.dusklegion.shadow.Calling[] all = com.dusklegion.shadow.Calling.values();
+        for (com.dusklegion.data.LegionRecord r : p.legion) {
+            if (!r.deployed) {
+                continue;
+            }
+            int idx;
+            if ("mix".equals(what)) {
+                com.dusklegion.shadow.Calling c = all[(all.length - 1 + i) % all.length];
+                if (c == com.dusklegion.shadow.Calling.HERALD && r.rank < c.minRank) {
+                    r.kills = Math.max(r.kills, com.dusklegion.data.Progression.RANK_KILLS[c.minRank]);
+                    r.rank = c.minRank;
+                    if (r.entity != null && com.dusklegion.shadow.Shadows.find(sp.server, r.entity) instanceof net.minecraft.world.entity.Mob m) {
+                        com.dusklegion.shadow.Shadows.setRank(m, r.rank);
+                        com.dusklegion.shadow.Shadows.applyModifiers(m);
+                    }
+                }
+                idx = c.ordinal();
+            } else if ("natural".equals(what)) {
+                idx = -1;
+            } else {
+                idx = -2;
+                for (com.dusklegion.shadow.Calling c : all) {
+                    if (c.id.equals(what)) {
+                        idx = c.ordinal();
+                    }
+                }
+                if (idx == -2) {
+                    src.sendFailure(Component.literal("No such calling: " + what));
+                    return 0;
+                }
+            }
+            com.dusklegion.shadow.Legion.setCalling(sp, r, idx, true);
+            DuskLegion.LOGGER.info("Dusk Legion: (admin) {}'s shadow {} takes the {} calling", sp.getScoreboardName(), r.type,
+                    idx < 0 ? "natural" : all[idx].id);
+            i++;
+        }
+        com.dusklegion.data.DuskData.dirty(sp.server);
+        Ascension.syncLegion(sp);
+        final int n = i;
+        src.sendSuccess(() -> Component.literal(n + " shadows take the calling " + what), true);
+        return n;
+    }
+
     private static int hall(CommandSourceStack src, ServerPlayer sp, int n) {
         com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.dungeonAt(sp);
         if (d == null) {
@@ -204,7 +302,8 @@ public final class DuskCommand {
                     for (int k = 1; k < d.masterIndex(); k++) {
                         com.dusklegion.gate.Dungeon.Room rm = d.rooms.get(k);
                         boolean plain = rm.kind == com.dusklegion.gate.Dungeon.Room.NORMAL || rm.kind == com.dusklegion.gate.Dungeon.Room.VAULT
-                                || rm.kind == com.dusklegion.gate.Dungeon.Room.WATCHERS || rm.kind == com.dusklegion.gate.Dungeon.Room.RUNES;
+                                || rm.kind == com.dusklegion.gate.Dungeon.Room.WATCHERS || rm.kind == com.dusklegion.gate.Dungeon.Room.RUNES
+                                || pass == 1 && com.dusklegion.gate.DungeonBuilder.convertible(rm.kind) && rm.kind != kind;
                         if (plain && !rm.side && !rm.master && !rm.start && (pass == 1 || rm.state == 0)
                                 && !rm.inside().contains(sp.position())) {
                             com.dusklegion.gate.DungeonRun.rearm(sp.serverLevel(), d, k);

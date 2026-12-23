@@ -403,10 +403,17 @@ jobs:
             echo "gamemode creative TycoonCI" | cmd
             echo "tp TycoonCI 109.5 100 121.5 180 0" | cmd
             sleep 2
-            for g in vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller judge wasp breacher sentinel bastion harbinger; do
+            for g in vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller judge wasp breacher sentinel bastion harbinger hornet starfall glacier goliath viper dragonbreath soulreaver homesteader; do
               echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacztycoon:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:5,HasBulletInBarrel:1b}" | cmd
               sleep 3; away; shot "40_fp_$g"
               xdotool mousedown 3; sleep 1.6; shot "41_ads_$g"; xdotool mouseup 3; sleep 0.5
+            done
+            # empty reloads: the hands take the magazine out of the well and work the gun's own charging handle, bolt or slide
+            for g in sentinel judge glacier hornet breacher harbinger; do
+              echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacztycoon:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}" | cmd
+              sleep 2.5; away
+              xdotool key r; sleep 0.5; shot "42_reload_${g}_a"; sleep 0.8; shot "42_reload_${g}_b"; sleep 0.8; shot "42_reload_${g}_c"
+              sleep 0.8; shot "42_reload_${g}_d"; sleep 2.5
             done
             echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
             # the gun icons in the Drafting Table (Tycoon Arms, Elemental, Legendary tabs)
@@ -1052,6 +1059,47 @@ jobs:
             xdotool mousemove 465 290; sleep 0.6
             shot 213_dusk_nature_hover 0.3
             xdotool key Escape; sleep 1
+            # The legion as an army: a calling each (the letter over each shadow), a wave of husks, Challenges, Bond Arts
+            echo "dusk admin stance TycoonCI escort" | cmd
+            echo "dusk admin calling TycoonCI mix" | cmd
+            sleep 2
+            xdotool key j; sleep 1.2
+            xdotool key 2; sleep 0.8
+            shot 213b_legion_callings 0.3
+            xdotool key 5; sleep 0.8
+            for i in 1 2 3 4 5 6 7 8 9 10 11 12; do xdotool click 5; done; sleep 0.4
+            shot 213c_guide_callings 0.3
+            xdotool key Escape; sleep 1
+            echo "tp TycoonCI 1200.5 -60 1199.5 facing 1200.5 -60 1214" | cmd
+            shot 213d_army_line 2.0
+            for i in 0 1 2 3 4 5 6; do echo "summon minecraft:husk $((1194 + i * 2)).5 -60 1216.5 {PersistenceRequired:1b,Tags:[\"dwave\"]}" | cmd; done
+            shot 213e_army_wave 2.5
+            echo "dusk admin bond TycoonCI anvil_and_hammer" | cmd
+            shot 213f_bond_anvil 1.0
+            echo "dusk admin bond TycoonCI aegis" | cmd
+            shot 213g_bond_aegis 1.0
+            echo "dusk admin bond TycoonCI pinning_shot" | cmd
+            shot 213h_bond_pinning 1.0
+            echo "dusk admin bond TycoonCI legion_charge" | cmd
+            shot 213i_bond_charge 1.0
+            shot 213j_army_fight 2.0
+            echo "kill @e[tag=dwave]" | cmd
+            sleep 3
+            # a shadow handed a TaCZ gun fights with it (the zombie, held still a moment to be handed it)
+            echo "execute as @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] run data merge entity @s {NoAI:1b}" | cmd
+            echo "tp @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40,limit=1,sort=nearest] 1200.5 -60 1201.6 180 0" | cmd
+            echo "tp TycoonCI 1200.5 -60 1199.6 facing 1200.5 -59.0 1201.6" | cmd
+            echo 'item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:"tacz:hk416d",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b}' | cmd
+            sleep 1
+            echo "dusk admin arm TycoonCI" | cmd; sleep 0.8
+            echo "execute as @e[type=minecraft:zombie,x=1200,y=-60,z=1200,distance=..40] run data merge entity @s {NoAI:0b}" | cmd
+            for i in 0 1 2; do echo "summon minecraft:husk $((1197 + i * 3)).5 -60 1218.5 {PersistenceRequired:1b,Tags:[\"dwave\"]}" | cmd; done
+            echo "tp TycoonCI 1203.5 -60 1197.5 facing 1199 -59 1210" | cmd
+            shot 213k_armed_shadow 2.0
+            shot 213l_armed_shadow_b 1.5
+            echo "kill @e[tag=dwave]" | cmd
+            echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
+            sleep 2
             # Gates: one opens a little way off (a banner, a ring of swirling dark, a light climbing from it); step through
             echo "time set 13000" | cmd
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd
@@ -1097,6 +1145,12 @@ jobs:
             shot 219k_dungeon_balcony 3.0
             echo "dusk admin hall TycoonCI seals" | cmd
             shot 219l_dungeon_seals 1.6
+            echo "dusk admin hall TycoonCI pyre" | cmd
+            shot 219o_dungeon_pyre 3.5
+            echo "dusk admin hall TycoonCI mirror" | cmd
+            shot 219p_dungeon_mirror 2.5
+            echo "dusk admin hall TycoonCI lightless" | cmd
+            shot 219q_dungeon_lightless 2.5
             echo "dusk admin hall TycoonCI treasure" | cmd
             shot 219m_dungeon_treasure 2.0
             echo "dusk admin hall TycoonCI sanctuary" | cmd
@@ -1118,6 +1172,13 @@ jobs:
             sleep 1.0
             echo "dusk admin bossmove TycoonCI 6" | cmd
             shot 221f_maw_frenzy 1.0
+            sleep 3.5
+            echo "dusk admin bossmove TycoonCI 7" | cmd
+            shot 221g_maw_feint 0.9
+            shot 221h_maw_feint_tail 0.6
+            sleep 1.0
+            echo "dusk admin bossmove TycoonCI 8" | cmd
+            shot 221i_maw_zigzag 1.0
             echo "kill @e[nbt={ForgeData:{dusklegion_gate_master:1b}}]" | cmd
             shot 222_dungeon_cleared 2.5
             # out with a Return Shard (held up for 2.5 s); the way-out gate by the spoils if that did not work
@@ -1155,7 +1216,7 @@ jobs:
             echo "fill 1298 -60 1286 1302 -58 1290 minecraft:polished_blackstone_bricks" | cmd
             echo "gamemode survival TycoonCI" | cmd
             echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
-            echo "effect give TycoonCI minecraft:resistance 600 4 true" | cmd
+            echo "effect give TycoonCI minecraft:resistance 1500 4 true" | cmd
             echo "effect give TycoonCI minecraft:saturation 600 0 true" | cmd
             echo "attribute TycoonCI minecraft:generic.knockback_resistance base set 1" | cmd
             echo "tp TycoonCI 1300.5 -57 1290.7 facing 1300.5 -60 1299.5" | cmd
@@ -1193,6 +1254,13 @@ jobs:
             shot 241_knight_combo 1.0
             xdotool key Alt_L; shot 242_dash 0.12
             sleep 1.5
+            move pale_knight 7
+            shot 241b_knight_riposte 0.9
+            sleep 2.0
+            move pale_knight 8
+            shot 241c_knight_cross 1.0
+            shot 241d_knight_cross_b 0.8
+            sleep 1.2
             echo "kill @e[type=dusklegion:pale_knight]" | cmd
             sleep 2.5
             spawnboss sunscarred
@@ -1210,6 +1278,13 @@ jobs:
             move sunscarred 2
             shot 248_sunscarred_sweep 0.8
             sleep 1.0
+            move sunscarred 7
+            shot 248b_sunscarred_seize 0.6
+            sleep 1.4
+            move sunscarred 8
+            shot 248c_sunscarred_meteors 1.3
+            shot 248d_sunscarred_meteors_b 1.0
+            sleep 2.0
             echo "kill @e[type=dusklegion:sunscarred]" | cmd
             echo "fill 1290 -60 1284 1310 -56 1310 minecraft:air replace minecraft:fire" | cmd
             sleep 2.5
@@ -1235,6 +1310,14 @@ jobs:
             sleep 2.2
             move hollow_choir 6
             shot 253c_choir_wraiths 1.6
+            move hollow_choir 7
+            shot 253d_choir_canon 1.5
+            shot 253e_choir_canon_b 1.2
+            sleep 1.5
+            move hollow_choir 8
+            shot 253f_choir_dirge 1.5
+            shot 253g_choir_dirge_b 1.2
+            sleep 1.0
             echo "dusk admin legion TycoonCI summon" | cmd
             echo "dusk admin stance TycoonCI escort" | cmd
             sleep 2
@@ -1270,6 +1353,14 @@ jobs:
             move nhaal 7
             shot 269_nhaal_eclipse 1.6
             sleep 1.4
+            move nhaal 9
+            shot 269b_nhaal_decree 1.0
+            shot 269c_nhaal_decree_b 0.7
+            sleep 1.0
+            move nhaal 10
+            shot 269d_nhaal_thorns 0.6
+            shot 269e_nhaal_thorns_b 1.0
+            sleep 2.0
             echo "kill @e[type=dusklegion:nhaal]" | cmd
             sleep 1
             echo "fill 1298 -60 1286 1302 -58 1290 minecraft:air" | cmd
@@ -1277,6 +1368,8 @@ jobs:
             echo "attribute TycoonCI minecraft:generic.knockback_resistance base set 0" | cmd
             sleep 1
             # the System: the daily quest done; a new one; one left to run out (the Hunter's Fatigue)
+            echo "effect give TycoonCI minecraft:instant_health 1 10 true" | cmd
+            sleep 1
             echo "dusk admin quest TycoonCI finish" | cmd
             shot 255_quest_complete 1.0
             sleep 4.5
@@ -1442,6 +1535,16 @@ jobs:
             grep -q ", $k)" "$LOG" || { echo "::error::the trial hall ($k) did not wake"; exit 1; }
           done
           grep -q "rests in a sanctuary of gate #1" "$LOG" || { echo "::error::the sanctuary did not heal"; exit 1; }
+          for k in "the pyre" "the mirror hall" "the lightless hall"; do
+            grep -q ", $k)" "$LOG" || { echo "::error::the hall ($k) did not wake"; exit 1; }
+          done
+          grep -q "takes the herald calling" "$LOG" || { echo "::error::the mixed callings were not set"; exit 1; }
+          for b in anvil_and_hammer aegis pinning_shot legion_charge; do
+            grep -q "legion uses the bond art $b" "$LOG" || { echo "::error::the bond art $b did not fire"; exit 1; }
+          done
+          grep -q "hands a shadow .* a gun" "$LOG" || echo "::warning::no shadow was handed a gun"
+          grep -qE "bulwark challenges|turns on .* \(hatred\)" "$LOG" || echo "::warning::no Challenge or hatred turn was logged"
+          grep -E "challenges|hatred|bond art|frenzy|mending|dark nova|deadeye marks|takes the .* calling|hands a shadow|gate priest|ashbound|ripostes" "$LOG" | cut -c1-200 | head -n 40 || true
           grep -q "the System gives TycoonCI a Return Shard" "$LOG" || { echo "::error::the first gate did not give a Return Shard"; exit 1; }
           grep -q "TaCZ Tycoon: paid TycoonCI a bounty" "$LOG" || { echo "::error::no gate bounty was paid into the Tycoon account"; exit 1; }
           grep -q "uses a Return Shard out of gate #1" "$LOG" || echo "::warning::the Return Shard did not take the player out"

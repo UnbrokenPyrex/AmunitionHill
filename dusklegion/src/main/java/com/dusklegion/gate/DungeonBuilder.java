@@ -176,11 +176,14 @@ public final class DungeonBuilder {
         // the trials that are not a brawl: blades to cross, a line to hold, archers above cover, four seals in order
         // (never the first hall: a gate opens with a plain fight)
         halls.remove((Integer) 1);
-        int[] trials = {Dungeon.Room.BALCONY, Dungeon.Room.GAUNTLET, Dungeon.Room.SEALS, Dungeon.Room.HOLD};
-        float[] odds = {0.85F, 0.75F, 0.7F, 0.65F};
-        for (int k = 0; k < trials.length && !halls.isEmpty(); k++) {
-            if (r.nextFloat() < odds[k]) {
-                convert(level, d, d.rooms.get(halls.remove(r.nextInt(halls.size()))), trials[k]);
+        // (in a different order every gate, so each one has its own few)
+        List<int[]> trials = new ArrayList<>(List.of(new int[]{Dungeon.Room.BALCONY, 80}, new int[]{Dungeon.Room.GAUNTLET, 70},
+                new int[]{Dungeon.Room.SEALS, 65}, new int[]{Dungeon.Room.HOLD, 60}, new int[]{Dungeon.Room.PYRE, 60},
+                new int[]{Dungeon.Room.MIRROR, 55}, new int[]{Dungeon.Room.LIGHTLESS, 55}));
+        java.util.Collections.shuffle(trials, new java.util.Random(d.seed));
+        for (int k = 0; k < trials.size() && !halls.isEmpty(); k++) {
+            if (r.nextInt(100) < trials.get(k)[1]) {
+                convert(level, d, d.rooms.get(halls.remove(r.nextInt(halls.size()))), trials.get(k)[0]);
             }
         }
     }
@@ -188,7 +191,8 @@ public final class DungeonBuilder {
     /** The kinds of hall a plain fight hall can be made into. */
     public static boolean convertible(int kind) {
         return kind == Dungeon.Room.WATCHERS || kind == Dungeon.Room.RUNES || kind == Dungeon.Room.GAUNTLET || kind == Dungeon.Room.HOLD
-                || kind == Dungeon.Room.BALCONY || kind == Dungeon.Room.SEALS;
+                || kind == Dungeon.Room.BALCONY || kind == Dungeon.Room.SEALS || kind == Dungeon.Room.PYRE || kind == Dungeon.Room.MIRROR
+                || kind == Dungeon.Room.LIGHTLESS;
     }
 
     /**
@@ -356,7 +360,44 @@ public final class DungeonBuilder {
             for (BlockPos p : sealSteps(room)) {
                 set(level, p.getX(), room.floorY, p.getZ(), theme(d.tier).floorLight());
             }
+        } else if (kind == Dungeon.Room.PYRE) {
+            // the pyre in the middle (a raised hearth, its fire, candles round it) that the dead come to put out
+            BlockPos c = room.centre();
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    set(level, c.getX() + dx, room.floorY, c.getZ() + dz, Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+                }
+            }
+            set(level, c.getX(), room.floorY + 1, c.getZ(), (d.tier.ordinal() >= 3 ? Blocks.SOUL_CAMPFIRE : Blocks.CAMPFIRE).defaultBlockState());
+            for (int[] o : new int[][]{{2, 0}, {-2, 0}, {0, 2}, {0, -2}}) {
+                set(level, c.getX() + o[0], room.floorY + 1, c.getZ() + o[1], Blocks.CANDLE.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.CandleBlock.CANDLES, 3).setValue(net.minecraft.world.level.block.CandleBlock.LIT, true));
+            }
+        } else if (kind == Dungeon.Room.MIRROR) {
+            // a floor of black glass and crying stone: what fights you here is your own legion, as the gate sees it
+            for (int x = room.minX + 1; x < room.maxX; x++) {
+                for (int z = room.minZ + 1; z < room.maxZ; z++) {
+                    if ((x + z) % 3 == 0) {
+                        set(level, x, room.floorY, z, ((x ^ z) & 4) == 0 ? Blocks.CRYING_OBSIDIAN.defaultBlockState() : Blocks.TINTED_GLASS.defaultBlockState());
+                    }
+                }
+            }
+        } else if (kind == Dungeon.Room.LIGHTLESS) {
+            // four cold braziers in the corners: kindle them (stand by one) to bring the light back
+            for (BlockPos p : braziers(room)) {
+                set(level, p.getX(), room.floorY, p.getZ(), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+                set(level, p.getX(), room.floorY + 1, p.getZ(), Blocks.CAMPFIRE.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false));
+            }
         }
+    }
+
+    /** The four braziers of a lightless hall (toward its corners). */
+    public static List<BlockPos> braziers(Dungeon.Room room) {
+        BlockPos c = room.centre();
+        int ax = Math.max(2, (room.maxX - room.minX) / 2 - 2), az = Math.max(2, (room.maxZ - room.minZ) / 2 - 2);
+        return List.of(new BlockPos(c.getX() - ax, room.floorY, c.getZ() - az), new BlockPos(c.getX() + ax, room.floorY, c.getZ() - az),
+                new BlockPos(c.getX() - ax, room.floorY, c.getZ() + az), new BlockPos(c.getX() + ax, room.floorY, c.getZ() + az));
     }
 
     /** The four seal pillars of a hall of seals (corners of a square round the middle). */

@@ -41,6 +41,8 @@ public class Profile {
     public String postDim = "";
     /** Game time of the last totem (the evoker's gift) and other once-in-a-while gifts, by gift id. */
     public final java.util.Map<String, Long> giftTimes = new java.util.HashMap<>();
+    /** The Bond Arts this legion has found (by id). */
+    public final java.util.Set<String> bonds = new java.util.LinkedHashSet<>();
 
     public com.dusklegion.shadow.Stance stance() {
         return com.dusklegion.shadow.Stance.byIndex(stance);
@@ -163,6 +165,11 @@ public class Profile {
         CompoundTag gt = new CompoundTag();
         giftTimes.forEach(gt::putLong);
         t.put("GiftTimes", gt);
+        ListTag bl = new ListTag();
+        for (String b : bonds) {
+            bl.add(net.minecraft.nbt.StringTag.valueOf(b));
+        }
+        t.put("Bonds", bl);
         return t;
     }
 
@@ -204,6 +211,10 @@ public class Profile {
         CompoundTag gt = t.getCompound("GiftTimes");
         for (String k : gt.getAllKeys()) {
             p.giftTimes.put(k, gt.getLong(k));
+        }
+        ListTag bl = t.getList("Bonds", Tag.TAG_STRING);
+        for (int i = 0; i < bl.size(); i++) {
+            p.bonds.add(bl.getString(i));
         }
         return p;
     }

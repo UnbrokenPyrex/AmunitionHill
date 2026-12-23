@@ -60,8 +60,8 @@
   "sounds": {
     "draw": "tacz:m1911/m1911_draw",
     "put_away": "tacz:m1911/m1911_put_away",
-    "shoot": "tacz:m1911/m1911_shoot",
-    "shoot_3p": "tacz:m1911/m1911_shoot_3p",
+    "shoot": "tacztycoon:guns/marshal_shoot",
+    "shoot_3p": "tacztycoon:guns/marshal_shoot_3p",
     "silence": "tacz:m1911/m1911_silence",
     "silence_3p": "tacz:m1911/m1911_silence_3p"
   },

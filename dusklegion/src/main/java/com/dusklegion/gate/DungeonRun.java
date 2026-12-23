@@ -7,6 +7,7 @@ import com.dusklegion.progress.Ascension;
 import com.dusklegion.registry.DLEntities;
 import com.dusklegion.registry.DLParticles;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -131,6 +133,9 @@ public final class DungeonRun {
                 Entity e = level.getEntity(u);
                 if (e instanceof LivingEntity le && le.isAlive()) {
                     alive++;
+                    if (e instanceof Mob rm && now % 5 == 0) {
+                        GateRoles.tick(level, d, rm, now);
+                    }
                     // the dead of a sealed room do not wander off through walls or get stuck: back inside if they slip out
                     if (!room.inside().inflate(2.0D).contains(le.position()) && e instanceof Mob m) {
                         BlockPos c = room.centre();
@@ -151,6 +156,8 @@ public final class DungeonRun {
                     case Dungeon.Room.GAUNTLET -> gauntlet(level, d, room, i, inside, now);
                     case Dungeon.Room.HOLD -> hold(level, d, room, i, inside, now);
                     case Dungeon.Room.SEALS -> seals(level, d, room, i, inside, now);
+                    case Dungeon.Room.PYRE -> pyre(level, d, room, i, inside, now);
+                    case Dungeon.Room.LIGHTLESS -> lightless(level, d, room, i, inside, now);
                     default -> {
                     }
                 }
@@ -230,7 +237,7 @@ public final class DungeonRun {
     /** Has a timed or puzzle hall's trial been met (the others have none)? */
     private static boolean trialDone(Dungeon.Room room, long now) {
         return switch (room.kind) {
-            case Dungeon.Room.GAUNTLET, Dungeon.Room.HOLD -> now >= room.timer;
+            case Dungeon.Room.GAUNTLET, Dungeon.Room.HOLD, Dungeon.Room.PYRE -> now >= room.timer;
             case Dungeon.Room.SEALS -> room.step >= 4;
             default -> true;
         };
@@ -417,6 +424,145 @@ public final class DungeonRun {
         }
     }
 
+    private static long pyreTicks(GateTier t) {
+        return (35L + 5L * t.ordinal()) * 20L;
+    }
+
+    /**
+     * The pyre: the dead come from the edges every seven seconds and go for the fire in the middle. Each one at it burns it
+     * down; hold them off it (a Bulwark's Challenge turns them) until the bars lift. If it goes out, its spoils are lost and
+     * more of them come.
+     */
+    private static void pyre(ServerLevel level, Dungeon d, Dungeon.Room room, int index, List<ServerPlayer> inside, long now) {
+        BlockPos c = room.centre();
+        Vec3 fire = new Vec3(c.getX() + 0.5D, room.floorY + 1, c.getZ() + 0.5D);
+        if (now < room.timer) {
+            long e = now - (room.timer - pyreTicks(d.tier));
+            if (e % 140L == 20L) {
+                int n = 2 + d.tier.ordinal() / 2 + Math.max(0, inside.size() - 1);
+                room.pending += n;
+                room.waveSize = n;
+                emerge(level, d, room, index, inside, now);
+            }
+            if (now % 20L == 0L && room.step > 0) {
+                int at = 0;
+                for (UUID u : room.mobs) {
+                    if (level.getEntity(u) instanceof Mob m && m.isAlive()) {
+                        LivingEntity mt = m.getTarget();
+                        boolean busy = mt != null && mt.isAlive() && m.distanceTo(mt) < 4.0D;
+                        if (m.position().distanceTo(fire) < 2.4D) {
+                            at++;
+                        } else if (!busy && com.dusklegion.shadow.Threat.tauntedBy(m, now) == null) {
+                            m.getNavigation().moveTo(fire.x, fire.y, fire.z, 1.1D);
+                        }
+                    }
+                }
+                if (at > 0) {
+                    room.step = Math.max(0, room.step - at * (3 + d.tier.ordinal()));
+                    level.sendParticles(ParticleTypes.LARGE_SMOKE, fire.x, fire.y + 0.6D, fire.z, 10 * at, 0.4D, 0.4D, 0.4D, 0.02D);
+                    if (room.step == 0) {
+                        BlockPos fp = new BlockPos(c.getX(), room.floorY + 1, c.getZ());
+                        if (level.getBlockState(fp).getBlock() instanceof net.minecraft.world.level.block.CampfireBlock) {
+                            level.setBlock(fp, level.getBlockState(fp).setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false), 2);
+                        }
+                        room.spoiled = true;
+                        int extra = 3 + d.tier.ordinal();
+                        room.pending += extra;
+                        room.waveSize = extra;
+                        emerge(level, d, room, index, inside, now);
+                        tell(inside, "message.dusklegion.pyre_out");
+                        level.playSound(null, c, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.4F, 0.6F);
+                        DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {}: the pyre goes out", d.id, index);
+                    }
+                }
+            }
+            if (now % 20L == 0L) {
+                long secs = Math.max(0L, (room.timer - now) / 20L);
+                for (ServerPlayer sp : inside) {
+                    if (room.inside().contains(sp.position())) {
+                        sp.displayClientMessage(Component.translatable("message.dusklegion.pyre_left",
+                                String.format(java.util.Locale.ROOT, "%d:%02d", secs / 60L, secs % 60L), room.step), true);
+                    }
+                }
+            }
+        } else if (!room.mobs.isEmpty() || room.pending > 0) {
+            for (UUID u : room.mobs) {
+                Entity e = level.getEntity(u);
+                if (e != null) {
+                    level.sendParticles(ParticleTypes.ASH, e.getX(), e.getY() + 1.0D, e.getZ(), 20, 0.3D, 0.6D, 0.3D, 0.0D);
+                    e.discard();
+                }
+            }
+            room.mobs.clear();
+            room.pending = 0;
+            EMERGING.remove(key(d, index));
+            if (room.step > 0) {
+                tell(inside, "message.dusklegion.pyre_held");
+                DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {}: the pyre is held ({}%)", d.id, index, room.step);
+            }
+        }
+    }
+
+    /** A brazier of a lightless hall, lit or cold. */
+    private static void brazier(ServerLevel level, BlockPos p, Dungeon.Room room, boolean lit) {
+        BlockPos at = new BlockPos(p.getX(), room.floorY + 1, p.getZ());
+        level.setBlock(at, Blocks.CAMPFIRE.defaultBlockState().setValue(net.minecraft.world.level.block.CampfireBlock.LIT, lit), 2 | 16);
+    }
+
+    /**
+     * The lightless hall: dark to everyone in it until its four braziers are kindled (stand by one for two seconds), and
+     * the dead come unseen out of the dark meanwhile.
+     */
+    private static void lightless(ServerLevel level, Dungeon d, Dungeon.Room room, int index, List<ServerPlayer> inside, long now) {
+        if (room.step >= 4 || now % 5L != 0L) {
+            return;
+        }
+        List<BlockPos> bs = DungeonBuilder.braziers(room);
+        for (ServerPlayer sp : inside) {
+            if (!room.inside().contains(sp.position())) {
+                continue;
+            }
+            sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 60, 0, false, false));
+            for (int k = 0; k < bs.size(); k++) {
+                BlockPos b = bs.get(k);
+                if ((room.order.length == 4 && room.order[k] == 1) || sp.distanceToSqr(b.getX() + 0.5D, sp.getY(), b.getZ() + 0.5D) > 2.6D * 2.6D) {
+                    continue;
+                }
+                String key = "kindle" + d.id + ":" + index + ":" + k;
+                long prog = TOLD.getOrDefault(key, 0L) + 5L;
+                TOLD.put(key, prog);
+                level.sendParticles(ParticleTypes.SMALL_FLAME, b.getX() + 0.5D, room.floorY + 1.4D, b.getZ() + 0.5D, 3, 0.2D, 0.1D, 0.2D, 0.01D);
+                if (prog >= 40L) {
+                    if (room.order.length != 4) {
+                        room.order = new int[4];
+                    }
+                    room.order[k] = 1;
+                    room.step++;
+                    TOLD.remove(key);
+                    brazier(level, b, room, true);
+                    level.playSound(null, b, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.2F, 0.8F);
+                    level.sendParticles(ParticleTypes.FLAME, b.getX() + 0.5D, room.floorY + 1.6D, b.getZ() + 0.5D, 30, 0.3D, 0.5D, 0.3D, 0.05D);
+                    DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {}: a brazier is kindled ({}/4)", d.id, index, room.step);
+                    if (room.step >= 4) {
+                        for (ServerPlayer o : inside) {
+                            o.removeEffect(net.minecraft.world.effect.MobEffects.DARKNESS);
+                        }
+                        tell(inside, "message.dusklegion.lightless_done");
+                    }
+                }
+            }
+        }
+        // the dead keep to the dark while it lasts
+        for (UUID u : room.mobs) {
+            if (level.getEntity(u) instanceof Mob m && m.isAlive()) {
+                LivingEntity mt = m.getTarget();
+                if (mt == null || m.distanceTo(mt) > 4.0D) {
+                    m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY, 10, 0, false, false));
+                }
+            }
+        }
+    }
+
     /** A seal pillar's lamp, lit or dark. */
     private static void lamp(ServerLevel level, Dungeon.Room room, BlockPos pillar, boolean lit) {
         level.setBlock(new BlockPos(pillar.getX(), room.floorY + 2, pillar.getZ()),
@@ -550,6 +696,9 @@ public final class DungeonRun {
                 case Dungeon.Room.HOLD -> "hold";
                 case Dungeon.Room.BALCONY -> "balcony";
                 case Dungeon.Room.SEALS -> "seals";
+                case Dungeon.Room.PYRE -> "pyre";
+                case Dungeon.Room.MIRROR -> "mirror";
+                case Dungeon.Room.LIGHTLESS -> "lightless";
                 default -> "hall";
             };
             sp.displayClientMessage(Component.translatable("message.dusklegion.ahead", Component.translatable("hall.dusklegion." + kind)), true);
@@ -566,7 +715,8 @@ public final class DungeonRun {
         for (int[] o : new int[][]{{1, 1}, {-1, 1}, {1, -1}, {-1, -1}, {2, 0}, {0, 2}, {-2, 0}, {0, -2}}) {
             BlockPos p = new BlockPos(c.getX() + o[0], room.floorY + 1, c.getZ() + o[1]);
             if (level.getBlockState(p).isAir()) {
-                DungeonBuilder.cache(level, p.getX(), p.getY(), p.getZ(), d.tier, room.kind == Dungeon.Room.SEALS ? 2 : 1);
+                DungeonBuilder.cache(level, p.getX(), p.getY(), p.getZ(), d.tier,
+                        room.kind == Dungeon.Room.SEALS || room.kind == Dungeon.Room.PYRE || room.kind == Dungeon.Room.MIRROR ? 2 : 1);
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, p.getX() + 0.5D, p.getY() + 1.0D, p.getZ() + 0.5D,
                         10, 0.3D, 0.3D, 0.3D, 0.0D);
                 break;
@@ -803,6 +953,51 @@ public final class DungeonRun {
                     tell(inside, "message.dusklegion.seals");
                 }
                 case Dungeon.Room.BALCONY -> tell(inside, "message.dusklegion.balcony");
+                case Dungeon.Room.PYRE -> {
+                    count = 0;
+                    room.timer = now + pyreTicks(t);
+                    room.step = 100;
+                    room.spoiled = false;
+                    tell(inside, "message.dusklegion.pyre");
+                }
+                case Dungeon.Room.LIGHTLESS -> {
+                    room.step = 0;
+                    room.order = new int[4];
+                    for (BlockPos p : DungeonBuilder.braziers(room)) {
+                        brazier(level, p, room, false);
+                    }
+                    tell(inside, "message.dusklegion.lightless");
+                }
+                case Dungeon.Room.MIRROR -> {
+                    // the gate shows you your own legion: shadows of the kinds you have out, turned against you
+                    List<String> kinds = new ArrayList<>();
+                    for (ServerPlayer sp : inside) {
+                        for (com.dusklegion.data.LegionRecord lr : com.dusklegion.data.DuskData.profile(sp.server, sp.getUUID()).legion) {
+                            if (lr.deployed && !kinds.contains(lr.type) && EntityType.byString(lr.type).isPresent()) {
+                                kinds.add(lr.type);
+                            }
+                        }
+                    }
+                    if (!kinds.isEmpty()) {
+                        java.util.Collections.shuffle(kinds, new java.util.Random(now));
+                        int n = Math.min(kinds.size() + 1, 3 + t.ordinal());
+                        for (int k = 0; k < n; k++) {
+                            BlockPos at = spot(level, room);
+                            Mob m = summon(level, d, room, kinds.get(k % kinds.size()), false, at, inside);
+                            if (m != null) {
+                                room.mobs.add(m.getUUID());
+                                m.getPersistentData().putBoolean("dusklegion_reflection", true);
+                                m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 100000, 0, false, false));
+                                m.setCustomName(Component.translatable("role.dusklegion.reflection", m.getType().getDescription()));
+                                m.setCustomNameVisible(true);
+                                level.sendParticles(ParticleTypes.REVERSE_PORTAL, m.getX(), m.getY() + m.getBbHeight() * 0.5D, m.getZ(), 30,
+                                        m.getBbWidth() * 0.5D, m.getBbHeight() * 0.4D, m.getBbWidth() * 0.5D, 0.05D);
+                            }
+                        }
+                        count = Math.max(0, count / 2);
+                    }
+                    tell(inside, "message.dusklegion.mirror");
+                }
                 case Dungeon.Room.TREASURE -> count = 2 + t.ordinal();
                 default -> {
                 }
@@ -833,6 +1028,9 @@ public final class DungeonRun {
             case Dungeon.Room.HOLD -> ", a hall to hold";
             case Dungeon.Room.BALCONY -> ", archers above";
             case Dungeon.Room.SEALS -> ", the seals";
+            case Dungeon.Room.PYRE -> ", the pyre";
+            case Dungeon.Room.MIRROR -> ", the mirror hall";
+            case Dungeon.Room.LIGHTLESS -> ", the lightless hall";
             case Dungeon.Room.TREASURE -> ", a guarded treasure room";
             default -> "";
         };
@@ -884,6 +1082,9 @@ public final class DungeonRun {
         } else {
             boost(m, Attributes.MAX_HEALTH, HP_ID, tier * 0.2D, AttributeModifier.Operation.MULTIPLY_TOTAL);
             boost(m, Attributes.ATTACK_DAMAGE, DMG_ID, tier * 0.12D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            if (room.kind != Dungeon.Room.MIRROR) {
+                GateRoles.assign(m, d.tier, level.random);
+            }
         }
         // the gate's omens
         if (Omen.FRENZIED.in(d.omens)) {

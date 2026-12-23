@@ -40,7 +40,7 @@ import java.util.UUID;
  * him to be jumped.
  */
 public class Nhaal extends GateBoss {
-    public static final int SWEEP = 1, IMPALE = 2, GRASP = 3, BLINK = 4, LEGION = 5, STARFALL = 6, ECLIPSE = 7, NOVA = 8;
+    public static final int SWEEP = 1, IMPALE = 2, GRASP = 3, BLINK = 4, LEGION = 5, STARFALL = 6, ECLIPSE = 7, NOVA = 8, DECREE = 9, THORNS = 10;
     private static final List<BossAttack> MOVES = List.of(
             new BossAttack(SWEEP, 18, 4, 16, 50, 0.0F, 6.0F, 0, 6),
             new BossAttack(IMPALE, 20, 20, 14, 110, 4.0F, 20.0F, 0, 5),
@@ -49,7 +49,11 @@ public class Nhaal extends GateBoss {
             new BossAttack(LEGION, 30, 10, 16, 400, 0.0F, 30.0F, 1, 2),
             new BossAttack(STARFALL, 20, 40, 16, 220, 0.0F, 30.0F, 1, 3),
             new BossAttack(ECLIPSE, 50, 6, 20, 300, 0.0F, 30.0F, 2, 3),
-            new BossAttack(NOVA, 20, 40, 16, 200, 0.0F, 14.0F, 2, 3));
+            new BossAttack(NOVA, 20, 40, 16, 200, 0.0F, 14.0F, 2, 3),
+            // the sovereign's decree: everything is dragged toward him for a breath and a half, then the dark bursts from him
+            new BossAttack(DECREE, 30, 6, 20, 280, 0.0F, 16.0F, 1, 3),
+            // a crown of thorns: the floor round him in squares, black spikes up through half of them, then the other half
+            new BossAttack(THORNS, 16, 40, 16, 260, 0.0F, 30.0F, 2, 3));
     private static final UUID RAGE_SPEED = UUID.fromString("0a9b8c7d-6e5f-4a3b-9c2d-1e0f2a3b4c5d");
     private static final float[] PHASES = {0.66F, 0.33F};
     private static final int KNIGHT_LIFE = 20 * 30;
@@ -101,6 +105,50 @@ public class Nhaal extends GateBoss {
     protected void perform(BossAttack a, int t, @Nullable LivingEntity target) {
         Vec3 pos = position();
         switch (a.id()) {
+            case DECREE -> {
+                if (t == 0) {
+                    warnCircle(pos, 6.0F, a.windup());
+                    sound(SoundEvents.WARDEN_SONIC_CHARGE, 1.6F, 0.5F);
+                } else if (t < a.windup()) {
+                    // the pull: run against it to get out of the circle in time
+                    for (LivingEntity e : victims(getBoundingBox().inflate(14.0D, 3.0D, 14.0D))) {
+                        Vec3 in = pos.subtract(e.position());
+                        double d = Math.max(0.5D, in.horizontalDistance());
+                        if (d < 14.0D) {
+                            double f = 0.07D * (1.0D - d / 16.0D);
+                            e.setDeltaMovement(e.getDeltaMovement().add(in.x / d * f, 0.0D, in.z / d * f));
+                            e.hurtMarked = true;
+                        }
+                    }
+                    if (t % 3 == 0) {
+                        for (int i = 0; i < 12; i++) {
+                            double ang = i * Math.PI / 6.0D + t * 0.1D, r = 13.0D - t * 0.35D;
+                            burst(ParticleTypes.SQUID_INK, pos.add(Math.cos(ang) * r, 0.3D, Math.sin(ang) * r), 1, 0.1D, 0.0D);
+                        }
+                    }
+                } else if (t == a.windup()) {
+                    hitCircle(pos, 6.0F, 1.8F, 1.8D);
+                    burst(ParticleTypes.SCULK_SOUL, pos.add(0.0D, 1.0D, 0.0D), 60, 3.0D, 0.1D);
+                    burst(ParticleTypes.EXPLOSION, pos, 4, 2.0D, 0.0D);
+                    sound(SoundEvents.WARDEN_SONIC_BOOM, 1.6F, 0.6F);
+                }
+            }
+            case THORNS -> {
+                if (t == 0) {
+                    this.thornCentre = pos;
+                    thornsWarn(0, a.windup());
+                    sound(SoundEvents.WARDEN_DIG, 1.6F, 0.6F);
+                }
+                for (int w = 0; w < 3; w++) {
+                    int at = a.windup() + w * 16;
+                    if (t == at) {
+                        thornsHit(w % 2);
+                        if (w < 2) {
+                            thornsWarn((w + 1) % 2, 16);
+                        }
+                    }
+                }
+            }
             case SWEEP -> {
                 track(target, t, 8);
                 if (t == 8) {
@@ -284,6 +332,41 @@ public class Nhaal extends GateBoss {
 
     /** Somewhere open just behind his target (else null: he steps out where he went in). */
     @Nullable
+    private Vec3 thornCentre = Vec3.ZERO;
+
+    /** The thorn squares (3 by 3 blocks, out to 12 from him) of one parity, shown for so many ticks. */
+    private void thornsWarn(int parity, int ticks) {
+        for (int i = -4; i <= 4; i++) {
+            for (int j = -4; j <= 4; j++) {
+                if (Math.floorMod(i + j, 2) == parity && i * i + j * j <= 18) {
+                    Vec3 c = this.thornCentre.add(i * 3.0D, 0.0D, j * 3.0D - 1.5D);
+                    warnLine(c, 0.0F, 3.0F, 3.0F, ticks);
+                }
+            }
+        }
+    }
+
+    private void thornsHit(int parity) {
+        Vec3 c0 = this.thornCentre;
+        for (LivingEntity e : victims(new AABB(c0, c0).inflate(14.0D, 3.0D, 14.0D))) {
+            int i = (int) Math.floor((e.getX() - c0.x + 1.5D) / 3.0D), j = (int) Math.floor((e.getZ() - c0.z + 1.5D) / 3.0D);
+            if (Math.floorMod(i + j, 2) == parity && i * i + j * j <= 18) {
+                hurtOne(e, 1.3F, 0.0D);
+                e.setDeltaMovement(e.getDeltaMovement().add(0.0D, 0.7D, 0.0D));
+                e.hurtMarked = true;
+            }
+        }
+        for (int i = -4; i <= 4; i++) {
+            for (int j = -4; j <= 4; j++) {
+                if (Math.floorMod(i + j, 2) == parity && i * i + j * j <= 18) {
+                    burst(ParticleTypes.SCULK_SOUL, c0.add(i * 3.0D, 0.2D, j * 3.0D), 3, 0.9D, 0.08D);
+                }
+            }
+        }
+        sound(SoundEvents.POINTED_DRIPSTONE_LAND, 1.6F, 0.5F);
+        sound(SoundEvents.WARDEN_ATTACK_IMPACT, 1.2F, 0.7F);
+    }
+
     private Vec3 behind(@Nullable LivingEntity target) {
         if (target == null) {
             return null;

@@ -127,6 +127,30 @@ public final class SystemWindows {
                 }
                 life = 6500L;
             }
+            case SystemPacket.BOND -> {
+                // a = bond id, n = its ordinal
+                com.dusklegion.shadow.Bonds.Bond bond = com.dusklegion.shadow.Bonds.Bond.byId(m.a());
+                head = "system.dusklegion.head.bond";
+                l.add(line("system.dusklegion.bond_found"));
+                l.add(big(Component.translatable("bond.dusklegion." + m.a()), 0xFFD27A));
+                if (bond != null) {
+                    Component pair = bond.b == null
+                            ? Component.translatable("system.dusklegion.bond_pair_any", Component.translatable("calling.dusklegion." + bond.a.id))
+                            : Component.translatable("system.dusklegion.bond_pair", Component.translatable("calling.dusklegion." + bond.a.id),
+                            Component.translatable("calling.dusklegion." + bond.b.id));
+                    l.add(new Line(pair, CYAN, 1.0F));
+                }
+                l.add(line("bond.dusklegion." + m.a() + ".desc"));
+                life = 7000L;
+            }
+            case SystemPacket.HORDE -> {
+                head = "system.dusklegion.head.warning";
+                warn = true;
+                l.add(line("system.dusklegion.horde"));
+                l.add(big(Component.translatable("system.dusklegion.horde_big"), RED));
+                l.add(line("system.dusklegion.horde_hint"));
+                life = 6000L;
+            }
             case SystemPacket.GIFT -> {
                 head = "system.dusklegion.head.notice";
                 l.add(line("system.dusklegion.gift"));
@@ -209,13 +233,26 @@ public final class SystemWindows {
     private static void window(GuiGraphics g, Font font, Win w, long age, int width, int height) {
         float a = age < IN ? age / (float) IN : age > w.life - OUT ? Math.max(0.0F, (w.life - age) / (float) OUT) : 1.0F;
         float grow = age < IN ? 0.92F + 0.08F * (age / (float) IN) : 1.0F;
-        int textW = 120;
+        // long lines (a Bond Art's description) wrap to the screen instead of running off it
+        int maxW = Math.max(160, Math.min(width - 60, 320));
+        java.util.List<Line> lines = new java.util.ArrayList<>();
         for (Line l : w.lines) {
+            if (font.width(l.text) * l.scale <= maxW) {
+                lines.add(l);
+                continue;
+            }
+            for (net.minecraft.network.chat.FormattedText part : font.getSplitter().splitLines(l.text, (int) (maxW / l.scale),
+                    net.minecraft.network.chat.Style.EMPTY)) {
+                lines.add(new Line(Component.literal(part.getString()), l.color, l.scale));
+            }
+        }
+        int textW = 120;
+        for (Line l : lines) {
             textW = Math.max(textW, (int) (font.width(l.text) * l.scale));
         }
         int pw = textW + 36;
         int ph = 26;
-        for (Line l : w.lines) {
+        for (Line l : lines) {
             ph += (int) (11 * l.scale) + 2;
         }
         ph += 6;
@@ -239,7 +276,7 @@ public final class SystemWindows {
         spaced(g, font, head, hx + 16, y + 9, al | border);
         g.fill(x0 + 10, y + 22, x1 - 10, y + 23, ((int) (a * 120) << 24) | border);
         int ly = y + 28;
-        for (Line l : w.lines) {
+        for (Line l : lines) {
             g.pose().pushPose();
             g.pose().translate(cx, ly, 0.0F);
             g.pose().scale(l.scale, l.scale, 1.0F);

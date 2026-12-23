@@ -110,3 +110,36 @@ def has_post(bones):
         if ax.min() <= 0.012 and ax.max() >= -0.012 and -0.03 <= ay.max() <= 0.008:
             return True
     return False
+
+
+def hip_clear(bones, margin=0.35):
+    """Is the hip camera (idle_view) outside every cube of the gun, by a margin? (None if the gun has no idle view.)"""
+    v = bone_view(bones, 'idle_view')
+    if v is None:
+        return None
+    eye = v[0]
+    for name, _c, pts in G.world_cubes(bones):
+        if any(k in name.lower() for k in ('hand', 'view', 'camera')):
+            continue
+        lo, hi = pts.min(0) - margin, pts.max(0) + margin
+        if (lo <= eye).all() and (eye <= hi).all():
+            return False
+    return True
+
+
+def hip_crowd(bones, dz=4.0, dy=1.2, dx=2.0):
+    """How much of the gun (cubic pixels) sits just in front of the hip camera, where it would fill the screen: TaCZ's own
+    guns have none. None if the gun has no idle view."""
+    v = bone_view(bones, 'idle_view')
+    if v is None:
+        return None
+    eye = v[0]
+    lo_b = np.array([eye[0] - dx, eye[1] - dy, eye[2] - dz])
+    hi_b = np.array([eye[0] + dx, eye[1] + 3.0, eye[2] + 0.5])
+    total = 0.0
+    for name, _c, pts in G.world_cubes(bones):
+        if any(k in name.lower() for k in ('hand', 'view', 'camera', 'sight')):
+            continue
+        ov = np.clip(np.minimum(pts.max(0), hi_b) - np.maximum(pts.min(0), lo_b), 0, None)
+        total += float(ov.prod())
+    return total

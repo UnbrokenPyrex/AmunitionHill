@@ -40,6 +40,95 @@ public final class TycoonApi {
         return Ranks.rankFor(Bank.get(player.server).account(player.getUUID()).lifetime);
     }
 
+    /** The caller of a Dusk Legion shadow (its kills are theirs), if they are online. */
+    @javax.annotation.Nullable
+    public static ServerPlayer shadowOwner(net.minecraft.world.entity.Entity e) {
+        net.minecraft.nbt.CompoundTag t = e.getPersistentData().getCompound("dusklegion_shadow");
+        if (!t.hasUUID("Owner") || e.getServer() == null) {
+            return null;
+        }
+        return e.getServer().getPlayerList().getPlayer(t.getUUID("Owner"));
+    }
+
+    /** Is this a TaCZ gun? */
+    public static boolean isGun(net.minecraft.world.item.ItemStack stack) {
+        return com.tacztycoon.entity.enemy.EnemyGuns.isGun(stack);
+    }
+
+    /** Is the player in a horde or wave fight right now (on its list)? */
+    public static boolean inWave(ServerPlayer player) {
+        return com.tacztycoon.wave.WaveManager.waveOf(player) != null;
+    }
+
+    /**
+     * A mob of another mod (a Dusk Legion shadow) holding a TaCZ gun fights with it: called every tick while it has a target
+     * in sight. Short bursts with a pause between, the magazine topped up by hand when it runs dry (half a second's reload
+     * and more), the bolt worked when the gun asks. Its state rides in its persistent data.
+     */
+    public static void armedTick(net.minecraft.world.entity.Mob mob, net.minecraft.world.entity.LivingEntity target) {
+        net.minecraft.world.item.ItemStack gun = mob.getMainHandItem();
+        if (!com.tacztycoon.entity.enemy.EnemyGuns.isGun(gun) || !com.tacztycoon.entity.enemy.EnemyGuns.usable()) {
+            return;
+        }
+        net.minecraft.nbt.CompoundTag st = mob.getPersistentData().getCompound("tacztycoon_armed");
+        if (!st.getBoolean("Drawn") || st.getInt("Item") != System.identityHashCode(gun.getItem())) {
+            com.tacztycoon.entity.enemy.EnemyGuns.ready(mob);
+            st.putBoolean("Drawn", true);
+            st.putInt("Item", System.identityHashCode(gun.getItem()));
+            st.putInt("Pause", 10);
+        }
+        int pause = st.getInt("Pause");
+        if (pause > 0) {
+            st.putInt("Pause", pause - 1);
+            mob.getPersistentData().put("tacztycoon_armed", st);
+            return;
+        }
+        int burst = st.getInt("Burst");
+        if (burst <= 0) {
+            burst = 3 + mob.getRandom().nextInt(4);
+        }
+        com.tacztycoon.entity.enemy.EnemyGuns.aim(mob, true);
+        net.minecraft.world.phys.Vec3 from = mob.getEyePosition();
+        net.minecraft.world.phys.Vec3 d = target.position().add(0, target.getBbHeight() * 0.6D, 0).subtract(from);
+        double flat = Math.sqrt(d.x * d.x + d.z * d.z);
+        float yaw = (float) (net.minecraft.util.Mth.atan2(d.z, d.x) * net.minecraft.util.Mth.RAD_TO_DEG) - 90.0F;
+        float pitch = (float) -(net.minecraft.util.Mth.atan2(d.y, flat) * net.minecraft.util.Mth.RAD_TO_DEG);
+        yaw += (float) mob.getRandom().triangle(0.0D, 1.2D);
+        pitch += (float) mob.getRandom().triangle(0.0D, 0.8D);
+        mob.setYRot(yaw);
+        mob.setYHeadRot(yaw);
+        mob.setYBodyRot(yaw);
+        mob.setXRot(pitch);
+        switch (com.tacztycoon.entity.enemy.EnemyGuns.shoot(mob, pitch, yaw)) {
+            case "SUCCESS" -> {
+                if (--burst <= 0) {
+                    st.putInt("Pause", 14 + mob.getRandom().nextInt(16));
+                }
+            }
+            case "NO_AMMO" -> {
+                com.tacztycoon.entity.enemy.EnemyGuns.refill(gun);
+                st.putInt("Pause", 30 + mob.getRandom().nextInt(15));
+                com.tacztycoon.entity.enemy.EnemyGuns.aim(mob, false);
+            }
+            case "NEED_BOLT" -> com.tacztycoon.entity.enemy.EnemyGuns.bolt(mob);
+            case "NOT_DRAW", "NOT_GUN", "ERROR" -> {
+                st.putBoolean("Drawn", false);
+                st.putInt("Pause", 10);
+            }
+            default -> {
+            }
+        }
+        st.putInt("Burst", burst);
+        mob.getPersistentData().put("tacztycoon_armed", st);
+    }
+
+    /** Lower the gun (no target any more). */
+    public static void armedRest(net.minecraft.world.entity.Mob mob) {
+        if (mob.getPersistentData().contains("tacztycoon_armed")) {
+            com.tacztycoon.entity.enemy.EnemyGuns.aim(mob, false);
+        }
+    }
+
     /** The player's balance, in cents. */
     public static long balance(ServerPlayer player) {
         return Bank.get(player.server).account(player.getUUID()).balance;

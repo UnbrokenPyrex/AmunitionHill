@@ -28,6 +28,20 @@ public class HollowChoirModel extends HierarchicalModel<HollowChoir> {
             .addAnimation("head", Anim.rot(0, 0, 0, 0, 1.4F, -30, 0, 0, 1.6F, 10, 0, 0, 2.6F, 0, 0, 0))
             .addAnimation("torso", Anim.rot(0, 0, 0, 0, 1.4F, -15, 0, 0, 1.6F, 15, 0, 0, 2.6F, 0, 0, 0))
             .build();
+    // arms flung wide, turning slowly with the beams
+    static final AnimationDefinition CANON = Anim.of(4.8F)
+            .addAnimation("sleeve_r", Anim.rot(0, 0, 0, 0, 0.9F, -20, 0, 95, 4.0F, -20, 0, 95, 4.8F, 0, 0, 0))
+            .addAnimation("sleeve_l", Anim.rot(0, 0, 0, 0, 0.9F, -20, 0, -95, 4.0F, -20, 0, -95, 4.8F, 0, 0, 0))
+            .addAnimation("head", Anim.rot(0, 0, 0, 0, 0.9F, -25, 0, 0, 4.0F, -25, 0, 0, 4.8F, 0, 0, 0))
+            .addAnimation("body_root", Anim.rot(0, 0, 0, 0, 1.0F, 0, 0, 0, 4.0F, 0, 180, 0, 4.8F, 0, 180, 0))
+            .build();
+    // hands to her face, singing over you; the circles burst at 3.5 s
+    static final AnimationDefinition DIRGE = Anim.of(4.3F)
+            .addAnimation("sleeve_r", Anim.rot(0, 0, 0, 0, 0.8F, -130, 0, -30, 3.4F, -130, 0, -30, 3.5F, -60, 0, 80, 4.3F, 0, 0, 0))
+            .addAnimation("sleeve_l", Anim.rot(0, 0, 0, 0, 0.8F, -130, 0, 30, 3.4F, -130, 0, 30, 3.5F, -60, 0, -80, 4.3F, 0, 0, 0))
+            .addAnimation("head", Anim.rot(0, 0, 0, 0, 0.8F, 20, 0, 0, 3.4F, 20, 0, 0, 3.5F, -35, 0, 0, 4.3F, 0, 0, 0))
+            .addAnimation("torso", Anim.rot(0, 0, 0, 0, 0.8F, 15, 0, 0, 3.4F, 15, 0, 0, 3.5F, -20, 0, 0, 4.3F, 0, 0, 0))
+            .build();
     // arms crossed, and she is gone at 0.7 s
     static final AnimationDefinition BLINK = Anim.of(1.3F)
             .addAnimation("sleeve_r", Anim.rot(0, 0, 0, 0, 0.6F, -70, 0, -60, 0.8F, -70, 0, -60, 1.3F, 0, 0, 0))
@@ -108,6 +122,8 @@ public class HollowChoirModel extends HierarchicalModel<HollowChoir> {
         this.animate(e.anims[HollowChoir.HYMN], HYMN, age);
         this.animate(e.anims[HollowChoir.SILENCE], SILENCE, age);
         this.animate(e.anims[HollowChoir.WRAITHS], WRAITHS, age);
+        this.animate(e.anims[HollowChoir.CANON], CANON, age);
+        this.animate(e.anims[HollowChoir.DIRGE], DIRGE, age);
         this.animate(e.anims[GateBoss.STAGGER], STAGGER, age);
         this.animate(e.anims[GateBoss.RAGE], RAGE, age);
         this.animate(e.anims[GateBoss.SPAWN], RAGE, age);

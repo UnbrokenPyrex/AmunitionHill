@@ -77,6 +77,25 @@ public final class ShadowEvents {
     public static void onTarget(LivingChangeTargetEvent event) {
         if (Shadows.isShadow(event.getEntity()) && event.getNewTarget() != null && !Shadows.mayAttack(event.getEntity(), event.getNewTarget())) {
             event.setCanceled(true);
+            return;
+        }
+        // village defenders (iron golems, Guard Villagers' guards, Villager Recruits, tamed beasts) leave a caller's
+        // shadows be unless a shadow struck them first: the legion is not a raid
+        if (!Shadows.isShadow(event.getEntity()) && event.getNewTarget() instanceof Mob tm && Shadows.isShadow(tm) && !Shadows.isTransient(tm)
+                && !(event.getEntity() instanceof net.minecraft.world.entity.monster.Enemy) && !event.getEntity().level().isClientSide) {
+            LivingEntity by = event.getEntity().getLastHurtByMob();
+            boolean provoked = by != null && Shadows.isShadow(by) && event.getEntity().tickCount - event.getEntity().getLastHurtByMobTimestamp() < 200;
+            if (!provoked) {
+                event.setCanceled(true);
+                return;
+            }
+        }
+        // a foe held by a Challenge has eyes only for its challenger
+        if (!Shadows.isShadow(event.getEntity()) && event.getNewTarget() != null && !event.getEntity().level().isClientSide) {
+            java.util.UUID by = Threat.tauntedBy(event.getEntity(), event.getEntity().level().getGameTime());
+            if (by != null && !by.equals(event.getNewTarget().getUUID())) {
+                event.setCanceled(true);
+            }
         }
     }
 
@@ -90,6 +109,11 @@ public final class ShadowEvents {
             return;
         }
         if (attacker == null || attacker == victim) {
+            return;
+        }
+        if (victim instanceof Mob vm && Shadows.isShadow(vm) && !Shadows.isTransient(vm) && !Shadows.allied(attacker, vm)
+                && !victim.level().isClientSide && Callings.dodge(vm, event.getSource())) {
+            event.setCanceled(true);
             return;
         }
         if (Shadows.isShadow(attacker) && !Shadows.mayAttack(attacker, victim)) {
@@ -112,8 +136,46 @@ public final class ShadowEvents {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHurt(LivingHurtEvent event) {
         Entity attacker = event.getSource().getEntity();
+        LivingEntity victim = event.getEntity();
+        if (victim.level().isClientSide) {
+            return;
+        }
+        long now = victim.level().getGameTime();
+        float amount = event.getAmount();
         if (attacker != null && Shadows.isShadow(attacker)) {
-            event.setAmount(event.getAmount() * Shadows.multiplier(attacker));
+            amount *= Shadows.multiplier(attacker);
+        }
+        // callings: a Reaver's frenzy, a Stalker's back-stab, a Herald's banner, marks and hexes; a Bulwark's guard, an Aegis
+        if (attacker instanceof LivingEntity la && (Shadows.isShadow(la) || la instanceof Player) && !Shadows.allied(la, victim)) {
+            amount = Callings.outgoing(la, victim, amount, now);
+        }
+        if (Shadows.isShadow(victim) || victim instanceof Player) {
+            amount = Callings.incoming(victim, amount, now);
+        }
+        event.setAmount(amount);
+    }
+
+    /** After every change to a blow: hatred in the foe it landed on, rage for a Reaver. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onHurtAfter(LivingHurtEvent event) {
+        LivingEntity victim = event.getEntity();
+        Entity attacker = event.getSource().getEntity();
+        float amount = event.getAmount();
+        if (victim.level().isClientSide || amount <= 0.0F || event.isCanceled()) {
+            return;
+        }
+        long now = victim.level().getGameTime();
+        if (victim instanceof Mob && !Shadows.isShadow(victim) && attacker instanceof LivingEntity la) {
+            if (Shadows.isShadow(la) || la instanceof ServerPlayer sp && (Threat.tracked(victim)
+                    || DuskData.profile(sp.server, sp.getUUID()).deployedCount() > 0)) {
+                Threat.add(victim, la, amount, now);
+            }
+        }
+        if (attacker instanceof Mob am && Shadows.isShadow(am) && !Shadows.isTransient(am)) {
+            Callings.dealt(am, victim, amount, now);
+        }
+        if (victim instanceof Mob vm && Shadows.isShadow(vm) && !Shadows.isTransient(vm)) {
+            Callings.taken(vm, amount);
         }
     }
 
@@ -190,8 +252,17 @@ public final class ShadowEvents {
             return;
         }
         Entity killer = event.getSource().getEntity();
+        if (dead instanceof Mob dm && Shadows.isShadow(dm) && !Shadows.isTransient(dm) && Callings.rescue(dm, dead.level().getGameTime())) {
+            event.setCanceled(true);
+            return;
+        }
+        Threat.forget(dead.getUUID());
+        Callings.forget(dead.getUUID());
         if (killer != null && Shadows.isShadow(killer) && !Shadows.isShadow(dead)) {
             credit(killer, dead);
+            if (killer instanceof Mob km && !Shadows.isTransient(km)) {
+                Callings.killed(km);
+            }
         }
         if (!Shadows.isShadow(dead)) {
             return;
@@ -315,7 +386,8 @@ public final class ShadowEvents {
     public static void onStartTracking(PlayerEvent.StartTracking event) {
         if (Shadows.isShadow(event.getTarget()) && event.getEntity() instanceof ServerPlayer sp) {
             UUID o = Shadows.owner(event.getTarget());
-            DLNetwork.sendTo(sp, new ShadowInfoPacket(event.getTarget().getId(), true, sp.getUUID().equals(o), Shadows.rank(event.getTarget())));
+            DLNetwork.sendTo(sp, new ShadowInfoPacket(event.getTarget().getId(), true, sp.getUUID().equals(o), Shadows.rank(event.getTarget()),
+                    event.getTarget() instanceof Mob tm && !Shadows.isTransient(tm) ? Callings.of(tm).ordinal() : -1));
         }
     }
 
@@ -397,12 +469,20 @@ public final class ShadowEvents {
         if (sp.tickCount % 20 == 7) {
             com.dusklegion.nature.Gifts.tick(sp);
         }
+        if (sp.tickCount % 10 == 3) {
+            Bonds.tick(sp);
+            Legion.hordeCheck(sp);
+        }
     }
 
     @SubscribeEvent
     public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
         if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) {
             com.dusklegion.nature.Arts.runDue();
+            net.minecraft.server.MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+            if (server != null && server.getTickCount() % 10 == 0) {
+                Threat.tick(server);
+            }
         }
     }
 
@@ -410,6 +490,9 @@ public final class ShadowEvents {
     public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
         com.dusklegion.nature.Arts.clear();
         Mind.clear();
+        Threat.clear();
+        Callings.clear();
+        Bonds.clear();
     }
 
     /** Touching your own shadow uses its gift (sneak to touch it the ordinary way); other players cannot use your shadows. */
@@ -424,7 +507,21 @@ public final class ShadowEvents {
             event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
             return;
         }
+        net.minecraft.world.item.ItemStack inHand = sp.getMainHandItem();
         if (sp.isShiftKeyDown()) {
+            // sneaking with an empty hand: an armed shadow hands its gun back
+            if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && inHand.isEmpty()
+                    && com.dusklegion.compat.TycoonBridge.isGun(mob.getMainHandItem())) {
+                disarm(sp, mob);
+                event.setCanceled(true);
+                event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            }
+            return;
+        }
+        if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && com.dusklegion.compat.TycoonBridge.isGun(inHand)) {
+            arm(sp, mob, inHand);
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
             return;
         }
         if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) {
@@ -447,6 +544,64 @@ public final class ShadowEvents {
             event.setCancellationResult(res);
             DuskData.dirty(sp.server);
         }
+    }
+
+    /** Creatures with hands for a gun. */
+    static boolean hasHands(Mob mob) {
+        return mob instanceof net.minecraft.world.entity.monster.Zombie || mob instanceof net.minecraft.world.entity.monster.AbstractSkeleton
+                || mob instanceof net.minecraft.world.entity.monster.piglin.AbstractPiglin || mob instanceof net.minecraft.world.entity.monster.AbstractIllager
+                || mob instanceof net.minecraft.world.entity.monster.Witch || mob instanceof net.minecraft.world.entity.npc.AbstractVillager
+                || mob instanceof net.minecraft.world.entity.animal.allay.Allay || mob instanceof net.minecraft.world.entity.monster.Vex
+                || "tacztycoon".equals(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()).getNamespace());
+    }
+
+    /** Hand a shadow a TaCZ gun: it takes it (and gives back what it held) and fights with it, as a Deadeye unless told otherwise. */
+    public static void arm(ServerPlayer sp, Mob mob, net.minecraft.world.item.ItemStack gun) {
+        LegionRecord r = Legion.recordOf(mob);
+        if (r == null) {
+            return;
+        }
+        if (!hasHands(mob)) {
+            sp.displayClientMessage(Component.translatable("message.dusklegion.no_hands", r.label()).withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        net.minecraft.world.item.ItemStack old = mob.getMainHandItem().copy();
+        mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, gun.copyWithCount(1));
+        mob.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0.0F);
+        gun.shrink(1);
+        if (!old.isEmpty()) {
+            net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(sp, old);
+        }
+        ShadowGunGoal.equip(mob);
+        if (r.calling < 0) {
+            Callings.set(mob, Calling.DEADEYE);
+            mob.getPersistentData().getCompound(Shadows.KEY).putInt("Natural", Calling.DEADEYE.ordinal());
+        }
+        Legion.stowState(mob, r);
+        sp.displayClientMessage(Component.translatable("message.dusklegion.armed", r.label(), mob.getMainHandItem().getHoverName())
+                .withStyle(ChatFormatting.GOLD), true);
+        DuskData.dirty(sp.server);
+        Ascension.syncLegion(sp);
+        DuskLegion.LOGGER.info("Dusk Legion: {} hands a shadow {} a gun ({})", sp.getScoreboardName(), r.type,
+                net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(mob.getMainHandItem().getItem()));
+    }
+
+    public static void disarm(ServerPlayer sp, Mob mob) {
+        LegionRecord r = Legion.recordOf(mob);
+        if (r == null) {
+            return;
+        }
+        net.minecraft.world.item.ItemStack gun = mob.getMainHandItem().copy();
+        mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(sp, gun);
+        if (r.calling < 0) {
+            Callings.set(mob, Calling.natural(mob));
+            mob.getPersistentData().getCompound(Shadows.KEY).putInt("Natural", Calling.natural(mob).ordinal());
+        }
+        Legion.stowState(mob, r);
+        sp.displayClientMessage(Component.translatable("message.dusklegion.disarmed", r.label(), gun.getHoverName()).withStyle(ChatFormatting.GRAY), true);
+        DuskData.dirty(sp.server);
+        Ascension.syncLegion(sp);
     }
 
     /** A shadow drinks a gate's sigil: so many kills' worth toward its next rank. */
@@ -527,6 +682,7 @@ public final class ShadowEvents {
     @SubscribeEvent
     public static void onForget(PlayerEvent.PlayerLoggedOutEvent event) {
         Lurk.forget(event.getEntity().getUUID());
+        Bonds.forget(event.getEntity().getUUID());
         com.dusklegion.nature.Gifts.forget(event.getEntity().getUUID());
     }
 }
