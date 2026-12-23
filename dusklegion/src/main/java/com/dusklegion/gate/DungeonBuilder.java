@@ -329,8 +329,9 @@ public final class DungeonBuilder {
             // a seal-stone in the middle, sandbag walls round it with gaps, and the floor marked where they come from
             BlockPos c = room.centre();
             set(level, c.getX(), room.floorY + 1, c.getZ(), Blocks.LODESTONE.defaultBlockState());
-            BlockState bag = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("tacztycoon", "sandbags")) instanceof net.minecraft.world.level.block.Block b
-                    && b != Blocks.AIR ? b.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState();
+            net.minecraft.world.level.block.Block sb = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+                    new net.minecraft.resources.ResourceLocation("tacztycoon", "sandbags"));
+            BlockState bag = sb != null && sb != Blocks.AIR ? sb.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState();
             for (int a = -3; a <= 3; a++) {
                 if (Math.abs(a) <= 1) {
                     continue;
