@@ -482,7 +482,9 @@ def _build(gid, spec, skeleton, parts_measure, theme, label=''):
     mb = sk.get('mag_box')
     grip_b = (parts_measure.get('grip') or {})
     # the fit: z(x) = c0 - s * x (the muzzle toward -z), y = y0 + s * (y - bore), x = s * (z - zc)
-    if kind == 'pistol' or not mb or 'mag' not in A or not grip_b:
+    # by the grip and the muzzle (far apart, so a steady fit; the magazine is cut free and set in the base's well
+    # anyway), or by the grip and the magazine where a spec asks for it
+    if kind == 'pistol' or not mb or 'mag' not in A or not grip_b or spec.get('fit', 'muzzle') == 'muzzle':
         zg = grip_b.get('z') if grip_b else None
         if zg is None:
             zg = (mb[2] + mb[5]) / 2 if mb else sk['body_box'][5] * 0.6
@@ -724,7 +726,8 @@ def _build(gid, spec, skeleton, parts_measure, theme, label=''):
     top_y = (jj.max() + 1) * q + vox.o[1]
     z_front = kk.min() * q + vox.o[2]
     z_back = (kk.max() + 1) * q + vox.o[2]
-    line_y = top_y + 0.25
+    # the sight line stands well clear of the receiver, as on a real gun: the eye looks along the top, not into it
+    line_y = top_y + (0.45 if kind == 'pistol' else 0.9)
     # the column heights along the gun on the centre line
     centre = vox.idx([0, 0, 0])[0]
     heights = {}

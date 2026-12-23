@@ -1311,6 +1311,10 @@ def build_custom_gun(gdef, sort):
     aim = GFA.aim_check(bones)
     if aim is None or aim[0] > 0.02 or not GFC.has_post(bones):
         raise SystemExit(f'{gid}: bad aim view (blocked={aim and round(aim[0], 3)}, post={GFC.has_post(bones)})')
+    # from the hip nothing may sit right in front of the camera (it would fill the screen)
+    crowd = GFC.hip_crowd(bones)
+    if GFC.hip_clear(bones) is False or (crowd or 0.0) > 0.5:
+        raise SystemExit(f'{gid}: crowds the hip view ({crowd and round(crowd, 2)})')
     CUSTOM_FILES[f'assets/{CUSTOM_NS}/geo_models/gun/{gid}_geo.json'] = geo
     CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/uv/{gid}.png'] = tex
     CUSTOM_IMAGES[f'assets/{CUSTOM_NS}/textures/gun/slot/{gid}.png'] = GFF.slot_icon(geo, tex)

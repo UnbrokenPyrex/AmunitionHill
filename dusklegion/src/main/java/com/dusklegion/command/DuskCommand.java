@@ -258,6 +258,8 @@ public final class DuskCommand {
                 }
             }
             com.dusklegion.shadow.Legion.setCalling(sp, r, idx, true);
+            DuskLegion.LOGGER.info("Dusk Legion: (admin) {}'s shadow {} takes the {} calling", sp.getScoreboardName(), r.type,
+                    idx < 0 ? "natural" : all[idx].id);
             i++;
         }
         com.dusklegion.data.DuskData.dirty(sp.server);
