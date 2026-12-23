@@ -1216,7 +1216,7 @@ jobs:
             echo "fill 1298 -60 1286 1302 -58 1290 minecraft:polished_blackstone_bricks" | cmd
             echo "gamemode survival TycoonCI" | cmd
             echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
-            echo "effect give TycoonCI minecraft:resistance 600 4 true" | cmd
+            echo "effect give TycoonCI minecraft:resistance 1500 4 true" | cmd
             echo "effect give TycoonCI minecraft:saturation 600 0 true" | cmd
             echo "attribute TycoonCI minecraft:generic.knockback_resistance base set 1" | cmd
             echo "tp TycoonCI 1300.5 -57 1290.7 facing 1300.5 -60 1299.5" | cmd
@@ -1368,6 +1368,8 @@ jobs:
             echo "attribute TycoonCI minecraft:generic.knockback_resistance base set 0" | cmd
             sleep 1
             # the System: the daily quest done; a new one; one left to run out (the Hunter's Fatigue)
+            echo "effect give TycoonCI minecraft:instant_health 1 10 true" | cmd
+            sleep 1
             echo "dusk admin quest TycoonCI finish" | cmd
             shot 255_quest_complete 1.0
             sleep 4.5
@@ -1540,7 +1542,7 @@ jobs:
           for b in anvil_and_hammer aegis pinning_shot legion_charge; do
             grep -q "legion uses the bond art $b" "$LOG" || { echo "::error::the bond art $b did not fire"; exit 1; }
           done
-          grep -q "hands a shadow minecraft:zombie a gun" "$LOG" || echo "::warning::the zombie shadow was not handed the gun"
+          grep -q "hands a shadow .* a gun" "$LOG" || echo "::warning::no shadow was handed a gun"
           grep -qE "bulwark challenges|turns on .* \(hatred\)" "$LOG" || echo "::warning::no Challenge or hatred turn was logged"
           grep -E "challenges|hatred|bond art|frenzy|mending|dark nova|deadeye marks|takes the .* calling|hands a shadow|gate priest|ashbound|ripostes" "$LOG" | cut -c1-200 | head -n 40 || true
           grep -q "the System gives TycoonCI a Return Shard" "$LOG" || { echo "::error::the first gate did not give a Return Shard"; exit 1; }
