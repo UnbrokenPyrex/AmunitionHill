@@ -38,8 +38,10 @@ public final class CallingMarks {
         Matrix4f m = ps.last().pose();
         Font font = mc.font;
         String s = String.valueOf(c.letter);
-        font.drawInBatch(s, -font.width(s) / 2.0F, 0.0F, c.color, false, m, event.getMultiBufferSource(), Font.DisplayMode.NORMAL,
-                0x70000000, event.getPackedLight());
+        // the game's own buffers, not the event's: a shadow is drawn through a tinting wrapper that only takes the
+        // entity vertex format, and text needs another
+        font.drawInBatch(s, -font.width(s) / 2.0F, 0.0F, c.color, false, m, mc.renderBuffers().bufferSource(),
+                Font.DisplayMode.NORMAL, 0x70000000, 0xF000F0);
         ps.popPose();
     }
 }

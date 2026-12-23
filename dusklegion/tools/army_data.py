@@ -15,7 +15,7 @@ CALLINGS = {
                'of each wound.'),
     'deadeye': ('Deadeye', 'The marksman. Keeps to the back, looses a lance of shadow at range (every third one a critical), and marks '
                 'the strongest foe in sight: the whole legion hits it a quarter harder. Hand it a TaCZ gun and it fights with it.'),
-    'mender': ('Mender', 'The healer. Keeps out of the fight and goes to whoever of its side is hurt worst: knits their wounds (yours '
+    'mender': ('Mender', 'The healer. Keeps back, fights only what comes close, and goes to whoever of its side is hurt worst: knits their wounds (yours '
                'too), sends out a mending wave when several are hurt, and once a minute pulls a shadow about to fall back at a '
                'third of its health. Foes take its healing amiss.'),
     'arcanist': ('Arcanist', 'The caster. Strengthens up to three of its side in the fight (strength and speed), hexes the foe it '

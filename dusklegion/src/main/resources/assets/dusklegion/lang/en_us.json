@@ -120,7 +120,7 @@
   "calling.dusklegion.herald": "Herald",
   "calling.dusklegion.herald.desc": "The banner (Wraith rank or better). Its side fights 15% harder and takes 10% less within ten blocks of it, and when the legion is in the thick of it, it calls the Legion Charge.",
   "calling.dusklegion.mender": "Mender",
-  "calling.dusklegion.mender.desc": "The healer. Keeps out of the fight and goes to whoever of its side is hurt worst: knits their wounds (yours too), sends out a mending wave when several are hurt, and once a minute pulls a shadow about to fall back at a third of its health. Foes take its healing amiss.",
+  "calling.dusklegion.mender.desc": "The healer. Keeps back, fights only what comes close, and goes to whoever of its side is hurt worst: knits their wounds (yours too), sends out a mending wave when several are hurt, and once a minute pulls a shadow about to fall back at a third of its health. Foes take its healing amiss.",
   "calling.dusklegion.reaver": "Reaver",
   "calling.dusklegion.reaver.desc": "The blade. Rage builds with every blow it gives and takes; full, it goes into a Frenzy: a war-cry that pulls the foes round it onto it, then eight seconds of quick strokes that hit 60% harder, cleave two more foes and drink part of each wound.",
   "calling.dusklegion.stalker": "Stalker",

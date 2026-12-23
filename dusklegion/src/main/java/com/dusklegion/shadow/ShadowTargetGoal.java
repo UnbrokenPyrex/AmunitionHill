@@ -42,8 +42,9 @@ public class ShadowTargetGoal extends Goal {
         if (chosen == null || !Shadows.mayAttack(mob, chosen) || mob.distanceToSqr(chosen) > 48.0D * 48.0D || Mind.riddenByOwner(mob)) {
             return false;
         }
-        // a Mender only answers what strikes it, and goes back to its work once it stops
-        if (!Shadows.isTransient(mob) && Callings.of(mob) == Calling.MENDER && mob.tickCount - mob.getLastHurtByMobTimestamp() > 100) {
+        // a Mender fights only what comes close (or strikes it), and goes back to its work once that is gone
+        if (!Shadows.isTransient(mob) && Callings.of(mob) == Calling.MENDER && chosen.distanceToSqr(mob) > 10.0D * 10.0D
+                && mob.tickCount - mob.getLastHurtByMobTimestamp() > 100) {
             return false;
         }
         // a guard does not chase far from its post
@@ -114,18 +115,20 @@ public class ShadowTargetGoal extends Goal {
             return self;
         }
         Calling calling = Shadows.isTransient(mob) ? Calling.REAVER : Callings.of(mob);
-        if (stance == Stance.STAND_DOWN || calling == Calling.MENDER) {
+        if (stance == Stance.STAND_DOWN) {
             return null;
         }
-        if (owner != null && post == null) {
+        boolean mender = calling == Calling.MENDER;
+        if (owner != null && post == null && !mender) {
             LivingEntity hit = owner.getLastHurtMob();
             if (hit != null && owner.tickCount - owner.getLastHurtMobTimestamp() < 200 && Shadows.mayAttack(mob, hit)) {
                 return hit;
             }
         }
         // hostiles round the caller (or the post, or the shadow itself with no caller about): those going for our side first
-        double r = stance == Stance.HUNT ? 32.0D : post != null ? 20.0D : 16.0D;
-        Vec3 c = post != null ? post : owner != null && owner.distanceToSqr(mob) < 48.0D * 48.0D ? owner.position() : mob.position();
+        double r = mender ? 7.0D : stance == Stance.HUNT ? 32.0D : post != null ? 20.0D : 16.0D;
+        Vec3 c = mender ? mob.position() : post != null ? post
+                : owner != null && owner.distanceToSqr(mob) < 48.0D * 48.0D ? owner.position() : mob.position();
         AABB box = new AABB(c.x - r, c.y - 8.0D, c.z - r, c.x + r, c.y + 8.0D, c.z + r);
         LivingEntity best = null;
         double bestScore = Double.MAX_VALUE;
