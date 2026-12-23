@@ -1,0 +1,73 @@
+{
+  "replace": false,
+  "entries": [
+    {
+      "item": "dusklegion:ectoplasm",
+      "price": 18
+    },
+    {
+      "item": "dusklegion:warden_lantern",
+      "price": 30
+    },
+    {
+      "item": "dusklegion:blood_vial",
+      "price": 60
+    },
+    {
+      "item": "dusklegion:knight_crest",
+      "price": 55
+    },
+    {
+      "item": "dusklegion:hollow_idol",
+      "price": 34
+    },
+    {
+      "item": "dusklegion:marauder_coin",
+      "price": 26
+    },
+    {
+      "item": "dusklegion:orc_tusk",
+      "price": 40
+    },
+    {
+      "item": "dusklegion:ember_heart",
+      "price": 70
+    },
+    {
+      "item": "dusklegion:shadow_silk",
+      "price": 90
+    },
+    {
+      "item": "dusklegion:frost_core",
+      "price": 110
+    },
+    {
+      "item": "dusklegion:void_shard",
+      "price": 140
+    },
+    {
+      "item": "dusklegion:ooze_gel",
+      "price": 22
+    },
+    {
+      "item": "dusklegion:drone_lens",
+      "price": 75
+    },
+    {
+      "item": "dusklegion:strider_plating",
+      "price": 95
+    },
+    {
+      "item": "dusklegion:crawler_carapace",
+      "price": 45
+    },
+    {
+      "item": "dusklegion:drake_scale",
+      "price": 160
+    },
+    {
+      "item": "dusklegion:venom_sac",
+      "price": 20
+    }
+  ]
+}

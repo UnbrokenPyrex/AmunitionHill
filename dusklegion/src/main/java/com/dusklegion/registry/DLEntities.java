@@ -41,6 +41,25 @@ public final class DLEntities {
             () -> EntityType.Builder.<com.dusklegion.boss.ChoirOrb>of(com.dusklegion.boss.ChoirOrb::new, MobCategory.MISC).sized(0.5F, 0.5F)
                     .clientTrackingRange(6).updateInterval(2).noSummon().build("choir_orb"));
 
+    /** The gates' own beasts, one type per kind. */
+    public static final java.util.Map<com.dusklegion.beast.BeastKind, RegistryObject<EntityType<com.dusklegion.beast.GateBeast>>> BEASTS = beasts();
+
+    private static java.util.Map<com.dusklegion.beast.BeastKind, RegistryObject<EntityType<com.dusklegion.beast.GateBeast>>> beasts() {
+        java.util.Map<com.dusklegion.beast.BeastKind, RegistryObject<EntityType<com.dusklegion.beast.GateBeast>>> out =
+                new java.util.EnumMap<>(com.dusklegion.beast.BeastKind.class);
+        for (com.dusklegion.beast.BeastKind k : com.dusklegion.beast.BeastKind.values()) {
+            out.put(k, ENTITIES.register(k.id, () -> {
+                EntityType.Builder<com.dusklegion.beast.GateBeast> b = EntityType.Builder.<com.dusklegion.beast.GateBeast>of(
+                        com.dusklegion.beast.GateBeast::new, MobCategory.MONSTER).sized(k.width, k.height).clientTrackingRange(8);
+                if (k == com.dusklegion.beast.BeastKind.EMBER_FIEND || k == com.dusklegion.beast.BeastKind.CINDER_DRAKE) {
+                    b = b.fireImmune();
+                }
+                return b.build(k.id);
+            }));
+        }
+        return out;
+    }
+
     private DLEntities() {
     }
 }

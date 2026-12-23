@@ -39,7 +39,7 @@ the Overlord's shield takes off 20% of damage instead of 40%.
 - **Mobs grow with time** (Improved Mobs): ordinary monsters' stat bonuses are capped (health up to +150%, melee and
   projectiles up to +100%); the armed undead follow the horde curve instead. Block breaking starts at difficulty 8 and
   chest stealing at 15, and sleeping through nights raises difficulty.
-- **Dodging is a skill.** Armed undead aim before every burst (a red laser and a rising whine); 0.4 s before the shot
+- **Dodging is a skill.** Armed undead aim before every burst (a red ! over them and the click of a safety); 0.4 s before the shot
   the aim locks with a flash and a chirp, and the burst goes where you were. Moving at the flash or ducking into cover
   beats it. Shock Trooper arcs and enemy grenades mark the ground they will hit.
 - **Gun parts with traits** come from copper and the other mods' metals as well as Tinkers': Standard Barrel + 2 ingots

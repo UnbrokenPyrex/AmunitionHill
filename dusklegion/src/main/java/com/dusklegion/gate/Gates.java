@@ -76,6 +76,12 @@ public final class Gates {
     /** As above with the omens given ({@code -1}: rolled). */
     @Nullable
     public static Dungeon open(ServerLevel level, BlockPos at, GateTier tier, float yaw, int omens) {
+        return open(level, at, tier, null, yaw, omens);
+    }
+
+    /** As above, of a given kind ({@code null}: one of its rank's five at random). */
+    @Nullable
+    public static Dungeon open(ServerLevel level, BlockPos at, GateTier tier, @Nullable GateType type, float yaw, int omens) {
         if (dungeonLevel(level.getServer()) == null) {
             return null;
         }
@@ -83,6 +89,7 @@ public final class Gates {
         Dungeon d = new Dungeon();
         d.id = data.nextId++;
         d.tier = tier;
+        d.type = type != null && type.tier == tier ? type : GateType.roll(tier, level.random);
         d.seed = level.random.nextLong();
         d.gatePos = at;
         d.gateDim = level.dimension().location().toString();
@@ -96,6 +103,7 @@ public final class Gates {
         }
         g.gateId = d.id;
         g.setTier(tier);
+        g.setKind(d.type);
         g.moveTo(at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D, yaw, 0.0F);
         level.addFreshEntity(g);
         d.gateEntity = g.getUUID();
@@ -110,7 +118,7 @@ public final class Gates {
                         DLConfig.COMMON.gateMinutes.get(), Whispers.direction(sp, g.getX(), g.getZ()).substring(1)));
             }
         }
-        DuskLegion.LOGGER.info("Dusk Legion: a {} gate (#{}) opens at {}, {}, {}{}", tier.id, d.id, at.getX(), at.getY(), at.getZ(),
+        DuskLegion.LOGGER.info("Dusk Legion: a {} gate ({}, #{}) opens at {}, {}, {}{}", tier.id, d.type.id, d.id, at.getX(), at.getY(), at.getZ(),
                 d.omens == 0 ? "" : " under the omens " + Omen.of(d.omens).stream().map(o -> o.id).toList());
         syncAll(level.getServer());
         return d;
@@ -200,19 +208,20 @@ public final class Gates {
                 BlockPos e = DungeonBuilder.exitSpot(d);
                 exit.gateId = d.id;
                 exit.setTier(d.tier);
+                exit.setKind(d.type);
                 exit.setExit(true);
                 exit.moveTo(e.getX() + 0.5D, e.getY(), e.getZ() + 0.5D, d.entryYaw, 0.0F);
                 dun.addFreshEntity(exit);
             }
             DungeonData.get(sp.server).setDirty();
-            DuskLegion.LOGGER.info("Dusk Legion: built the {} dungeon #{} ({} rooms) in {} ms", d.tier.id, d.id, d.rooms.size(),
+            DuskLegion.LOGGER.info("Dusk Legion: built the {} dungeon #{} ({}, {} rooms) in {} ms", d.tier.id, d.id, d.type.id, d.rooms.size(),
                     (System.nanoTime() - t0) / 1000000L);
         }
         BlockPos e = d.entry;
         sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.5F, 0.5F);
         sp.teleportTo(dun, e.getX() + 0.5D, e.getY() + 1.0D, e.getZ() + 0.5D, d.entryYaw, 0.0F);
         COOLDOWN.put(sp.getUUID(), dun.getGameTime() + 60L);
-        DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_ENTER, d.tier.ordinal() | d.omens << 4, d.halls(), 0.0F, d.tier.bossName));
+        DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_ENTER, d.tier.ordinal() | d.omens << 4, d.halls(), 0.0F, d.type.masterName));
         // the System: what this gate is, what it is meant for, and (the first time) a way out
         int sides = 0;
         for (Dungeon.Room r : d.rooms) {
@@ -220,7 +229,7 @@ public final class Gates {
         }
         int mine = com.dusklegion.data.DuskData.profile(sp.server, sp.getUUID()).level;
         DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.GATE, d.tier.id,
-                (d.halls() + 1) + "," + sides + "," + d.tier.level + "," + mine, d.tier.ordinal()));
+                (d.halls() + 1) + "," + sides + "," + d.tier.level + "," + mine + "," + d.type.id, d.tier.ordinal()));
         com.dusklegion.progress.Awards.award(sp, "gate_entered");
         if (!sp.getPersistentData().getBoolean("dusklegion_first_shard")) {
             sp.getPersistentData().putBoolean("dusklegion_first_shard", true);
@@ -398,7 +407,7 @@ public final class Gates {
                 }
             }
             list.add(new GatesPacket.Entry(d.id, d.gatePos.getX(), d.gatePos.getY(), d.gatePos.getZ(), d.tier.ordinal() | d.omens << 4,
-                    (int) Math.max(0L, (d.openUntil - now) / 20L), d.cleared, done, d.built ? total : d.tier.rooms + 1, here));
+                    (int) Math.max(0L, (d.openUntil - now) / 20L), d.cleared, done, d.built ? total : d.tier.rooms + 1, here, d.type.ordinal()));
         }
         DLNetwork.sendTo(sp, new GatesPacket(list));
     }

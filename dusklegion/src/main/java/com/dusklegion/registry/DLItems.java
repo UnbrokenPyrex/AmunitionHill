@@ -53,6 +53,32 @@ public final class DLItems {
     public static final RegistryObject<Item> GATE_COMPASS = ITEMS.register("gate_compass",
             () -> new com.dusklegion.item.GateCompassItem(new Item.Properties().stacksTo(1)));
 
+    /** A spawn egg for each of the gates' beasts. */
+    public static final java.util.Map<com.dusklegion.beast.BeastKind, RegistryObject<Item>> EGGS = eggs();
+
+    private static java.util.Map<com.dusklegion.beast.BeastKind, RegistryObject<Item>> eggs() {
+        java.util.Map<com.dusklegion.beast.BeastKind, RegistryObject<Item>> out = new java.util.EnumMap<>(com.dusklegion.beast.BeastKind.class);
+        for (com.dusklegion.beast.BeastKind k : com.dusklegion.beast.BeastKind.values()) {
+            out.put(k, ITEMS.register(k.id + "_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(DLEntities.BEASTS.get(k), k.eggBack,
+                    k.eggSpots, new Item.Properties())));
+        }
+        return out;
+    }
+
+    /** What the beasts leave: trophies the Tycoon market buys, and that tune a Gate Compass to their kind of gate. */
+    public static final java.util.Map<String, RegistryObject<Item>> TROPHIES = trophies();
+
+    private static java.util.Map<String, RegistryObject<Item>> trophies() {
+        java.util.Map<String, RegistryObject<Item>> out = new java.util.LinkedHashMap<>();
+        for (com.dusklegion.beast.BeastKind k : com.dusklegion.beast.BeastKind.values()) {
+            if (!k.trophy.isEmpty() && !out.containsKey(k.trophy)) {
+                Rarity r = k.health >= 40 ? Rarity.RARE : k.health >= 26 ? Rarity.UNCOMMON : Rarity.COMMON;
+                out.put(k.trophy, ITEMS.register(k.trophy, () -> new com.dusklegion.item.TrophyItem(k, new Item.Properties().stacksTo(64).rarity(r))));
+            }
+        }
+        return out;
+    }
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.dusklegion"))
             .icon(() -> new ItemStack(UMBRA_DRAUGHT.get()))
@@ -67,6 +93,12 @@ public final class DLItems {
                 }
                 for (com.dusklegion.gate.GateTier t : com.dusklegion.gate.GateTier.values()) {
                     out.accept(com.dusklegion.item.GateSigilItem.of(GATE_SIGIL.get(), t));
+                }
+                for (RegistryObject<Item> t : TROPHIES.values()) {
+                    out.accept(t.get());
+                }
+                for (RegistryObject<Item> e : EGGS.values()) {
+                    out.accept(e.get());
                 }
             }).build());
 

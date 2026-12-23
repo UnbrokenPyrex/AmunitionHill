@@ -488,6 +488,7 @@ public final class ShadowEvents {
 
     @SubscribeEvent
     public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+        com.dusklegion.gate.GateHazards.clear();
         com.dusklegion.nature.Arts.clear();
         Mind.clear();
         Threat.clear();

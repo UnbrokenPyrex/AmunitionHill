@@ -101,7 +101,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   for the driver, a zooming gunner's sight, an open hatch for the commander. They sound like the real thing,
   from recorded diesels, tracks, cannon and machine-gun fire. The dead bring vehicles of their own to the hordes
   from night 35.
-- **Dodge the shots.** Every enemy burst is announced by a red laser and a rising whine; when the gun flashes, move or
+- **Dodge the shots.** Every enemy burst is announced by a red ! over the shooter and the click of a safety; when the gun flashes, move or
   duck: the burst goes where you were.
 - **They fight as a squad.** The armed undead duck behind cover and peek out to shoot, send one in three round your
   flank (listen for the bark), call their friends, come to where they last saw you and grenade the corner you hid

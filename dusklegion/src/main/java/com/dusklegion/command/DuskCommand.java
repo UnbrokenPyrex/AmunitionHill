@@ -182,14 +182,21 @@ public final class DuskCommand {
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> gateTree() {
         var who = Commands.argument("player", EntityArgument.player());
         for (com.dusklegion.gate.GateTier t : com.dusklegion.gate.GateTier.values()) {
-            who.then(Commands.literal(t.id).executes(ctx -> openGate(ctx, t, -1))
+            who.then(Commands.literal(t.id).executes(ctx -> openGate(ctx, t, null, -1))
                     .then(Commands.argument("omens", IntegerArgumentType.integer(0, 31))
-                            .executes(ctx -> openGate(ctx, t, IntegerArgumentType.getInteger(ctx, "omens")))));
+                            .executes(ctx -> openGate(ctx, t, null, IntegerArgumentType.getInteger(ctx, "omens")))));
+        }
+        // or a kind of gate by name (its rank goes with it)
+        for (com.dusklegion.gate.GateType k : com.dusklegion.gate.GateType.values()) {
+            who.then(Commands.literal(k.id).executes(ctx -> openGate(ctx, k.tier, k, -1))
+                    .then(Commands.argument("omens", IntegerArgumentType.integer(0, 31))
+                            .executes(ctx -> openGate(ctx, k.tier, k, IntegerArgumentType.getInteger(ctx, "omens")))));
         }
         return Commands.literal("gate").then(who);
     }
 
-    private static int openGate(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx, com.dusklegion.gate.GateTier t, int omens)
+    private static int openGate(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx, com.dusklegion.gate.GateTier t,
+                                @javax.annotation.Nullable com.dusklegion.gate.GateType kind, int omens)
             throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer sp = EntityArgument.getPlayer(ctx, "player");
         ServerLevel level = sp.serverLevel();
@@ -201,12 +208,12 @@ public final class DuskCommand {
         net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(sp.getX() + look.x * 6.0D, sp.getY(), sp.getZ() + look.z * 6.0D);
         // face the gate back at the player
         float yaw = (float) Math.toDegrees(Math.atan2(look.x, -look.z));
-        com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.open(level, at, t, yaw, omens);
+        com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.open(level, at, t, kind, yaw, omens);
         if (d == null) {
             ctx.getSource().sendFailure(Component.literal("The gate would not open"));
             return 0;
         }
-        ctx.getSource().sendSuccess(() -> Component.literal("A " + t.id + " gate (#" + d.id + ") opens"), true);
+        ctx.getSource().sendSuccess(() -> Component.literal("A " + t.id + " gate (" + d.type.id + ", #" + d.id + ") opens"), true);
         return d.id;
     }
 

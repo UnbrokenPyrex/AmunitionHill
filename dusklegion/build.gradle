@@ -39,8 +39,20 @@ mixin {
     config "${mod_id}.mixins.json"
 }
 
+repositories {
+    // GeckoLib (MIT): the gates' beasts are animated with it (the pack has it already, for Mowzie's Mobs)
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroup 'software.bernie.geckolib'
+        }
+    }
+}
+
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6")
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 

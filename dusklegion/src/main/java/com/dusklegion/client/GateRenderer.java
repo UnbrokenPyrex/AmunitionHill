@@ -36,7 +36,7 @@ public class GateRenderer extends EntityRenderer<GateEntity> {
 
     @Override
     public void render(GateEntity e, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int light) {
-        int c = e.tier().color;
+        int c = e.swirlColor();
         float r = ((c >> 16) & 255) / 255.0F, g = ((c >> 8) & 255) / 255.0F, b = (c & 255) / 255.0F;
         float t = e.tickCount + pt;
         float open = Math.min(1.0F, t / 30.0F);

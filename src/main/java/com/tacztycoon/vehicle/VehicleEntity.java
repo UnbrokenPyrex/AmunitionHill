@@ -1103,7 +1103,7 @@ public class VehicleEntity extends Entity {
         drive(throttle, steer, t == null);
     }
 
-    /** Aim at the target, telegraph each shot (laser, then a flash and chirp at the lock) and fire at the locked spot. */
+    /** Aim at the target, telegraph each shot (the alert icon and a safety click, then a flash and chirp at the lock) and fire at the locked spot. */
     private void aiCombat() {
         LivingEntity t = aiTarget();
         if (t == null || weapons.isEmpty()) {
@@ -1172,7 +1172,7 @@ public class VehicleEntity extends Entity {
         }
         if (aiAim > lock) {
             if (aiAim % 2 == 0) {
-                Telegraph.laser(sl, from, chest, false);
+                Telegraph.alert(sl, from.add(0.0D, 1.1D, 0.0D), false);
             }
         } else {
             if (aiLock == null) {
@@ -1181,7 +1181,7 @@ public class VehicleEntity extends Entity {
                 sl.playSound(null, from.x, from.y, from.z, ModSounds.ENEMY_LOCK.get(), SoundSource.HOSTILE, 3.0F, g == VehicleType.Gun.CANNON ? 0.7F : 1.0F);
             }
             if (aiAim % 2 == 0) {
-                Telegraph.laser(sl, from, aiLock, true);
+                Telegraph.alert(sl, from.add(0.0D, 1.1D, 0.0D), true);
             }
         }
         if (--aiAim <= 0) {

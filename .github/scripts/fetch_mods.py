@@ -22,6 +22,8 @@ MODS = [
     ('Create', ['create'], None, True, None),
     ('Mekanism', ['mekanism'], None, True, None),
     ('Mekanism Generators', ['mekanism-generators'], None, True, None),
+    # Dusk Legion's gate beasts are animated with GeckoLib (the pack has it for Mowzie's Mobs too)
+    ('GeckoLib', ['geckolib'], None, True, None),
     ('Immersive Engineering', ['immersiveengineering', 'immersive-engineering'], None, False,
      ('https://maven.blamejared.com/blusunrize/immersiveengineering/ImmersiveEngineering/maven-metadata.xml',
       'https://maven.blamejared.com/blusunrize/immersiveengineering/ImmersiveEngineering/{v}/ImmersiveEngineering-{v}.jar')),

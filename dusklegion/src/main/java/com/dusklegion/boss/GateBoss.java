@@ -55,6 +55,8 @@ public abstract class GateBoss extends Monster {
     private static final EntityDataAccessor<Integer> MOVE = SynchedEntityData.defineId(GateBoss.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SERIAL = SynchedEntityData.defineId(GateBoss.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(GateBoss.class, EntityDataSerializers.INT);
+    /** The colours it wears ("" for its own): a master of another kind of gate in the same body. */
+    private static final EntityDataAccessor<String> SKIN = SynchedEntityData.defineId(GateBoss.class, EntityDataSerializers.STRING);
     /** Shared moves (a boss's own are 1..40). */
     public static final int STAGGER = 60, RAGE = 61, SPAWN = 62;
     public static final int MAX_MOVES = 64;
@@ -139,12 +141,21 @@ public abstract class GateBoss extends Monster {
 
     // ------------------------------------------------------------------------------------------- the shape of the fight
 
+    public String skin() {
+        return this.entityData.get(SKIN);
+    }
+
+    public void setSkin(String skin) {
+        this.entityData.set(SKIN, skin == null ? "" : skin);
+    }
+
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(MOVE, 0);
         this.entityData.define(SERIAL, 0);
         this.entityData.define(PHASE, 0);
+        this.entityData.define(SKIN, "");
     }
 
     @Override
@@ -703,6 +714,7 @@ public abstract class GateBoss extends Monster {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putString("Skin", skin());
         tag.putInt("BossPhase", phase());
         tag.putBoolean("BossIntroduced", this.introduced);
     }
@@ -710,6 +722,7 @@ public abstract class GateBoss extends Monster {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        setSkin(tag.getString("Skin"));
         this.entityData.set(PHASE, tag.getInt("BossPhase"));
         this.introduced = tag.getBoolean("BossIntroduced");
     }

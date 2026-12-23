@@ -221,8 +221,8 @@ CHAPTERS = [
     ('Hold the Line', [
         dict(id='first_kill', at=(0, 2), icon='tacztycoon:gunner_zombie_spawn_egg', title='Undead Hunter',
              subtitle='They shoot back',
-             text=['Armed undead keep their distance and fire, but every burst is announced: they stop, a red laser',
-                   'points at you and a whine rises. When their gun flashes, the shot comes 0.4 s later at the spot',
+             text=['Armed undead keep their distance and fire, but every burst is announced: they stop, a red !',
+                   'shows over them and you hear a safety click to fire. When the ! flashes, the shot comes 0.4 s later at the spot',
                    'where you stood. Step aside, keep moving or duck behind cover. Standing still gets you shot.',
                    'Shock Troopers ring the ground before their arc strikes, and enemy grenades mark their blast: get out.'],
              tasks=[('adv', 'tacztycoon:main/first_kill')], rewards=[('item', 'minecraft:golden_apple', 1)]),

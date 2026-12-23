@@ -19,5 +19,6 @@ public final class BossSetup {
         event.put(DLEntities.RED_MAW.get(), RedMaw.attributes().build());
         event.put(DLEntities.NHAAL.get(), Nhaal.attributes().build());
         event.put(DLEntities.GATE_WATCHER.get(), GateWatcher.attributes().build());
+        DLEntities.BEASTS.forEach((k, t) -> event.put(t.get(), com.dusklegion.beast.GateBeast.attributes(k).build()));
     }
 }

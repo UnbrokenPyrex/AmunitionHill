@@ -309,7 +309,7 @@ jobs:
           echo "tycoon wave start TycoonCI 1" | cmd
           sleep 20
           shot 08_horde
-          # shot warnings: an armed zombie aims at a villager on a sky platform; its red laser should show
+          # shot warnings: an armed zombie aims at a villager on a sky platform; the red alert sign should show over it
           echo "gamemode creative TycoonCI" | cmd
           echo "kill @e[type=!minecraft:player]" | cmd
           echo "execute as TycoonCI at @s run tp @s ~ 200 ~ 0 12" | cmd

@@ -3030,7 +3030,7 @@ SOUND_SUBTITLES = OrderedDict([
     ('sale', 'Cash register rings'), ('rank_up', 'Rank up'), ('order_complete', 'Order complete'), ('prestige', 'Prestige'),
     ('horde_siren', 'Horde siren wails'), ('boss_roar', 'Boss roars'), ('shock_zap', 'Electricity arcs'),
     ('void_blink', 'Something blinks'), ('soul_wail', 'Soul Reaper wails'), ('drafting', 'Pencil scratches'),
-    ('enemy_aim', 'Enemy takes aim'), ('enemy_lock', 'Enemy aim locks'), ('enemy_callout', 'Enemy calls to its squad'),
+    ('enemy_aim', 'Enemy flicks its safety to fire'), ('enemy_lock', 'Enemy aim locks'), ('enemy_callout', 'Enemy calls to its squad'),
     ('engine_diesel', 'Engine runs'), ('engine_tank', 'Tank engine rumbles'), ('tank_cannon', 'Tank cannon fires'),
     ('autocannon', 'Autocannon fires'), ('vehicle_mg', 'Heavy machine gun fires'), ('heli_rotor', 'Helicopter rotors thump'),
     ('radio', 'Radio crackles'), ('jet_flyby', 'Jet roars past'), ('artillery_incoming', 'Shell whistles in'),
@@ -3042,7 +3042,7 @@ for _snd, _sub in SOUND_SUBTITLES.items():
 
 # loading-screen tips (client/LoadingTips.java shows one on loading, connecting and death screens)
 TIPS = [
-    'The armed undead aim before they fire: a red laser and a rising whine mean a shot is coming. Break line of sight.',
+    'The armed undead aim before they fire: a red ! over one and the click of a safety mean a shot is coming. Break line of sight.',
     'Hear a guttural bark? An armed undead is going round your flank, or a grenade is coming. Check your sides.',
     'The armed undead duck behind cover between bursts and step out to the side to shoot. Aim at the corner and wait.',
     'Out of their sight, the armed undead come to where they last saw you. Move after you break contact.',
@@ -3822,7 +3822,7 @@ def write_manual():
             recipe(m('vehicle_bay')),
             head('Zombie vehicles'),
             text('From horde night 21 zombie crews bring technicals, a week later utility trucks, then APCs, and finally a '
-                 'tank on the last wave. They aim with the same red laser as the armed undead, so you can see each shot '
+                 'tank on the last wave. Their gunners show the same red alert icon as the armed undead, so you can see each shot '
                  'coming. Kill the gunner of a light vehicle to silence it. Wrecks drop vehicle parts and ammo.'))
     chapter('tips', 'Commands and Tips', 'minecraft:command_block',
             text('**/tycoon balance**, **/tycoon pay <player> <amount>**, **/tycoon top**.'),
@@ -4106,8 +4106,15 @@ def write_v7(write_3d, item_model, tex_dir):
             if d < 1.0:
                 dot.putpixel((x, y), (255, 255, 255, int(255 * min(1.0, (1.0 - d) * 1.8))))
     dot.save(os.path.join(pdir, 'warning_dot.png'))
-    for ptype in ('aim_laser', 'aim_lock', 'danger_ring', 'tracer'):
+    for ptype in ('danger_ring', 'tracer'):
         write_json(os.path.join(ASSETS, f'particles/{ptype}.json'), {'textures': [f'{MODID}:warning_dot']})
+    # the aim alert: a small red warning sign with a white "!" (brighter, white-rimmed once the aim has locked)
+    for ptype, rim in (('aim_alert', False), ('aim_alert_lock', True)):
+        TX.aim_alert(rim).save(os.path.join(pdir, f'{ptype}.png'))
+        write_json(os.path.join(ASSETS, f'particles/{ptype}.json'), {'textures': [f'{MODID}:{ptype}']})
+    for old in ('aim_laser', 'aim_lock'):
+        if os.path.exists(os.path.join(ASSETS, f'particles/{old}.json')):
+            os.remove(os.path.join(ASSETS, f'particles/{old}.json'))
     write_json(os.path.join(ASSETS, 'particles/marker_smoke.json'), {'textures': [f'minecraft:big_smoke_{i}' for i in range(12)]})
     # sounds (the .ogg files come from tools/sounds.py)
     sounds = OrderedDict()
@@ -4694,7 +4701,7 @@ def write_guide():
             '- **Ammo and repairs**: right-click with Tank Shells, Autocannon Rounds or Heavy MG Belts to load (sneak: the whole stack); the '
             'crew also reload from their own inventory. A Vehicle Repair Kit restores a quarter of the armour.',
             '- **Zombie vehicles**: from horde night 21 (`vehicles.enemyVehiclesFromNight`) zombie crews bring technicals, then utility trucks, '
-            'APCs and on the last wave a tank. They telegraph every shot with the red laser like the armed undead. Wreck them for parts.\n',
+            'APCs and on the last wave a tank. They telegraph every shot with the red alert icon like the armed undead. Wreck them for parts.\n',
             '| Vehicle | Build cost (Vehicle Bay) | Shop price | Shop rank |', '|---|---|---|---|']
     for vname, vcost, vprice, vrank in GUIDE_VEHICLES:
         out.append(f'| **{vname}** | {money(vcost)} | {money(vprice)} | {RANKS[vrank]} |')

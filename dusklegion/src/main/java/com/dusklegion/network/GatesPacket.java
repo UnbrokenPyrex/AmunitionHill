@@ -9,7 +9,11 @@ import java.util.function.Supplier;
 
 /** Server -> client: the open gates near the player (or the one they are inside), for the HUD. */
 public record GatesPacket(List<Entry> entries) {
-    public record Entry(int id, int x, int y, int z, int tier, int secondsLeft, boolean cleared, int hallsDone, int halls, boolean here) {
+    public record Entry(int id, int x, int y, int z, int tier, int secondsLeft, boolean cleared, int hallsDone, int halls, boolean here, int kind) {
+        /** Which of the twenty-five kinds of gate it is. */
+        public com.dusklegion.gate.GateType type() {
+            return com.dusklegion.gate.GateType.byIndex(kind);
+        }
     }
 
     public static void encode(GatesPacket m, FriendlyByteBuf b) {
@@ -25,6 +29,7 @@ public record GatesPacket(List<Entry> entries) {
             b.writeVarInt(e.hallsDone);
             b.writeVarInt(e.halls);
             b.writeBoolean(e.here);
+            b.writeVarInt(e.kind);
         }
     }
 
@@ -33,7 +38,7 @@ public record GatesPacket(List<Entry> entries) {
         List<Entry> list = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
             list.add(new Entry(b.readVarInt(), b.readInt(), b.readInt(), b.readInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(),
-                    b.readVarInt(), b.readVarInt(), b.readBoolean()));
+                    b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarInt()));
         }
         return new GatesPacket(list);
     }

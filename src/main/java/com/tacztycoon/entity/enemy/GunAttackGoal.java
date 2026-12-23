@@ -265,7 +265,7 @@ public class GunAttackGoal extends Goal {
         ServerLevel sl = (ServerLevel) mob.level();
         if (!firing) {
             if (aimLeft < 0) {
-                // raise the gun: the laser and the whine start
+                // raise the gun: the alert icon shows and the safety clicks to fire
                 aimLeft = Math.max(LOCK + 4, (int) Math.round(k.windup() * TycoonConfig.COMMON.aimTimeScale.get()));
                 lockedAim = null;
                 sl.playSound(null, mob.getX(), mob.getEyeY(), mob.getZ(), ModSounds.ENEMY_AIM.get(), SoundSource.HOSTILE,
@@ -277,7 +277,7 @@ public class GunAttackGoal extends Goal {
             Vec3 muzzle = Telegraph.muzzle(mob);
             if (aimLeft > LOCK) {
                 if (aimLeft % 2 == 0) {
-                    Telegraph.laser(sl, muzzle, aim, false);
+                    Telegraph.alert(sl, mob, false);
                 }
             } else {
                 if (lockedAim == null) {
@@ -287,7 +287,7 @@ public class GunAttackGoal extends Goal {
                             (float) Math.max(1.0D, k.maxRange / 16.0D), 1.0F);
                 }
                 if (aimLeft % 2 == 0) {
-                    Telegraph.laser(sl, muzzle, lockedAim, true);
+                    Telegraph.alert(sl, mob, true);
                 }
             }
             if (--aimLeft > 0) {

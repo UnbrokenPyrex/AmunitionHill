@@ -2363,3 +2363,33 @@ def quest_log():
         cv.set(x, 25, 'd')
     cv.outline()
     return cv
+
+
+def aim_alert(locked=False):
+    """The red warning sign with a white "!" that hangs over an armed undead while it aims (white-rimmed once locked)."""
+    rows = [
+        ".......oo.......",
+        "......orRo......",
+        "......orRo......",
+        ".....orRRso.....",
+        ".....orwwso.....",
+        "....orRwwRso....",
+        "....orRwwRso....",
+        "...orRRwwRRso...",
+        "...orRRwwRRso...",
+        "..orRRRwwRRRso..",
+        "..orRRRRRRRRso..",
+        ".orRRRRwwRRRRso.",
+        ".orrrrrwwrrrrso.",
+        "oooooooooooooooo",
+        "................",
+        "................",
+    ]
+    cols = {'o': '#fff4c8' if locked else '#3a0505', 'r': '#c81414', 'R': '#f03a2c' if not locked else '#ff6a50',
+            's': '#8e0c0c', 'w': '#ffffff'}
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in cols:
+                img.putpixel((x, y + 1), hexc(cols[ch]))
+    return img

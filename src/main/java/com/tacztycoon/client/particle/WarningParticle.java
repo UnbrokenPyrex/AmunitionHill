@@ -8,9 +8,11 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 
-/** A glowing dot that hangs still for a few ticks: the armed undead's laser and the danger rings are drawn from these. */
+/** A glowing sprite that hangs still for a few ticks: the aim alert over the armed undead and the danger rings. */
 public class WarningParticle extends TextureSheetParticle {
     private final float baseAlpha;
+    /** Flashes (the aim has locked). */
+    private boolean flash;
 
     protected WarningParticle(ClientLevel level, double x, double y, double z, SpriteSet sprites, float r, float g, float b,
                               float size, int life, float alpha) {
@@ -36,6 +38,9 @@ public class WarningParticle extends TextureSheetParticle {
         // fade out over the last two ticks
         int left = lifetime - age;
         alpha = left <= 2 ? baseAlpha * Math.max(0, left) / 3.0F : baseAlpha;
+        if (flash && (level.getGameTime() / 2) % 2 == 0) {
+            alpha *= 0.45F;
+        }
     }
 
     @Override
@@ -48,19 +53,21 @@ public class WarningParticle extends TextureSheetParticle {
         return 0xF000F0; // full brightness: visible in the dark
     }
 
-    /** The laser while the mob is still aiming: thin, dark red. */
-    public record Laser(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
+    /** The small red alert icon over a mob that is taking aim (sent again every other tick, so it stays with it). */
+    public record Alert(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double dx, double dy, double dz) {
-            return new WarningParticle(level, x, y, z, sprites, 1.0F, 0.12F, 0.08F, 0.055F, 4, 0.75F);
+            return new WarningParticle(level, x, y, z, sprites, 1.0F, 1.0F, 1.0F, 0.2F, 4, 0.95F);
         }
     }
 
-    /** The laser once the aim has locked: thicker and bright. The shot comes 0.4 s later. */
+    /** The same icon once the aim has locked: bigger, bright and flashing. The shot comes 0.4 s later. */
     public record Lock(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double dx, double dy, double dz) {
-            return new WarningParticle(level, x, y, z, sprites, 1.0F, 0.35F, 0.2F, 0.1F, 4, 1.0F);
+            WarningParticle p = new WarningParticle(level, x, y, z, sprites, 1.0F, 1.0F, 1.0F, 0.26F, 4, 1.0F);
+            p.flash = true;
+            return p;
         }
     }
 

@@ -276,7 +276,7 @@ public final class TycoonConfig {
             hordeWaves = b.comment("Waves in a horde night or War Horn horde; the last one brings a Warlord (3 waves or more;",
                             "on horde nights 4 or more).")
                     .defineInRange("hordeWaves", 5, 1, 20);
-            aimTimeScale = b.comment("How long the armed undead aim before each burst (their red laser and rising whine), as a multiple",
+            aimTimeScale = b.comment("How long the armed undead aim before each burst (the red alert icon over them and the safety click), as a multiple",
                             "of each kind's own time. The aim locks with a flash and a chirp 0.4 s before the shot, and the burst",
                             "goes where you were at the lock: move or take cover to dodge it. 1.0 = normal, 2.0 = twice as long.")
                     .defineInRange("aimTimeScale", 1.0D, 0.25D, 4.0D);
