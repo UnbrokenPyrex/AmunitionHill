@@ -37,7 +37,6 @@ public final class SystemWindows {
     private static long shownAt;
     private static QuestPacket quest;
     private static long questAt;
-    private static long questDoneAt = -1L;
 
     private SystemWindows() {
     }
@@ -89,6 +88,7 @@ public final class SystemWindows {
                     l.add(line("system.dusklegion.quest_tasks", g[0], g[1], g[2], g[3]));
                 }
                 l.add(new Line(Component.translatable("system.dusklegion.quest_warn"), RED, 1.0F));
+                l.add(line("system.dusklegion.quest_where", BindClient.LEGION.getTranslatedKeyMessage()));
                 life = 6500L;
             }
             case SystemPacket.QUEST_DONE -> {
@@ -140,10 +140,17 @@ public final class SystemWindows {
         return s.startsWith("entity.") ? Component.translatable(s) : Component.literal(s);
     }
 
+    /** The day's quest as the server last sent it (null before the first), for the Legion screen's Quests tab. */
+    static QuestPacket currentQuest() {
+        return quest;
+    }
+
+    /** Ticks left on the current quest, counted down since it was sent. */
+    static long questTicksLeft() {
+        return quest == null ? 0L : Math.max(0L, quest.ticksLeft() - (net.minecraft.Util.getMillis() - questAt) / 50L);
+    }
+
     public static void quest(QuestPacket m) {
-        if (m.done() && (quest == null || !quest.done())) {
-            questDoneAt = net.minecraft.Util.getMillis();
-        }
         quest = m;
         questAt = net.minecraft.Util.getMillis();
     }
@@ -165,10 +172,6 @@ public final class SystemWindows {
             if (!showing.warning) {
                 mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_CHIME.get(), 1.8F, 0.5F));
             }
-        }
-        // the quest window first: a System window that pops up goes over it
-        if (quest != null && quest.active() && com.dusklegion.config.DLConfig.CLIENT.questTracker.get()) {
-            tracker(g, mc.font, now, width, height);
         }
         if (showing != null) {
             g.pose().pushPose();
@@ -244,14 +247,14 @@ public final class SystemWindows {
         g.fill(x1 - 1, y1 - k, x1 + 1, y1 + 1, c);
     }
 
-    private static void outline(GuiGraphics g, int x0, int y0, int x1, int y1, int c) {
+    static void outline(GuiGraphics g, int x0, int y0, int x1, int y1, int c) {
         g.fill(x0, y0, x1, y0 + 1, c);
         g.fill(x0, y1 - 1, x1, y1, c);
         g.fill(x0, y0, x0 + 1, y1, c);
         g.fill(x1 - 1, y0, x1, y1, c);
     }
 
-    private static int spacedWidth(Font font, String s) {
+    static int spacedWidth(Font font, String s) {
         int w = 0;
         for (int i = 0; i < s.length(); i++) {
             w += font.width(String.valueOf(s.charAt(i))) + 1;
@@ -259,53 +262,11 @@ public final class SystemWindows {
         return w;
     }
 
-    private static void spaced(GuiGraphics g, Font font, String s, int x, int y, int color) {
+    static void spaced(GuiGraphics g, Font font, String s, int x, int y, int color) {
         for (int i = 0; i < s.length(); i++) {
             String ch = String.valueOf(s.charAt(i));
             g.drawString(font, ch, x, y, color, false);
             x += font.width(ch) + 1;
-        }
-    }
-
-    /** The quest window: the day's tasks, how far each has come, the time left. Small, at the right, under a minimap. */
-    private static void tracker(GuiGraphics g, Font font, long now, int width, int height) {
-        QuestPacket q = quest;
-        if (q.done() && questDoneAt > 0 && now - questDoneAt > 30000L) {
-            return; // done: shown for half a minute, then out of the way until tomorrow's
-        }
-        long leftTicks = Math.max(0L, q.ticksLeft() - (now - questAt) / 50L);
-        long secs = leftTicks / 20L;
-        String[] keys = {"sprint", "kills", "crouch", "jumps"};
-        final float sc = 0.62F;
-        int w = 112, rowH = 11;
-        int h = 16 + keys.length * rowH + 3;
-        int x0 = width - w - 4, y0 = Math.max(4, (int) (height * 0.40F) - 10);
-        panel(g, x0, y0, x0 + w, y0 + h, q.done() ? GREEN : CYAN, 0.85F);
-        int inner = (int) ((w - 10) / sc);
-        g.pose().pushPose();
-        g.pose().translate(x0 + 5, y0 + 5, 0.0F);
-        g.pose().scale(sc, sc, 1.0F);
-        g.drawString(font, Component.translatable("system.dusklegion.tracker"), 0, 0, 0xFF000000 | CYAN, false);
-        String time = q.done() ? Component.translatable("system.dusklegion.tracker_done").getString()
-                : String.format(java.util.Locale.ROOT, "%02d:%02d", secs / 60L, secs % 60L);
-        g.drawString(font, time, inner - font.width(time), 0, 0xFF000000 | (q.done() ? GREEN : secs < 120 ? RED : PALE), false);
-        g.pose().popPose();
-        g.fill(x0 + 4, y0 + 12, x0 + w - 4, y0 + 13, 0x805FD0FF);
-        for (int i = 0; i < keys.length && i < q.goals().length; i++) {
-            int ry = y0 + 16 + i * rowH;
-            int have = q.progress()[i], need = q.goals()[i];
-            boolean ok = have >= need;
-            int c = 0xFF000000 | (ok ? GREEN : PALE);
-            g.pose().pushPose();
-            g.pose().translate(x0 + 5, ry, 0.0F);
-            g.pose().scale(sc, sc, 1.0F);
-            g.drawString(font, Component.translatable("system.dusklegion.task." + keys[i]), 0, 0, c, false);
-            String n = Math.min(have, need) + "/" + need;
-            g.drawString(font, n, inner - font.width(n), 0, c, false);
-            g.pose().popPose();
-            int bw = w - 10;
-            g.fill(x0 + 5, ry + 6, x0 + 5 + bw, ry + 8, 0x60000000);
-            g.fill(x0 + 5, ry + 6, x0 + 5 + Math.round(bw * Math.min(1.0F, have / (float) Math.max(1, need))), ry + 8, 0xFF000000 | (ok ? GREEN : CYAN));
         }
     }
 }

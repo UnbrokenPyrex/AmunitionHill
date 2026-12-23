@@ -306,7 +306,8 @@ levelling for the player, and a legion of the risen dead.
   Hunter's Fatigue if it runs out.
 - **Dungeons**: round master arenas, dressed halls, galleries of stone Watchers that move only while no one looks at
   them, and rune halls whose floors burn.
-- **The Legion screen** (**J**): spend points, set your ability bar, and summon, dismiss or release each shadow. **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
+- **The Legion screen** (**J**, tabs on keys 1-5): spend points (Status), set your ability bar (Skills), follow the daily
+  quest (Quests), and summon, dismiss or release each shadow (Legion, where shadows of one kind stack into one card). **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
 - A **Dusk Legion** quest chapter, 11 advancements and two Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec).
 
 Full details: [dusklegion/README.md](dusklegion/README.md).

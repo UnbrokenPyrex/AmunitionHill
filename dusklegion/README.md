@@ -12,7 +12,7 @@ that fight at your side. Built for the *Ammunition Hill - Last Stand* pack (and 
 - **Levels 1 to 100.** Every kill earns experience: about a third of its health (animals a quarter of that, bosses three
   times, mobs from spawners a fifth). The next level needs `30 * L^1.55 + 20` (50 for level 2, about 1,100 for level 11,
   13,000 for level 51). Each level gives **3 stat points**.
-- **Stats** (J, Ascension tab): **Might** +1.5% damage dealt (fists, blades, arrows and bullets); **Vigor** +1 max
+- **Stats** (J, Status tab): **Might** +1.5% damage dealt (fists, blades, arrows and bullets); **Vigor** +1 max
   health; **Swiftness** +0.5% speed; **Focus** +5 Umbra, quicker binds and Umbra regeneration; **Dominion** +1.5% shadow
   health and damage, one more shadow in the field per 8 points, and stronger echoes answer you.
 - **Umbra** is what binding costs. 50 at level 1, +2 per level, +5 per Focus point; regenerates about 1 a second.
@@ -50,7 +50,8 @@ Umbra is spent, and it either rises as your shadow or breaks apart.
 - **Field and keep**: two shadows in the field from level 5, +1 every 3 levels, +1 per 4 Dominion (12 at level 35, 22
   at level 65; `maxField`, 30, caps it); keep 8 + level/2 in the legion. A shadow struck down re-forms in your shadow after 60 s and comes back by itself.
   Shadows come and go with you through log-outs, deaths and portals. **O** summons or dismisses them all; the Legion tab
-  does it one by one, or releases one (whatever its pack held comes back to you).
+  does it one by one, or releases one (whatever its pack held comes back to you). Shadows of the same kind stack into one
+  card (with how many, and how many are out); click the stack to open it, and summon or dismiss that kind together.
 - **Stepping through the dark**: a shadow whose foe is out of reach (too far, or no way through) leaves in a puff of ash
   and rises out of the ground behind it; a shooter finds a vantage with a clear line instead.
 
@@ -196,7 +197,7 @@ warning. Your **hunter rank** rises with your level: **E**, then **D** at 10, **
 at 70; it shows beside your title on the HUD. Gates carry ranks too (Pale E, Amber D, Crimson C, Violet B, Black A).
 
 From level 2 a **daily quest** arrives every in-game day, *Discipline of the Dusk*: sprint so far, defeat so many hostiles
-(your shadows' kills count), crouch and jump so many times (more as you climb). Its window sits at the right of the screen.
+(your shadows' kills count), crouch and jump so many times (more as you climb). Follow it on the **Quests** tab of the Legion screen (J).
 Finish it in time for experience and a stat point (two every seventh day in a row). Let it run out and the **Hunter's
 Fatigue** follows: five minutes slowed and weakened. Logging out pauses nothing, but a quest that ran out while you were
 away is simply replaced.
@@ -243,6 +244,6 @@ you lack the Umbra for, and says why a press did nothing.
 `[system]`: `dailyQuest` and `questPenalty`; under `[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
 
 `config/dusklegion-client.toml`: `hud` (the level and Umbra bars), `hudCorner`, `hudX` and `hudY` (move the bars clear of
-another mod's display), `questTracker` (the daily quest's window), `shadowEyes` (ember eyes and ash, off for slow machines with a big legion) and `whispers`.
+another mod's display), `shadowEyes` (ember eyes and ash, off for slow machines with a big legion) and `whispers`.
 
 Shadows are drawn with their own shader. With an Oculus/Iris shader pack switched on they fall back to a dark tint.

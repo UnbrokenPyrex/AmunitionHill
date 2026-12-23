@@ -87,7 +87,6 @@ public final class DLConfig {
         public final ForgeConfigSpec.BooleanValue hud;
         public final ForgeConfigSpec.BooleanValue shadowEyes;
         public final ForgeConfigSpec.BooleanValue shadowAuras;
-        public final ForgeConfigSpec.BooleanValue questTracker;
         public final ForgeConfigSpec.EnumValue<Corner> hudCorner;
         public final ForgeConfigSpec.IntValue hudX;
         public final ForgeConfigSpec.IntValue hudY;
@@ -101,7 +100,6 @@ public final class DLConfig {
             shadowEyes = b.comment("Shadows' ember eyes and ash (turn off on slow machines with a big legion).").define("shadowEyes", true);
             shadowAuras = b.comment("Smoke trailing moving shadows, and the smoulder and pale fire round Revenants and Dreads.")
                     .define("shadowAuras", true);
-            questTracker = b.comment("The daily quest's window at the right of the screen.").define("questTracker", true);
             whispers = b.comment("Your shadows speak up now and then (what they sense, when they move to shield you).").define("whispers", true);
         }
     }
