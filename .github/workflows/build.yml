@@ -988,17 +988,20 @@ jobs:
             echo "time set 6000" | cmd
             sleep 4
             xdotool key j; sleep 1.2
-            xdotool mousemove 729 57; sleep 0.3; xdotool click 1; sleep 0.8
+            xdotool key 2; sleep 0.8
             shot 192_dusk_legion 0.3
+            # the first card (a stack, where there are several of a kind: it opens), then the first of them
             xdotool mousemove 290 290; sleep 0.3; xdotool click 1; sleep 0.6
-            shot 193_dusk_legion_selected 0.3
+            shot 193_dusk_legion_stack 0.3
+            xdotool mousemove 465 290; sleep 0.3; xdotool click 1; sleep 0.6
+            shot 193b_dusk_legion_selected 0.3
             xdotool key Escape; sleep 1
             echo "kill @e[type=dusklegion:echo]" | cmd
             # Dusk Legion abilities: level 40 opens all six arts; the Abilities tab; set Dread Cry into slot 4
             echo "dusk admin level TycoonCI 40" | cmd
             sleep 7
             xdotool key j; sleep 1.2
-            xdotool mousemove 880 57; sleep 0.3; xdotool click 1; sleep 0.8
+            xdotool key 3; sleep 0.8
             shot 198_dusk_abilities 0.3
             xdotool mousemove 450 393; sleep 0.3; xdotool click 1; sleep 0.5
             xdotool mousemove 1026 621; sleep 0.3; xdotool click 1; sleep 0.8
@@ -1042,8 +1045,9 @@ jobs:
             xdotool keyup x; sleep 0.3
             # the Legion tab: stances, and a shadow's art and gift
             xdotool key j; sleep 1.2
-            xdotool mousemove 729 57; sleep 0.3; xdotool click 1; sleep 0.8
+            xdotool key 2; sleep 0.8
             xdotool mousemove 290 290; sleep 0.3; xdotool click 1; sleep 0.6
+            xdotool mousemove 465 290; sleep 0.3; xdotool click 1; sleep 0.6
             shot 212_dusk_nature 0.3
             xdotool mousemove 465 290; sleep 0.6
             shot 213_dusk_nature_hover 0.3
@@ -1257,7 +1261,11 @@ jobs:
             sleep 4.5
             echo "dusk admin quest TycoonCI expire" | cmd
             shot 256_quest_new 2.0
-            sleep 5.5
+            # the quest lives in the Legion screen now (Quests tab), not on the HUD
+            xdotool key j; sleep 1.2
+            xdotool key 4; sleep 0.8
+            shot 256b_dusk_quests_tab 0.3
+            xdotool key Escape; sleep 2
             echo "dusk admin quest TycoonCI expire" | cmd
             shot 257_quest_penalty 1.5
             sleep 4
