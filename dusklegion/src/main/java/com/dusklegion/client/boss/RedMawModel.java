@@ -49,6 +49,25 @@ public class RedMawModel extends HierarchicalModel<RedMaw> {
             .addAnimation("tail", Anim.rot(0F, 0, 0, 0, 0.75F, 20, -30, 0, 1.1F, 25, 40, 0, 1.9F, 0, 0, 0))
             .addAnimation("chest", Anim.pos(0F, 0, 0, 0, 0.75F, 0, -1, 0, 1.9F, 0, 0, 0))
             .build();
+    // crouched to pounce (0.8 s), then up and back, the tail whipping round (1.4 s)
+    static final AnimationDefinition FEINT = Anim.of(2.4F)
+            .addAnimation("chest", Anim.pos(0F, 0, 0, 0, 0.75F, 0, -2, 1, 0.85F, 0, 1, -2, 1.4F, 0, 0, 0, 2.4F, 0, 0, 0))
+            .addAnimation("leg_fl", Anim.rot(0F, 0, 0, 0, 0.75F, 30, 0, 0, 0.85F, -40, 0, 0, 1.4F, 0, 0, 0, 2.4F, 0, 0, 0))
+            .addAnimation("leg_fr", Anim.rot(0F, 0, 0, 0, 0.75F, 30, 0, 0, 0.85F, -40, 0, 0, 1.4F, 0, 0, 0, 2.4F, 0, 0, 0))
+            .addAnimation("body_root", Anim.snap(0F, 0, 0, 0, 1.2F, 0, 0, 0, 1.25F, 0, -30, 0, 1.6F, 0, 330, 0, 2.4F, 0, 360, 0))
+            .addAnimation("tail", Anim.rot(0F, 0, 0, 0, 1.2F, 20, -30, 0, 1.6F, 25, 45, 0, 2.4F, 0, 0, 0))
+            .addAnimation("jaw", Anim.rot(0F, 0, 0, 0, 0.75F, 25, 0, 0, 1.2F, 0, 0, 0, 2.4F, 0, 0, 0))
+            .build();
+    // three short bursts of speed, low to the ground
+    static final AnimationDefinition ZIGZAG = Anim.of(3.7F)
+            .addAnimation("chest", Anim.pos(0F, 0, 0, 0, 0.4F, 0, -2, 0, 0.6F, 0, -1, 0, 1.1F, 0, -2, 0, 1.3F, 0, -1, 0, 1.8F, 0, -2, 0, 2.0F, 0, -1, 0, 3.7F, 0, 0, 0))
+            .addAnimation("leg_fl", Anim.rot(0F, 0, 0, 0, 0.6F, -50, 0, 0, 0.7F, 40, 0, 0, 1.3F, -50, 0, 0, 1.4F, 40, 0, 0, 2.0F, -50, 0, 0, 2.1F, 40, 0, 0, 3.7F, 0, 0, 0))
+            .addAnimation("leg_fr", Anim.rot(0F, 0, 0, 0, 0.6F, -40, 0, 0, 0.7F, 50, 0, 0, 1.3F, -40, 0, 0, 1.4F, 50, 0, 0, 2.0F, -40, 0, 0, 2.1F, 50, 0, 0, 3.7F, 0, 0, 0))
+            .addAnimation("leg_rl", Anim.rot(0F, 0, 0, 0, 0.6F, 40, 0, 0, 0.7F, -40, 0, 0, 1.3F, 40, 0, 0, 1.4F, -40, 0, 0, 2.0F, 40, 0, 0, 2.1F, -40, 0, 0, 3.7F, 0, 0, 0))
+            .addAnimation("leg_rr", Anim.rot(0F, 0, 0, 0, 0.6F, 50, 0, 0, 0.7F, -30, 0, 0, 1.3F, 50, 0, 0, 1.4F, -30, 0, 0, 2.0F, 50, 0, 0, 2.1F, -30, 0, 0, 3.7F, 0, 0, 0))
+            .addAnimation("jaw", Anim.rot(0F, 0, 0, 0, 0.6F, 30, 0, 0, 2.2F, 30, 0, 0, 3.7F, 0, 0, 0))
+            .addAnimation("tail", Anim.rot(0F, 0, 0, 0, 0.6F, -20, 0, 0, 2.2F, -20, 0, 0, 3.7F, 0, 0, 0))
+            .build();
     // head down, a paw scraping, then a gallop down the line (1.1 s to 2.0 s)
     static final AnimationDefinition CHARGE = Anim.of(3.1F)
             .addAnimation("leg_fr", Anim.rot(0F, 0, 0, 0, 0.3F, 0, 0, 0, 0.5F, -30, 0, 0, 0.7F, 20, 0, 0, 0.9F, -30, 0, 0, 1.1F, 0, 0, 0, 1.25F, -45, 0, 0, 1.4F, 40, 0, 0, 1.55F, -45, 0, 0, 1.7F, 40, 0, 0, 1.85F, -45, 0, 0, 2F, 40, 0, 0, 2.05F, 0, 0, 0, 3.1F, 0, 0, 0))
@@ -136,6 +155,8 @@ public class RedMawModel extends HierarchicalModel<RedMaw> {
         this.animate(e.anims[RedMaw.CHARGE], CHARGE, age);
         this.animate(e.anims[RedMaw.HOWL], HOWL, age);
         this.animate(e.anims[RedMaw.FRENZY], FRENZY, age);
+        this.animate(e.anims[RedMaw.FEINT], FEINT, age);
+        this.animate(e.anims[RedMaw.ZIGZAG], ZIGZAG, age);
         this.animate(e.anims[GateBoss.STAGGER], STAGGER, age);
         this.animate(e.anims[GateBoss.RAGE], RAGE, age);
         this.animate(e.anims[GateBoss.SPAWN], RAGE, age);

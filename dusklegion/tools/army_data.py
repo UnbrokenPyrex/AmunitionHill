@@ -86,6 +86,21 @@ LANG = {
                               'between them, then the blow. The System tells you the first time your legion finds each one. Hand '
                               'a TaCZ gun to a shadow with hands (use it on one) to arm it; sneak with an empty hand to take it '
                               'back.',
+    'role.dusklegion.shield': 'Shieldbearer',
+    'role.dusklegion.priest': 'Gate Priest',
+    'role.dusklegion.bomber': 'Ashbound',
+    'role.dusklegion.lurker': 'Lurker',
+    'role.dusklegion.reflection': 'Reflection of a %s',
+    'hall.dusklegion.pyre': 'the pyre (keep the dead off the fire)',
+    'hall.dusklegion.mirror': 'the mirror hall (your own legion, turned)',
+    'hall.dusklegion.lightless': 'the lightless hall (kindle the braziers)',
+    'message.dusklegion.pyre': 'The pyre: the dead come for the fire. Keep them off it until the bars lift.',
+    'message.dusklegion.pyre_left': 'Keep the pyre lit: %s \u00b7 %s%%',
+    'message.dusklegion.pyre_out': 'The pyre goes out! Its spoils are lost, and more of them come.',
+    'message.dusklegion.pyre_held': 'The pyre holds. The dead crumble.',
+    'message.dusklegion.mirror': 'The mirror hall: the gate turns your own legion against you.',
+    'message.dusklegion.lightless': 'The lightless hall: stand by the cold braziers to kindle them. Something moves in the dark.',
+    'message.dusklegion.lightless_done': 'The light returns.',
     'advancements.dusklegion.bonds_five.title': 'One Will',
     'advancements.dusklegion.bonds_five.description': 'Find five Bond Arts',
 }

@@ -48,6 +48,22 @@ public class NhaalModel extends HierarchicalModel<Nhaal> {
             .addAnimation("head", Anim.rot(0F, 0, 0, 0, 1.2F, 10, 0, 0, 2.4F, 0, 0, 0))
             .addAnimation("arm_r", Anim.rot(0F, 0, 0, 0, 1.2F, 20, 0, 15, 2.4F, 0, 0, 0))
             .build();
+    // both hands out, drawing everything in, then flung wide as the dark bursts (1.5 s)
+    static final AnimationDefinition DECREE = Anim.of(2.8F)
+            .addAnimation("arm_r", Anim.snap(0F, 0, 0, 0, 0.4F, -90, 0, 20, 1.45F, -85, 0, 5, 1.55F, -120, 0, 95, 2.2F, -110, 0, 90, 2.8F, 0, 0, 0))
+            .addAnimation("arm_l", Anim.snap(0F, 0, 0, 0, 0.4F, -90, 0, -20, 1.45F, -85, 0, -5, 1.55F, -120, 0, -95, 2.2F, -110, 0, -90, 2.8F, 0, 0, 0))
+            .addAnimation("torso", Anim.snap(0F, 0, 0, 0, 0.4F, 10, 0, 0, 1.45F, 15, 0, 0, 1.55F, -20, 0, 0, 2.2F, -15, 0, 0, 2.8F, 0, 0, 0))
+            .addAnimation("cloak", Anim.rot(0F, 0, 0, 0, 1.45F, 10, 0, 0, 1.55F, 50, 0, 0, 2.8F, 0, 0, 0))
+            .addAnimation("head", Anim.rot(0F, 0, 0, 0, 1.45F, 15, 0, 0, 1.55F, -25, 0, 0, 2.8F, 0, 0, 0))
+            .build();
+    // the blade driven into the floor and held while the thorns come up
+    static final AnimationDefinition THORNS = Anim.of(3.6F)
+            .addAnimation("arm_r", Anim.snap(0F, 0, 0, 0, 0.7F, -170, 0, 10, 0.8F, -60, 0, 15, 2.9F, -60, 0, 15, 3.6F, 0, 0, 0))
+            .addAnimation("arm_l", Anim.snap(0F, 0, 0, 0, 0.7F, -170, 0, -10, 0.8F, -60, 0, -15, 2.9F, -60, 0, -15, 3.6F, 0, 0, 0))
+            .addAnimation("blade", Anim.rot(0F, 0, 0, 0, 0.7F, -10, 0, 0, 0.8F, 70, 0, 0, 2.9F, 70, 0, 0, 3.6F, 0, 0, 0))
+            .addAnimation("torso", Anim.rot(0F, 0, 0, 0, 0.7F, -15, 0, 0, 0.8F, 35, 0, 0, 2.9F, 35, 0, 0, 3.6F, 0, 0, 0))
+            .addAnimation("hips", Anim.pos(0F, 0, 0, 0, 0.8F, 0, -4, 0, 2.9F, 0, -4, 0, 3.6F, 0, 0, 0))
+            .build();
     // gone into his cloak (0.5 s), out behind you, a cut (1.1 s)
     static final AnimationDefinition BLINK = Anim.of(1.9F)
             .addAnimation("hips", Anim.pos(0F, 0, 0, 0, 0.45F, 0, -3, 0, 0.5F, 0, -3, 0, 0.6F, 0, 0, 0, 1.9F, 0, 0, 0))
@@ -138,6 +154,8 @@ public class NhaalModel extends HierarchicalModel<Nhaal> {
         this.animate(e.anims[Nhaal.STARFALL], STARFALL, age);
         this.animate(e.anims[Nhaal.ECLIPSE], ECLIPSE, age);
         this.animate(e.anims[Nhaal.NOVA], NOVA, age);
+        this.animate(e.anims[Nhaal.DECREE], DECREE, age);
+        this.animate(e.anims[Nhaal.THORNS], THORNS, age);
         this.animate(e.anims[GateBoss.STAGGER], STAGGER, age);
         this.animate(e.anims[GateBoss.RAGE], RAGE, age);
         this.animate(e.anims[GateBoss.SPAWN], RAGE, age);

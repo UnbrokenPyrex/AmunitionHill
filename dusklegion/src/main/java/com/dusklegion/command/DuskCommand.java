@@ -136,6 +136,12 @@ public final class DuskCommand {
                                         -100 - com.dusklegion.gate.Dungeon.Room.BALCONY)))
                                 .then(Commands.literal("seals").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                         -100 - com.dusklegion.gate.Dungeon.Room.SEALS)))
+                                .then(Commands.literal("pyre").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.PYRE)))
+                                .then(Commands.literal("mirror").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.MIRROR)))
+                                .then(Commands.literal("lightless").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.LIGHTLESS)))
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
                         .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {

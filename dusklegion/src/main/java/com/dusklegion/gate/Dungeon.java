@@ -62,7 +62,7 @@ public class Dungeon {
 
     public static class Room {
         public static final int NORMAL = 0, SHRINE = 1, VAULT = 2, LIEUTENANT = 3, WATCHERS = 4, RUNES = 5,
-                SANCTUARY = 6, TREASURE = 7, GAUNTLET = 8, HOLD = 9, BALCONY = 10, SEALS = 11;
+                SANCTUARY = 6, TREASURE = 7, GAUNTLET = 8, HOLD = 9, BALCONY = 10, SEALS = 11, PYRE = 12, MIRROR = 13, LIGHTLESS = 14;
         /** A room off the main way (a treasure room, a sanctuary): not one of the halls you must go through. */
         public boolean side;
         /** The gate's dead still to come up in later waves, and how many come up at a time. */

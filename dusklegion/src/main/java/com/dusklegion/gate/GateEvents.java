@@ -33,6 +33,19 @@ public final class GateEvents {
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
+        onBreak0(event);
+    }
+
+    /** A Shieldbearer's shield: blows from in front of it mostly glance off. */
+    @SubscribeEvent
+    public static void onShieldbearer(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
+        if (!event.getEntity().level().isClientSide && event.getSource().getEntity() instanceof net.minecraft.world.entity.LivingEntity a
+                && event.getEntity().getPersistentData().contains(GateRoles.KEY)) {
+            event.setAmount(GateRoles.shielded(event.getEntity(), a, event.getAmount()));
+        }
+    }
+
+    private static void onBreak0(BlockEvent.BreakEvent event) {
         if (event.getLevel() instanceof Level l && shut(l, event.getPlayer())) {
             event.setCanceled(true);
         }

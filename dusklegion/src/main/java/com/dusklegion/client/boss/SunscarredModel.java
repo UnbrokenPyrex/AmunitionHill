@@ -28,6 +28,21 @@ public class SunscarredModel extends HierarchicalModel<Sunscarred> {
             .addAnimation("chest", Anim.snap(0, 0, 0, 0, 1.15F, -15, 0, 0, 1.2F, -15, 0, 0, 1.3F, 30, 0, 0, 2.2F, 28, 0, 0, 2.7F, 0, 0, 0))
             .addAnimation("hips", Anim.pos(0, 0, 0, 0, 1.15F, 0, 0, 1, 1.3F, 0, -3, -1, 2.2F, 0, -3, -1, 2.7F, 0, 0, 0))
             .build();
+    // the free hand shoots out and grabs (0.65 s), then flings over the shoulder
+    static final AnimationDefinition SEIZE = Anim.of(1.95F)
+            .addAnimation("arm_l", Anim.snap(0, 0, 0, 0, 0.6F, -95, 0, 10, 0.7F, -100, 0, 5, 0.9F, -170, 0, -20, 1.4F, -150, 0, -15, 1.95F, 0, 0, 0))
+            .addAnimation("chest", Anim.snap(0, 0, 0, 0, 0.6F, 15, -20, 0, 0.7F, 20, -20, 0, 0.9F, -20, 20, 0, 1.4F, -10, 10, 0, 1.95F, 0, 0, 0))
+            .addAnimation("head", Anim.rot(0, 0, 0, 0, 0.6F, 10, 0, 0, 0.9F, -15, 0, 0, 1.95F, 0, 0, 0))
+            .addAnimation("leg_l", Anim.rot(0, 0, 0, 0, 0.65F, -25, 0, 0, 1.4F, -20, 0, 0, 1.95F, 0, 0, 0))
+            .build();
+    // the maul held up to the sky through the whole fall of rocks
+    static final AnimationDefinition METEORS = Anim.of(4.2F)
+            .addAnimation("arm_r", Anim.rot(0, 0, 0, 0, 0.8F, -175, 0, -10, 3.4F, -175, 0, -10, 4.2F, 0, 0, 0))
+            .addAnimation("arm_l", Anim.rot(0, 0, 0, 0, 0.8F, -175, 0, 15, 3.4F, -175, 0, 15, 4.2F, 0, 0, 0))
+            .addAnimation("maul", Anim.rot(0, 0, 0, 0, 0.8F, -20, 0, 0, 3.4F, -20, 0, 0, 4.2F, 0, 0, 0))
+            .addAnimation("chest", Anim.rot(0, 0, 0, 0, 0.8F, -25, 0, 0, 3.4F, -25, 0, 0, 4.2F, 0, 0, 0))
+            .addAnimation("head", Anim.rot(0, 0, 0, 0, 0.8F, -35, 0, 0, 3.4F, -35, 0, 0, 4.2F, 0, 0, 0))
+            .build();
     // pulled back to his right, then a flat sweep across at 1.1 s
     static final AnimationDefinition SWEEP = Anim.of(2.2F)
             .addAnimation("chest", Anim.snap(0, 0, 0, 0, 1.0F, 0, 50, 0, 1.05F, 0, 48, 0, 1.15F, 0, -60, 0, 1.6F, 0, -55, 0, 2.2F, 0, 0, 0))
@@ -118,6 +133,8 @@ public class SunscarredModel extends HierarchicalModel<Sunscarred> {
         this.animate(e.anims[Sunscarred.QUAKE], QUAKE, age);
         this.animate(e.anims[Sunscarred.FISSURES], FISSURES, age);
         this.animate(e.anims[Sunscarred.CHARGE], CHARGE, age);
+        this.animate(e.anims[Sunscarred.SEIZE], SEIZE, age);
+        this.animate(e.anims[Sunscarred.METEORS], METEORS, age);
         this.animate(e.anims[GateBoss.STAGGER], STAGGER, age);
         this.animate(e.anims[GateBoss.RAGE], RAGE, age);
         this.animate(e.anims[GateBoss.SPAWN], RAGE, age);

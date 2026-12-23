@@ -27,14 +27,18 @@ import java.util.UUID;
  * out from his sword (jump it).
  */
 public class PaleKnight extends GateBoss {
-    public static final int CLEAVE = 1, SLAM = 2, LUNGE = 3, LEAP = 4, SOUL_RING = 5, COMBO = 6;
+    public static final int CLEAVE = 1, SLAM = 2, LUNGE = 3, LEAP = 4, SOUL_RING = 5, COMBO = 6, RIPOSTE = 7, CROSS = 8;
     private static final List<BossAttack> MOVES = List.of(
             new BossAttack(CLEAVE, 16, 4, 14, 50, 0.0F, 4.8F, 0, 6),
             new BossAttack(SLAM, 24, 4, 22, 90, 1.5F, 7.0F, 0, 4),
             new BossAttack(LUNGE, 18, 10, 16, 120, 5.0F, 14.0F, 0, 5),
             new BossAttack(LEAP, 20, 14, 20, 170, 4.0F, 16.0F, 1, 4),
             new BossAttack(SOUL_RING, 20, 34, 14, 220, 0.0F, 9.0F, 1, 3),
-            new BossAttack(COMBO, 40, 4, 18, 150, 0.0F, 4.5F, 1, 5));
+            new BossAttack(COMBO, 40, 4, 18, 150, 0.0F, 4.5F, 1, 5),
+            // he sets his blade in guard: strike him in it and he answers at once (wait it out, or hit him from range)
+            new BossAttack(RIPOSTE, 8, 34, 12, 220, 0.0F, 6.0F, 0, 3),
+            // the sword driven into the floor: a cross of soul-fire along four lines, then the diagonals
+            new BossAttack(CROSS, 22, 20, 16, 220, 0.0F, 12.0F, 1, 3));
     private static final UUID RAGE_SPEED = UUID.fromString("b5a8e1f2-0c3d-4e5f-9a6b-7c8d9e0f1a2b");
 
     private Vec3 spot = Vec3.ZERO;
@@ -70,6 +74,53 @@ public class PaleKnight extends GateBoss {
     protected void perform(BossAttack a, int t, @Nullable LivingEntity target) {
         Vec3 pos = position();
         switch (a.id()) {
+            case RIPOSTE -> {
+                if (t == 0) {
+                    this.countered = false;
+                    this.riposteFrom = null;
+                    sound(SoundEvents.ARMOR_EQUIP_NETHERITE, 1.4F, 0.6F);
+                }
+                boolean open = t >= a.windup() && t < a.windup() + a.active() && !this.countered;
+                this.guarding = open;
+                if (open) {
+                    if (t % 4 == 0) {
+                        burst(ParticleTypes.END_ROD, position().add(forward().scale(0.6D)).add(0.0D, 1.8D, 0.0D), 2, 0.2D, 0.01D);
+                    }
+                    if (this.riposteFrom != null && this.riposteFrom.isAlive()) {
+                        // the answer: a cleave at whoever struck him, quicker than any he swings on his own
+                        this.countered = true;
+                        this.guarding = false;
+                        faceTo(this.riposteFrom.position());
+                        warnCone(position(), this.aimYaw, 5.2F, 80.0F, 4);
+                        swing(5.2F, 80.0F, 1.7F);
+                        sound(SoundEvents.SHIELD_BLOCK, 1.4F, 0.6F);
+                        com.dusklegion.DuskLegion.LOGGER.info("Dusk Legion boss: {} ripostes", getName().getString());
+                    }
+                }
+            }
+            case CROSS -> {
+                if (t == 0) {
+                    for (int k = 0; k < 4; k++) {
+                        warnLine(pos, this.aimYaw + k * 90.0F, 13.0F, 2.2F, a.windup());
+                    }
+                    sound(SoundEvents.ARMOR_EQUIP_IRON, 1.2F, 0.5F);
+                } else if (t == a.windup()) {
+                    impact(pos, 1.5F);
+                    for (int k = 0; k < 4; k++) {
+                        float yaw = this.aimYaw + k * 90.0F;
+                        hitLine(pos, yaw, 13.0F, 2.2F, 1.3F, 0.7D);
+                        flameLine(pos, yaw, 13);
+                        warnLine(pos, yaw + 45.0F, 13.0F, 2.2F, 14);
+                    }
+                } else if (t == a.windup() + 14) {
+                    for (int k = 0; k < 4; k++) {
+                        float yaw = this.aimYaw + 45.0F + k * 90.0F;
+                        hitLine(pos, yaw, 13.0F, 2.2F, 1.3F, 0.7D);
+                        flameLine(pos, yaw, 13);
+                    }
+                    sound(SoundEvents.GENERIC_EXPLODE, 0.8F, 0.7F);
+                }
+            }
             case CLEAVE -> {
                 if (t == 0) {
                     warnCone(pos, this.aimYaw, 4.8F, 65.0F, a.windup());
@@ -183,6 +234,30 @@ public class PaleKnight extends GateBoss {
         }
     }
 
+    private LivingEntity riposteFrom;
+    private boolean guarding;
+    private boolean countered;
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        // in guard: the blow mostly glances off, and whoever struck close gets the answer
+        if (this.guarding && !level().isClientSide && source.getEntity() instanceof LivingEntity le && le.distanceTo(this) < 7.0D) {
+            if (this.riposteFrom == null) {
+                this.riposteFrom = le;
+            }
+            amount *= 0.3F;
+        }
+        return super.hurt(source, amount);
+    }
+
+    private void flameLine(Vec3 from, float yaw, int length) {
+        double r = Math.toRadians(yaw);
+        Vec3 dir = new Vec3(-Math.sin(r), 0.0D, Math.cos(r));
+        for (int i = 1; i <= length; i++) {
+            burst(phase() >= 1 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, from.add(dir.scale(i)), 3, 0.4D, 0.04D);
+        }
+    }
+
     private void swing(float r, float half, float mult) {
         hitCone(position(), this.aimYaw, r, half, mult, 0.6D);
         sound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.4F, 0.6F);
@@ -203,6 +278,7 @@ public class PaleKnight extends GateBoss {
     @Override
     protected void onInterrupt() {
         setNoGravity(false);
+        this.guarding = false;
     }
 
     @Override
