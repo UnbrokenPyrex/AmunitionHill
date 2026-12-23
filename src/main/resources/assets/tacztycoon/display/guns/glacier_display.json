@@ -36,8 +36,8 @@
   "zoom_model_fov": 60,
   "sounds": {
     "draw": "tacz:m700/m700_draw",
-    "shoot": "tacz:m700/m700_shoot",
-    "shoot_3p": "tacz:m700/m700_shoot_3p",
+    "shoot": "tacztycoon:guns/glacier_shoot",
+    "shoot_3p": "tacztycoon:guns/glacier_shoot_3p",
     "silence": "tacz:m700/m700_silence",
     "silence_3p": "tacz:m700/m700_silence_3p",
     "put_away": "tacz:m700/m700_put_away",

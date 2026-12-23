@@ -59,8 +59,8 @@
     "living_time": 1.0
   },
   "sounds": {
-    "shoot": "tacz:sks/sks_shoot",
-    "shoot_3p": "tacz:sks/sks_shoot_3p",
+    "shoot": "tacztycoon:guns/homesteader_shoot",
+    "shoot_3p": "tacztycoon:guns/homesteader_shoot_3p",
     "silence": "tacz:sks/sks_silence",
     "silence_3p": "tacz:sks/sks_silence_3p",
     "dry_fire": "tacz:dry_fire",

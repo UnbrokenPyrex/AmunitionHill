@@ -58,8 +58,8 @@
     "living_time": 1.0
   },
   "sounds": {
-    "shoot": "tacz:m107/m107_shoot",
-    "shoot_3p": "tacz:m107/m107_shoot_3p",
+    "shoot": "tacztycoon:guns/goliath_shoot",
+    "shoot_3p": "tacztycoon:guns/goliath_shoot_3p",
     "silence": "tacz:m107/m107_silence",
     "silence_3p": "tacz:m107/m107_silence_3p",
     "draw": "tacz:m107/m107_draw",

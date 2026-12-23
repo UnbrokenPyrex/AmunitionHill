@@ -57,8 +57,8 @@
     "living_time": 1.0
   },
   "sounds": {
-    "shoot": "tacz:uzi/uzi_shoot",
-    "shoot_3p": "tacz:uzi/uzi_shoot_3p",
+    "shoot": "tacztycoon:guns/hornet_shoot",
+    "shoot_3p": "tacztycoon:guns/hornet_shoot_3p",
     "reload_empty": "tacz:uzi/uzi_reload_empty",
     "reload_tactical": "tacz:uzi/uzi_reload_tactical",
     "inspect": "tacz:uzi/uzi_inspect",

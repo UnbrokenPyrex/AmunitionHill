@@ -403,10 +403,17 @@ jobs:
             echo "gamemode creative TycoonCI" | cmd
             echo "tp TycoonCI 109.5 100 121.5 180 0" | cmd
             sleep 2
-            for g in vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller judge wasp breacher sentinel bastion harbinger; do
+            for g in vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller judge wasp breacher sentinel bastion harbinger hornet starfall glacier goliath viper dragonbreath soulreaver homesteader; do
               echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacztycoon:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:5,HasBulletInBarrel:1b}" | cmd
               sleep 3; away; shot "40_fp_$g"
               xdotool mousedown 3; sleep 1.6; shot "41_ads_$g"; xdotool mouseup 3; sleep 0.5
+            done
+            # empty reloads: the hands take the magazine out of the well and work the gun's own charging handle, bolt or slide
+            for g in sentinel judge glacier hornet breacher harbinger; do
+              echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacztycoon:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}" | cmd
+              sleep 2.5; away
+              xdotool key r; sleep 0.5; shot "42_reload_${g}_a"; sleep 0.8; shot "42_reload_${g}_b"; sleep 0.8; shot "42_reload_${g}_c"
+              sleep 0.8; shot "42_reload_${g}_d"; sleep 2.5
             done
             echo "item replace entity TycoonCI weapon.mainhand with minecraft:air" | cmd
             # the gun icons in the Drafting Table (Tycoon Arms, Elemental, Legendary tabs)

@@ -27,3 +27,35 @@ Vehicle sounds in TaCZ Tycoon are cut, looped and mixed from these recordings (m
 
 CC BY recordings are used under their licence with the credit above (and were modified: trimmed, looped,
 pitched, filtered and mixed). CC0 recordings need no credit, but get one anyway.
+
+## Gunshots of the factory's own guns
+
+Every Tycoon Arms, Elemental and legendary gun fires with a shot cut from **The Free Firearm Sound Library** by Ben
+Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney (CC0 1.0: real guns, recorded close to the shooter and at a
+distance; [mirror](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary),
+[OpenGameArt](https://opengameart.org/content/the-free-firearm-sound-library)). The near recording is the shot you hear
+yourself, the mid-distance one the shot others hear. Each is trimmed to one shot, pitched and given some weight to suit
+its gun (`tools/gun_sounds.py`). Reloads, draws and inspections keep the base TaCZ gun's sounds, which are timed to its
+animations.
+
+| Recorded gun | Used for |
+|---|---|
+| Colt 1911 (.45) | judge, marshal |
+| Springfield 1917 (.30-06) | goliath, voidpiercer |
+| AK-47 (7.62x39) | avalanche, bastion, ironwall, warden |
+| AR-15 (5.56) | sentinel, tempest, vanguard, viper |
+| Arisaka | longbow |
+| Bersa (.380) | ember |
+| Carl Gustav M45 (9mm) | bulldog, nightfall |
+| Charles Daly pump (12 gauge) | dragonbreath |
+| Winchester Model 12 (12 gauge) | hellhound |
+| Mosin Nagant (7.62x54R) | harbinger, thunderclap |
+| Mossberg 190 (12 gauge) | rustbucket |
+| Benelli Nova (12 gauge) | breacher |
+| PPSh (7.62x25) | hornet, stormcaller |
+| Ruger Mark III (.22) | wasp |
+| Savage 10 (.300 Blackout) | reaper |
+| Norinco SKS (7.62x39) | homesteader, starfall |
+| Smith & Wesson 642 (.38) | sunforge |
+| Tikka T3 (.30-06) | glacier |
+| Walther PPQ (9mm) | soulreaver |

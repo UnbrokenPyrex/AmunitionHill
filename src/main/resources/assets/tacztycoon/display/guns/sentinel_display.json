@@ -59,8 +59,8 @@
     "living_time": 1.0
   },
   "sounds": {
-    "shoot": "tacz:hk416d/hk416d_shoot",
-    "shoot_3p": "tacz:hk416d/hk416d_shoot_3p",
+    "shoot": "tacztycoon:guns/sentinel_shoot",
+    "shoot_3p": "tacztycoon:guns/sentinel_shoot_3p",
     "draw": "tacz:hk416d/hk416d_draw",
     "put_away": "tacz:hk416d/hk416d_put_away",
     "silence": "tacz:hk416d/hk416d_silence",

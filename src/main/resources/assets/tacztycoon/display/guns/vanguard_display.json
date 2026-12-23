@@ -59,8 +59,8 @@
     "living_time": 1.0
   },
   "sounds": {
-    "shoot": "tacz:m16a4/m16a4_shoot",
-    "shoot_3p": "tacz:m16a4/m16a4_shoot_3p",
+    "shoot": "tacztycoon:guns/vanguard_shoot",
+    "shoot_3p": "tacztycoon:guns/vanguard_shoot_3p",
     "silence": "tacz:m16a4/m16a4_silence",
     "silence_3p": "tacz:m16a4/m16a4_silence_3p",
     "reload_empty": "tacz:m16a4/m16a4_reload_empty",
