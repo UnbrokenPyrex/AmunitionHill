@@ -22,6 +22,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void setup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
         ShadowLook.register();
+        CallingMarks.register();
     }
 
     @SubscribeEvent

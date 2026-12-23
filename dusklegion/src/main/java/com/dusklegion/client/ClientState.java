@@ -50,7 +50,7 @@ public final class ClientState {
     /** Entity id -> shadow info, for the shadow look. */
     public static final Map<Integer, Shadow> SHADOWS = new HashMap<>();
 
-    public record Shadow(boolean mine, int rank, long seen) {
+    public record Shadow(boolean mine, int rank, long seen, int calling) {
     }
 
     /** The bind in progress: which echo, when it started, how long, at what chance. */
@@ -99,9 +99,9 @@ public final class ClientState {
         legionVersion++;
     }
 
-    public static void shadow(int entity, boolean shadow, boolean mine, int rank) {
+    public static void shadow(int entity, boolean shadow, boolean mine, int rank, int calling) {
         if (shadow) {
-            SHADOWS.put(entity, new Shadow(mine, rank, now()));
+            SHADOWS.put(entity, new Shadow(mine, rank, now(), calling));
         } else {
             SHADOWS.remove(entity);
         }

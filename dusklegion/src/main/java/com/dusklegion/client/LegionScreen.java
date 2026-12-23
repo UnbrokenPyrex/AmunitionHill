@@ -351,6 +351,11 @@ public class LegionScreen extends Screen {
             for (int r = 0; r < 5; r++) {
                 GuiDraw.diamond(g, cx + 7 + r * 5, cy + 6, 1.8F, r <= e.rank() ? 0xFFE9873A : 0xFF3A3034);
             }
+            // its calling: a letter in the calling's colour
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 300);
+            callingBadge(g, cx + 3, cy + 11, e.calling());
+            g.pose().popPose();
             cardName(g, stack ? e.name() : e.given(), cx + 27, cy + 50);
             if (stack) {
                 // how many, and how they stand together
@@ -411,7 +416,11 @@ public class LegionScreen extends Screen {
                     : sel.submerged() ? "screen.dusklegion.state_shadow" : sel.deployed() ? "screen.dusklegion.state_out" : "screen.dusklegion.state_rest").getString();
             String info = sel.name() + " · " + rank + " · " + Component.translatable("screen.dusklegion.kills", sel.kills()).getString()
                     + (next > 0 ? " (" + next + ")" : "") + " · " + Math.round(sel.health()) + "/" + Math.round(sel.maxHealth()) + " ♥ · " + state;
-            small(g, info, left + 16, by + 10, GuiDraw.TEXT_DIM, false);
+            int chipW = callingChip(g, left + 16, by + 9, sel.calling(), sel.calling() == sel.natural(), mx, my);
+            small(g, info, left + 16 + chipW + 3, by + 10, GuiDraw.TEXT_DIM, false);
+            if (hit(mx, my, left + 16, by + 8, chipW, 9)) {
+                tip = callingTip(sel.calling(), sel.calling() == sel.natural(), true);
+            }
             tip = natureLine(g, "screen.dusklegion.art", nk + ".art", left + 16, by + 19, 0xFFE9873A, mx, my, tip);
             tip = natureLine(g, "screen.dusklegion.gift", nk + ".gift", left + 16, by + 28, 0xFF9C8BFF, mx, my, tip);
             // orders, right to left
@@ -439,6 +448,12 @@ public class LegionScreen extends Screen {
             g.drawString(font, st.lead().name() + " \u00D7" + st.members().size(), left + 16, by, GuiDraw.TEXT, true);
             small(g, Component.translatable("screen.dusklegion.stack_line", out, st.members().size() - out).getString(), left + 16, by + 12, GuiDraw.TEXT_DIM, false);
             small(g, Component.translatable("screen.dusklegion.stack_hint").getString(), left + 16, by + 20, GuiDraw.TEXT_DIM, false);
+            small(g, Component.translatable("screen.dusklegion.calling_all").getString(), left + 16, by + 30, GuiDraw.TEXT_DIM, false);
+            int cx0 = left + 16 + (int) (font.width(Component.translatable("screen.dusklegion.calling_all").getString()) * 0.75F) + 4;
+            int cw = callingChip(g, cx0, by + 29, st.lead().calling(), st.lead().calling() == st.lead().natural(), mx, my);
+            if (hit(mx, my, cx0, by + 28, cw, 9)) {
+                tip = callingTip(st.lead().calling(), st.lead().calling() == st.lead().natural(), true);
+            }
         } else {
             int bx = left + W - 16;
             bx = textButton(g, bx, by - 1, Component.translatable("screen.dusklegion.dismiss_all"), p.deployed() > 0, mx, my, GuiDraw.TEXT_DIM);
@@ -752,7 +767,7 @@ public class LegionScreen extends Screen {
         int top0 = top + 34, bottom = top + H - 16;
         g.enableScissor(left + 13, top + 31, left + W - 13, top + H - 13);
         int y = top0 - guideScroll;
-        String[] keys = {"climb", "bind", "legion", "stances", "natures", "system", "gates", "bosses", "ranks", "stats"};
+        String[] keys = {"climb", "bind", "legion", "stances", "callings", "bonds", "natures", "system", "gates", "bosses", "ranks", "stats"};
         for (String k : keys) {
             g.drawString(font, Component.translatable("guide.dusklegion." + k + ".head"), x, y, GuiDraw.EMBER_HOT, true);
             y += 11;
@@ -762,6 +777,42 @@ public class LegionScreen extends Screen {
                 y += 10;
             }
             y += 4;
+            if (k.equals("callings")) {
+                // each calling in its colour, with what it does
+                for (com.dusklegion.shadow.Calling c : com.dusklegion.shadow.Calling.values()) {
+                    callingBadge(g, x + 4, y, c.ordinal());
+                    List<FormattedCharSequence> ls = font.split(Component.empty()
+                            .append(Component.translatable("calling.dusklegion." + c.id).withStyle(s -> s.withColor(c.color & 0xFFFFFF)))
+                            .append(": ").append(Component.translatable("calling.dusklegion." + c.id + ".desc")), W - 54);
+                    for (FormattedCharSequence l : ls) {
+                        g.drawString(font, l, x + 16, y, GuiDraw.TEXT, false);
+                        y += 10;
+                    }
+                    y += 2;
+                }
+                y += 4;
+            } else if (k.equals("bonds")) {
+                // every Bond Art: found ones in gold with what they do
+                int found = ClientState.profile == null ? 0 : ClientState.profile.bonds();
+                for (com.dusklegion.shadow.Bonds.Bond b : com.dusklegion.shadow.Bonds.Bond.values()) {
+                    boolean has = (found & (1 << b.ordinal())) != 0;
+                    Component pair = b.b == null
+                            ? Component.translatable("system.dusklegion.bond_pair_any", Component.translatable("calling.dusklegion." + b.a.id))
+                            : Component.translatable("system.dusklegion.bond_pair", Component.translatable("calling.dusklegion." + b.a.id),
+                            Component.translatable("calling.dusklegion." + b.b.id));
+                    g.drawString(font, Component.empty().append(Component.translatable("bond.dusklegion." + b.id)
+                            .withStyle(has ? ChatFormatting.GOLD : ChatFormatting.GRAY)).append(Component.literal("  ").append(pair)
+                            .withStyle(ChatFormatting.DARK_AQUA)), x + 4, y, GuiDraw.TEXT, false);
+                    y += 10;
+                    if (has) {
+                        for (FormattedCharSequence l : font.split(Component.translatable("bond.dusklegion." + b.id + ".desc"), W - 52)) {
+                            g.drawString(font, l, x + 10, y, GuiDraw.TEXT_DIM, false);
+                            y += 10;
+                        }
+                    }
+                }
+                y += 4;
+            }
         }
         g.disableScissor();
         int total = y + guideScroll - top0;
@@ -875,6 +926,11 @@ public class LegionScreen extends Screen {
                     click();
                     return true;
                 }
+                if (hit(mx, my, left + 16, by + 8, chipWidth(sel.calling()), 9)) {
+                    DLNetwork.sendToServer(new ActionPacket(ActionPacket.CALLING, nextCalling(sel.calling(), sel.rank()), sel.id()));
+                    click();
+                    return true;
+                }
                 long now = ClientState.now();
                 boolean armed = now - releaseArmed < 60;
                 Component rel = Component.translatable(armed ? "screen.dusklegion.confirm" : "screen.dusklegion.release");
@@ -914,8 +970,15 @@ public class LegionScreen extends Screen {
                     return true;
                 }
             } else if (openType != null && !cards.isEmpty() && cards.get(0).back()) {
-                // a stack's own orders: summon or dismiss all of this kind
+                // a stack's own orders: summon or dismiss all of this kind, or give them all one calling
                 List<LegionPacket.Entry> members = cards.get(0).members();
+                LegionPacket.Entry lead = members.get(0);
+                int cx0 = left + 16 + (int) (font.width(Component.translatable("screen.dusklegion.calling_all").getString()) * 0.75F) + 4;
+                if (hit(mx, my, cx0, by + 28, chipWidth(lead.calling()), 9)) {
+                    DLNetwork.sendToServer(new ActionPacket(ActionPacket.CALLING_KIND, nextCalling(lead.calling(), 0), lead.id()));
+                    click();
+                    return true;
+                }
                 Component d = Component.translatable("screen.dusklegion.dismiss_these");
                 int w1 = font.width(d) + 12;
                 if (hit(mx, my, bx - w1, by - 4, w1, 15)) {
@@ -956,6 +1019,62 @@ public class LegionScreen extends Screen {
             }
         }
         return super.mouseClicked(mx, my, button);
+    }
+
+    // ------------------------------------------------------------------------------------------ callings
+
+    /** The next calling in turn (a Herald only for a shadow of Wraith rank or better). */
+    private static int nextCalling(int cur, int rank) {
+        com.dusklegion.shadow.Calling[] all = com.dusklegion.shadow.Calling.values();
+        for (int k = 1; k <= all.length; k++) {
+            com.dusklegion.shadow.Calling c = all[Math.floorMod(cur + k, all.length)];
+            if (c.minRank <= rank) {
+                return c.ordinal();
+            }
+        }
+        return Math.max(0, cur);
+    }
+
+    static void callingBadge(GuiGraphics g, int x, int y, int calling) {
+        if (calling < 0) {
+            return;
+        }
+        com.dusklegion.shadow.Calling c = com.dusklegion.shadow.Calling.byIndex(calling);
+        net.minecraft.client.gui.Font f = net.minecraft.client.Minecraft.getInstance().font;
+        g.fill(x, y, x + 8, y + 8, 0xD0120F13);
+        g.fill(x, y + 7, x + 8, y + 8, c.color);
+        g.drawString(f, String.valueOf(c.letter), x + 4 - f.width(String.valueOf(c.letter)) / 2, y, c.color, false);
+    }
+
+    private int chipWidth(int calling) {
+        com.dusklegion.shadow.Calling c = com.dusklegion.shadow.Calling.byIndex(Math.max(0, calling));
+        return (int) (font.width(Component.translatable("calling.dusklegion." + c.id).getString()) * 0.75F) + 14;
+    }
+
+    /** "[B] Bulwark" in its colour (a star when it is its own calling); returns the width. */
+    private int callingChip(GuiGraphics g, int x, int y, int calling, boolean own, int mx, int my) {
+        com.dusklegion.shadow.Calling c = com.dusklegion.shadow.Calling.byIndex(Math.max(0, calling));
+        int w = chipWidth(calling);
+        boolean hover = hit(mx, my, x, y - 1, w, 9);
+        g.fill(x, y - 1, x + w, y + 8, hover ? 0xC0241B1A : 0x80120F13);
+        g.fill(x, y + 7, x + w, y + 8, c.color);
+        callingBadge(g, x, y - 1, calling);
+        small(g, Component.translatable("calling.dusklegion." + c.id).getString() + (own ? "*" : ""), x + 10, y + 1, c.color, false);
+        return w;
+    }
+
+    private static Component callingTip(int calling, boolean own, boolean click) {
+        com.dusklegion.shadow.Calling c = com.dusklegion.shadow.Calling.byIndex(Math.max(0, calling));
+        net.minecraft.network.chat.MutableComponent t = Component.empty()
+                .append(Component.translatable("calling.dusklegion." + c.id).withStyle(s -> s.withColor(c.color & 0xFFFFFF)))
+                .append(": ").append(Component.translatable("calling.dusklegion." + c.id + ".desc"));
+        if (own) {
+            t.append(" ").append(Component.translatable("screen.dusklegion.calling_own").withStyle(ChatFormatting.GREEN));
+        }
+        if (click) {
+            t.append(" ").append(Component.translatable("screen.dusklegion.calling_click").withStyle(ChatFormatting.DARK_GRAY));
+        }
+        return t;
     }
 
     private void startRenaming(LegionPacket.Entry sel, int by) {

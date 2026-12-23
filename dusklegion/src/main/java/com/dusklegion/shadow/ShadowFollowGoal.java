@@ -87,9 +87,19 @@ public class ShadowFollowGoal extends Goal {
         if (guarding && !"hover".equals(temper)) {
             temper = "sentinel";
         }
-        Vec3 want;
+        Vec3 want = anchor;
         boolean lookOut = false;
-        switch (temper) {
+        // its calling sets its place in the line while it walks with its caller: shields ahead, healers and marksmen behind
+        Calling calling = Callings.of(mob);
+        Vec3 line = guarding || stance == Stance.LURK || "hover".equals(temper) || "swim".equals(temper) ? null
+                : lineSpot(calling, anchor, slot);
+        if (line != null) {
+            want = line;
+            lookOut = calling == Calling.BULWARK || calling == Calling.DEADEYE || calling == Calling.ARCANIST;
+        }
+        switch (line != null ? "lined" : temper) {
+            case "lined" -> {
+            }
             case "heel" -> want = beside(anchor, slot, 1.8D);
             case "scout" -> {
                 if (spot == null || now >= nextPick || mob.position().distanceToSqr(spot) < 2.0D) {
@@ -157,6 +167,46 @@ public class ShadowFollowGoal extends Goal {
             mob.getLookControl().setLookAt(gaze.x, gaze.y, gaze.z, 10.0F, 20.0F);
         } else if (far > 4.0D) {
             mob.getLookControl().setLookAt(want.x, want.y + mob.getEyeHeight(), want.z, 10.0F, 20.0F);
+        }
+    }
+
+    /** Where its calling puts it in the line round its caller (null: it keeps its own way). */
+    private Vec3 lineSpot(Calling calling, Vec3 anchor, int slot) {
+        double yaw = owner.getYRot() * Math.PI / 180.0D;
+        Vec3 fwd = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+        Vec3 side = new Vec3(-fwd.z, 0, fwd.x);
+        int lane = (slot % 3) - 1;
+        switch (calling) {
+            case BULWARK -> {
+                return anchor.add(fwd.scale(3.0D)).add(side.scale(lane * 2.2D));
+            }
+            case MENDER -> {
+                // to whoever of its side is hurt worst, standing a little behind them; else close behind its caller
+                net.minecraft.world.entity.LivingEntity hurt = null;
+                float worst = 0.9F;
+                for (net.minecraft.world.entity.LivingEntity a : com.dusklegion.nature.Arts.allies(mob, owner, 16.0D)) {
+                    float f = a.getHealth() / Math.max(1.0F, a.getMaxHealth());
+                    if (a != mob && f < worst) {
+                        worst = f;
+                        hurt = a;
+                    }
+                }
+                if (hurt != null) {
+                    Vec3 back = anchor.subtract(hurt.position());
+                    back = back.lengthSqr() < 1.0E-3D ? fwd.scale(-1.0D) : new Vec3(back.x, 0, back.z).normalize();
+                    return hurt.position().add(back.scale(2.5D));
+                }
+                return anchor.add(fwd.scale(-1.8D)).add(side.scale(lane * 1.5D));
+            }
+            case DEADEYE, ARCANIST -> {
+                return anchor.add(fwd.scale(-5.0D)).add(side.scale(lane * 3.0D));
+            }
+            case HERALD -> {
+                return anchor.add(side.scale(slot % 2 == 0 ? 1.8D : -1.8D));
+            }
+            default -> {
+                return null;
+            }
         }
     }
 

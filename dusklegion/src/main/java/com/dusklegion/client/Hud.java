@@ -75,11 +75,40 @@ public final class Hud {
             g.drawString(font, sn, sx, 0, st.color, true);
         }
         g.pose().popPose();
+        roster(g, font, x + 33, y + 29);
         whisper(g, font, x, bottom ? y - 36 : y + 62, pt);
         gateLine(g, font, x, bottom ? y - 47 : y + 73);
         // the ability bar sits just above the emblem (below it in a top corner), clear of the hotbar
         abilityBar(g, font, p, right ? x + 16 : x + 2, bottom ? y - 25 : y + 36, pt);
     };
+
+    /** The legion in the field by calling: a letter in each calling's colour and how many (B2 R3 D1 M1). */
+    private static void roster(GuiGraphics g, Font font, int x, int y) {
+        int[] n = new int[com.dusklegion.shadow.Calling.values().length];
+        int total = 0;
+        for (com.dusklegion.network.LegionPacket.Entry e : ClientState.legion) {
+            if (e.deployed() && e.calling() >= 0 && e.calling() < n.length) {
+                n[e.calling()]++;
+                total++;
+            }
+        }
+        if (total == 0) {
+            return;
+        }
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0.0F);
+        g.pose().scale(0.5F, 0.5F, 1.0F);
+        int cx = 0;
+        for (com.dusklegion.shadow.Calling c : com.dusklegion.shadow.Calling.values()) {
+            if (n[c.ordinal()] == 0) {
+                continue;
+            }
+            String s = c.letter + "" + n[c.ordinal()];
+            g.drawString(font, s, cx, 0, c.color, true);
+            cx += font.width(s) + 5;
+        }
+        g.pose().popPose();
+    }
 
     /** The gate you are in (its halls and time), else the nearest open gate: its kind, distance, way and time left. */
     private static void gateLine(GuiGraphics g, Font font, int x, int y) {

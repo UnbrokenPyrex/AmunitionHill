@@ -402,6 +402,10 @@ public class SentryTurretBlockEntity extends BlockEntity implements MenuProvider
         if (e instanceof Player || e instanceof SentryGunner || !(e instanceof net.minecraft.world.entity.monster.Enemy) || e.isInvisible()) {
             return false;
         }
+        // a Dusk Legion shadow is a player's own (a bound zombie is still a zombie to look at)
+        if (e.getPersistentData().contains("dusklegion_shadow")) {
+            return false;
+        }
         if (e instanceof NeutralMob n && !n.isAngry()) {
             return false;
         }

@@ -901,7 +901,7 @@ public final class Arts {
         }
     }
 
-    private static void arc(ServerLevel level, Vec3 a, Vec3 b, ParticleOptions p) {
+    public static void arc(ServerLevel level, Vec3 a, Vec3 b, ParticleOptions p) {
         double len = a.distanceTo(b);
         int n = (int) Math.min(40, Math.max(6, len * 2));
         for (int i = 0; i <= n; i++) {
@@ -916,7 +916,7 @@ public final class Arts {
         level.sendParticles(p, c.x, c.y, c.z, n, spread, spread, spread, 0.05);
     }
 
-    private static void ring(ServerLevel level, Vec3 c, double r, ParticleOptions p, int n) {
+    public static void ring(ServerLevel level, Vec3 c, double r, ParticleOptions p, int n) {
         for (int i = 0; i < n; i++) {
             double a = i * Math.PI * 2.0D / n;
             level.sendParticles(p, c.x + Math.cos(a) * r, c.y + 0.2, c.z + Math.sin(a) * r, 1, 0.05, 0.05, 0.05, 0.02);

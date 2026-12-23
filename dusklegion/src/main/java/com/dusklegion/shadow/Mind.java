@@ -61,6 +61,22 @@ public final class Mind {
         long idleUntil;
         long whisperAt;
         boolean wasRidden;
+        // its calling's rhythm: rage and frenzy, and when each of its calling's acts is ready again
+        public float rage;
+        public long frenzyUntil;
+        public long tauntAt;
+        public long interceptAt;
+        public long lanceAt;
+        public int lances;
+        public long markAt;
+        public long healAt;
+        public long waveAt;
+        public long ritesAt;
+        public long empowerAt;
+        public long hexAt;
+        public long novaAt;
+        public long auraAt;
+        public long whirlUntil;
 
         public void dash(String kind, LivingEntity target, int ticks, Vec3 dir, float damage) {
             dashKind = kind;
@@ -157,6 +173,10 @@ public final class Mind {
             }
         } else if (!little && Arts.support(n.art()) && now >= s.artReady && mob.tickCount % 10 == 0 && Arts.tryUse(mob, n.art(), null, owner, s)) {
             s.artReady = now + Arts.cooldown(mob, n.art());
+        }
+        // its calling: the shield's Challenge, the blade's rage, the marksman's lance, the healer's touch, ...
+        if (!little && owner != null && !ridden) {
+            Callings.tick(mob, s, owner, t, now, level);
         }
         // creatures of the water swim through the air beside their caller
         if ("swim".equals(n.temper()) && !mob.isInWater() && !ridden) {

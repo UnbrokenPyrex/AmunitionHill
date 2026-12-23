@@ -184,7 +184,17 @@ public final class Ascension {
         }
         DLNetwork.sendTo(player, new ProfilePacket(p.level, p.xp, Progression.xpToNext(p.level), p.points, p.stats.clone(), p.umbra,
                 p.maxUmbra(), Progression.umbraRegen(p), p.capacity(), p.deployedCount(), p.legion.size(), p.canBind(),
-                Progression.bindPower(p), Progression.mightMultiplier(p), slots, cooling, cooldowns, p.stance, p.fieldCount()));
+                Progression.bindPower(p), Progression.mightMultiplier(p), slots, cooling, cooldowns, p.stance, p.fieldCount(), bondMask(p)));
+    }
+
+    private static int bondMask(Profile p) {
+        int m = 0;
+        for (com.dusklegion.shadow.Bonds.Bond b : com.dusklegion.shadow.Bonds.Bond.values()) {
+            if (p.bonds.contains(b.id)) {
+                m |= 1 << b.ordinal();
+            }
+        }
+        return m;
     }
 
     public static void syncLegion(ServerPlayer player) {
@@ -209,8 +219,19 @@ public final class Ascension {
                 }
             }
             String nature = com.dusklegion.nature.Gifts.natureOf(player.serverLevel(), r).key();
+            int calling = com.dusklegion.shadow.Callings.ofRecord(r).ordinal();
+            int natural = com.dusklegion.shadow.Calling.natural(r.type).ordinal();
+            if (r.deployed && r.entity != null) {
+                Entity live = com.dusklegion.shadow.Shadows.find(player.server, r.entity);
+                if (live instanceof net.minecraft.world.entity.Mob lm) {
+                    calling = com.dusklegion.shadow.Callings.of(lm).ordinal();
+                    net.minecraft.nbt.CompoundTag tag = lm.getPersistentData().getCompound(com.dusklegion.shadow.Shadows.KEY);
+                    natural = tag.contains("Natural") ? tag.getInt("Natural") : natural;
+                }
+            }
             list.add(new LegionPacket.Entry(r.id, r.type, r.name, r.kills, r.rank, r.maxHealth, health, r.power,
-                    (int) Math.max(0L, r.restUntil - now), r.deployed, look, r.label(), nature, r.submerged, r.tempUntil > 0L));
+                    (int) Math.max(0L, r.restUntil - now), r.deployed, look, r.label(), nature, r.submerged, r.tempUntil > 0L, calling, natural,
+                    r.calling >= 0));
         }
         DLNetwork.sendTo(player, new LegionPacket(list));
     }

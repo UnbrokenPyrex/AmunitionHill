@@ -42,6 +42,10 @@ public class ShadowTargetGoal extends Goal {
         if (chosen == null || !Shadows.mayAttack(mob, chosen) || mob.distanceToSqr(chosen) > 48.0D * 48.0D || Mind.riddenByOwner(mob)) {
             return false;
         }
+        // a Mender only answers what strikes it, and goes back to its work once it stops
+        if (!Shadows.isTransient(mob) && Callings.of(mob) == Calling.MENDER && mob.tickCount - mob.getLastHurtByMobTimestamp() > 100) {
+            return false;
+        }
         // a guard does not chase far from its post
         Vec3 post = post();
         if (post != null && chosen.position().distanceToSqr(post) > 30.0D * 30.0D) {
@@ -109,7 +113,8 @@ public class ShadowTargetGoal extends Goal {
         if (self != null && mob.tickCount - mob.getLastHurtByMobTimestamp() < 100 && Shadows.mayAttack(mob, self)) {
             return self;
         }
-        if (stance == Stance.STAND_DOWN) {
+        Calling calling = Shadows.isTransient(mob) ? Calling.REAVER : Callings.of(mob);
+        if (stance == Stance.STAND_DOWN || calling == Calling.MENDER) {
             return null;
         }
         if (owner != null && post == null) {
@@ -128,8 +133,24 @@ public class ShadowTargetGoal extends Goal {
                 && !Shadows.isShadow(m))) {
             double score = m.distanceToSqr(mob);
             LivingEntity t = m.getTarget();
-            if (t != null && (t == owner || Shadows.allied(t, mob))) {
+            boolean onUs = t != null && (t == owner || Shadows.allied(t, mob));
+            if (onUs) {
                 score *= 0.25D; // already fighting our side
+            }
+            // each calling has its own eye: the shield for what goes for its side, the knife for shooters and the weak and
+            // what goes for them, the marksman for the strongest
+            switch (calling) {
+                case BULWARK -> score *= onUs && t != mob ? 0.4D : 1.0D;
+                case STALKER -> {
+                    boolean shoots = m instanceof net.minecraft.world.entity.monster.RangedAttackMob
+                            || String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(m.getMainHandItem().getItem())).startsWith("tacz:");
+                    boolean onSoft = t instanceof Mob tm && Shadows.isShadow(tm) && !Shadows.isTransient(tm)
+                            && (Callings.of(tm) == Calling.MENDER || Callings.of(tm) == Calling.DEADEYE || Callings.of(tm) == Calling.ARCANIST);
+                    score *= (shoots ? 0.3D : 1.0D) * (onSoft ? 0.3D : 1.0D) * (0.4D + 0.6D * m.getHealth() / Math.max(1.0F, m.getMaxHealth()));
+                }
+                case DEADEYE -> score *= m.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING) ? 0.3D : 40.0D / (40.0D + m.getMaxHealth());
+                default -> {
+                }
             }
             boolean reachable = stance == Stance.HUNT || mob.getSensing().hasLineOfSight(m) || m.distanceToSqr(mob) < 36.0D;
             if (score < bestScore && reachable) {

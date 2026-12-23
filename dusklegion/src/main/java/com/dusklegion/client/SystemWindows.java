@@ -127,6 +127,30 @@ public final class SystemWindows {
                 }
                 life = 6500L;
             }
+            case SystemPacket.BOND -> {
+                // a = bond id, n = its ordinal
+                com.dusklegion.shadow.Bonds.Bond bond = com.dusklegion.shadow.Bonds.Bond.byId(m.a());
+                head = "system.dusklegion.head.bond";
+                l.add(line("system.dusklegion.bond_found"));
+                l.add(big(Component.translatable("bond.dusklegion." + m.a()), 0xFFD27A));
+                if (bond != null) {
+                    Component pair = bond.b == null
+                            ? Component.translatable("system.dusklegion.bond_pair_any", Component.translatable("calling.dusklegion." + bond.a.id))
+                            : Component.translatable("system.dusklegion.bond_pair", Component.translatable("calling.dusklegion." + bond.a.id),
+                            Component.translatable("calling.dusklegion." + bond.b.id));
+                    l.add(new Line(pair, CYAN, 1.0F));
+                }
+                l.add(line("bond.dusklegion." + m.a() + ".desc"));
+                life = 7000L;
+            }
+            case SystemPacket.HORDE -> {
+                head = "system.dusklegion.head.warning";
+                warn = true;
+                l.add(line("system.dusklegion.horde"));
+                l.add(big(Component.translatable("system.dusklegion.horde_big"), RED));
+                l.add(line("system.dusklegion.horde_hint"));
+                life = 6000L;
+            }
             case SystemPacket.GIFT -> {
                 head = "system.dusklegion.head.notice";
                 l.add(line("system.dusklegion.gift"));
