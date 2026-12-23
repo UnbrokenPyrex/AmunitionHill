@@ -434,7 +434,13 @@ public class LegionScreen extends Screen {
             if (sel.submerged() && sel.restTicks() == 0) {
                 bx = textButton(g, bx, by - 1, Component.translatable("screen.dusklegion.rise"), true, mx, my, 0xFF9C8BFF) - 4;
             }
-            textButton(g, bx, by - 1, Component.translatable("screen.dusklegion.use_gift"), sel.restTicks() == 0, mx, my, 0xFFB8A9FF);
+            // the gift's button gives way to the gun's while there is a gun to hand over or take back
+            Component armLabel = armLabel(sel);
+            if (armLabel != null) {
+                textButton(g, bx, by - 1, armLabel, true, mx, my, 0xFF9AD06A);
+            } else {
+                textButton(g, bx, by - 1, Component.translatable("screen.dusklegion.use_gift"), sel.restTicks() == 0, mx, my, 0xFFB8A9FF);
+            }
         } else if (openType != null && !cards.isEmpty() && cards.get(0).back()) {
             Card st = cards.get(0);
             int out = 0, ready = 0;
@@ -963,11 +969,21 @@ public class LegionScreen extends Screen {
                     }
                     bx -= w3 + 4;
                 }
-                int w4 = font.width(Component.translatable("screen.dusklegion.use_gift")) + 12;
-                if (hit(mx, my, bx - w4, by - 4, w4, 15) && sel.restTicks() == 0) {
-                    DLNetwork.sendToServer(new ActionPacket(ActionPacket.GIFT, 0, sel.id()));
-                    click();
-                    return true;
+                Component armLabel = armLabel(sel);
+                if (armLabel != null) {
+                    int w5 = font.width(armLabel) + 12;
+                    if (hit(mx, my, bx - w5, by - 4, w5, 15)) {
+                        DLNetwork.sendToServer(new ActionPacket(ActionPacket.ARM, 0, sel.id()));
+                        click();
+                        return true;
+                    }
+                } else {
+                    int w4 = font.width(Component.translatable("screen.dusklegion.use_gift")) + 12;
+                    if (hit(mx, my, bx - w4, by - 4, w4, 15) && sel.restTicks() == 0) {
+                        DLNetwork.sendToServer(new ActionPacket(ActionPacket.GIFT, 0, sel.id()));
+                        click();
+                        return true;
+                    }
                 }
             } else if (openType != null && !cards.isEmpty() && cards.get(0).back()) {
                 // a stack's own orders: summon or dismiss all of this kind, or give them all one calling
@@ -1019,6 +1035,19 @@ public class LegionScreen extends Screen {
             }
         }
         return super.mouseClicked(mx, my, button);
+    }
+
+    /** "Give it your gun" while you hold a TaCZ gun and it is out; "Take its gun" when it has one. */
+    @javax.annotation.Nullable
+    private Component armLabel(LegionPacket.Entry sel) {
+        if (!sel.deployed() || sel.submerged() || minecraft == null || minecraft.player == null) {
+            return null;
+        }
+        boolean holding = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(minecraft.player.getMainHandItem().getItem()))
+                .equals("tacz:modern_kinetic_gun");
+        net.minecraft.nbt.ListTag hands = sel.look().getList("HandItems", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        boolean armed = !hands.isEmpty() && hands.getCompound(0).getString("id").startsWith("tacz:");
+        return holding ? Component.translatable("screen.dusklegion.arm") : armed ? Component.translatable("screen.dusklegion.disarm") : null;
     }
 
     // ------------------------------------------------------------------------------------------ callings

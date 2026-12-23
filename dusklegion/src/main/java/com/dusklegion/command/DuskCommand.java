@@ -88,6 +88,20 @@ public final class DuskCommand {
                                         .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(callingWords(), sb))
                                         .executes(ctx -> calling(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
                                                 com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "calling"))))))
+                        .then(Commands.literal("arm").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
+                            // the nearest of the player's shadows with hands takes the gun in their hand
+                            ServerPlayer sp = EntityArgument.getPlayer(ctx, "player");
+                            for (Mob m : sp.serverLevel().getEntitiesOfClass(Mob.class, sp.getBoundingBox().inflate(16.0D),
+                                    e -> com.dusklegion.shadow.Shadows.isShadow(e) && sp.getUUID().equals(com.dusklegion.shadow.Shadows.owner(e))
+                                            && !com.dusklegion.shadow.Shadows.isTransient(e))) {
+                                if (m instanceof net.minecraft.world.entity.monster.Zombie || m instanceof net.minecraft.world.entity.monster.AbstractSkeleton) {
+                                    com.dusklegion.shadow.ShadowEvents.arm(sp, m, sp.getMainHandItem());
+                                    return 1;
+                                }
+                            }
+                            ctx.getSource().sendFailure(Component.literal("No shadow with hands near"));
+                            return 0;
+                        })))
                         .then(Commands.literal("bond").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("bond", com.mojang.brigadier.arguments.StringArgumentType.word())
                                         .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(

@@ -660,6 +660,16 @@ public final class Legion {
                     setCalling(player, r, m.stat(), false);
                 }
             }
+            case ActionPacket.ARM -> {
+                // hand it the TaCZ gun in your hand, or take its gun back
+                if (r != null && r.deployed && r.entity != null && Shadows.find(player.server, r.entity) instanceof Mob mob) {
+                    if (com.dusklegion.compat.TycoonBridge.isGun(player.getMainHandItem())) {
+                        ShadowEvents.arm(player, mob, player.getMainHandItem());
+                    } else if (com.dusklegion.compat.TycoonBridge.isGun(mob.getMainHandItem())) {
+                        ShadowEvents.disarm(player, mob);
+                    }
+                }
+            }
             case ActionPacket.CALLING_KIND -> {
                 if (r != null) {
                     int n = 0;

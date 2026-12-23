@@ -110,7 +110,7 @@ public final class Bonds {
             if (now < ready.getOrDefault(b, 0L)) {
                 continue;
             }
-            Mob[] pair = pair(b, field);
+            Mob[] pair = pair(b, field, true);
             if (pair != null && fire(owner, b, pair[0], pair[1], now)) {
                 ready.put(b, now + b.cooldown);
                 NEXT.put(owner.getUUID(), now + 120L);
@@ -122,7 +122,7 @@ public final class Bonds {
     /** Force one (the admin command, for testing): any pair of the right callings in the field, fighting or not. */
     public static boolean force(ServerPlayer owner, Bond b) {
         List<Mob> field = field(owner);
-        Mob[] pair = pair(b, field);
+        Mob[] pair = pair(b, field, false);
         if (pair == null) {
             return false;
         }
@@ -159,7 +159,7 @@ public final class Bonds {
     }
 
     @Nullable
-    private static Mob[] pair(Bond b, List<Mob> field) {
+    private static Mob[] pair(Bond b, List<Mob> field, boolean needFight) {
         for (Mob a : field) {
             if (Callings.of(a) != b.a) {
                 continue;
@@ -167,7 +167,7 @@ public final class Bonds {
             if (b.a == Calling.HERALD && b.b == null) {
                 int n = 0;
                 for (Mob o : field) {
-                    n += o != a && target(o) != null && o.distanceToSqr(a) < 16.0D * 16.0D ? 1 : 0;
+                    n += o != a && (!needFight || target(o) != null) && o.distanceToSqr(a) < 16.0D * 16.0D ? 1 : 0;
                 }
                 if (n >= 2) {
                     return new Mob[]{a, null};
@@ -179,7 +179,7 @@ public final class Bonds {
                     continue;
                 }
                 boolean aFights = target(a) != null, oFights = target(o) != null;
-                if (b.bothFight() ? aFights && oFights : aFights || oFights) {
+                if (!needFight || (b.bothFight() ? aFights && oFights : aFights || oFights)) {
                     return new Mob[]{a, o};
                 }
             }

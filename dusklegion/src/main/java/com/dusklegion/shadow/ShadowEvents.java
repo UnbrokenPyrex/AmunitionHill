@@ -545,7 +545,7 @@ public final class ShadowEvents {
     }
 
     /** Hand a shadow a TaCZ gun: it takes it (and gives back what it held) and fights with it, as a Deadeye unless told otherwise. */
-    private static void arm(ServerPlayer sp, Mob mob, net.minecraft.world.item.ItemStack gun) {
+    public static void arm(ServerPlayer sp, Mob mob, net.minecraft.world.item.ItemStack gun) {
         LegionRecord r = Legion.recordOf(mob);
         if (r == null) {
             return;
@@ -575,7 +575,7 @@ public final class ShadowEvents {
                 net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(mob.getMainHandItem().getItem()));
     }
 
-    private static void disarm(ServerPlayer sp, Mob mob) {
+    public static void disarm(ServerPlayer sp, Mob mob) {
         LegionRecord r = Legion.recordOf(mob);
         if (r == null) {
             return;

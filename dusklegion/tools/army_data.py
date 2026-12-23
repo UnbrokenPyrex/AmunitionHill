@@ -86,6 +86,8 @@ LANG = {
                               'between them, then the blow. The System tells you the first time your legion finds each one. Hand '
                               'a TaCZ gun to a shadow with hands (use it on one) to arm it; sneak with an empty hand to take it '
                               'back.',
+    'screen.dusklegion.arm': 'Give it your gun',
+    'screen.dusklegion.disarm': 'Take its gun',
     'role.dusklegion.shield': 'Shieldbearer',
     'role.dusklegion.priest': 'Gate Priest',
     'role.dusklegion.bomber': 'Ashbound',
