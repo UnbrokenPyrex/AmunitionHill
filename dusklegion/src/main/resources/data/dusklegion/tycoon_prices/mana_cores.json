@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "entries": [
+    {
+      "item": "dusklegion:pale_core",
+      "price": 25
+    },
+    {
+      "item": "dusklegion:amber_core",
+      "price": 75
+    },
+    {
+      "item": "dusklegion:crimson_core",
+      "price": 220
+    },
+    {
+      "item": "dusklegion:violet_core",
+      "price": 600
+    },
+    {
+      "item": "dusklegion:black_core",
+      "price": 1600
+    }
+  ]
+}

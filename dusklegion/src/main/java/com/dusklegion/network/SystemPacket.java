@@ -13,7 +13,7 @@ import java.util.function.Supplier;
  */
 public record SystemPacket(int kind, String a, String b, int n) {
     public static final int LEVEL_UP = 0, SKILL = 1, RANK = 2, QUEST_NEW = 3, QUEST_DONE = 4, QUEST_FAILED = 5, BOSS = 6, BOSS_RAGE = 7,
-            PENALTY = 8, NOTE = 9;
+            PENALTY = 8, NOTE = 9, GATE = 10, GIFT = 11;
 
     public static void encode(SystemPacket m, FriendlyByteBuf buf) {
         buf.writeByte(m.kind);

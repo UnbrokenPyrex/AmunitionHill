@@ -308,7 +308,15 @@ levelling for the player, and a legion of the risen dead.
   them, and rune halls whose floors burn.
 - **The Legion screen** (**J**, tabs on keys 1-5): spend points (Status), set your ability bar (Skills), follow the daily
   quest (Quests), and summon, dismiss or release each shadow (Legion, where shadows of one kind stack into one card). **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
-- A **Dusk Legion** quest chapter, 11 advancements and two Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec).
+- **Bigger gates** (6 to 12 halls) with trial halls that are not a brawl (the gauntlet's blades, a hall to hold, archers
+  on walkways above cover, four seals to step on in order), waves that are marked on the floor before they rise,
+  sanctuaries to rest in (always one before the master), side treasure rooms, spoils in every cleared hall, and a
+  **Return Shard** to get out.
+- **One economy with TaCZ Tycoon**: gate masters and lieutenants pay bounties into your Tycoon account; the gate's dead
+  drop **mana cores** that the market buys, traders order and the crafting grid turns into Legendary Cores and armour
+  plates; a **Hunter Supplies** shop tab; Tycoon cash, grenades, plates and ammunition in gate spoils; and a quest-book
+  chapter, *The Hunter's Path*, from the first gate to the Black gate and S-rank.
+- A **Dusk Legion** quest chapter, 20 advancements and Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec, the hunter's kit).
 
 Full details: [dusklegion/README.md](dusklegion/README.md).
 

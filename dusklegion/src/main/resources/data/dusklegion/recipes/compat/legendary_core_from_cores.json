@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacztycoon"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VBV",
+    "BNB",
+    "VBV"
+  ],
+  "key": {
+    "V": {
+      "item": "dusklegion:violet_core"
+    },
+    "B": {
+      "item": "dusklegion:black_core"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:legendary_core"
+  }
+}

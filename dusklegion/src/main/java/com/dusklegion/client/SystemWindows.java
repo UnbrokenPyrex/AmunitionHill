@@ -109,6 +109,31 @@ public final class SystemWindows {
                 l.add(big(Component.translatable("system.dusklegion.penalty_name"), RED));
                 l.add(line("system.dusklegion.penalty"));
             }
+            case SystemPacket.GATE -> {
+                // a = tier id; b = "halls,sides,recommended level,your level"
+                String[] f = m.b().split(",");
+                int halls = f.length > 0 ? Integer.parseInt(f[0]) : 0, sides = f.length > 1 ? Integer.parseInt(f[1]) : 0;
+                int rec = f.length > 2 ? Integer.parseInt(f[2]) : 0, mine = f.length > 3 ? Integer.parseInt(f[3]) : 0;
+                boolean under = mine < rec;
+                head = under ? "system.dusklegion.head.warning" : "system.dusklegion.head.gate";
+                warn = under;
+                GateTier t = GateTier.byIndex(m.n());
+                l.add(big(Component.translatable("system.dusklegion.gate_name", HunterRank.LETTERS[t.ordinal()],
+                        Component.translatable("gate.dusklegion." + m.a())), t.color));
+                l.add(line("system.dusklegion.gate_info", rec, halls, sides));
+                l.add(line("system.dusklegion.gate_hint"));
+                if (under) {
+                    l.add(new Line(Component.translatable("system.dusklegion.gate_under", mine), RED, 1.0F));
+                }
+                life = 6500L;
+            }
+            case SystemPacket.GIFT -> {
+                head = "system.dusklegion.head.notice";
+                l.add(line("system.dusklegion.gift"));
+                l.add(big(Component.translatable("item.dusklegion.return_shard"), CYAN));
+                l.add(line("system.dusklegion.gift_hint"));
+                life = 6000L;
+            }
             case SystemPacket.BOSS -> {
                 head = "system.dusklegion.head.warning";
                 warn = true;

@@ -32,5 +32,11 @@ public final class Awards {
         if (level >= 100) {
             award(player, "level_100");
         }
+        // the hunter ranks D..S (the quest book in TaCZ Tycoon follows these)
+        String[] ranks = {"", "hunter_d", "hunter_c", "hunter_b", "hunter_a", "hunter_s"};
+        int rank = com.dusklegion.data.HunterRank.of(level);
+        for (int r = 1; r <= rank && r < ranks.length; r++) {
+            award(player, ranks[r]);
+        }
     }
 }

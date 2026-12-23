@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "dusklegion:crimson_core"
+    },
+    "title": {
+      "translate": "advancements.dusklegion.gate_crimson.title"
+    },
+    "description": {
+      "translate": "advancements.dusklegion.gate_crimson.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "dusklegion:main/gate_amber"
+}

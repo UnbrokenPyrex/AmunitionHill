@@ -114,17 +114,26 @@ Its colour is its strength, and your level sets which colours you tend to meet:
 
 | Gate | For level | Halls | Its master | Spoils |
 |---|---|---|---|---|
-| **Pale** | 5+ | 4 | Ser Hollowmere, the Pale Knight | Iron, gold, emeralds, an enchanted book, Umbra Draughts |
-| **Amber** | 15+ | 5 | Gorrask the Sunscarred, a giant with a stone maul | Gold, diamonds, emeralds, enchanted books, Umbra Draughts |
-| **Crimson** | 30+ | 6 | Varkath, the Red Maw, a crimson hound the size of a cart | Diamonds, golden apples, enchanted books, ancient debris, a Tome of Unmaking |
-| **Violet** | 50+ | 7 | Ilsyne of the Hollow Choir, a floating wraith of bells | Diamonds, netherite scrap, totems, enchanted books, now and then an enchanted golden apple |
-| **Black** | 70+ | 8 | Nhaal, Who Waits Below, a crowned sovereign of the dark | Netherite, diamond blocks, totems, enchanted golden apples, now and then a nether star |
+| **Pale** | 5+ | 6 | Ser Hollowmere, the Pale Knight | Iron, gold, emeralds, an enchanted book, Umbra Draughts |
+| **Amber** | 15+ | 7 | Gorrask the Sunscarred, a giant with a stone maul | Gold, diamonds, emeralds, enchanted books, Umbra Draughts |
+| **Crimson** | 30+ | 9 | Varkath, the Red Maw, a crimson hound the size of a cart | Diamonds, golden apples, enchanted books, ancient debris, a Tome of Unmaking |
+| **Violet** | 50+ | 10 | Ilsyne of the Hollow Choir, a floating wraith of bells | Diamonds, netherite scrap, totems, enchanted books, now and then an enchanted golden apple |
+| **Black** | 70+ | 12 | Nhaal, Who Waits Below, a crowned sovereign of the dark | Netherite, diamond blocks, totems, enchanted golden apples, now and then a nether star |
 
-Walk into a gate and you are in its **dungeon**: a run of halls in the gate's own stone, linked by corridors, built the first
-time anyone steps through. Your legion comes with you. Step into a hall and it wakes: its doorways close with bars and its
-dead rise round you (TaCZ Tycoon's armed undead among them in the stronger gates). The bars lift when the hall's dead are
-all gone. The last hall holds the **master**, with a boss bar; beat it and a chest of spoils appears, with experience for
-everyone inside, the master's echo to bind, and a way-out gate beside it. The first hall has a way-out gate too.
+Walk into a gate and you are in its **dungeon**: a run of big halls in the gate's own stone, linked by corridors, built
+the first time anyone steps through. The System tells you on the way in what the gate is (its rank, the level it is
+meant for, how many halls and side rooms), and warns you in red if you are under that level. Your legion comes with you.
+Step into a hall and it wakes: its doorways close with bars and its dead come up **in waves** from the far side of the
+hall, each place marked on the floor a breath before (TaCZ Tycoon's armed undead among them in the stronger gates). The
+bars lift when the last wave is gone. The last hall holds the **master**, with a boss bar; beat it and a chest of spoils
+appears, with experience for everyone inside, the master's echo to bind, a **bounty** paid into your TaCZ Tycoon account
+(when Tycoon is there), and a way-out gate beside it. The first hall has a way-out gate too.
+
+**Hardcore, but fair.** Stand in a doorway and the System tells you what is through it (*the gauntlet*, *a sanctuary*,
+*archers above*...). The hall before the master's is always a **sanctuary**, and more lie off the way: a campfire, light,
+nothing of the gate follows you in, and you heal while you rest. Cleared halls leave a barrel of **spoils**, and some
+corridors keep a cache in a niche. A **Return Shard** takes you out of a gate (hold it up for two and a half seconds; a
+blow breaks the pull), and the System gives you one, with two Hunter's Draughts, the first time you go through a gate.
 
 **Not every hall is a plain fight.**
 
@@ -141,6 +150,36 @@ everyone inside, the master's echo to bind, and a way-out gate beside it. The fi
   statue does not strike). Keep your back to a wall and them in front of you, and let the legion break them.
 - **The rune hall** (often): runes are set into its floor, and while its fight is on they light under you (and elsewhere)
   every few seconds and burn a moment later. Step off a lit rune. The gate's own dead are not touched by them.
+- **The gauntlet**: no dead at all, only blades. Rows two wide sweep across the hall by turns (the dark rows, then the bare
+  ones), each lit a second before it strikes. Keep to the unlit rows until the timer runs out (20 s, longer in deeper gates).
+- **A hall to hold**: a lodestone in the middle and a ring of sandbags. The dead come in from the edges every seven
+  seconds until the bars lift (40 s and up); what is left then crumbles.
+- **Archers above**: walkways along both long walls with ladders up, archers and gunners on them, and low walls on the
+  floor for cover. Use the cover, or climb up to them.
+- **The seals**: four pillars with lamps. Watch them light in an order, then step on the glowing stones in front of them
+  in that order. A wrong step puts them out, calls up some of the gate's dead, and shows the order again. Breaking the
+  seals leaves a chest, not a barrel.
+
+**Side rooms.** Short corridors off the way lead to **treasure rooms** (two or three chests; one in three is guarded and
+wakes like a hall) and more sanctuaries: two more side rooms in a Pale gate, six in a Black.
+
+**Mana cores.** The gate's dead often drop a **mana core** in the gate's colour (a lieutenant two or three, the master
+three and up). With TaCZ Tycoon they are worth money: the market buys them ($25 Pale up to $1,600 Black), traders put
+in orders for them, and four Violet and four Black cores round a scrap of netherite make a **Legendary Core**. Amber cores
+and iron make armour plates. By hand: a Pale core, a glass bottle and a glistering melon make a **Hunter's Draught**
+(four hearts back at once, more over a few seconds, a little shield); amethyst round an Amber core makes a **Return Shard**;
+Pale cores round a compass make a **Gate Compass**, which shows the nearest open gate, its rank, its level and the way.
+
+**With TaCZ Tycoon** the two mods are one economy:
+
+| | |
+|---|---|
+| Gate bounties | Every master pays $250 (Pale), $700, $2,000, $5,000 or $12,000 (Black) into your account; a lieutenant a fifth of that. Gilded gates pay half again; the Bounty License adds its 50% |
+| Mana cores | Sell at the market, fill traders' orders, craft Legendary Cores and armour plates |
+| The shop | A **Hunter Supplies** tab: Hunter's Draughts, Return Shards, Gate Compasses, Umbra Draughts |
+| Spoils | Gate chests and barrels hold Tycoon cash bundles and bricks, grenades, armour plates, receivers, Legendary Cores in the deepest gates, and Tycoon ammunition |
+| The quest book | A chapter, *The Hunter's Path*: awakening, the first gate, cores, every gate colour, every hunter rank, a gate-forged Legendary Core, each with a cash or kit reward |
+| The gates' dead | Tycoon's armed undead come up in the stronger gates, and archers' walkways take its gunners |
 
 Fight halls are dressed now: pilasters and beams, a border to the floor, and a grid of pillars, heaps of fallen stone or a
 pair of braziers. The master waits in a **round arena** with a ring of pillars, braziers by the wall and a throne across
@@ -229,7 +268,7 @@ you lack the Umbra for, and says why a press did nothing.
 `/dusk stats`, `/dusk gates`, `/dusk stance <lurk|escort|hunt|guard|stand_down>`; admins: `/dusk admin stance <player> <stance>`,
 `/dusk admin gate <player> <pale|amber|crimson|violet|black>` (opens one in front of them), `/dusk admin closegate <id>`,
 `/dusk admin gate <player> <colour> <omens>` (omens as a number: 1 Frenzied, 2 Ironclad, 4 Swarming, 8 Dreadful, 16 Gilded, added up),
-`/dusk admin hall <player> <n|master|lieutenant|shrine|vault|watchers|runes>` (to a hall of the dungeon they are in),
+`/dusk admin hall <player> <n|master|lieutenant|shrine|vault|watchers|runes|sanctuary|treasure|gauntlet|hold|balcony|seals>` (to a hall of the dungeon they are in),
 `/dusk admin boss <player> <pale_knight|sunscarred|hollow_choir|red_maw|nhaal>` (one stands up in front of them),
 `/dusk admin legion <player> <summon|dismiss>`,
 `/dusk admin bossmove <player> <move>` (the nearest boss uses that move; 60 staggers it), `/dusk admin quest <player> <finish|expire>`,

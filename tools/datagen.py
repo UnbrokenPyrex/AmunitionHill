@@ -2291,6 +2291,7 @@ LANG.update({
     'message.tacztycoon.wave_stopped': 'The horde has been called off.',
     'message.tacztycoon.boss_arrives': '%s has joined the fight!',
     'message.tacztycoon.enemy_bounty': '%s bounty: %s',
+    'message.tacztycoon.api_bounty': 'Bounty paid: %s (%s)',
     'message.tacztycoon.no_sleep_horde': "You can't sleep on a horde night.",
     'message.tacztycoon.war_horn_survival': 'The horde only answers players in Survival or Adventure.',
     'message.tacztycoon.war_horn_busy': "You're already fighting a horde.",

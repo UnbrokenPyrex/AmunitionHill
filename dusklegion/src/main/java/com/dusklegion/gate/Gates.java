@@ -212,7 +212,28 @@ public final class Gates {
         sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.5F, 0.5F);
         sp.teleportTo(dun, e.getX() + 0.5D, e.getY() + 1.0D, e.getZ() + 0.5D, d.entryYaw, 0.0F);
         COOLDOWN.put(sp.getUUID(), dun.getGameTime() + 60L);
-        DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_ENTER, d.tier.ordinal() | d.omens << 4, d.rooms.size() - 2, 0.0F, d.tier.bossName));
+        DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_ENTER, d.tier.ordinal() | d.omens << 4, d.halls(), 0.0F, d.tier.bossName));
+        // the System: what this gate is, what it is meant for, and (the first time) a way out
+        int sides = 0;
+        for (Dungeon.Room r : d.rooms) {
+            sides += r.side ? 1 : 0;
+        }
+        int mine = com.dusklegion.data.DuskData.profile(sp.server, sp.getUUID()).level;
+        DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.GATE, d.tier.id,
+                (d.halls() + 1) + "," + sides + "," + d.tier.level + "," + mine, d.tier.ordinal()));
+        com.dusklegion.progress.Awards.award(sp, "gate_entered");
+        if (!sp.getPersistentData().getBoolean("dusklegion_first_shard")) {
+            sp.getPersistentData().putBoolean("dusklegion_first_shard", true);
+            net.minecraft.world.item.ItemStack shard = new net.minecraft.world.item.ItemStack(com.dusklegion.registry.DLItems.RETURN_SHARD.get());
+            net.minecraft.world.item.ItemStack draught = new net.minecraft.world.item.ItemStack(com.dusklegion.registry.DLItems.HUNTER_DRAUGHT.get(), 2);
+            for (net.minecraft.world.item.ItemStack st : new net.minecraft.world.item.ItemStack[]{shard, draught}) {
+                if (!sp.getInventory().add(st)) {
+                    sp.drop(st, false);
+                }
+            }
+            DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.GIFT, "", "", 0));
+            DuskLegion.LOGGER.info("Dusk Legion: the System gives {} a Return Shard", sp.getScoreboardName());
+        }
         if (logged++ < 30) {
             DuskLegion.LOGGER.info("Dusk Legion: {} enters the {} gate #{}", sp.getScoreboardName(), d.tier.id, d.id);
         }
@@ -369,7 +390,7 @@ public final class Gates {
             }
             int done = 0, total = 0;
             for (Dungeon.Room r : d.rooms) {
-                if (!r.start) {
+                if (!r.start && !r.side) {
                     total++;
                     if (r.state == 2) {
                         done++;

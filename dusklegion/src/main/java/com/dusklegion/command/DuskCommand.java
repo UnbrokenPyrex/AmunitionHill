@@ -94,11 +94,28 @@ public final class DuskCommand {
                                 }))))
                         .then(Commands.literal("hall").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("master").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -1)))
-                                .then(Commands.literal("lieutenant").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -2)))
-                                .then(Commands.literal("shrine").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -3)))
-                                .then(Commands.literal("vault").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -4)))
-                                .then(Commands.literal("watchers").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -5)))
-                                .then(Commands.literal("runes").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -6)))
+                                .then(Commands.literal("lieutenant").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.LIEUTENANT)))
+                                .then(Commands.literal("shrine").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.SHRINE)))
+                                .then(Commands.literal("vault").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.VAULT)))
+                                .then(Commands.literal("watchers").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.WATCHERS)))
+                                .then(Commands.literal("runes").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.RUNES)))
+                                .then(Commands.literal("sanctuary").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.SANCTUARY)))
+                                .then(Commands.literal("treasure").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.TREASURE)))
+                                .then(Commands.literal("gauntlet").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.GAUNTLET)))
+                                .then(Commands.literal("hold").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.HOLD)))
+                                .then(Commands.literal("balcony").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.BALCONY)))
+                                .then(Commands.literal("seals").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),
+                                        -100 - com.dusklegion.gate.Dungeon.Room.SEALS)))
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
                         .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
@@ -160,26 +177,41 @@ public final class DuskCommand {
             src.sendFailure(Component.literal(sp.getScoreboardName() + " is not inside a gate"));
             return 0;
         }
-        int i = n == -1 ? d.rooms.size() - 1 : Math.min(Math.max(0, n), d.rooms.size() - 1);
-        if (n <= -2) {
-            int kind = n == -2 ? com.dusklegion.gate.Dungeon.Room.LIEUTENANT : n == -3 ? com.dusklegion.gate.Dungeon.Room.SHRINE
-                    : n == -5 ? com.dusklegion.gate.Dungeon.Room.WATCHERS : n == -6 ? com.dusklegion.gate.Dungeon.Room.RUNES
-                    : com.dusklegion.gate.Dungeon.Room.VAULT;
+        int i = n == -1 ? d.masterIndex() : Math.min(Math.max(0, n), d.rooms.size() - 1);
+        if (n <= -100) {
+            int kind = -100 - n;
             i = -1;
             for (int k = 0; k < d.rooms.size(); k++) {
-                if (d.rooms.get(k).kind == kind) {
+                if (d.rooms.get(k).kind == kind && !d.rooms.get(k).master) {
                     i = k;
                     break;
                 }
             }
-            if (i < 0 && (kind == com.dusklegion.gate.Dungeon.Room.WATCHERS || kind == com.dusklegion.gate.Dungeon.Room.RUNES)) {
-                // none of that kind in this gate: the next untouched plain hall becomes one
-                for (int k = 1; k < d.rooms.size() - 1; k++) {
+            if (i < 0 && com.dusklegion.gate.DungeonBuilder.convertible(kind)) {
+                // none of that kind in this gate: the next untouched plain hall on the way becomes one
+                for (int k = 1; k < d.rooms.size(); k++) {
                     com.dusklegion.gate.Dungeon.Room rm = d.rooms.get(k);
-                    if (rm.kind == com.dusklegion.gate.Dungeon.Room.NORMAL && rm.state == 0) {
+                    if (rm.kind == com.dusklegion.gate.Dungeon.Room.NORMAL && rm.state == 0 && !rm.master && !rm.side && !rm.start) {
                         com.dusklegion.gate.DungeonBuilder.convert(sp.serverLevel(), d, rm, kind);
                         i = k;
                         break;
+                    }
+                }
+            }
+            if (i < 0 && com.dusklegion.gate.DungeonBuilder.convertible(kind)) {
+                // every plain hall is taken: one of the plainer ones (a fight, a vault, the Watchers, the runes) is put back and remade
+                for (int pass = 0; pass < 2 && i < 0; pass++) {
+                    for (int k = 1; k < d.masterIndex(); k++) {
+                        com.dusklegion.gate.Dungeon.Room rm = d.rooms.get(k);
+                        boolean plain = rm.kind == com.dusklegion.gate.Dungeon.Room.NORMAL || rm.kind == com.dusklegion.gate.Dungeon.Room.VAULT
+                                || rm.kind == com.dusklegion.gate.Dungeon.Room.WATCHERS || rm.kind == com.dusklegion.gate.Dungeon.Room.RUNES;
+                        if (plain && !rm.side && !rm.master && !rm.start && (pass == 1 || rm.state == 0)
+                                && !rm.inside().contains(sp.position())) {
+                            com.dusklegion.gate.DungeonRun.rearm(sp.serverLevel(), d, k);
+                            com.dusklegion.gate.DungeonBuilder.convert(sp.serverLevel(), d, rm, kind);
+                            i = k;
+                            break;
+                        }
                     }
                 }
             }
