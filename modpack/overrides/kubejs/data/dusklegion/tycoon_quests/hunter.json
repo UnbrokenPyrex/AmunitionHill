@@ -1,0 +1,349 @@
+{
+ "id": "hunter",
+ "title": "The Hunter's Path",
+ "icon": "dusklegion:black_core",
+ "order": 7,
+ "quests": [
+  {
+   "id": "through_gate",
+   "x": 0,
+   "y": 4,
+   "icon": "minecraft:ender_eye",
+   "title": "Into the Gate",
+   "subtitle": "",
+   "text": [
+    "Gates open near hunters who can bind (level 5). Step through one: the System tells you what it is meant for, and gives you a Return Shard (hold it up to leave a gate)."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/gate_entered"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:hunter_draught",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "first_cores",
+   "x": 2,
+   "y": 2,
+   "icon": "dusklegion:pale_core",
+   "title": "Mana Cores",
+   "subtitle": "",
+   "text": [
+    "The gate's dead leave mana cores. Bring back five. The market buys them and traders order them."
+   ],
+   "needs": [
+    "through_gate"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "dusklegion:pale_core",
+     "count": 5
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 200
+    }
+   ]
+  },
+  {
+   "id": "first_clear",
+   "x": 2,
+   "y": 4,
+   "icon": "minecraft:ender_eye",
+   "title": "A Gate Cleared",
+   "subtitle": "",
+   "text": [
+    "Fight through the halls and fell the gate's master. The bounty is paid into your account."
+   ],
+   "needs": [
+    "through_gate"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/gate_cleared"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 500
+    }
+   ]
+  },
+  {
+   "id": "rank_d",
+   "x": 2,
+   "y": 6,
+   "icon": "minecraft:iron_sword",
+   "title": "D-Rank",
+   "subtitle": "",
+   "text": [
+    "Reach level 10."
+   ],
+   "needs": [
+    "through_gate"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/hunter_d"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:return_shard",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "amber",
+   "x": 4,
+   "y": 4,
+   "icon": "dusklegion:amber_core",
+   "title": "Amber Gate",
+   "subtitle": "",
+   "text": [
+    "Clear an Amber gate (level 15+)."
+   ],
+   "needs": [
+    "first_clear"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/gate_amber"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    }
+   ]
+  },
+  {
+   "id": "rank_c",
+   "x": 4,
+   "y": 6,
+   "icon": "minecraft:golden_sword",
+   "title": "C-Rank",
+   "subtitle": "",
+   "text": [
+    "Reach level 20."
+   ],
+   "needs": [
+    "rank_d"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/hunter_c"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1000
+    }
+   ]
+  },
+  {
+   "id": "crimson",
+   "x": 6,
+   "y": 4,
+   "icon": "dusklegion:crimson_core",
+   "title": "Crimson Gate",
+   "subtitle": "",
+   "text": [
+    "Clear a Crimson gate (level 30+). Its master is Varkath, the Red Maw."
+   ],
+   "needs": [
+    "amber"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/gate_crimson"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 4000
+    }
+   ]
+  },
+  {
+   "id": "rank_b",
+   "x": 6,
+   "y": 6,
+   "icon": "minecraft:diamond_sword",
+   "title": "B-Rank",
+   "subtitle": "",
+   "text": [
+    "Reach level 35."
+   ],
+   "needs": [
+    "rank_c"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/hunter_b"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:return_shard",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "violet",
+   "x": 8,
+   "y": 4,
+   "icon": "dusklegion:violet_core",
+   "title": "Violet Gate",
+   "subtitle": "",
+   "text": [
+    "Clear a Violet gate (level 50+)."
+   ],
+   "needs": [
+    "crimson"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/gate_violet"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 10000
+    }
+   ]
+  },
+  {
+   "id": "rank_a",
+   "x": 8,
+   "y": 6,
+   "icon": "minecraft:netherite_sword",
+   "title": "A-Rank",
+   "subtitle": "",
+   "text": [
+    "Reach level 50."
+   ],
+   "needs": [
+    "rank_b"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/hunter_a"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 5000
+    }
+   ]
+  },
+  {
+   "id": "black",
+   "x": 10,
+   "y": 4,
+   "icon": "dusklegion:black_core",
+   "title": "The Black Gate",
+   "subtitle": "",
+   "text": [
+    "Clear a Black gate (level 70+) and fell Nhaal, Who Waits Below."
+   ],
+   "needs": [
+    "violet"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/gate_black"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 25000
+    }
+   ]
+  },
+  {
+   "id": "gate_forged",
+   "x": 12,
+   "y": 4,
+   "icon": "tacztycoon:legendary_core",
+   "title": "Gate-Forged",
+   "subtitle": "",
+   "text": [
+    "Four Violet and four Black cores round a scrap of netherite make a Legendary Core: the deepest gates arm you for the Legendary guns."
+   ],
+   "needs": [
+    "black"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:legendary_core",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 5000
+    }
+   ]
+  },
+  {
+   "id": "rank_s",
+   "x": 10,
+   "y": 6,
+   "icon": "minecraft:nether_star",
+   "title": "S-Rank",
+   "subtitle": "",
+   "text": [
+    "Reach level 70."
+   ],
+   "needs": [
+    "rank_a"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/hunter_s"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 20000
+    }
+   ]
+  }
+ ]
+}

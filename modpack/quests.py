@@ -600,6 +600,19 @@ def build():
     with open(MOD_CHAPTER, 'w', encoding='utf-8') as fh:
         json.dump({'disabled': True}, fh)
         fh.write('\n')
+    # Dusk Legion's own chapter (The Hunter's Path: gates, cores, hunter ranks) goes right after the pack's Dusk Legion chapter
+    src = os.path.join(HERE, '..', 'dusklegion', 'src', 'main', 'resources', 'data', 'dusklegion', 'tycoon_quests', 'hunter.json')
+    if os.path.exists(src):
+        with open(src, encoding='utf-8') as fh:
+            hunter = json.load(fh)
+        dusk_order = next((i for i, (name, _) in enumerate(CHAPTERS) if name == 'Dusk Legion'), 7)
+        hunter['order'] = dusk_order
+        dst = os.path.join(os.path.dirname(MOD_CHAPTER), '..', '..', 'dusklegion', 'tycoon_quests', 'hunter.json')
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst, 'w', encoding='utf-8') as fh:
+            json.dump(hunter, fh, indent=1)
+            fh.write('\n')
+        n += len(hunter['quests'])
     stale = os.path.join(HERE, 'quest-ids.json')
     if os.path.exists(stale):
         os.remove(stale)
