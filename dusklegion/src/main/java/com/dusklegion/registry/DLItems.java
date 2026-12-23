@@ -28,12 +28,43 @@ public final class DLItems {
     public static final RegistryObject<Item> GATE_SIGIL = ITEMS.register("gate_sigil",
             () -> new com.dusklegion.item.GateSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
+    /** Mana cores, one per kind of gate: what its dead leave behind. */
+    public static final RegistryObject<Item>[] CORES = cores();
+
+    @SuppressWarnings("unchecked")
+    private static RegistryObject<Item>[] cores() {
+        com.dusklegion.gate.GateTier[] tiers = com.dusklegion.gate.GateTier.values();
+        RegistryObject<Item>[] out = new RegistryObject[tiers.length];
+        Rarity[] rar = {Rarity.COMMON, Rarity.UNCOMMON, Rarity.UNCOMMON, Rarity.RARE, Rarity.EPIC};
+        for (com.dusklegion.gate.GateTier t : tiers) {
+            out[t.ordinal()] = ITEMS.register(t.id + "_core",
+                    () -> new com.dusklegion.item.ManaCoreItem(t, new Item.Properties().stacksTo(64).rarity(rar[t.ordinal()])));
+        }
+        return out;
+    }
+
+    /** Hold up inside a gate to be pulled back out beside it. */
+    public static final RegistryObject<Item> RETURN_SHARD = ITEMS.register("return_shard",
+            () -> new com.dusklegion.item.ReturnShardItem(new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON)));
+    /** Four hearts back, and more. */
+    public static final RegistryObject<Item> HUNTER_DRAUGHT = ITEMS.register("hunter_draught",
+            () -> new com.dusklegion.item.HunterDraughtItem(new Item.Properties().stacksTo(16)));
+    /** Where is the nearest open gate? */
+    public static final RegistryObject<Item> GATE_COMPASS = ITEMS.register("gate_compass",
+            () -> new com.dusklegion.item.GateCompassItem(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.dusklegion"))
             .icon(() -> new ItemStack(UMBRA_DRAUGHT.get()))
             .displayItems((params, out) -> {
                 out.accept(UMBRA_DRAUGHT.get());
                 out.accept(TOME_OF_UNMAKING.get());
+                out.accept(RETURN_SHARD.get());
+                out.accept(HUNTER_DRAUGHT.get());
+                out.accept(GATE_COMPASS.get());
+                for (RegistryObject<Item> c : CORES) {
+                    out.accept(c.get());
+                }
                 for (com.dusklegion.gate.GateTier t : com.dusklegion.gate.GateTier.values()) {
                     out.accept(com.dusklegion.item.GateSigilItem.of(GATE_SIGIL.get(), t));
                 }

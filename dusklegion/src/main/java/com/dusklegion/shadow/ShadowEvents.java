@@ -282,6 +282,24 @@ public final class ShadowEvents {
     public static void onDrops(LivingDropsEvent event) {
         if (Shadows.isShadow(event.getEntity())) {
             event.setCanceled(true);
+            return;
+        }
+        // the gate's dead leave mana cores: often a common one, always a few from a lieutenant or the master
+        net.minecraft.nbt.CompoundTag tag = event.getEntity().getPersistentData();
+        if (tag.contains(com.dusklegion.gate.DungeonRun.TAG) && event.getEntity().level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            com.dusklegion.gate.Dungeon d = com.dusklegion.gate.DungeonData.get(sl.getServer()).byId(tag.getInt(com.dusklegion.gate.DungeonRun.TAG));
+            if (d == null) {
+                return;
+            }
+            int tier = d.tier.ordinal();
+            int n = tag.getBoolean(com.dusklegion.gate.DungeonRun.MASTER) ? 3 + tier
+                    : tag.getBoolean(com.dusklegion.gate.DungeonRun.LIEUTENANT) ? 2 + sl.random.nextInt(2)
+                    : sl.random.nextFloat() < 0.25F + tier * 0.04F ? 1 : 0;
+            if (n > 0) {
+                net.minecraft.world.entity.LivingEntity e = event.getEntity();
+                event.getDrops().add(new net.minecraft.world.entity.item.ItemEntity(sl, e.getX(), e.getY() + 0.5D, e.getZ(),
+                        new net.minecraft.world.item.ItemStack(com.dusklegion.registry.DLItems.CORES[tier].get(), n)));
+            }
         }
     }
 

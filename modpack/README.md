@@ -55,6 +55,13 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   ever comes out of it, and it simply closes when its time is up. Gates can carry omens (Frenzied, Ironclad, Swarming,
   Dreadful, Gilded); inside wait a named lieutenant, a shrine that blesses you and sometimes a vault; every master leaves a
   Gate Sigil to feed to a shadow. Two new arts: Grave Tide (level 45) and Eclipse (level 55).
+  Gates are big now (6 to 12 halls) and not just a horde: the gauntlet's blades, a hall to hold until the bars lift,
+  archers on walkways above cover, four seals to step on in order; waves are marked on the floor before they rise, a
+  doorway tells you what is through it, sanctuaries heal you (always one before the master), side rooms hold treasure,
+  cleared halls leave spoils, and a **Return Shard** gets you out (the first gate gives you one). The gate's dead drop
+  **mana cores**: sell them, fill traders' orders with them, make Legendary Cores from Violet and Black ones. Masters
+  pay a bounty into your Tycoon account, the Shopkeeper has a Hunter Supplies tab, and the quest book has a new
+  chapter, *The Hunter's Path*.
   Every gate's master (the Pale Knight, the Sunscarred, the Red Maw, the Hollow Choir and Nhaal, Who Waits Below, three
   phases deep) is fought like a souls boss:
   every blow is marked on the ground before it lands, **Left Alt** dashes through a swing untouched, hitting one as it

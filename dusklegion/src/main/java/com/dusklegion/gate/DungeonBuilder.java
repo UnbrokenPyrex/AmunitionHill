@@ -90,9 +90,9 @@ public final class DungeonBuilder {
                 h = 13;
                 room.master = true;
             } else {
-                hx = 5 + r.nextInt(3);
-                hz = 5 + r.nextInt(3);
-                h = 6;
+                hx = 6 + r.nextInt(3);
+                hz = 6 + r.nextInt(3);
+                h = 8;
             }
             int cx = o.getX() + cells.get(i)[0] * CELL, cz = o.getZ() + cells.get(i)[1] * CELL;
             room.minX = cx - hx;
@@ -105,7 +105,7 @@ public final class DungeonBuilder {
             d.rooms.add(room);
         }
         for (int i = 0; i + 1 < n; i++) {
-            corridor(level, d.rooms.get(i), d.rooms.get(i + 1), cells.get(i), cells.get(i + 1), th);
+            corridor(level, d.rooms.get(i), d.rooms.get(i + 1), cells.get(i), cells.get(i + 1), th, d.tier);
         }
         for (Dungeon.Room room : d.rooms) {
             decorate(level, room, th, r);
@@ -113,7 +113,15 @@ public final class DungeonBuilder {
         // the master's hall: a round arena with a ring of pillars, braziers, and a throne across from the way in
         int[] last = cells.get(n - 1), prev = cells.get(n - 2);
         arena(level, d.rooms.get(n - 1), th, d.tier, r, last[0] - prev[0], last[1] - prev[1]);
+        // the hall before the master's is always a sanctuary: a last rest
+        Dungeon.Room ante = d.rooms.get(n - 2);
+        if (n > 3) {
+            ante.kind = Dungeon.Room.SANCTUARY;
+            ante.state = 2;
+            sanctuary(level, ante, th, d.tier);
+        }
         assignHalls(level, d, r);
+        sideRooms(level, d, cells, th, r);
         // arrive in the middle of the first room, facing the way on
         Dungeon.Room s = d.rooms.get(0);
         int dx = cells.get(1)[0] - cells.get(0)[0], dz = cells.get(1)[1] - cells.get(0)[1];
@@ -130,7 +138,9 @@ public final class DungeonBuilder {
     private static void assignHalls(ServerLevel level, Dungeon d, RandomSource r) {
         List<Integer> halls = new ArrayList<>();
         for (int i = 1; i < d.rooms.size() - 1; i++) {
-            halls.add(i);
+            if (d.rooms.get(i).kind == Dungeon.Room.NORMAL) {
+                halls.add(i);
+            }
         }
         if (halls.size() < 2) {
             return;
@@ -163,6 +173,127 @@ public final class DungeonBuilder {
         if (!halls.isEmpty() && r.nextFloat() < 0.6F) {
             convert(level, d, d.rooms.get(halls.remove(r.nextInt(halls.size()))), Dungeon.Room.RUNES);
         }
+        // the trials that are not a brawl: blades to cross, a line to hold, archers above cover, four seals in order
+        // (never the first hall: a gate opens with a plain fight)
+        halls.remove((Integer) 1);
+        int[] trials = {Dungeon.Room.BALCONY, Dungeon.Room.GAUNTLET, Dungeon.Room.SEALS, Dungeon.Room.HOLD};
+        float[] odds = {0.85F, 0.75F, 0.7F, 0.65F};
+        for (int k = 0; k < trials.length && !halls.isEmpty(); k++) {
+            if (r.nextFloat() < odds[k]) {
+                convert(level, d, d.rooms.get(halls.remove(r.nextInt(halls.size()))), trials[k]);
+            }
+        }
+    }
+
+    /** The kinds of hall a plain fight hall can be made into. */
+    public static boolean convertible(int kind) {
+        return kind == Dungeon.Room.WATCHERS || kind == Dungeon.Room.RUNES || kind == Dungeon.Room.GAUNTLET || kind == Dungeon.Room.HOLD
+                || kind == Dungeon.Room.BALCONY || kind == Dungeon.Room.SEALS;
+    }
+
+    /**
+     * Rooms off the main way: treasure rooms (some guarded) and sanctuaries, each at the end of a short corridor from a
+     * hall, in a cell of the grid the way does not use. More of them the deeper the gate.
+     */
+    private static void sideRooms(ServerLevel level, Dungeon d, List<int[]> cells, Theme th, RandomSource r) {
+        Set<Long> used = new HashSet<>();
+        for (int[] c : cells) {
+            used.add(key(c[0], c[1]));
+        }
+        int want = 2 + d.tier.ordinal();
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        BlockPos o = d.origin;
+        int made = 0;
+        for (int attempt = 0; attempt < 40 && made < want; attempt++) {
+            int i = 1 + r.nextInt(cells.size() - 2);
+            Dungeon.Room parent = d.rooms.get(i);
+            if (parent.master || parent.kind == Dungeon.Room.SHRINE) {
+                continue;
+            }
+            int[] dd = dirs[r.nextInt(4)];
+            int[] c = {cells.get(i)[0] + dd[0], cells.get(i)[1] + dd[1]};
+            if (!used.add(key(c[0], c[1]))) {
+                continue;
+            }
+            Dungeon.Room room = new Dungeon.Room();
+            room.side = true;
+            boolean sanctuary = made % 3 == 1;
+            int hx = sanctuary ? 4 : 4 + r.nextInt(2), hz = sanctuary ? 4 : 4 + r.nextInt(2);
+            int cx = o.getX() + c[0] * CELL, cz = o.getZ() + c[1] * CELL;
+            room.minX = cx - hx;
+            room.maxX = cx + hx;
+            room.minZ = cz - hz;
+            room.maxZ = cz + hz;
+            room.floorY = o.getY();
+            room.height = 5;
+            carve(level, room, th, r);
+            d.rooms.add(room);
+            corridor(level, parent, room, cells.get(i), c, th, d.tier);
+            if (sanctuary) {
+                room.kind = Dungeon.Room.SANCTUARY;
+                room.state = 2;
+                sanctuary(level, room, th, d.tier);
+            } else {
+                room.kind = Dungeon.Room.TREASURE;
+                // a third of them are guarded: a small fight first
+                room.state = r.nextInt(3) == 0 ? 0 : 2;
+                treasure(level, d, room, th, r);
+            }
+            made++;
+        }
+    }
+
+    /** A sanctuary: a fire to rest by, light, bedrolls, and a barrel with a little to see you on. */
+    private static void sanctuary(ServerLevel level, Dungeon.Room rm, Theme th, GateTier tier) {
+        BlockPos c = rm.centre();
+        int y0 = rm.floorY;
+        boolean dark = tier == GateTier.VIOLET || tier == GateTier.BLACK;
+        set(level, c.getX(), y0 + 1, c.getZ(), (dark ? Blocks.SOUL_CAMPFIRE : Blocks.CAMPFIRE).defaultBlockState());
+        for (int k = 0; k < 8; k++) {
+            double a = k * Math.PI / 4.0D;
+            set(level, c.getX() + (int) Math.round(Math.cos(a) * 2.0D), y0, c.getZ() + (int) Math.round(Math.sin(a) * 2.0D), th.floorLight());
+        }
+        BlockState carpet = (dark ? Blocks.PURPLE_CARPET : Blocks.RED_CARPET).defaultBlockState();
+        for (int a = -1; a <= 1; a += 2) {
+            for (int t = -1; t <= 1; t++) {
+                set(level, c.getX() + a * 3, y0 + 1, c.getZ() + t, carpet);
+            }
+        }
+        for (int x : new int[]{rm.minX + 1, rm.maxX - 1}) {
+            for (int z : new int[]{rm.minZ + 1, rm.maxZ - 1}) {
+                set(level, x, y0 + 1, z, Blocks.LANTERN.defaultBlockState());
+            }
+        }
+        cache(level, c.getX() + 1, y0 + 1, c.getZ() - 3, tier, 3);
+    }
+
+    /** A treasure room: chests of the gate's riches, a scatter of gold, sometimes a pot or two. */
+    private static void treasure(ServerLevel level, Dungeon d, Dungeon.Room rm, Theme th, RandomSource r) {
+        BlockPos c = rm.centre();
+        int y0 = rm.floorY;
+        set(level, c.getX(), y0, c.getZ(), th.floorLight());
+        int chests = 2 + (d.tier.ordinal() >= 2 ? 1 : 0);
+        for (int k = 0; k < chests; k++) {
+            int x = c.getX() - 2 + k * 2, z = rm.minZ + 1;
+            cache(level, x, y0 + 1, z, d.tier, 2);
+        }
+        for (int k = 0; k < 5; k++) {
+            int x = rm.minX + 1 + r.nextInt(rm.maxX - rm.minX - 1), z = rm.minZ + 2 + r.nextInt(rm.maxZ - rm.minZ - 2);
+            if (Math.abs(x - c.getX()) + Math.abs(z - c.getZ()) > 1 && !nearDoor(rm, new BlockPos(x, y0 + 1, z))) {
+                set(level, x, y0 + 1, z, (d.tier.ordinal() >= 3 ? Blocks.GILDED_BLACKSTONE : Blocks.GOLD_BLOCK).defaultBlockState());
+            }
+        }
+    }
+
+    /** A container of the gate's loot. Size 0: a corridor cache; 1: a hall's spoils; 2: a treasure room's chest; 3: a sanctuary's barrel. */
+    static void cache(ServerLevel level, int x, int y, int z, GateTier tier, int size) {
+        BlockPos p = new BlockPos(x, y, z);
+        BlockState st = size == 2 ? Blocks.CHEST.defaultBlockState() : Blocks.BARREL.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, net.minecraft.core.Direction.UP);
+        level.setBlock(p, st, 2 | 16);
+        if (level.getBlockEntity(p) instanceof net.minecraft.world.Container box) {
+            GateLoot.fill(level, box, tier, level.random, size);
+        }
     }
 
     /** Make a plain fight hall a gallery of Watchers (their plinths) or a rune hall (runes set in its floor). */
@@ -181,7 +312,123 @@ public final class DungeonBuilder {
             }
             BlockPos c = room.centre();
             set(level, c.getX(), room.floorY, c.getZ(), theme(d.tier).floorLight());
+        } else if (kind == Dungeon.Room.GAUNTLET) {
+            // the blade lines are cut into the floor: two rows dark, two rows bare, across the hall
+            Theme th = theme(d.tier);
+            boolean alongX = (room.maxX - room.minX) >= (room.maxZ - room.minZ);
+            int lo = alongX ? room.minX : room.minZ, hi = alongX ? room.maxX : room.maxZ;
+            for (int u = lo + 1; u <= hi - 1; u++) {
+                if (((u - lo - 1) / 2) % 2 != 0) {
+                    continue;
+                }
+                for (int v = alongX ? room.minZ : room.minX; v <= (alongX ? room.maxZ : room.maxX); v++) {
+                    set(level, alongX ? u : v, room.floorY, alongX ? v : u, th.pillar());
+                }
+            }
+        } else if (kind == Dungeon.Room.HOLD) {
+            // a seal-stone in the middle, sandbag walls round it with gaps, and the floor marked where they come from
+            BlockPos c = room.centre();
+            set(level, c.getX(), room.floorY + 1, c.getZ(), Blocks.LODESTONE.defaultBlockState());
+            BlockState bag = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("tacztycoon", "sandbags")) instanceof net.minecraft.world.level.block.Block b
+                    && b != Blocks.AIR ? b.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState();
+            for (int a = -3; a <= 3; a++) {
+                if (Math.abs(a) <= 1) {
+                    continue;
+                }
+                for (int[] w : new int[][]{{a, -3}, {a, 3}, {-3, a}, {3, a}}) {
+                    set(level, c.getX() + w[0], room.floorY + 1, c.getZ() + w[1], bag);
+                }
+            }
+        } else if (kind == Dungeon.Room.BALCONY) {
+            balconies(level, d, room);
+        } else if (kind == Dungeon.Room.SEALS) {
+            // four seal-stones on pillars round the middle, each with a step-stone in front of it toward the middle
+            for (BlockPos p : sealPillars(room)) {
+                set(level, p.getX(), room.floorY + 1, p.getZ(), theme(d.tier).pillar());
+                set(level, p.getX(), room.floorY + 2, p.getZ(), Blocks.REDSTONE_LAMP.defaultBlockState());
+            }
+            for (BlockPos p : sealSteps(room)) {
+                set(level, p.getX(), room.floorY, p.getZ(), theme(d.tier).floorLight());
+            }
         }
+    }
+
+    /** The four seal pillars of a hall of seals (corners of a square round the middle). */
+    public static List<BlockPos> sealPillars(Dungeon.Room room) {
+        BlockPos c = room.centre();
+        return List.of(c.offset(-4, 0, -4), c.offset(4, 0, -4), c.offset(4, 0, 4), c.offset(-4, 0, 4));
+    }
+
+    /** The step-stone in front of each seal pillar (one block in toward the middle). */
+    public static List<BlockPos> sealSteps(Dungeon.Room room) {
+        BlockPos c = room.centre();
+        return List.of(c.offset(-3, 0, -3), c.offset(3, 0, -3), c.offset(3, 0, 3), c.offset(-3, 0, 3));
+    }
+
+    /** Is the long side of the room along X (the gauntlet's rows and the balconies follow it)? */
+    public static boolean alongX(Dungeon.Room room) {
+        return (room.maxX - room.minX) >= (room.maxZ - room.minZ);
+    }
+
+    /** Walkways four up along both long walls, railed, with a ladder up at one end each; low cover on the floor. */
+    private static void balconies(ServerLevel level, Dungeon d, Dungeon.Room room) {
+        Theme th = theme(d.tier);
+        int y = room.floorY + 4;
+        boolean ax = alongX(room);
+        BlockState rail = (d.tier.ordinal() >= 3 ? Blocks.POLISHED_BLACKSTONE_WALL : Blocks.STONE_BRICK_WALL).defaultBlockState();
+        int lo = ax ? room.minX : room.minZ, hi = ax ? room.maxX : room.maxZ;
+        int sideLo = ax ? room.minZ : room.minX, sideHi = ax ? room.maxZ : room.maxX;
+        for (int u = lo; u <= hi; u++) {
+            for (int[] band : new int[][]{{sideLo, sideLo + 1, sideLo + 2}, {sideHi, sideHi - 1, sideHi - 2}}) {
+                for (int k = 0; k < 2; k++) {
+                    int v = band[k];
+                    set(level, ax ? u : v, y, ax ? v : u, th.pillar());
+                }
+                if (u > lo + 1 && u < hi - 1) {
+                    set(level, ax ? u : band[2], y + 1, ax ? band[2] : u, rail);
+                    set(level, ax ? u : band[2], y, ax ? band[2] : u, th.pillar());
+                }
+            }
+        }
+        // ladders up at the low end of each walkway, against the end wall
+        for (int v : new int[]{sideLo + 1, sideHi - 1}) {
+            net.minecraft.core.Direction face = ax ? net.minecraft.core.Direction.EAST : net.minecraft.core.Direction.SOUTH;
+            for (int yy = room.floorY + 1; yy <= y + 1; yy++) {
+                BlockPos p = ax ? new BlockPos(lo, yy, v) : new BlockPos(v, yy, lo);
+                if (yy == y) {
+                    set(level, p.getX(), yy, p.getZ(), Blocks.AIR.defaultBlockState());
+                }
+                set(level, p.getX(), yy, p.getZ(), Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, face));
+            }
+        }
+        // cover: low walls on the floor to duck behind
+        RandomSource r = RandomSource.create(room.minX * 31L + room.minZ);
+        BlockPos c = room.centre();
+        for (int k = 0; k < 6; k++) {
+            int x = room.minX + 3 + r.nextInt(Math.max(1, room.maxX - room.minX - 5)), z = room.minZ + 4 + r.nextInt(Math.max(1, room.maxZ - room.minZ - 7));
+            if (Math.abs(x - c.getX()) <= 1 && Math.abs(z - c.getZ()) <= 1 || nearDoor(room, new BlockPos(x, room.floorY + 1, z))) {
+                continue;
+            }
+            for (int t = 0; t < 2; t++) {
+                int xx = ax ? x : x + t, zz = ax ? z + t : z;
+                set(level, xx, room.floorY + 1, zz, th.pillar());
+                set(level, xx, room.floorY + 2, zz, th.wall()[0]);
+            }
+        }
+    }
+
+    /** Where archers stand on a balcony hall's walkways. */
+    public static List<BlockPos> balconySpots(Dungeon.Room room) {
+        List<BlockPos> out = new ArrayList<>();
+        boolean ax = alongX(room);
+        int y = room.floorY + 5;
+        int lo = ax ? room.minX : room.minZ, hi = ax ? room.maxX : room.maxZ;
+        int sideLo = ax ? room.minZ : room.minX, sideHi = ax ? room.maxZ : room.maxX;
+        for (int u = lo + 3; u <= hi - 2; u += 3) {
+            out.add(ax ? new BlockPos(u, y, sideLo) : new BlockPos(sideLo, y, u));
+            out.add(ax ? new BlockPos(u, y, sideHi) : new BlockPos(sideHi, y, u));
+        }
+        return out;
     }
 
     /** The stone set into a rune hall's floor. */
@@ -536,7 +783,7 @@ public final class DungeonBuilder {
     }
 
     /** A corridor three wide and three high from one room's wall to the next, its two doorways opened. */
-    private static void corridor(ServerLevel level, Dungeon.Room a, Dungeon.Room b, int[] ca, int[] cb, Theme th) {
+    private static void corridor(ServerLevel level, Dungeon.Room a, Dungeon.Room b, int[] ca, int[] cb, Theme th, GateTier tier) {
         RandomSource r = RandomSource.create(((long) a.minX << 20) ^ b.minZ);
         int y0 = a.floorY;
         int dx = cb[0] - ca[0], dz = cb[1] - ca[1];
@@ -563,6 +810,10 @@ public final class DungeonBuilder {
                     set(level, x, y0, z, th.floorLight());
                 }
             }
+            // now and then a cache in a niche of the wall
+            if (to - from >= 5 && r.nextFloat() < 0.4F) {
+                cache(level, (from + to) / 2, y0 + 1, z + (r.nextBoolean() ? 2 : -2), tier, 0);
+            }
         } else {
             int x = (a.minX + a.maxX) / 2;
             int za = dz > 0 ? a.maxZ + 1 : a.minZ - 1;
@@ -585,6 +836,9 @@ public final class DungeonBuilder {
                 if ((z - from) % 5 == 2 && z != za && z != zb) {
                     set(level, x, y0, z, th.floorLight());
                 }
+            }
+            if (to - from >= 5 && r.nextFloat() < 0.4F) {
+                cache(level, x + (r.nextBoolean() ? 2 : -2), y0 + 1, (from + to) / 2, tier, 0);
             }
         }
     }

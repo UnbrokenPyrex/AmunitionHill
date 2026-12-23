@@ -43,6 +43,16 @@ import java.util.UUID;
 public final class DungeonRun {
     public static final String TAG = "dusklegion_dungeon";
     public static final String MASTER = "dusklegion_gate_master";
+    public static final String LIEUTENANT = "dusklegion_gate_lieutenant";
+    /** Gate bounties (dollars, paid through TaCZ Tycoon when it is there) to everyone inside when the master falls. */
+    private static final double[] BOUNTY = {250.0D, 700.0D, 2000.0D, 5000.0D, 12000.0D};
+    /** The gate's dead about to come up: by room, where and when (and whether it is an archer's spot). */
+    private static final Map<Long, List<long[]>> EMERGING = new HashMap<>();
+    /** The gauntlet's blade rows about to strike: by room, the row and when. */
+    private static final Map<Long, List<long[]>> BLADES = new HashMap<>();
+    /** Which seal-stone a player last stood on, and who has been told what lies ahead (and when). */
+    private static final Map<String, Integer> LAST_STEP = new HashMap<>();
+    private static final Map<String, Long> TOLD = new HashMap<>();
     private static final UUID HP_ID = UUID.fromString("9c1d6e2a-4b3f-4e8a-a1c2-7d6e5f4a3b2c");
     private static final UUID DMG_ID = UUID.fromString("1f2e3d4c-5b6a-4978-8c9d-0e1f2a3b4c5d");
     private static final UUID OMEN_HP = UUID.fromString("5a7c1e3b-2d4f-4b6a-9e8d-1c2b3a4f5e6d");
@@ -89,6 +99,12 @@ public final class DungeonRun {
         shrineAmbience(level, d, inside);
         for (int i = 0; i < d.rooms.size(); i++) {
             Dungeon.Room room = d.rooms.get(i);
+            if (room.kind == Dungeon.Room.SANCTUARY) {
+                sanctuary(level, d, room, i, inside, now);
+            }
+            if (!room.start && (room.state == 0 || room.side || room.kind == Dungeon.Room.SANCTUARY)) {
+                preview(d, room, i, inside, now);
+            }
             if (room.start || room.state == 2) {
                 continue;
             }
@@ -125,6 +141,20 @@ public final class DungeonRun {
             if (room.kind == Dungeon.Room.RUNES && !room.master) {
                 runes(level, d, room, inside, now);
             }
+            boolean waiting = emergeDue(level, d, room, i, inside, now);
+            if (!room.master && room.pending > 0 && !waiting && alive <= Math.max(1, room.waveSize / 4)) {
+                emerge(level, d, room, i, inside, now);
+                waiting = true;
+            }
+            if (!room.master) {
+                switch (room.kind) {
+                    case Dungeon.Room.GAUNTLET -> gauntlet(level, d, room, i, inside, now);
+                    case Dungeon.Room.HOLD -> hold(level, d, room, i, inside, now);
+                    case Dungeon.Room.SEALS -> seals(level, d, room, i, inside, now);
+                    default -> {
+                    }
+                }
+            }
             if (room.master) {
                 LivingEntity boss = d.boss == null ? null : level.getEntity(d.boss) instanceof LivingEntity le ? le : null;
                 if (bar != null) {
@@ -150,6 +180,8 @@ public final class DungeonRun {
                     } else {
                         LT_BARS.remove(d.id).removeAllPlayers();
                         for (ServerPlayer sp : inside) {
+                            com.dusklegion.compat.TycoonBridge.payBounty(sp, BOUNTY[d.tier.ordinal()] / 5.0D,
+                                    lt != null ? lt.getName().getString() : "a gate lieutenant");
                             Ascension.giveXp(sp, d.tier.xp / 5);
                             sp.displayClientMessage(Component.translatable("message.dusklegion.lieutenant_falls", d.tier.xp / 5), true);
                         }
@@ -158,9 +190,12 @@ public final class DungeonRun {
                     }
                 }
             }
-            if (!room.master && alive == 0) {
+            if (!room.master && alive == 0 && room.pending == 0 && !waiting && trialDone(room, now)) {
                 room.state = 2;
                 unseal(level, room);
+                EMERGING.remove(key(d, i));
+                BLADES.remove(key(d, i));
+                spoils(level, d, room, inside);
                 for (ServerPlayer sp : inside) {
                     sp.displayClientMessage(Component.translatable("message.dusklegion.room_cleared"), true);
                 }
@@ -172,6 +207,374 @@ public final class DungeonRun {
             }
         }
         DungeonData.get(level.getServer()).setDirty();
+    }
+
+    private static long key(Dungeon d, int index) {
+        return ((long) d.id << 8) | index;
+    }
+
+    private static void tell(List<ServerPlayer> inside, String key) {
+        for (ServerPlayer sp : inside) {
+            sp.displayClientMessage(Component.translatable(key), true);
+        }
+    }
+
+    private static long gauntletTicks(GateTier t) {
+        return (20L + 4L * t.ordinal()) * 20L;
+    }
+
+    private static long holdTicks(GateTier t) {
+        return (40L + 5L * t.ordinal()) * 20L;
+    }
+
+    /** Has a timed or puzzle hall's trial been met (the others have none)? */
+    private static boolean trialDone(Dungeon.Room room, long now) {
+        return switch (room.kind) {
+            case Dungeon.Room.GAUNTLET, Dungeon.Room.HOLD -> now >= room.timer;
+            case Dungeon.Room.SEALS -> room.step >= 4;
+            default -> true;
+        };
+    }
+
+    /** The gate's dead the halls call up: its own kinds, and other mods' armed dead when they are there (twice as likely). */
+    private static List<String> pool(GateTier t) {
+        List<String> pool = new ArrayList<>(t.mobs);
+        for (String extra : t.extraMobs) {
+            if (EntityType.byString(extra).isPresent()) {
+                pool.add(extra);
+                pool.add(extra);
+            }
+        }
+        return pool;
+    }
+
+    /** Those that shoot, for a balcony hall's walkways. */
+    private static List<String> archers(GateTier t) {
+        List<String> out = new ArrayList<>();
+        for (String id : new String[]{"minecraft:skeleton", "minecraft:stray", "minecraft:pillager", "tacztycoon:gunner_zombie",
+                "tacztycoon:soldier_zombie", "minecraft:blaze", "minecraft:witch"}) {
+            boolean fits = switch (id) {
+                case "minecraft:skeleton" -> t.ordinal() <= 1;
+                case "minecraft:stray", "minecraft:pillager" -> t.ordinal() >= 1;
+                case "minecraft:blaze" -> t == GateTier.CRIMSON;
+                case "minecraft:witch" -> t.ordinal() >= 3;
+                default -> true;
+            };
+            if (fits && EntityType.byString(id).isPresent()) {
+                out.add(id);
+            }
+        }
+        return out.isEmpty() ? List.of("minecraft:skeleton") : out;
+    }
+
+    /**
+     * The next wave: where each will stand up, chosen as far from the players as the hall allows (archers on a balcony
+     * hall's walkways), marked on the floor a second and a half before they come.
+     */
+    private static void emerge(ServerLevel level, Dungeon d, Dungeon.Room room, int index, List<ServerPlayer> inside, long now) {
+        int n = Math.min(room.waveSize <= 0 ? room.pending : room.waveSize, room.pending);
+        if (n <= 0) {
+            return;
+        }
+        room.pending -= n;
+        List<long[]> marks = EMERGING.computeIfAbsent(key(d, index), k -> new ArrayList<>());
+        List<BlockPos> spots = new ArrayList<>();
+        for (int k = 0; k < 14; k++) {
+            spots.add(spot(level, room));
+        }
+        spots.sort(java.util.Comparator.comparingDouble(p -> -nearest(p, inside)));
+        List<BlockPos> high = room.kind == Dungeon.Room.BALCONY ? new ArrayList<>(DungeonBuilder.balconySpots(room)) : List.of();
+        if (!high.isEmpty()) {
+            java.util.Collections.shuffle(high, new java.util.Random(now ^ index));
+        }
+        int hi = 0;
+        for (int k = 0; k < n; k++) {
+            boolean archer = !high.isEmpty() && k % 2 == 0 && hi < high.size();
+            BlockPos at = archer ? high.get(hi++) : spots.get(Math.min(k, spots.size() - 1));
+            marks.add(new long[]{at.asLong(), now + 30L, archer ? 1L : 0L});
+            com.dusklegion.boss.Telegraph.circle(level, new net.minecraft.world.phys.Vec3(at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D), 1.1F, 30, d.tier.color);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, at.getX() + 0.5D, at.getY() + 0.3D, at.getZ() + 0.5D,
+                    10, 0.3D, 0.1D, 0.3D, 0.01D);
+        }
+        level.playSound(null, room.centre(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 0.6F, 0.6F);
+    }
+
+    private static double nearest(BlockPos p, List<ServerPlayer> inside) {
+        double best = Double.MAX_VALUE;
+        for (ServerPlayer sp : inside) {
+            best = Math.min(best, sp.distanceToSqr(p.getX() + 0.5D, p.getY(), p.getZ() + 0.5D));
+        }
+        return best == Double.MAX_VALUE ? 0.0D : best;
+    }
+
+    /** Raise those whose mark has come due. True while any are still to come up. */
+    private static boolean emergeDue(ServerLevel level, Dungeon d, Dungeon.Room room, int index, List<ServerPlayer> inside, long now) {
+        List<long[]> marks = EMERGING.get(key(d, index));
+        if (marks == null || marks.isEmpty()) {
+            return false;
+        }
+        List<String> pool = pool(d.tier), archers = archers(d.tier);
+        for (java.util.Iterator<long[]> it = marks.iterator(); it.hasNext(); ) {
+            long[] m = it.next();
+            if (now < m[1]) {
+                continue;
+            }
+            it.remove();
+            BlockPos at = BlockPos.of(m[0]);
+            List<String> from = m[2] == 1L ? archers : pool;
+            Mob mob = summon(level, d, room, from.get(level.random.nextInt(from.size())), false, at, inside);
+            if (mob != null) {
+                room.mobs.add(mob.getUUID());
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SCULK_SOUL, at.getX() + 0.5D, at.getY() + 0.8D, at.getZ() + 0.5D,
+                        8, 0.3D, 0.5D, 0.3D, 0.02D);
+            }
+        }
+        return !marks.isEmpty();
+    }
+
+    /**
+     * The gauntlet: blades sweep across the hall in rows two wide, the dark rows and the bare rows by turns, each row marked a
+     * second before it strikes. Keep to the other rows until the bars lift. Nothing else is in here with you.
+     */
+    private static void gauntlet(ServerLevel level, Dungeon d, Dungeon.Room room, int index, List<ServerPlayer> inside, long now) {
+        List<long[]> marks = BLADES.computeIfAbsent(key(d, index), k -> new ArrayList<>());
+        long start = room.timer - gauntletTicks(d.tier), e = now - start;
+        boolean ax = DungeonBuilder.alongX(room);
+        int lo = ax ? room.minX : room.minZ, hi = ax ? room.maxX : room.maxZ;
+        int vlo = ax ? room.minZ : room.minX, vhi = ax ? room.maxZ : room.maxX;
+        if (now < room.timer - 20L && e >= 20L && e % 40L == 0L) {
+            int pattern = (int) ((e / 40L) % 2L);
+            for (int u = lo + 1 + pattern * 2; u <= hi - 1; u += 4) {
+                double cu = u + 1.0D;
+                net.minecraft.world.phys.Vec3 from = ax ? new net.minecraft.world.phys.Vec3(cu, room.floorY + 1.0D, vlo)
+                        : new net.minecraft.world.phys.Vec3(vlo, room.floorY + 1.0D, cu);
+                com.dusklegion.boss.Telegraph.line(level, from, ax ? 0.0F : -90.0F, vhi - vlo + 1, 2.0F, 20, d.tier.color);
+                marks.add(new long[]{u, now + 20L});
+            }
+        }
+        for (java.util.Iterator<long[]> it = marks.iterator(); it.hasNext(); ) {
+            long[] m = it.next();
+            if (now < m[1]) {
+                continue;
+            }
+            it.remove();
+            int u = (int) m[0];
+            for (LivingEntity le : level.getEntitiesOfClass(LivingEntity.class, room.inside())) {
+                double along = ax ? le.getX() : le.getZ();
+                if (along >= u && along < u + 2.0D && !le.getPersistentData().contains(TAG)) {
+                    le.hurt(level.damageSources().magic(), 3.0F + d.tier.ordinal() * 1.5F);
+                    double push = level.random.nextBoolean() ? 0.7D : -0.7D;
+                    le.setDeltaMovement(le.getDeltaMovement().add(ax ? push : 0.0D, 0.3D, ax ? 0.0D : push));
+                    le.hurtMarked = true;
+                }
+            }
+            for (int v = vlo; v <= vhi; v += 2) {
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, ax ? u + 1.0D : v + 0.5D, room.floorY + 1.0D,
+                        ax ? v + 0.5D : u + 1.0D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            }
+            level.playSound(null, ax ? new BlockPos(u, room.floorY + 1, (vlo + vhi) / 2) : new BlockPos((vlo + vhi) / 2, room.floorY + 1, u),
+                    SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.0F, 0.6F);
+        }
+        if (now % 20L == 0L) {
+            countdown(inside, room, now, "message.dusklegion.gauntlet_left");
+        }
+    }
+
+    private static void countdown(List<ServerPlayer> inside, Dungeon.Room room, long now, String key) {
+        long secs = Math.max(0L, (room.timer - now) / 20L);
+        for (ServerPlayer sp : inside) {
+            if (room.inside().contains(sp.position())) {
+                sp.displayClientMessage(Component.translatable(key, String.format(java.util.Locale.ROOT, "%d:%02d", secs / 60L, secs % 60L)), true);
+            }
+        }
+    }
+
+    /** Holding the line: the dead come in from the hall's edges every seven seconds until the time is up; then what is left crumbles. */
+    private static void hold(ServerLevel level, Dungeon d, Dungeon.Room room, int index, List<ServerPlayer> inside, long now) {
+        if (now < room.timer) {
+            long e = now - (room.timer - holdTicks(d.tier));
+            if (e % 140L == 20L) {
+                int n = 2 + d.tier.ordinal() / 2 + Math.max(0, inside.size() - 1);
+                room.pending += n;
+                room.waveSize = n;
+                emerge(level, d, room, index, inside, now);
+            }
+            if (now % 20L == 0L) {
+                countdown(inside, room, now, "message.dusklegion.hold_left");
+            }
+        } else if (!room.mobs.isEmpty() || room.pending > 0) {
+            for (UUID u : room.mobs) {
+                Entity e = level.getEntity(u);
+                if (e != null) {
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.ASH, e.getX(), e.getY() + 1.0D, e.getZ(), 20, 0.3D, 0.6D, 0.3D, 0.0D);
+                    e.discard();
+                }
+            }
+            room.mobs.clear();
+            room.pending = 0;
+            EMERGING.remove(key(d, index));
+            tell(inside, "message.dusklegion.hold_done");
+        }
+    }
+
+    /** A seal pillar's lamp, lit or dark. */
+    private static void lamp(ServerLevel level, Dungeon.Room room, BlockPos pillar, boolean lit) {
+        level.setBlock(new BlockPos(pillar.getX(), room.floorY + 2, pillar.getZ()),
+                Blocks.REDSTONE_LAMP.defaultBlockState().setValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT, lit), 2 | 16);
+    }
+
+    /**
+     * The hall of seals: the four seals light one by one in an order; step on the stones in front of them in that order. A
+     * wrong step puts them all out, calls up some of the gate's dead, and shows the order again.
+     */
+    private static void seals(ServerLevel level, Dungeon d, Dungeon.Room room, int index, List<ServerPlayer> inside, long now) {
+        if (room.order.length != 4 || room.step >= 4) {
+            return;
+        }
+        List<BlockPos> pillars = DungeonBuilder.sealPillars(room), steps = DungeonBuilder.sealSteps(room);
+        long e = now - room.timer;
+        if (e >= 0L && e < 80L) {
+            int k = (int) (e / 20L);
+            if (e % 20L == 0L) {
+                lamp(level, room, pillars.get(room.order[k]), true);
+                level.playSound(null, pillars.get(room.order[k]).above(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1.4F, 0.8F + k * 0.2F);
+            } else if (e % 20L == 15L) {
+                lamp(level, room, pillars.get(room.order[k]), false);
+            }
+            return;
+        }
+        if (e < 0L) {
+            return;
+        }
+        for (ServerPlayer sp : inside) {
+            BlockPos under = sp.blockPosition();
+            int at = -1;
+            for (int k = 0; k < 4; k++) {
+                if (steps.get(k).getX() == under.getX() && steps.get(k).getZ() == under.getZ() && Math.abs(under.getY() - (room.floorY + 1)) <= 1) {
+                    at = k;
+                }
+            }
+            String pk = d.id + ":" + sp.getUUID();
+            Integer last = LAST_STEP.get(pk);
+            if (at < 0) {
+                LAST_STEP.remove(pk);
+                continue;
+            }
+            if (last != null && last == at) {
+                continue;
+            }
+            LAST_STEP.put(pk, at);
+            boolean done = false;
+            for (int k = 0; k < room.step; k++) {
+                done |= room.order[k] == at;
+            }
+            if (done) {
+                continue;
+            }
+            if (room.order[room.step] == at) {
+                lamp(level, room, pillars.get(at), true);
+                level.playSound(null, pillars.get(at).above(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1.4F, 0.8F + room.step * 0.2F);
+                room.step++;
+                if (room.step >= 4) {
+                    tell(inside, "message.dusklegion.seals_done");
+                    level.playSound(null, room.centre(), SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1.0F, 0.8F);
+                    DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {}: the seals are broken", d.id, index);
+                    return;
+                }
+            } else {
+                for (BlockPos p : pillars) {
+                    lamp(level, room, p, false);
+                }
+                room.step = 0;
+                int n = 2 + d.tier.ordinal();
+                room.pending += n;
+                room.waveSize = n;
+                emerge(level, d, room, index, inside, now);
+                room.timer = now + 50L;
+                level.playSound(null, room.centre(), SoundEvents.WITHER_SKELETON_HURT, SoundSource.HOSTILE, 1.0F, 0.5F);
+                tell(inside, "message.dusklegion.seals_wrong");
+                DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {}: a wrong seal", d.id, index);
+                return;
+            }
+        }
+    }
+
+    /** A sanctuary: those inside heal and eat a little; nothing of the gate's follows them in. */
+    private static void sanctuary(ServerLevel level, Dungeon d, Dungeon.Room room, int index, List<ServerPlayer> inside, long now) {
+        if (now % 40L != 0L) {
+            return;
+        }
+        for (ServerPlayer sp : inside) {
+            if (!room.inside().contains(sp.position())) {
+                continue;
+            }
+            sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 60, 1, true, true));
+            sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SATURATION, 2, 0, true, false));
+            String k = d.id + ":" + index + ":" + sp.getUUID();
+            if (!TOLD.containsKey("s" + k)) {
+                TOLD.put("s" + k, now);
+                sp.displayClientMessage(Component.translatable("message.dusklegion.sanctuary"), true);
+                DuskLegion.LOGGER.info("Dusk Legion: {} rests in a sanctuary of gate #{}", sp.getScoreboardName(), d.id);
+            }
+        }
+    }
+
+    /** Standing in a doorway: what is through it (a hall's kind, a sanctuary, a treasure room), told once in a while. */
+    private static void preview(Dungeon d, Dungeon.Room room, int index, List<ServerPlayer> inside, long now) {
+        for (ServerPlayer sp : inside) {
+            boolean there = false;
+            for (BlockPos s : room.seals) {
+                if (sp.getBoundingBox().inflate(1.5D, 0.0D, 1.5D).intersects(new AABB(s))) {
+                    there = true;
+                    break;
+                }
+            }
+            if (!there || room.inside().contains(sp.position())) {
+                continue;
+            }
+            String k = "p" + d.id + ":" + index + ":" + sp.getUUID();
+            Long last = TOLD.get(k);
+            if (last != null && now - last < 100L) {
+                continue;
+            }
+            TOLD.put(k, now);
+            String kind = room.master ? "master" : switch (room.kind) {
+                case Dungeon.Room.SHRINE -> "shrine";
+                case Dungeon.Room.VAULT -> "vault";
+                case Dungeon.Room.LIEUTENANT -> "lieutenant";
+                case Dungeon.Room.WATCHERS -> "watchers";
+                case Dungeon.Room.RUNES -> "runes";
+                case Dungeon.Room.SANCTUARY -> "sanctuary";
+                case Dungeon.Room.TREASURE -> room.state == 0 ? "treasure_guarded" : "treasure";
+                case Dungeon.Room.GAUNTLET -> "gauntlet";
+                case Dungeon.Room.HOLD -> "hold";
+                case Dungeon.Room.BALCONY -> "balcony";
+                case Dungeon.Room.SEALS -> "seals";
+                default -> "hall";
+            };
+            sp.displayClientMessage(Component.translatable("message.dusklegion.ahead", Component.translatable("hall.dusklegion." + kind)), true);
+        }
+    }
+
+    /** A hall's spoils, once, when it is cleared: a barrel near the middle (the seals give a chest). Not the vault: it has its own. */
+    private static void spoils(ServerLevel level, Dungeon d, Dungeon.Room room, List<ServerPlayer> inside) {
+        if (room.spoiled || room.kind == Dungeon.Room.VAULT || room.kind == Dungeon.Room.SANCTUARY || room.start) {
+            return;
+        }
+        room.spoiled = true;
+        BlockPos c = room.centre();
+        for (int[] o : new int[][]{{1, 1}, {-1, 1}, {1, -1}, {-1, -1}, {2, 0}, {0, 2}, {-2, 0}, {0, -2}}) {
+            BlockPos p = new BlockPos(c.getX() + o[0], room.floorY + 1, c.getZ() + o[1]);
+            if (level.getBlockState(p).isAir()) {
+                DungeonBuilder.cache(level, p.getX(), p.getY(), p.getZ(), d.tier, room.kind == Dungeon.Room.SEALS ? 2 : 1);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, p.getX() + 0.5D, p.getY() + 1.0D, p.getZ() + 0.5D,
+                        10, 0.3D, 0.3D, 0.3D, 0.0D);
+                break;
+            }
+        }
+        for (ServerPlayer sp : inside) {
+            sp.displayClientMessage(Component.translatable("message.dusklegion.spoils"), true);
+        }
     }
 
     /** Rune halls' marks waiting to go off: where, and the game time they burn. */
@@ -374,19 +777,68 @@ public final class DungeonRun {
             }
             DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {}: the runes wake", d.id, index);
         }
-        for (int i = 0; i < count; i++) {
-            BlockPos at = spot(level, room);
-            Mob m = summon(level, d, room, pool.get(level.random.nextInt(pool.size())), false, at, inside);
-            if (m != null) {
-                room.mobs.add(m.getUUID());
+        long now = level.getGameTime();
+        if (!room.master) {
+            switch (room.kind) {
+                case Dungeon.Room.GAUNTLET -> {
+                    count = 0;
+                    room.timer = now + gauntletTicks(t);
+                    tell(inside, "message.dusklegion.gauntlet");
+                }
+                case Dungeon.Room.HOLD -> {
+                    count = 0;
+                    room.timer = now + holdTicks(t);
+                    tell(inside, "message.dusklegion.hold");
+                }
+                case Dungeon.Room.SEALS -> {
+                    count = 0;
+                    List<Integer> o = new ArrayList<>(List.of(0, 1, 2, 3));
+                    java.util.Collections.shuffle(o, new java.util.Random(d.seed ^ (index * 977L) ^ now));
+                    room.order = o.stream().mapToInt(Integer::intValue).toArray();
+                    room.step = 0;
+                    room.timer = now + 30L;
+                    for (BlockPos p : DungeonBuilder.sealPillars(room)) {
+                        lamp(level, room, p, false);
+                    }
+                    tell(inside, "message.dusklegion.seals");
+                }
+                case Dungeon.Room.BALCONY -> tell(inside, "message.dusklegion.balcony");
+                case Dungeon.Room.TREASURE -> count = 2 + t.ordinal();
+                default -> {
+                }
             }
+        }
+        if (room.master) {
+            for (int i = 0; i < count; i++) {
+                BlockPos at = spot(level, room);
+                Mob m = summon(level, d, room, pool.get(level.random.nextInt(pool.size())), false, at, inside);
+                if (m != null) {
+                    room.mobs.add(m.getUUID());
+                }
+            }
+        } else if (count > 0) {
+            // they come in waves, up from the far side of the hall, each place marked on the floor a breath before
+            int waves = count >= 9 ? 3 : count >= 5 ? 2 : 1;
+            room.waveSize = (count + waves - 1) / waves;
+            room.pending = count;
+            emerge(level, d, room, index, inside, now);
         }
         level.playSound(null, room.centre(), SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.6F);
         if (room.master) {
             level.playSound(null, room.centre(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5F, 0.6F + t.ordinal() * 0.1F);
         }
-        DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {} wakes ({} foes{})", d.id, index, room.mobs.size(),
-                room.master ? ", the master" : room.lieutenant != null ? ", a lieutenant" : "");
+        List<long[]> rising = EMERGING.get(key(d, index));
+        String kind = switch (room.kind) {
+            case Dungeon.Room.GAUNTLET -> ", the gauntlet";
+            case Dungeon.Room.HOLD -> ", a hall to hold";
+            case Dungeon.Room.BALCONY -> ", archers above";
+            case Dungeon.Room.SEALS -> ", the seals";
+            case Dungeon.Room.TREASURE -> ", a guarded treasure room";
+            default -> "";
+        };
+        DuskLegion.LOGGER.info("Dusk Legion: gate #{} room {} wakes ({} foes{})", d.id, index,
+                room.mobs.size() + room.pending + (rising == null ? 0 : rising.size()),
+                room.master ? ", the master" : room.lieutenant != null ? ", a lieutenant" : kind);
         Gates.syncAll(level.getServer());
     }
 
@@ -422,6 +874,7 @@ public final class DungeonRun {
                     AttributeModifier.Operation.ADDITION);
             boost(m, Attributes.ATTACK_DAMAGE, DMG_ID, 0.3D + tier * 0.15D, AttributeModifier.Operation.MULTIPLY_TOTAL);
         } else if (role == 2) {
+            m.getPersistentData().putBoolean(LIEUTENANT, true);
             String name = LIEUTENANTS[level.random.nextInt(LIEUTENANTS.length)];
             m.setCustomName(Component.literal(Character.toUpperCase(name.charAt(0)) + name.substring(1)).withStyle(st -> st.withColor(d.tier.color)));
             m.setCustomNameVisible(true);
@@ -573,10 +1026,13 @@ public final class DungeonRun {
         long xp = Omen.GILDED.in(d.omens) ? d.tier.xp * 3 / 2 : d.tier.xp;
         for (ServerPlayer sp : inside) {
             Ascension.giveXp(sp, xp);
+            com.dusklegion.compat.TycoonBridge.payBounty(sp, BOUNTY[d.tier.ordinal()] * (Omen.GILDED.in(d.omens) ? 1.5D : 1.0D),
+                    d.tier.bossName);
             DLNetwork.sendTo(sp, new EventPacket(EventPacket.GATE_CLEAR, d.tier.ordinal(), (int) xp, 3.0F, d.tier.bossName));
             com.dusklegion.progress.Awards.award(sp, "gate_cleared");
-            if (d.tier == GateTier.BLACK) {
-                com.dusklegion.progress.Awards.award(sp, "gate_black");
+            String[] tiers = {null, "gate_amber", "gate_crimson", "gate_violet", "gate_black"};
+            if (tiers[d.tier.ordinal()] != null) {
+                com.dusklegion.progress.Awards.award(sp, tiers[d.tier.ordinal()]);
             }
         }
         DuskLegion.LOGGER.info("Dusk Legion: the {} gate #{} is cleared; it closes in three minutes", d.tier.id, d.id);
@@ -584,6 +1040,25 @@ public final class DungeonRun {
     }
 
     /** No one inside for a while: half-fought rooms let their dead go and wait to be tried again. */
+    /** For the admin command: put one hall back as it was before it woke (its dead gone, its bars up). */
+    public static void rearm(ServerLevel level, Dungeon d, int index) {
+        Dungeon.Room room = d.rooms.get(index);
+        for (UUID u : room.mobs) {
+            Entity e = level.getEntity(u);
+            if (e != null) {
+                e.discard();
+            }
+        }
+        room.mobs.clear();
+        room.state = 0;
+        room.lieutenant = null;
+        room.pending = 0;
+        room.step = 0;
+        EMERGING.remove(key(d, index));
+        BLADES.remove(key(d, index));
+        unseal(level, room);
+    }
+
     private static void reset(ServerLevel level, Dungeon d) {
         for (Dungeon.Room room : d.rooms) {
             if (room.state == 1) {
@@ -596,6 +1071,11 @@ public final class DungeonRun {
                 room.mobs.clear();
                 room.state = 0;
                 room.lieutenant = null;
+                room.pending = 0;
+                room.step = 0;
+                int idx = d.rooms.indexOf(room);
+                EMERGING.remove(key(d, idx));
+                BLADES.remove(key(d, idx));
                 unseal(level, room);
                 ServerBossEvent lb = LT_BARS.remove(d.id);
                 if (lb != null) {

@@ -1,0 +1,22 @@
+{
+  "category": "hunter",
+  "offers": [
+    {
+      "item": "dusklegion:hunter_draught",
+      "price": 90
+    },
+    {
+      "item": "dusklegion:return_shard",
+      "price": 350
+    },
+    {
+      "item": "dusklegion:gate_compass",
+      "price": 200
+    },
+    {
+      "item": "dusklegion:umbra_draught",
+      "price": 150,
+      "rank": 1
+    }
+  ]
+}

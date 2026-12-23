@@ -33,6 +33,25 @@ public class Dungeon {
     public BlockPos entry = BlockPos.ZERO;
     public float entryYaw;
     public final List<Room> rooms = new ArrayList<>();
+
+    /** The halls on the way through (not the start, the master's hall or a side room). */
+    public int halls() {
+        int n = 0;
+        for (Room r : rooms) {
+            n += !r.start && !r.master && !r.side ? 1 : 0;
+        }
+        return n;
+    }
+
+    /** The index of the master's hall. */
+    public int masterIndex() {
+        for (int i = 0; i < rooms.size(); i++) {
+            if (rooms.get(i).master) {
+                return i;
+            }
+        }
+        return rooms.size() - 1;
+    }
     @Nullable
     public UUID boss;
     /** Game time the last player left (rooms half-fought reset after a while). */
@@ -42,7 +61,19 @@ public class Dungeon {
     public int omens;
 
     public static class Room {
-        public static final int NORMAL = 0, SHRINE = 1, VAULT = 2, LIEUTENANT = 3, WATCHERS = 4, RUNES = 5;
+        public static final int NORMAL = 0, SHRINE = 1, VAULT = 2, LIEUTENANT = 3, WATCHERS = 4, RUNES = 5,
+                SANCTUARY = 6, TREASURE = 7, GAUNTLET = 8, HOLD = 9, BALCONY = 10, SEALS = 11;
+        /** A room off the main way (a treasure room, a sanctuary): not one of the halls you must go through. */
+        public boolean side;
+        /** The gate's dead still to come up in later waves, and how many come up at a time. */
+        public int pending, waveSize;
+        /** A timed hall's end (the gauntlet, holding the line), or when the seals' order was last shown. */
+        public long timer;
+        /** The seals' order, and how far along it the players are. */
+        public int[] order = new int[0];
+        public int step;
+        /** Its spoils have been left (a hall gives them once). */
+        public boolean spoiled;
         public int minX, minZ, maxX, maxZ, floorY, height;
         public boolean start, master;
         /** A hall's kind: an ordinary fight, a quiet shrine, a fight with a vault behind it, a lieutenant's hall. */
@@ -75,6 +106,13 @@ public class Dungeon {
             t.putBoolean("Master", master);
             t.putInt("State", state);
             t.putInt("Kind", kind);
+            t.putBoolean("Side", side);
+            t.putInt("Pending", pending);
+            t.putInt("WaveSize", waveSize);
+            t.putLong("Timer", timer);
+            t.putIntArray("Order", order);
+            t.putInt("Step", step);
+            t.putBoolean("Spoiled", spoiled);
             if (altar != null) {
                 t.putLong("Altar", altar.asLong());
             }
@@ -118,6 +156,13 @@ public class Dungeon {
             r.master = t.getBoolean("Master");
             r.state = t.getInt("State");
             r.kind = t.getInt("Kind");
+            r.side = t.getBoolean("Side");
+            r.pending = t.getInt("Pending");
+            r.waveSize = t.getInt("WaveSize");
+            r.timer = t.getLong("Timer");
+            r.order = t.getIntArray("Order");
+            r.step = t.getInt("Step");
+            r.spoiled = t.getBoolean("Spoiled");
             r.altar = t.contains("Altar") ? BlockPos.of(t.getLong("Altar")) : null;
             r.lieutenant = t.hasUUID("Lieutenant") ? t.getUUID("Lieutenant") : null;
             for (Tag e : t.getList("Blessed", Tag.TAG_COMPOUND)) {

@@ -765,6 +765,8 @@ def main():
     natures.main()
     import gates_data
     gates_data.main()
+    import hunter_data
+    hunter_data.main()
     print('Dusk Legion assets written')
 
 

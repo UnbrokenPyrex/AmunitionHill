@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacztycoon"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CIC",
+    "ICI",
+    "CIC"
+  ],
+  "key": {
+    "C": {
+      "item": "dusklegion:amber_core"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:armour_plate",
+    "count": 2
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "dusklegion:amber_core"
+    },
+    "title": {
+      "translate": "advancements.dusklegion.gate_amber.title"
+    },
+    "description": {
+      "translate": "advancements.dusklegion.gate_amber.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "dusklegion:main/gate_cleared"
+}

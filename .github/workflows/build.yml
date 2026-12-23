@@ -1087,6 +1087,20 @@ jobs:
             echo "dusk admin hall TycoonCI runes" | cmd
             shot 219f_dungeon_runes 3.2
             shot 219g_dungeon_runes_burn 1.4
+            # the trial halls: the gauntlet's blades, a hall to hold, archers on walkways, the seals; then the side rooms
+            echo "dusk admin hall TycoonCI gauntlet" | cmd
+            shot 219h_dungeon_gauntlet 2.0
+            shot 219i_dungeon_gauntlet_blades 1.0
+            echo "dusk admin hall TycoonCI hold" | cmd
+            shot 219j_dungeon_hold 3.0
+            echo "dusk admin hall TycoonCI balcony" | cmd
+            shot 219k_dungeon_balcony 3.0
+            echo "dusk admin hall TycoonCI seals" | cmd
+            shot 219l_dungeon_seals 1.6
+            echo "dusk admin hall TycoonCI treasure" | cmd
+            shot 219m_dungeon_treasure 2.0
+            echo "dusk admin hall TycoonCI sanctuary" | cmd
+            shot 219n_dungeon_sanctuary 3.0
             # the master's hall
             echo "dusk admin hall TycoonCI master" | cmd
             shot 220_dungeon_master 3.0
@@ -1106,8 +1120,15 @@ jobs:
             shot 221f_maw_frenzy 1.0
             echo "kill @e[nbt={ForgeData:{dusklegion_gate_master:1b}}]" | cmd
             shot 222_dungeon_cleared 2.5
-            # out through the way-out gate by the spoils
-            echo "execute as TycoonCI at TycoonCI at @e[type=dusklegion:gate,limit=1,sort=nearest] run tp TycoonCI ~ ~ ~" | cmd
+            # out with a Return Shard (held up for 2.5 s); the way-out gate by the spoils if that did not work
+            echo "item replace entity TycoonCI hotbar.8 with dusklegion:return_shard" | cmd
+            xdotool key 9; sleep 0.5
+            xdotool mousedown 3; sleep 1.4; shot 222b_return_shard; sleep 1.8; xdotool mouseup 3; sleep 0.5
+            xdotool key 1
+            sleep 3
+            if ! grep -q "uses a Return Shard out of gate #1" server/logs/latest.log 2>/dev/null; then
+              echo "execute as TycoonCI at TycoonCI at @e[type=dusklegion:gate,limit=1,sort=nearest] run tp TycoonCI ~ ~ ~" | cmd
+            fi
             sleep 4
             echo "dusk admin stance TycoonCI lurk" | cmd
             echo "tp TycoonCI 1230.5 -60 1195.5 facing 1230.5 -58 1202.5" | cmd
@@ -1417,6 +1438,14 @@ jobs:
           grep -q "Dusk Legion: gate #1 closes (command); nothing comes out" "$LOG" || { echo "::error::the gate did not close"; exit 1; }
           grep -q "under the omens \[frenzied, gilded\]" "$LOG" || { echo "::error::the gate's omens were not set"; exit 1; }
           grep -q ", a lieutenant)" "$LOG" || { echo "::error::the lieutenant's hall did not wake"; exit 1; }
+          for k in "the gauntlet" "a hall to hold" "archers above" "the seals"; do
+            grep -q ", $k)" "$LOG" || { echo "::error::the trial hall ($k) did not wake"; exit 1; }
+          done
+          grep -q "rests in a sanctuary of gate #1" "$LOG" || { echo "::error::the sanctuary did not heal"; exit 1; }
+          grep -q "the System gives TycoonCI a Return Shard" "$LOG" || { echo "::error::the first gate did not give a Return Shard"; exit 1; }
+          grep -q "TaCZ Tycoon: paid TycoonCI a bounty" "$LOG" || { echo "::error::no gate bounty was paid into the Tycoon account"; exit 1; }
+          grep -q "uses a Return Shard out of gate #1" "$LOG" || echo "::warning::the Return Shard did not take the player out"
+          grep -E "TaCZ Tycoon: paid|Return Shard|sanctuary|seal" "$LOG" | cut -c1-200 | head -n 12 || true
           grep -q "kneels at a shrine in gate #1" "$LOG" || { echo "::error::kneeling at the shrine did nothing"; exit 1; }
           grep -q "shadows rise behind TycoonCI's foes" "$LOG" || { echo "::error::no shadow rose behind a foe in the Lurk stance"; exit 1; }
           grep -E "Dusk Legion boss|daily quest|-rank hunter" "$LOG" | cut -c1-200 | head -n 60 || true

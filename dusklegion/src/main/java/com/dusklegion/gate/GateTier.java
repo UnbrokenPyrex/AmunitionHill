@@ -7,23 +7,23 @@ import java.util.List;
  * Ids of creatures from other mods (TaCZ Tycoon's armed undead, Mowzie's bosses) are used when those mods are there.
  */
 public enum GateTier {
-    PALE("pale", 0xD8E2EE, 5, 4,
+    PALE("pale", 0xD8E2EE, 5, 6,
             List.of("minecraft:zombie", "minecraft:skeleton", "minecraft:spider", "minecraft:husk"),
             List.of("tacztycoon:gunner_zombie"),
             "dusklegion:pale_knight", List.of(), "Ser Hollowmere", 140.0F, 300L),
-    AMBER("amber", 0xF0B04A, 15, 5,
+    AMBER("amber", 0xF0B04A, 15, 7,
             List.of("minecraft:husk", "minecraft:stray", "minecraft:cave_spider", "minecraft:pillager", "minecraft:witch"),
             List.of("tacztycoon:gunner_zombie", "tacztycoon:soldier_zombie"),
             "dusklegion:sunscarred", List.of(), "Gorrask the Sunscarred", 240.0F, 900L),
-    CRIMSON("crimson", 0xE0443A, 30, 6,
+    CRIMSON("crimson", 0xE0443A, 30, 9,
             List.of("minecraft:wither_skeleton", "minecraft:blaze", "minecraft:piglin_brute", "minecraft:vindicator", "minecraft:husk"),
             List.of("tacztycoon:soldier_zombie", "tacztycoon:blaze_trooper"),
             "dusklegion:red_maw", List.of(), "Varkath the Red Maw", 340.0F, 2500L),
-    VIOLET("violet", 0xB070FF, 50, 7,
+    VIOLET("violet", 0xB070FF, 50, 10,
             List.of("minecraft:enderman", "minecraft:evoker", "minecraft:vindicator", "minecraft:witch", "minecraft:wither_skeleton"),
             List.of("tacztycoon:shock_trooper", "tacztycoon:frost_raider", "tacztycoon:juggernaut"),
             "dusklegion:hollow_choir", List.of(), "Ilsyne of the Hollow Choir", 480.0F, 6000L),
-    BLACK("black", 0x8A5CFF, 70, 8,
+    BLACK("black", 0x8A5CFF, 70, 12,
             List.of("minecraft:wither_skeleton", "minecraft:enderman", "minecraft:evoker", "minecraft:piglin_brute", "minecraft:ravager"),
             List.of("tacztycoon:juggernaut", "tacztycoon:soul_reaper", "tacztycoon:demolisher"),
             "dusklegion:nhaal", List.of(), "Nhaal, Who Waits Below", 720.0F, 15000L);
