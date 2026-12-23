@@ -1242,11 +1242,11 @@ public final class DungeonBuilder {
                     continue;
                 }
                 BlockState st = pick(th.accent(), r);
-                if (st.hasProperty(net.minecraft.world.level.block.CandleBlock.LIT)) {
+                // (a candle and a campfire share the "lit" property: tell them apart by block, not by property)
+                if (st.getBlock() instanceof net.minecraft.world.level.block.CandleBlock) {
                     st = st.setValue(net.minecraft.world.level.block.CandleBlock.LIT, true)
                             .setValue(net.minecraft.world.level.block.CandleBlock.CANDLES, 1 + r.nextInt(4));
-                }
-                if (st.hasProperty(net.minecraft.world.level.block.CampfireBlock.LIT)) {
+                } else if (st.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock) {
                     st = st.setValue(net.minecraft.world.level.block.CampfireBlock.LIT, true);
                 }
                 set(level, x, y0 + 1, z, st);
