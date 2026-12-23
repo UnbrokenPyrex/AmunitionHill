@@ -272,6 +272,11 @@ public final class DungeonBuilder {
         BlockPos c = rm.centre();
         int y0 = rm.floorY;
         set(level, c.getX(), y0, c.getZ(), th.floorLight());
+        // lit corners, so the gold shows from the door
+        for (int[] k : new int[][]{{rm.minX + 1, rm.minZ + 1}, {rm.maxX - 1, rm.minZ + 1}, {rm.minX + 1, rm.maxZ - 1}, {rm.maxX - 1, rm.maxZ - 1}}) {
+            set(level, k[0], y0, k[1], th.floorLight());
+            set(level, k[0], y0 + 1, k[1], (d.tier.ordinal() >= 3 ? Blocks.SOUL_LANTERN : Blocks.LANTERN).defaultBlockState());
+        }
         int chests = 2 + (d.tier.ordinal() >= 2 ? 1 : 0);
         for (int k = 0; k < chests; k++) {
             int x = c.getX() - 2 + k * 2, z = rm.minZ + 1;

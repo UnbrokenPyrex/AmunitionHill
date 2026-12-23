@@ -166,7 +166,7 @@ def main():
         'result': {'item': 'dusklegion:gate_compass'}})
 
     # ---- advancements the quest chapter follows (granted by the mod)
-    adv = [('gate_entered', 'awaken', 'minecraft:ender_eye', 'Through the Gate', 'Step through a gate', 'task'),
+    adv = [('gate_entered', 'awaken', 'minecraft:ender_eye', 'Into the Gate', 'Step through a gate', 'task'),
            ('gate_amber', 'gate_cleared', 'dusklegion:amber_core', 'Amber Gate', 'Clear an Amber gate', 'goal'),
            ('gate_crimson', 'gate_amber', 'dusklegion:crimson_core', 'Crimson Gate', 'Clear a Crimson gate', 'goal'),
            ('gate_violet', 'gate_crimson', 'dusklegion:violet_core', 'Violet Gate', 'Clear a Violet gate', 'goal'),
@@ -190,7 +190,7 @@ def main():
         return {'id': id_, 'x': x, 'y': y, 'icon': icon, 'title': title, 'subtitle': '', 'text': text, 'needs': needs, 'tasks': tasks, 'rewards': rewards}
     A = lambda a: {'type': 'advancement', 'id': 'dusklegion:main/' + a}
     quests = [
-        q('through_gate', 0, 4, 'minecraft:ender_eye', 'Through the Gate', ['Gates open near hunters who can bind (level 5). Step through one: the System tells you what it is meant for, and gives you a Return Shard (hold it up to leave a gate).'], [], [A('gate_entered')], [{'type': 'item', 'item': 'dusklegion:hunter_draught', 'count': 2}]),
+        q('through_gate', 0, 4, 'minecraft:ender_eye', 'Into the Gate', ['Gates open near hunters who can bind (level 5). Step through one: the System tells you what it is meant for, and gives you a Return Shard (hold it up to leave a gate).'], [], [A('gate_entered')], [{'type': 'item', 'item': 'dusklegion:hunter_draught', 'count': 2}]),
         q('first_cores', 2, 2, 'dusklegion:pale_core', 'Mana Cores', ['The gate\'s dead leave mana cores. Bring back five. The market buys them and traders order them.'], ['through_gate'], [{'type': 'item', 'item': 'dusklegion:pale_core', 'count': 5}], [{'type': 'cash', 'count': 200}]),
         q('first_clear', 2, 4, 'minecraft:ender_eye', 'A Gate Cleared', ['Fight through the halls and fell the gate\'s master. The bounty is paid into your account.'], ['through_gate'], [A('gate_cleared')], [{'type': 'cash', 'count': 500}]),
         q('rank_d', 2, 6, 'minecraft:iron_sword', 'D-Rank', ['Reach level 10.'], ['through_gate'], [A('hunter_d')], [{'type': 'item', 'item': 'dusklegion:return_shard', 'count': 1}]),
@@ -253,7 +253,7 @@ def main():
         'system.dusklegion.head.gate': 'GATE',
         'system.dusklegion.gate_name': '%s-Rank: %s',
         'system.dusklegion.gate_info': 'Recommended level %s+  \u00B7  %s halls  \u00B7  %s side rooms',
-        'system.dusklegion.gate_hint': 'Sanctuaries heal. A Return Shard takes you out. Read each door before you go through.',
+        'system.dusklegion.gate_hint': 'Sanctuaries heal. A Return Shard gets you out.',
         'system.dusklegion.gate_under': 'You are level %s. This gate is beyond you.',
         'system.dusklegion.gift': 'The System grants you:',
         'system.dusklegion.gift_hint': "Hold it up inside a gate to leave it. And two Hunter's Draughts.",

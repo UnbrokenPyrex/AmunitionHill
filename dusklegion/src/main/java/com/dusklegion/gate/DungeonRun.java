@@ -179,9 +179,9 @@ public final class DungeonRun {
                         lb.setProgress(Math.max(0.0F, lt.getHealth() / Math.max(1.0F, lt.getMaxHealth())));
                     } else {
                         LT_BARS.remove(d.id).removeAllPlayers();
+                        String title = lb.getName().getString();
                         for (ServerPlayer sp : inside) {
-                            com.dusklegion.compat.TycoonBridge.payBounty(sp, BOUNTY[d.tier.ordinal()] / 5.0D,
-                                    lt != null ? lt.getName().getString() : "a gate lieutenant");
+                            com.dusklegion.compat.TycoonBridge.payBounty(sp, BOUNTY[d.tier.ordinal()] / 5.0D, title.isEmpty() ? "a gate lieutenant" : title);
                             Ascension.giveXp(sp, d.tier.xp / 5);
                             sp.displayClientMessage(Component.translatable("message.dusklegion.lieutenant_falls", d.tier.xp / 5), true);
                         }

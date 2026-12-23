@@ -220,7 +220,7 @@ public final class Gates {
         }
         int mine = com.dusklegion.data.DuskData.profile(sp.server, sp.getUUID()).level;
         DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.GATE, d.tier.id,
-                d.halls() + "," + sides + "," + d.tier.level + "," + mine, d.tier.ordinal()));
+                (d.halls() + 1) + "," + sides + "," + d.tier.level + "," + mine, d.tier.ordinal()));
         com.dusklegion.progress.Awards.award(sp, "gate_entered");
         if (!sp.getPersistentData().getBoolean("dusklegion_first_shard")) {
             sp.getPersistentData().putBoolean("dusklegion_first_shard", true);
