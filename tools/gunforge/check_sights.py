@@ -110,3 +110,18 @@ def has_post(bones):
         if ax.min() <= 0.012 and ax.max() >= -0.012 and -0.03 <= ay.max() <= 0.008:
             return True
     return False
+
+
+def hip_clear(bones, margin=0.35):
+    """Is the hip camera (idle_view) outside every cube of the gun, by a margin? (None if the gun has no idle view.)"""
+    v = bone_view(bones, 'idle_view')
+    if v is None:
+        return None
+    eye = v[0]
+    for name, _c, pts in G.world_cubes(bones):
+        if any(k in name.lower() for k in ('hand', 'view', 'camera')):
+            continue
+        lo, hi = pts.min(0) - margin, pts.max(0) + margin
+        if (lo <= eye).all() and (eye <= hi).all():
+            return False
+    return True

@@ -498,18 +498,51 @@ def _build(gid, spec, skeleton, parts_measure, theme, label=''):
         if not 0.55 < span / body < 1.7:
             s = (zg - muzzle[2]) / max(1e-6, A['tip'] - A['grip'])
             c0 = zg + s * A['grip']
-    s *= spec.get('scale', 1.0)
     allv = np.vstack([m.vertices for _, m in parts])
     zc = (allv[:, 2].min() + allv[:, 2].max()) / 2
     y_bore = muzzle[1] + spec.get('lift', 0.0)
+    # no taller over the bore than the hip camera allows: a boxy gun that would rise into the view from the hip is made
+    # smaller about its grip (where the hand holds it, so the hand still does)
+    idle = sk.get('idle_view')
+    if idle and kind != 'pistol':
+        room = idle[1] - 0.6 - y_bore
+        # the bulk behind the hand (stock, receiver), not thin sights or handles
+        back = allv[allv[:, 0] < A['grip'] + 0.05 * A['length']]
+        rise = s * (float(np.percentile(back[:, 1], 97)) - A['bore']) if len(back) > 20 else 0.0
+        if rise > room > 0:
+            s *= max(0.72, room / rise)
+            print(f'meshforge: {gid} made {max(0.72, room / rise):.2f} the size to keep out of the hip view')
+    s *= spec.get('scale', 1.0)
+    c0 = zg + s * A['grip']
+
+    # no fatter than the base gun's hip camera allows (it sits off to one side) nor than a real gun: low-poly guns run
+    # thick, so a wide one is slimmed across (its side view is kept)
+    hw = float(np.percentile(np.abs(allv[:, 2] - zc), 99)) or 1.0
+    idle_x = abs((sk.get('idle_view') or [2.5])[0])
+    cap = spec.get('half_width', max(0.9, min(idle_x - 0.55, 1.6)))
+    sx = min(s, cap / hw)
 
     def xf(p):
         p = np.asarray(p, float)
-        return np.stack([s * (p[:, 2] - zc), y_bore + s * (p[:, 1] - A['bore']), c0 - s * p[:, 0]], axis=1)
+        return np.stack([sx * (p[:, 2] - zc), y_bore + s * (p[:, 1] - A['bore']), c0 - s * p[:, 0]], axis=1)
 
     q = spec.get('q', 0.25)
     keys = sorted({k for k, _ in parts})
     vox = voxelise(parts, xf, q, keys)
+    # parts cut away by hand (a carry handle over the sight line, a stock that reaches back past the cheek): boxes in
+    # fractions of the source's length (x, from the back) and height (y, from the bottom)
+    if spec.get('cut_boxes'):
+        lo3, hi3 = allv.min(0), allv.max(0)
+        ci = np.arange(vox.n[1]) * q + vox.o[1] + q / 2
+        ck = np.arange(vox.n[2]) * q + vox.o[2] + q / 2
+        fy = ((ci - y_bore) / s + A['bore'] - lo3[1]) / (hi3[1] - lo3[1])
+        fx = ((c0 - ck) / s - lo3[0]) / (hi3[0] - lo3[0])
+        for bx in spec['cut_boxes']:
+            # a box on the source's edge reaches past it (voxels overhang the mesh a little)
+            e = lambda v, lo: v - 0.1 if lo and v <= 0.0 else (v + 0.1 if not lo and v >= 1.0 else v)  # noqa: E731
+            my = (fy >= e(bx[2], True)) & (fy <= e(bx[3], False))
+            mx = (fx >= e(bx[0], True)) & (fx <= e(bx[1], False))
+            vox.mat[:, my[:, None] & mx[None, :]] = 0
     # stray bits left floating (the foot of a scope mount, a sling loop cut free): gone
     lab, nlab = ndi.label(vox.mat > 0)
     if nlab > 1:

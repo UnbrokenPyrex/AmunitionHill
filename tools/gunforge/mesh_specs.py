@@ -29,7 +29,7 @@ SPECS = {
     'bulldog': dict(src='q-submachinegun-2', mats=m(SMG)),
     'hornet': dict(src='q-submachinegun-1', mats=m(SMG, Black='accent', Grey='dark')),
     'nightfall': dict(src='q-submachinegun-5', mats=m(SMG, Metal='dark', Black='glow')),
-    'stormcaller': dict(src='q-submachinegun-3', mats=m(SMG, Metal='glow')),
+    'stormcaller': dict(src='q-submachinegun-3', cut_boxes=[[0.0, 0.36, 0.0, 1.0]], mats=m(SMG, Metal='glow')),
     'wasp': dict(src='q-submachinegun-4', mats=m(SMG)),
     # --- rifles
     'sentinel': dict(src='q-assaultrifle2-1', mats=m(AR)),
@@ -43,8 +43,8 @@ SPECS = {
     'ironwall': dict(src='q-assaultrifle-5', mats=m(AK)),
     'viper': dict(src='q-bullpup-1', bullpup=True, mats=m(AR)),
     # --- machine guns
-    'bastion': dict(src='k-machinegun', mats={'dark': 'furniture', 'greyDark': 'accent', 'grey': 'metal', 'metal': 'metal'}),
-    'blaze_thrower': dict(src='k-flamethrower-long', mats={'dark': 'dark', 'greyDark': 'dark', 'grey': 'metal', 'red': 'accent', 'white': 'glow'},
+    'bastion': dict(src='k-machinegun', cut_boxes=[[0.28, 0.66, 0.74, 1.0]], mats={'dark': 'furniture', 'greyDark': 'accent', 'grey': 'metal', 'metal': 'metal'}),
+    'blaze_thrower': dict(src='k-flamethrower-long', cut_boxes=[[0.0, 0.24, 0.0, 1.0]], mats={'dark': 'dark', 'greyDark': 'dark', 'grey': 'metal', 'red': 'accent', 'white': 'glow'},
                           barrel=False, make_mag=False),
     # --- shotguns
     'breacher': dict(src='q-shotgun-1', mats=m(SHOTGUN)),

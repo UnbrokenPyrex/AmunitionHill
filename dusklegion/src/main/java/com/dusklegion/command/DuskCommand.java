@@ -300,7 +300,8 @@ public final class DuskCommand {
                     for (int k = 1; k < d.masterIndex(); k++) {
                         com.dusklegion.gate.Dungeon.Room rm = d.rooms.get(k);
                         boolean plain = rm.kind == com.dusklegion.gate.Dungeon.Room.NORMAL || rm.kind == com.dusklegion.gate.Dungeon.Room.VAULT
-                                || rm.kind == com.dusklegion.gate.Dungeon.Room.WATCHERS || rm.kind == com.dusklegion.gate.Dungeon.Room.RUNES;
+                                || rm.kind == com.dusklegion.gate.Dungeon.Room.WATCHERS || rm.kind == com.dusklegion.gate.Dungeon.Room.RUNES
+                                || pass == 1 && com.dusklegion.gate.DungeonBuilder.convertible(rm.kind) && rm.kind != kind;
                         if (plain && !rm.side && !rm.master && !rm.start && (pass == 1 || rm.state == 0)
                                 && !rm.inside().contains(sp.position())) {
                             com.dusklegion.gate.DungeonRun.rearm(sp.serverLevel(), d, k);
