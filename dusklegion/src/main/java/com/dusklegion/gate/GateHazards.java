@@ -302,7 +302,7 @@ public final class GateHazards {
 
     private static void frost(ServerLevel level, List<ServerPlayer> here, long now) {
         for (ServerPlayer sp : here) {
-            if (!sp.canFreeze()) {
+            if (!sp.canFreeze() || sp.isCreative() || sp.isSpectator()) {
                 continue;
             }
             if (warm(level, sp.blockPosition())) {
@@ -334,11 +334,15 @@ public final class GateHazards {
     }
 
     private static void dark(ServerLevel level, List<ServerPlayer> here, long now) {
-        for (ServerPlayer sp : here) {
+        List<ServerPlayer> who = here.stream().filter(sp -> !sp.isCreative() && !sp.isSpectator()).toList();
+        if (who.isEmpty()) {
+            return;
+        }
+        for (ServerPlayer sp : who) {
             level.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 0.6F, 0.5F);
         }
         PENDING.add(new Pending(now + 20L, () -> {
-            for (ServerPlayer sp : here) {
+            for (ServerPlayer sp : who) {
                 if (sp.isAlive()) {
                     sp.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0, false, false));
                     sp.displayClientMessage(Component.translatable("message.dusklegion.lights_gutter").withStyle(st -> st.withColor(0x8A8A9A)), true);

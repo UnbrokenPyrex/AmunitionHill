@@ -300,6 +300,9 @@ public final class DungeonBuilder {
 
     /** Make a plain fight hall a gallery of Watchers (their plinths) or a rune hall (runes set in its floor). */
     public static void convert(ServerLevel level, Dungeon d, Dungeon.Room room, int kind) {
+        if (d.built) {
+            flatten(level, d, room); // a hall already given its gate's shape is levelled first: a trial needs a plain floor
+        }
         room.kind = kind;
         if (kind == Dungeon.Room.WATCHERS) {
             for (BlockPos p : plinths(room)) {
@@ -911,6 +914,22 @@ public final class DungeonBuilder {
             for (int[] c : new int[][]{{rm.minX, rm.minZ}, {rm.maxX, rm.minZ}, {rm.minX, rm.maxZ}, {rm.maxX, rm.maxZ}}) {
                 if (r.nextInt(3) > 0) {
                     set(level, c[0], rm.floorY + rm.height, c[1], Blocks.COBWEB.defaultBlockState());
+                }
+            }
+        }
+    }
+
+    /** A hall back to a plain floor and open air (its gate's shape, knolls, pools and pits undone). */
+    private static void flatten(ServerLevel level, Dungeon d, Dungeon.Room rm) {
+        Theme th = theme(d);
+        RandomSource r = RandomSource.create(d.seed ^ rm.minX);
+        int y0 = rm.floorY, y1 = y0 + rm.height + 1;
+        for (int x = rm.minX; x <= rm.maxX; x++) {
+            for (int z = rm.minZ; z <= rm.maxZ; z++) {
+                set(level, x, y0 - 1, z, pick(th.wall(), r));
+                set(level, x, y0, z, pick(th.floor(), r));
+                for (int y = y0 + 1; y < y1 - 1; y++) {
+                    set(level, x, y, z, Blocks.AIR.defaultBlockState());
                 }
             }
         }

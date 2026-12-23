@@ -179,7 +179,7 @@ The **Drafting Table** now runs jobs: right-click a blueprint in its list to mak
 
 ## The look
 
-Every Tycoon screen (Shopkeeper, Arms Dealer, the machines, Drafting Table, Gunsmith Bench, generator, sentry turret, Ammo Pouch) shares one look: gunmetal panels with brass trim and rivets, dark recessed slots and lists, olive tabs, brass scrollbars. The Shopkeeper shows a bar of your progress to the next rank. The money counter rolls to a new balance, every change floats off it (green **+$45** for a bounty, red **-$300** for a purchase; quick changes in a row add up), and a thin brass line under your rank fills toward the next one.
+Every item and block texture is drawn at Minecraft's own 16x16. Tinkers' casts are gold plates with the part's shape pressed into them (the hollow shaded the other way to a raised part), not the part itself in gold. Every Tycoon screen (Shopkeeper, Arms Dealer, the machines, Drafting Table, Gunsmith Bench, generator, sentry turret, Ammo Pouch) shares one look: gunmetal panels with brass trim and rivets, dark recessed slots and lists, olive tabs, brass scrollbars. The Shopkeeper shows a bar of your progress to the next rank. The money counter rolls to a new balance, every change floats off it (green **+$45** for a bounty, red **-$300** for a purchase; quick changes in a row add up), and a thin brass line under your rank fills toward the next one.
 
 ## Tycoon Tablet
 
@@ -284,7 +284,7 @@ Bombs and shells never hurt players, villagers, the Tycoon NPCs, tame pets, vehi
 
 ## Dusk Legion (companion mod)
 
-The Ammunition Hill pack ships a second mod from this repo, **Dusk Legion** (`dusklegion/`, its own jar, no other mods needed):
+The Ammunition Hill pack ships a second mod from this repo, **Dusk Legion** (`dusklegion/`, its own jar; it needs GeckoLib):
 levelling for the player, and a legion of the risen dead.
 
 ![A Dusk Legion at dusk: a spider, a wolf, a skeleton, armed undead and a juggernaut risen as shadows](docs/dusk_legion.jpg)
@@ -308,6 +308,12 @@ levelling for the player, and a legion of the risen dead.
   them, and rune halls whose floors burn.
 - **The Legion screen** (**J**, tabs on keys 1-5): spend points (Status), set your ability bar (Skills), follow the daily
   quest (Quests), and summon, dismiss or release each shadow (Legion, where shadows of one kind stack into one card). **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
+- **Twenty-five kinds of gate**, five to a rank, laid out fresh each time: halls of many plans, caverns, islands over lava,
+  water or nothing, flooded halls; each kind with its own air, its own hazard (cave-ins, gas, fire vents, bitter cold,
+  failing lights, void rifts, shelling, live floors, all shown before they land) and its own master in its colours.
+- **Twenty-two gate beasts** made from free models and animated (GeckoLib): casters that aim along a line you can see, a
+  charging Iron Strider, a fire-breathing Cinder Drake, Blood Nobles that slip behind you. Their trophies sell at the
+  Tycoon market and tune a Gate Compass.
 - **Bigger gates** (6 to 12 halls) with trial halls that are not a brawl (the gauntlet's blades, a hall to hold, archers
   on walkways above cover, four seals to step on in order), waves that are marked on the floor before they rise,
   sanctuaries to rest in (always one before the master), side treasure rooms, spoils in every cleared hall, and a

@@ -234,6 +234,10 @@ jobs:
           grep -q "Dusk test: the shadow skeleton killed its husk" logs/latest.log || { echo "::error::the shadow skeleton did not shoot"; exit 1; }
           grep -q "Dusk test: the shadow came back with its chunk" logs/latest.log || { echo "::error::a shadow was lost when its chunk unloaded"; exit 1; }
           grep -q "Dusk test: the reloaded shadow still fights" logs/latest.log || { echo "::error::a reloaded shadow lost its shadow AI"; exit 1; }
+          n=$(grep -c "Dusk test: the beast .* stands" logs/latest.log || true)
+          echo "gate beasts standing: $n of 22"
+          [ "$n" -ge 22 ] || { echo "::error::only $n of the 22 gate beasts could be summoned and stayed"; exit 1; }
+          grep -q "Dusk test: the shadow Gate Brute killed its husk" logs/latest.log || { echo "::error::a gate beast raised as a shadow did not fight"; exit 1; }
           echo "===== Dusk Legion natures ====="
           grep -E "creature natures|used its art|shadows rise behind|takes the .* stance" logs/latest.log | cut -c1-200 | head -n 40 || true
           grep -q "creature natures" logs/latest.log || { echo "::error::the natures table did not load"; exit 1; }
@@ -294,7 +298,7 @@ jobs:
   client-test:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 56
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -340,7 +344,7 @@ jobs:
           export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
           cmd() { cat >> server/cmds.txt; }
           touch server/cmds.txt
-          ( cd server && tail -n +1 -f cmds.txt | timeout 2400 ./run.sh nogui > console.log 2>&1 ) &
+          ( cd server && tail -n +1 -f cmds.txt | timeout 2760 ./run.sh nogui > console.log 2>&1 ) &
           for i in $(seq 1 120); do grep -q "Done (" server/logs/latest.log 2>/dev/null && break; sleep 5; done
           grep -q "Done (" server/logs/latest.log || { echo "::warning::server did not start"; tail -n 60 server/console.log; }
           echo "server up"
@@ -1105,7 +1109,7 @@ jobs:
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd
             sleep 2
             echo "effect give TycoonCI minecraft:fire_resistance 900 0 true" | cmd
-            echo "dusk admin gate TycoonCI crimson 17" | cmd
+            echo "dusk admin gate TycoonCI ember_forge 17" | cmd
             shot 214_gate_opens 0.8
             shot 215_gate_open 2.5
             echo "tp TycoonCI 1240.5 -59 1193.5 facing 1230.5 -57 1202.5" | cmd
@@ -1196,6 +1200,94 @@ jobs:
             shot 223_gate_after 2.5
             echo "dusk admin closegate 1" | cmd
             shot 224_gate_closed 2.0
+            # the gates' own beasts (from free models, each with its own motion), lined up in fours by day
+            echo "time set 6000" | cmd
+            echo "tp TycoonCI 1385.5 -59.4 1351.0" | cmd; sleep 3
+            echo "fill 1350 -61 1340 1420 -61 1352 minecraft:polished_andesite" | cmd
+            echo "fill 1350 -60 1340 1420 -50 1352 minecraft:air" | cmd
+            echo "summon dusklegion:grave_wraith 1355.0 -59 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:crypt_warden 1357.6 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:bone_thrall 1360.2 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:blood_noble 1362.8 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:rotting_dead 1366.0 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:gate_knight 1368.6 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:hollow_cultist 1371.2 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:marauder 1373.8 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:gate_orc 1377.0 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:ember_fiend 1379.6 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:shade_stalker 1382.2 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:frost_yeti 1384.8 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:star_spawn 1388.0 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:gate_ooze 1390.6 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:watcher_drone 1393.2 -59 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:iron_strider 1395.8 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:deep_crawler 1399.0 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:gate_bat 1401.6 -59 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:cinder_drake 1404.2 -59 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:hive_wasp 1406.8 -59 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:marsh_frog 1410.0 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "summon dusklegion:plague_rat 1412.6 -60 1344.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:[\"lineup\"]}" | cmd
+            echo "tp TycoonCI 1358.9 -59.4 1351.0 facing 1358.9 -59 1344.5" | cmd
+            shot 224a_beasts_1 2.2
+            echo "tp TycoonCI 1369.9 -59.4 1351.0 facing 1369.9 -59 1344.5" | cmd
+            shot 224b_beasts_2 2.2
+            echo "tp TycoonCI 1380.9 -59.4 1351.0 facing 1380.9 -59 1344.5" | cmd
+            shot 224c_beasts_3 2.2
+            echo "tp TycoonCI 1391.9 -59.4 1351.0 facing 1391.9 -59 1344.5" | cmd
+            shot 224d_beasts_4 2.2
+            echo "tp TycoonCI 1402.9 -59.4 1351.0 facing 1402.9 -59 1344.5" | cmd
+            shot 224e_beasts_5 2.2
+            echo "tp TycoonCI 1411.3 -59.4 1351.0 facing 1411.3 -59 1344.5" | cmd
+            shot 224f_beasts_6 2.2
+            echo "kill @e[tag=lineup]" | cmd
+            # a tour of the kinds of gate: each opens, its first hall wakes
+            echo "time set 13000" | cmd
+            echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
+            echo "dusk admin gate TycoonCI sunken_cellar 0" | cmd; sleep 2.5
+            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            shot 225_kind_sunken_cellar_entry 0.3
+            echo "dusk admin hall TycoonCI 1" | cmd
+            shot 225_kind_sunken_cellar 2.5
+            echo "dusk admin closegate 2" | cmd; sleep 3
+            echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
+            echo "dusk admin gate TycoonCI gnawing_warren 0" | cmd; sleep 2.5
+            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            shot 225_kind_gnawing_warren_entry 0.3
+            echo "dusk admin hall TycoonCI 1" | cmd
+            shot 225_kind_gnawing_warren 2.5
+            echo "dusk admin closegate 3" | cmd; sleep 3
+            echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
+            echo "dusk admin gate TycoonCI droning_hive 0" | cmd; sleep 2.5
+            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            shot 225_kind_droning_hive_entry 0.3
+            echo "dusk admin hall TycoonCI 1" | cmd
+            shot 225_kind_droning_hive 2.5
+            echo "dusk admin closegate 4" | cmd; sleep 3
+            echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
+            echo "dusk admin gate TycoonCI frost_vault 0" | cmd; sleep 2.5
+            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            shot 225_kind_frost_vault_entry 0.3
+            echo "dusk admin hall TycoonCI 1" | cmd
+            shot 225_kind_frost_vault 2.5
+            echo "dusk admin hall TycoonCI master" | cmd
+            shot 225_kind_frost_vault_master 3.5
+            echo "dusk admin closegate 5" | cmd; sleep 3
+            echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
+            echo "dusk admin gate TycoonCI starfallen_spire 0" | cmd; sleep 2.5
+            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            shot 225_kind_starfallen_spire_entry 0.3
+            echo "dusk admin hall TycoonCI 1" | cmd
+            shot 225_kind_starfallen_spire 2.5
+            echo "dusk admin hall TycoonCI master" | cmd
+            shot 225_kind_starfallen_spire_master 3.5
+            echo "dusk admin closegate 6" | cmd; sleep 3
+            echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
+            echo "dusk admin gate TycoonCI slime_pits 0" | cmd; sleep 2.5
+            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            shot 225_kind_slime_pits_entry 0.3
+            echo "dusk admin hall TycoonCI 1" | cmd
+            shot 225_kind_slime_pits 2.5
+            echo "dusk admin closegate 7" | cmd; sleep 3
             echo "time set 6000" | cmd
             # Masters: gate bosses fought like souls bosses (each blow shows on the ground first; phases; a stagger).
             # The legion is sent back so the fight is the master's alone, the master is held in place (slowness) and the
@@ -1632,7 +1724,7 @@ jobs:
           gh release delete latest -y --cleanup-tag || true
           gh release create latest jar/*.jar \
             --title "TaCZ Tycoon Edition and Dusk Legion (latest build)" \
-            --notes "Built from ${GITHUB_SHA::7}. Drop the jar into your mods folder next to Timeless and Classics Zero (1.1.4 or newer) and Create. Mekanism, Immersive Engineering and Tinkers' Construct are optional. Minecraft 1.20.1 Forge."
+            --notes "Built from ${GITHUB_SHA::7}. Drop the jar into your mods folder next to Timeless and Classics Zero (1.1.4 or newer) and Create. Mekanism, Immersive Engineering and Tinkers' Construct are optional. Dusk Legion (its own jar) needs GeckoLib 4. Minecraft 1.20.1 Forge."
       - name: Copy jar to the builds branch
         run: |
           git config user.name "github-actions[bot]"

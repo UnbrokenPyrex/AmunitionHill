@@ -25,3 +25,32 @@ summon minecraft:husk 920.5 201 1650.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ds
 summon minecraft:silverfish 945.5 201 1650.5 {Tags:["dsf"]}
 dusk admin raise @e[tag=dsf,limit=1] 00000000-0000-0000-0000-00000000d05c
 summon minecraft:husk 949.5 201 1650.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dsfvictim"]}
+fill 1036 200 1588 1100 200 1612 minecraft:stone_bricks
+fill 1036 201 1588 1100 210 1612 minecraft:air
+summon dusklegion:grave_wraith 1040.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:crypt_warden 1043.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:bone_thrall 1046.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:blood_noble 1049.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:rotting_dead 1052.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:gate_knight 1055.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:hollow_cultist 1058.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:marauder 1061.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:gate_orc 1064.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:ember_fiend 1067.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:shade_stalker 1070.5 201 1592.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:frost_yeti 1040.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:star_spawn 1043.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:gate_ooze 1046.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:watcher_drone 1049.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:iron_strider 1052.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:deep_crawler 1055.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:gate_bat 1058.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:cinder_drake 1061.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:hive_wasp 1064.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:marsh_frog 1067.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+summon dusklegion:plague_rat 1070.5 201 1596.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dbeast"]}
+fill 1140 200 1596 1164 200 1616 minecraft:stone_bricks
+fill 1140 201 1596 1164 206 1616 minecraft:air
+summon dusklegion:gate_orc 1150.5 201 1606.5 {PersistenceRequired:1b,Tags:["dorc"]}
+dusk admin raise @e[tag=dorc,limit=1] 00000000-0000-0000-0000-00000000d05c
+summon minecraft:husk 1155.5 201 1606.5 {NoAI:1b,PersistenceRequired:1b,Tags:["dorcvictim"]}

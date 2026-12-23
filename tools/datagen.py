@@ -1573,19 +1573,19 @@ GOLD_CAST = TX.pal('#3a2405', '#7a5210', '#c49a20', '#f0d050', '#fff4b0', a='#7a
 CASTS = [
     # cast item, name, made from, product, molten metal, mB per product
     ('pistol_casing_cast', 'Pistol Casing Cast', m('pistol_casings'), m('pistol_casings'), 'forge:molten_brass', 15,
-     lambda: TX.casings('pistol').render(GOLD_CAST)),
+     lambda: TX.cast_of(TX.casings('pistol')).render(GOLD_CAST)),
     ('rifle_casing_cast', 'Rifle Casing Cast', m('rifle_casings'), m('rifle_casings'), 'forge:molten_brass', 25,
-     lambda: TX.casings('rifle').render(GOLD_CAST)),
+     lambda: TX.cast_of(TX.casings('rifle')).render(GOLD_CAST)),
     ('heavy_casing_cast', 'Heavy Casing Cast', m('heavy_casings'), m('heavy_casings'), 'forge:molten_brass', 45,
-     lambda: TX.casings('heavy').render(GOLD_CAST)),
+     lambda: TX.cast_of(TX.casings('heavy')).render(GOLD_CAST)),
     ('shotgun_hull_cast', 'Shotgun Hull Cast', m('shotgun_hulls'), m('shotgun_hulls'), 'forge:molten_brass', 20,
-     lambda: TX.shotgun_hulls().render(GOLD_CAST)),
+     lambda: TX.cast_of(TX.shotgun_hulls()).render(GOLD_CAST)),
     ('barrel_cast', 'Barrel Cast', m('scrap_barrel'), m('standard_barrel'), 'forge:molten_steel', 90,
-     lambda: TX.barrel().render(GOLD_CAST)),
+     lambda: TX.cast_of(TX.barrel()).render(GOLD_CAST)),
     ('receiver_cast', 'Receiver Cast', m('scrap_receiver'), m('scrap_receiver'), 'forge:molten_iron', 360,
-     lambda: TX.receiver().render(GOLD_CAST)),
+     lambda: TX.cast_of(TX.receiver()).render(GOLD_CAST)),
     ('trigger_cast', 'Trigger Cast', m('scrap_trigger_group'), m('scrap_trigger_group'), 'forge:molten_iron', 110,
-     lambda: TX.trigger_group().render(GOLD_CAST)),
+     lambda: TX.cast_of(TX.trigger_group()).render(GOLD_CAST)),
 ]
 for cid, cname, src, prod, fluid, mb, tex in CASTS:
     item(cid, cname, rarity='UNCOMMON', desc="Tinkers' Construct casting-table cast. Never used up.", tex=tex, stack=16)

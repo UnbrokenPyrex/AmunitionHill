@@ -5,3 +5,26 @@ execute unless entity @e[tag=dcow] run say Dusk test: the shadow cow killed its 
 execute unless entity @e[tag=dskel] run say Dusk test: the shadow skeleton killed its husk
 execute unless entity @e[tag=dpers] run say Dusk test: the reloaded shadow still fights
 execute if entity @e[type=minecraft:zombie,nbt={ForgeData:{dusklegion_shadow:{Rank:0}}}] run say Dusk test: shadows are tagged
+execute if entity @e[type=dusklegion:grave_wraith,tag=dbeast] run say Dusk test: the beast grave_wraith stands
+execute if entity @e[type=dusklegion:crypt_warden,tag=dbeast] run say Dusk test: the beast crypt_warden stands
+execute if entity @e[type=dusklegion:bone_thrall,tag=dbeast] run say Dusk test: the beast bone_thrall stands
+execute if entity @e[type=dusklegion:blood_noble,tag=dbeast] run say Dusk test: the beast blood_noble stands
+execute if entity @e[type=dusklegion:rotting_dead,tag=dbeast] run say Dusk test: the beast rotting_dead stands
+execute if entity @e[type=dusklegion:gate_knight,tag=dbeast] run say Dusk test: the beast gate_knight stands
+execute if entity @e[type=dusklegion:hollow_cultist,tag=dbeast] run say Dusk test: the beast hollow_cultist stands
+execute if entity @e[type=dusklegion:marauder,tag=dbeast] run say Dusk test: the beast marauder stands
+execute if entity @e[type=dusklegion:gate_orc,tag=dbeast] run say Dusk test: the beast gate_orc stands
+execute if entity @e[type=dusklegion:ember_fiend,tag=dbeast] run say Dusk test: the beast ember_fiend stands
+execute if entity @e[type=dusklegion:shade_stalker,tag=dbeast] run say Dusk test: the beast shade_stalker stands
+execute if entity @e[type=dusklegion:frost_yeti,tag=dbeast] run say Dusk test: the beast frost_yeti stands
+execute if entity @e[type=dusklegion:star_spawn,tag=dbeast] run say Dusk test: the beast star_spawn stands
+execute if entity @e[type=dusklegion:gate_ooze,tag=dbeast] run say Dusk test: the beast gate_ooze stands
+execute if entity @e[type=dusklegion:watcher_drone,tag=dbeast] run say Dusk test: the beast watcher_drone stands
+execute if entity @e[type=dusklegion:iron_strider,tag=dbeast] run say Dusk test: the beast iron_strider stands
+execute if entity @e[type=dusklegion:deep_crawler,tag=dbeast] run say Dusk test: the beast deep_crawler stands
+execute if entity @e[type=dusklegion:gate_bat,tag=dbeast] run say Dusk test: the beast gate_bat stands
+execute if entity @e[type=dusklegion:cinder_drake,tag=dbeast] run say Dusk test: the beast cinder_drake stands
+execute if entity @e[type=dusklegion:hive_wasp,tag=dbeast] run say Dusk test: the beast hive_wasp stands
+execute if entity @e[type=dusklegion:marsh_frog,tag=dbeast] run say Dusk test: the beast marsh_frog stands
+execute if entity @e[type=dusklegion:plague_rat,tag=dbeast] run say Dusk test: the beast plague_rat stands
+execute unless entity @e[tag=dorcvictim] run say Dusk test: the shadow Gate Brute killed its husk
