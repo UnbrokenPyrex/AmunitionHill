@@ -28,10 +28,10 @@ execute if entity @e[type=dusklegion:hive_wasp,tag=dbeast] run say Dusk test: th
 execute if entity @e[type=dusklegion:marsh_frog,tag=dbeast] run say Dusk test: the beast marsh_frog stands
 execute if entity @e[type=dusklegion:plague_rat,tag=dbeast] run say Dusk test: the beast plague_rat stands
 execute unless entity @e[tag=dorcvictim] run say Dusk test: the shadow Gate Brute killed its husk
-execute if block 1220 201 1650 tacztycoon:landmine if entity @e[tag=dmz] run say Dusk test: a shadow stood on a landmine and it held
-execute unless block 1300 201 1650 tacztycoon:landmine run say Dusk test: a husk set off its landmine
+execute if block 1220 201 1640 tacztycoon:landmine if entity @e[tag=dmz] run say Dusk test: a shadow stood on a landmine and it held
+execute unless block 1300 201 1640 tacztycoon:landmine run say Dusk test: a husk set off its landmine
 execute store result score #w dhp run data get entity @e[tag=dwz,limit=1] Health 10
-execute if entity @e[tag=dwz] if score #w dhp >= #w0 dhp run say Dusk test: the barbed wire spared the shadow
+execute if entity @e[tag=dwz,x=1226.5,y=201,z=1640.5,distance=..1.5] if score #w dhp >= #w0 dhp run say Dusk test: the barbed wire spared the shadow
 execute store result score #c dhp run data get entity @e[tag=dwc,limit=1] Health 10
 execute store result score #cm dhp run attribute @e[tag=dwc,limit=1] minecraft:generic.max_health get 10
 execute if entity @e[tag=dwc] if score #c dhp < #cm dhp run say Dusk test: the barbed wire cut a husk
