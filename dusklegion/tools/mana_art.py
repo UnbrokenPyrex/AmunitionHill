@@ -36,17 +36,33 @@ def _rgba(c, a=255):
 
 
 def unshadow(im):
-    """A DCSS gem's drop shadow (the dark smudge under it) taken away."""
+    """A DCSS gem with its drop shadow (the flat smudge under it) and its loose sparkles taken away: only the largest
+    connected piece of the picture is kept."""
     a = np.asarray(im.convert('RGBA')).copy()
-    h = a.shape[0]
-    for y in range(h * 2 // 3, h):
-        for x in range(a.shape[1]):
-            r, g, b, al = a[y, x]
-            if al == 0:
+    h, w = a.shape[:2]
+    seen = np.zeros((h, w), bool)
+    best = []
+    for sy in range(h):
+        for sx in range(w):
+            if seen[sy, sx] or a[sy, sx, 3] == 0:
                 continue
-            _, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-            if v < 0.22 or (al < 200 and v < 0.4):
-                a[y, x, 3] = 0
+            part, stack = [], [(sy, sx)]
+            seen[sy, sx] = True
+            while stack:
+                y, x = stack.pop()
+                part.append((y, x))
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        ny, nx = y + dy, x + dx
+                        if 0 <= ny < h and 0 <= nx < w and not seen[ny, nx] and a[ny, nx, 3] > 0:
+                            seen[ny, nx] = True
+                            stack.append((ny, nx))
+            if len(part) > len(best):
+                best = part
+    keep = np.zeros((h, w), bool)
+    for y, x in best:
+        keep[y, x] = True
+    a[~keep, 3] = 0
     return Image.fromarray(a, 'RGBA')
 
 
@@ -68,8 +84,7 @@ def recolour(im, hue, sat, val):
 def sprite(spec):
     src, hue, sat, val = spec
     im = Image.open(os.path.join(T.DCSS, src)).convert('RGBA')
-    if src.startswith('gem/'):
-        im = unshadow(im)
+    im = unshadow(im)
     return T.to16(recolour(im, hue, sat, val))
 
 
@@ -178,12 +193,8 @@ def blade(kind):
     img.putpixel((0, 15), _rgba(guard[1]))
     # outline round it all
     a = np.asarray(img).copy()
-    m = a[..., 3] > 0
-    edge = np.zeros_like(m)
-    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        edge |= np.roll(np.roll(m, dy, 0), dx, 1)
-    edge &= ~m
-    edge[0, :] &= m[1, :] | edge[0, :]
+    m = np.pad(a[..., 3] > 0, 1)
+    edge = (m[:-2, 1:-1] | m[2:, 1:-1] | m[1:-1, :-2] | m[1:-1, 2:]) & ~m[1:-1, 1:-1]
     a[edge] = (12, 18, 30, 255)
     return Image.fromarray(a, 'RGBA')
 
