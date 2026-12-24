@@ -308,7 +308,7 @@ UI = {
     'screen.dusklegion.quests_all': 'All three done: +1 stat point (and one more every seventh full day)',
     'screen.dusklegion.quests_all_done': 'All three done. New quests come with the next day.',
     'screen.dusklegion.quests_days': '%s full days of quests',
-    'screen.dusklegion.quests_nopenalty': 'Quests you leave are simply replaced the next day: the System asks, it does not punish.',
+    'screen.dusklegion.quests_nopenalty': 'Quests you leave are simply replaced: no penalty.',
     'screen.dusklegion.quest_reward_xp': '+%s XP',
     'screen.dusklegion.quest_done_mark': 'DONE',
     'message.dusklegion.quest_progress': '%s  %s / %s',

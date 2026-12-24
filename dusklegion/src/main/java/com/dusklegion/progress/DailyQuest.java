@@ -237,7 +237,7 @@ public final class DailyQuest {
         q.stars = stars;
         q.need = def.count(p.level, stars);
         float mult = QuestDef.STARS[stars - 1];
-        q.xp = Math.max(25L, (long) (Progression.xpToNext(p.level) * 0.11F * mult));
+        q.xp = xpFor(p.level, stars);
         int rank = Math.min(4, HunterRank.of(p.level));
         String reward = def.reward();
         if (reward.equals("cash") && !com.dusklegion.compat.TycoonBridge.present()) {
@@ -267,6 +267,11 @@ public final class DailyQuest {
             }
         }
         return q;
+    }
+
+    /** A quest's experience at a level (it follows the hunter's level through the day, not the level it was given at). */
+    static long xpFor(int level, int stars) {
+        return Math.max(25L, (long) (Progression.xpToNext(level) * 0.11F * QuestDef.STARS[Math.max(0, Math.min(2, stars - 1))]));
     }
 
     private static void supply(ActiveQuest q, Profile p, int stars, RandomSource r) {
@@ -882,6 +887,7 @@ public final class DailyQuest {
 
     private static void complete(ServerPlayer sp, Profile p, ActiveQuest q) {
         q.done = true;
+        q.xp = Math.max(q.xp, xpFor(p.level, q.stars));
         Ascension.giveXp(sp, q.xp);
         if (!q.item.isEmpty() && q.count > 0) {
             Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(q.item));
@@ -923,7 +929,7 @@ public final class DailyQuest {
         for (ActiveQuest q : p.quests) {
             QuestDef d = q.def();
             list.add(new QuestPacket.Entry(q.id, d == null ? "" : d.cat().name().toLowerCase(java.util.Locale.ROOT), q.have, q.need, q.done,
-                    q.stars, q.xp, q.item, q.count, q.tier, q.cash, d == null ? "" : d.arg()));
+                    q.stars, q.done ? q.xp : Math.max(q.xp, xpFor(p.level, q.stars)), q.item, q.count, q.tier, q.cash, d == null ? "" : d.arg()));
         }
         DLNetwork.sendTo(sp, new QuestPacket(active, list, (int) Math.max(0L, p.questUntil - now), p.questDays, p.questAll));
     }
