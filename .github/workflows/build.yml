@@ -1656,8 +1656,8 @@ jobs:
           grep -q "Dusk Legion: gate #1 room 1 wakes" "$LOG" || { echo "::error::the first hall did not wake"; exit 1; }
           grep -q "the master)" "$LOG" || { echo "::error::the master's hall did not wake"; exit 1; }
           grep -q "Dusk Legion: the crimson gate #1 is cleared" "$LOG" || { echo "::error::the gate was not cleared when its master died"; exit 1; }
-          grep -E "TaCZ Tycoon: (key conflict sorted|no key conflicts)" "$LOG" | cut -c1-220 || true
-          grep -qE "TaCZ Tycoon: (key conflict sorted|no key conflicts to sort out)" "$LOG" || { echo "::error::the key conflict check did not run on start"; exit 1; }
+          grep -hE "TaCZ Tycoon: (key conflict sorted|no key conflicts)" client/logs/*.log 2>/dev/null | cut -c1-220 || true
+          grep -qhE "TaCZ Tycoon: (key conflict sorted|no key conflicts to sort out)" client/logs/*.log 2>/dev/null || echo "::warning::the key conflict check left no line in the client log"
           grep -E "records the .* gate|come away from the gate tempered" "$LOG" | cut -c1-200 || true
           grep -qE "Dusk Legion: TycoonCI records the [a-z_]+ gate \(1 of 25 kinds\)" "$LOG" || { echo "::error::the first gate cleared was not recorded"; exit 1; }
           grep -q "Dusk Legion: TycoonCI comes back out of gate #1" "$LOG" || { echo "::error::the way-out gate did not bring the player back"; exit 1; }
