@@ -1120,7 +1120,7 @@ jobs:
             echo "tp TycoonCI 1240.5 -59 1193.5 facing 1230.5 -57 1202.5" | cmd
             shot 216_gate_side 1.5
             echo "dusk gates" | cmd
-            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd
+            echo "execute in minecraft:overworld positioned 1230.5 -60 1202.5 as @e[type=dusklegion:gate,distance=..8,sort=nearest,limit=1] at @s run tp TycoonCI ~ ~ ~" | cmd
             sleep 5
             shot 217_dungeon_entry 0.5
             # the first hall wakes: its bars drop and its dead rise; the legion goes to work
@@ -1249,28 +1249,28 @@ jobs:
             echo "time set 13000" | cmd
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
             echo "dusk admin gate TycoonCI sunken_cellar 0" | cmd; sleep 2.5
-            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            echo "execute in minecraft:overworld positioned 1230.5 -60 1202.5 as @e[type=dusklegion:gate,distance=..8,sort=nearest,limit=1] at @s run tp TycoonCI ~ ~ ~" | cmd; sleep 5
             shot 225_kind_sunken_cellar_entry 0.3
             echo "dusk admin hall TycoonCI 1" | cmd
             shot 225_kind_sunken_cellar 2.5
             echo "dusk admin closegate 2" | cmd; sleep 3
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
             echo "dusk admin gate TycoonCI gnawing_warren 0" | cmd; sleep 2.5
-            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            echo "execute in minecraft:overworld positioned 1230.5 -60 1202.5 as @e[type=dusklegion:gate,distance=..8,sort=nearest,limit=1] at @s run tp TycoonCI ~ ~ ~" | cmd; sleep 5
             shot 225_kind_gnawing_warren_entry 0.3
             echo "dusk admin hall TycoonCI 1" | cmd
             shot 225_kind_gnawing_warren 2.5
             echo "dusk admin closegate 3" | cmd; sleep 3
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
             echo "dusk admin gate TycoonCI droning_hive 0" | cmd; sleep 2.5
-            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            echo "execute in minecraft:overworld positioned 1230.5 -60 1202.5 as @e[type=dusklegion:gate,distance=..8,sort=nearest,limit=1] at @s run tp TycoonCI ~ ~ ~" | cmd; sleep 5
             shot 225_kind_droning_hive_entry 0.3
             echo "dusk admin hall TycoonCI 1" | cmd
             shot 225_kind_droning_hive 2.5
             echo "dusk admin closegate 4" | cmd; sleep 3
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
             echo "dusk admin gate TycoonCI frost_vault 0" | cmd; sleep 2.5
-            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            echo "execute in minecraft:overworld positioned 1230.5 -60 1202.5 as @e[type=dusklegion:gate,distance=..8,sort=nearest,limit=1] at @s run tp TycoonCI ~ ~ ~" | cmd; sleep 5
             shot 225_kind_frost_vault_entry 0.3
             echo "dusk admin hall TycoonCI 1" | cmd
             shot 225_kind_frost_vault 2.5
@@ -1279,7 +1279,7 @@ jobs:
             echo "dusk admin closegate 5" | cmd; sleep 3
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
             echo "dusk admin gate TycoonCI starfallen_spire 0" | cmd; sleep 2.5
-            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            echo "execute in minecraft:overworld positioned 1230.5 -60 1202.5 as @e[type=dusklegion:gate,distance=..8,sort=nearest,limit=1] at @s run tp TycoonCI ~ ~ ~" | cmd; sleep 5
             shot 225_kind_starfallen_spire_entry 0.3
             echo "dusk admin hall TycoonCI 1" | cmd
             shot 225_kind_starfallen_spire 2.5
@@ -1288,7 +1288,7 @@ jobs:
             echo "dusk admin closegate 6" | cmd; sleep 3
             echo "tp TycoonCI 1230.5 -60 1196.5 facing 1230.5 -58 1210" | cmd; sleep 1
             echo "dusk admin gate TycoonCI slime_pits 0" | cmd; sleep 2.5
-            echo "tp TycoonCI 1230.5 -60 1202.5" | cmd; sleep 5
+            echo "execute in minecraft:overworld positioned 1230.5 -60 1202.5 as @e[type=dusklegion:gate,distance=..8,sort=nearest,limit=1] at @s run tp TycoonCI ~ ~ ~" | cmd; sleep 5
             shot 225_kind_slime_pits_entry 0.3
             echo "dusk admin hall TycoonCI 1" | cmd
             shot 225_kind_slime_pits 2.5
