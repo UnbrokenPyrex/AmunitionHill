@@ -295,6 +295,7 @@ public final class GeneratedItems {
         items.register("smoke_grenade", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.SMOKE));
         items.register("flashbang", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.FLASHBANG));
         items.register("cryo_grenade", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.CRYO));
+        items.register("mana_grenade", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.MANA));
         items.register("shock_grenade", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16), GrenadeItem.Kind.SHOCK));
         items.register("airstrike_marker", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(4), GrenadeItem.Kind.AIRSTRIKE));
         items.register("artillery_marker", () -> new GrenadeItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(4), GrenadeItem.Kind.ARTILLERY));

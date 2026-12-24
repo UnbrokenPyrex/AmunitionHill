@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " K ",
+    "KZK",
+    " R "
+  ],
+  "key": {
+    "K": {
+      "item": "dusklegion:mana_crystal_block"
+    },
+    "Z": {
+      "item": "dusklegion:sovereign_core"
+    },
+    "R": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "dusklegion:sovereign_blade",
+    "count": 1
+  }
+}

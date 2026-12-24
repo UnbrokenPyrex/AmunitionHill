@@ -1,0 +1,17 @@
+{
+  "orders": [
+    {
+      "item": "dusklegion:mana_crystal",
+      "min": 8,
+      "max": 32,
+      "weight": 5
+    },
+    {
+      "item": "dusklegion:mana_crystal_block",
+      "min": 1,
+      "max": 4,
+      "rank": 2,
+      "weight": 2
+    }
+  ]
+}

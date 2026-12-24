@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dusklegion:mana_crystal_block"
+    }
+  ],
+  "result": {
+    "item": "dusklegion:mana_crystal",
+    "count": 9
+  }
+}

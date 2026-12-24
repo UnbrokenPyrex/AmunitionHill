@@ -43,6 +43,42 @@ public final class DLItems {
         return out;
     }
 
+    /** The S-rank mana stone: only the masters of Black gates leave one. */
+    public static final RegistryObject<Item> SOVEREIGN_CORE = ITEMS.register("sovereign_core",
+            () -> new com.dusklegion.item.ManaCoreItem(null, 5, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));
+
+    /** A mana stone by rank: 0 E ... 4 A (the five gate cores), 5 S. */
+    public static Item stone(int rank) {
+        return rank >= 5 ? SOVEREIGN_CORE.get() : CORES[Math.max(0, rank)].get();
+    }
+
+    /** Mined from the clusters that grow in the gates. */
+    public static final RegistryObject<Item> MANA_CRYSTAL = ITEMS.register("mana_crystal",
+            () -> new com.dusklegion.item.ManaCrystalItem(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> MANA_CRYSTAL_CLUSTER = ITEMS.register("mana_crystal_cluster",
+            () -> new com.dusklegion.item.ManaCrystalItem.Placed(DLBlocks.MANA_CRYSTAL_CLUSTER.get(), new Item.Properties(),
+                    "block.dusklegion.mana_crystal_cluster.desc"));
+    public static final RegistryObject<Item> MANA_CRYSTAL_BLOCK = ITEMS.register("mana_crystal_block",
+            () -> new com.dusklegion.item.ManaCrystalItem.Placed(DLBlocks.MANA_CRYSTAL_BLOCK.get(), new Item.Properties(),
+                    "block.dusklegion.mana_crystal_block.desc"));
+    public static final RegistryObject<Item> MANA_ELIXIR = ITEMS.register("mana_elixir",
+            () -> new com.dusklegion.item.ManaElixirItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+    /** Runes cut from stones and crystals: free stat points. */
+    public static final RegistryObject<Item> RUNE_OF_INSIGHT = ITEMS.register("rune_of_insight",
+            () -> new com.dusklegion.item.RuneItem(1, new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> RUNE_OF_ASCENSION = ITEMS.register("rune_of_ascension",
+            () -> new com.dusklegion.item.RuneItem(3, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));
+    /** Crystal blades: they bite harder into what comes out of the gates. */
+    public static final RegistryObject<Item> CRYSTAL_DAGGER = ITEMS.register("crystal_dagger",
+            () -> new com.dusklegion.item.ManaBladeItem(com.dusklegion.item.ManaBladeItem.Grade.CRYSTAL, 2, -1.8F, 3.0F,
+                    new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> HUNTERS_BLADE = ITEMS.register("hunters_blade",
+            () -> new com.dusklegion.item.ManaBladeItem(com.dusklegion.item.ManaBladeItem.Grade.HUNTER, 3, -2.4F, 5.0F,
+                    new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> SOVEREIGN_BLADE = ITEMS.register("sovereign_blade",
+            () -> new com.dusklegion.item.ManaBladeItem(com.dusklegion.item.ManaBladeItem.Grade.SOVEREIGN, 3, -2.3F, 8.0F,
+                    new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+
     /** Hold up inside a gate to be pulled back out beside it. */
     public static final RegistryObject<Item> RETURN_SHARD = ITEMS.register("return_shard",
             () -> new com.dusklegion.item.ReturnShardItem(new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON)));
@@ -91,6 +127,16 @@ public final class DLItems {
                 for (RegistryObject<Item> c : CORES) {
                     out.accept(c.get());
                 }
+                out.accept(SOVEREIGN_CORE.get());
+                out.accept(MANA_CRYSTAL.get());
+                out.accept(MANA_CRYSTAL_CLUSTER.get());
+                out.accept(MANA_CRYSTAL_BLOCK.get());
+                out.accept(MANA_ELIXIR.get());
+                out.accept(RUNE_OF_INSIGHT.get());
+                out.accept(RUNE_OF_ASCENSION.get());
+                out.accept(CRYSTAL_DAGGER.get());
+                out.accept(HUNTERS_BLADE.get());
+                out.accept(SOVEREIGN_BLADE.get());
                 for (com.dusklegion.gate.GateTier t : com.dusklegion.gate.GateTier.values()) {
                     out.accept(com.dusklegion.item.GateSigilItem.of(GATE_SIGIL.get(), t));
                 }

@@ -59,7 +59,10 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   archers on walkways above cover, four seals to step on in order; waves are marked on the floor before they rise, a
   doorway tells you what is through it, sanctuaries heal you (always one before the master), side rooms hold treasure,
   cleared halls leave spoils, and a **Return Shard** gets you out (the first gate gives you one). The gate's dead drop
-  **mana cores**: sell them, fill traders' orders with them, make Legendary Cores from Violet and Black ones. Masters
+  **mana stones** ranked E to A by their gate, and Black gates' masters the **S-rank stone**: draw their mana in for Umbra
+  and experience, sell them, fill orders with them, make Legendary Cores, chips, runes (free stat points), elixirs and
+  crystal blades from them. **Mana crystals** grow in every gate (the one thing there a pickaxe can take) and go into
+  Mana Grenades, Gatebane gun books, optic lenses and generator fuel; Tycoon's armed dead carry low stones too. Masters
   pay a bounty into your Tycoon account, the Shopkeeper has a Hunter Supplies tab, and the quest book has a new
   chapter, *The Hunter's Path*.
   Every gate's master (the Pale Knight, the Sunscarred, the Red Maw, the Hollow Choir and Nhaal, Who Waits Below, three

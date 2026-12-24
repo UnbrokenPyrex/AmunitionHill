@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BAB",
+    "AZA",
+    "BAB"
+  ],
+  "key": {
+    "B": {
+      "item": "dusklegion:mana_crystal_block"
+    },
+    "A": {
+      "item": "dusklegion:black_core"
+    },
+    "Z": {
+      "item": "dusklegion:sovereign_core"
+    }
+  },
+  "result": {
+    "item": "dusklegion:rune_of_ascension",
+    "count": 1
+  }
+}

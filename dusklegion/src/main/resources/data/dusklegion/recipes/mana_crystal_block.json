@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "dusklegion:mana_crystal"
+    }
+  },
+  "result": {
+    "item": "dusklegion:mana_crystal_block",
+    "count": 1
+  }
+}

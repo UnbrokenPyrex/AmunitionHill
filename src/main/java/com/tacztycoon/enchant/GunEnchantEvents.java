@@ -98,6 +98,18 @@ public final class GunEnchantEvents {
         return true;
     }
 
+    /** What came out of a Dusk Legion gate: its dead (tagged by the gate), its beasts and its masters; never a shadow. */
+    public static boolean gateCreature(LivingEntity e) {
+        if (e.getPersistentData().contains("dusklegion_shadow")) {
+            return false;
+        }
+        if (e.getPersistentData().contains("dusklegion_dungeon")) {
+            return true;
+        }
+        net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        return id != null && id.getNamespace().equals("dusklegion") && e instanceof net.minecraft.world.entity.monster.Enemy;
+    }
+
     private static int level(ItemStack gun, Enchantment ench) {
         return gun.getEnchantmentLevel(ench);
     }
@@ -124,6 +136,10 @@ public final class GunEnchantEvents {
         int longShot = level(gun, GunEnchantments.LONG_SHOT.get());
         if (longShot > 0) {
             mult += 0.15F * longShot * Math.max(0.0F, Math.min(1.0F, (distance - 16.0F) / 32.0F));
+        }
+        int gatebane = level(gun, GunEnchantments.GATEBANE.get());
+        if (gatebane > 0 && gateCreature(target)) {
+            mult += 0.2F * gatebane;
         }
         int pointBlank = level(gun, GunEnchantments.POINT_BLANK.get());
         if (pointBlank > 0 && distance <= 8.0F) {

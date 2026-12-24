@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "dusklegion:mana_crystal"
+    },
+    {
+      "item": "dusklegion:mana_crystal"
+    },
+    {
+      "item": "dusklegion:mana_crystal"
+    },
+    {
+      "item": "dusklegion:amber_core"
+    }
+  ],
+  "result": {
+    "item": "dusklegion:mana_elixir",
+    "count": 1
+  }
+}

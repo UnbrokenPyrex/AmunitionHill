@@ -68,6 +68,13 @@
     },
     {
       "item": "minecraft:enchanted_book",
+      "requires": "dusklegion",
+      "nbt": "{StoredEnchantments:[{id:\"tacztycoon:gatebane\",lvl:1s}]}",
+      "price": 2500,
+      "rank": 3
+    },
+    {
+      "item": "minecraft:enchanted_book",
       "nbt": "{StoredEnchantments:[{id:\"tacztycoon:thunderstrike\",lvl:1s}]}",
       "price": 12000,
       "rank": 4

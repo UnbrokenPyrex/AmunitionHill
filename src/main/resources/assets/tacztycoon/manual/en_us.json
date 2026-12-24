@@ -884,6 +884,7 @@
             "tacztycoon:smoke_grenade",
             "tacztycoon:flashbang",
             "tacztycoon:cryo_grenade",
+            "tacztycoon:mana_grenade",
             "tacztycoon:shock_grenade"
           ]
         },
@@ -906,6 +907,10 @@
         {
           "type": "text",
           "text": "**Cryo Grenade**: Flash-freezes everything within 5 blocks: frozen solid, slowed and weakened for 6 seconds."
+        },
+        {
+          "type": "text",
+          "text": "**Mana Grenade**: Dusk Legion's mana crystals round a charge: a burst of raw mana tears at everything hostile within 5 blocks (gate creatures most), slows and marks it, and mends you a little. Made from mana crystals."
         },
         {
           "type": "text",

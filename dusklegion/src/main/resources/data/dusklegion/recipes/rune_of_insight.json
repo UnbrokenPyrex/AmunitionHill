@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XCX",
+    "CSC",
+    "XCX"
+  ],
+  "key": {
+    "X": {
+      "item": "dusklegion:crimson_core"
+    },
+    "C": {
+      "item": "dusklegion:mana_crystal"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "result": {
+    "item": "dusklegion:rune_of_insight",
+    "count": 1
+  }
+}

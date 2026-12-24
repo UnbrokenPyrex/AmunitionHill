@@ -412,6 +412,7 @@ Gun enchantments go on TaCZ guns with an **anvil** and an enchanted book. Books 
 | **Lifesteal** | 3 | Heals you for 3% of the damage dealt per level. | 1x ghast tear, 2x glistering melon slice | $2,500 (rank 3) |
 | **Scavenger** | 3 | Kills have a 25% chance per level to drop rounds of the gun's own ammo. | 4x rifle casings, 4x pistol casings | $1,200 (rank 2) |
 | **Bounty Hunter** | 3 | Hostile kills pay cash ($2 per level, bosses x20). | 4x gold, 2x emerald | $3,000 (rank 3) |
+| **Gatebane** | 3 | +20% damage per level against what comes out of Dusk Legion's gates: their dead, beasts and masters. | 6x mana crystal, 1x C-rank mana stone | $2,500 (rank 3) |
 | **Thunderstrike** | 2 | Treasure. Each hit has a 6% chance per level to call down lightning. | 4x lightning rod, 1x heart of the sea | $12,000 (rank 4) |
 
 Incendiary, Frostbite and Toxic exclude each other, as do Long Shot and Point Blank.
@@ -500,6 +501,7 @@ Right-click to throw (sneak to lob it short). Grenades bounce off walls and go o
 | **Smoke Grenade** | Lays a thick smoke screen for 12 seconds. Mobs inside lose track of you. | $22.35 | $4.67 |
 | **Flashbang** | Blinds and stuns everything that can see the flash. | $22.85 | $5.17 |
 | **Cryo Grenade** | Flash-freezes everything within 5 blocks: frozen solid, slowed and weakened for 6 seconds. | $23.85 | $6.17 |
+| **Mana Grenade** | Dusk Legion's mana crystals round a charge: a burst of raw mana tears at everything hostile within 5 blocks (gate creatures most), slows and marks it, and mends you a little. Made from mana crystals. | $25.35 | $7.67 |
 | **Shock Grenade** | An electric burst: chain lightning to everything within 5 blocks (more if wet) and a 3-second stun. | $23.60 | $5.92 |
 
 Recipe: iron nugget (the pin) on top, gun steel sheets around the filler: gunpowder (frag), blaze powder (incendiary), coal or charcoal (smoke), glowstone dust (flashbang). The Cartridge Loader takes a sheet, 2 filler and a nugget for 4 grenades.

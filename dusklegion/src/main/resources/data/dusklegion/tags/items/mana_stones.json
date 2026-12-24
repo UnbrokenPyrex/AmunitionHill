@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "dusklegion:pale_core",
+    "dusklegion:amber_core",
+    "dusklegion:crimson_core",
+    "dusklegion:violet_core",
+    "dusklegion:black_core",
+    "dusklegion:sovereign_core"
+  ]
+}

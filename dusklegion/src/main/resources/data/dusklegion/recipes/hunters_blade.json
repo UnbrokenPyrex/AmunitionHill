@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "K",
+    "X",
+    "S"
+  ],
+  "key": {
+    "K": {
+      "item": "dusklegion:mana_crystal_block"
+    },
+    "X": {
+      "item": "dusklegion:violet_core"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "dusklegion:hunters_blade",
+    "count": 1
+  }
+}

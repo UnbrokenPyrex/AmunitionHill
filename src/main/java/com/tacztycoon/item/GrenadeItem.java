@@ -22,6 +22,8 @@ import java.util.Locale;
 public class GrenadeItem extends Item {
     public enum Kind {
         FRAG(50), INCENDIARY(45), SMOKE(30), FLASHBANG(35), CRYO(45), SHOCK(40),
+        /** Dusk Legion's mana crystals packed round a charge: a burst of raw mana (needs Dusk Legion to be made). */
+        MANA(40),
         /** Fire support markers: they pop coloured smoke and call in what they are for. */
         AIRSTRIKE(40), ARTILLERY(40), SUPPLY(40);
 

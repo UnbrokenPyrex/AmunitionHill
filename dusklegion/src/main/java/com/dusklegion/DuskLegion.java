@@ -28,6 +28,7 @@ public class DuskLegion {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         DLSounds.SOUNDS.register(bus);
         DLEntities.ENTITIES.register(bus);
+        com.dusklegion.registry.DLBlocks.BLOCKS.register(bus);
         DLItems.ITEMS.register(bus);
         DLItems.TABS.register(bus);
         DLParticles.PARTICLES.register(bus);
