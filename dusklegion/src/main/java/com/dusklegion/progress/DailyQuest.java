@@ -235,8 +235,8 @@ public final class DailyQuest {
                 p.quest[i] = g[i];
             }
         }
-        // one kill short, then the last kill (the kills may already have been done in play)
-        p.quest[KILLS] = Math.max(0, Math.min(p.quest[KILLS], g[KILLS] - 1));
+        // one kill short, then the last kill (whatever the kills stood at in play)
+        p.quest[KILLS] = Math.max(0, g[KILLS] - 1);
         progress(sp, p, KILLS, 1);
     }
 
