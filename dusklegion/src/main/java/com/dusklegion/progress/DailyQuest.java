@@ -230,7 +230,9 @@ public final class DailyQuest {
                 p.quest[i] = g[i];
             }
         }
-        progress(sp, p, KILLS, g[KILLS]);
+        // one kill short, then the last kill (the kills may already have been done in play)
+        p.quest[KILLS] = Math.max(0, Math.min(p.quest[KILLS], g[KILLS] - 1));
+        progress(sp, p, KILLS, 1);
     }
 
     /** For the admin command and tests: let the day run out now (the penalty included). */
