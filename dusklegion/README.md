@@ -372,7 +372,7 @@ with rewards in the quest book (a sigil, Runes, an S-rank stone and cash).
 **Gates and the horde (with TaCZ Tycoon).** No gate opens on its own on a horde day, during a wave or during the final
 siege (the same rule Tycoon's world events keep). On a horde day every open gate seals at dusk: a minute before, the
 System warns everyone, and when it seals, whoever is still inside is set down beside it, so the horde finds every hunter
-outside (`sealForHorde`).
+outside (`sealForHorde`). On a horde day the gate HUD counts down to the seal.
 
 **A gate never breaks.** Nothing in a dungeon ever comes out: not through the gate, not any other way. When a gate's time is
 up (30 minutes, or 3 minutes after its master falls) it closes quietly; anyone still inside is set down beside where it

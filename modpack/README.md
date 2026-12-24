@@ -135,6 +135,11 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   dodge, which starts unbound: the Dash is the dodge that lets a boss's blow pass through you).
   A few that are rarely needed (Curios, Xaero's waypoint keys, Oculus' shader keys, voice mute) start unbound. They are
   only defaults (config/defaultoptions/keybindings.txt): change them any time in Controls.
+  **On start** (in an existing install too), keys that are on all the time and still sit on a gun, Tycoon, Dusk Legion
+  or vanilla key are moved to the first free key, once, and you are told in chat: Essential's emote wheel (R, Reload),
+  menu (G, fire mode) and chat peek (Z, attachments), among others. Put one back and it stays where you put it
+  (`fixKeyConflicts` and `movableKeys` in `tacztycoon-client.toml`; the moved ones are listed in
+  `config/tacztycoon-keys-moved.txt`).
 
 ## What is in it
 
