@@ -416,6 +416,8 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.BooleanValue hitDirection;
         public final ForgeConfigSpec.BooleanValue lowHealthEffect;
         public final ForgeConfigSpec.BooleanValue pings;
+        public final ForgeConfigSpec.BooleanValue fixKeyConflicts;
+        public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> movableKeys;
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("hud");
@@ -441,6 +443,17 @@ public final class TycoonConfig {
             b.push("quests");
             questTracker = b.comment("Show the quest you pinned in the quest book (U) at the side of the screen.").define("tracker", true);
             trackedQuest = b.comment("The pinned quest (set from the quest book).").define("trackedQuest", "");
+            b.pop();
+            b.push("keys");
+            fixKeyConflicts = b.comment("On start, move a key binding from the list below off any key it shares with a vanilla, TaCZ, TaCZ Tycoon or",
+                            "Dusk Legion key (say Essential's emote wheel on R, which is Reload), to the first free key. Each binding is moved",
+                            "once: put it back yourself and it stays where you put it.")
+                    .define("fixKeyConflicts", true);
+            movableKeys = b.comment("Key bindings (their names, or the start of their names) that are on all the time and may be moved.")
+                    .defineListAllowEmpty(java.util.List.of("movableKeys"), () -> java.util.List.of("keybind.name.", "key.toastcontrol.",
+                                    "key.special_ability", "key.hide_icons", "simplemagnets.", "supplementaries.keybind.quiver",
+                                    "key.disable_voice_chat", "rechiseled.", "key.dungeonconfig.", "key.trade_cycling."),
+                            o -> o instanceof String);
             b.pop();
         }
     }

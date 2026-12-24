@@ -486,6 +486,12 @@ jobs:
           grep -h "\[keys\] key.keyboard.grave.accent" client/logs/latest.log client/console.log 2>/dev/null | sed 's/.*\[keys\]/[keys]/' | sort -u | head -n 2
           grep -hq "\[keys\] key.keyboard.grave.accent+NONE = key.veinmining.activate.desc\[[A-Za-z_]*\]$" client/logs/latest.log client/console.log 2>/dev/null \
             || echo "::warning::Vein Mining is not alone on the \` key"
+          echo "===== key conflicts sorted on start ====="
+          grep -h "TaCZ Tycoon: key conflict sorted\|TaCZ Tycoon: no key conflicts" client/logs/latest.log 2>/dev/null | cut -c1-250 || true
+          grep -hE "\[keys\] key.keyboard.(r|g|z)\+NONE" client/logs/latest.log 2>/dev/null | sed 's/.*\[keys\]/[keys]/' | sort -u | cut -c1-250 || true
+          if grep -hE "\[keys\] key.keyboard.(r|g|z)\+NONE = .*keybind.name.(EMOTE_WHEEL|MENU_ACCESS|CHAT_PEEK)" client/logs/latest.log 2>/dev/null | grep -q "key.tacz"; then
+            echo "::warning::an Essential key still shares a key with a TaCZ key"
+          fi
       - name: Publish screenshots to the modpack-screens branch
         if: always()
         run: |

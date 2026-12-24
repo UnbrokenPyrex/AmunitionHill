@@ -647,7 +647,9 @@ spectator). The Ammunition Hill - Last Stand modpack turns it on.
 hoes and swords and stops mobs dropping them, for packs where every tool is built (Tinkers' Construct tools are never
 affected).
 
-`config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`.
+`config/tacztycoon-client.toml`: `showBalanceHud`, `hudCorner`, `showPriceTooltips`. `fixKeyConflicts` (on start, key
+bindings that are on all the time, such as Essential's emote wheel, are moved off any key they share with a vanilla,
+TaCZ, Tycoon or Dusk Legion key, to the first free key, once; you are told in chat) and `movableKeys` (which ones).
 
 ## Customising prices and the shop (datapacks)
 

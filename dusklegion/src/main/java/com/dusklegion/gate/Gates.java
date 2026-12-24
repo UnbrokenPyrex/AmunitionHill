@@ -358,6 +358,11 @@ public final class Gates {
         if (open.isEmpty()) {
             return;
         }
+        // the gate HUD counts down to the seal, not to the gate's own time
+        long now = server.overworld().getGameTime();
+        for (Dungeon d : open) {
+            d.openUntil = Math.min(d.openUntil, now + in - 60L);
+        }
         long day = server.overworld().getDayTime() / 24000L;
         if (in <= 1200L && hordeWarned != day) {
             hordeWarned = day;

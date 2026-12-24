@@ -21,7 +21,7 @@ STONES = {
     'sovereign_core': ('gem/orc_found_whole.png', 46, 1.0, 1.15),        # S: gold
 }
 OTHER = {
-    'rune_of_insight': ('misc/runes/rune_elven.png', 192, 1.1, 1.1),
+    'rune_of_insight': ('misc/runes/rune_demonic_3.png', 192, 1.1, 1.1),
     'rune_of_ascension': ('misc/runes/rune_tomb.png', None, 1.0, 1.05),
     'mana_elixir': ('potion/cyan.png', 192, 1.15, 1.1),
 }
