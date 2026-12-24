@@ -36,6 +36,26 @@ public final class GateEvents {
         onBreak0(event);
     }
 
+    /** A crystal blade bites harder into what comes out of the gates. */
+    @SubscribeEvent
+    public static void onManaBlade(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof net.minecraft.world.entity.LivingEntity a) || event.getSource().getDirectEntity() != a
+                || event.getEntity().level().isClientSide) {
+            return;
+        }
+        if (!(a.getMainHandItem().getItem() instanceof com.dusklegion.item.ManaBladeItem blade)) {
+            return;
+        }
+        net.minecraft.world.entity.LivingEntity t = event.getEntity();
+        if (t.getPersistentData().contains(DungeonRun.TAG) || t instanceof com.dusklegion.beast.GateBeast || t instanceof com.dusklegion.boss.GateBoss) {
+            event.setAmount(event.getAmount() + blade.gateBonus);
+            if (t.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+                sl.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, t.getX(), t.getY() + t.getBbHeight() * 0.6D, t.getZ(), 6,
+                        0.2D, 0.3D, 0.2D, 0.08D);
+            }
+        }
+    }
+
     /** A Shieldbearer's shield: blows from in front of it mostly glance off. */
     @SubscribeEvent
     public static void onShieldbearer(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
@@ -46,6 +66,10 @@ public final class GateEvents {
     }
 
     private static void onBreak0(BlockEvent.BreakEvent event) {
+        // the crystals that grow in a gate are the one thing in it a pickaxe can take
+        if (event.getState().is(com.dusklegion.registry.DLBlocks.GATE_MINABLE)) {
+            return;
+        }
         if (event.getLevel() instanceof Level l && shut(l, event.getPlayer())) {
             event.setCanceled(true);
         }

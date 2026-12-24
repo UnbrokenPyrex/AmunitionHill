@@ -366,12 +366,39 @@ public final class ShadowEvents {
             int n = tag.getBoolean(com.dusklegion.gate.DungeonRun.MASTER) ? 3 + tier
                     : tag.getBoolean(com.dusklegion.gate.DungeonRun.LIEUTENANT) ? 2 + sl.random.nextInt(2)
                     : sl.random.nextFloat() < 0.25F + tier * 0.04F ? 1 : 0;
+            net.minecraft.world.entity.LivingEntity e = event.getEntity();
             if (n > 0) {
-                net.minecraft.world.entity.LivingEntity e = event.getEntity();
-                event.getDrops().add(new net.minecraft.world.entity.item.ItemEntity(sl, e.getX(), e.getY() + 0.5D, e.getZ(),
-                        new net.minecraft.world.item.ItemStack(com.dusklegion.registry.DLItems.CORES[tier].get(), n)));
+                drop(event, sl, e, new net.minecraft.world.item.ItemStack(com.dusklegion.registry.DLItems.CORES[tier].get(), n));
+            }
+            boolean master = tag.getBoolean(com.dusklegion.gate.DungeonRun.MASTER), lt = tag.getBoolean(com.dusklegion.gate.DungeonRun.LIEUTENANT);
+            // a master of a Black gate always leaves the S-rank stone; one of a Violet gate now and then
+            if (master && (tier == 4 || (tier == 3 && sl.random.nextFloat() < 0.2F))) {
+                drop(event, sl, e, new net.minecraft.world.item.ItemStack(com.dusklegion.registry.DLItems.SOVEREIGN_CORE.get()));
+            }
+            // and a shard or two of the crystal that grows in the gates
+            int crystals = master ? 4 + tier * 2 : lt ? 2 + sl.random.nextInt(3) : sl.random.nextFloat() < 0.12F ? 1 : 0;
+            if (crystals > 0) {
+                drop(event, sl, e, new net.minecraft.world.item.ItemStack(com.dusklegion.registry.DLItems.MANA_CRYSTAL.get(), crystals));
+            }
+            return;
+        }
+        // outside the gates, TaCZ Tycoon's armed dead carry low mana stones now and then (killed by a player)
+        net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(event.getEntity().getType());
+        if (id != null && id.getNamespace().equals("tacztycoon") && event.getEntity() instanceof net.minecraft.world.entity.monster.Enemy
+                && event.getSource().getEntity() instanceof net.minecraft.world.entity.player.Player
+                && event.getEntity().level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            float big = event.getEntity().getMaxHealth() >= 60.0F ? 3.0F : 1.0F;
+            float roll = sl.random.nextFloat();
+            int rank = roll < 0.01F * big ? 2 : roll < 0.04F * big ? 1 : roll < 0.10F * big ? 0 : -1;
+            if (rank >= 0) {
+                drop(event, sl, event.getEntity(), new net.minecraft.world.item.ItemStack(com.dusklegion.registry.DLItems.stone(rank)));
             }
         }
+    }
+
+    private static void drop(LivingDropsEvent event, net.minecraft.server.level.ServerLevel sl, net.minecraft.world.entity.LivingEntity e,
+                             net.minecraft.world.item.ItemStack stack) {
+        event.getDrops().add(new net.minecraft.world.entity.item.ItemEntity(sl, e.getX(), e.getY() + 0.5D, e.getZ(), stack));
     }
 
     @SubscribeEvent

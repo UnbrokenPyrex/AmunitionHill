@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "entries": [
+    {
+      "item": "dusklegion:mana_crystal",
+      "price": 12
+    },
+    {
+      "item": "dusklegion:mana_crystal_block",
+      "price": 108
+    },
+    {
+      "item": "dusklegion:mana_crystal_cluster",
+      "price": 30
+    },
+    {
+      "item": "dusklegion:sovereign_core",
+      "price": 6000
+    }
+  ]
+}

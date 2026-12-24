@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "dusklegion"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "N": {
+      "tag": "forge:nuggets/iron"
+    },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "X": {
+      "item": "dusklegion:mana_crystal"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:mana_grenade",
+    "count": 2
+  }
+}

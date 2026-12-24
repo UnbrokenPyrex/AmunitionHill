@@ -241,6 +241,8 @@ jobs:
           grep -E "Dusk test: (built the|the .* gate failed)" logs/latest.log | cut -c1-200 || true
           n=$(grep -c "Dusk test: built the .* gate (" logs/latest.log || true)
           [ "$n" -ge 25 ] || { echo "::error::only $n of the 25 kinds of gate built"; exit 1; }
+          bare=$(grep "Dusk test: built the .* gate (" logs/latest.log | grep -c " 0 mana crystal clusters" || true)
+          [ "$bare" -eq 0 ] || { echo "::error::$bare kinds of gate grew no mana crystals"; exit 1; }
           echo "===== Dusk Legion natures ====="
           grep -E "creature natures|used its art|shadows rise behind|takes the .* stance" logs/latest.log | cut -c1-200 | head -n 40 || true
           grep -q "creature natures" logs/latest.log || { echo "::error::the natures table did not load"; exit 1; }

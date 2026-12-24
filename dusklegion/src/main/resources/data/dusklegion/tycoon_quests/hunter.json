@@ -34,10 +34,10 @@
       "x": 2,
       "y": 2,
       "icon": "dusklegion:pale_core",
-      "title": "Mana Cores",
+      "title": "Mana Stones",
       "subtitle": "",
       "text": [
-        "The gate's dead leave mana cores. Bring back five. The market buys them and traders order them."
+        "The gate's dead leave mana stones, ranked E to S by their gate. Bring back five E-rank stones. The market buys them, traders order them, and they go into runes, elixirs, blades and Tycoon gear."
       ],
       "needs": [
         "through_gate"
@@ -300,7 +300,7 @@
       "title": "Gate-Forged",
       "subtitle": "",
       "text": [
-        "Four Violet and four Black cores round a scrap of netherite make a Legendary Core: the deepest gates arm you for the Legendary guns."
+        "Four B-rank and four A-rank stones round a scrap of netherite make a Legendary Core (or one S-rank stone makes two): the deepest gates arm you for the Legendary guns."
       ],
       "needs": [
         "black"
@@ -397,6 +397,89 @@
         {
           "type": "cash",
           "count": 2500
+        }
+      ]
+    },
+    {
+      "id": "crystal_veins",
+      "x": 2,
+      "y": 0,
+      "icon": "dusklegion:mana_crystal",
+      "title": "Crystal Veins",
+      "subtitle": "",
+      "text": [
+        "Mana crystal grows out of every gate's walls, floors and roofs, the one thing in a dungeon a pickaxe can take. Mine sixteen crystals: they go into Mana Grenades, Gatebane books, optic lenses, elixirs, runes and blades, and fuel your generators."
+      ],
+      "needs": [
+        "first_cores"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "dusklegion:mana_crystal",
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "item": "dusklegion:mana_elixir",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "crystal_blade",
+      "x": 4,
+      "y": 0,
+      "icon": "dusklegion:hunters_blade",
+      "title": "A Blade of Crystal",
+      "subtitle": "",
+      "text": [
+        "A block of mana crystal on a B-rank stone and a stick make a Hunter's Blade: as good as diamond, and it bites harder into what comes out of the gates."
+      ],
+      "needs": [
+        "crystal_veins"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "dusklegion:hunters_blade",
+          "count": 1
+        }
+      ],
+      "rewards": [
+        {
+          "type": "cash",
+          "count": 3000
+        }
+      ]
+    },
+    {
+      "id": "s_stone",
+      "x": 12,
+      "y": 2,
+      "icon": "dusklegion:sovereign_core",
+      "title": "The S-Rank Stone",
+      "subtitle": "",
+      "text": [
+        "Only a Black gate's master leaves one for certain (a Violet master now and then). Draw its mana in for a great deal of experience, sell it, or set it in a Sovereign Blade or a Rune of Ascension."
+      ],
+      "needs": [
+        "black"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "dusklegion:sovereign_core",
+          "count": 1
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "item": "dusklegion:rune_of_insight",
+          "count": 2
         }
       ]
     }

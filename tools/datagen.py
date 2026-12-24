@@ -264,7 +264,7 @@ def add_recipe(path, obj, extra_conditions=None):
     nss = set()
     collect_namespaces(obj, nss)
     conds = [{'type': 'forge:mod_loaded', 'modid': ns} for ns in sorted(nss)
-             if ns in ('create', 'mekanism', 'tacz', 'immersiveengineering', 'tconstruct')]
+             if ns in ('create', 'mekanism', 'tacz', 'immersiveengineering', 'tconstruct', 'dusklegion')]
     if extra_conditions:
         conds += extra_conditions
     out = OrderedDict()
@@ -1499,6 +1499,8 @@ ENCHANTS = OrderedDict([
                    [(I(m('rifle_casings')), 4), (I(m('pistol_casings')), 4)], 1200, 2)),
     ('bounty_hunter', ('Bounty Hunter', 3, 'Hostile kills pay cash ($2 per level, bosses x20).',
                        [(GOLD, 4), (I('minecraft:emerald'), 2)], 3000, 3)),
+    ('gatebane', ('Gatebane', 3, '+20% damage per level against what comes out of Dusk Legion\'s gates: their dead, beasts and masters.',
+                  [(I('dusklegion:mana_crystal'), 6), (I('dusklegion:crimson_core'), 1)], 2500, 3)),
     ('thunderstrike', ('Thunderstrike', 2, 'Treasure. Each hit has a 6% chance per level to call down lightning.',
                        [(I('minecraft:lightning_rod'), 4), (I('minecraft:heart_of_the_sea'), 1)], 12000, 4)),
 ])
@@ -1778,6 +1780,10 @@ for sid, (sname, enum, rarity, apal, bullet, blast) in ARMOR_SETS.items():
 # =====================================================================
 # 10g. HAND GRENADES
 # =====================================================================
+# Dusk Legion's mana crystals and stones (the market's own prices for them are Dusk Legion's data)
+setcost('dusklegion:mana_crystal', 8.0)
+# Dusk Legion's ranked mana stones, by the names its players see
+STONE_NAMES = {'dusklegion:%s_core' % t: '%s-rank mana stone' % r for t, r in zip(('pale', 'amber', 'crimson', 'violet', 'black', 'sovereign'), 'EDCBAS')}
 GRENADES = OrderedDict([
     # item id: (name, kind, filler key item, filler ingredient, filler cost, palette, description)
     ('frag_grenade', ('Frag Grenade', 'FRAG', T('forge:gunpowder'), 4.0,
@@ -1795,6 +1801,10 @@ GRENADES = OrderedDict([
     ('cryo_grenade', ('Cryo Grenade', 'CRYO', I('minecraft:packed_ice'), 5.0,
                       TX.pal('#06121c', '#14365a', '#2a5e8e', '#5a9ac8', '#a8dcf5', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#e8fbff'}),
                       'Flash-freezes everything within 5 blocks: frozen solid, slowed and weakened for 6 seconds.')),
+    ('mana_grenade', ('Mana Grenade', 'MANA', I('dusklegion:mana_crystal'), 8.0,
+                      TX.pal('#06121e', '#123a5a', '#1f6a96', '#3fa6d8', '#9ae6ff', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#e6fbff'}),
+                      'Dusk Legion\'s mana crystals round a charge: a burst of raw mana tears at everything hostile within 5 blocks '
+                      '(gate creatures most), slows and marks it, and mends you a little. Made from mana crystals.')),
     ('shock_grenade', ('Shock Grenade', 'SHOCK', I('minecraft:lightning_rod'), 4.5,
                        TX.pal('#0c0c18', '#22264a', '#3a4270', '#5a64a0', '#8a96d0', a='#5a5f66', A='#9aa1aa', B='#d0d6dc', extra={'x': '#ffe45a'}),
                        'An electric burst: chain lightning to everything within 5 blocks (more if wet) and a 3-second stun.')),
@@ -2804,7 +2814,8 @@ SHOP['36_tinkers'] = ('tinkers', [offer(f'{TIC}:{i}', n, p_, r) for i, n, p_, r 
     ('seared_fuel_tank', 1, 150, 1), ('seared_ingot_tank', 1, 150, 1), ('ingot_cast', 1, 50, 1),
 ]] + [offer(m(cid), 1, 250, 1, requires=TIC) for cid, *_ in CASTS])
 SHOP['45_enchanting'] = ('enchanting', [offer('minecraft:book', 8, 16)] + [
-    offer('minecraft:enchanted_book', 1, ep, er, book_nbt(eid, 1)) for eid, (_n, _mx, _d, _i, ep, er) in ENCHANTS.items()
+    offer('minecraft:enchanted_book', 1, ep, er, book_nbt(eid, 1), requires='dusklegion' if eid == 'gatebane' else None)
+    for eid, (_n, _mx, _d, _i, ep, er) in ENCHANTS.items()
 ] + [offer('minecraft:enchanted_book', 1, 12000, 4, book_nbt('firepower', 5)),
      offer('minecraft:enchanted_book', 1, 9000, 4, book_nbt('lifesteal', 3))])
 SHOP['50_supplies'] = ('supplies', [
@@ -2880,7 +2891,7 @@ SHOP['40_gear'][1].extend([offer(m('tactical_flashlight'), 1, 120, 0), offer(m('
 ORDER_POOL = []
 
 
-def order_t(itemid, lo, hi, rank=0, weight=10, nbt=None):
+def order_t(itemid, lo, hi, rank=0, weight=10, nbt=None, requires=None):
     o = OrderedDict([('item', itemid)])
     if nbt:
         o['nbt'] = nbt
@@ -2888,6 +2899,8 @@ def order_t(itemid, lo, hi, rank=0, weight=10, nbt=None):
     if rank:
         o['rank'] = rank
     o['weight'] = weight
+    if requires:
+        o['requires'] = requires
     ORDER_POOL.append(o)
 
 
@@ -2909,7 +2922,7 @@ for _mat in ('gun_steel_ingot', 'gun_steel_sheet', 'tactical_alloy_ingot', 'smok
     if m(_mat) in COST:
         order_t(m(_mat), 32, 96, 0 if 'steel' in _mat or 'casings' in _mat else 1, 6)
 for _gr in GRENADE_PRICE:
-    order_t(m(_gr), 4, 16, 1, 4)
+    order_t(m(_gr), 4, 16, 1, 4, requires='dusklegion' if _gr == 'mana_grenade' else None)
 for _ar in ARMOR_PRICE:
     order_t(m(_ar), 1, 2, 2, 2)
 
@@ -4642,7 +4655,8 @@ def write_guide():
             'Shopkeeper (Enchants tab), or the Arms Fabricator (a book plus the theme items, below). Combine two books of the same level in an anvil to level them up.\n',
             '| Enchantment | Max | Effect | Arms Fabricator (book +) | Shop (level I) |', '|---|---|---|---|---|']
     for eid, (ename, emax, edesc, eins, eprice, erank) in ENCHANTS.items():
-        ins = ', '.join(f"{n}x {(i.get('tag') or i.get('item')).split(':')[-1].split('/')[-1].replace('_', ' ')}" for i, n in eins)
+        ins = ', '.join(f"{n}x {STONE_NAMES.get(i.get('item'), (i.get('tag') or i.get('item')).split(':')[-1].split('/')[-1].replace('_', ' '))}"
+                        for i, n in eins)
         out.append(f'| **{ename}** | {emax} | {edesc} | {ins} | ${eprice:,} (rank {erank}) |')
     out.append('\nIncendiary, Frostbite and Toxic exclude each other, as do Long Shot and Point Blank.\n')
 

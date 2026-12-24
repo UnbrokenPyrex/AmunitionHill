@@ -240,7 +240,8 @@ public final class DuskCommand {
                 long t0 = System.nanoTime();
                 com.dusklegion.gate.DungeonBuilder.build(dun, d);
                 int halls = d.rooms.size();
-                com.dusklegion.DuskLegion.LOGGER.info("Dusk test: built the {} gate ({} rooms, {} ms)", k.id, halls, (System.nanoTime() - t0) / 1000000L);
+                com.dusklegion.DuskLegion.LOGGER.info("Dusk test: built the {} gate ({} rooms, {} mana crystal clusters, {} ms)", k.id, halls,
+                        com.dusklegion.gate.DungeonBuilder.lastCrystals, (System.nanoTime() - t0) / 1000000L);
                 ok++;
             } catch (RuntimeException e) {
                 com.dusklegion.DuskLegion.LOGGER.error("Dusk test: the {} gate failed to build", k.id, e);

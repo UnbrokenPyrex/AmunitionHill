@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacztycoon"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GCG",
+    "CXC",
+    "GCG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "C": {
+      "item": "dusklegion:mana_crystal"
+    },
+    "X": {
+      "item": "dusklegion:amber_core"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:efficiency_chip",
+    "count": 1
+  }
+}

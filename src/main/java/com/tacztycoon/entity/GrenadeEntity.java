@@ -167,6 +167,30 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                 }
                 discard();
             }
+            case MANA -> {
+                // a burst of raw mana: it tears at what is hostile within five blocks (gate creatures most), marks and
+                // slows it, and mends whoever threw it a little
+                level.sendParticles(ParticleTypes.FLASH, getX(), getY() + 0.3, getZ(), 1, 0, 0, 0, 0);
+                level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.3, getZ(), 90, 1.8, 0.6, 1.8, 0.12);
+                level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.45F, 0.9F, 1.0F), 1.6F),
+                        getX(), getY() + 0.5, getZ(), 70, 2.2, 0.8, 2.2, 0.0);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 2.5F, 0.6F);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, 0.7F, 1.7F);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5.0))) {
+                    if (e == getOwner() || e.distanceToSqr(this) > 25.0 || !(e instanceof net.minecraft.world.entity.monster.Enemy)
+                            || e.getPersistentData().contains("dusklegion_shadow")) {
+                        continue;
+                    }
+                    float dmg = 10.0F + (com.tacztycoon.enchant.GunEnchantEvents.gateCreature(e) ? 8.0F : 0.0F);
+                    e.hurt(damageSources().indirectMagic(this, getOwner()), dmg);
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+                    e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0));
+                }
+                if (getOwner() instanceof LivingEntity thrower && thrower.distanceToSqr(this) < 64.0) {
+                    thrower.heal(4.0F);
+                }
+                discard();
+            }
             case FLASHBANG -> {
                 level.sendParticles(ParticleTypes.FLASH, getX(), getY() + 0.2, getZ(), 1, 0, 0, 0, 0);
                 level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.2, getZ(), 30, 0.3, 0.3, 0.3, 0.25);

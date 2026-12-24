@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacztycoon"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RCR",
+    "CXC",
+    "RCR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "dusklegion:mana_crystal"
+    },
+    "X": {
+      "item": "dusklegion:violet_core"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:overclock_chip",
+    "count": 1
+  }
+}

@@ -52,8 +52,12 @@ public final class DungeonBuilder {
         return Blocks.IRON_BARS.defaultBlockState();
     }
 
+    /** Mana crystal clusters grown by the last dungeon built (for the server test). */
+    public static int lastCrystals;
+
     /** Lay the dungeon out and build it. */
     public static void build(ServerLevel level, Dungeon d) {
+        lastCrystals = 0;
         RandomSource r = RandomSource.create(d.seed);
         Theme th = theme(d);
         int n = d.tier.rooms + 2;
@@ -1252,6 +1256,7 @@ public final class DungeonBuilder {
                 set(level, x, y0 + 1, z, st);
             }
         }
+        crystals(level, d, rm, r);
         if (fight && d.type.hazard == GateType.Hazard.FROST && !rm.start) {
             // fires to stand by: the cold does not reach within four blocks of one
             int[][] at = {{cx - 3, cz - 3}, {cx + 3, cz + 3}, {cx + 3, cz - 3}, {cx - 3, cz + 3}};
@@ -1277,6 +1282,52 @@ public final class DungeonBuilder {
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * Mana crystals grow out of a room's walls, floor and roof: a few in a Pale gate, many in a Black one, more in its
+     * master's hall. They are the one thing in a dungeon a pickaxe can take.
+     */
+    private static void crystals(ServerLevel level, Dungeon d, Dungeon.Room rm, RandomSource r) {
+        int tier = d.tier.ordinal();
+        int y0 = rm.floorY, y1 = y0 + rm.height + 1;
+        int want = (rm.side ? 1 : 2) + tier + r.nextInt(2 + tier) + (rm.master ? 3 : 0);
+        int cx = (rm.minX + rm.maxX) / 2, cz = (rm.minZ + rm.maxZ) / 2;
+        BlockState cluster = com.dusklegion.registry.DLBlocks.MANA_CRYSTAL_CLUSTER.get().defaultBlockState();
+        for (int placed = 0, tries = 0; placed < want && tries < want * 14; tries++) {
+            int side = r.nextInt(7);
+            int x, y, z;
+            net.minecraft.core.Direction face;
+            if (side < 4) {
+                y = y0 + 1 + r.nextInt(Math.max(1, Math.min(4, rm.height - 1)));
+                x = side == 0 ? rm.minX : side == 1 ? rm.maxX : rm.minX + r.nextInt(rm.maxX - rm.minX + 1);
+                z = side == 2 ? rm.minZ : side == 3 ? rm.maxZ : rm.minZ + r.nextInt(rm.maxZ - rm.minZ + 1);
+                face = side == 0 ? net.minecraft.core.Direction.EAST : side == 1 ? net.minecraft.core.Direction.WEST
+                        : side == 2 ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.NORTH;
+            } else if (side < 6) {
+                x = rm.minX + 1 + r.nextInt(Math.max(1, rm.maxX - rm.minX - 1));
+                z = rm.minZ + 1 + r.nextInt(Math.max(1, rm.maxZ - rm.minZ - 1));
+                y = y0 + 1;
+                face = net.minecraft.core.Direction.UP;
+                if (Math.abs(x - cx) <= 2 && Math.abs(z - cz) <= 2) {
+                    continue;
+                }
+            } else {
+                x = rm.minX + r.nextInt(rm.maxX - rm.minX + 1);
+                z = rm.minZ + r.nextInt(rm.maxZ - rm.minZ + 1);
+                y = y1 - 1;
+                face = net.minecraft.core.Direction.DOWN;
+            }
+            BlockPos p = new BlockPos(x, y, z);
+            BlockPos behind = p.relative(face.getOpposite());
+            if (nearDoor(rm, x, z, 2) || !level.getBlockState(p).isAir() || !level.getFluidState(behind).isEmpty()
+                    || !level.getBlockState(behind).isFaceSturdy(level, behind, face)) {
+                continue;
+            }
+            level.setBlock(p, cluster.setValue(net.minecraft.world.level.block.AmethystClusterBlock.FACING, face), 2);
+            placed++;
+            lastCrystals++;
         }
     }
 

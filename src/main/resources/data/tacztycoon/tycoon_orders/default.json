@@ -926,6 +926,14 @@
       "weight": 4
     },
     {
+      "item": "tacztycoon:mana_grenade",
+      "min": 4,
+      "max": 16,
+      "rank": 1,
+      "weight": 4,
+      "requires": "dusklegion"
+    },
+    {
       "item": "tacztycoon:shock_grenade",
       "min": 4,
       "max": 16,

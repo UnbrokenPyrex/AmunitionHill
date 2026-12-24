@@ -300,19 +300,39 @@ strengthens the others: kill it first), an **Ashbound** (runs at you and bursts)
 **Side rooms.** Short corridors off the way lead to **treasure rooms** (two or three chests; one in three is guarded and
 wakes like a hall) and more sanctuaries: two more side rooms in a Pale gate, six in a Black.
 
-**Mana cores.** The gate's dead often drop a **mana core** in the gate's colour (a lieutenant two or three, the master
-three and up). With TaCZ Tycoon they are worth money: the market buys them ($25 Pale up to $1,600 Black), traders put
-in orders for them, and four Violet and four Black cores round a scrap of netherite make a **Legendary Core**. Amber cores
-and iron make armour plates. By hand: a Pale core, a glass bottle and a glistering melon make a **Hunter's Draught**
-(four hearts back at once, more over a few seconds, a little shield); amethyst round an Amber core makes a **Return Shard**;
-Pale cores round a compass make a **Gate Compass**, which shows the nearest open gate, its rank, its level and the way.
+**Mana stones.** The gate's dead often drop a **mana stone** of the gate's rank: **E** from Pale gates, **D** Amber,
+**C** Crimson, **B** Violet, **A** Black (a lieutenant leaves two or three, the master three and up). The **S-rank stone**
+comes only from the masters of Black gates (and one Violet master in five). Hold use on a stone to draw its mana in:
+Umbra and experience, from 12 for an E stone to 3,000 for an S. With TaCZ Tycoon they are worth money too: the market
+buys them ($25 for an E up to $1,600 for an A, $6,000 for an S), traders put in orders for them, and Tycoon's armed dead
+outside the gates now and then carry an E, D or C stone (more often the big ones). Four B and four A stones round a scrap
+of netherite make a **Legendary Core**. D stones and iron make armour plates. By hand: an E stone, a glass bottle and a
+glistering melon make a **Hunter's Draught** (four hearts back at once, more over a few seconds, a little shield);
+amethyst round a D stone makes a **Return Shard**; E stones round a compass make a **Gate Compass**, which shows the
+nearest open gate, its rank, its level and the way.
+
+**Mana crystals.** Clusters of mana crystal grow out of every gate's walls, floors and roofs: a few in a Pale gate, many
+in a Black one, more in the master's hall. They are the one thing in a dungeon a pickaxe can take (two to four crystals,
+more with Fortune; Silk Touch takes the cluster whole). The gate's dead drop a crystal now and then, a lieutenant two to
+four, a master many. A crystal used in the hand gives a little Umbra; it burns for 12 items' worth in a furnace or a Tycoon
+generator, and nine make a glowing **Block of Mana Crystal**.
+
+| Made from stones and crystals | |
+|---|---|
+| **Mana Elixir** | A glass bottle, three crystals and a D stone: fills your Umbra, Regeneration II and Resistance for a few seconds |
+| **Rune of Insight** | Four C stones and four crystals round smooth stone: hold use to break it for a free stat point |
+| **Rune of Ascension** | An S stone, four A stones and four crystal blocks: three free stat points, and your Umbra filled |
+| **Crystal Dagger** | A crystal on an E stone on a stick: quick (iron-grade), +3 damage to what comes out of the gates |
+| **Hunter's Blade** | A crystal block on a B stone: diamond-grade, +5 against gate creatures |
+| **Sovereign Blade** | An S stone in three crystal blocks on a blaze rod: beyond netherite, +8 against gate creatures, will not burn |
+| With TaCZ Tycoon | **Mana Grenades** (Tycoon's grenade recipe and Cartridge Loader, with a crystal), **Gatebane** books for guns (+20% a level against gate creatures, from the Arms Fabricator), optic lenses from crystals and glass, Overclock and Efficiency chips from B and D stones, two Legendary Cores from an S stone |
 
 **With TaCZ Tycoon** the two mods are one economy:
 
 | | |
 |---|---|
 | Gate bounties | Every master pays $250 (Pale), $700, $2,000, $5,000 or $12,000 (Black) into your account; a lieutenant a fifth of that. Gilded gates pay half again; the Bounty License adds its 50% |
-| Mana cores | Sell at the market, fill traders' orders, craft Legendary Cores and armour plates |
+| Mana stones and crystals | Sell at the market, fill traders' orders, craft Legendary Cores, armour plates, chips, lenses, Mana Grenades and Gatebane books; crystals fuel the generators |
 | The shop | A **Hunter Supplies** tab: Hunter's Draughts, Return Shards, Gate Compasses, Umbra Draughts |
 | Spoils | Gate chests and barrels hold Tycoon cash bundles and bricks, grenades, armour plates, receivers, Legendary Cores in the deepest gates, and Tycoon ammunition |
 | The quest book | A chapter, *The Hunter's Path*: awakening, the first gate, cores, every gate colour, every hunter rank, a gate-forged Legendary Core, each with a cash or kit reward |

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "E",
+    "S"
+  ],
+  "key": {
+    "C": {
+      "item": "dusklegion:mana_crystal"
+    },
+    "E": {
+      "item": "dusklegion:pale_core"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "dusklegion:crystal_dagger",
+    "count": 1
+  }
+}

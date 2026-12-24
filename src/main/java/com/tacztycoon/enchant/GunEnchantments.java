@@ -33,6 +33,8 @@ public final class GunEnchantments {
     public static final RegistryObject<Enchantment> SCAVENGER = register("scavenger", Enchantment.Rarity.UNCOMMON, 3, 10, 10, false, null);
     /** Hostile kills pay cash. */
     public static final RegistryObject<Enchantment> BOUNTY_HUNTER = register("bounty_hunter", Enchantment.Rarity.RARE, 3, 15, 12, false, null);
+    /** +20% damage per level against what comes out of Dusk Legion's gates (its dead, beasts and masters). */
+    public static final RegistryObject<Enchantment> GATEBANE = register("gatebane", Enchantment.Rarity.RARE, 3, 15, 12, false, null);
     /** Treasure: hits may call down lightning. */
     public static final RegistryObject<Enchantment> THUNDERSTRIKE = register("thunderstrike", Enchantment.Rarity.VERY_RARE, 2, 25, 20, true, null);
 

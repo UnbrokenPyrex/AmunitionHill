@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacztycoon"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dusklegion:sovereign_core"
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:legendary_core",
+    "count": 2
+  }
+}

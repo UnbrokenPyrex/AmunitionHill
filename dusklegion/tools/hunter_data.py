@@ -119,8 +119,7 @@ def save_item(name, arr):
 
 
 def main():
-    for tid, rgb in TIERS:
-        save_item(tid + '_core', core(rgb, tid == 'black'))
+    # (the mana stones' own textures are made by mana_data.py, from free gem sprites)
     save_item('return_shard', shard())
     save_item('hunter_draught', draught())
     save_item('gate_compass', compass())
@@ -191,7 +190,7 @@ def main():
     A = lambda a: {'type': 'advancement', 'id': 'dusklegion:main/' + a}
     quests = [
         q('through_gate', 0, 4, 'minecraft:ender_eye', 'Into the Gate', ['Gates open near hunters who can bind (level 5). Step through one: the System tells you what it is meant for, and gives you a Return Shard (hold it up to leave a gate).'], [], [A('gate_entered')], [{'type': 'item', 'item': 'dusklegion:hunter_draught', 'count': 2}]),
-        q('first_cores', 2, 2, 'dusklegion:pale_core', 'Mana Cores', ['The gate\'s dead leave mana cores. Bring back five. The market buys them and traders order them.'], ['through_gate'], [{'type': 'item', 'item': 'dusklegion:pale_core', 'count': 5}], [{'type': 'cash', 'count': 200}]),
+        q('first_cores', 2, 2, 'dusklegion:pale_core', 'Mana Stones', ['The gate\'s dead leave mana stones, ranked E to S by their gate. Bring back five E-rank stones. The market buys them, traders order them, and they go into runes, elixirs, blades and Tycoon gear.'], ['through_gate'], [{'type': 'item', 'item': 'dusklegion:pale_core', 'count': 5}], [{'type': 'cash', 'count': 200}]),
         q('first_clear', 2, 4, 'minecraft:ender_eye', 'A Gate Cleared', ['Fight through the halls and fell the gate\'s master. The bounty is paid into your account.'], ['through_gate'], [A('gate_cleared')], [{'type': 'cash', 'count': 500}]),
         q('rank_d', 2, 6, 'minecraft:iron_sword', 'D-Rank', ['Reach level 10.'], ['through_gate'], [A('hunter_d')], [{'type': 'item', 'item': 'dusklegion:return_shard', 'count': 1}]),
         q('amber', 4, 4, 'dusklegion:amber_core', 'Amber Gate', ['Clear an Amber gate (level 15+).'], ['first_clear'], [A('gate_amber')], [{'type': 'cash', 'count': 1500}]),
@@ -201,10 +200,13 @@ def main():
         q('violet', 8, 4, 'dusklegion:violet_core', 'Violet Gate', ['Clear a Violet gate (level 50+).'], ['crimson'], [A('gate_violet')], [{'type': 'cash', 'count': 10000}]),
         q('rank_a', 8, 6, 'minecraft:netherite_sword', 'A-Rank', ['Reach level 50.'], ['rank_b'], [A('hunter_a')], [{'type': 'cash', 'count': 5000}]),
         q('black', 10, 4, 'dusklegion:black_core', 'The Black Gate', ['Clear a Black gate (level 70+) and fell its master: Nhaal, Who Waits Below, or one of the four who rule the other Black gates.'], ['violet'], [A('gate_black')], [{'type': 'cash', 'count': 25000}]),
-        q('gate_forged', 12, 4, 'tacztycoon:legendary_core', 'Gate-Forged', ['Four Violet and four Black cores round a scrap of netherite make a Legendary Core: the deepest gates arm you for the Legendary guns.'], ['black'], [{'type': 'item', 'item': 'tacztycoon:legendary_core', 'count': 1}], [{'type': 'cash', 'count': 5000}]),
+        q('gate_forged', 12, 4, 'tacztycoon:legendary_core', 'Gate-Forged', ['Four B-rank and four A-rank stones round a scrap of netherite make a Legendary Core (or one S-rank stone makes two): the deepest gates arm you for the Legendary guns.'], ['black'], [{'type': 'item', 'item': 'tacztycoon:legendary_core', 'count': 1}], [{'type': 'cash', 'count': 5000}]),
         q('rank_s', 10, 6, 'minecraft:nether_star', 'S-Rank', ['Reach level 70.'], ['rank_a'], [A('hunter_s')], [{'type': 'cash', 'count': 20000}]),
         q('gate_beasts', 4, 2, 'dusklegion:ectoplasm', 'Gate Beasts', ['The gates have beasts of their own, and most leave a trophy. Bring one back: the market buys them, and one held in your off hand tunes a Gate Compass to the kinds of gate its beast comes from.'], ['first_cores'], [{'type': 'item', 'item': '#dusklegion:trophies', 'count': 1}], [{'type': 'item', 'item': 'dusklegion:gate_compass', 'count': 1}]),
         q('trophy_hunter', 6, 2, 'dusklegion:drake_scale', 'Trophy Hunter', ['Bring back ten trophies of the gates\' beasts: Ectoplasm, Ember Hearts, Frost Cores, Drake Scales...'], ['gate_beasts'], [{'type': 'item', 'item': '#dusklegion:trophies', 'count': 10}], [{'type': 'cash', 'count': 2500}]),
+        q('crystal_veins', 2, 0, 'dusklegion:mana_crystal', 'Crystal Veins', ['Mana crystal grows out of every gate\'s walls, floors and roofs, the one thing in a dungeon a pickaxe can take. Mine sixteen crystals: they go into Mana Grenades, Gatebane books, optic lenses, elixirs, runes and blades, and fuel your generators.'], ['first_cores'], [{'type': 'item', 'item': 'dusklegion:mana_crystal', 'count': 16}], [{'type': 'item', 'item': 'dusklegion:mana_elixir', 'count': 2}]),
+        q('crystal_blade', 4, 0, 'dusklegion:hunters_blade', 'A Blade of Crystal', ['A block of mana crystal on a B-rank stone and a stick make a Hunter\'s Blade: as good as diamond, and it bites harder into what comes out of the gates.'], ['crystal_veins'], [{'type': 'item', 'item': 'dusklegion:hunters_blade', 'count': 1}], [{'type': 'cash', 'count': 3000}]),
+        q('s_stone', 12, 2, 'dusklegion:sovereign_core', 'The S-Rank Stone', ['Only a Black gate\'s master leaves one for certain (a Violet master now and then). Draw its mana in for a great deal of experience, sell it, or set it in a Sovereign Blade or a Rune of Ascension.'], ['black'], [{'type': 'item', 'item': 'dusklegion:sovereign_core', 'count': 1}], [{'type': 'item', 'item': 'dusklegion:rune_of_insight', 'count': 2}]),
     ]
     write(os.path.join(DATA, 'tycoon_quests', 'hunter.json'), {'id': 'hunter', 'title': "The Hunter's Path", 'icon': 'dusklegion:black_core', 'order': 60, 'quests': quests})
 
@@ -216,8 +218,8 @@ def main():
         'item.dusklegion.hunter_draught.tip': 'Four hearts back at once, more over a few seconds, and a little shield.',
         'item.dusklegion.gate_compass': 'Gate Compass',
         'item.dusklegion.gate_compass.tip': 'Use it: the nearest open gate, its rank, the level it is meant for, and the way.',
-        'item.dusklegion.mana_core.tip': 'Left by the dead of %s gates.',
-        'item.dusklegion.mana_core.use': 'The market buys them, traders order them; they go into gate-forged things.',
+        'item.dusklegion.mana_core.tip': 'Dropped in gates of its rank: the %s',
+        'item.dusklegion.mana_core.use': 'Hold use to draw its mana in (Umbra and experience). The market buys them; they go into runes, elixirs, blades and Tycoon gear.',
         'message.dusklegion.shard_nowhere': 'A Return Shard only pulls you out of a gate.',
         'message.dusklegion.shard_used': 'The shard pulls you back out of the gate.',
         'message.dusklegion.shard_broken': "The blow breaks the shard's pull!",
@@ -261,7 +263,7 @@ def main():
         'system.dusklegion.gift_hint': "Hold it up inside a gate to leave it. And two Hunter's Draughts.",
     })
     for t, _ in TIERS:
-        lang['item.dusklegion.%s_core' % t] = '%s Mana Core' % TIER_NAMES[t]
+        lang['item.dusklegion.%s_core' % t] = '%s-Rank Mana Stone' % 'EDCBA'[[x for x, _ in TIERS].index(t)]
     p = os.path.join(ASSETS, 'lang', 'en_us.json')
     cur = json.load(open(p))
     cur.update(lang)

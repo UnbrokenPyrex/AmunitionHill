@@ -319,8 +319,10 @@ levelling for the player, and a legion of the risen dead.
   sanctuaries to rest in (always one before the master), side treasure rooms, spoils in every cleared hall, and a
   **Return Shard** to get out.
 - **One economy with TaCZ Tycoon**: gate masters and lieutenants pay bounties into your Tycoon account; the gate's dead
-  drop **mana cores** that the market buys, traders order and the crafting grid turns into Legendary Cores and armour
-  plates; a **Hunter Supplies** shop tab; Tycoon cash, grenades, plates and ammunition in gate spoils; and a quest-book
+  drop **mana stones** ranked E to S (the market buys them, traders order them, the crafting grid turns them into
+  Legendary Cores, armour plates and machine chips); **mana crystals** mined in the gates make **Mana Grenades**,
+  **Gatebane** books (+20% gun damage a level against gate creatures) and optic lenses, and fuel the generators;
+  Tycoon's armed dead carry low stones too; a **Hunter Supplies** shop tab; Tycoon cash, grenades, plates and ammunition in gate spoils; and a quest-book
   chapter, *The Hunter's Path*, from the first gate to the Black gate and S-rank.
 - A **Dusk Legion** quest chapter, 20 advancements and Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec, the hunter's kit).
 
