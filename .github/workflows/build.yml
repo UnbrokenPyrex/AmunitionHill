@@ -1508,6 +1508,15 @@ jobs:
           pkill -f java
           sleep 3
           exit 0
+      - name: Join the logs that rolled over at midnight (the checks read latest.log whole)
+        if: always()
+        run: |
+          for d in server/logs client/logs; do
+            [ -f "$d/latest.log" ] || continue
+            ls "$d"/*.log.gz > /dev/null 2>&1 || continue
+            { for f in $(ls -tr "$d"/*.log.gz); do zcat "$f"; done; cat "$d/latest.log"; } > "$d/joined.log" && mv "$d/joined.log" "$d/latest.log"
+            echo "joined the rolled-over logs in $d"
+          done
       - name: Client state at the end (for blank screenshots)
         if: always()
         run: |
