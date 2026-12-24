@@ -83,14 +83,15 @@ jobs:
               if grep -q "Done (" logs/latest.log 2>/dev/null; then break; fi
               sleep 5
             done
-            # the Dusk Legion gear test's two chunks, loaded long before they are used
-            echo "forceload add 1216 1632 1231 1647"
-            echo "forceload add 1296 1632 1311 1647"
             cat ../.github/scripts/machine_test.txt
             sleep 30
             cat ../.github/scripts/machine_check.txt
             sleep 3
             echo "tycoon top"; sleep 3
+            # the Dusk Legion gear test's two chunks: generated here, between the timed tests, long before they are used
+            echo "forceload add 1216 1632 1231 1647"
+            echo "forceload add 1296 1632 1311 1647"
+            sleep 12
             cat ../.github/scripts/v713_test.txt
             sleep 35
             cat ../.github/scripts/v713_check.txt
