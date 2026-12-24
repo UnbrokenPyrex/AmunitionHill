@@ -49,7 +49,7 @@ public final class Pings {
             if (e != null && e != player && e.distanceToSqr(player) <= MAX_REACH * MAX_REACH) {
                 id = e.getId();
                 at = e.position().add(0.0D, e.getBbHeight(), 0.0D);
-                kind = e instanceof Enemy ? 1 : 2;
+                kind = com.tacztycoon.compat.DuskShadows.hostile(e) ? 1 : 2;
             }
         }
         if (at.distanceToSqr(player.position()) > MAX_REACH * MAX_REACH) {

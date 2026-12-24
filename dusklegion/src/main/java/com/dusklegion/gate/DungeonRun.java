@@ -1272,9 +1272,62 @@ public final class DungeonRun {
             if (tiers[d.tier.ordinal()] != null) {
                 com.dusklegion.progress.Awards.award(sp, tiers[d.tier.ordinal()]);
             }
+            recordKind(sp, d, xp);
+            temper(sp, d);
         }
         DuskLegion.LOGGER.info("Dusk Legion: the {} gate #{} is cleared; it closes in three minutes", d.tier.id, d.id);
         Gates.syncAll(level.getServer());
+    }
+
+    /** Kills' worth each shadow out with its caller gains when a gate is cleared, by the gate's rank. */
+    static final int[] TEMPER = {2, 4, 6, 8, 10};
+
+    /**
+     * The gate record: the first time a hunter sees a kind of gate's master fall, the System records it (so many of the
+     * twenty-five) and the clear is worth its experience twice; five, ten and all twenty-five kinds are milestones.
+     */
+    private static void recordKind(ServerPlayer sp, Dungeon d, long xp) {
+        com.dusklegion.data.Profile p = com.dusklegion.data.DuskData.profile(sp.server, sp.getUUID());
+        int bit = 1 << d.type.ordinal();
+        if ((p.gateKinds & bit) != 0) {
+            return;
+        }
+        p.gateKinds |= bit;
+        int count = Integer.bitCount(p.gateKinds), all = GateType.values().length;
+        Ascension.giveXp(sp, xp);
+        DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.RECORD, d.type.id,
+                count + "," + all, d.tier.ordinal()));
+        for (int m : new int[]{5, 10, 25}) {
+            if (count >= Math.min(m, all)) {
+                com.dusklegion.progress.Awards.award(sp, "gate_record_" + m);
+            }
+        }
+        com.dusklegion.data.DuskData.dirty(sp.server);
+        DuskLegion.LOGGER.info("Dusk Legion: {} records the {} gate ({} of {} kinds)", sp.getScoreboardName(), d.type.id, count, all);
+    }
+
+    /** Shadows out with their caller when a gate falls come away tempered: kills' worth toward their next rank. */
+    private static void temper(ServerPlayer sp, Dungeon d) {
+        com.dusklegion.data.Profile p = com.dusklegion.data.DuskData.profile(sp.server, sp.getUUID());
+        int worth = TEMPER[d.tier.ordinal()], n = 0;
+        for (com.dusklegion.data.LegionRecord r : p.legion) {
+            if (!r.deployed || r.entity == null || r.rank >= com.dusklegion.data.Progression.RANKS.length - 1) {
+                continue;
+            }
+            Entity e = com.dusklegion.shadow.Shadows.find(sp.server, r.entity);
+            if (e == null || !e.isAlive()) {
+                continue;
+            }
+            r.kills += worth;
+            com.dusklegion.shadow.ShadowEvents.checkRank(e, r);
+            n++;
+        }
+        if (n > 0) {
+            sp.displayClientMessage(Component.translatable("message.dusklegion.tempered", n, worth).withStyle(st -> st.withColor(0x9FD8FF)), false);
+            com.dusklegion.data.DuskData.dirty(sp.server);
+            Ascension.syncLegion(sp);
+            DuskLegion.LOGGER.info("Dusk Legion: {}'s {} shadows come away from the gate tempered (+{} kills each)", sp.getScoreboardName(), n, worth);
+        }
     }
 
     /** No one inside for a while: half-fought rooms let their dead go and wait to be tried again. */

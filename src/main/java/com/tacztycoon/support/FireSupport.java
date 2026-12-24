@@ -222,7 +222,7 @@ public final class FireSupport {
         int r = TycoonConfig.COMMON.uavRadius.get();
         int ticks = TycoonConfig.COMMON.uavSeconds.get() * 20;
         List<Mob> found = level.getEntitiesOfClass(Mob.class, new AABB(player.blockPosition()).inflate(r, 64, r),
-                m -> m.isAlive() && m instanceof Enemy && m.distanceToSqr(player) <= (double) r * r);
+                m -> m.isAlive() && com.tacztycoon.compat.DuskShadows.hostile(m) && m.distanceToSqr(player) <= (double) r * r);
         for (Mob m : found) {
             m.addEffect(new MobEffectInstance(MobEffects.GLOWING, ticks, 0, false, false));
         }
@@ -238,7 +238,7 @@ public final class FireSupport {
         if (e instanceof Player) {
             return !TycoonConfig.COMMON.supportHitsPlayers.get();
         }
-        return e instanceof ItemEntity || e instanceof ExperienceOrb || e instanceof AbstractVillager
+        return e instanceof ItemEntity || e instanceof ExperienceOrb || e instanceof AbstractVillager || com.tacztycoon.compat.DuskShadows.is(e)
                 || e instanceof com.tacztycoon.entity.ArmsDealerEntity || e instanceof com.tacztycoon.entity.ShopkeeperEntity
                 || (e instanceof TamableAnimal pet && pet.isTame()) || e instanceof com.tacztycoon.vehicle.VehicleEntity
                 || e instanceof com.tacztycoon.world.WreckEntity || e instanceof ParachuteCrate || e instanceof StrikeBomb;
@@ -248,6 +248,9 @@ public final class FireSupport {
     public static void onExplosion(ExplosionEvent.Detonate event) {
         if (event.getExplosion().getExploder() instanceof StrikeBomb) {
             event.getAffectedEntities().removeIf(FireSupport::spared);
+        } else if (com.tacztycoon.defence.LandmineBlock.BLAST.get()) {
+            // a mine's blast spares the player's own shadows (Dusk Legion), as its trigger does
+            event.getAffectedEntities().removeIf(com.tacztycoon.compat.DuskShadows::is);
         }
     }
 

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "dusklegion:sovereign_core"
+    },
+    "title": {
+      "translate": "advancements.dusklegion.gate_record_25.title"
+    },
+    "description": {
+      "translate": "advancements.dusklegion.gate_record_25.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "dusklegion:main/gate_record_10"
+}

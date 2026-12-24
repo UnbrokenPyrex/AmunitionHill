@@ -24,6 +24,8 @@ import net.minecraft.core.Direction;
  * undead and hurts the heavy ones, without tearing up your base. Players walk over it safely unless the server says otherwise.
  */
 public class LandmineBlock extends Block {
+    /** Set while a mine goes off, so its blast can spare the player's own shadows (see FireSupport.onExplosion). */
+    public static final ThreadLocal<Boolean> BLAST = ThreadLocal.withInitial(() -> false);
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 2, 13);
 
     public LandmineBlock(Properties properties) {
@@ -72,13 +74,18 @@ public class LandmineBlock extends Block {
         if (e instanceof Player p) {
             return TycoonConfig.COMMON.minesTriggeredByPlayers.get() && !p.isCreative() && !p.isSpectator();
         }
-        return e instanceof LivingEntity && e instanceof Enemy && e.isAlive();
+        return e instanceof LivingEntity && com.tacztycoon.compat.DuskShadows.hostile(e) && e.isAlive();
     }
 
     public static void detonate(Level level, BlockPos pos) {
         level.removeBlock(pos, false);
         level.playSound(null, pos, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundSource.BLOCKS, 1.0F, 0.6F);
-        level.explode(null, pos.getX() + 0.5D, pos.getY() + 0.2D, pos.getZ() + 0.5D, 3.0F, Level.ExplosionInteraction.NONE);
+        BLAST.set(true);
+        try {
+            level.explode(null, pos.getX() + 0.5D, pos.getY() + 0.2D, pos.getZ() + 0.5D, 3.0F, Level.ExplosionInteraction.NONE);
+        } finally {
+            BLAST.set(false);
+        }
     }
 
     @Override

@@ -1,0 +1,2 @@
+time set 156300
+dusk admin hordetest

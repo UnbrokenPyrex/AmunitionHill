@@ -118,6 +118,8 @@ jobs:
             sleep 22
             cat ../.github/scripts/dusk_check.txt
             sleep 3
+            cat ../.github/scripts/dusk_horde.txt
+            sleep 40
             echo "reload"; sleep 25
             echo "stop"
           ) > console_in &
@@ -238,6 +240,17 @@ jobs:
           echo "gate beasts standing: $n of 22"
           [ "$n" -ge 22 ] || { echo "::error::only $n of the 22 gate beasts could be summoned and stayed"; exit 1; }
           grep -q "Dusk test: the shadow Gate Brute killed its husk" logs/latest.log || { echo "::error::a gate beast raised as a shadow did not fight"; exit 1; }
+          echo "===== your gear spares your legion ====="
+          grep -E "Dusk test: (a shadow stood|a husk set off|the barbed wire)" logs/latest.log | cut -c1-200 || true
+          grep -q "Dusk test: a husk set off its landmine" logs/latest.log || { echo "::error::the control husk did not set off its landmine"; exit 1; }
+          grep -q "Dusk test: a shadow stood on a landmine and it held" logs/latest.log || { echo "::error::a landmine went off under the player's own shadow"; exit 1; }
+          grep -q "Dusk test: the barbed wire cut a husk" logs/latest.log || { echo "::error::the control husk was not cut by the barbed wire"; exit 1; }
+          grep -q "Dusk test: the barbed wire spared the shadow" logs/latest.log || { echo "::error::barbed wire cut the player's own shadow"; exit 1; }
+          echo "===== gates keep to the horde ====="
+          grep -E "Dusk test: horde state|a horde comes at dusk|closes \(horde\)" logs/latest.log | cut -c1-200 || true
+          grep -qE "Dusk test: horde state: stormy (true|false), horde in [0-9]+ ticks; a test gate #[0-9]+ opens" logs/latest.log || { echo "::error::Dusk Legion does not see Tycoon's horde day"; exit 1; }
+          grep -q "Dusk Legion: a horde comes at dusk; [0-9]* open gates seal" logs/latest.log || { echo "::error::the gates were not warned of the horde"; exit 1; }
+          grep -q "closes (horde); nothing comes out" logs/latest.log || { echo "::error::the open gates did not seal for the horde"; exit 1; }
           grep -E "Dusk test: (built the|the .* gate failed)" logs/latest.log | cut -c1-200 || true
           n=$(grep -c "Dusk test: built the .* gate (" logs/latest.log || true)
           [ "$n" -ge 25 ] || { echo "::error::only $n of the 25 kinds of gate built"; exit 1; }
@@ -1640,6 +1653,8 @@ jobs:
           grep -q "Dusk Legion: gate #1 room 1 wakes" "$LOG" || { echo "::error::the first hall did not wake"; exit 1; }
           grep -q "the master)" "$LOG" || { echo "::error::the master's hall did not wake"; exit 1; }
           grep -q "Dusk Legion: the crimson gate #1 is cleared" "$LOG" || { echo "::error::the gate was not cleared when its master died"; exit 1; }
+          grep -E "records the .* gate|come away from the gate tempered" "$LOG" | cut -c1-200 || true
+          grep -qE "Dusk Legion: TycoonCI records the [a-z_]+ gate \(1 of 25 kinds\)" "$LOG" || { echo "::error::the first gate cleared was not recorded"; exit 1; }
           grep -q "Dusk Legion: TycoonCI comes back out of gate #1" "$LOG" || { echo "::error::the way-out gate did not bring the player back"; exit 1; }
           grep -q "Dusk Legion: gate #1 closes (command); nothing comes out" "$LOG" || { echo "::error::the gate did not close"; exit 1; }
           grep -q "under the omens \[frenzied, gilded\]" "$LOG" || { echo "::error::the gate's omens were not set"; exit 1; }

@@ -385,7 +385,8 @@ public final class ShadowEvents {
         // outside the gates, TaCZ Tycoon's armed dead carry low mana stones now and then (killed by a player)
         net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(event.getEntity().getType());
         if (id != null && id.getNamespace().equals("tacztycoon") && event.getEntity() instanceof net.minecraft.world.entity.monster.Enemy
-                && event.getSource().getEntity() instanceof net.minecraft.world.entity.player.Player
+                && (event.getSource().getEntity() instanceof net.minecraft.world.entity.player.Player
+                || Shadows.owner(event.getSource().getEntity()) != null)
                 && event.getEntity().level() instanceof net.minecraft.server.level.ServerLevel sl) {
             float big = event.getEntity().getMaxHealth() >= 60.0F ? 3.0F : 1.0F;
             float roll = sl.random.nextFloat();
@@ -560,8 +561,15 @@ public final class ShadowEvents {
             return;
         }
         net.minecraft.world.item.ItemStack held = sp.getMainHandItem();
-        if (held.is(com.dusklegion.registry.DLItems.GATE_SIGIL.get())) {
+        if (held.is(com.dusklegion.registry.DLItems.GATE_SIGIL.get())
+                || held.getItem() instanceof com.dusklegion.item.ManaCoreItem) {
             feedSigil(sp, mob, held);
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            return;
+        }
+        if (held.is(com.dusklegion.registry.DLItems.MANA_CRYSTAL.get())) {
+            mend(sp, mob, held);
             event.setCanceled(true);
             event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
             return;
@@ -642,7 +650,8 @@ public final class ShadowEvents {
             sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.sigil_full", r.label()), true);
             return;
         }
-        int worth = com.dusklegion.item.GateSigilItem.worth(held);
+        int worth = held.getItem() instanceof com.dusklegion.item.ManaCoreItem stone ? stone.shadowWorth()
+                : com.dusklegion.item.GateSigilItem.worth(held);
         r.kills += worth;
         if (!sp.getAbilities().instabuild) {
             held.shrink(1);
@@ -661,6 +670,29 @@ public final class ShadowEvents {
                 true);
         DuskData.dirty(sp.server);
         DuskLegion.LOGGER.info("Dusk Legion: {} fed a sigil to a shadow {} (+{} kills, {} now)", sp.getName().getString(), r.type, worth, r.kills);
+    }
+
+    /** A mana crystal crushed over a wounded shadow mends it (a third of its health) and steadies it for a moment. */
+    private static void mend(ServerPlayer sp, Mob mob, net.minecraft.world.item.ItemStack held) {
+        LegionRecord r = Legion.recordOf(mob);
+        if (r == null) {
+            return;
+        }
+        if (mob.getHealth() >= mob.getMaxHealth()) {
+            sp.displayClientMessage(Component.translatable("message.dusklegion.crystal_whole", r.label()).withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        mob.heal(mob.getMaxHealth() / 3.0F);
+        mob.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 100, 0));
+        if (!sp.getAbilities().instabuild) {
+            held.shrink(1);
+        }
+        if (mob.level() instanceof ServerLevel sl) {
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, mob.getX(), mob.getY() + mob.getBbHeight() * 0.6D, mob.getZ(), 16,
+                    mob.getBbWidth() * 0.5D, mob.getBbHeight() * 0.4D, mob.getBbWidth() * 0.5D, 0.03D);
+            sl.playSound(null, mob.getX(), mob.getY(), mob.getZ(), net.minecraft.sounds.SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 0.8F, 1.4F);
+        }
+        sp.displayClientMessage(Component.translatable("message.dusklegion.crystal_mend", r.label()).withStyle(st -> st.withColor(0x9FD8FF)), true);
     }
 
     /** The evoker's bargain: a killing blow taken in its caller's place. */

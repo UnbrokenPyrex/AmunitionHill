@@ -19,15 +19,17 @@ WORDS = {
     'item.dusklegion.sovereign_core': 'S-Rank Mana Stone',
     'item.dusklegion.sovereign_core.tip': 'Left only by the masters of Black gates (now and then a Violet one).',
     'item.dusklegion.mana_crystal': 'Mana Crystal',
-    'item.dusklegion.mana_crystal.desc': 'Mined from the clusters that grow in the gates. Use it for a little Umbra; it burns long '
-                                         'in a furnace or a Tycoon generator; it goes into runes, elixirs, blades and Tycoon gear.',
+    'item.dusklegion.mana_crystal.desc': 'Mined from the clusters that grow in the gates. Use it for a little Umbra, or on a '
+                                         'wounded shadow to mend it; it burns long in a furnace or a Tycoon generator; it goes into '
+                                         'runes, elixirs, blades and Tycoon gear.',
     'block.dusklegion.mana_crystal_cluster': 'Mana Crystal Cluster',
     'block.dusklegion.mana_crystal_cluster.desc': 'Grows on a gate\'s walls, floors and roofs: the one thing in a dungeon a '
                                                   'pickaxe can take. More of it the higher the gate\'s rank.',
     'block.dusklegion.mana_crystal_block': 'Block of Mana Crystal',
     'block.dusklegion.mana_crystal_block.desc': 'Nine crystals pressed together. It glows, and burns for a long time.',
     'item.dusklegion.mana_elixir': 'Mana Elixir',
-    'item.dusklegion.mana_elixir.desc': 'Fills your Umbra, and mends and steadies you for a few seconds.',
+    'item.dusklegion.mana_elixir.desc': 'Fills your Umbra, and mends and steadies you for a few seconds; your shadows within 24 '
+                                        'blocks drink with you.',
     'item.dusklegion.rune_of_insight': 'Rune of Insight',
     'item.dusklegion.rune_of_insight.desc': 'Hold use to break it: one free stat point.',
     'item.dusklegion.rune_of_ascension': 'Rune of Ascension',
@@ -41,17 +43,42 @@ WORDS = {
     'item.dusklegion.mana_blade.bonus': '+%s damage to what comes out of the gates',
     'message.dusklegion.stone_absorbed': 'You draw in the %s-rank stone\'s mana: +%s experience, +%s Umbra',
     'message.dusklegion.rune_used': 'The rune breaks: +%s stat points',
+    'item.dusklegion.mana_core.feed': 'Or use it on one of your shadows: +%s kills toward its next rank',
+    'message.dusklegion.crystal_mend': '%s drinks in the crystal\'s mana and mends',
+    'message.dusklegion.crystal_whole': '%s is unhurt: the crystal has nothing to mend',
+    'message.dusklegion.elixir_shared': 'Your legion drinks with you: %s shadows mended',
+    'message.dusklegion.tempered': '%s of your shadows come away from the gate tempered: +%s kills each toward their next rank',
+    'system.dusklegion.head.record': 'GATE RECORD',
+    'system.dusklegion.record': 'A new kind of gate is recorded:',
+    'system.dusklegion.record_count': '%s of %s kinds of gate cleared',
+    'system.dusklegion.record_bonus': 'First clear: its experience counts twice',
+    'system.dusklegion.horde_seal': 'A horde comes at dusk. Every gate seals in %s seconds; whoever is still inside is set down beside it.',
+    'guide.dusklegion.war.head': 'One War (with TaCZ Tycoon)',
+    'guide.dusklegion.war': 'With TaCZ Tycoon the hunt and the war are one. Gate masters and lieutenants pay bounties into your '
+                            'account, and the System\'s daily quest pays too, more at a higher hunter rank. Hand a shadow a '
+                            'TaCZ gun and it fights with it (a Gatebane book on that gun works for it as for you). Your '
+                            'shadows\' kills of the armed dead pay you, and those dead carry low mana stones. Your own gear '
+                            'never turns on your legion: mines, claymores, wire, strikes, spotlights, turrets, grenades and gun '
+                            'elements all spare it, and the shadows leave the shopkeepers be. The gates keep to the war: none '
+                            'opens on a horde day, during a wave or the final siege, and on a horde day every gate seals at '
+                            'dusk (a minute\'s warning) so the horde finds you outside. In a horde the legion holds the line: '
+                            'its challenges and war-cries reach half as far again. Mana crystals fuel the generators and go '
+                            'into Mana Grenades (which mend your shadows) and gun parts; stones into chips and Legendary Cores.',
     'guide.dusklegion.mana.head': 'Mana Stones and Crystals',
     'guide.dusklegion.mana': 'What falls in a gate leaves a mana stone of its gate\'s rank: E from Pale gates, D Amber, C Crimson, '
                              'B Violet, A Black, and the S-rank stone only from the masters of Black gates (now and then a '
                              'Violet one). Lieutenants and masters leave several; TaCZ Tycoon\'s armed dead carry low stones '
-                             'too. Hold use on a stone to draw its mana in (Umbra and experience), or keep it: the market buys '
-                             'them. Mana crystals grow in clusters on the gates\' walls, floors and roofs, more the higher the '
-                             'rank, and are the one thing there a pickaxe can take. From stones and crystals: Mana Elixirs, '
-                             'Runes of Insight (+1 stat point) and Ascension (+3), crystal blades that cut harder into gate '
-                             'creatures, and, with TaCZ Tycoon, Mana Grenades, Gatebane books for guns (from the Arms '
-                             'Fabricator), optic lenses, machine chips and legendary cores. Crystals also fuel furnaces and '
-                             'Tycoon generators.',
+                             'too (killed by you or your shadows). Hold use on a stone to draw its mana in (Umbra and '
+                             'experience), use it on one of your shadows to feed it (kills toward its next rank: 2 for an E '
+                             'stone up to 150 for an S), or keep it: the market buys them. Mana crystals grow in clusters on '
+                             'the gates\' walls, floors and roofs, more the higher the rank, and are the one thing there a '
+                             'pickaxe can take; one crushed over a wounded shadow mends it. From stones and crystals: Mana '
+                             'Elixirs (your shadows nearby drink with you), Runes of Insight (+1 stat point) and Ascension (+3), '
+                             'crystal blades that cut harder into gate creatures, and, with TaCZ Tycoon, Mana Grenades, Gatebane '
+                             'books for guns (from the Arms Fabricator), optic lenses, machine chips and legendary cores. '
+                             'Crystals also fuel furnaces and Tycoon generators. Every gate cleared tempers the shadows you '
+                             'have out (kills toward their rank, more for a higher gate), and the first clear of each of the '
+                             'twenty-five kinds is recorded and worth its experience twice.',
 }
 
 

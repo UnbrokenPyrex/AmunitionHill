@@ -106,7 +106,7 @@ public class ClaymoreBlock extends HorizontalDirectionalBlock {
         if (e instanceof VehicleEntity v) {
             return v.isZombie();
         }
-        return e instanceof LivingEntity && e instanceof Enemy && !(e instanceof Player) && e.isAlive();
+        return e instanceof LivingEntity && com.tacztycoon.compat.DuskShadows.hostile(e) && e.isAlive();
     }
 
     private static boolean inCone(Vec3 origin, Vec3 dir, Entity e, double range, double minDot) {
@@ -137,7 +137,7 @@ public class ClaymoreBlock extends HorizontalDirectionalBlock {
             level.sendParticles(i % 3 == 0 ? ParticleTypes.SMOKE : ParticleTypes.CRIT, origin.x, origin.y + 0.2D, origin.z, 0, v.x, v.y, v.z, 1.0D);
         }
         for (Entity e : level.getEntities((Entity) null, new AABB(pos).inflate(REACH), e -> e instanceof LivingEntity || e instanceof VehicleEntity)) {
-            if (!inCone(origin, dir, e, REACH, 0.45D) || !clear(level, origin, e)) {
+            if (com.tacztycoon.compat.DuskShadows.is(e) || !inCone(origin, dir, e, REACH, 0.45D) || !clear(level, origin, e)) {
                 continue;
             }
             double d = e.position().distanceTo(origin);

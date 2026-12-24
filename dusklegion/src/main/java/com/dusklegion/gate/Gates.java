@@ -331,6 +331,47 @@ public final class Gates {
         if (now % 6000L == 3000L && DLConfig.COMMON.gates.get()) {
             natural(server);
         }
+        if (now % 20L == 7L && DLConfig.COMMON.sealForHorde.get()) {
+            hordeSeal(server);
+        }
+    }
+
+    /** The day the gates were last warned of a horde (so the warning comes once). */
+    private static long hordeWarned = -1L;
+
+    /**
+     * With TaCZ Tycoon: on a horde day the gates seal at dusk. A minute before, everyone hears it (the System, and the
+     * gate HUD); just before the horde comes every open gate closes, and whoever was inside is set down beside it.
+     */
+    private static void hordeSeal(MinecraftServer server) {
+        long in = com.dusklegion.compat.TycoonBridge.hordeIn(server);
+        if (in < 0L) {
+            return;
+        }
+        DungeonData data = DungeonData.get(server);
+        List<Dungeon> open = new ArrayList<>();
+        for (Dungeon d : data.dungeons.values()) {
+            if (!d.closed) {
+                open.add(d);
+            }
+        }
+        if (open.isEmpty()) {
+            return;
+        }
+        long day = server.overworld().getDayTime() / 24000L;
+        if (in <= 1200L && hordeWarned != day) {
+            hordeWarned = day;
+            for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
+                DLNetwork.sendTo(sp, new com.dusklegion.network.SystemPacket(com.dusklegion.network.SystemPacket.WARN,
+                        "system.dusklegion.horde_seal", String.valueOf(Math.max(1L, in / 20L)), 0));
+            }
+            DuskLegion.LOGGER.info("Dusk Legion: a horde comes at dusk; {} open gates seal in {} s", open.size(), in / 20L);
+        }
+        if (in <= 120L) {
+            for (Dungeon d : open) {
+                close(server, d, "horde");
+            }
+        }
     }
 
     /** Gates past their time close (even where no one is about); long-closed ones are forgotten. */
@@ -355,6 +396,11 @@ public final class Gates {
     private static void natural(MinecraftServer server) {
         ServerLevel over = server.overworld();
         DungeonData data = DungeonData.get(server);
+        // with TaCZ Tycoon, the gates keep still while its war is on, and all through a horde day
+        if (DLConfig.COMMON.sealForHorde.get() && (com.dusklegion.compat.TycoonBridge.stormy(server)
+                || com.dusklegion.compat.TycoonBridge.hordeIn(server) >= 0L)) {
+            return;
+        }
         for (ServerPlayer sp : over.players()) {
             Profile p = DuskData.profile(server, sp.getUUID());
             if (!p.canBind() || sp.isSpectator() || over.random.nextDouble() > DLConfig.COMMON.gateChance.get()) {

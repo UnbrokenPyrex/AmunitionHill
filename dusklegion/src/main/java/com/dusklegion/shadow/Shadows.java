@@ -141,6 +141,13 @@ public final class Shadows {
         if (target instanceof net.minecraft.world.entity.decoration.ArmorStand) {
             return false;
         }
+        // TaCZ Tycoon's shopkeepers and arms dealers are the hunter's people, not prey
+        if (!(target instanceof net.minecraft.world.entity.monster.Enemy)) {
+            net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(target.getType());
+            if (id != null && "tacztycoon".equals(id.getNamespace())) {
+                return false;
+            }
+        }
         return true;
     }
 

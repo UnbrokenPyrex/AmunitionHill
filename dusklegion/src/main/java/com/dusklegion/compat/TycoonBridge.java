@@ -16,7 +16,7 @@ import java.lang.reflect.Method;
  */
 public final class TycoonBridge {
     private static Boolean present;
-    private static Method payBounty, armedTick, armedRest, isGun, inWave;
+    private static Method payBounty, armedTick, armedRest, isGun, inWave, stormy, hordeIn;
     private static int failed;
 
     private TycoonBridge() {
@@ -37,6 +37,12 @@ public final class TycoonBridge {
                         inWave = api.getMethod("inWave", ServerPlayer.class);
                     } catch (NoSuchMethodException e) {
                         DuskLegion.LOGGER.warn("Dusk Legion: this TaCZ Tycoon is older (no armed shadows): {}", e.toString());
+                    }
+                    try {
+                        stormy = api.getMethod("stormy", net.minecraft.server.MinecraftServer.class);
+                        hordeIn = api.getMethod("hordeIn", net.minecraft.server.MinecraftServer.class);
+                    } catch (NoSuchMethodException e) {
+                        DuskLegion.LOGGER.warn("Dusk Legion: this TaCZ Tycoon is older (gates do not keep to its hordes): {}", e.toString());
                     }
                 } catch (ReflectiveOperationException | LinkageError e) {
                     DuskLegion.LOGGER.warn("Dusk Legion: TaCZ Tycoon is here but its API is not ({}); gate bounties are off", e.toString());
@@ -91,6 +97,30 @@ public final class TycoonBridge {
         try {
             armedRest.invoke(null, mob);
         } catch (ReflectiveOperationException | RuntimeException ignored) {
+        }
+    }
+
+    /** Is Tycoon's war on (a horde night, a wave, the final siege)? No gate opens then. */
+    public static boolean stormy(net.minecraft.server.MinecraftServer server) {
+        if (!present() || stormy == null) {
+            return false;
+        }
+        try {
+            return (boolean) stormy.invoke(null, server);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** Ticks until tonight's Tycoon horde comes at dusk (a horde day, before dusk), or -1. */
+    public static long hordeIn(net.minecraft.server.MinecraftServer server) {
+        if (!present() || hordeIn == null) {
+            return -1L;
+        }
+        try {
+            return (long) hordeIn.invoke(null, server);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return -1L;
         }
     }
 

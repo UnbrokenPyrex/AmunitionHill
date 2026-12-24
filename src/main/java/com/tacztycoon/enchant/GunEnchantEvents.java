@@ -394,7 +394,7 @@ public final class GunEnchantEvents {
     }
 
     private static boolean friendly(LivingEntity shooter, LivingEntity e) {
-        return e == shooter || e.isAlliedTo(shooter)
+        return e == shooter || e.isAlliedTo(shooter) || com.tacztycoon.compat.DuskShadows.ownedBy(e, shooter)
                 || (e instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(shooter))
                 || (shooter instanceof Player && e instanceof Player && !TycoonConfig.COMMON.elementsHitPlayers.get());
     }

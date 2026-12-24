@@ -1290,6 +1290,13 @@ public final class DungeonBuilder {
      * master's hall. They are the one thing in a dungeon a pickaxe can take.
      */
     private static void crystals(ServerLevel level, Dungeon d, Dungeon.Room rm, RandomSource r) {
+        if (rm.kind == Dungeon.Room.LIGHTLESS) {
+            return; // they glow: the lightless hall stays dark
+        }
+        // the trial halls keep their floors clear (seals and runes to step on, the gauntlet's lanes, walkways, the pyre)
+        boolean floor = rm.kind != Dungeon.Room.SEALS && rm.kind != Dungeon.Room.RUNES && rm.kind != Dungeon.Room.GAUNTLET
+                && rm.kind != Dungeon.Room.BALCONY && rm.kind != Dungeon.Room.PYRE && rm.kind != Dungeon.Room.MIRROR
+                && rm.kind != Dungeon.Room.HOLD && rm.kind != Dungeon.Room.WATCHERS;
         int tier = d.tier.ordinal();
         int y0 = rm.floorY, y1 = y0 + rm.height + 1;
         int want = (rm.side ? 1 : 2) + tier + r.nextInt(2 + tier) + (rm.master ? 3 : 0);
@@ -1306,11 +1313,16 @@ public final class DungeonBuilder {
                 face = side == 0 ? net.minecraft.core.Direction.EAST : side == 1 ? net.minecraft.core.Direction.WEST
                         : side == 2 ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.NORTH;
             } else if (side < 6) {
+                if (!floor) {
+                    continue;
+                }
+                // on the floor, only along the walls: the middle of a hall is for fighting in
                 x = rm.minX + 1 + r.nextInt(Math.max(1, rm.maxX - rm.minX - 1));
                 z = rm.minZ + 1 + r.nextInt(Math.max(1, rm.maxZ - rm.minZ - 1));
                 y = y0 + 1;
                 face = net.minecraft.core.Direction.UP;
-                if (Math.abs(x - cx) <= 2 && Math.abs(z - cz) <= 2) {
+                boolean edge = x - rm.minX <= 1 || rm.maxX - x <= 1 || z - rm.minZ <= 1 || rm.maxZ - z <= 1;
+                if (!edge || (Math.abs(x - cx) <= 2 && Math.abs(z - cz) <= 2)) {
                     continue;
                 }
             } else {
