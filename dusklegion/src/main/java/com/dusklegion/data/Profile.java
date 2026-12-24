@@ -28,11 +28,15 @@ public class Profile {
     public final java.util.Set<String> offered = new java.util.HashSet<>();
     /** How the legion carries itself (Stance ordinal): in the caller's shadow by default. */
     public int stance;
-    /** The daily quest: when it runs out (game ticks), how far each task has come, done or not, days in a row. */
+    /**
+     * The daily quests: when today's run out (game ticks), today's three, whether all three were done (and paid), the
+     * full days done so far, and the latest quests (so they do not come straight back).
+     */
     public long questUntil = -1L;
-    public final int[] quest = new int[4];
-    public boolean questDone;
-    public int questStreak;
+    public final java.util.List<com.dusklegion.progress.ActiveQuest> quests = new java.util.ArrayList<>();
+    public boolean questAll;
+    public int questDays;
+    public final java.util.List<String> questRecent = new java.util.ArrayList<>();
     /** The hunter rank last announced (0 E ... 5 S). */
     public int hunterRank;
     /** Where the Guard stance holds, and in which dimension. */
@@ -156,9 +160,18 @@ public class Profile {
         t.put("Offered", of);
         t.putInt("Stance", stance);
         t.putLong("QuestUntil", questUntil);
-        t.putIntArray("Quest", quest);
-        t.putBoolean("QuestDone", questDone);
-        t.putInt("QuestStreak", questStreak);
+        net.minecraft.nbt.ListTag ql = new net.minecraft.nbt.ListTag();
+        for (com.dusklegion.progress.ActiveQuest q : quests) {
+            ql.add(q.save());
+        }
+        t.put("Quests", ql);
+        t.putBoolean("QuestAll", questAll);
+        t.putInt("QuestDays", questDays);
+        net.minecraft.nbt.ListTag qr = new net.minecraft.nbt.ListTag();
+        for (String r : questRecent) {
+            qr.add(net.minecraft.nbt.StringTag.valueOf(r));
+        }
+        t.put("QuestRecent", qr);
         t.putInt("HunterRank", hunterRank);
         if (post != null) {
             t.putLong("Post", post.asLong());
@@ -202,10 +215,23 @@ public class Profile {
         }
         p.stance = t.contains("Stance") ? t.getInt("Stance") : 0;
         p.questUntil = t.contains("QuestUntil") ? t.getLong("QuestUntil") : -1L;
-        int[] q = t.getIntArray("Quest");
-        System.arraycopy(q, 0, p.quest, 0, Math.min(q.length, p.quest.length));
-        p.questDone = t.getBoolean("QuestDone");
-        p.questStreak = t.getInt("QuestStreak");
+        if (t.contains("Quests")) {
+            net.minecraft.nbt.ListTag ql = t.getList("Quests", net.minecraft.nbt.Tag.TAG_COMPOUND);
+            for (int i = 0; i < ql.size(); i++) {
+                com.dusklegion.progress.ActiveQuest q = com.dusklegion.progress.ActiveQuest.load(ql.getCompound(i));
+                if (q.def() != null) {
+                    p.quests.add(q);
+                }
+            }
+        } else {
+            p.questUntil = -1L; // the old daily quest: replaced by the new ones at once
+        }
+        p.questAll = t.getBoolean("QuestAll");
+        p.questDays = t.getInt("QuestDays");
+        net.minecraft.nbt.ListTag qr = t.getList("QuestRecent", net.minecraft.nbt.Tag.TAG_STRING);
+        for (int i = 0; i < qr.size(); i++) {
+            p.questRecent.add(qr.getString(i));
+        }
         p.hunterRank = t.contains("HunterRank") ? t.getInt("HunterRank") : HunterRank.of(p.level);
         if (t.contains("Post")) {
             p.post = net.minecraft.core.BlockPos.of(t.getLong("Post"));

@@ -23,7 +23,7 @@ import java.util.List;
  * quest arrived, a warning), one at a time, and a quest window at the side while a daily quest is open.
  */
 public final class SystemWindows {
-    private static final int CYAN = 0x5FD0FF, PALE = 0xCDEFFF, RED = 0xFF5A5A, GREEN = 0x7CF0A0;
+    private static final int CYAN = 0x5FD0FF, PALE = 0xCDEFFF, RED = 0xFF5A5A, GREEN = 0x7CF0A0, GOLD = 0xFFD27A;
     private static final long LIFE = 4600L, IN = 220L, OUT = 380L;
 
     private record Win(String head, boolean warning, List<Line> lines, long life) {
@@ -86,34 +86,46 @@ public final class SystemWindows {
                 l.add(big(Component.translatable("system.dusklegion.rank_name", HunterRank.LETTERS[r]), HunterRank.COLORS[r]));
             }
             case SystemPacket.QUEST_NEW -> {
+                // a = today's quest ids
                 head = "system.dusklegion.head.quest";
                 l.add(line("system.dusklegion.quest_new"));
-                l.add(big(Component.translatable("system.dusklegion.quest_name"), CYAN));
-                String[] g = m.a().split(",");
-                if (g.length == 4) {
-                    l.add(line("system.dusklegion.quest_tasks", g[0], g[1], g[2], g[3]));
+                String[] ids = m.a().split(",");
+                for (int i = 0; i < ids.length; i++) {
+                    if (ids[i].isEmpty()) {
+                        continue;
+                    }
+                    l.add(new Line(Component.translatable("quest.dusklegion.stars." + Math.min(3, i + 1)).append("  ")
+                            .append(Component.translatable("quest.dusklegion." + ids[i])), i == 2 ? GOLD : CYAN, 1.0F));
                 }
-                l.add(new Line(Component.translatable("system.dusklegion.quest_warn"), RED, 1.0F));
                 l.add(line("system.dusklegion.quest_where", BindClient.LEGION.getTranslatedKeyMessage()));
                 life = 6500L;
             }
             case SystemPacket.QUEST_DONE -> {
+                // a = quest id, b = "xp,item,count,cash", n = stars
                 head = "system.dusklegion.head.quest_done";
                 l.add(line("system.dusklegion.quest_done"));
-                l.add(new Line(Component.translatable("system.dusklegion.reward_xp", m.a()), GREEN, 1.0F));
-                l.add(new Line(Component.translatable("system.dusklegion.reward_points", m.b()), GREEN, 1.0F));
-                l.add(line("system.dusklegion.streak", m.n()));
+                l.add(big(Component.translatable("quest.dusklegion." + m.a()), CYAN));
+                String[] f = m.b().split(",", -1);
+                if (f.length == 4) {
+                    l.add(new Line(Component.translatable("system.dusklegion.reward_xp", f[0]), GREEN, 1.0F));
+                    net.minecraft.resources.ResourceLocation rl = f[1].isEmpty() ? null : net.minecraft.resources.ResourceLocation.tryParse(f[1]);
+                    net.minecraft.world.item.Item item = rl == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(rl);
+                    if (item != null && item != net.minecraft.world.item.Items.AIR && !"0".equals(f[2])) {
+                        l.add(new Line(Component.translatable("system.dusklegion.reward_item", new net.minecraft.world.item.ItemStack(item).getHoverName(), f[2]),
+                                GREEN, 1.0F));
+                    }
+                    if (!"0".equals(f[3])) {
+                        l.add(new Line(Component.translatable("system.dusklegion.reward_cash", f[3]), GREEN, 1.0F));
+                    }
+                }
             }
-            case SystemPacket.QUEST_FAILED -> {
-                head = "system.dusklegion.head.warning";
-                warn = true;
-                l.add(line("system.dusklegion.quest_failed"));
-            }
-            case SystemPacket.PENALTY -> {
-                head = "system.dusklegion.head.penalty";
-                warn = true;
-                l.add(big(Component.translatable("system.dusklegion.penalty_name"), RED));
-                l.add(line("system.dusklegion.penalty"));
+            case SystemPacket.QUEST_ALL -> {
+                // a = stat points, b = full days so far
+                head = "system.dusklegion.head.quest_done";
+                l.add(big(Component.translatable("system.dusklegion.quest_all"), GOLD));
+                l.add(new Line(Component.translatable("system.dusklegion.reward_points", m.a()), GREEN, 1.0F));
+                l.add(line("system.dusklegion.days_done", m.b()));
+                life = 6000L;
             }
             case SystemPacket.GATE -> {
                 // a = tier id; b = "halls,sides,recommended level,your level"

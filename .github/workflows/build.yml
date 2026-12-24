@@ -250,6 +250,9 @@ jobs:
           grep -q "Dusk test: a shadow stood on a landmine and it held" logs/latest.log || { echo "::error::a landmine went off under the player's own shadow"; exit 1; }
           grep -q "Dusk test: the barbed wire cut a husk" logs/latest.log || { echo "::error::the control husk was not cut by the barbed wire"; exit 1; }
           grep -q "Dusk test: the barbed wire spared the shadow" logs/latest.log || { echo "::error::barbed wire cut the player's own shadow"; exit 1; }
+          echo "===== the daily quests ====="
+          grep -E "Dusk test: [0-9]+ (daily quests, all valid|of [0-9]+ daily quests)|daily quest .* has problems" logs/latest.log | cut -c1-260 || true
+          grep -qE "Dusk test: [0-9]+ daily quests, all valid" logs/latest.log || { echo "::error::some daily quests name things the game does not have"; exit 1; }
           echo "===== gates keep to the horde ====="
           grep -E "Dusk test: horde state|a horde comes at dusk|closes \(horde\)" logs/latest.log | cut -c1-200 || true
           grep -qE "Dusk test: horde state: stormy (true|false), horde in [0-9]+ ticks; a test gate #[0-9]+ opens" logs/latest.log || { echo "::error::Dusk Legion does not see Tycoon's horde day"; exit 1; }
@@ -1481,22 +1484,33 @@ jobs:
             echo "fill 1290 -60 1284 1310 -56 1310 minecraft:air replace minecraft:fire" | cmd
             echo "attribute TycoonCI minecraft:generic.knockback_resistance base set 0" | cmd
             sleep 1
-            # the System: the daily quest done; a new one; one left to run out (the Hunter's Fatigue)
+            # the System's daily quests: a zombie cull given and fought through (husks killed by the player), the rest finished,
+            # then a new day's three (the ones left are simply replaced: no penalty)
             echo "effect give TycoonCI minecraft:instant_health 1 10 true" | cmd
             sleep 1
-            echo "dusk admin quest TycoonCI finish" | cmd
+            echo "dusk admin quest TycoonCI give zombie_cull" | cmd
+            sleep 1
+            xdotool key j; sleep 1.2
+            xdotool key 4; sleep 0.8
+            shot 254_dusk_quests_given 0.3
+            xdotool key Escape; sleep 1
+            for i in $(seq 1 24); do
+              echo "execute at TycoonCI run summon minecraft:husk ~4 ~ ~ {NoAI:1b,PersistenceRequired:1b,Tags:[\"qz\"]}" | cmd
+              echo "damage @e[tag=qz,limit=1,sort=nearest] 500 minecraft:player_attack by TycoonCI" | cmd
+              sleep 0.25
+            done
+            echo "kill @e[tag=qz]" | cmd
             shot 255_quest_complete 1.0
-            sleep 4.5
+            sleep 4
+            echo "dusk admin quest TycoonCI finish" | cmd
+            shot 255b_quests_all_done 1.5
+            sleep 5
             echo "dusk admin quest TycoonCI expire" | cmd
             shot 256_quest_new 2.0
-            # the quest lives in the Legion screen now (Quests tab), not on the HUD
             xdotool key j; sleep 1.2
             xdotool key 4; sleep 0.8
             shot 256b_dusk_quests_tab 0.3
             xdotool key Escape; sleep 2
-            echo "dusk admin quest TycoonCI expire" | cmd
-            shot 257_quest_penalty 1.5
-            sleep 4
             echo "effect clear TycoonCI" | cmd
             echo "gamemode creative TycoonCI" | cmd
             # the Ammo Pouch: open it (a box of 9mm and one of 5.56 inside), then an empty Glock reloads out of it
@@ -1693,9 +1707,12 @@ jobs:
           grep -q "Dusk Legion boss: .* rises to fight" "$LOG" || { echo "::error::no boss rose to fight on first sight"; exit 1; }
           grep -q "Dusk Legion boss: .* rages into phase 2" "$LOG" || { echo "::error::the Pale Knight did not rage below half"; exit 1; }
           grep -q "Dusk Legion boss: .* staggers" "$LOG" || { echo "::error::the stagger did not happen"; exit 1; }
-          grep -q "a daily quest arrives for TycoonCI" "$LOG" || { echo "::error::no daily quest arrived"; exit 1; }
-          grep -q "TycoonCI completes the daily quest" "$LOG" || { echo "::error::the daily quest did not complete"; exit 1; }
-          grep -q "TycoonCI fails the daily quest" "$LOG" || { echo "::error::the daily quest did not fail when it ran out"; exit 1; }
+          grep -E "daily quests for TycoonCI|daily quest|three daily quests" "$LOG" | cut -c1-220 | head -n 12 || true
+          grep -q "Dusk Legion: daily quests for TycoonCI: " "$LOG" || { echo "::error::no daily quests arrived"; exit 1; }
+          grep -q "TycoonCI completes the daily quest zombie_cull" "$LOG" || { echo "::error::killing husks did not finish the zombie cull quest"; exit 1; }
+          grep -q "TycoonCI completes all three daily quests" "$LOG" || { echo "::error::finishing the day's quests did not pay the stat point"; exit 1; }
+          [ "$(grep -c "Dusk Legion: daily quests for TycoonCI: " "$LOG")" -ge 2 ] || { echo "::error::a new day did not bring new quests"; exit 1; }
+          ! grep -q "fails the daily quest" "$LOG" || { echo "::error::a daily quest still fails (there is no penalty now)"; exit 1; }
           if grep -q "penalty zone" "$LOG"; then echo "::error::there is no Penalty Zone any more"; exit 1; fi
           grep -q "Dusk Legion boss: a nhaal stands up" "$LOG" || { echo "::error::Nhaal was not spawned"; exit 1; }
           grep -q "Varkath the Red Maw begins move" "$LOG" || { echo "::error::the Crimson gate's master is not the Red Maw (or it never moved)"; exit 1; }

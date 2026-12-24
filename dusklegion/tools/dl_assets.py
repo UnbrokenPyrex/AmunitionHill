@@ -773,6 +773,8 @@ def main():
     beasts_data.main()
     import mana_data
     mana_data.main()
+    import quest_data
+    quest_data.main()
     print('Dusk Legion assets written')
 
 

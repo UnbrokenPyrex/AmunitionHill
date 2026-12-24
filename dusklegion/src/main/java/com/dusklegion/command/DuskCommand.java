@@ -125,7 +125,29 @@ public final class DuskCommand {
                                 .then(Commands.literal("expire").executes(ctx -> {
                                     com.dusklegion.progress.DailyQuest.expireNow(EntityArgument.getPlayer(ctx, "player"));
                                     return 1;
-                                }))))
+                                }))
+                                .then(Commands.literal("give").then(Commands.argument("quest", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                com.dusklegion.progress.QuestBook.ALL.stream().map(com.dusklegion.progress.QuestDef::id), b))
+                                        .executes(ctx -> {
+                                            String id = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "quest");
+                                            boolean ok = com.dusklegion.progress.DailyQuest.give(EntityArgument.getPlayer(ctx, "player"), id);
+                                            if (!ok) {
+                                                ctx.getSource().sendFailure(Component.literal("No daily quest " + id));
+                                            }
+                                            return ok ? 1 : 0;
+                                        })))))
+                        .then(Commands.literal("questcheck").executes(ctx -> {
+                            int bad = com.dusklegion.progress.DailyQuest.validate(ctx.getSource().getServer());
+                            int all = com.dusklegion.progress.QuestBook.ALL.size();
+                            if (bad == 0) {
+                                com.dusklegion.DuskLegion.LOGGER.info("Dusk test: {} daily quests, all valid", all);
+                            } else {
+                                com.dusklegion.DuskLegion.LOGGER.warn("Dusk test: {} of {} daily quests have problems", bad, all);
+                            }
+                            ctx.getSource().sendSuccess(() -> Component.literal(all + " daily quests, " + bad + " with problems"), true);
+                            return bad == 0 ? 1 : 0;
+                        }))
                         .then(Commands.literal("hall").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("master").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -1)))
                                 .then(Commands.literal("lieutenant").executes(ctx -> hall(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"),

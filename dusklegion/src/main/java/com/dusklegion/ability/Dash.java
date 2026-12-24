@@ -48,7 +48,9 @@ public final class Dash {
         }
         if (!sp.getAbilities().instabuild) {
             p.umbra -= COST;
+            com.dusklegion.progress.DailyQuest.count(sp, com.dusklegion.progress.QuestDef.Kind.UMBRA, null, Math.round(COST));
         }
+        com.dusklegion.progress.DailyQuest.count(sp, com.dusklegion.progress.QuestDef.Kind.DASH, null, 1);
         LAST.put(sp.getUUID(), now);
         GRACE_UNTIL.put(sp.getUUID(), now + GRACE);
         ServerLevel level = sp.serverLevel();

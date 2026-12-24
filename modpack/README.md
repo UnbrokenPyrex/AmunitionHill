@@ -73,8 +73,9 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   phases deep) is fought like a souls boss:
   every blow is marked on the ground before it lands, **Left Alt** dashes through a swing untouched, hitting one as it
   recovers staggers it, and below half its health it rages into a second phase with new moves. The **System** speaks in
-  blue windows (levels, skills, hunter ranks E to S) and sets a daily quest each day; let it run out and the Hunter's
-  Fatigue follows (five minutes slowed and weakened). Dungeons have round master arenas, dressed halls, a
+  blue windows (levels, skills, hunter ranks E to S) and hands out three daily quests each day, from 131 that fit
+  where you are and what is going on (husks in the desert, the drowned at sea, Hold the Line on a horde day...), with
+  no penalty for leaving them. Dungeons have round master arenas, dressed halls, a
   gallery of stone Watchers that move only while no one looks, and rune halls whose floors burn.
   Each rank comes in **five kinds of gate**, twenty-five in all, laid out fresh every time: halls of many plans, caverns,
   islands over lava, water or nothing, flooded halls, each with its own air, its own master in its colours and its own

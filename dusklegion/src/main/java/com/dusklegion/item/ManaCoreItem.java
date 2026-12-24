@@ -101,6 +101,7 @@ public class ManaCoreItem extends Item {
             if (!sp.getAbilities().instabuild) {
                 stack.shrink(1);
             }
+            com.dusklegion.progress.DailyQuest.count(sp, com.dusklegion.progress.QuestDef.Kind.ABSORB, null, 1);
         }
         return stack;
     }

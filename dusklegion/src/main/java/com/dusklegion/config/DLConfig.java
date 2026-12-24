@@ -38,7 +38,6 @@ public final class DLConfig {
         public final ForgeConfigSpec.BooleanValue undeadScent;
         public final ForgeConfigSpec.BooleanValue gates;
         public final ForgeConfigSpec.BooleanValue dailyQuest;
-        public final ForgeConfigSpec.BooleanValue questPenalty;
         public final ForgeConfigSpec.DoubleValue gateChance;
         public final ForgeConfigSpec.IntValue gateMinutes;
         public final ForgeConfigSpec.IntValue maxGates;
@@ -69,10 +68,9 @@ public final class DLConfig {
                     .define("undeadScent", true);
             b.pop();
             b.push("system");
-            dailyQuest = b.comment("The System's daily quest: a short list of tasks every in-game day, for experience and a stat point.")
+            dailyQuest = b.comment("The System's daily quests: three every in-game day, picked from over a hundred for where you are and what is",
+                            "going on, for experience and rewards (a stat point for all three). Nothing happens to quests left undone.")
                     .define("dailyQuest", true);
-            questPenalty = b.comment("Letting a daily quest run out brings the Hunter's Fatigue (five minutes of slowness and weakness).")
-                    .define("questPenalty", true);
             b.pop();
             b.push("gates");
             gates = b.comment("Gates open on their own near players who can bind. Off: only /dusk admin gate opens them.").define("gates", true);
@@ -84,7 +82,8 @@ public final class DLConfig {
             sealForHorde = b.comment("With TaCZ Tycoon: no gate opens on its own on a horde day, during a wave or the final siege, and on a horde day",
                             "every open gate seals at dusk (a minute's warning first), so nobody sits out a horde in a dungeon.")
                     .define("sealForHorde", true);
-            questCash = b.comment("With TaCZ Tycoon: dollars the daily quest pays at hunter rank E; each rank above adds twice as much again (0: none).")
+            questCash = b.comment("With TaCZ Tycoon: dollars a cash-paying daily quest pays at hunter rank E (a Standard one; Minor less, Major more);",
+                            "each rank above adds twice as much again (0: none).")
                     .defineInRange("questCash", 100, 0, 100000);
             b.pop();
         }

@@ -95,7 +95,9 @@ public final class Abilities {
         }
         if (!player.isCreative()) {
             p.umbra -= a.cost;
+            com.dusklegion.progress.DailyQuest.count(player, com.dusklegion.progress.QuestDef.Kind.UMBRA, null, a.cost);
         }
+        com.dusklegion.progress.DailyQuest.count(player, com.dusklegion.progress.QuestDef.Kind.ABILITY, null, 1);
         int cd = a.cooldown(p);
         p.ready.put(a.id, now + cd);
         DuskData.dirty(player.server);
