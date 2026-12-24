@@ -224,6 +224,7 @@ public final class Bonds {
             }
         }
         DuskLegion.LOGGER.info("Dusk Legion: {}'s legion uses the bond art {}", owner.getScoreboardName(), b.id);
+        com.dusklegion.progress.DailyQuest.count(owner, com.dusklegion.progress.QuestDef.Kind.BOND, null, 1);
         return true;
     }
 

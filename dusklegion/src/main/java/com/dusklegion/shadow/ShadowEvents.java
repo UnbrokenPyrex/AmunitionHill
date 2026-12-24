@@ -666,6 +666,7 @@ public final class ShadowEvents {
         String toNext = next < Progression.RANK_KILLS.length ? (Progression.RANK_KILLS[next] - r.kills) + " to " + Progression.RANKS[next]
                 : Progression.RANKS[Progression.RANKS.length - 1];
         checkRank(mob, r);
+        com.dusklegion.progress.DailyQuest.count(sp, com.dusklegion.progress.QuestDef.Kind.FEED, null, 1);
         sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.sigil_fed", r.label(), "+" + worth, toNext),
                 true);
         DuskData.dirty(sp.server);
@@ -693,6 +694,7 @@ public final class ShadowEvents {
             sl.playSound(null, mob.getX(), mob.getY(), mob.getZ(), net.minecraft.sounds.SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 0.8F, 1.4F);
         }
         sp.displayClientMessage(Component.translatable("message.dusklegion.crystal_mend", r.label()).withStyle(st -> st.withColor(0x9FD8FF)), true);
+        com.dusklegion.progress.DailyQuest.count(sp, com.dusklegion.progress.QuestDef.Kind.MEND, null, 1);
     }
 
     /** The evoker's bargain: a killing blow taken in its caller's place. */

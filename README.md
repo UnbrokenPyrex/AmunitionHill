@@ -304,8 +304,8 @@ levelling for the player, and a legion of the risen dead.
 - **Gates and their masters**: dungeons of sealed halls behind a ring of dark. The masters are fought like souls bosses:
   every blow shows on the ground before it lands, **Dash** (Left Alt) steps through a swing untouched, hitting a master
   while it recovers breaks its poise and staggers it, and below half its health it rages into a second phase.
-- **The System**: blue windows for every level, skill, rank and warning; hunter ranks from E to S; a daily quest, and the
-  Hunter's Fatigue if it runs out.
+- **The System**: blue windows for every level, skill, rank and warning; hunter ranks from E to S; three daily quests a
+  day from 131, picked for where you are and what is going on (with no penalty for the ones you leave).
 - **Dungeons**: round master arenas, dressed halls, galleries of stone Watchers that move only while no one looks at
   them, and rune halls whose floors burn.
 - **The Legion screen** (**J**, tabs on keys 1-5): spend points (Status), set your ability bar (Skills), follow the daily
@@ -325,7 +325,7 @@ levelling for the player, and a legion of the risen dead.
   Legendary Cores, armour plates and machine chips); **mana crystals** mined in the gates make **Mana Grenades**,
   **Gatebane** books (+20% gun damage a level against gate creatures) and optic lenses, and fuel the generators;
   Tycoon's armed dead carry low stones too; a **Hunter Supplies** shop tab; Tycoon cash, grenades, plates and ammunition in gate spoils; the
-  System's daily quest pays cash; and a quest-book chapter, *The Hunter's Path*, from the first gate to the Black gate and S-rank.
+  System's daily quests pay cash (and count Tycoon kills, gun kills, vehicle miles and money earned); and a quest-book chapter, *The Hunter's Path*, from the first gate to the Black gate and S-rank.
 - **Gates keep to the war**: none opens on a horde day, during a wave or the final siege, and on a horde day every open
   gate seals at dusk after a minute's warning, so nobody sits a horde out in a dungeon.
 - A **Dusk Legion** quest chapter, 26 advancements and Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec, the hunter's kit).

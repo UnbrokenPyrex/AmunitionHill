@@ -1274,6 +1274,7 @@ public final class DungeonRun {
             }
             recordKind(sp, d, xp);
             temper(sp, d);
+            com.dusklegion.progress.DailyQuest.count(sp, com.dusklegion.progress.QuestDef.Kind.GATE_CLEAR, d.tier.ordinal(), 1);
         }
         DuskLegion.LOGGER.info("Dusk Legion: the {} gate #{} is cleared; it closes in three minutes", d.tier.id, d.id);
         Gates.syncAll(level.getServer());

@@ -409,12 +409,22 @@ A blue window of the **System** tells you what happens to you: a level gained, a
 warning. Your **hunter rank** rises with your level: **E**, then **D** at 10, **C** at 20, **B** at 35, **A** at 50 and **S**
 at 70; it shows beside your title on the HUD. Gates carry ranks too (Pale E, Amber D, Crimson C, Violet B, Black A).
 
-From level 2 a **daily quest** arrives every in-game day, *Discipline of the Dusk*: sprint so far, defeat so many hostiles
-(your shadows' kills count), crouch and jump so many times (more as you climb). Follow it on the **Quests** tab of the Legion screen (J).
-Finish it in time for experience and a stat point (two every seventh day in a row); with TaCZ Tycoon it pays too, $100
-at rank E up to $1,100 at S (`questCash`). Let it run out and the **Hunter's
-Fatigue** follows: five minutes slowed and weakened. Logging out pauses nothing, but a quest that ran out while you were
-away is simply replaced.
+From level 2 the System hands you **three daily quests** every in-game day, drawn from **131** (all listed in
+[QUESTS.md](QUESTS.md)): a *Minor*, a *Standard* and a *Major* one, each from a different kind of work: the hunt, the
+legion, the gates, gathering, exploration, craft and life, the war (with TaCZ Tycoon) and trials. They are picked for
+the moment: a desert brings husk hunts, the sea the drowned and swimming, a storm the rain trials, the evening night
+hunts, the Nether its own, a Tycoon horde day *Hold the Line*; newly reached quests come up more; the same quest does not
+come back for a few days; and only quests you can do are offered (the Nether visited, an elytra owned, Tycoon or TaCZ
+there). Counts grow with your level and the Major asks the most. They count anything from kills (with conditions: at
+night, in the rain, with a bow, a gun or explosives, from far away or point blank, from the high ground, below Y 0, on
+fire, at low health, by your own hand or by your shadows), raised shadows, Bond Arts, skills, dashes and Umbra spent, to
+gates cleared, crystals mined, stones drunk, ores, logs and crops, fish, crafting, smelting, breeding, trading, brewing,
+eating, building and sleeping, metres on foot, by boat, mount, elytra or Tycoon vehicle, new chunks, biomes, depths and
+heights, and Tycoon cash earned. Follow them on the **Quests** tab of the Legion screen (J); progress shows on the action
+bar as it counts. Each pays experience and a reward (mana stones of your rank, crystals, Mana Elixirs, a Gate Sigil,
+supplies, or Tycoon cash: $100 a Standard quest at rank E, more at higher ranks, `questCash`); all three in a day pay a
+stat point, and every seventh full day one more. **There is no penalty**: quests you leave are simply replaced the next
+day.
 
 ## Abilities
 
@@ -455,7 +465,7 @@ you lack the Umbra for, and says why a press did nothing.
 `config/dusklegion-common.toml` (server): `xpRate`, `levelCap`, `pointsPerLevel`, `bindUnlockLevel`, `echoSeconds`,
 `bindChanceScale`, `restSeconds`, `shadowsHurtPlayers`, `shadowExplosionsBreakBlocks`, `unbindable` (mob ids),
 `bossMinLevel`, `maxField` and `undeadScent` (the zombie's gift: off makes the dead notice you from 16 blocks); under
-`[system]`: `dailyQuest` and `questPenalty`; under `[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
+`[system]`: `dailyQuest` and `questCash`; under `[gates]`: `gates` (off: only the admin command opens them), `gateChance`, `gateMinutes` and `maxGates`.
 
 `config/dusklegion-client.toml`: `hud` (the level and Umbra bars), `hudCorner`, `hudX` and `hudY` (move the bars clear of
 another mod's display), `shadowEyes` (ember eyes and ash, off for slow machines with a big legion) and `whispers`.

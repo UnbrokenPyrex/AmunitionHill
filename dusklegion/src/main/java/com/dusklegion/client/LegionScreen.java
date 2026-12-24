@@ -707,7 +707,9 @@ public class LegionScreen extends Screen {
 
     private static final int Q_CYAN = 0xFF5FD0FF, Q_PALE = 0xFFCDEFFF, Q_GREEN = 0xFF7CF0A0, Q_RED = 0xFFFF5A5A;
 
-    /** The daily quest, in the System's own blue: its four goals and how far each has come, the time left, the reward. */
+    private static final int Q_GOLD = 0xFFFFD27A;
+
+    /** Today's three daily quests, in the System's own blue: each with its progress, its reward and how hard it is. */
     private void quests(GuiGraphics g, ProfilePacket p) {
         Font font = this.font;
         int x0 = left + 18, y0 = top + 33, x1 = left + W - 18, y1 = top + H - 10;
@@ -721,7 +723,7 @@ public class LegionScreen extends Screen {
         SystemWindows.spaced(g, font, head, hx + 16, y0 + 8, Q_CYAN);
         g.fill(x0 + 10, y0 + 21, x1 - 10, y0 + 22, 0x785FD0FF);
         com.dusklegion.network.QuestPacket q = SystemWindows.currentQuest();
-        if (q == null || !q.active()) {
+        if (q == null || !q.active() || q.quests().isEmpty()) {
             int ly = y0 + 70;
             for (FormattedCharSequence l : font.split(Component.translatable("screen.dusklegion.quest_none"), x1 - x0 - 40)) {
                 g.drawString(font, l, cx - font.width(l) / 2, ly, Q_PALE, false);
@@ -729,41 +731,64 @@ public class LegionScreen extends Screen {
             }
             return;
         }
-        Component title = Component.translatable("screen.dusklegion.quest_title", Component.translatable("system.dusklegion.quest_name"));
-        g.drawString(font, title, cx - font.width(title) / 2, y0 + 27, Q_CYAN, true);
-        // the goals
-        String[] keys = {"sprint", "kills", "crouch", "jumps"};
-        int gy = y0 + 42;
-        for (int i = 0; i < keys.length && i < q.goals().length; i++) {
-            int have = Math.min(q.progress()[i], q.goals()[i]), need = q.goals()[i];
-            boolean ok = have >= need;
-            int ry = gy + i * 19;
-            int c = ok ? Q_GREEN : Q_PALE;
-            g.drawString(font, (ok ? "\u2714 " : "\u2022 ") + Component.translatable("system.dusklegion.task." + keys[i]).getString(), x0 + 12, ry, c, false);
-            String n = have + " / " + need;
-            g.drawString(font, n, x1 - 12 - font.width(n), ry, c, false);
-            int bx = x0 + 12, bw = x1 - x0 - 24;
-            g.fill(bx, ry + 10, bx + bw, ry + 13, 0x60000000);
-            g.fill(bx, ry + 10, bx + Math.round(bw * Math.min(1.0F, have / (float) Math.max(1, need))), ry + 13, ok ? Q_GREEN : Q_CYAN);
+        Component title = Component.translatable("screen.dusklegion.quests_title");
+        g.drawString(font, title, cx - font.width(title) / 2, y0 + 25, Q_CYAN, true);
+        int cy = y0 + 37, inner = x1 - x0 - 24;
+        for (com.dusklegion.network.QuestPacket.Entry e : q.quests()) {
+            boolean ok = e.done() || e.have() >= e.need();
+            int accent = ok ? Q_GREEN : e.stars() >= 3 ? Q_GOLD : Q_CYAN;
+            // the card: a faint box, its slot and category, the title and the count
+            g.fill(x0 + 8, cy - 2, x1 - 8, cy + 38, 0x30101A2A);
+            g.fill(x0 + 8, cy - 2, x0 + 9, cy + 38, 0xA0000000 | (accent & 0xFFFFFF));
+            String tag = Component.translatable("quest.dusklegion.stars." + Math.max(1, Math.min(3, e.stars()))).getString() + "  \u00B7  "
+                    + Component.translatable("quest.dusklegion.cat." + e.cat()).getString();
+            small(g, tag.toUpperCase(java.util.Locale.ROOT), x0 + 13, cy, accent, false);
+            String n = ok ? Component.translatable("screen.dusklegion.quest_done_mark").getString() : e.have() + " / " + e.need();
+            small(g, n, x1 - 12, cy, ok ? Q_GREEN : Q_PALE, true);
+            Component name = Component.translatable("quest.dusklegion." + e.id());
+            g.drawString(font, (ok ? "\u2714 " : "") + name.getString(), x0 + 13, cy + 7, ok ? Q_GREEN : 0xFFFFFFFF, true);
+            Component desc = Component.translatable("quest.dusklegion." + e.id() + ".desc", e.need(), e.arg());
+            java.util.List<FormattedCharSequence> dl = font.split(desc, (int) ((inner - 4) / 0.75F));
+            if (!dl.isEmpty()) {
+                g.pose().pushPose();
+                g.pose().translate(x0 + 13, cy + 17, 0);
+                g.pose().scale(0.75F, 0.75F, 1.0F);
+                g.drawString(font, dl.get(0), 0, 0, Q_PALE, false);
+                g.pose().popPose();
+            }
+            // the bar
+            int bx = x0 + 13, bw = inner - 2;
+            g.fill(bx, cy + 25, bx + bw, cy + 27, 0x60000000);
+            g.fill(bx, cy + 25, bx + Math.round(bw * Math.min(1.0F, e.have() / (float) Math.max(1, e.need()))), cy + 27, ok ? Q_GREEN : accent);
+            // the reward: experience, then the item (or cash)
+            StringBuilder rw = new StringBuilder(Component.translatable("screen.dusklegion.quest_reward_xp", e.xp()).getString());
+            if (!e.item().isEmpty() && e.count() > 0) {
+                net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(e.item());
+                net.minecraft.world.item.Item item = rl == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(rl);
+                if (item != null && item != net.minecraft.world.item.Items.AIR) {
+                    net.minecraft.world.item.ItemStack st = e.tier() >= 0
+                            ? com.dusklegion.item.GateSigilItem.of(item, com.dusklegion.gate.GateTier.byIndex(e.tier())) : new net.minecraft.world.item.ItemStack(item);
+                    rw.append("   ").append(e.count()).append("\u00D7 ").append(st.getHoverName().getString());
+                }
+            }
+            if (e.cash() > 0) {
+                rw.append("   $").append(e.cash());
+            }
+            small(g, rw.toString(), x0 + 13, cy + 30, ok ? 0xFF6FAF85 : Q_GREEN, false);
+            cy += 42;
         }
-        int ly = gy + keys.length * 19 + 4;
+        int ly = cy - 1;
         g.fill(x0 + 10, ly - 3, x1 - 10, ly - 2, 0x405FD0FF);
-        // time, reward, streak
-        if (q.done()) {
-            Component done = Component.translatable("screen.dusklegion.quest_done");
-            g.drawString(font, done, cx - font.width(done) / 2, ly + 2, Q_GREEN, true);
+        if (q.allDone()) {
+            small(g, Component.translatable("screen.dusklegion.quests_all_done").getString(), x0 + 12, ly + 1, Q_GREEN, false);
         } else {
             long secs = SystemWindows.questTicksLeft() / 20L;
-            Component timeLeft = Component.translatable("screen.dusklegion.quest_time", String.format(java.util.Locale.ROOT, "%02d:%02d", secs / 60L, secs % 60L));
-            g.drawString(font, timeLeft, x0 + 12, ly + 2, secs < 120 ? Q_RED : Q_PALE, false);
-            long xp = Math.max(30L, p.need() / 4L);
-            int points = 1 + ((q.streak() + 1) % 7 == 0 ? 1 : 0);
-            Component reward = Component.translatable("screen.dusklegion.quest_reward", xp, points);
-            g.drawString(font, reward, x1 - 12 - font.width(reward), ly + 2, Q_GREEN, false);
-            Component warn = Component.translatable("system.dusklegion.quest_warn");
-            small(g, warn.getString(), x0 + 12, ly + 26, Q_RED, false);
+            String t = Component.translatable("screen.dusklegion.quests_time", String.format(java.util.Locale.ROOT, "%02d:%02d", secs / 60L, secs % 60L)).getString();
+            small(g, t, x0 + 12, ly + 1, Q_PALE, false);
+            small(g, Component.translatable("screen.dusklegion.quests_all").getString(), x0 + 12, ly + 9, Q_GREEN, false);
         }
-        small(g, Component.translatable("screen.dusklegion.quest_streak", q.streak()).getString(), x0 + 12, ly + 15, Q_PALE, false);
+        small(g, Component.translatable("screen.dusklegion.quests_days", q.days()).getString(), x1 - 12, ly + 1, Q_PALE, true);
+        small(g, Component.translatable("screen.dusklegion.quests_nopenalty").getString(), x0 + 12, ly + 17, 0xFF8FB8D0, false);
     }
 
     private void guide(GuiGraphics g) {

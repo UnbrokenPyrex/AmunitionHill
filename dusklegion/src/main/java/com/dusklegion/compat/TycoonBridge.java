@@ -16,7 +16,7 @@ import java.lang.reflect.Method;
  */
 public final class TycoonBridge {
     private static Boolean present;
-    private static Method payBounty, armedTick, armedRest, isGun, inWave, stormy, hordeIn;
+    private static Method payBounty, armedTick, armedRest, isGun, inWave, stormy, hordeIn, balance;
     private static int failed;
 
     private TycoonBridge() {
@@ -40,6 +40,7 @@ public final class TycoonBridge {
                     }
                     try {
                         stormy = api.getMethod("stormy", net.minecraft.server.MinecraftServer.class);
+                        balance = api.getMethod("balance", ServerPlayer.class);
                         hordeIn = api.getMethod("hordeIn", net.minecraft.server.MinecraftServer.class);
                     } catch (NoSuchMethodException e) {
                         DuskLegion.LOGGER.warn("Dusk Legion: this TaCZ Tycoon is older (gates do not keep to its hordes): {}", e.toString());
@@ -62,6 +63,18 @@ public final class TycoonBridge {
         } catch (ReflectiveOperationException e) {
             DuskLegion.LOGGER.warn("Dusk Legion: a gate bounty could not be paid: {}", e.toString());
             return 0L;
+        }
+    }
+
+    /** The player's Tycoon balance in cents, or -1 without Tycoon. */
+    public static long balance(ServerPlayer sp) {
+        if (!present() || balance == null) {
+            return -1L;
+        }
+        try {
+            return (long) balance.invoke(null, sp);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return -1L;
         }
     }
 

@@ -144,8 +144,12 @@ public final class Binding {
             echo.setChannelling(false);
             Profile p = DuskData.profile(player.server, player.getUUID());
             p.umbra = Math.max(0.0F, p.umbra - c.cost);
+            com.dusklegion.progress.DailyQuest.count(player, com.dusklegion.progress.QuestDef.Kind.UMBRA, null, Math.round(c.cost));
             if (level.random.nextFloat() < c.chance) {
+                net.minecraft.world.entity.EntityType<?> raisedType = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES
+                        .getValue(net.minecraft.resources.ResourceLocation.tryParse(echo.typeId()));
                 String name = Legion.bind(player, echo);
+                com.dusklegion.progress.DailyQuest.count(player, com.dusklegion.progress.QuestDef.Kind.RAISE, raisedType, 1);
                 DLNetwork.sendTo(player, new EventPacket(EventPacket.BIND_DONE, c.echo, 0, c.chance, name));
                 if (logged++ < 12) {
                     DuskLegion.LOGGER.info("Dusk Legion: {} bound {} into their legion ({}% chance)", player.getName().getString(),

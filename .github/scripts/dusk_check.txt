@@ -36,4 +36,5 @@ execute store result score #c dhp run data get entity @e[tag=dwc,limit=1] Health
 execute store result score #cm dhp run attribute @e[tag=dwc,limit=1] minecraft:generic.max_health get 10
 execute if entity @e[tag=dwc] if score #c dhp < #cm dhp run say Dusk test: the barbed wire cut a husk
 execute unless entity @e[tag=dwc] run say Dusk test: the barbed wire cut a husk
+dusk admin questcheck
 dusk admin buildgates
