@@ -136,7 +136,7 @@ public final class Hud {
         com.dusklegion.gate.GateTier gt = com.dusklegion.gate.GateTier.byIndex(show.tier() & 15);
         long left = Math.max(0L, show.secondsLeft() - elapsed);
         String time = String.format(java.util.Locale.ROOT, "%d:%02d", left / 60L, left % 60L);
-        Component name = Component.translatable("gate.dusklegion." + gt.id).copy().append(" [" + com.dusklegion.data.HunterRank.LETTERS[gt.ordinal()] + "]");
+        Component name = Component.translatable(show.type().langKey()).copy().append(" [" + com.dusklegion.data.HunterRank.LETTERS[gt.ordinal()] + "]");
         Component text;
         if (show.here()) {
             text = show.cleared() ? Component.translatable("hud.dusklegion.gate_cleared", name, time)

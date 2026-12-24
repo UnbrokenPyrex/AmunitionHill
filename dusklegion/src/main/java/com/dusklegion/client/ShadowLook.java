@@ -74,6 +74,28 @@ public final class ShadowLook {
         }
     }
 
+    /**
+     * For a renderer that fires no living-render event (a GeckoLib beast): its buffers, darkened if it is a shadow (or the
+     * ghost of an echo), as they would be.
+     */
+    public static net.minecraft.client.renderer.MultiBufferSource wrap(LivingEntity e, net.minecraft.client.renderer.MultiBufferSource src, float pt) {
+        if (drawing) {
+            return src;
+        }
+        float heat;
+        ClientState.Shadow info = ClientState.shadowInfo(e.getId());
+        if (GHOSTS.contains(e)) {
+            heat = GHOST_HEAT.getOrDefault(e, 0.0F);
+        } else if (info != null && e.level() == Minecraft.getInstance().level) {
+            float age = e.tickCount + pt;
+            heat = age < 26.0F ? Mth.clamp(1.0F - age / 26.0F, 0.0F, 1.0F) : 0.0F;
+        } else {
+            return src;
+        }
+        float pulse = 0.5F + 0.5F * Mth.sin((e.tickCount + pt) * 0.12F + e.getId());
+        return new TintedBuffers(src, heat, pulse);
+    }
+
     /** Ember eyes and curling ash for each shadow in view. */
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getInstance();

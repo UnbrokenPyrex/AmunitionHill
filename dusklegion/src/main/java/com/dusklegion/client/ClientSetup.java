@@ -23,6 +23,7 @@ public final class ClientSetup {
     public static void setup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
         ShadowLook.register();
         CallingMarks.register();
+        GateAmbience.register();
     }
 
     @SubscribeEvent
@@ -76,6 +77,7 @@ public final class ClientSetup {
                 new com.dusklegion.client.boss.NhaalModel(ctx.bakeLayer(NHAAL)), "nhaal", 1.6F, 1.2F));
         event.registerEntityRenderer(DLEntities.GATE_WATCHER.get(), com.dusklegion.client.boss.WatcherRenderer::new);
         event.registerEntityRenderer(DLEntities.CHOIR_ORB.get(), com.dusklegion.client.boss.ChoirOrbRenderer::new);
+        DLEntities.BEASTS.forEach((k, t) -> event.registerEntityRenderer(t.get(), ctx -> new com.dusklegion.client.beast.BeastRenderer(ctx, k)));
         MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             ClientState.clear();
             SystemWindows.clear();

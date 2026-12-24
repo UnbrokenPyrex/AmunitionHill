@@ -196,13 +196,15 @@ def main():
         q('rank_d', 2, 6, 'minecraft:iron_sword', 'D-Rank', ['Reach level 10.'], ['through_gate'], [A('hunter_d')], [{'type': 'item', 'item': 'dusklegion:return_shard', 'count': 1}]),
         q('amber', 4, 4, 'dusklegion:amber_core', 'Amber Gate', ['Clear an Amber gate (level 15+).'], ['first_clear'], [A('gate_amber')], [{'type': 'cash', 'count': 1500}]),
         q('rank_c', 4, 6, 'minecraft:golden_sword', 'C-Rank', ['Reach level 20.'], ['rank_d'], [A('hunter_c')], [{'type': 'cash', 'count': 1000}]),
-        q('crimson', 6, 4, 'dusklegion:crimson_core', 'Crimson Gate', ['Clear a Crimson gate (level 30+). Its master is Varkath, the Red Maw.'], ['amber'], [A('gate_crimson')], [{'type': 'cash', 'count': 4000}]),
+        q('crimson', 6, 4, 'dusklegion:crimson_core', 'Crimson Gate', ['Clear a Crimson gate (level 30+). Five kinds of gate wear the colour, each with its own master.'], ['amber'], [A('gate_crimson')], [{'type': 'cash', 'count': 4000}]),
         q('rank_b', 6, 6, 'minecraft:diamond_sword', 'B-Rank', ['Reach level 35.'], ['rank_c'], [A('hunter_b')], [{'type': 'item', 'item': 'dusklegion:return_shard', 'count': 2}]),
         q('violet', 8, 4, 'dusklegion:violet_core', 'Violet Gate', ['Clear a Violet gate (level 50+).'], ['crimson'], [A('gate_violet')], [{'type': 'cash', 'count': 10000}]),
         q('rank_a', 8, 6, 'minecraft:netherite_sword', 'A-Rank', ['Reach level 50.'], ['rank_b'], [A('hunter_a')], [{'type': 'cash', 'count': 5000}]),
-        q('black', 10, 4, 'dusklegion:black_core', 'The Black Gate', ['Clear a Black gate (level 70+) and fell Nhaal, Who Waits Below.'], ['violet'], [A('gate_black')], [{'type': 'cash', 'count': 25000}]),
+        q('black', 10, 4, 'dusklegion:black_core', 'The Black Gate', ['Clear a Black gate (level 70+) and fell its master: Nhaal, Who Waits Below, or one of the four who rule the other Black gates.'], ['violet'], [A('gate_black')], [{'type': 'cash', 'count': 25000}]),
         q('gate_forged', 12, 4, 'tacztycoon:legendary_core', 'Gate-Forged', ['Four Violet and four Black cores round a scrap of netherite make a Legendary Core: the deepest gates arm you for the Legendary guns.'], ['black'], [{'type': 'item', 'item': 'tacztycoon:legendary_core', 'count': 1}], [{'type': 'cash', 'count': 5000}]),
         q('rank_s', 10, 6, 'minecraft:nether_star', 'S-Rank', ['Reach level 70.'], ['rank_a'], [A('hunter_s')], [{'type': 'cash', 'count': 20000}]),
+        q('gate_beasts', 4, 2, 'dusklegion:ectoplasm', 'Gate Beasts', ['The gates have beasts of their own, and most leave a trophy. Bring one back: the market buys them, and one held in your off hand tunes a Gate Compass to the kinds of gate its beast comes from.'], ['first_cores'], [{'type': 'item', 'item': '#dusklegion:trophies', 'count': 1}], [{'type': 'item', 'item': 'dusklegion:gate_compass', 'count': 1}]),
+        q('trophy_hunter', 6, 2, 'dusklegion:drake_scale', 'Trophy Hunter', ['Bring back ten trophies of the gates\' beasts: Ectoplasm, Ember Hearts, Frost Cores, Drake Scales...'], ['gate_beasts'], [{'type': 'item', 'item': '#dusklegion:trophies', 'count': 10}], [{'type': 'cash', 'count': 2500}]),
     ]
     write(os.path.join(DATA, 'tycoon_quests', 'hunter.json'), {'id': 'hunter', 'title': "The Hunter's Path", 'icon': 'dusklegion:black_core', 'order': 60, 'quests': quests})
 

@@ -24,6 +24,7 @@ public class GateEntity extends Entity {
     private static final EntityDataAccessor<Integer> TIER = SynchedEntityData.defineId(GateEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> EXIT = SynchedEntityData.defineId(GateEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> CLEARED = SynchedEntityData.defineId(GateEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(GateEntity.class, EntityDataSerializers.INT);
     public int gateId;
 
     public GateEntity(EntityType<? extends GateEntity> type, Level level) {
@@ -37,6 +38,29 @@ public class GateEntity extends Entity {
         entityData.define(TIER, 0);
         entityData.define(EXIT, false);
         entityData.define(CLEARED, false);
+        entityData.define(KIND, -1);
+    }
+
+    /** Its kind of gate (null for one from before there were kinds). */
+    @javax.annotation.Nullable
+    public GateType kind() {
+        int k = entityData.get(KIND);
+        return k < 0 ? null : GateType.byIndex(k);
+    }
+
+    public void setKind(GateType t) {
+        entityData.set(KIND, t.ordinal());
+    }
+
+    /** The colour of its swirl: its kind's, brightened, or its rank's. */
+    public int swirlColor() {
+        GateType k = kind();
+        if (k == null) {
+            return tier().color;
+        }
+        int a = tier().color, b = k.fog;
+        int r = ((a >> 16 & 255) * 5 + (b >> 16 & 255) * 3) / 8, g = ((a >> 8 & 255) * 5 + (b >> 8 & 255) * 3) / 8, bl = ((a & 255) * 5 + (b & 255) * 3) / 8;
+        return r << 16 | g << 8 | bl;
     }
 
     public GateTier tier() {
@@ -75,7 +99,7 @@ public class GateEntity extends Entity {
 
     /** Motes drawn into the gate along its rim, ash drifting off it, and a low hum close by. */
     private void ambience() {
-        int c = tier().color;
+        int c = swirlColor();
         Vector3f col = new Vector3f(((c >> 16) & 255) / 255.0F, ((c >> 8) & 255) / 255.0F, (c & 255) / 255.0F);
         double yaw = Math.toRadians(getYRot());
         double ax = Math.cos(yaw), az = Math.sin(yaw);
@@ -129,6 +153,10 @@ public class GateEntity extends Entity {
         setTier(GateTier.byIndex(t.getInt("Tier")));
         setExit(t.getBoolean("Exit"));
         setCleared(t.getBoolean("Cleared"));
+        GateType k = GateType.byId(t.getString("Kind"));
+        if (k != null) {
+            setKind(k);
+        }
     }
 
     @Override
@@ -137,5 +165,8 @@ public class GateEntity extends Entity {
         t.putInt("Tier", tier().ordinal());
         t.putBoolean("Exit", isExit());
         t.putBoolean("Cleared", isCleared());
+        if (kind() != null) {
+            t.putString("Kind", kind().id);
+        }
     }
 }

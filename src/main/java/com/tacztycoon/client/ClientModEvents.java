@@ -98,7 +98,7 @@ public final class ClientModEvents {
 
     @SubscribeEvent
     public static void onRegisterParticles(net.minecraftforge.client.event.RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(com.tacztycoon.registry.ModParticles.AIM_LASER.get(), com.tacztycoon.client.particle.WarningParticle.Laser::new);
+        event.registerSpriteSet(com.tacztycoon.registry.ModParticles.AIM_ALERT.get(), com.tacztycoon.client.particle.WarningParticle.Alert::new);
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.AIM_LOCK.get(), com.tacztycoon.client.particle.WarningParticle.Lock::new);
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.DANGER_RING.get(), com.tacztycoon.client.particle.WarningParticle.Ring::new);
         event.registerSpriteSet(com.tacztycoon.registry.ModParticles.TRACER.get(), com.tacztycoon.client.particle.WarningParticle.Tracer::new);

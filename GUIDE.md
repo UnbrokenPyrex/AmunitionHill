@@ -513,7 +513,7 @@ Four vehicles: buy a kit from the Shopkeeper (Vehicles tab) or build it far chea
 - **Fight**: the gunner (or the driver while the gunner seat is empty) aims with the mouse: left click fires the main gun, right click the coaxial MG. The tank commander works the roof MG. Crew in armoured seats are safe from bullets and blasts.
 - **Fuel**: right-click with a Fuel Canister or a diesel, gasoline or biodiesel bucket from Create Diesel Generators, Immersive Petroleum, PneumaticCraft or Immersive Engineering. `vehicles.fuelUse = 0` turns fuel off.
 - **Ammo and repairs**: right-click with Tank Shells, Autocannon Rounds or Heavy MG Belts to load (sneak: the whole stack); the crew also reload from their own inventory. A Vehicle Repair Kit restores a quarter of the armour.
-- **Zombie vehicles**: from horde night 21 (`vehicles.enemyVehiclesFromNight`) zombie crews bring technicals, then utility trucks, APCs and on the last wave a tank. They telegraph every shot with the red laser like the armed undead. Wreck them for parts.
+- **Zombie vehicles**: from horde night 21 (`vehicles.enemyVehiclesFromNight`) zombie crews bring technicals, then utility trucks, APCs and on the last wave a tank. They telegraph every shot with the red alert icon like the armed undead. Wreck them for parts.
 
 | Vehicle | Build cost (Vehicle Bay) | Shop price | Shop rank |
 |---|---|---|---|

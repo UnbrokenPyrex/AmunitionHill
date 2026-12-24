@@ -14,6 +14,8 @@ import net.minecraft.resources.ResourceLocation;
 public class BossRenderer<T extends GateBoss, M extends HierarchicalModel<T>> extends MobRenderer<T, M> {
     private final ResourceLocation texture;
     private final float scale;
+    private final java.util.Map<String, ResourceLocation> skins = new java.util.HashMap<>();
+    private final java.util.Map<String, RenderType> glows = new java.util.HashMap<>();
 
     public BossRenderer(EntityRendererProvider.Context ctx, M model, String name, float scale, float shadow) {
         super(ctx, model, shadow);
@@ -25,12 +27,29 @@ public class BossRenderer<T extends GateBoss, M extends HierarchicalModel<T>> ex
             public RenderType renderType() {
                 return glow;
             }
+
+            @Override
+            public void render(PoseStack ps, net.minecraft.client.renderer.MultiBufferSource buffers, int light, T e, float limb, float limbAmt, float pt,
+                               float age, float yaw, float pitch) {
+                String skin = e.skin();
+                if (skin.isEmpty()) {
+                    super.render(ps, buffers, light, e, limb, limbAmt, pt, age, yaw, pitch);
+                    return;
+                }
+                RenderType rt = glows.computeIfAbsent(skin, s -> RenderType.eyes(DuskLegion.id("textures/entity/boss/skin/" + s + "_glow.png")));
+                this.getParentModel().renderToBuffer(ps, buffers.getBuffer(rt), 15728640, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
+                        1.0F, 1.0F, 1.0F, 1.0F);
+            }
         });
     }
 
     @Override
     public ResourceLocation getTextureLocation(T entity) {
-        return this.texture;
+        String skin = entity.skin();
+        if (skin.isEmpty()) {
+            return this.texture;
+        }
+        return skins.computeIfAbsent(skin, s -> DuskLegion.id("textures/entity/boss/skin/" + s + ".png"));
     }
 
     @Override

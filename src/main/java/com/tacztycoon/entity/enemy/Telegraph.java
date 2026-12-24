@@ -5,12 +5,14 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /**
  * The warnings the armed undead give before they hurt you, so a player who watches and listens can always get out of
- * the way: a red laser while they aim, a flash at the muzzle when the aim locks, a ring on the ground where an arc
- * will strike. Sent to every player within 96 blocks (further than normal particles), so a marksman's laser shows too.
+ * the way: a small red alert icon over them while they aim (with the click of a safety going to fire), flashing with a
+ * glint at the muzzle when the aim locks, and a ring on the ground where an arc will strike. Sent to every player within
+ * 96 blocks (further than normal particles), so a marksman's warning shows too.
  */
 public final class Telegraph {
     private static final double RANGE = 96.0D;
@@ -18,24 +20,18 @@ public final class Telegraph {
     private Telegraph() {
     }
 
-    /** The point a little in front of the mob's eyes that its laser starts from. */
+    /** The point a little in front of the mob's eyes: where the glint shows when its aim locks. */
     public static Vec3 muzzle(TycoonEnemy mob) {
         return mob.getEyePosition().add(mob.getLookAngle().scale(0.45D)).add(0, -0.12D, 0);
     }
 
-    public static void laser(ServerLevel level, Vec3 from, Vec3 to, boolean locked) {
-        Vec3 d = to.subtract(from);
-        double len = d.length();
-        if (len < 0.5D) {
-            return;
-        }
-        double step = locked ? 0.3D : 0.45D;
-        int n = (int) Math.min(140, len / step);
-        ParticleOptions dot = locked ? ModParticles.AIM_LOCK.get() : ModParticles.AIM_LASER.get();
-        for (int i = 1; i <= n; i++) {
-            Vec3 p = from.add(d.scale(i / (double) n));
-            send(level, dot, p, 1, 0.0D, 0.0D);
-        }
+    /** The red alert icon over something taking aim (sent every other tick while it aims; each one lasts 4 ticks). */
+    public static void alert(ServerLevel level, Entity shooter, boolean locked) {
+        alert(level, new Vec3(shooter.getX(), shooter.getY() + shooter.getBbHeight() + 0.55D, shooter.getZ()), locked);
+    }
+
+    public static void alert(ServerLevel level, Vec3 at, boolean locked) {
+        send(level, locked ? ModParticles.AIM_LOCK.get() : ModParticles.AIM_ALERT.get(), at, 1, 0.0D, 0.0D);
     }
 
     /** The bright flash at the muzzle when the aim locks: the shot follows 0.4 s later. */

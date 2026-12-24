@@ -16,6 +16,8 @@ import java.util.UUID;
 public class Dungeon {
     public int id;
     public GateTier tier = GateTier.PALE;
+    /** Which of its rank's five kinds of gate this is: how it is built, what lives there, who rules it. */
+    public GateType type = GateType.PALE_CRYPT;
     public long seed;
     /** Where the gate stands in the world, and in which dimension. */
     public BlockPos gatePos = BlockPos.ZERO;
@@ -92,7 +94,7 @@ public class Dungeon {
 
         /** The room's floor space (where a player counts as inside). */
         public AABB inside() {
-            return new AABB(minX + 0.3D, floorY + 1, minZ + 0.3D, maxX + 0.7D, floorY + height, maxZ + 0.7D);
+            return new AABB(minX + 0.3D, floorY - 0.5D, minZ + 0.3D, maxX + 0.7D, floorY + height, maxZ + 0.7D);
         }
 
         public BlockPos centre() {
@@ -207,6 +209,7 @@ public class Dungeon {
         CompoundTag t = new CompoundTag();
         t.putInt("Id", id);
         t.putInt("Tier", tier.ordinal());
+        t.putString("Type", type.id);
         t.putInt("Omens", omens);
         t.putLong("Seed", seed);
         t.putLong("GatePos", gatePos.asLong());
@@ -238,6 +241,8 @@ public class Dungeon {
         Dungeon d = new Dungeon();
         d.id = t.getInt("Id");
         d.tier = GateTier.byIndex(t.getInt("Tier"));
+        GateType gt = GateType.byId(t.getString("Type"));
+        d.type = gt != null && gt.tier == d.tier ? gt : GateType.original(d.tier);
         d.omens = t.getInt("Omens");
         d.seed = t.getLong("Seed");
         d.gatePos = BlockPos.of(t.getLong("GatePos"));

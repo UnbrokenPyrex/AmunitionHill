@@ -151,32 +151,37 @@ class Canvas:
 
 
 # ---------------------------------------------------------------- gun parts
-def _old16_barrel(long=True):
+def barrel(long=True):
+    """A rifle barrel on the diagonal: the chamber block at the breech, the tube with a front sight post, a vented muzzle
+    brake at the end."""
     cv = Canvas()
-    start, end = (-10, 10) if long else (-8, 8)
-    shade = {13: 'h', 14: 'l', 15: 'm', 16: 'd'}
+    lo, hi = (-11, 11) if long else (-8, 8)
     for y in range(SIZE):
         for x in range(SIZE):
-            s = x - y          # position along the tube (bottom-left -> top-right)
-            p = x + y          # offset across the tube
-            if not (start <= s <= end):
-                continue
-            c = shade.get(p)
-            # chamber block at the rear
-            if s <= start + 3 and 12 <= p <= 17:
-                c = {12: 'B', 13: 'B', 14: 'A', 15: 'A', 16: 'a', 17: 'a'}[p]
-            # front sight post + muzzle crown
-            if s == end - 3 and p == 12:
-                c = 'l'
-            if s >= end - 1 and 12 <= p <= 17:
+            s = x - y          # along the barrel (breech bottom-left, muzzle top-right)
+            p = x + y          # across it (13 its top edge, 16 its underside)
+            c = None
+            if lo <= s <= lo + 5 and 11 <= p <= 18:
+                # the chamber block: lit top-left, shadowed underneath, a dark seam where it meets the tube
+                c = 'B' if p <= 12 else 'A' if p <= 16 else 'a'
+                if s == lo + 5:
+                    c = 'k' if 13 <= p <= 16 else 'a'
+            elif lo + 6 <= s <= hi - 4 and 13 <= p <= 16:
+                c = {13: 'h', 14: 'l', 15: 'm', 16: 'd'}[p]
+            elif hi - 3 <= s <= hi and 12 <= p <= 17:
+                # the muzzle brake: wider, with vents cut through it
                 c = {12: 'h', 13: 'l', 14: 'l', 15: 'm', 16: 'd', 17: 'd'}[p]
+                if s in (hi - 2, hi) and p in (12, 17):
+                    c = 'k'
+            if s == hi - 6 and p in (11, 12):
+                c = 'h' if p == 11 else 'l'   # the front sight post
             if c:
                 cv.set(x, y, c)
     cv.outline()
     return cv
 
 
-def _old16_receiver():
+def receiver():
     cv = Canvas()
     cv.rect(1, 4, 14, 9, fill='m')
     for x in range(2, 14):
@@ -211,7 +216,7 @@ TRIGGER_ROWS = [
 ]
 
 
-def _old16_trigger_group():
+def trigger_group():
     cv = Canvas()
     cv.ascii(TRIGGER_ROWS)
     cv.outline()
@@ -238,7 +243,7 @@ STOCK_ROWS = [
 ]
 
 
-def _old16_stock():
+def stock():
     cv = Canvas()
     cv.ascii(STOCK_ROWS)
     cv.set(12, 9, 'd'); cv.set(13, 9, 'd'); cv.set(13, 8, 'm')   # metal attachment tang
@@ -306,9 +311,6 @@ POWDER_ROWS = [
 
 
 def from_rows(rows, auto_outline=False, gem=False):
-    hd = _from_rows_32(rows, auto_outline, gem)
-    if hd is not None:
-        return hd
     cv = Canvas()
     cv.ascii(rows)
     if auto_outline:
@@ -347,7 +349,7 @@ def cylinder(cv, x, top, w, h, open_top=False, tip=0, tip_char=None, band=None, 
     return cv
 
 
-def _old16_casings(kind):
+def casings(kind):
     cv = Canvas()
     if kind == 'pistol':
         for (x, top) in [(2, 7), (6, 5), (10, 8)]:
@@ -362,7 +364,7 @@ def _old16_casings(kind):
     return cv
 
 
-def _old16_shotgun_hulls():
+def shotgun_hulls():
     cv = Canvas()
     for (x, top) in [(2, 5), (6, 3), (10, 6)]:
         cylinder(cv, x, top, 3, 8, open_top=True)
@@ -383,7 +385,7 @@ BULLET_SHAPES = {
 }
 
 
-def _old16_bullets(shape, band=None):
+def bullets(shape, band=None):
     cv = Canvas()
     w, h, tip, positions = BULLET_SHAPES[shape]
     for (x, top) in positions:
@@ -392,7 +394,7 @@ def _old16_bullets(shape, band=None):
     return cv
 
 
-def _old16_buckshot():
+def buckshot():
     cv = Canvas()
     balls = [(3, 9), (7, 8), (11, 9), (5, 11), (9, 11), (5, 6), (9, 5)]
     for (x, y) in balls:
@@ -402,7 +404,7 @@ def _old16_buckshot():
     return cv
 
 
-def _old16_incomplete_cartridge():
+def incomplete_cartridge():
     cv = Canvas()
     cylinder(cv, 6, 6, 4, 8, open_top=True)
     cv.outline()
@@ -1131,13 +1133,13 @@ BUCKET_ROWS = [
 ]
 
 
-def _old16_raw_chunk():
+def raw_chunk():
     cv = Canvas()
     cv.ascii(RAW_ROWS)
     return cv
 
 
-def _old16_nugget():
+def nugget():
     cv = Canvas()
     cv.ascii(NUGGET_ROWS, 0, 2)
     return cv
@@ -1719,7 +1721,7 @@ def _bands(p, lo, hi, names):
     return names[min(len(names) - 1, int(t * len(names)))]
 
 
-def barrel():
+def _hd_barrel():
     """A rifle barrel, rear bottom-left to muzzle top-right: breech block, fluted tube, gas block with a sight post,
     and a ported muzzle brake."""
     cv = Canvas(32)
@@ -1755,7 +1757,7 @@ def barrel():
     return cv
 
 
-def receiver():
+def _hd_receiver():
     """An AR-style receiver, muzzle to the right: rail, charging handle, forward assist, ejection port with the bolt,
     magwell, trigger guard and a raked pistol grip."""
     cv = Canvas(32)
@@ -1796,7 +1798,7 @@ def receiver():
     return cv
 
 
-def trigger_group():
+def _hd_trigger_group():
     """A drop-in trigger pack: housing with pins, hammer, curved trigger blade and a coiled spring."""
     cv = Canvas(32)
     cv.rect(4, 10, 27, 18, fill='m')
@@ -1819,7 +1821,7 @@ def trigger_group():
     return cv
 
 
-def stock():
+def _hd_stock():
     """A stock in the tier's furniture: buffer tube and castle nut, cheek riser, adjustment lever, ribbed butt pad,
     sling slot."""
     cv = Canvas(32)
@@ -1931,7 +1933,7 @@ def cylinder32(cv, x, top, w, h, open_top=False, tip=0, band=None, rim=True):
     return cv
 
 
-def casings(kind):
+def _hd_casings(kind):
     cv = Canvas(32)
     spots = {'pistol': [(3, 15, 6, 10), (13, 11, 6, 10), (23, 17, 6, 10)],
              'rifle': [(3, 10, 6, 17), (13, 6, 6, 17), (23, 12, 6, 17)],
@@ -1945,7 +1947,7 @@ def casings(kind):
     return cv
 
 
-def shotgun_hulls():
+def _hd_shotgun_hulls():
     cv = Canvas(32)
     for (x, top) in [(3, 10), (13, 6), (23, 12)]:
         cylinder32(cv, x, top, 6, 16, open_top=True, rim=False)
@@ -1967,7 +1969,7 @@ BULLET_SHAPES32 = {
 }
 
 
-def bullets(shape, band=None):
+def _hd_bullets(shape, band=None):
     cv = Canvas(32)
     w, h, tip, positions = BULLET_SHAPES32[shape]
     for (x, top) in positions:
@@ -1978,7 +1980,7 @@ def bullets(shape, band=None):
     return cv
 
 
-def buckshot():
+def _hd_buckshot():
     cv = Canvas(32)
     for (x, y) in [(7, 19), (15, 17), (23, 19), (11, 23), (19, 23), (11, 12), (19, 11)]:
         cv.disc(x, y, 3.2)
@@ -1986,14 +1988,14 @@ def buckshot():
     return cv
 
 
-def incomplete_cartridge():
+def _hd_incomplete_cartridge():
     cv = Canvas(32)
     cylinder32(cv, 12, 11, 8, 17, open_top=True)
     cv.outline()
     return cv
 
 
-def nugget():
+def _hd_nugget():
     cv = Canvas(32)
     for (x, y, r) in [(12, 17, 4.2), (19, 15, 3.6), (16, 21, 3.4), (22, 21, 2.6)]:
         cv.disc(x, y, r)
@@ -2001,7 +2003,7 @@ def nugget():
     return cv
 
 
-def raw_chunk():
+def _hd_raw_chunk():
     cv = Canvas(32)
     cv.poly([(8, 9), (19, 6), (26, 12), (27, 22), (18, 27), (7, 24), (4, 15)],
             lambda x, y: 'h' if x + y < 22 else 'l' if x + y < 32 else 'm' if x + y < 42 else 'd')
@@ -2039,7 +2041,7 @@ def _fuse(cv, cx, top):
         cv.set(cx + 6 + dx, top - 2 + dy, 'B' if dy < 0 else 'A')   # ring
 
 
-def grenade(kind):
+def _hd_grenade(kind):
     cv = Canvas(32)
     if kind == 'frag':
         for y in range(10, 31):
@@ -2088,7 +2090,7 @@ def _shade_fill(cv, test, x0, y0, x1, y1, names='hlmmmd', tilt=(1.0, 1.0)):
                 cv.set(x, y, names[min(len(names) - 1, int(t * len(names)))])
 
 
-def armor_icon(kind):
+def _hd_armor_icon(kind):
     cv = Canvas(32)
     if kind == 'helmet':
         # ballistic helmet: dome, rim, side rails, NVG shroud, chin straps
@@ -2147,7 +2149,7 @@ def armor_icon(kind):
     return cv
 
 
-def optic_lens():
+def _hd_optic_lens():
     """A ground lens in its ring: glassy gradient, two reflections, a bevelled rim."""
     cv = Canvas(32)
     cv.disc(16, 16, 11.5, ('h', 'l', 'l', 'm', 'd'))
@@ -2165,7 +2167,7 @@ def optic_lens():
     return cv
 
 
-def recoil_spring():
+def _hd_recoil_spring():
     """A coil spring seen from the side, slanting, each turn shaded front to back."""
     cv = Canvas(32)
     for i in range(9):
@@ -2180,7 +2182,7 @@ def recoil_spring():
     return cv
 
 
-def legendary_core():
+def _hd_legendary_core():
     """A glowing core in a gold cage."""
     cv = Canvas(32)
     cv.disc(16, 16, 13, ('B', 'A', 'A', 'B'))
@@ -2196,7 +2198,7 @@ def legendary_core():
     return cv
 
 
-def chip(symbol):
+def _hd_chip(symbol):
     """A circuit board: gold pins, traces, a black die with the symbol."""
     cv = Canvas(32)
     cv.rect(4, 8, 27, 23, fill='g', hi='G', lo='o')
@@ -2215,7 +2217,7 @@ def chip(symbol):
     return cv
 
 
-def machine_frame():
+def _hd_machine_frame():
     """A welded steel frame: corner gussets with bolts, diagonal braces."""
     cv = Canvas(32)
     for i in range(4, 28):
@@ -2232,7 +2234,7 @@ def machine_frame():
     return cv
 
 
-def recoil_spring():
+def _hd_recoil_spring():
     """A coil spring lying diagonally: the near half of each turn lit, the far half dark."""
     import math as _m
     cv = Canvas(32)
@@ -2287,7 +2289,7 @@ def blood_moon():
     return Image.fromarray(img, 'RGBA')
 
 
-def intel_dossier():
+def _hd_intel_dossier():
     """A manila folder with papers sticking out, a red CLASSIFIED stamp and a paper clip."""
     cv = Canvas(32)
     # papers behind
@@ -2307,7 +2309,7 @@ def intel_dossier():
     return cv
 
 
-def evac_codes():
+def _hd_evac_codes():
     """A military keycard: dark card, red stripe, gold contact chip, a code strip."""
     cv = Canvas(32)
     cv.rect(3, 8, 28, 24, fill='m', hi='l', lo='d')
@@ -2321,7 +2323,7 @@ def evac_codes():
     return cv
 
 
-def last_stand_medal():
+def _hd_last_stand_medal():
     """A gold star medal hanging from a striped ribbon."""
     import math as _m
     cv = Canvas(32)
@@ -2344,7 +2346,7 @@ def last_stand_medal():
     return cv
 
 
-def quest_log():
+def _hd_quest_log():
     """The Field Ops tablet: a rugged dark case, a green screen with a quest map (nodes and links), a red status light."""
     cv = Canvas(32)
     cv.rect(3, 4, 28, 27, fill='m', hi='l', lo='d')          # case
@@ -2363,3 +2365,123 @@ def quest_log():
         cv.set(x, 25, 'd')
     cv.outline()
     return cv
+
+
+def aim_alert(locked=False):
+    """The red warning sign with a white "!" that hangs over an armed undead while it aims (white-rimmed once locked)."""
+    rows = [
+        ".......oo.......",
+        "......orRo......",
+        "......orRo......",
+        ".....orRRso.....",
+        ".....orwwso.....",
+        "....orRwwRso....",
+        "....orRwwRso....",
+        "...orRRwwRRso...",
+        "...orRRwwRRso...",
+        "..orRRRwwRRRso..",
+        "..orRRRRRRRRso..",
+        ".orRRRRwwRRRRso.",
+        ".orrrrrwwrrrrso.",
+        "oooooooooooooooo",
+        "................",
+        "................",
+    ]
+    cols = {'o': '#fff4c8' if locked else '#3a0505', 'r': '#c81414', 'R': '#f03a2c' if not locked else '#ff6a50',
+            's': '#8e0c0c', 'w': '#ffffff'}
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in cols:
+                img.putpixel((x, y + 1), hexc(cols[ch]))
+    return img
+
+
+# =====================================================================================================================
+# 16 px finishing: Tinkers' casts, and sprites first drawn at 32 px brought down to 16 by their shade letters
+# =====================================================================================================================
+def cast_of(part):
+    """A Tinkers' cast: a gold plate with the part's shape pressed into it. The hollow is darker than the plate, its far
+    walls lit and its near walls in shadow (the other way round to a raised shape), so it reads as an impression."""
+    src = part
+    hole = [[src.get(x, y) not in ('.', 'o') for x in range(SIZE)] for y in range(SIZE)]
+    cv = Canvas()
+    corner = {(1, 1), (14, 1), (1, 14), (14, 14)}
+    for y in range(1, 15):
+        for x in range(1, 15):
+            if (x, y) in corner:
+                continue
+            c = 'm'
+            if x <= 2 or y <= 2:
+                c = 'l'
+            if x >= 13 or y >= 13:
+                c = 'd'
+            if (x, y) in ((2, 2), (3, 2), (2, 3)):
+                c = 'h'
+            cv.set(x, y, c)
+    for y in range(1, 15):
+        for x in range(1, 15):
+            if not hole[y][x]:
+                continue
+            up = y > 0 and hole[y - 1][x]
+            left = x > 0 and hole[y][x - 1]
+            down = y < SIZE - 1 and hole[y + 1][x]
+            right = x < SIZE - 1 and hole[y][x + 1]
+            if not up or not left:
+                c = 'k'          # the near wall, in shadow
+            elif not down or not right:
+                c = 'h'          # the far wall, catching the light
+            else:
+                c = 'd'          # the floor of the hollow
+            cv.set(x, y, c)
+    cv.outline()
+    return cv
+
+
+def down16(big):
+    """A 32 px canvas at 16: each 2x2 block takes its commonest shade (an outline only where the block is all outline),
+    filled where at least two of its four pixels are; then a clean one-pixel outline round the shape."""
+    order = 'hlmdkaABwWXrRgGpPq'
+    cv = Canvas()
+    had_outline = any(c == 'o' for row in big.px for c in row)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            cells = [big.get(2 * x + dx, 2 * y + dy) for dy in (0, 1) for dx in (0, 1)]
+            solid = [c for c in cells if c != '.']
+            if len(solid) < 2:
+                continue
+            inner = [c for c in solid if c != 'o']
+            if not inner:
+                cv.set(x, y, 'o')
+                continue
+            best = max(set(inner), key=lambda c: (inner.count(c), -order.find(c) if c in order else -99))
+            cv.set(x, y, best)
+    if had_outline:
+        for y in range(SIZE):
+            for x in range(SIZE):
+                if cv.get(x, y) in ('.', 'o'):
+                    continue
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    if cv.get(x + dx, y + dy) == '.':
+                        break
+                else:
+                    continue
+                # an edge pixel: keep the shape's own colour, the outline goes round it
+        cv.outline()
+    return cv
+
+
+def intel_dossier():
+    return down16(_hd_intel_dossier())
+
+
+def evac_codes():
+    return down16(_hd_evac_codes())
+
+
+def last_stand_medal():
+    return down16(_hd_last_stand_medal())
+
+
+def quest_log():
+    return down16(_hd_quest_log())

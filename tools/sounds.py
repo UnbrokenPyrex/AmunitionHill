@@ -632,7 +632,8 @@ SOUNDS = {
     'wrench': wrench, 'turret_target': turret_target, 'turret_reload': turret_reload, 'sale': sale, 'rank_up': rank_up,
     'order_complete': order_complete, 'prestige': prestige, 'horde_siren': horde_siren, 'boss_roar': boss_roar,
     'shock_zap': shock_zap, 'void_blink': void_blink, 'soul_wail': soul_wail, 'drafting': drafting,
-    'enemy_aim': enemy_aim, 'enemy_lock': enemy_lock, 'enemy_callout': enemy_callout,
+    'enemy_lock': enemy_lock,  # enemy_aim: a real safety-to-fire click (tools/gun_sounds.py)
+    'enemy_callout': enemy_callout,
     'engine_diesel': engine_diesel, 'engine_tank': engine_tank, 'tank_cannon': tank_cannon, 'autocannon': autocannon,
     'vehicle_mg': vehicle_mg, 'heli_rotor': heli_rotor,
     'jet_flyby': jet_flyby, 'artillery_incoming': artillery_incoming, 'airstrike_blast': airstrike_blast,

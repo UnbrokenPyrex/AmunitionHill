@@ -1,7 +1,7 @@
 """Item icons for the vehicle items, rendered from small 3D models with the same painter as the vehicles.
 
-Each icon is drawn at 4x size with a transparent background, shrunk to 32x32 and given a thin dark outline, so the
-parts, ammunition and vehicle kits match the detailed vehicles instead of flat pixel art.
+Each icon is drawn at 8x size with a transparent background, shrunk to 16x16 (Minecraft's item size), cut to a small
+palette and given a thin dark outline, so the parts, ammunition and vehicle kits read as pixel art of the vehicles.
 
     python3 tools/vehicle_icons.py   # writes previews of every icon to /tmp/vehicle_icons/
 """
@@ -17,10 +17,10 @@ from vehicles3d import (Mesh, box, cbox, lathe, cylinder, tube, bolt_row, wheel,
                         rot_matrix)
 import vehicle_models as VM  # noqa: E402
 
-SS = 4  # supersampling
+SS = 8  # supersampling
 
 
-def render_icon(parts, tex, size=32, yaw=-38, pitch=26, fov=22, margin=0.06, light=None):
+def render_icon(parts, tex, size=16, yaw=-38, pitch=26, fov=22, margin=0.06, light=None):
     """parts: [(faces, uvs, 4x4)]. Returns an RGBA PIL image of size x size."""
     W = size * SS
     texarr = np.asarray(tex.convert('RGB'), dtype=np.float64)
@@ -100,7 +100,7 @@ def render_icon(parts, tex, size=32, yaw=-38, pitch=26, fov=22, margin=0.06, lig
     # edge darkening: pixels next to empty space or a big depth jump get a slight rim, so shapes read at 32 px
     big = Image.fromarray(np.dstack([np.clip(img, 0, 255), alpha * 255]).astype(np.uint8), 'RGBA')
     small = _downsample(big, size)
-    return _outline(small)
+    return _outline(_posterize(small))
 
 
 def _downsample(img, size):
@@ -114,6 +114,20 @@ def _downsample(img, size):
     # crisp edges: mostly-covered pixels become solid, the faint fringe goes
     alpha = np.clip((al - 0.18) / 0.5, 0, 1)
     out = np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype(np.uint8)
+    return Image.fromarray(out, 'RGBA')
+
+
+def _posterize(img, colors=12):
+    """Down to a small palette, as hand-made item art has, so a 16 px render reads as pixel art rather than a blur."""
+    a = np.asarray(img).copy()
+    solid = a[..., 3] > 96
+    if solid.sum() < 4:
+        return img
+    rgb = Image.fromarray(a[..., :3], 'RGB').quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB')
+    q = np.asarray(rgb)
+    out = a.copy()
+    out[solid, :3] = q[solid]
+    out[..., 3] = np.where(solid, 255, 0)
     return Image.fromarray(out, 'RGBA')
 
 
@@ -307,15 +321,20 @@ def fuel_canister():
     return VM.jerrycan('jerrycan')
 
 
+def _diag(mesh):
+    """A long gun laid on the icon's diagonal, breech at the bottom left and muzzle at the top right, as tools are."""
+    return mesh.transformed(rot=rot_matrix('x', -40) @ rot_matrix('y', 180))
+
+
 PART_ICONS = {
     'armour_plate': (armour_plate, 'olive', dict(pitch=34)),
     'diesel_engine': (diesel_engine, 'olive', {}),
     'track_assembly': (track_assembly, 'olive', dict(yaw=-55, pitch=30)),
     'offroad_wheel': (offroad_wheel, 'olive', dict(yaw=-62, pitch=12)),
     'turret_ring': (turret_ring, 'olive', dict(pitch=40)),
-    'tank_cannon': (tank_cannon, 'olive', dict(yaw=-62, pitch=24)),
-    'autocannon': (autocannon, 'olive', dict(yaw=-58, pitch=26)),
-    'heavy_mg': (heavy_mg, 'olive', dict(yaw=-55, pitch=18)),
+    'tank_cannon': (lambda: _diag(tank_cannon()), 'olive', dict(yaw=-62, pitch=24)),
+    'autocannon': (lambda: _diag(autocannon()), 'olive', dict(yaw=-58, pitch=26)),
+    'heavy_mg': (lambda: _diag(heavy_mg()), 'olive', dict(yaw=-55, pitch=18)),
     'fire_control_computer': (fire_control_computer, 'olive', dict(yaw=-25)),
     'tank_shell': (tank_shell, 'olive', dict(pitch=14, yaw=-20)),
     'autocannon_rounds': (autocannon_rounds, 'olive', dict(pitch=18, yaw=-20)),

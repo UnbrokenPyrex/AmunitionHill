@@ -7,6 +7,8 @@
 ## Guns and the business (TaCZ Tycoon itself ships inside the pack)
 timeless-and-classics-zero
 jei
+# Dusk Legion (inside the pack too) animates the gates' beasts with GeckoLib
+geckolib
 
 ## Tech: Create, Mekanism, Applied Energistics, power and logistics
 create

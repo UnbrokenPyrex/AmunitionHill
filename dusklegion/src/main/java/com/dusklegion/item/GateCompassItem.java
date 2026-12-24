@@ -39,10 +39,12 @@ public class GateCompassItem extends Item {
         }
         sp.getCooldowns().addCooldown(this, 40);
         String dim = sp.level().dimension().location().toString();
+        // a beast's trophy in the other hand tunes it to the kinds of gate that beast comes from
+        java.util.List<com.dusklegion.gate.GateType> tuned = sp.getOffhandItem().getItem() instanceof TrophyItem ti ? ti.gates() : null;
         Dungeon best = null;
         double bestD = Double.MAX_VALUE;
         for (Dungeon d : DungeonData.get(sp.server).dungeons.values()) {
-            if (d.closed || d.cleared || !d.gateDim.equals(dim)) {
+            if (d.closed || d.cleared || !d.gateDim.equals(dim) || (tuned != null && !tuned.contains(d.type))) {
                 continue;
             }
             double dd = d.gatePos.distSqr(sp.blockPosition());
@@ -52,7 +54,8 @@ public class GateCompassItem extends Item {
             }
         }
         if (best == null) {
-            sp.displayClientMessage(Component.translatable("message.dusklegion.compass_none").withStyle(ChatFormatting.GRAY), true);
+            sp.displayClientMessage(Component.translatable(tuned != null ? "message.dusklegion.compass_none_tuned" : "message.dusklegion.compass_none")
+                    .withStyle(ChatFormatting.GRAY), true);
             return InteractionResultHolder.success(stack);
         }
         Vec3 to = Vec3.atCenterOf(best.gatePos).subtract(sp.position());
@@ -60,7 +63,7 @@ public class GateCompassItem extends Item {
         String dir = DIRS[Math.floorMod((int) Math.round(yaw / 45.0D), 8)];
         int dist = (int) Math.sqrt(bestD);
         sp.displayClientMessage(Component.translatable("message.dusklegion.compass", HunterRank.LETTERS[best.tier.ordinal()],
-                Component.translatable("gate.dusklegion." + best.tier.id), best.tier.level, dist,
+                Component.translatable(best.type.langKey()), best.tier.level, dist,
                 Component.translatable("direction.dusklegion." + dir)).withStyle(ChatFormatting.AQUA), true);
         int c = best.tier.color;
         DustParticleOptions dust = new DustParticleOptions(new Vector3f((c >> 16 & 255) / 255.0F, (c >> 8 & 255) / 255.0F, (c & 255) / 255.0F), 1.2F);

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "dusklegion:ectoplasm",
+    "dusklegion:warden_lantern",
+    "dusklegion:blood_vial",
+    "dusklegion:knight_crest",
+    "dusklegion:hollow_idol",
+    "dusklegion:marauder_coin",
+    "dusklegion:orc_tusk",
+    "dusklegion:ember_heart",
+    "dusklegion:shadow_silk",
+    "dusklegion:frost_core",
+    "dusklegion:void_shard",
+    "dusklegion:ooze_gel",
+    "dusklegion:drone_lens",
+    "dusklegion:strider_plating",
+    "dusklegion:crawler_carapace",
+    "dusklegion:drake_scale",
+    "dusklegion:venom_sac"
+  ]
+}

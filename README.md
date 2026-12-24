@@ -179,7 +179,7 @@ The **Drafting Table** now runs jobs: right-click a blueprint in its list to mak
 
 ## The look
 
-Every Tycoon screen (Shopkeeper, Arms Dealer, the machines, Drafting Table, Gunsmith Bench, generator, sentry turret, Ammo Pouch) shares one look: gunmetal panels with brass trim and rivets, dark recessed slots and lists, olive tabs, brass scrollbars. The Shopkeeper shows a bar of your progress to the next rank. The money counter rolls to a new balance, every change floats off it (green **+$45** for a bounty, red **-$300** for a purchase; quick changes in a row add up), and a thin brass line under your rank fills toward the next one.
+Every item and block texture is drawn at Minecraft's own 16x16. Tinkers' casts are gold plates with the part's shape pressed into them (the hollow shaded the other way to a raised part), not the part itself in gold. Every Tycoon screen (Shopkeeper, Arms Dealer, the machines, Drafting Table, Gunsmith Bench, generator, sentry turret, Ammo Pouch) shares one look: gunmetal panels with brass trim and rivets, dark recessed slots and lists, olive tabs, brass scrollbars. The Shopkeeper shows a bar of your progress to the next rank. The money counter rolls to a new balance, every change floats off it (green **+$45** for a bounty, red **-$300** for a purchase; quick changes in a row add up), and a thin brass line under your rank fills toward the next one.
 
 ## Tycoon Tablet
 
@@ -203,7 +203,7 @@ Every player gets the **Tycoon Field Manual** on their first join (or craft one:
 
 ## Armed undead and horde nights
 
-The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers**, **Frost Raiders**, **Shock Troopers** (lightning arcs), **Soul Reapers** (long-range, lifesteal, fade out) and **Demolishers** (grenade-throwing mini-bosses) carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Every burst is **telegraphed**: the shooter stops, a red laser runs from its gun to you and a rising whine plays; 0.4 s before the shot the aim locks with a muzzle flash and a chirp, and the burst goes where you were at the lock (then follows you only slowly). Step aside at the flash, keep moving, or break line of sight while it aims, and it misses; stand still and it doesn't. Shock Troopers charge their arc for a second and mark where it will strike with a ring of sparks, and enemy grenades mark their blast area on the ground. `enemies.aimTimeScale` makes the aim longer or shorter. They only fire when they have a clear shot: solid walls, glass, iron bars, fences and leaves all stop them, so a wall with **iron bars or fence windows** makes a firing slot that your bullets pass through but theirs don't. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
+The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers**, **Frost Raiders**, **Shock Troopers** (lightning arcs), **Soul Reapers** (long-range, lifesteal, fade out) and **Demolishers** (grenade-throwing mini-bosses) carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Every burst is **telegraphed**: the shooter stops, a small **red alert sign** appears over its head and you hear its safety click to fire; 0.4 s before the shot the aim locks (the sign grows and flashes, a glint at the muzzle and a chirp), and the burst goes where you were at the lock (then follows you only slowly). Step aside at the flash, keep moving, or break line of sight while it aims, and it misses; stand still and it doesn't. Shock Troopers charge their arc for a second and mark where it will strike with a ring of sparks, and enemy grenades mark their blast area on the ground. `enemies.aimTimeScale` makes the aim longer or shorter. They only fire when they have a clear shot: solid walls, glass, iron bars, fences and leaves all stop them, so a wall with **iron bars or fence windows** makes a firing slot that your bullets pass through but theirs don't. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
 
 **They fight as a squad** (`enemies.tactics`):
 - **Cover and peeking.** After a burst, or when you hit them, the lighter kinds look for a spot within 8 blocks that you cannot see (behind a solid block), run there, reload if their magazine is low, then step out to the side to shoot again (`enemies.coverChance`; horde waves hide less, wounded ones more). Juggernauts, Demolishers and bosses never hide.
@@ -284,7 +284,7 @@ Bombs and shells never hurt players, villagers, the Tycoon NPCs, tame pets, vehi
 
 ## Dusk Legion (companion mod)
 
-The Ammunition Hill pack ships a second mod from this repo, **Dusk Legion** (`dusklegion/`, its own jar, no other mods needed):
+The Ammunition Hill pack ships a second mod from this repo, **Dusk Legion** (`dusklegion/`, its own jar; it needs GeckoLib):
 levelling for the player, and a legion of the risen dead.
 
 ![A Dusk Legion at dusk: a spider, a wolf, a skeleton, armed undead and a juggernaut risen as shadows](docs/dusk_legion.jpg)
@@ -308,6 +308,12 @@ levelling for the player, and a legion of the risen dead.
   them, and rune halls whose floors burn.
 - **The Legion screen** (**J**, tabs on keys 1-5): spend points (Status), set your ability bar (Skills), follow the daily
   quest (Quests), and summon, dismiss or release each shadow (Legion, where shadows of one kind stack into one card). **O** (mouse button 5 in the Ammunition Hill pack, where O is TaCZ's interact key) calls or sends back the whole legion.
+- **Twenty-five kinds of gate**, five to a rank, laid out fresh each time: halls of many plans, caverns, islands over lava,
+  water or nothing, flooded halls; each kind with its own air, its own hazard (cave-ins, gas, fire vents, bitter cold,
+  failing lights, void rifts, shelling, live floors, all shown before they land) and its own master in its colours.
+- **Twenty-two gate beasts** made from free models and animated (GeckoLib): casters that aim along a line you can see, a
+  charging Iron Strider, a fire-breathing Cinder Drake, Blood Nobles that slip behind you. Their trophies sell at the
+  Tycoon market and tune a Gate Compass.
 - **Bigger gates** (6 to 12 halls) with trial halls that are not a brawl (the gauntlet's blades, a hall to hold, archers
   on walkways above cover, four seals to step on in order), waves that are marked on the floor before they rise,
   sanctuaries to rest in (always one before the master), side treasure rooms, spoils in every cleared hall, and a
@@ -364,7 +370,7 @@ turn to where the gunner looks and the guns elevate.
   to load (the crew also reload from their own inventory) and with Vehicle Repair Kits. A HUD shows armour, fuel,
   speed and ammo.
 - **Zombie vehicles**: from night 21 (`vehicles.enemyVehiclesFromNight`) the dead bring technicals to horde nights, then
-  utility trucks, APCs and finally a tank on the last wave. They aim with the same red laser as the armed undead, so
+  utility trucks, APCs and finally a tank on the last wave. Their gunners show the same red alert sign as the armed undead, so
   every shot can be dodged. Killing the gunner of a light vehicle silences it; wrecks pay a bounty and drop parts.
 
 ## Tycoon machines

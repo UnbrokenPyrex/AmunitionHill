@@ -158,6 +158,7 @@ public final class DuskCommand {
                                         -100 - com.dusklegion.gate.Dungeon.Room.LIGHTLESS)))
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
+                        .then(Commands.literal("buildgates").executes(ctx -> buildGates(ctx.getSource())))
                         .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
                             com.dusklegion.gate.Dungeon dg = com.dusklegion.gate.DungeonData.get(ctx.getSource().getServer())
                                     .byId(IntegerArgumentType.getInteger(ctx, "id"));
@@ -182,14 +183,21 @@ public final class DuskCommand {
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> gateTree() {
         var who = Commands.argument("player", EntityArgument.player());
         for (com.dusklegion.gate.GateTier t : com.dusklegion.gate.GateTier.values()) {
-            who.then(Commands.literal(t.id).executes(ctx -> openGate(ctx, t, -1))
+            who.then(Commands.literal(t.id).executes(ctx -> openGate(ctx, t, null, -1))
                     .then(Commands.argument("omens", IntegerArgumentType.integer(0, 31))
-                            .executes(ctx -> openGate(ctx, t, IntegerArgumentType.getInteger(ctx, "omens")))));
+                            .executes(ctx -> openGate(ctx, t, null, IntegerArgumentType.getInteger(ctx, "omens")))));
+        }
+        // or a kind of gate by name (its rank goes with it)
+        for (com.dusklegion.gate.GateType k : com.dusklegion.gate.GateType.values()) {
+            who.then(Commands.literal(k.id).executes(ctx -> openGate(ctx, k.tier, k, -1))
+                    .then(Commands.argument("omens", IntegerArgumentType.integer(0, 31))
+                            .executes(ctx -> openGate(ctx, k.tier, k, IntegerArgumentType.getInteger(ctx, "omens")))));
         }
         return Commands.literal("gate").then(who);
     }
 
-    private static int openGate(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx, com.dusklegion.gate.GateTier t, int omens)
+    private static int openGate(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx, com.dusklegion.gate.GateTier t,
+                                @javax.annotation.Nullable com.dusklegion.gate.GateType kind, int omens)
             throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer sp = EntityArgument.getPlayer(ctx, "player");
         ServerLevel level = sp.serverLevel();
@@ -201,13 +209,47 @@ public final class DuskCommand {
         net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(sp.getX() + look.x * 6.0D, sp.getY(), sp.getZ() + look.z * 6.0D);
         // face the gate back at the player
         float yaw = (float) Math.toDegrees(Math.atan2(look.x, -look.z));
-        com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.open(level, at, t, yaw, omens);
+        com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.open(level, at, t, kind, yaw, omens);
         if (d == null) {
             ctx.getSource().sendFailure(Component.literal("The gate would not open"));
             return 0;
         }
-        ctx.getSource().sendSuccess(() -> Component.literal("A " + t.id + " gate (#" + d.id + ") opens"), true);
+        ctx.getSource().sendSuccess(() -> Component.literal("A " + t.id + " gate (" + d.type.id + ", #" + d.id + ") opens"), true);
         return d.id;
+    }
+
+    /**
+     * /dusk admin buildgates: opens a gate of every kind by the world spawn, builds its dungeon at once and closes it again
+     * (a test that every kind of gate builds).
+     */
+    private static int buildGates(CommandSourceStack src) {
+        ServerLevel level = src.getServer().overworld();
+        ServerLevel dun = com.dusklegion.gate.Gates.dungeonLevel(src.getServer());
+        if (dun == null) {
+            src.sendFailure(Component.literal("No dungeon dimension"));
+            return 0;
+        }
+        net.minecraft.core.BlockPos at = level.getSharedSpawnPos();
+        int ok = 0;
+        for (com.dusklegion.gate.GateType k : com.dusklegion.gate.GateType.values()) {
+            com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.open(level, at, k.tier, k, 0.0F, 0);
+            if (d == null) {
+                continue;
+            }
+            try {
+                long t0 = System.nanoTime();
+                com.dusklegion.gate.DungeonBuilder.build(dun, d);
+                int halls = d.rooms.size();
+                com.dusklegion.DuskLegion.LOGGER.info("Dusk test: built the {} gate ({} rooms, {} ms)", k.id, halls, (System.nanoTime() - t0) / 1000000L);
+                ok++;
+            } catch (RuntimeException e) {
+                com.dusklegion.DuskLegion.LOGGER.error("Dusk test: the {} gate failed to build", k.id, e);
+            }
+            com.dusklegion.gate.Gates.close(src.getServer(), d, "test");
+        }
+        final int built = ok;
+        src.sendSuccess(() -> Component.literal("Built " + built + " of " + com.dusklegion.gate.GateType.values().length + " kinds of gate"), true);
+        return built;
     }
 
     /** /dusk admin hall <player> <n|master>: to a hall of the dungeon they are in (0 is the first, where the way out is). */
@@ -320,9 +362,13 @@ public final class DuskCommand {
             }
         }
         net.minecraft.core.BlockPos c = d.rooms.get(i).centre();
-        // in front of a shrine's altar, looking at it; elsewhere just off the middle
+        // in front of a shrine's altar, looking at it; elsewhere just off the middle (on its floor, whatever shape the hall has)
         boolean shrine = d.rooms.get(i).kind == com.dusklegion.gate.Dungeon.Room.SHRINE;
-        sp.teleportTo(sp.serverLevel(), c.getX() + 0.5D, d.rooms.get(i).floorY + 1.0D, c.getZ() + 2.5D, shrine ? 180.0F : sp.getYRot(),
+        net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(c.getX(), d.rooms.get(i).floorY + 1, c.getZ() + 2);
+        if (!shrine && !com.dusklegion.gate.GateHazards.standable(sp.serverLevel(), at)) {
+            at = com.dusklegion.gate.GateHazards.safe(sp.serverLevel(), d.rooms.get(i), at);
+        }
+        sp.teleportTo(sp.serverLevel(), at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D, shrine ? 180.0F : sp.getYRot(),
                 shrine ? 24.0F : 0.0F);
         final int hall = i;
         src.sendSuccess(() -> Component.literal("To hall " + hall + " of gate #" + d.id), true);

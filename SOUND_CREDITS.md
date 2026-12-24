@@ -59,3 +59,6 @@ animations.
 | Smith & Wesson 642 (.38) | sunforge |
 | Tikka T3 (.30-06) | glacier |
 | Walther PPQ (9mm) | soulreaver |
+
+The armed undead's aim warning is an AK-47's selector going from safe to fire, from the same library's master
+tracks (`C_5`, CC0).

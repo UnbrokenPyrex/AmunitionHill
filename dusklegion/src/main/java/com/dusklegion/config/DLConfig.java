@@ -92,6 +92,7 @@ public final class DLConfig {
         public final ForgeConfigSpec.IntValue hudX;
         public final ForgeConfigSpec.IntValue hudY;
         public final ForgeConfigSpec.BooleanValue whispers;
+        public final ForgeConfigSpec.BooleanValue gateAmbience;
 
         Client(ForgeConfigSpec.Builder b) {
             hud = b.comment("Show the level, experience and Umbra bars.").define("hud", true);
@@ -104,6 +105,7 @@ public final class DLConfig {
             callingMarks = b.comment("A small letter in its calling's colour over each of your own shadows (B Bulwark, R Reaver, D Deadeye, ...).")
                     .define("callingMarks", true);
             whispers = b.comment("Your shadows speak up now and then (what they sense, when they move to shield you).").define("whispers", true);
+            gateAmbience = b.comment("Inside a gate: its own fog and what drifts in its air (dust, embers, snow, spores...).").define("gateAmbience", true);
         }
     }
 

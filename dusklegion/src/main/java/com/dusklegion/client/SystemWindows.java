@@ -51,6 +51,12 @@ public final class SystemWindows {
         return new Line(Component.translatable(key, args), PALE, 1.0F);
     }
 
+    /** A gate kind's colour, lifted toward white so it reads on the window. */
+    private static int lighten(int c) {
+        int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255;
+        return (r + (255 - r) * 45 / 100) << 16 | (g + (255 - g) * 45 / 100) << 8 | (b + (255 - b) * 45 / 100);
+    }
+
     private static Line big(Component c, int color) {
         return new Line(c, color, 1.5F);
     }
@@ -118,9 +124,17 @@ public final class SystemWindows {
                 head = under ? "system.dusklegion.head.warning" : "system.dusklegion.head.gate";
                 warn = under;
                 GateTier t = GateTier.byIndex(m.n());
+                com.dusklegion.gate.GateType kind = f.length > 4 ? com.dusklegion.gate.GateType.byId(f[4]) : null;
                 l.add(big(Component.translatable("system.dusklegion.gate_name", HunterRank.LETTERS[t.ordinal()],
-                        Component.translatable("gate.dusklegion." + m.a())), t.color));
+                        kind == null ? Component.translatable("gate.dusklegion." + m.a()) : Component.translatable(kind.langKey())),
+                        kind == null ? t.color : lighten(kind.fog)));
                 l.add(line("system.dusklegion.gate_info", rec, halls, sides));
+                if (kind != null) {
+                    l.add(line("system.dusklegion.gate_master", kind.masterName));
+                    if (kind.hazard != com.dusklegion.gate.GateType.Hazard.NONE) {
+                        l.add(new Line(Component.translatable("hazard.dusklegion." + kind.hazard.name().toLowerCase(java.util.Locale.ROOT)), 0xFFE9C46A, 1.0F));
+                    }
+                }
                 l.add(line("system.dusklegion.gate_hint"));
                 if (under) {
                     l.add(new Line(Component.translatable("system.dusklegion.gate_under", mine), RED, 1.0F));

@@ -1,7 +1,7 @@
 # Dusk Legion
 
 A Forge 1.20.1 mod: level up from the fight, then bind the echoes of what you kill into a legion of ash-dark shadows
-that fight at your side. Built for the *Ammunition Hill - Last Stand* pack (and works on its own).
+that fight at your side. Built for the *Ammunition Hill - Last Stand* pack (and works on its own, with GeckoLib).
 
 ![A legion at dusk](../docs/dusk_legion.jpg)
 
@@ -175,6 +175,76 @@ Its colour is its strength, and your level sets which colours you tend to meet:
 | **Crimson** | 30+ | 9 | Varkath, the Red Maw, a crimson hound the size of a cart | Diamonds, golden apples, enchanted books, ancient debris, a Tome of Unmaking |
 | **Violet** | 50+ | 10 | Ilsyne of the Hollow Choir, a floating wraith of bells | Diamonds, netherite scrap, totems, enchanted books, now and then an enchanted golden apple |
 | **Black** | 70+ | 12 | Nhaal, Who Waits Below, a crowned sovereign of the dark | Netherite, diamond blocks, totems, enchanted golden apples, now and then a nether star |
+
+### Twenty-five kinds of gate
+
+Each rank comes in **five kinds**, and no two dungeons are laid out alike: the halls are drawn fresh for every gate (their
+plan, the trials among them, the rooms off the way), and a kind decides how they are built, what drifts in their air (dust,
+drips, embers, ash, spores, snow, stars, petals, souls, in a fog of the gate's colour), what lives in them and who rules
+them. Every kind has its own master: one of the five, in that gate's colours and under its own name, fighting at the
+gate's rank whatever body it wears. Plain fight halls take the kind's shape:
+
+- **Halls of many plans**: a cross, an octagon, an oval, a nave between two rows of columns, a raised dais, or the plain box.
+- **Caverns**: walls that bulge in, a floor that rises in knolls, rock hanging from the roof and columns of it to hide behind.
+- **Islands over a drop**: an island in the middle, more about it, bridges from every doorway and between them, and below,
+  lava, water or nothing at all. Fall into nothing and the void throws you back onto the floor, hurt.
+- **Flooded halls**: pools of standing water over much of the floor.
+
+Most kinds have a **hazard**, shown on the spot before it lands: the roof comes down where dust falls, spore and gas clouds
+drift, fire vents smoke before they burst, the cold creeps in (stand within four blocks of a fire, or wear leather), the
+lights gutter and go out, rifts open, shells come down where red rings close, live floors spark before they strike. The
+System names the gate, its master and its hazard as you go in; the HUD and the Gate Compass name its kind.
+
+| Gate | Rank | Built as | Hazard | Its beasts | Its master (body) |
+|---|---|---|---|---|---|
+| **Pale Crypt** | Pale | halls of many plans | — | Bone Thrall, Grave Wraith, Rotting Dead | Ser Hollowmere (Pale Knight) |
+| **Sunken Cellar** | Pale | flooded halls | — | Bog Croaker, Plague Rat, Rotting Dead | The Bog Hound (Red Maw) |
+| **Gnawing Warren** | Pale | caverns | cave-ins | Plague Rat, Gloom Bat | Gnawbone, the Rat King (Sunscarred) |
+| **Bone Chapel** | Pale | halls of many plans | — | Bone Thrall, Gloom Bat, Hollow Cultist | The Ossuary Choir (Hollow Choir) |
+| **Hollow Mine** | Pale | caverns | gas clouds | Rotting Dead, Deep Crawler, Gloom Bat | The Foreman Below (Nhaal) |
+| **Sandbound Tomb** | Amber | halls of many plans | cave-ins | Bone Thrall, Crypt Warden, Plague Rat | Gorrask the Sunscarred (Sunscarred) |
+| **Droning Hive** | Amber | caverns | — | Hive Wasp, Gate Ooze | The Hive Queen (Hollow Choir) |
+| **Bandit Den** | Amber | halls of many plans | — | Marauder, Gate Knight | Krask the Bandit Lord (Pale Knight) |
+| **Overgrown Ruin** | Amber | caverns | spore clouds | Bog Croaker, Hive Wasp, Gate Ooze | The Thornback (Red Maw) |
+| **Rustworks** | Amber | halls of many plans | fire vents | Iron Strider, Seeker Eye, Marauder | The Rust Tyrant (Nhaal) |
+| **Ember Forge** | Crimson | islands over lava | fire vents | Ember Fiend, Cinder Drake | Varkath the Red Maw (Red Maw) |
+| **Blood Manor** | Crimson | halls of many plans | lights go out | Blood Noble, Gloom Bat, Hollow Cultist | Lady Sanguine (Pale Knight) |
+| **Warcamp** | Crimson | caverns | shelling | Gate Brute, Marauder | Ulgrath the Warlord (Sunscarred) |
+| **Slime Pits** | Crimson | islands over water | gas clouds | Gate Ooze, Bog Croaker | The Bubbling Chorus (Hollow Choir) |
+| **Infested Lab** | Crimson | halls of many plans | live floors | Seeker Eye, Deep Crawler, Iron Strider | Specimen Zero (Nhaal) |
+| **Frost Vault** | Violet | halls of many plans | bitter cold | Frost Yeti, Grave Wraith | Hrimgar the Frostborn (Sunscarred) |
+| **Starfallen Spire** | Violet | islands over nothing | void rifts | Star Spawn, Seeker Eye | Ilsyne of the Hollow Choir (Hollow Choir) |
+| **Drowned Abyss** | Violet | flooded halls | lights go out | Deep Crawler, Gate Ooze, Grave Wraith | The Abyssal Maw (Red Maw) |
+| **Shadow Dojo** | Violet | halls of many plans | lights go out | Shade Stalker, Hollow Cultist | Master Kuroha (Pale Knight) |
+| **Clockwork Foundry** | Violet | halls of many plans | live floors | Iron Strider, Seeker Eye | The Brass Sovereign (Nhaal) |
+| **Cinder Roost** | Black | caverns | fire vents | Cinder Drake, Ember Fiend | Ashwing, the Hoard Wyrm (Red Maw) |
+| **Hellfront** | Black | caverns | shelling | Iron Strider, Gate Brute, Marauder | General Rot (Sunscarred) |
+| **Sculk Deep** | Black | caverns | lights go out | Deep Crawler, Grave Wraith, Shade Stalker | The Listener Below (Hollow Choir) |
+| **Void Citadel** | Black | islands over nothing | void rifts | Star Spawn, Hollow Cultist, Gate Knight | The Unmade Knight (Pale Knight) |
+| **Throne Below** | Black | halls of many plans | — | Blood Noble, Gate Knight, Shade Stalker | Nhaal, Who Waits Below (Nhaal) |
+
+`/dusk admin gate <player> <kind>` opens one of a given kind (`pale_crypt`, `frost_vault`...).
+
+### Gate beasts
+
+The gates have **beasts of their own**, twenty-two kinds made from free (CC0) models by Kenney and Quaternius, rigged and
+animated (they walk, strike, cast and die in their own way; GeckoLib draws them). Each fights its own way, and every trick
+shows before it lands:
+
+- **Casters** stop and aim before they let go, along a thin line you can see: the Crypt Warden's grave bolt (wither), the
+  Hollow Cultist's curse (weakness, slowness), the Ember Fiend's fire bolt, the Star Spawn's void beam (it lifts you), the
+  Seeker Eye's laser (it marks you). Step out of the line or break their sight. Marauders loose a volley of three arrows.
+- **Brutes**: the Gate Brute leaps and slams the ground where it lands; the Iron Strider winds up and **charges** in a line,
+  and stands stunned if it hits a wall (the time to punish it); the Frost Yeti gathers a ring of frost and **roars**; the
+  Cinder Drake draws breath and **breathes fire** in a cone, turning slowly while it does: run round it.
+- **Hunters**: Blood Nobles and Shade Stalkers **slip behind you** and strike; Grave Wraiths, Gloom Bats and Blood Nobles
+  drink what they take; Gate Knights catch blows from the front on their shields (go round them).
+- **Swarms**: Hive Wasps and Plague Rats sting and sicken, Bog Croakers and Deep Crawlers pounce, the Crypt Warden calls up
+  its thralls when it is half gone, and a Gate Ooze leaves a poison cloud where it bursts.
+
+Most leave a **trophy** (Ectoplasm, a Warden's Lantern, Noble Blood, a Knight's Crest, an Ember Heart, a Frost Core, a Void
+Shard, a Drake Scale...). The TaCZ Tycoon market buys them, and one held in the off hand **tunes a Gate Compass** to the
+kinds of gate its beast comes from. Beasts can be bound like any creature, and take a calling by what they are.
 
 Walk into a gate and you are in its **dungeon**: a run of big halls in the gate's own stone, linked by corridors, built
 the first time anyone steps through. The System tells you on the way in what the gate is (its rank, the level it is

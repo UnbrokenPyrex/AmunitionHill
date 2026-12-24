@@ -6,6 +6,7 @@ in the world; the mid-distance recording), trimmed to one shot, pitched and weig
 inspect sounds stay the base gun's: they are timed to its animations, frame by frame.
 
   python3 tools/gun_sounds.py <folder with the library's Prepared SFX .wav files>
+  python3 tools/gun_sounds.py --safety <Master Tracks/AK-47/C_5.wav>   (the armed undead's aim warning)
 """
 import os
 import subprocess
@@ -101,6 +102,25 @@ def write(x, path, pitch, bass, mono):
     subprocess.run(cmd, input=x.astype(np.float32).tobytes(), check=True)
 
 
+def safety_click(path):
+    """The armed undead's aim warning: an AK-47's selector going from safe to fire (C_5 in the library's master tracks),
+    trimmed, mono so the game can place it."""
+    a = load(path)
+    env = np.abs(a).max(1)
+    pk = env.max()
+    s = max(0, int(np.nonzero(env > 0.08 * pk)[0][0]) - int(0.01 * RATE))
+    e = min(len(a), s + int(0.95 * RATE))
+    x = a[s:e].copy()
+    fade = int(0.12 * RATE)
+    x[-fade:] *= np.linspace(1.0, 0.0, fade)[:, None]
+    out = os.path.join(HERE, '..', 'src', 'main', 'resources', 'assets', 'tacztycoon', 'sounds', 'enemy_aim.ogg')
+    x = x / max(1e-6, np.abs(x).max()) * 0.8
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '2', '-i', '-', '-af', 'highpass=f=120',
+           '-ac', '1', '-c:a', 'libvorbis', '-q:a', '5', out]
+    subprocess.run(cmd, input=x.astype(np.float32).tobytes(), check=True)
+    print('enemy_aim', f'{len(x) / RATE:.2f}s')
+
+
 def main(src):
     for gid, (near, mid, pitch, length, bass) in GUNS.items():
         a = cut(load(os.path.join(src, near + '.wav')), length)
@@ -111,4 +131,7 @@ def main(src):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    if len(sys.argv) > 2 and sys.argv[1] == '--safety':
+        safety_click(sys.argv[2])
+    else:
+        main(sys.argv[1])
