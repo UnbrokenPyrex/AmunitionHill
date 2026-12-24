@@ -159,6 +159,7 @@ public final class DuskCommand {
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 64)).executes(ctx -> hall(ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "n"))))))
                         .then(Commands.literal("buildgates").executes(ctx -> buildGates(ctx.getSource())))
+                        .then(Commands.literal("hordetest").executes(ctx -> hordeTest(ctx.getSource())))
                         .then(Commands.literal("closegate").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
                             com.dusklegion.gate.Dungeon dg = com.dusklegion.gate.DungeonData.get(ctx.getSource().getServer())
                                     .byId(IntegerArgumentType.getInteger(ctx, "id"));
@@ -251,6 +252,21 @@ public final class DuskCommand {
         final int built = ok;
         src.sendSuccess(() -> Component.literal("Built " + built + " of " + com.dusklegion.gate.GateType.values().length + " kinds of gate"), true);
         return built;
+    }
+
+    /**
+     * /dusk admin hordetest: what TaCZ Tycoon says of its war (stormy, ticks to tonight's horde), and a gate opened by the
+     * world spawn for the horde to seal (a test that gates keep to Tycoon's hordes).
+     */
+    private static int hordeTest(CommandSourceStack src) {
+        ServerLevel level = src.getServer().overworld();
+        boolean stormy = com.dusklegion.compat.TycoonBridge.stormy(src.getServer());
+        long in = com.dusklegion.compat.TycoonBridge.hordeIn(src.getServer());
+        com.dusklegion.gate.Dungeon d = com.dusklegion.gate.Gates.open(level, level.getSharedSpawnPos(), com.dusklegion.gate.GateTier.PALE, 0.0F);
+        com.dusklegion.DuskLegion.LOGGER.info("Dusk test: horde state: stormy {}, horde in {} ticks; a test gate #{} opens", stormy, in,
+                d == null ? -1 : d.id);
+        src.sendSuccess(() -> Component.literal("stormy " + stormy + ", horde in " + in + " ticks"), true);
+        return d == null ? 0 : 1;
     }
 
     /** /dusk admin hall <player> <n|master>: to a hall of the dungeon they are in (0 is the first, where the way out is). */

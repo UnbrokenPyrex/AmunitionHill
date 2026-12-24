@@ -34,6 +34,8 @@ public class ManaCoreItem extends Item {
     public static final String[] RANKS = {"E", "D", "C", "B", "A", "S"};
     private static final long[] XP = {12, 40, 110, 300, 800, 3000};
     private static final float[] UMBRA = {8, 16, 28, 45, 70, 200};
+    /** Kills' worth toward a shadow's next rank, when it is fed to one. */
+    private static final int[] SHADOW = {2, 5, 12, 25, 50, 150};
 
     /** Its gate's rank (null for the S-rank stone). */
     @Nullable
@@ -45,6 +47,11 @@ public class ManaCoreItem extends Item {
         super(props);
         this.tier = tier;
         this.rank = rank;
+    }
+
+    /** Kills' worth to a shadow fed this stone. */
+    public int shadowWorth() {
+        return SHADOW[rank];
     }
 
     public ManaCoreItem(GateTier tier, Properties props) {
@@ -107,5 +114,6 @@ public class ManaCoreItem extends Item {
             tip.add(Component.translatable("item.dusklegion.sovereign_core.tip").withStyle(ChatFormatting.GOLD));
         }
         tip.add(Component.translatable("item.dusklegion.mana_core.use").withStyle(ChatFormatting.DARK_GRAY));
+        tip.add(Component.translatable("item.dusklegion.mana_core.feed", SHADOW[rank]).withStyle(ChatFormatting.DARK_AQUA));
     }
 }

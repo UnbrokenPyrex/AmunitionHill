@@ -42,6 +42,8 @@ public final class DLConfig {
         public final ForgeConfigSpec.DoubleValue gateChance;
         public final ForgeConfigSpec.IntValue gateMinutes;
         public final ForgeConfigSpec.IntValue maxGates;
+        public final ForgeConfigSpec.BooleanValue sealForHorde;
+        public final ForgeConfigSpec.IntValue questCash;
 
         Common(ForgeConfigSpec.Builder b) {
             b.push("ascension");
@@ -79,6 +81,11 @@ public final class DLConfig {
             gateMinutes = b.comment("How long a gate stays open. When its time is up it closes quietly: nothing ever comes out of a gate.")
                     .defineInRange("gateMinutes", 30, 3, 600);
             maxGates = b.comment("At most this many open gates within 1000 blocks of a player.").defineInRange("maxGates", 3, 1, 20);
+            sealForHorde = b.comment("With TaCZ Tycoon: no gate opens on its own on a horde day, during a wave or the final siege, and on a horde day",
+                            "every open gate seals at dusk (a minute's warning first), so nobody sits out a horde in a dungeon.")
+                    .define("sealForHorde", true);
+            questCash = b.comment("With TaCZ Tycoon: dollars the daily quest pays at hunter rank E; each rank above adds twice as much again (0: none).")
+                    .defineInRange("questCash", 100, 0, 100000);
             b.pop();
         }
     }

@@ -41,6 +41,25 @@ public class ManaElixirItem extends net.minecraft.world.item.Item {
             Ascension.sync(sp);
             sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
             sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 0));
+            // the legion drinks with its caller: every shadow out within 24 blocks is mended and steadied too
+            int shared = 0;
+            for (com.dusklegion.data.LegionRecord r : p.legion) {
+                if (!r.deployed || r.entity == null) {
+                    continue;
+                }
+                if (com.dusklegion.shadow.Shadows.find(sp.server, r.entity) instanceof LivingEntity sh && sh.isAlive()
+                        && sh.level() == sp.level() && sh.distanceToSqr(sp) < 24.0D * 24.0D) {
+                    sh.heal(sh.getMaxHealth() * 0.25F);
+                    sh.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
+                    ((net.minecraft.server.level.ServerLevel) level).sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                            sh.getX(), sh.getY() + sh.getBbHeight() * 0.6D, sh.getZ(), 8, 0.3D, 0.4D, 0.3D, 0.02D);
+                    shared++;
+                }
+            }
+            if (shared > 0) {
+                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.dusklegion.elixir_shared", shared)
+                        .withStyle(st -> st.withColor(0x9FD8FF)), true);
+            }
             level.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.2F);
             if (!sp.getAbilities().instabuild) {
                 stack.shrink(1);

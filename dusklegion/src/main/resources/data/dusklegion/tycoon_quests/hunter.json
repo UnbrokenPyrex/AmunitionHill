@@ -401,6 +401,104 @@
       ]
     },
     {
+      "id": "record_5",
+      "x": 6,
+      "y": 0,
+      "icon": "minecraft:map",
+      "title": "Five Kinds of Gate",
+      "subtitle": "",
+      "text": [
+        "Every kind of gate has its own halls, hazards, beasts and master. The first time you clear a kind, the System records it and its experience counts twice. Clear five different kinds."
+      ],
+      "needs": [
+        "first_clear"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "dusklegion:main/gate_record_5"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "item": "dusklegion:gate_sigil",
+          "count": 1
+        },
+        {
+          "type": "cash",
+          "count": 2000
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "x": 8,
+      "y": 0,
+      "icon": "minecraft:filled_map",
+      "title": "Ten Kinds of Gate",
+      "subtitle": "",
+      "text": [
+        "Clear ten different kinds of gate."
+      ],
+      "needs": [
+        "record_5"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "dusklegion:main/gate_record_10"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "item": "dusklegion:rune_of_insight",
+          "count": 2
+        },
+        {
+          "type": "cash",
+          "count": 6000
+        }
+      ]
+    },
+    {
+      "id": "record_25",
+      "x": 10,
+      "y": 0,
+      "icon": "dusklegion:sovereign_core",
+      "title": "Every Gate",
+      "subtitle": "",
+      "text": [
+        "Clear all twenty-five kinds of gate, from the Pale Crypt to the Throne Below."
+      ],
+      "needs": [
+        "record_10"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "id": "dusklegion:main/gate_record_25"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "item": "dusklegion:rune_of_ascension",
+          "count": 1
+        },
+        {
+          "type": "item",
+          "item": "dusklegion:sovereign_core",
+          "count": 1
+        },
+        {
+          "type": "cash",
+          "count": 50000
+        }
+      ]
+    },
+    {
       "id": "crystal_veins",
       "x": 2,
       "y": 0,

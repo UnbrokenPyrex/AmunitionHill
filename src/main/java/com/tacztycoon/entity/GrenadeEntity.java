@@ -189,6 +189,14 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                 if (getOwner() instanceof LivingEntity thrower && thrower.distanceToSqr(this) < 64.0) {
                     thrower.heal(4.0F);
                 }
+                // the thrower's Dusk Legion shadows in the burst drink it in: mended, and quicker for a moment
+                Entity thrownBy = getOwner();
+                for (LivingEntity ally : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(6.0),
+                        s -> s.isAlive() && com.tacztycoon.compat.DuskShadows.ownedBy(s, thrownBy))) {
+                    ally.heal(Math.max(4.0F, ally.getMaxHealth() * 0.2F));
+                    ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0));
+                    level.sendParticles(ParticleTypes.END_ROD, ally.getX(), ally.getY() + ally.getBbHeight() * 0.6, ally.getZ(), 8, 0.3, 0.4, 0.3, 0.02);
+                }
                 discard();
             }
             case FLASHBANG -> {
@@ -299,7 +307,8 @@ public class GrenadeEntity extends ThrowableItemProjectile {
         if (e == owner) {
             return false; // a grenade at your feet still gets you
         }
-        if (e.isAlliedTo(owner) || (e instanceof net.minecraft.world.entity.TamableAnimal pet && owner instanceof LivingEntity lo && pet.isOwnedBy(lo))) {
+        if (e.isAlliedTo(owner) || (e instanceof net.minecraft.world.entity.TamableAnimal pet && owner instanceof LivingEntity lo && pet.isOwnedBy(lo))
+                || com.tacztycoon.compat.DuskShadows.ownedBy(e, owner)) {
             return true;
         }
         return e instanceof Player && !TycoonConfig.COMMON.elementsHitPlayers.get();

@@ -193,6 +193,11 @@ public final class DailyQuest {
         Ascension.sync(sp);
         sp.serverLevel().playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 1.4F);
         DLNetwork.sendTo(sp, new SystemPacket(SystemPacket.QUEST_DONE, String.valueOf(xp), String.valueOf(points), p.questStreak));
+        // with TaCZ Tycoon the System pays too: more for a higher hunter rank
+        int cash = com.dusklegion.config.DLConfig.COMMON.questCash.get();
+        if (cash > 0) {
+            com.dusklegion.compat.TycoonBridge.payBounty(sp, cash * (1.0D + 2.0D * com.dusklegion.data.HunterRank.of(p.level)), "the System's daily quest");
+        }
         DuskData.dirty(sp.server);
         sync(sp, p, now);
         DuskLegion.LOGGER.info("Dusk Legion: {} completes the daily quest (day {} in a row)", sp.getName().getString(), p.questStreak);
@@ -230,8 +235,8 @@ public final class DailyQuest {
                 p.quest[i] = g[i];
             }
         }
-        // one kill short, then the last kill (the kills may already have been done in play)
-        p.quest[KILLS] = Math.max(0, Math.min(p.quest[KILLS], g[KILLS] - 1));
+        // one kill short, then the last kill (whatever the kills stood at in play)
+        p.quest[KILLS] = Math.max(0, g[KILLS] - 1);
         progress(sp, p, KILLS, 1);
     }
 

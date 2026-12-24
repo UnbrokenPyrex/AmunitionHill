@@ -62,7 +62,11 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   **mana stones** ranked E to A by their gate, and Black gates' masters the **S-rank stone**: draw their mana in for Umbra
   and experience, sell them, fill orders with them, make Legendary Cores, chips, runes (free stat points), elixirs and
   crystal blades from them. **Mana crystals** grow in every gate (the one thing there a pickaxe can take) and go into
-  Mana Grenades, Gatebane gun books, optic lenses and generator fuel; Tycoon's armed dead carry low stones too. Masters
+  Mana Grenades, Gatebane gun books, optic lenses and generator fuel; Tycoon's armed dead carry low stones too. Your
+  shadows eat stones to rank up, crystals mend them, and every gate you clear tempers them; your own mines, wire,
+  strikes and grenades never touch them. The gates keep to the war: none opens on a horde day, and open ones seal at
+  dusk before a horde so nobody hides from it. Clearing each of the 25 kinds of gate for the first time is recorded
+  and pays double. Masters
   pay a bounty into your Tycoon account, the Shopkeeper has a Hunter Supplies tab, and the quest book has a new
   chapter, *The Hunter's Path*.
   Every gate's master (the Pale Knight, the Sunscarred, the Red Maw, the Hollow Choir and Nhaal, Who Waits Below, three

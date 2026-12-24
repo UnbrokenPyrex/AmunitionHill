@@ -91,7 +91,7 @@ public class SpotlightBlockEntity extends BlockEntity {
         double bestD = RANGE * RANGE;
         Entity old = targetId >= 0 ? level.getEntity(targetId) : null;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(RANGE),
-                e -> e instanceof Enemy && !(e instanceof Player) && e.isAlive() && !e.isInvisible())) {
+                e -> com.tacztycoon.compat.DuskShadows.hostile(e) && e.isAlive() && !e.isInvisible())) {
             double d = e.distanceToSqr(lamp);
             if (e == old) {
                 d *= 0.5D; // keep following what it has rather than flicking between targets
@@ -120,7 +120,7 @@ public class SpotlightBlockEntity extends BlockEntity {
         // anything else close to the beam lights up too
         Vec3 dir = aim.normalize();
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(best.blockPosition()).inflate(5.0D),
-                e -> e instanceof Enemy && !(e instanceof Player) && e.isAlive())) {
+                e -> com.tacztycoon.compat.DuskShadows.hostile(e) && e.isAlive())) {
             Vec3 to = e.position().add(0, e.getBbHeight() * 0.5D, 0).subtract(lamp);
             double along = to.dot(dir);
             if (along > 0 && to.subtract(dir.scale(along)).lengthSqr() < 9.0D) {

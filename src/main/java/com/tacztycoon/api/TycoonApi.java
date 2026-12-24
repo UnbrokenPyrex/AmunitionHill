@@ -1,6 +1,7 @@
 package com.tacztycoon.api;
 
 import com.tacztycoon.TaczTycoon;
+import com.tacztycoon.config.TycoonConfig;
 import com.tacztycoon.economy.Bank;
 import com.tacztycoon.economy.EconomyService;
 import com.tacztycoon.economy.IncomeLog;
@@ -132,5 +133,30 @@ public final class TycoonApi {
     /** The player's balance, in cents. */
     public static long balance(ServerPlayer player) {
         return Bank.get(player.server).account(player.getUUID()).balance;
+    }
+
+    /**
+     * Is the war on right now: a horde night, a wave anywhere, or the final siege? The same rule keeps this mod's world
+     * events away; Dusk Legion keeps its gates shut by it too.
+     */
+    public static boolean stormy(net.minecraft.server.MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel ow = server.overworld();
+        return com.tacztycoon.wave.WaveManager.isHordeNight(ow) || com.tacztycoon.wave.WaveManager.anyActive()
+                || com.tacztycoon.finale.FinaleData.get(server).phase != com.tacztycoon.finale.FinaleData.NONE;
+    }
+
+    /** Ticks until tonight's horde comes (it comes at dusk, 13000), if today is a horde day and dusk is ahead; -1 if not. */
+    public static long hordeIn(net.minecraft.server.MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel ow = server.overworld();
+        if (TycoonConfig.COMMON.hordeNightInterval.get() <= 0
+                || !ow.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT)) {
+            return -1L;
+        }
+        long time = ow.getDayTime();
+        long tod = time % 24000L;
+        if (com.tacztycoon.wave.WaveManager.hordeNumber(time / 24000L) < 1 || tod >= 13000L) {
+            return -1L;
+        }
+        return 13000L - tod;
     }
 }

@@ -165,6 +165,26 @@ public final class SystemWindows {
                 l.add(line("system.dusklegion.horde_hint"));
                 life = 6000L;
             }
+            case SystemPacket.WARN -> {
+                head = "system.dusklegion.head.warning";
+                warn = true;
+                l.add(new Line(Component.translatable(m.a(), m.b()), RED, 1.0F));
+                life = 6000L;
+            }
+            case SystemPacket.RECORD -> {
+                // a = gate kind id, b = "kinds cleared,kinds in all", n = tier
+                head = "system.dusklegion.head.record";
+                String[] f = m.b().split(",");
+                com.dusklegion.gate.GateType kind = com.dusklegion.gate.GateType.byId(m.a());
+                l.add(line("system.dusklegion.record"));
+                l.add(big(kind == null ? Component.literal(m.a()) : Component.translatable(kind.langKey()),
+                        kind == null ? GateTier.byIndex(m.n()).color : lighten(kind.fog)));
+                if (f.length == 2) {
+                    l.add(new Line(Component.translatable("system.dusklegion.record_count", f[0], f[1]), CYAN, 1.0F));
+                }
+                l.add(new Line(Component.translatable("system.dusklegion.record_bonus"), GREEN, 1.0F));
+                life = 6000L;
+            }
             case SystemPacket.GIFT -> {
                 head = "system.dusklegion.head.notice";
                 l.add(line("system.dusklegion.gift"));

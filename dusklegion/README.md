@@ -121,8 +121,12 @@ Five discovered gives the advancement *One Will*.
 
 **With TaCZ Tycoon.** Hand a TaCZ gun to one of your shadows that has hands (a zombie, a skeleton, a piglin, an
 illager, an armed undead...) by using it on the shadow, or with the Legion tab's **Arm** button; sneak with an empty hand
-to take it back. It fires the gun with its real ballistics. Sentry turrets never shoot your shadows, and a Tycoon enemy
-a shadow kills pays its caller a bounty (`legionBountyRate`, three quarters of the usual).
+to take it back. It fires the gun with its real ballistics, and a gun enchantment such as Gatebane works for it as for you. A Tycoon
+enemy a shadow kills pays its caller a bounty (`legionBountyRate`, three quarters of the usual) and can leave a mana stone.
+**Your own gear never turns on your legion**: sentry turrets, landmines, claymores, barbed wire, airstrikes and artillery,
+spotlights, the UAV, the evac helicopter's door gunners, your grenades and your guns' elemental chains all spare your
+shadows, and your shadows leave Tycoon's shopkeepers and arms dealers be. In a horde the legion holds the line (its
+challenges and war-cries reach half as far again), and the gates keep to the war (see Gates).
 
 **With the other mods.** The creatures of Alex's Mobs, Alex's Caves, Mowzie's Mobs, Friends & Foes and The Graveyard
 take callings that fit them (a Ferrous Wroughtnaut or Deep One Knight a Bulwark, a crane-masked Umvuthana a Mender, an
@@ -311,21 +315,21 @@ glistering melon make a **Hunter's Draught** (four hearts back at once, more ove
 amethyst round a D stone makes a **Return Shard**; E stones round a compass make a **Gate Compass**, which shows the
 nearest open gate, its rank, its level and the way.
 
-**Mana crystals.** Clusters of mana crystal grow out of every gate's walls, floors and roofs: a few in a Pale gate, many
-in a Black one, more in the master's hall. They are the one thing in a dungeon a pickaxe can take (two to four crystals,
+**Mana crystals.** Clusters of mana crystal grow out of every gate's walls, floors (along the walls, never on a trial
+hall's floor) and roofs: a few in a Pale gate, many in a Black one, more in the master's hall; the Lightless hall has none. They are the one thing in a dungeon a pickaxe can take (two to four crystals,
 more with Fortune; Silk Touch takes the cluster whole). The gate's dead drop a crystal now and then, a lieutenant two to
 four, a master many. A crystal used in the hand gives a little Umbra; it burns for 12 items' worth in a furnace or a Tycoon
 generator, and nine make a glowing **Block of Mana Crystal**.
 
 | Made from stones and crystals | |
 |---|---|
-| **Mana Elixir** | A glass bottle, three crystals and a D stone: fills your Umbra, Regeneration II and Resistance for a few seconds |
+| **Mana Elixir** | A glass bottle, three crystals and a D stone: fills your Umbra, Regeneration II and Resistance for a few seconds; your shadows within 24 blocks drink with you |
 | **Rune of Insight** | Four C stones and four crystals round smooth stone: hold use to break it for a free stat point |
 | **Rune of Ascension** | An S stone, four A stones and four crystal blocks: three free stat points, and your Umbra filled |
 | **Crystal Dagger** | A crystal on an E stone on a stick: quick (iron-grade), +3 damage to what comes out of the gates |
 | **Hunter's Blade** | A crystal block on a B stone: diamond-grade, +5 against gate creatures |
 | **Sovereign Blade** | An S stone in three crystal blocks on a blaze rod: beyond netherite, +8 against gate creatures, will not burn |
-| With TaCZ Tycoon | **Mana Grenades** (Tycoon's grenade recipe and Cartridge Loader, with a crystal), **Gatebane** books for guns (+20% a level against gate creatures, from the Arms Fabricator), optic lenses from crystals and glass, Overclock and Efficiency chips from B and D stones, two Legendary Cores from an S stone |
+| With TaCZ Tycoon | **Mana Grenades** (Tycoon's grenade recipe and Cartridge Loader, with a crystal; the burst mends your shadows), **Gatebane** books for guns (+20% a level against gate creatures, from the Arms Fabricator), optic lenses from crystals and glass, Overclock and Efficiency chips from B and D stones, two Legendary Cores from an S stone |
 
 **With TaCZ Tycoon** the two mods are one economy:
 
@@ -355,7 +359,20 @@ and in `/dusk gates`:
 
 **Gate Sigils.** Every master's chest (and every vault) holds a **Gate Sigil** in the gate's colour. Use it on one of your
 shadows and it drinks the gate's strength: kills toward its next rank, 15 for a Pale sigil, 40 Amber, 100 Crimson, 200
-Violet, 400 Black (a Dread has nothing left to gain).
+Violet, 400 Black (a Dread has nothing left to gain). Mana stones feed a shadow the same way (2 kills for an E stone, 5 D,
+12 C, 25 B, 50 A, 150 S), and a mana crystal crushed over a wounded shadow mends a third of its health.
+
+**The legion is tempered in the gates.** When a gate's master falls, every shadow you have out comes away with kills
+toward its next rank: 2 for a Pale gate, 4 Amber, 6 Crimson, 8 Violet, 10 Black.
+
+**The gate record.** The first time you clear each of the twenty-five kinds of gate, the System records it ("7 of 25
+kinds of gate cleared") and the clear's experience counts twice. Five, ten and all twenty-five kinds are advancements,
+with rewards in the quest book (a sigil, Runes, an S-rank stone and cash).
+
+**Gates and the horde (with TaCZ Tycoon).** No gate opens on its own on a horde day, during a wave or during the final
+siege (the same rule Tycoon's world events keep). On a horde day every open gate seals at dusk: a minute before, the
+System warns everyone, and when it seals, whoever is still inside is set down beside it, so the horde finds every hunter
+outside (`sealForHorde`).
 
 **A gate never breaks.** Nothing in a dungeon ever comes out: not through the gate, not any other way. When a gate's time is
 up (30 minutes, or 3 minutes after its master falls) it closes quietly; anyone still inside is set down beside where it
@@ -394,7 +411,8 @@ at 70; it shows beside your title on the HUD. Gates carry ranks too (Pale E, Amb
 
 From level 2 a **daily quest** arrives every in-game day, *Discipline of the Dusk*: sprint so far, defeat so many hostiles
 (your shadows' kills count), crouch and jump so many times (more as you climb). Follow it on the **Quests** tab of the Legion screen (J).
-Finish it in time for experience and a stat point (two every seventh day in a row). Let it run out and the **Hunter's
+Finish it in time for experience and a stat point (two every seventh day in a row); with TaCZ Tycoon it pays too, $100
+at rank E up to $1,100 at S (`questCash`). Let it run out and the **Hunter's
 Fatigue** follows: five minutes slowed and weakened. Logging out pauses nothing, but a quest that ran out while you were
 away is simply replaced.
 

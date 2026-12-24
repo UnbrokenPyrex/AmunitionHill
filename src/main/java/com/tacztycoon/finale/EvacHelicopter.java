@@ -196,7 +196,7 @@ public class EvacHelicopter extends Entity {
         }
         ServerLevel level = (ServerLevel) level();
         List<Entity> targets = level.getEntities((Entity) null, new AABB(lz).inflate(48.0D, 24.0D, 48.0D),
-                e -> e instanceof TycoonEnemy && e.isAlive());
+                e -> e instanceof TycoonEnemy && e.isAlive() && !com.tacztycoon.compat.DuskShadows.is(e));
         if (targets.isEmpty()) {
             return;
         }

@@ -63,7 +63,7 @@ public class BarbedWireBlock extends Block {
             return;
         }
         entity.makeStuckInBlock(state, SLOW);
-        if (level.isClientSide || !(living instanceof Enemy) || living instanceof Player || (level.getGameTime() + pos.hashCode()) % 20 != 0) {
+        if (level.isClientSide || !com.tacztycoon.compat.DuskShadows.hostile(living) || (level.getGameTime() + pos.hashCode()) % 20 != 0) {
             return;
         }
         float dmg = TycoonConfig.COMMON.barbedWireDamage.get().floatValue();

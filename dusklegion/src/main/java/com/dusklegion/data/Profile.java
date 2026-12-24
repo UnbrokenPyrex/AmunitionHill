@@ -43,6 +43,8 @@ public class Profile {
     public final java.util.Map<String, Long> giftTimes = new java.util.HashMap<>();
     /** The Bond Arts this legion has found (by id). */
     public final java.util.Set<String> bonds = new java.util.LinkedHashSet<>();
+    /** The gate record: one bit for each kind of gate (GateType ordinal) whose master this hunter has seen fall. */
+    public int gateKinds;
 
     public com.dusklegion.shadow.Stance stance() {
         return com.dusklegion.shadow.Stance.byIndex(stance);
@@ -170,6 +172,7 @@ public class Profile {
             bl.add(net.minecraft.nbt.StringTag.valueOf(b));
         }
         t.put("Bonds", bl);
+        t.putInt("GateKinds", gateKinds);
         return t;
     }
 
@@ -216,6 +219,7 @@ public class Profile {
         for (int i = 0; i < bl.size(); i++) {
             p.bonds.add(bl.getString(i));
         }
+        p.gateKinds = t.getInt("GateKinds");
         return p;
     }
 }

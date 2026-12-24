@@ -2,3 +2,5 @@ forceload add 896 1596 964 1664
 forceload add 992 1592 1008 1608
 forceload add 1036 1588 1100 1612
 forceload add 1140 1596 1164 1616
+forceload add 1216 1646 1228 1656
+forceload add 1296 1646 1308 1656

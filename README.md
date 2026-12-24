@@ -296,7 +296,9 @@ levelling for the player, and a legion of the risen dead.
   Binding costs **Umbra**, which refills over time (or drink an Umbra Draught).
 - **Any creature, the way it fought in life**: zombies, skeletons, spiders, creepers, golems, animals, modded mobs, and the
   armed undead, which keep their guns and shoot your enemies. Shadows rank up with kills (Wisp to Dread), follow you
-  between dimensions, rest for a minute when they fall, and never hurt you, villagers or your pets.
+  between dimensions, rest for a minute when they fall, and never hurt you, villagers or your pets. Your own gear never
+  hurts them either: turrets, mines, claymores, barbed wire, fire support, spotlights, grenades and elemental chains all
+  spare your shadows. Hand one a gun and it fights with it (its enchantments included).
 - **Abilities** from level 10: Shadow Step, Rallying Mark, Ashen Veil, Exchange, Dread Cry, Arise, Umbral Surge, Grave Tide and Eclipse. Hold **X** and
   press **1-4** to use the four on your ability bar (shown next to the level emblem, with cooldowns).
 - **Gates and their masters**: dungeons of sealed halls behind a ring of dark. The masters are fought like souls bosses:
@@ -322,9 +324,11 @@ levelling for the player, and a legion of the risen dead.
   drop **mana stones** ranked E to S (the market buys them, traders order them, the crafting grid turns them into
   Legendary Cores, armour plates and machine chips); **mana crystals** mined in the gates make **Mana Grenades**,
   **Gatebane** books (+20% gun damage a level against gate creatures) and optic lenses, and fuel the generators;
-  Tycoon's armed dead carry low stones too; a **Hunter Supplies** shop tab; Tycoon cash, grenades, plates and ammunition in gate spoils; and a quest-book
-  chapter, *The Hunter's Path*, from the first gate to the Black gate and S-rank.
-- A **Dusk Legion** quest chapter, 20 advancements and Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec, the hunter's kit).
+  Tycoon's armed dead carry low stones too; a **Hunter Supplies** shop tab; Tycoon cash, grenades, plates and ammunition in gate spoils; the
+  System's daily quest pays cash; and a quest-book chapter, *The Hunter's Path*, from the first gate to the Black gate and S-rank.
+- **Gates keep to the war**: none opens on a horde day, during a wave or the final siege, and on a horde day every open
+  gate seals at dusk after a minute's warning, so nobody sits a horde out in a dungeon.
+- A **Dusk Legion** quest chapter, 26 advancements and Shopkeeper items (Umbra Draught, Tome of Unmaking for a respec, the hunter's kit).
 
 Full details: [dusklegion/README.md](dusklegion/README.md).
 

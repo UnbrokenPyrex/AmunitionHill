@@ -306,8 +306,8 @@ STRINGS = {
     'item.dusklegion.gate_sigil.tier': '%s Sigil',
     'item.dusklegion.gate_sigil.desc': "Taken from a gate's master. Use it on one of your shadows: it drinks the gate's strength.",
     'item.dusklegion.gate_sigil.worth': 'Worth %s kills toward a shadow\'s next rank',
-    'message.dusklegion.sigil_fed': '%1$s drinks the sigil  ·  %2$s kills  ·  %3$s',
-    'message.dusklegion.sigil_full': '%s is already a Dread: the sigil has nothing to give it',
+    'message.dusklegion.sigil_fed': '%1$s drinks it in  ·  %2$s kills  ·  %3$s',
+    'message.dusklegion.sigil_full': '%s is already a Dread: there is nothing more to give it',
 }
 
 
