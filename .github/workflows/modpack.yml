@@ -385,7 +385,20 @@ jobs:
           echo "tycoon admin stash TycoonCI" | cmd
           sleep 2; shot 09i_backpack_ammo
           xdotool key r; sleep 3; shot 09j_reloaded_from_backpack
+          # and worn on the back (the Curios back slot) with every pocket full: the rounds go into the empty off hand
           echo "clear TycoonCI" | cmd
+          echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacz:glock_17\",GunCurrentAmmoCount:0,GunFireMode:\"SEMI\",HasBulletInBarrel:0b}" | cmd
+          echo "give TycoonCI sophisticatedbackpacks:backpack" | cmd
+          sleep 1
+          echo "tycoon admin wear TycoonCI" | cmd
+          echo "item replace entity TycoonCI weapon.offhand with tacz:ammo_box{AmmoId:\"tacz:9mm\",AmmoCount:120}" | cmd
+          echo "give TycoonCI minecraft:dirt 2240" | cmd
+          sleep 1
+          echo "tycoon admin stash TycoonCI" | cmd
+          sleep 3; shot 09k_worn_backpack_ammo
+          xdotool key r; sleep 3; shot 09l_reloaded_from_worn_backpack
+          echo "clear TycoonCI" | cmd
+          echo "kill @e[type=minecraft:item]" | cmd
           echo "gamemode creative TycoonCI" | cmd
           # a quest finishing: the toast, then the reward waiting in the book
           echo "tycoon admin quests complete TycoonCI last_stand/logs" | cmd
@@ -471,6 +484,13 @@ jobs:
             grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of their Backpack" srv/logs/latest.log || { echo "::error::ammo in the backpack did not reach the pockets"; exit 1; }
           else
             echo "::warning::the test could not stash the ammo box in a backpack"
+          fi
+          grep -h "wears .* on the back\|worn on the back\|Curios" srv/logs/latest.log | cut -c1-220 | head -n 5 || true
+          if grep -q "TycoonCI wears .* on the back" srv/logs/latest.log; then
+            grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of their Backpack (worn on the back) (into the off hand)" srv/logs/latest.log \
+              || { echo "::error::ammo in a backpack worn on the back, with full pockets, did not reach the gun"; exit 1; }
+          else
+            echo "::warning::the test could not put the backpack in the Curios back slot"
           fi
           echo "===== Dusk Legion ====="
           grep -h "Dusk Legion" srv/logs/latest.log client/logs/latest.log 2>/dev/null | cut -c1-200 | head -n 12 || true

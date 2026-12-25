@@ -91,8 +91,9 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **A new look for the Tycoon screens:** gunmetal and brass, a rolling money counter with +$ / -$ popups, mastery chevrons on gun icons.
 - **New world events:** a Radio Relay to hold while the dead come for its signal, and a Bounty Target, a named commander
   of the armed undead with a price on his head.
-- **Ammo in your backpack works.** Keep ammo boxes in a Sophisticated Backpack: when your gun needs a reload and your
-  pockets are empty, a magazine's worth comes out of the backpack on its own.
+- **Ammo in your backpack works.** Keep ammo boxes in a Sophisticated Backpack, carried, worn on your back or in the
+  chest slot: when your gun needs a reload and your pockets are short, the rounds come out of the backpack on their own
+  (into the off hand if every slot is full; if that is taken too you are told to make room).
 - **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op
   pings (mouse button 4) that mark a spot or an enemy for your squad.
 - **Weapon mastery.** Every gun counts its kills and ranks up from Bronze (25) to Diamond (750); its name takes the

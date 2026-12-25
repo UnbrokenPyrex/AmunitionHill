@@ -203,8 +203,9 @@ public final class TycoonConfig {
                             List.of("tacz:gun_smith_table", "tacz:workbench_a", "tacz:workbench_b", "tacz:workbench_c"),
                             o -> o instanceof String);
             backpackAmmo = b.comment("Ammo and ammo boxes kept in a backpack (any carried item with an inventory, such as a Sophisticated",
-                            "Backpack) still feed your gun: when the gun in your hand needs a reload and your pockets hold no ammo for it,",
-                            "a magazine's worth of rounds is moved from the backpack into your inventory.")
+                            "Backpack, in the inventory, on the back in a Curios slot or worn as armour) still feed your gun: when the gun in",
+                            "your hand needs a reload and your pockets hold less than it needs, the rounds it is short are moved into your",
+                            "inventory (or an empty off hand).")
                     .define("backpackAmmo", true);
             b.pop();
 

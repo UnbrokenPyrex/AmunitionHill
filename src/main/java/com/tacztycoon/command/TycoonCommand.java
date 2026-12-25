@@ -213,6 +213,9 @@ public final class TycoonCommand {
                         .then(Commands.literal("stash")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .executes(ctx -> stash(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
+                        .then(Commands.literal("wear")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> wear(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
                         .then(Commands.literal("interact")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("target", EntityArgument.entity())
@@ -421,9 +424,11 @@ public final class TycoonCommand {
             return 0;
         }
         var inv = player.getInventory();
-        for (int i = 0; i < inv.items.size(); i++) {
-            net.minecraft.world.item.ItemStack bag = inv.items.get(i);
-            var h = bag.isEmpty() ? null
+        java.util.List<net.minecraft.world.item.ItemStack> bags = new java.util.ArrayList<>(inv.items);
+        bags.addAll(inv.armor);
+        bags.addAll(com.tacztycoon.compat.CuriosCompat.worn(player));
+        for (net.minecraft.world.item.ItemStack bag : bags) {
+            var h = bag.isEmpty() || bag == held ? null
                     : bag.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
             if (h == null) {
                 continue;
@@ -438,6 +443,31 @@ public final class TycoonCommand {
             return n > 0 ? 1 : 0;
         }
         source.sendFailure(Component.literal("No backpack (no carried item with an inventory)"));
+        return 0;
+    }
+
+    /** Puts the first backpack in the player's inventory on their back (the Curios back slot), for testing. */
+    private static int wear(CommandSourceStack source, ServerPlayer player) {
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.items.size(); i++) {
+            net.minecraft.world.item.ItemStack bag = inv.items.get(i);
+            if (bag.isEmpty() || bag.getItem() instanceof com.tacztycoon.item.AmmoPouchItem || com.tacztycoon.turret.TurretAmmo.isAmmo(bag)
+                    || com.tacztycoon.compat.TaczCompat.isGun(bag)
+                    || !bag.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER).isPresent()) {
+                continue;
+            }
+            net.minecraft.world.item.ItemStack worn = bag.copy();
+            if (com.tacztycoon.compat.CuriosCompat.wear(player, "back", worn)) {
+                inv.items.set(i, net.minecraft.world.item.ItemStack.EMPTY);
+                String name = worn.getHoverName().getString();
+                com.tacztycoon.TaczTycoon.LOGGER.info("TaCZ Tycoon: {} wears {} on the back", player.getScoreboardName(), name);
+                source.sendSuccess(() -> Component.literal(player.getScoreboardName() + " wears " + name + " on the back"), false);
+                return 1;
+            }
+            source.sendFailure(Component.literal("Could not put " + bag.getHoverName().getString() + " in a Curios back slot"));
+            return 0;
+        }
+        source.sendFailure(Component.literal("No backpack in the inventory"));
         return 0;
     }
 

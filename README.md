@@ -66,7 +66,7 @@ Every gun has **one blueprint**, and the parts you build it from decide how good
 * **Upgrade later at the Gunsmith Bench:** put the gun and a new part in, take the upgraded gun out, and the old part comes back to you. The bench shows the gun lying on it, plus its parts, quality, value and traits.
 * The gun's tooltip lists its quality, parts and traits.
 
-**Ammo in a backpack still counts.** TaCZ only reloads from your own inventory, so when the gun in your hand is not full and your pockets hold nothing it takes, Tycoon moves a magazine's worth of rounds out of the ammo and ammo boxes in a backpack you carry (Sophisticated Backpacks, or any carried item with an inventory). The boxes stay in the backpack and just get lighter (`tacz.backpackAmmo`).
+**Ammo in a backpack still counts.** TaCZ only reloads from your own inventory, so when the gun in your hand is not full and your pockets hold less than it needs, Tycoon moves the rounds it is short out of the ammo and ammo boxes in a backpack you carry (Sophisticated Backpacks, or any carried item with an inventory), whether it sits in your inventory, on your back in the Curios slot or in the chest-armour slot. The rounds go onto rounds of the same kind, into a free slot, or into an empty off hand; with nowhere to put them you are told to free a slot. The boxes stay in the backpack and just get lighter (`tacz.backpackAmmo`).
 
 **Ammo Pouch.** Five leather, a string and an iron nugget make a pouch that carries 9 TaCZ ammo boxes (right-click it
 to open the 3x3 grid, or right-click a box onto it in your inventory, like a bundle). Kept anywhere in your inventory it
