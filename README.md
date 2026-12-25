@@ -66,12 +66,12 @@ Every gun has **one blueprint**, and the parts you build it from decide how good
 * **Upgrade later at the Gunsmith Bench:** put the gun and a new part in, take the upgraded gun out, and the old part comes back to you. The bench shows the gun lying on it, plus its parts, quality, value and traits.
 * The gun's tooltip lists its quality, parts and traits.
 
-**Ammo in a backpack still counts.** TaCZ only reloads from your own inventory, so when the gun in your hand is not full and your pockets hold less than it needs, Tycoon moves the rounds it is short out of the ammo and ammo boxes in a backpack you carry (Sophisticated Backpacks, or any carried item with an inventory), whether it sits in your inventory, on your back in the Curios slot or in the chest-armour slot. The rounds go onto rounds of the same kind, into a free slot, or into an empty off hand; with nowhere to put them you are told to free a slot. The boxes stay in the backpack and just get lighter, and the reserve number on the gun HUD counts what the backpacks and pouches hold as well as your pockets (`tacz.backpackAmmo`).
+**Ammo in a backpack still counts.** A reload takes the rounds in your pockets first, then the rest straight out of the ammo and ammo boxes in a backpack you carry (Sophisticated Backpacks, or any carried item with an inventory), whether it sits in your inventory, on your back in the Curios slot or in the chest-armour slot. Nothing is moved into your inventory: with 3 rounds in your pockets and a box in the backpack, an empty 17-round Glock takes the 3 and then 14 from the box. You can start a reload with empty pockets. The boxes stay in the backpack and just get lighter, and the reserve number on the gun HUD counts what the backpacks and pouches hold as well as your pockets (`tacz.backpackAmmo`). (Tycoon shows TaCZ one more inventory slot, after your own, holding a box with every round in your backpacks; what TaCZ takes from it comes out of the backpacks the same tick.)
 
 **Ammo Pouch.** Five leather, a string and an iron nugget make a pouch that carries 9 TaCZ ammo boxes (right-click it
 to open the 3x3 grid, or right-click a box onto it in your inventory, like a bundle). Kept anywhere in your inventory it
-feeds the gun in your hand the same way a backpack does, and it is checked first; kept inside a backpack it still
-works (pouches in a backpack come next, then the backpack's own ammo). Its tooltip and screen show the
+feeds the gun in your hand the same way a backpack does, straight from the pouch, and it is used first; kept inside a
+backpack it still works (pouches in a backpack come next, then the backpack's own ammo). Its tooltip and screen show the
 rounds it carries, by type.
 
 ## Drafting Table: craft any blueprint

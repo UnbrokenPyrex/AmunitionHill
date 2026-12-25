@@ -26,14 +26,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * TaCZ reloads only from the player's own inventory, so ammo packed away in a backpack sat there useless. While you hold a
- * gun that is not full and your pockets hold less than it needs, the rounds it is short are moved out of the ammo and ammo
- * boxes inside what you carry: Ammo Pouches first, then Ammo Pouches kept inside backpacks, then the backpacks themselves
- * (any item with an inventory, such as a Sophisticated Backpack), in your inventory, on your back in a Curios slot, or worn
- * as armour. The gun HUD counts only the pockets, so the server also tells the client how many rounds the backpacks and
- * pouches hold; {@code AmmoReserveHud} adds them to the reserve TaCZ shows. The rounds go into a free slot, onto
- * rounds of the same kind, or into an empty off hand; with nowhere to put them you are told to make room. Boxes stay in
- * the backpack and just get lighter.
+ * Ammo packed away in what you carry feeds your guns: Ammo Pouches, Ammo Pouches kept inside backpacks, and backpacks (any
+ * item with an inventory, such as a Sophisticated Backpack) in your inventory, on your back in a Curios slot, or worn as
+ * armour. {@link ReserveInvWrapper} lets TaCZ reload straight out of them: the pockets first, then pouches, then pouches
+ * inside backpacks, then the backpacks' own ammo, and nothing is moved into the pockets. Boxes stay where they are and
+ * just get lighter.
+ *
+ * <p>The gun HUD counts only the pockets, so the server also tells the client how many rounds the backpacks and pouches
+ * hold; {@code AmmoReserveHud} adds them to the reserve TaCZ shows.
+ *
+ * <p>Only if the inventory cannot be widened (another Forge) are the rounds a gun is short moved into the pockets
+ * before a reload, as before.
  */
 @Mod.EventBusSubscriber(modid = TaczTycoon.MODID)
 public final class BackpackAmmo {
@@ -42,7 +45,7 @@ public final class BackpackAmmo {
     /** When rounds were last moved for a player: TaCZ takes them at the start of a reload, so wait for it to finish. */
     private static final java.util.Map<java.util.UUID, Long> LAST_PULL = new java.util.HashMap<>();
     /** The reserve last sent to each player's gun HUD. */
-    private static final java.util.Map<java.util.UUID, Integer> SENT = new java.util.HashMap<>();
+    private static final java.util.Map<java.util.UUID, String> SENT = new java.util.HashMap<>();
     /** TaCZ shows four digits of reserve ammo. */
     private static final int MAX_SHOWN = 9999;
 
@@ -59,15 +62,18 @@ public final class BackpackAmmo {
         if (!p.isSpectator() && p.isAlive() && TycoonConfig.COMMON.backpackAmmo.get() && TaczCompat.isGun(gun)) {
             wanted = TurretAmmo.ammoFor(gun);
         }
-        if (wanted != null) {
-            feed(p, gun, wanted);
+        if (wanted != null && !ReserveInvWrapper.active(p)) {
+            feed(p, gun, wanted); // the old way, only where TaCZ cannot be shown the backpacks
         }
-        // the gun HUD counts only the pockets: tell the client what the backpacks and pouches add to it
+        // the gun HUD counts only the pockets: tell the client what the backpacks and pouches add to it (and what kind,
+        // so the client lets a reload start with empty pockets)
         int reserve = wanted == null ? 0 : reserve(p, wanted);
-        Integer sent = SENT.get(p.getUUID());
-        if (sent == null ? reserve != 0 : sent != reserve) {
-            SENT.put(p.getUUID(), reserve);
-            com.tacztycoon.network.TycoonNetwork.sendTo(p, new com.tacztycoon.network.AmmoReservePacket(reserve));
+        String ammo = reserve > 0 ? wanted.toString() : "";
+        String now = reserve + "|" + ammo;
+        String sent = SENT.get(p.getUUID());
+        if (sent == null ? reserve != 0 : !sent.equals(now)) {
+            SENT.put(p.getUUID(), now);
+            com.tacztycoon.network.TycoonNetwork.sendTo(p, new com.tacztycoon.network.AmmoReservePacket(reserve, ammo));
         }
     }
 
@@ -134,6 +140,46 @@ public final class BackpackAmmo {
             }
         }
         return (int) Math.min(MAX_SHOWN, n);
+    }
+
+    /** Every round of the kind wanted in what is carried (not the pockets); -1 for a creative box (never runs out). */
+    static long stock(ServerPlayer p, ResourceLocation wanted) {
+        long n = 0;
+        for (Bag b : bags(p)) {
+            for (int slot = 0; slot < b.items().getSlots(); slot++) {
+                int k = usable(b.items().getStackInSlot(slot), wanted);
+                if (k == Integer.MAX_VALUE) {
+                    return -1;
+                }
+                n += k;
+            }
+        }
+        return n;
+    }
+
+    /**
+     * Takes rounds TaCZ has just loaded into the gun out of what is carried: pouches, then pouches inside backpacks, then
+     * the backpacks' own ammo. Returns how many it found.
+     */
+    static int take(ServerPlayer p, ResourceLocation wanted, int count) {
+        int got = 0;
+        Bag from = null;
+        for (Bag bag : bags(p)) {
+            if (got >= count) {
+                break;
+            }
+            int n = bag.outer() == null ? pull(bag.items(), wanted, count - got) : pullInside(bag, wanted, count - got);
+            if (n > 0 && from == null) {
+                from = bag;
+            }
+            got += n;
+        }
+        if (got > 0 && from != null && logged++ < 10) {
+            TaczTycoon.LOGGER.info("TaCZ Tycoon: {} reloaded {} {} rounds straight from their {}{}{}", p.getScoreboardName(), got, wanted,
+                    from.stack().getHoverName().getString(), from.outer() != null ? " (inside the " + from.outer().getHoverName().getString() + ")" : "",
+                    from.worn() ? " (worn on the back)" : "");
+        }
+        return got;
     }
 
     private static void feed(ServerPlayer p, ItemStack gun, ResourceLocation wanted) {
