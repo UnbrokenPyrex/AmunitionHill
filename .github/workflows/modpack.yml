@@ -123,7 +123,7 @@ jobs:
           echo "===== quests ====="
           grep -h "TaCZ Tycoon quests" logs/latest.log | cut -c1-250 | head -n 30 || true
           if grep -q "TaCZ Tycoon quests: problem" logs/latest.log; then echo "::error::the quest book names something that is not in the game"; exit 1; fi
-          grep -q "TaCZ Tycoon quests: 12 chapters, [0-9]* quests loaded" logs/latest.log || { echo "::error::the quest book did not load its 12 chapters"; exit 1; }
+          grep -q "TaCZ Tycoon quests: 13 chapters, [0-9]* quests loaded" logs/latest.log || { echo "::error::the quest book did not load its 13 chapters"; exit 1; }
           grep -q "TaCZ Tycoon quests: checked [0-9]* quests, 0 problems" logs/latest.log || { echo "::error::the quest book was not checked"; exit 1; }
           grep -q "\[Last Stand\] Hardcore rules are on" logs/latest.log && { echo "::error::the server still plays by Hardcore rules"; exit 1; }
           grep -q "\[Last Stand\] this world was Hardcore: it is a Survival world now" logs/latest.log \
