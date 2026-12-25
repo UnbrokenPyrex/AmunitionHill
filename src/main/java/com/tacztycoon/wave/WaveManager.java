@@ -185,6 +185,7 @@ public final class WaveManager {
         w.tier = 99;
         w.wave = 1;
         w.lonelyTicks = -1200; // no players near: give it a minute and a half before the test wave gives up
+        w.holdTicks = 20 * 30; // and it stays up for its 30 seconds whatever happens to the juggernaut
         WAVES.put(w.id, w);
         BlockPos spot = findSpot(level, pos, level.getRandom(), 4, 7);
         TycoonEnemy mob = w.spawnOne(EnemyKind.JUGGERNAUT, spot != null ? spot : pos);
@@ -416,7 +417,8 @@ public final class WaveManager {
         }
     }
 
-    @SubscribeEvent
+    /** Lowest priority, and only deaths nobody cancelled: a mob that cheats death (a totem, a revive) still counts as alive. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void onDeath(LivingDeathEvent event) {
         if (event.getEntity() instanceof TycoonEnemy mob && mob.wave() != null) {
             Wave w = WAVES.get(mob.wave());
@@ -458,6 +460,10 @@ public final class WaveManager {
         int breakTicks;
         int lonelyTicks;
         int checkTicks;
+        /** A test wave stays up this long, even with nobody left in it (the breach test). */
+        int holdTicks;
+        /** How many checks in a row each member could not be found (unloaded for a moment, or gone for good). */
+        final java.util.Map<UUID, Integer> missing = new java.util.HashMap<>();
         boolean finished;
 
         Wave(UUID id, ServerLevel level, BlockPos center, int maxWaves, boolean hordeNight) {
@@ -651,7 +657,7 @@ public final class WaveManager {
                 }
             }
             lonelyTicks = anyone ? 0 : lonelyTicks + 1;
-            if (lonelyTicks > 20 * 30) {
+            if (lonelyTicks > 20 * 30 && holdTicks <= 0) {
                 end(false, Component.translatable("message.tacztycoon.wave_failed", wave, maxWaves));
                 return;
             }
@@ -660,7 +666,21 @@ public final class WaveManager {
                 checkTicks = 0;
                 alive.removeIf(u -> {
                     Entity e = level.getEntity(u);
-                    return e == null || !e.isAlive();
+                    if (e != null && e.isAlive()) {
+                        missing.remove(u);
+                        return false;
+                    }
+                    if (e != null) {
+                        missing.remove(u);
+                        return true; // dead or discarded
+                    }
+                    // not found: often a chunk loading its entities, or a lagging server catching up; give it 15 seconds
+                    int n = missing.merge(u, 1, Integer::sum);
+                    if (n >= 3) {
+                        missing.remove(u);
+                        return true;
+                    }
+                    return false;
                 });
                 retarget(online);
             }
@@ -696,6 +716,13 @@ public final class WaveManager {
                 }
             }
             updateBar();
+            if (holdTicks > 0) {
+                holdTicks--;
+                if (holdTicks == 0 && alive.isEmpty()) {
+                    end(true, Component.translatable("message.tacztycoon.wave_victory", maxWaves));
+                }
+                return;
+            }
             if (queue.isEmpty() && vehicleQueue.isEmpty() && alive.isEmpty()) {
                 cleared(online);
             }
@@ -776,6 +803,8 @@ public final class WaveManager {
             if (finished) {
                 return;
             }
+            TaczTycoon.LOGGER.info("TaCZ Tycoon: wave {} of {} at {} ends ({}), {} of {} killed, {} left", wave, maxWaves, center.toShortString(),
+                    message.getString(), killed, total, alive.size());
             say(message.copy().withStyle(won ? ChatFormatting.GOLD : ChatFormatting.RED));
             if (won) {
                 for (ServerPlayer p : online()) {
