@@ -260,7 +260,7 @@ jobs:
           grep -q "closes (horde); nothing comes out" logs/latest.log || { echo "::error::the open gates did not seal for the horde"; exit 1; }
           grep -E "Dusk test: (built the|the .* gate failed)" logs/latest.log | cut -c1-200 || true
           n=$(grep -c "Dusk test: built the .* gate (" logs/latest.log || true)
-          [ "$n" -ge 25 ] || { echo "::error::only $n of the 25 kinds of gate built"; exit 1; }
+          [ "$n" -ge 30 ] || { echo "::error::only $n of the 30 kinds of gate built"; exit 1; }
           bare=$(grep "Dusk test: built the .* gate (" logs/latest.log | grep -c " 0 mana crystal clusters" || true)
           [ "$bare" -eq 0 ] || { echo "::error::$bare kinds of gate grew no mana crystals"; exit 1; }
           echo "===== Dusk Legion natures ====="
@@ -1710,7 +1710,7 @@ jobs:
           grep -hE "TaCZ Tycoon: (key conflict sorted|no key conflicts)" client/logs/*.log 2>/dev/null | cut -c1-220 || true
           grep -qhE "TaCZ Tycoon: (key conflict sorted|no key conflicts to sort out)" client/logs/*.log 2>/dev/null || echo "::warning::the key conflict check left no line in the client log"
           grep -E "records the .* gate|come away from the gate tempered" "$LOG" | cut -c1-200 || true
-          grep -qE "Dusk Legion: TycoonCI records the [a-z_]+ gate \(1 of 25 kinds\)" "$LOG" || { echo "::error::the first gate cleared was not recorded"; exit 1; }
+          grep -qE "Dusk Legion: TycoonCI records the [a-z_]+ gate \(1 of [0-9]+ kinds\)" "$LOG" || { echo "::error::the first gate cleared was not recorded"; exit 1; }
           grep -q "Dusk Legion: TycoonCI comes back out of gate #1" "$LOG" || { echo "::error::the way-out gate did not bring the player back"; exit 1; }
           grep -q "Dusk Legion: gate #1 closes (command); nothing comes out" "$LOG" || { echo "::error::the gate did not close"; exit 1; }
           grep -q "under the omens \[frenzied, gilded\]" "$LOG" || { echo "::error::the gate's omens were not set"; exit 1; }
