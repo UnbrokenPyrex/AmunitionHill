@@ -216,6 +216,12 @@ public final class TycoonCommand {
                         .then(Commands.literal("wear")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .executes(ctx -> wear(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
+                        .then(Commands.literal("reload")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> reload(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
+                        .then(Commands.literal("gunammo")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> gunAmmo(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
                         .then(Commands.literal("interact")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("target", EntityArgument.entity())
@@ -447,6 +453,41 @@ public final class TycoonCommand {
     }
 
     /** Puts the first backpack in the player's inventory on their back (the Curios back slot), for testing. */
+    /** Test helper: logs the rounds in the gun in hand and the loose rounds in the pockets. */
+    private static int gunAmmo(CommandSourceStack source, ServerPlayer player) {
+        var tag = player.getMainHandItem().getTag();
+        int gun = tag == null ? 0 : tag.getInt("GunCurrentAmmoCount");
+        var rounds = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("tacz", "ammo"));
+        int pockets = 0;
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (rounds != null && inv.getItem(i).is(rounds)) {
+                pockets += inv.getItem(i).getCount();
+            }
+        }
+        final int g = gun, pk = pockets;
+        com.tacztycoon.TaczTycoon.LOGGER.info("TaCZ Tycoon: {} has {} rounds in the gun and {} loose in the pockets", player.getScoreboardName(), g, pk);
+        source.sendSuccess(() -> Component.literal(g + " in the gun, " + pk + " in the pockets"), false);
+        return 1;
+    }
+
+    /** Test helper: starts a TaCZ reload of the gun in the player's hand on the server, as pressing the reload key does. */
+    private static int reload(CommandSourceStack source, ServerPlayer player) {
+        try {
+            Class<?> op = Class.forName("com.tacz.guns.api.entity.IGunOperator");
+            Object o = op.getMethod("fromLivingEntity", net.minecraft.world.entity.LivingEntity.class).invoke(null, player);
+            op.getMethod("reload").invoke(o);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            source.sendFailure(Component.literal("TaCZ reload not found: " + e.getMessage()));
+            return 0;
+        }
+        var tag = player.getMainHandItem().getTag();
+        com.tacztycoon.TaczTycoon.LOGGER.info("TaCZ Tycoon: {} starts a reload with {} rounds in the gun (test)", player.getScoreboardName(),
+                tag == null ? 0 : tag.getInt("GunCurrentAmmoCount"));
+        source.sendSuccess(() -> Component.literal("Reloading"), false);
+        return 1;
+    }
+
     private static int wear(CommandSourceStack source, ServerPlayer player) {
         var inv = player.getInventory();
         for (int i = 0; i < inv.items.size(); i++) {

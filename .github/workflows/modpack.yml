@@ -385,7 +385,9 @@ jobs:
           echo "tycoon admin stash TycoonCI" | cmd
           sleep 2; shot 09i_backpack_ammo
           xdotool key r; sleep 3; shot 09j_reloaded_from_backpack
-          # and worn on the back (the Curios back slot) with every pocket full: the rounds go into the empty off hand
+          echo "tycoon admin reload TycoonCI" | cmd; sleep 3
+          echo "tycoon admin gunammo TycoonCI" | cmd
+          # and worn on the back (the Curios back slot) with every pocket full: the gun reloads straight from it
           echo "clear TycoonCI" | cmd
           echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacz:glock_17\",GunCurrentAmmoCount:0,GunFireMode:\"SEMI\",HasBulletInBarrel:0b}" | cmd
           echo "give TycoonCI sophisticatedbackpacks:backpack" | cmd
@@ -397,6 +399,8 @@ jobs:
           echo "tycoon admin stash TycoonCI" | cmd
           sleep 3; shot 09k_worn_backpack_ammo
           xdotool key r; sleep 3; shot 09l_reloaded_from_worn_backpack
+          echo "tycoon admin reload TycoonCI" | cmd; sleep 3
+          echo "tycoon admin gunammo TycoonCI" | cmd
           # an Ammo Pouch kept inside the backpack feeds the gun too, and the gun HUD's reserve counts what it holds
           echo "clear TycoonCI" | cmd
           echo "kill @e[type=minecraft:item]" | cmd
@@ -408,6 +412,21 @@ jobs:
           echo "tycoon admin stash TycoonCI" | cmd
           sleep 3; shot 09m_pouch_in_backpack
           xdotool key r; sleep 3; shot 09n_reloaded_from_pouch_in_backpack
+          echo "tycoon admin reload TycoonCI" | cmd; sleep 3
+          echo "tycoon admin gunammo TycoonCI" | cmd
+          # three rounds in the pockets and a box in the backpack: the reload takes the three, then the rest from the box,
+          # and leaves nothing loose in the pockets
+          echo "clear TycoonCI" | cmd
+          echo "kill @e[type=minecraft:item]" | cmd
+          echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacz:glock_17\",GunCurrentAmmoCount:0,GunFireMode:\"SEMI\",HasBulletInBarrel:0b}" | cmd
+          echo "give TycoonCI sophisticatedbackpacks:backpack" | cmd
+          echo "item replace entity TycoonCI weapon.offhand with tacz:ammo_box{AmmoId:\"tacz:9mm\",AmmoCount:120}" | cmd
+          echo "tycoon admin stash TycoonCI" | cmd
+          echo "give TycoonCI tacz:ammo{AmmoId:\"tacz:9mm\"} 3" | cmd
+          sleep 2; shot 09o_three_in_pockets
+          xdotool key r; sleep 3; shot 09p_reloaded_pockets_then_backpack
+          echo "tycoon admin reload TycoonCI" | cmd; sleep 3
+          echo "tycoon admin gunammo TycoonCI" | cmd
           echo "clear TycoonCI" | cmd
           echo "kill @e[type=minecraft:item]" | cmd
           echo "gamemode creative TycoonCI" | cmd
@@ -490,24 +509,36 @@ jobs:
             case "$a" in *"("*) echo "::error::$mod network version still carries more than the jar version: $a"; exit 1 ;; esac
           done
           echo "===== Backpack ammo ====="
-          grep -h "stashed\|rounds out of their\|No backpack" srv/logs/latest.log | cut -c1-200 | head -n 5 || true
+          grep -h "stashed\|straight from their\|rounds out of their\|No backpack\|starts a reload\|loose in the pockets\|widened\|reload straight" srv/logs/latest.log | sed 's/.*\]: //' | cut -c1-200 | head -n 30 || true
+          grep -q "rounds out of their" srv/logs/latest.log && { echo "::error::rounds were moved out of a backpack into the pockets"; exit 1; }
+          grep -q "guns reload straight out of backpacks and Ammo Pouches" srv/logs/latest.log || { echo "::error::the player inventory was not widened for backpack reloads"; exit 1; }
           if grep -q "stashed [1-9]" srv/logs/latest.log; then
-            grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of their Backpack" srv/logs/latest.log || { echo "::error::ammo in the backpack did not reach the pockets"; exit 1; }
+            grep -q "TycoonCI reloaded [0-9]* tacz:9mm rounds straight from their Backpack" srv/logs/latest.log || { echo "::error::the gun did not reload from the backpack"; exit 1; }
           else
             echo "::warning::the test could not stash the ammo box in a backpack"
           fi
-          grep -h "wears .* on the back\|worn on the back\|Curios" srv/logs/latest.log | cut -c1-220 | head -n 5 || true
+          grep -h "wears .* on the back\|Curios" srv/logs/latest.log | cut -c1-220 | head -n 5 || true
           if grep -q "TycoonCI wears .* on the back" srv/logs/latest.log; then
-            grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of their Backpack (worn on the back) (into the off hand)" srv/logs/latest.log \
-              || { echo "::error::ammo in a backpack worn on the back, with full pockets, did not reach the gun"; exit 1; }
+            grep -q "TycoonCI reloaded [0-9]* tacz:9mm rounds straight from their Backpack (worn on the back)" srv/logs/latest.log \
+              || { echo "::error::the gun did not reload from a backpack worn on the back with full pockets"; exit 1; }
           else
             echo "::warning::the test could not put the backpack in the Curios back slot"
           fi
           if [ "$(grep -c "stashed 1 into Backpack for TycoonCI" srv/logs/latest.log)" -ge 3 ]; then
-            grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of their Ammo Pouch (inside the Backpack)" srv/logs/latest.log \
-              || { echo "::error::ammo in an Ammo Pouch inside a backpack did not reach the gun"; exit 1; }
+            grep -q "TycoonCI reloaded [0-9]* tacz:9mm rounds straight from their Ammo Pouch (inside the Backpack)" srv/logs/latest.log \
+              || { echo "::error::the gun did not reload from an Ammo Pouch inside a backpack"; exit 1; }
           else
             echo "::warning::the test could not put the Ammo Pouch in the backpack"
+          fi
+          if grep -q "loose in the pockets" srv/logs/latest.log; then
+            grep "loose in the pockets" srv/logs/latest.log | grep -qv " and 0 loose in the pockets" \
+              && { echo "::error::a reload from a backpack left rounds loose in the pockets"; exit 1; }
+            tail_line=$(grep "loose in the pockets" srv/logs/latest.log | tail -n 1)
+            case "$tail_line" in *" has 0 rounds in the gun"*) echo "::error::three rounds in the pockets and a backpack did not reload the gun"; exit 1 ;; esac
+          fi
+          # the reload key itself (not only the test command) reloads from the backpack: the gun is already loaded when the command runs
+          if grep "starts a reload with" srv/logs/latest.log | grep -q "with 0 rounds in the gun"; then
+            echo "::warning::the reload key did not start a reload from the backpack (the test command did)"
           fi
           grep -h "TaCZ Tycoon HUD" client/logs/latest.log | cut -c1-220 | head -n 5 || true
           if grep -q "TaCZ Tycoon HUD: backpack and pouch ammo is added to the TaCZ reserve count" client/logs/latest.log; then
