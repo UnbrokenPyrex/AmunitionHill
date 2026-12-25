@@ -23,10 +23,8 @@ import models3d as M3
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gunforge'))
 import ads_preview as GFA  # noqa: E402
 import check_sights as GFC  # noqa: E402
-import designs as GF  # noqa: E402
-import mesh_specs as GFM  # noqa: E402
+import builds as GFB  # noqa: E402
 import gun_sounds as GUN_SOUNDS  # noqa: E402
-import meshforge as GFMF  # noqa: E402
 import forge as GFF  # noqa: E402
 import structures as ST  # noqa: E402
 import wasteland as WL  # noqa: E402
@@ -1274,7 +1272,6 @@ CUSTOM_FILES = {}       # relative resource path -> json object
 CUSTOM_IMAGES = {}      # relative resource path -> PIL image
 LEGEND_FILES = CUSTOM_FILES
 SKELETONS = json.load(open(os.path.join(TOOLS, 'data', 'tacz_skeletons.json')))
-TACZ_PARTS = json.load(open(os.path.join(TOOLS, 'data', 'tacz_parts.json')))
 
 
 def build_custom_gun(gdef, sort):
@@ -1293,19 +1290,11 @@ def build_custom_gun(gdef, sort):
         disp['sounds']['shoot'] = f'{CUSTOM_NS}:guns/{gid}_shoot'
         disp['sounds']['shoot_3p'] = f'{CUSTOM_NS}:guns/{gid}_shoot_3p'
 
-    # an original model and texture (tools/gunforge), on the base gun's skeleton so TaCZ's animations, hands, cameras
-    # and sounds for that gun still line up
+    # an original model and texture (tools/gunforge/builds.py: plain cubes, the way TaCZ's own guns are made), on the base
+    # gun's skeleton so TaCZ's animations, hands, cameras and attachments for that gun line up
     sk = dict(SKELETONS[base])
     sk['_base'] = base
-    if gid in GFM.SPECS:
-        # built from a free (CC0) low-poly gun, fitted to the base's grip, magazine well and moving parts (meshforge.py)
-        spec = dict(GFM.SPECS[gid])
-        spec['glow'] = GF.SPECS.get(gid, {}).get('glow', 'blaze')
-        geo, tex, _stats = GFMF.build(gid, spec, sk, TACZ_PARTS[base], gdef['theme'], gdef['name'].upper())
-    else:
-        spec = dict(GF.SPECS[gid])
-        spec['theme'] = gdef['theme']
-        geo, tex = GF.build(gid, spec, sk)
+    geo, tex = GFB.build(gid, base, gdef['theme'], sk)
     # aiming down the sights must show the sight on the crosshair with nothing above it
     bones = geo['minecraft:geometry'][0]['bones']
     aim = GFA.aim_check(bones)
