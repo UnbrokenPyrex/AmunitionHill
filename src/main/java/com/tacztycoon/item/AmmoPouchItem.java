@@ -68,6 +68,11 @@ public class AmmoPouchItem extends Item {
         return live != null ? live : new Items(pouch);
     }
 
+    /** Whether the pouch's menu is open right now (its boxes then belong to the menu). */
+    public static boolean isOpen(ItemStack pouch) {
+        return OPEN.containsKey(pouch);
+    }
+
     /** Called by the menu (server side) when it opens: from now on all access shares this handler. */
     public static Items open(ItemStack pouch) {
         Items items = items(pouch);

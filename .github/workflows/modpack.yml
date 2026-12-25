@@ -397,6 +397,17 @@ jobs:
           echo "tycoon admin stash TycoonCI" | cmd
           sleep 3; shot 09k_worn_backpack_ammo
           xdotool key r; sleep 3; shot 09l_reloaded_from_worn_backpack
+          # an Ammo Pouch kept inside the backpack feeds the gun too, and the gun HUD's reserve counts what it holds
+          echo "clear TycoonCI" | cmd
+          echo "kill @e[type=minecraft:item]" | cmd
+          echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacz:glock_17\",GunCurrentAmmoCount:0,GunFireMode:\"SEMI\",HasBulletInBarrel:0b}" | cmd
+          echo "give TycoonCI sophisticatedbackpacks:backpack" | cmd
+          sleep 1
+          echo "item replace entity TycoonCI weapon.offhand with tacztycoon:ammo_pouch{Pouch:{Size:9,Items:[{Slot:0,id:\"tacz:ammo_box\",Count:1b,tag:{AmmoId:\"tacz:9mm\",AmmoCount:120}}]}}" | cmd
+          sleep 1
+          echo "tycoon admin stash TycoonCI" | cmd
+          sleep 3; shot 09m_pouch_in_backpack
+          xdotool key r; sleep 3; shot 09n_reloaded_from_pouch_in_backpack
           echo "clear TycoonCI" | cmd
           echo "kill @e[type=minecraft:item]" | cmd
           echo "gamemode creative TycoonCI" | cmd
@@ -491,6 +502,19 @@ jobs:
               || { echo "::error::ammo in a backpack worn on the back, with full pockets, did not reach the gun"; exit 1; }
           else
             echo "::warning::the test could not put the backpack in the Curios back slot"
+          fi
+          if [ "$(grep -c "stashed 1 into Backpack for TycoonCI" srv/logs/latest.log)" -ge 3 ]; then
+            grep -q "TycoonCI took [0-9]* tacz:9mm rounds out of their Ammo Pouch (inside the Backpack)" srv/logs/latest.log \
+              || { echo "::error::ammo in an Ammo Pouch inside a backpack did not reach the gun"; exit 1; }
+          else
+            echo "::warning::the test could not put the Ammo Pouch in the backpack"
+          fi
+          grep -h "TaCZ Tycoon HUD" client/logs/latest.log | cut -c1-220 | head -n 5 || true
+          if grep -q "TaCZ Tycoon HUD: backpack and pouch ammo is added to the TaCZ reserve count" client/logs/latest.log; then
+            grep -q "TaCZ Tycoon HUD: [0-9]* rounds in backpacks and pouches added to the TaCZ reserve count" client/logs/latest.log \
+              || { echo "::error::the gun HUD did not count the ammo in the backpack"; exit 1; }
+          else
+            echo "::warning::the TaCZ HUD count was not found: backpack ammo is shown apart"
           fi
           echo "===== Dusk Legion ====="
           grep -h "Dusk Legion" srv/logs/latest.log client/logs/latest.log 2>/dev/null | cut -c1-200 | head -n 12 || true

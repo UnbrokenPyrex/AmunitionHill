@@ -93,6 +93,9 @@ public final class TycoonNetwork {
         CHANNEL.messageBuilder(DemandPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(DemandPacket::encode).decoder(DemandPacket::decode)
                 .consumerMainThread(DemandPacket::handle).add();
+        CHANNEL.messageBuilder(AmmoReservePacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(AmmoReservePacket::encode).decoder(AmmoReservePacket::decode)
+                .consumerMainThread(AmmoReservePacket::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object message) {

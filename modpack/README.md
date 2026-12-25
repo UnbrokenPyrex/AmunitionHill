@@ -93,7 +93,8 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   of the armed undead with a price on his head.
 - **Ammo in your backpack works.** Keep ammo boxes in a Sophisticated Backpack, carried, worn on your back or in the
   chest slot: when your gun needs a reload and your pockets are short, the rounds come out of the backpack on their own
-  (into the off hand if every slot is full; if that is taken too you are told to make room).
+  (into the off hand if every slot is full; if that is taken too you are told to make room). An Ammo Pouch works
+  inside the backpack too, and the reserve number on the gun HUD counts everything in your backpacks and pouches.
 - **A shooter's HUD.** Hit-direction marks around the crosshair, a heartbeat and red pulse at low health, and co-op
   pings (mouse button 4) that mark a spot or an enemy for your squad.
 - **Weapon mastery.** Every gun counts its kills and ranks up from Bronze (25) to Diamond (750); its name takes the
