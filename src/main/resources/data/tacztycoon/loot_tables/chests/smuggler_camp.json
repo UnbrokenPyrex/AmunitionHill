@@ -65,11 +65,14 @@
                 "tacztycoon:warden",
                 "tacztycoon:breacher",
                 "tacztycoon:sentinel",
+                "tacztycoon:ranger",
+                "tacztycoon:anvil",
                 "tacztycoon:marshal",
                 "tacztycoon:bulldog",
                 "tacztycoon:homesteader",
                 "tacztycoon:judge",
-                "tacztycoon:wasp"
+                "tacztycoon:wasp",
+                "tacztycoon:mongoose"
               ],
               "legendary": false
             }
@@ -84,7 +87,9 @@
               "function": "tacztycoon:random_blueprint",
               "guns": [
                 "tacztycoon:stormcaller",
-                "tacztycoon:soulreaver"
+                "tacztycoon:arclight",
+                "tacztycoon:soulreaver",
+                "tacztycoon:wraith"
               ],
               "legendary": false
             }

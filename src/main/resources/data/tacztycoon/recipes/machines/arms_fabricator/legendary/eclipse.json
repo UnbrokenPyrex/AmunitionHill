@@ -1,0 +1,47 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tacz"
+    }
+  ],
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacztycoon:blueprint",
+        "nbt": {
+          "Gun": "tacztycoon:eclipse"
+        }
+      },
+      "consume": false
+    },
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "tacz:modern_kinetic_gun",
+        "nbt": {
+          "GunId": "tacz:m107"
+        }
+      }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:legendary_core"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:nether_star"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacz:modern_kinetic_gun",
+    "nbt": "{GunId:\"tacztycoon:eclipse\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}"
+  },
+  "time": 600,
+  "energy_per_tick": 120
+}

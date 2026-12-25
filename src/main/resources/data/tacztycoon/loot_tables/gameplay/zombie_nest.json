@@ -55,7 +55,9 @@
               "function": "tacztycoon:random_blueprint",
               "guns": [
                 "tacztycoon:soulreaver",
-                "tacztycoon:stormcaller"
+                "tacztycoon:wraith",
+                "tacztycoon:stormcaller",
+                "tacztycoon:arclight"
               ],
               "legendary": false
             }

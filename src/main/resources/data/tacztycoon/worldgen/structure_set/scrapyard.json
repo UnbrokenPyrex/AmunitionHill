@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "tacztycoon:scrapyard",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 87120370,
+    "spacing": 46,
+    "separation": 15
+  }
+}

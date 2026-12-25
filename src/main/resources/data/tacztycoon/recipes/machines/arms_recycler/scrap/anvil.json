@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_recycler",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:anvil"
+      }
+    }
+  ],
+  "result": {
+    "item": "minecraft:iron_ingot",
+    "count": 24
+  },
+  "time": 60
+}

@@ -180,9 +180,9 @@ Its colour is its strength, and your level sets which colours you tend to meet:
 | **Violet** | 50+ | 10 | Ilsyne of the Hollow Choir, a floating wraith of bells | Diamonds, netherite scrap, totems, enchanted books, now and then an enchanted golden apple |
 | **Black** | 70+ | 12 | Nhaal, Who Waits Below, a crowned sovereign of the dark | Netherite, diamond blocks, totems, enchanted golden apples, now and then a nether star |
 
-### Twenty-five kinds of gate
+### Thirty kinds of gate
 
-Each rank comes in **five kinds**, and no two dungeons are laid out alike: the halls are drawn fresh for every gate (their
+Each rank comes in **six kinds**, and no two dungeons are laid out alike: the halls are drawn fresh for every gate (their
 plan, the trials among them, the rooms off the way), and a kind decides how they are built, what drifts in their air (dust,
 drips, embers, ash, spores, snow, stars, petals, souls, in a fog of the gate's colour), what lives in them and who rules
 them. Every kind has its own master: one of the five, in that gate's colours and under its own name, fighting at the
@@ -226,6 +226,11 @@ System names the gate, its master and its hazard as you go in; the HUD and the G
 | **Sculk Deep** | Black | caverns | lights go out | Deep Crawler, Grave Wraith, Shade Stalker | The Listener Below (Hollow Choir) |
 | **Void Citadel** | Black | islands over nothing | void rifts | Star Spawn, Hollow Cultist, Gate Knight | The Unmade Knight (Pale Knight) |
 | **Throne Below** | Black | halls of many plans | — | Blood Noble, Gate Knight, Shade Stalker | Nhaal, Who Waits Below (Nhaal) |
+| **Forgotten Library** | Pale | halls of many plans | — | Hollow Cultist, Grave Wraith, Gloom Bat | The Last Librarian (Hollow Choir) |
+| **Salt Cistern** | Amber | flooded halls | gas clouds | Bog Croaker, Deep Crawler, Gate Ooze | The Brine Mother (Red Maw) |
+| **Ashen Cathedral** | Crimson | halls of many plans | fire vents | Hollow Cultist, Ember Fiend, Gate Knight | The Burnt Saint (Pale Knight) |
+| **Glass Garden** | Violet | islands over a drop | spore clouds | Hive Wasp, Star Spawn, Shade Stalker | The Gardener of Glass (Sunscarred) |
+| **Iron Necropolis** | Black | halls of many plans | live floors | Iron Strider, Seeker Eye, Gate Knight | The Engine That Mourns (Nhaal) |
 
 `/dusk admin gate <player> <kind>` opens one of a given kind (`pale_crypt`, `frost_vault`...).
 
@@ -365,8 +370,8 @@ Violet, 400 Black (a Dread has nothing left to gain). Mana stones feed a shadow 
 **The legion is tempered in the gates.** When a gate's master falls, every shadow you have out comes away with kills
 toward its next rank: 2 for a Pale gate, 4 Amber, 6 Crimson, 8 Violet, 10 Black.
 
-**The gate record.** The first time you clear each of the twenty-five kinds of gate, the System records it ("7 of 25
-kinds of gate cleared") and the clear's experience counts twice. Five, ten and all twenty-five kinds are advancements,
+**The gate record.** The first time you clear each of the thirty kinds of gate, the System records it ("7 of 30
+kinds of gate cleared") and the clear's experience counts twice. Five, ten and twenty-five kinds are advancements,
 with rewards in the quest book (a sigil, Runes, an S-rank stone and cash).
 
 **Gates and the horde (with TaCZ Tycoon).** No gate opens on its own on a horde day, during a wave or during the final

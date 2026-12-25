@@ -461,6 +461,18 @@
     },
     {
       "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:eclipse\",Tier:5}",
+      "price": 75000,
+      "rank": 4
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:maelstrom\",Tier:5}",
+      "price": 75000,
+      "rank": 4
+    },
+    {
+      "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:rustbucket\"}",
       "price": 500
     },
@@ -567,6 +579,30 @@
     },
     {
       "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:mongoose\"}",
+      "price": 2000,
+      "rank": 1
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:ranger\"}",
+      "price": 8000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:anvil\"}",
+      "price": 8000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:widowmaker\"}",
+      "price": 24000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
       "nbt": "{Gun:\"tacztycoon:ember\"}",
       "price": 500
     },
@@ -617,6 +653,36 @@
       "nbt": "{Gun:\"tacztycoon:voidpiercer\"}",
       "price": 24000,
       "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:firebrand\"}",
+      "price": 8000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:permafrost\"}",
+      "price": 24000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:arclight\"}",
+      "price": 8000,
+      "rank": 2
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:wraith\"}",
+      "price": 24000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:riftcutter\"}",
+      "price": 8000,
+      "rank": 2
     }
   ]
 }

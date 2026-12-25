@@ -51,6 +51,9 @@ public final class EnemyGear {
             Map.entry("warlord", List.of("cape", "epaulettes", "pauldrons_r", "pauldrons_l")),
             Map.entry("shock_trooper", List.of("battery", "pouches")),
             Map.entry("soul_reaper", List.of("cloak", "lantern", "collar")),
+            Map.entry("riot_guard", List.of("pauldrons_r", "pauldrons_l", "kneepads", "kneepads_l", "collar")),
+            Map.entry("field_medic", List.of("backpack", "satchel", "pouches")),
+            Map.entry("commissar", List.of("cape", "epaulettes", "collar")),
             Map.entry("demolisher", List.of("bandolier", "charges", "backpack", "pauldrons_r", "pauldrons_l", "kneepads", "kneepads_l")),
             Map.entry("overlord", List.of("cape", "pauldrons_r", "pauldrons_l", "spikes_r", "spikes_l", "epaulettes", "pouches")));
 

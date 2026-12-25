@@ -432,7 +432,7 @@ jobs:
             echo "gamemode creative TycoonCI" | cmd
             echo "tp TycoonCI 109.5 100 121.5 180 0" | cmd
             sleep 2
-            for g in warden tempest vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller judge wasp breacher sentinel bastion harbinger hornet starfall glacier goliath viper dragonbreath soulreaver homesteader; do
+            for g in warden tempest mongoose widowmaker arclight eclipse maelstrom vanguard marshal blaze_thrower voidpiercer rustbucket worldbreaker thumper stormcaller judge wasp breacher sentinel bastion harbinger hornet starfall glacier goliath viper dragonbreath soulreaver homesteader; do
               echo "item replace entity TycoonCI weapon.mainhand with tacz:modern_kinetic_gun{GunId:\"tacztycoon:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:5,HasBulletInBarrel:1b}" | cmd
               sleep 3; away; shot "40_fp_$g"
               xdotool mousedown 3; sleep 1.6; shot "41_ads_$g"; xdotool mouseup 3; sleep 0.5
@@ -809,6 +809,31 @@ jobs:
             shot 144_ammo_depot 5
             echo "tp TycoonCI 875.5 -60 306.5 facing 890 -59 306" | cmd
             shot 145_ammo_depot_inside 4
+            echo "tp TycoonCI 905.5 -52 290.5 facing 913 -59 307" | cmd
+            sleep 4
+            echo "place template tacztycoon:substation 905 -61 300" | cmd
+            shot 146_substation 5
+            echo "tp TycoonCI 938.5 -50 290.5 facing 945 -59 308" | cmd
+            sleep 4
+            echo "place template tacztycoon:scrapyard 935 -61 300" | cmd
+            shot 147_scrapyard 5
+            # 7.31: a powered Tesla Coil against husks, and the three new armed undead side by side
+            echo "fill 960 -61 295 975 -61 310 minecraft:smooth_stone" | cmd
+            echo "fill 960 -60 295 975 -52 310 minecraft:air" | cmd
+            echo "setblock 967 -60 303 tacztycoon:tesla_coil{Energy:40000}" | cmd
+            for hx in 964 970; do echo "summon minecraft:husk $hx.5 -60 305.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"teslat\"]}" | cmd; done
+            echo "tp TycoonCI 967.5 -58 297.5 facing 967.5 -59 304" | cmd
+            shot 148_tesla_coil 4
+            echo "kill @e[tag=teslat]" | cmd
+            echo "setblock 967 -60 303 minecraft:air" | cmd
+            n=0
+            for k in riot_guard field_medic commissar; do
+              echo "summon tacztycoon:$k $((965 + 2 * n)).5 -60 303.5 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b,Tags:[\"newkinds\"]}" | cmd
+              n=$((n + 1))
+            done
+            echo "tp TycoonCI 967.5 -60 298.5 facing 967.5 -59.4 303.5" | cmd
+            shot 149_new_enemies 3
+            echo "kill @e[tag=newkinds]" | cmd
             # 7.14: fire support
             echo "gamemode creative TycoonCI" | cmd
             echo "time set 6000" | cmd
@@ -1605,6 +1630,7 @@ jobs:
           grep -q "TycoonCI stripped a battle_tank wreck" "$LOG" || { echo "::error::scavenging a wreck failed"; exit 1; }
           grep -E "breach test|goes for|broke through|breaks no door" "$LOG" | cut -c1-220 | tail -n 8 || true
           grep -q "broke through minecraft:oak_door" "$LOG" || echo "::warning::the juggernaut did not break the player's door down"
+          grep -q "Tesla Coil at .* arcs into" "$LOG" || echo "::warning::the Tesla Coil never fired"
           if grep "broke through" "$LOG" | grep -v "_door at"; then echo "::error::a horde zombie broke a block that is not a door"; exit 1; fi
           grep -q "has made the advancement \[Care Package\]" "$LOG" || { echo "::error::the supply drop advancement was not granted"; exit 1; }
       - name: Check fire support and night ops (server log)

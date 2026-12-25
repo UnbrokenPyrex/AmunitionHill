@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.eclipse.name",
+  "display": "tacztycoon:eclipse_display",
+  "data": "tacztycoon:eclipse_data",
+  "tooltip": "tacztycoon.gun.eclipse.desc",
+  "type": "sniper",
+  "sort": 908
+}

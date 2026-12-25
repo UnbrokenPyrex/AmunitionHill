@@ -20,7 +20,9 @@
                 "tacztycoon:thunderclap",
                 "tacztycoon:ironwall",
                 "tacztycoon:starfall",
-                "tacztycoon:worldbreaker"
+                "tacztycoon:worldbreaker",
+                "tacztycoon:eclipse",
+                "tacztycoon:maelstrom"
               ],
               "legendary": true
             }
@@ -97,7 +99,8 @@
                 "tacztycoon:reaper",
                 "tacztycoon:goliath",
                 "tacztycoon:bastion",
-                "tacztycoon:harbinger"
+                "tacztycoon:harbinger",
+                "tacztycoon:widowmaker"
               ],
               "legendary": false
             }
@@ -112,8 +115,10 @@
               "function": "tacztycoon:random_blueprint",
               "guns": [
                 "tacztycoon:voidpiercer",
+                "tacztycoon:riftcutter",
                 "tacztycoon:glacier",
-                "tacztycoon:avalanche"
+                "tacztycoon:avalanche",
+                "tacztycoon:permafrost"
               ],
               "legendary": false
             }

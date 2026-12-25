@@ -78,13 +78,17 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   where you are and what is going on (husks in the desert, the drowned at sea, Hold the Line on a horde day...), with
   no penalty for leaving them. Dungeons have round master arenas, dressed halls, a
   gallery of stone Watchers that move only while no one looks, and rune halls whose floors burn.
-  Each rank comes in **five kinds of gate**, twenty-five in all, laid out fresh every time: halls of many plans, caverns,
+  Each rank comes in **six kinds of gate**, thirty in all, laid out fresh every time: halls of many plans, caverns,
   islands over lava, water or nothing, flooded halls, each with its own air, its own master in its colours and its own
   hazard (a falling roof, gas, fire vents, bitter cold, failing lights, void rifts, shelling, live floors, all shown
   before they land). Twenty-two **gate beasts**, made from free models and animated, fight in their own ways (casters
   that aim along a line you can see, a charging Iron Strider, a fire-breathing Cinder Drake) and leave trophies the
   market buys. Enemy gunfire is flagged by a red **!** over the shooter and the click of a safety; every Tycoon item is
   back to Minecraft's 16x16, with real Tinkers' casts.
+- **Reinforcements (2.34):** eleven more guns (Mongoose, Ranger, Anvil, Widowmaker; the elemental Firebrand, Permafrost,
+  Arclight, Wraith and Riftcutter; the legendary Eclipse and Maelstrom), three new armed undead (Riot Guards behind
+  shields, Field Medics, Commissars), three machines (Arms Recycler, Ordnance Press, Tesla Coil), Power Substations and
+  Scrapyards in the world, a sixth kind of gate at every rank (thirty in all) and a Reinforcements quest chapter.
 - **Six new guns and three new places:** the Judge (hand cannon), Wasp (SMG), Breacher (auto shotgun), Sentinel (carbine),
   Bastion (150-round machine gun) and Harbinger (anti-materiel rifle) join Tycoon Arms; Forward Firebases, Radio Towers and
   Ammunition Depots (racks of ammo crates) now generate in the world.

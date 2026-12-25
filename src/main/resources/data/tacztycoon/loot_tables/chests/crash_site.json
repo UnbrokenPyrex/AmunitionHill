@@ -64,7 +64,9 @@
                 "tacztycoon:thumper",
                 "tacztycoon:warden",
                 "tacztycoon:breacher",
-                "tacztycoon:sentinel"
+                "tacztycoon:sentinel",
+                "tacztycoon:ranger",
+                "tacztycoon:anvil"
               ],
               "legendary": false
             }

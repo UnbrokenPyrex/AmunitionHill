@@ -7,6 +7,8 @@
     "tacztycoon:arms_fabricator",
     "tacztycoon:combustion_generator",
     "tacztycoon:vehicle_bay",
+    "tacztycoon:arms_recycler",
+    "tacztycoon:ordnance_press",
     "tacztycoon:sentry_turret",
     "tacztycoon:evac_beacon",
     "tacztycoon:chlorophyte_ore",
@@ -25,6 +27,7 @@
     "tacztycoon:landmine",
     "tacztycoon:claymore",
     "tacztycoon:spotlight",
+    "tacztycoon:tesla_coil",
     "tacztycoon:barbed_wire",
     "tacztycoon:zombie_nest"
   ]

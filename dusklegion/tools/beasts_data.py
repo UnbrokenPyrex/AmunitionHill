@@ -91,6 +91,11 @@ TYPES = {
     'sculk_deep': ('Sculk Deep', 'The deep dark; something listens.', 0x0E5A60, 0x40F0E0),
     'void_citadel': ('Void Citadel', 'A citadel of islands over nothing.', 0x4A2A80, 0xC080FF),
     'throne_below': ('Throne Below', 'Where Nhaal waits.', None, None),
+    'forgotten_library': ('Forgotten Library', 'Shelves to the roof; the readers never left.', 0x7A5A38, 0xFFD890),
+    'salt_cistern': ('Salt Cistern', 'A drowned cistern crusted white; the brine gives off bad air.', 0xD0D8D4, 0x90F0E0),
+    'ashen_cathedral': ('Ashen Cathedral', 'A burnt cathedral; fire still breathes under its floor.', 0x4A4442, 0xFF8030),
+    'glass_garden': ('Glass Garden', 'Islands of a garden grown in crystal; its flowers shed spores.', 0x70C8B0, 0xF0A0FF),
+    'iron_necropolis': ('Iron Necropolis', 'A tomb city of iron; its floors run live.', 0x4A5058, 0x60D0FF),
 }
 SKIN_RIG = {
     'sunken_cellar': 'red_maw', 'gnawing_warren': 'sunscarred', 'bone_chapel': 'hollow_choir', 'hollow_mine': 'nhaal',
@@ -98,6 +103,8 @@ SKIN_RIG = {
     'blood_manor': 'pale_knight', 'warcamp': 'sunscarred', 'slime_pits': 'hollow_choir', 'infested_lab': 'nhaal',
     'frost_vault': 'sunscarred', 'drowned_abyss': 'red_maw', 'shadow_dojo': 'pale_knight', 'clockwork_foundry': 'nhaal',
     'cinder_roost': 'red_maw', 'hellfront': 'sunscarred', 'sculk_deep': 'hollow_choir', 'void_citadel': 'pale_knight',
+    'forgotten_library': 'hollow_choir', 'salt_cistern': 'red_maw', 'ashen_cathedral': 'pale_knight', 'glass_garden': 'sunscarred',
+    'iron_necropolis': 'nhaal',
 }
 
 HAZARDS = {
@@ -121,7 +128,7 @@ STRINGS = {
     'item.dusklegion.trophy.from': 'Left by a %s',
     'item.dusklegion.trophy.compass': 'Sells at the market. With a Gate Compass, held in the other hand, it finds:',
     'guide.dusklegion.gate_kinds.head': 'Kinds of Gate',
-    'guide.dusklegion.gate_kinds': 'Each rank of gate comes in five kinds, twenty-five in all, and no two dungeons are laid out alike. '
+    'guide.dusklegion.gate_kinds': 'Each rank of gate comes in six kinds, thirty in all, and no two dungeons are laid out alike. '
                                    'A kind is its own place: how it is built (halls of many plans; caverns with rock to hide behind; '
                                    'islands over lava, water or nothing; flooded halls), what fills its air, what lives there, and who '
                                    'rules it: one of the five masters in that gate\'s colours and under its own name. Most kinds have '

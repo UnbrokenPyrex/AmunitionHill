@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The twenty-five kinds of gate: five for every rank. Each is its own place: what it is built of and how it is laid out
+ * The thirty kinds of gate: six for every rank. Each is its own place: what it is built of and how it is laid out
  * (halls, caverns, islands over a drop, flooded halls), what fills the air (fog, drifting ash, spores, snow), what it
  * does to those inside (cave-ins, spore clouds, fire vents, frost, darkness, a fall into nothing, shelling, live floors),
  * what lives there (the gate's own beasts among the usual dead) and who rules it (one of the five masters, in its colours
@@ -97,7 +97,23 @@ public enum GateType {
     THRONE_BELOW("throne_below", GateTier.BLACK, Layout.HALLS, Hazard.NONE, 0x1A1424, Ambient.SOULS,
             List.of("minecraft:wither_skeleton", "minecraft:evoker", "minecraft:ravager"),
             List.of("dusklegion:blood_noble", "dusklegion:gate_knight", "dusklegion:shade_stalker"),
-            "dusklegion:nhaal", "", "Nhaal, Who Waits Below");
+            "dusklegion:nhaal", "", "Nhaal, Who Waits Below"),
+    // ------------------------------------------------------------------------------- a sixth of each rank (added last: saved indices keep)
+    FORGOTTEN_LIBRARY("forgotten_library", GateTier.PALE, Layout.HALLS, Hazard.NONE, 0x7A6248, Ambient.MOTES,
+            List.of("minecraft:zombie", "minecraft:skeleton"), List.of("dusklegion:hollow_cultist", "dusklegion:grave_wraith", "dusklegion:gate_bat"),
+            "dusklegion:hollow_choir", "forgotten_library", "The Last Librarian"),
+    SALT_CISTERN("salt_cistern", GateTier.AMBER, Layout.FLOODED, Hazard.GAS, 0xB8C4C0, Ambient.DRIPS,
+            List.of("minecraft:drowned", "minecraft:slime"), List.of("dusklegion:marsh_frog", "dusklegion:deep_crawler", "dusklegion:gate_ooze"),
+            "dusklegion:red_maw", "salt_cistern", "The Brine Mother"),
+    ASHEN_CATHEDRAL("ashen_cathedral", GateTier.CRIMSON, Layout.HALLS, Hazard.VENTS, 0x5A4A44, Ambient.ASH,
+            List.of("minecraft:stray", "minecraft:blaze"), List.of("dusklegion:hollow_cultist", "dusklegion:ember_fiend", "dusklegion:gate_knight"),
+            "dusklegion:pale_knight", "ashen_cathedral", "The Burnt Saint"),
+    GLASS_GARDEN("glass_garden", GateTier.VIOLET, Layout.ISLANDS, Hazard.SPORES, 0x8AD8C8, Ambient.PETALS,
+            List.of("minecraft:witch", "minecraft:vindicator"), List.of("dusklegion:hive_wasp", "dusklegion:star_spawn", "dusklegion:shade_stalker"),
+            "dusklegion:sunscarred", "glass_garden", "The Gardener of Glass"),
+    IRON_NECROPOLIS("iron_necropolis", GateTier.BLACK, Layout.HALLS, Hazard.SHOCK, 0x3A4048, Ambient.SPARKS,
+            List.of("minecraft:wither_skeleton", "minecraft:vindicator"), List.of("dusklegion:iron_strider", "dusklegion:watcher_drone", "dusklegion:gate_knight"),
+            "dusklegion:nhaal", "iron_necropolis", "The Engine That Mourns");
 
     /** How its halls are made. */
     public enum Layout { HALLS, CAVERNS, ISLANDS, FLOODED }
@@ -290,6 +306,27 @@ public enum GateType {
                     Blocks.POLISHED_BLACKSTONE_BRICKS), s(Blocks.DEEPSLATE_TILES, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.CRACKED_DEEPSLATE_TILES),
                     d(Blocks.OBSIDIAN), soul, d(Blocks.CRYING_OBSIDIAN), s(Blocks.SCULK, Blocks.GILDED_BLACKSTONE, Blocks.CHAIN), true, air, air,
                     s(Blocks.SOUL_CAMPFIRE, Blocks.GILDED_BLACKSTONE));
+            case FORGOTTEN_LIBRARY -> new Palette(s(Blocks.SPRUCE_PLANKS, Blocks.DARK_OAK_PLANKS, Blocks.SPRUCE_PLANKS, Blocks.STONE_BRICKS),
+                    s(Blocks.BOOKSHELF, Blocks.STONE_BRICKS, Blocks.DARK_OAK_PLANKS, Blocks.BOOKSHELF), d(Blocks.STRIPPED_DARK_OAK_LOG), lantern,
+                    d(Blocks.OCHRE_FROGLIGHT), s(Blocks.BOOKSHELF, Blocks.CHISELED_BOOKSHELF, Blocks.CHAIN), true, air, d(Blocks.GRAY_CARPET),
+                    s(Blocks.CANDLE, Blocks.LECTERN, Blocks.COBWEB));
+            case SALT_CISTERN -> new Palette(s(Blocks.CALCITE, Blocks.DIORITE, Blocks.POLISHED_DIORITE, Blocks.DRIPSTONE_BLOCK),
+                    s(Blocks.CALCITE, Blocks.POLISHED_DIORITE, Blocks.DIORITE, Blocks.DRIPSTONE_BLOCK), d(Blocks.QUARTZ_PILLAR), lantern,
+                    d(Blocks.SEA_LANTERN), s(Blocks.DRIPSTONE_BLOCK, Blocks.WHITE_CONCRETE_POWDER, Blocks.CHAIN), false, water, air,
+                    s(Blocks.POINTED_DRIPSTONE, Blocks.BARREL));
+            case ASHEN_CATHEDRAL -> new Palette(s(Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.GRAY_CONCRETE_POWDER, Blocks.POLISHED_DEEPSLATE),
+                    s(Blocks.DEEPSLATE_BRICKS, Blocks.CRACKED_DEEPSLATE_BRICKS, Blocks.DEEPSLATE_TILES, Blocks.CHISELED_DEEPSLATE), d(Blocks.POLISHED_BASALT),
+                    lantern, d(Blocks.SHROOMLIGHT), s(Blocks.COAL_BLOCK, Blocks.IRON_BARS, Blocks.CHAIN), true, air, air,
+                    s(Blocks.CANDLE, Blocks.CAMPFIRE, Blocks.WITHER_SKELETON_SKULL));
+            case GLASS_GARDEN -> new Palette(s(Blocks.MOSS_BLOCK, Blocks.CALCITE, Blocks.MOSS_BLOCK, Blocks.AMETHYST_BLOCK),
+                    s(Blocks.CALCITE, Blocks.TINTED_GLASS, Blocks.AMETHYST_BLOCK, Blocks.MOSS_BLOCK), d(Blocks.QUARTZ_PILLAR),
+                    d(Blocks.PEARLESCENT_FROGLIGHT), d(Blocks.PEARLESCENT_FROGLIGHT),
+                    s(Blocks.FLOWERING_AZALEA_LEAVES, Blocks.AMETHYST_BLOCK, Blocks.CHAIN), false, air, d(Blocks.MOSS_CARPET),
+                    s(Blocks.AMETHYST_CLUSTER, Blocks.FLOWERING_AZALEA, Blocks.SPORE_BLOSSOM));
+            case IRON_NECROPOLIS -> new Palette(s(Blocks.DEEPSLATE_TILES, Blocks.IRON_BLOCK, Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_TILES),
+                    s(Blocks.POLISHED_DEEPSLATE, Blocks.IRON_BLOCK, Blocks.DEEPSLATE_BRICKS, Blocks.WAXED_OXIDIZED_CUT_COPPER), d(Blocks.IRON_BLOCK), soul,
+                    Blocks.REDSTONE_LAMP.defaultBlockState().setValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT, true),
+                    s(Blocks.IRON_BARS, Blocks.ANVIL, Blocks.CHAIN), false, air, air, s(Blocks.LIGHTNING_ROD, Blocks.SOUL_CAMPFIRE, Blocks.SKELETON_SKULL));
         };
     }
 }

@@ -1,0 +1,9 @@
+{
+  "name": "tacztycoon.gun.mongoose.name",
+  "display": "tacztycoon:mongoose_display",
+  "data": "tacztycoon:mongoose_data",
+  "tooltip": "tacztycoon.gun.mongoose.desc",
+  "type": "rifle",
+  "sort": 818,
+  "item_type": "modern_kinetic"
+}

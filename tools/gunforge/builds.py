@@ -61,6 +61,7 @@ def build_ak(m, B, d):
     by = 8.556                      # bore axis
     body = setup(m, B)
     wood = d.get('wood', 'wood')
+    groove = 'wood_d' if wood.startswith('wood') else 'steel_d'
     # --- receiver, trunnion, dust cover
     m.bar(-2.2, 9.9, 6.9, 9.05, 1.5, 'steel', c=0, cb=0.16)
     m.bar(-2.7, -0.1, 7.4, 9.6, 1.58, 'steel', ct=0.2)                                  # front trunnion
@@ -83,7 +84,7 @@ def build_ak(m, B, d):
     m.bar(-9.5, -2.7, 6.95, 9.0, 1.62, wood, cb=0.5)
     m.bar(-8.7, -3.6, 7.25, 8.5, 1.9, wood, c=0.32)                                     # palm swell
     for s in (-1, 1):
-        m.box(s * 0.95, 7.95, -8.2, s * 0.975, 8.15, -4.1, 'wood_d' if wood == 'wood' else 'steel_d')   # finger groove
+        m.box(s * 0.95, 7.95, -8.2, s * 0.975, 8.15, -4.1, groove)   # finger groove
     m.bar(-9.4, -4.8, 9.25, 10.5, 1.3, wood, ct=0.42)                                   # upper handguard
     m.slots(-8.8, -5.4, 10.0, 0.65, 3, h=0.24, gap=0.5)
     m.bar(-9.95, -9.5, 7.5, 10.5, 1.42, 'steel', c=0.25)                                # handguard cap
@@ -135,7 +136,16 @@ def build_ak(m, B, d):
                    band=(None, 'tape', 'fde', 'red')[lv])
     mag_levels(m, mag)
     P.rounds(m, B)
-
+    if d.get('storm'):          # a capacitor bank on the barrel and a charge line along the receiver
+        g = m.glow_bone(body)
+        for z in np.arange(-22.6, -17.6, 1.5):
+            m.tube(z, z + 1.0, by, 0.62, 'copper', body)
+            m.tube(z - 0.16, z, by, 0.74, 'steel', body)
+            for s in (-1, 1):
+                m.box(s * 0.62, by - 0.1, z + 0.1, s * 0.645, by + 0.1, z + 0.9, 'glow', bone=g)
+        for s in (-1, 1):
+            m.box(s * 0.75, 8.6, 3.2, s * 0.775, 8.8, 8.6, 'glow', bone=g)
+            m.box(s * 0.81, 7.7, -8.0, s * 0.835, 7.85, -4.2, 'glow_d', bone=g)
 
 
 # ================================================================================================ AR pattern (hk416d, m16a4)
@@ -278,6 +288,8 @@ def build_ar(m, B, d):
     ty = by - 0.25
     if stock == 'fixed':
         P.stock_fixed(m, Z(9.75), ty + 0.1, st, fur, ln=11.6, drop=5.3, top=1.0)
+    elif stock == 'precision':
+        P.stock_precision(m, Z(9.75), ty + 0.35, st, fur, ln=11.4, drop=4.8)
     else:
         P.stock_tube(m, Z(9.75), ty, body, ln=7.2)
         if stock == 'skeleton':
@@ -485,6 +497,12 @@ def build_bullpup(m, B, d):
             m.box(-0.6, 4.4, 6.6, 0.6, 5.0, 11.6, ('tape', 'fde', 'red')[lv - 1], bone=bone)
     mag_levels(m, mag)
     P.rounds(m, B)
+    if d.get('rift'):           # a seam of light down each side, a ring at the muzzle
+        g = m.glow_bone(body)
+        for s in (-1, 1):
+            m.box(s * 1.2, 9.4, -7.8, s * 1.225, 9.55, -0.8, 'glow', bone=g)
+            m.box(s * 1.05, 9.0, 8.4, s * 1.075, 9.12, 13.8, 'glow_d', bone=g)
+        m.tube(mz + 0.4, mz + 0.7, by, 0.5, 'glow', g)
 
 
 
@@ -646,6 +664,14 @@ def build_dmr(m, B, d):
             m.box(-0.64, 3.0, 2.3, 0.64, 3.6, 6.0, ('tape', 'fde', 'red')[lv - 1], bone=bone)
     mag_levels(m, mag)
     P.rounds(m, B)
+    if d.get('fire'):           # the forend slots glow, the barrel runs hot
+        g = m.glow_bone(body)
+        for i in range(3):
+            ln = (7.0 - 0.6 * 2) / 3
+            za = -6.6 + i * (ln + 0.6)
+            for s in (-1, 1):
+                m.box(s * 0.925, 6.45, za + 0.15, s * 0.95, 6.75, za + ln - 0.15, 'glow', bone=g)
+        m.tube(mz + 0.6, -12.4, by, 0.42, 'glow_d', g)
 
 
 
@@ -955,6 +981,17 @@ def build_lmg(m, B, d):
                 m.pin(z, y, 0.16, half=1.17, mat='steel_d', proud=0.04)
         m.plate(-12.4, -10.6, 5.2, 10.4, 3.4, 'accent', body, fh=(0.6, 1.2), fl=(0.6, 1.0))  # gun shield
         m.box(-0.3, 9.9, -12.45, 0.3, 11.2, -10.55, 'bore', bone=body)
+    if d.get('frost'):          # a finned cold sleeve on the barrel, coolant lines along the receiver
+        g = m.glow_bone(body)
+        m.tube(mz + 0.6, -12.8, by, br + 0.24, 'steel_l', body)
+        for z in np.arange(mz + 1.0, -13.2, 0.9):
+            m.tube(z, z + 0.28, by, br + 0.46, 'accent_l', body)
+        for s in (-1, 1):
+            m.box(s * (br + 0.24), by - 0.1, mz + 0.8, s * (br + 0.265), by + 0.1, -13.0, 'glow', bone=g)
+            m.box(s * 0.95, 8.0, 0.6, s * 0.975, 8.2, 10.6, 'glow', bone=g)
+        gm = m.glow_bone(mg)
+        for s in (-1, 1):
+            m.box(-0.1 + s * (bw / 2 + 0.03), 1.0, 1.2, -0.1 + s * (bw / 2 + 0.055), 3.0, 1.9, 'glow', bone=gm)
     P.rounds(m, B)
 
 
@@ -1505,6 +1542,14 @@ def build_ump(m, B, d):
             m.box(-0.7, 2.2, -2.3, 0.7, 2.8, 1.1, ('tape', 'fde', 'red')[lv - 1], bone=bone)
     mag_levels(m, mag)
     P.rounds(m, B, kind='pistol')
+    if d.get('coils'):          # a capacitor pack on the left, windings on the barrel
+        g = m.glow_bone(body)
+        for z in np.arange(mz + 0.4, -9.9, 0.7):
+            m.tube(z, z + 0.4, by, 0.7, 'copper', body)
+        m.bar(2.6, 8.6, 10.0, 11.8, 0.5, 'steel_d', body, x=1.2, c=0.15)
+        for z in (3.2, 5.0, 6.8):
+            m.box(1.45, 10.3, z, 1.475, 11.5, z + 1.2, 'glow', bone=g)
+        m.box(-0.975, 12.0, -8.6, -0.95, 12.15, 9.6, 'glow_d', bone=g)
 
 
 # ================================================================================================ grenade launcher (m320)
@@ -1682,13 +1727,28 @@ DESIGNS = {
     'thumper': dict(fn=build_launcher, fur='accent', accent_tone=74),
     'magma_mortar': dict(fn=build_launcher, fur='poly', tube='accent_d', magma=True, r=1.3, muzzle_z=-10.4, shell='glow', accent_tone=80),
     'worldbreaker': dict(fn=build_rocket, tube='accent_d', wood='wood_d', head='accent', glow=True, stripes=True, accent_tone=84),
+    # --- second line
+    'mongoose': dict(fn=build_bullpup, fur='fde', muzzle='can', muzzle_z=-13.2),
+    'ranger': dict(fn=build_ar, hg='mlok', muzzle='brake', stock='precision', fur='fde', hg_z0=-13.6, muzzle_z=-19.6, gas_z=-11.6,
+                   barrel_r=0.42, mag_mat='steel'),
+    'anvil': dict(fn=build_lmg, fur='poly', stock='skeleton', muzzle='birdcage', muzzle_z=-17.4, box_mat='steel_l', box_w=3.0),
+    'widowmaker': dict(fn=build_bolt, style='chassis', fur='poly_l', muzzle='can', fluted=True, muzzle_z=-20.5, barrel_r=0.42),
+    'firebrand': dict(fn=build_dmr, fur='accent', muzzle='brake', fire=True, accent_tone=78),
+    'permafrost': dict(fn=build_lmg, fur='accent', frost=True, muzzle='brake', box_mat='accent_l', accent_tone=130),
+    'arclight': dict(fn=build_ump, fur='accent', coils=True, muzzle_z=-12.6, accent_tone=70),
+    'wraith': dict(fn=build_ar, hg='race', muzzle='threeprong', stock='skeleton', fur='bone', rec='steel_d', hg_z0=-12.0, muzzle_z=-12.8,
+                   cells=True, dot='glow', mag_mat='steel'),
+    'riftcutter': dict(fn=build_bullpup, fur='accent', rift=True, dot='glow', accent_tone=58),
+    'eclipse': dict(fn=build_amr, fur='gold', rec='steel_d', void=True, fluted=False, muzzle='tank', dot='glow', barrel_r=0.7),
+    'maelstrom': dict(fn=build_ak, wood='accent', storm=True, muzzle='brake', accent_tone=74),
     'vanguard': dict(fn=build_ar, hg='round', muzzle='birdcage', stock='fixed', fur='accent', accent_tone=52, hg_z0=-11.4, muzzle_z=-21.7,
                      sights='a2', fsb_z=-13.4, gas_z=-12.6, grip='a2', mag_mat='steel'),
 }
 
 GLOWS = {
     'sunforge': 'gold', 'nightfall': 'void', 'tempest': 'storm', 'dragonbreath': 'blaze', 'thunderclap': 'storm', 'starfall': 'plasma',
-    'worldbreaker': 'red', 'ember': 'blaze', 'hellhound': 'blaze', 'blaze_thrower': 'blaze', 'magma_mortar': 'blaze', 'glacier': 'cryo',
+    'worldbreaker': 'red', 'eclipse': 'gold', 'maelstrom': 'plasma', 'firebrand': 'blaze', 'permafrost': 'cryo', 'arclight': 'storm',
+    'wraith': 'soul', 'riftcutter': 'ender', 'ember': 'blaze', 'hellhound': 'blaze', 'blaze_thrower': 'blaze', 'magma_mortar': 'blaze', 'glacier': 'cryo',
     'avalanche': 'cryo', 'stormcaller': 'storm', 'soulreaver': 'soul', 'voidpiercer': 'ender',
 }
 

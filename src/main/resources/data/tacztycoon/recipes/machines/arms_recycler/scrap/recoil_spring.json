@@ -1,0 +1,15 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_recycler",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:gun_steel_dust"
+  },
+  "time": 60
+}

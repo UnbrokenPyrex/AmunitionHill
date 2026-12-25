@@ -1,0 +1,29 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "ordnance_press",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/iron"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:hmg_belt",
+    "count": 3
+  },
+  "time": 120
+}

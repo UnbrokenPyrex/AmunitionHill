@@ -20,7 +20,9 @@
                 "tacztycoon:thunderclap",
                 "tacztycoon:ironwall",
                 "tacztycoon:starfall",
-                "tacztycoon:worldbreaker"
+                "tacztycoon:worldbreaker",
+                "tacztycoon:eclipse",
+                "tacztycoon:maelstrom"
               ],
               "legendary": true
             }
@@ -49,7 +51,8 @@
                 "tacztycoon:reaper",
                 "tacztycoon:goliath",
                 "tacztycoon:bastion",
-                "tacztycoon:harbinger"
+                "tacztycoon:harbinger",
+                "tacztycoon:widowmaker"
               ],
               "legendary": false
             }

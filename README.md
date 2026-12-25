@@ -133,6 +133,8 @@ Abandoned arms-trade sites generate in new chunks, with loot chests full of **bl
 | **Forward Firebase** | Plains, savanna, deserts, taiga, badlands | Ammo by the crate, a military armoury, grenades; a watchtower with a spotlight, a truck wreck |
 | **Radio Tower** | Hills, meadows, plains, taiga, snowy plains | Intel and military parts, ammo, a crash-site cache under a red-lit mast |
 | **Ammunition Depot** | Plains, deserts, savanna, snowy plains, badlands | Racks of ammo crates, a military armoury, a sentry turret; a truck at the dock |
+| **Power Substation** | Plains, forests, taiga, savanna, snowy plains | A Combustion Generator and a Tesla Coil to carry off, a military armoury, ammo; a truck wreck |
+| **Scrapyard** | Plains, deserts, savanna, badlands, taiga | An Arms Recycler to carry off, heaps of iron and copper, a military armoury, two wrecks to strip |
 
 Find one with `/locate structure tacztycoon:gun_shop` (and so on).
 
@@ -206,6 +208,8 @@ Every player gets the **Tycoon Field Manual** on their first join (or craft one:
 
 The dead have found the gun racks. **Gunner Zombies**, **Zombie Soldiers**, **Juggernauts**, **Blaze Troopers**, **Frost Raiders**, **Shock Troopers** (lightning arcs), **Soul Reapers** (long-range, lifesteal, fade out) and **Demolishers** (grenade-throwing mini-bosses) carry real TaCZ guns (this mod's custom ones too) and use them properly: they keep their distance, strafe, fire in bursts, reload, and club you up close. They wear tactical armour, don't burn in daylight and don't shoot each other. Every burst is **telegraphed**: the shooter stops, a small **red alert sign** appears over its head and you hear its safety click to fire; 0.4 s before the shot the aim locks (the sign grows and flashes, a glint at the muzzle and a chirp), and the burst goes where you were at the lock (then follows you only slowly). Step aside at the flash, keep moving, or break line of sight while it aims, and it misses; stand still and it doesn't. Shock Troopers charge their arc for a second and mark where it will strike with a ring of sparks, and enemy grenades mark their blast area on the ground. `enemies.aimTimeScale` makes the aim longer or shorter. They only fire when they have a clear shot: solid walls, glass, iron bars, fences and leaves all stop them, so a wall with **iron bars or fence windows** makes a firing slot that your bullets pass through but theirs don't. Kills pay a cash bounty ($15 to $60) and drop rounds for their gun, sometimes the gun itself, parts and blueprints.
 
+**Three specialists** join them from the second wave of a horde and in the wild: **Riot Guards** walk in front behind a shield (what hits the shield from the front does 30%; blasts, fire and anything from the side or behind go through), **Field Medics** hang back and mend the worst-hurt undead within 10 blocks every 2.5 seconds, and **Commissars** give the undead within 12 blocks Speed and Strength while they stand; kill one and its squad is slowed, weakened and pinned for a few seconds.
+
 **They fight as a squad** (`enemies.tactics`):
 - **Cover and peeking.** After a burst, or when you hit them, the lighter kinds look for a spot within 8 blocks that you cannot see (behind a solid block), run there, reload if their magazine is low, then step out to the side to shoot again (`enemies.coverChance`; horde waves hide less, wounded ones more). Juggernauts, Demolishers and bosses never hide.
 - **Flanking.** In a group of three or more going for the same target, about one in three (gunners, soldiers, blaze and shock troopers) barks a call-out and circles round to about 80 degrees from the rest, without stopping to shoot, while the others keep you busy (`enemies.flanking`).
@@ -245,6 +249,7 @@ From the **second horde night** (`defence.breachFromHorde`), armed undead in a h
 | **Landmine** | Goes off under a hostile mob or a zombie vehicle; players walk over it (`defence.minesTriggeredByPlayers`); never damages blocks |
 | **Claymore** | Faces the way you look when you place it; a hostile mob in its 60-degree cone (6 blocks) sets it off and fragments fly 9 blocks that way |
 | **Spotlight** | On FE (`defence.spotlightEnergyPerTick`), at night and during waves it sweeps, locks onto the nearest hostile mob it can see within 40 blocks and gives it (and anything near the beam) a glowing outline for every player; redstone switches it off |
+| **Tesla Coil** | On FE (600 a discharge, any cable), every second it arcs into up to three hostile mobs it can see within 9 blocks: 7 damage and a moment of slowness. Never hits players, villagers, pets or bound shadows. A redstone signal switches it off. |
 
 ## World events
 

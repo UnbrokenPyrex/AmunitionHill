@@ -834,6 +834,106 @@ def ammo_depot():
     return t
 
 
+def substation():
+    """A fenced power substation: transformer banks, a control hut with a generator still in it, and a Tesla Coil at the gate."""
+    t = Tpl(17, 9, 15, 1010)
+    t.fill(0, 0, 0, 16, 0, 14, t.mix(('gravel', 5), ('gray_concrete', 3), ('coarse_dirt', 1)))
+    for x in range(0, 17):
+        for z in (0, 14):
+            if not (z == 14 and 7 <= x <= 9):
+                t.set(x, 1, z, 'iron_bars')
+                t.set(x, 2, z, 'iron_bars')
+    for z in range(1, 14):
+        for x in (0, 16):
+            t.set(x, 1, z, 'iron_bars')
+            t.set(x, 2, z, 'iron_bars')
+    # three transformer banks: copper cores on concrete plinths with lightning rods, wired overhead with chains
+    for bx in (3, 8, 13):
+        t.fill(bx - 1, 1, 2, bx + 1, 1, 4, 'smooth_stone')
+        t.fill(bx - 1, 2, 2, bx + 1, 3, 4, t.mix(('weathered_copper', 3), ('exposed_copper', 2), ('oxidized_copper', 1)))
+        t.set(bx, 4, 3, 'iron_block')
+        t.set(bx, 5, 3, 'lightning_rod')
+        t.set(bx - 1, 4, 3, 'iron_bars')
+        t.set(bx + 1, 4, 3, 'iron_bars')
+    for x in range(4, 13):
+        if x not in (8,):
+            t.set(x, 5, 3, 'chain[axis=x]')
+    # the control hut
+    t.fill(1, 1, 7, 6, 4, 12, 'light_gray_concrete', hollow=True)
+    t.fill(2, 1, 8, 5, 3, 11, 'air')
+    t.fill(1, 4, 7, 6, 4, 12, 'smooth_stone_slab[type=double]')
+    t.set(6, 1, 10, 'iron_door[facing=east,half=lower,hinge=left,open=true]')
+    t.set(6, 2, 10, 'iron_door[facing=east,half=upper,hinge=left,open=true]')
+    t.set(2, 1, 8, f'{MODID}:combustion_generator')
+    t.set(3, 1, 8, 'redstone_lamp[lit=false]')
+    t.set(4, 1, 8, 'lever[face=floor,facing=north,powered=false]')
+    t.chest(2, 1, 11, 'east', 'military_armory')
+    barrel_loot(t, 5, 1, 11, 'ammo_crate', 'north')
+    t.set(1, 2, 9, 'glass_pane[north=true,south=true]')
+    t.set(3, 3, 9, 'lantern[hanging=true]')
+    t.sign(7, 2, 9, 'east', ['DANGER', 'HIGH VOLTAGE', '', 'SUBSTATION 7'], color='red')
+    # the coil by the gate, a pylon stub and a utility truck that never left
+    t.set(10, 1, 12, f'{MODID}:tesla_coil')
+    t.set(11, 1, 12, 'barrel[facing=up,open=false]')
+    barrel_loot(t, 12, 1, 12, 'roadblock')
+    for y in range(1, 8):
+        t.set(14, y, 8, 'iron_bars')
+    t.fill(13, 7, 8, 15, 7, 8, 'iron_bars')
+    t.set(14, 8, 8, 'redstone_lamp[lit=true]')
+    t.set(14, 7, 8, 'redstone_block')
+    t.wreck(11, 8, 1, 'utility_truck', 200.0)
+    return t
+
+
+def scrapyard():
+    """A walled scrapyard: heaps of iron and rust, a crusher shed with an Arms Recycler still bolted down, and wrecks to strip."""
+    t = Tpl(21, 8, 17, 1111)
+    t.fill(0, 0, 0, 20, 0, 16, t.mix(('coarse_dirt', 5), ('gravel', 3), ('podzol', 1), ('brown_concrete_powder', 1)))
+    wall = t.mix(('weathered_cut_copper', 3), ('oxidized_cut_copper', 2), ('iron_block', 1), ('spruce_planks', 2))
+    for x in range(0, 21):
+        for z in (0, 16):
+            if not (z == 16 and 9 <= x <= 12):
+                t.fill(x, 1, z, x, 2 + (x % 3 == 0), z, wall)
+    for z in range(1, 16):
+        for x in (0, 20):
+            t.fill(x, 1, z, x, 2 + (z % 3 == 0), z, wall)
+    # scrap heaps
+    junk = t.mix(('iron_block', 1), ('raw_iron_block', 2), ('weathered_copper', 2), ('exposed_copper', 1), ('anvil', 1),
+                 ('cobbled_deepslate', 2), ('iron_bars', 2), ('cauldron', 1))
+    for (cx, cz, r, h) in ((4, 4, 3, 4), (15, 5, 3, 3), (5, 12, 2, 3)):
+        for x in range(cx - r, cx + r + 1):
+            for z in range(cz - r, cz + r + 1):
+                d = abs(x - cx) + abs(z - cz)
+                top = h - d + (t.rng.random() < 0.4)
+                for y in range(1, max(1, int(top)) + 1):
+                    if d <= r and 0 < x < 20 and 0 < z < 16 and y <= 6:
+                        t.set(x, y, z, junk())
+    barrel_loot(t, 4, 5, 4, 'crash_site')
+    barrel_loot(t, 15, 4, 5, 'ammo_crate')
+    # the crusher shed
+    t.fill(13, 1, 10, 19, 4, 15, t.mix(('spruce_planks', 3), ('stripped_spruce_log', 1)), hollow=True)
+    t.fill(14, 1, 11, 18, 3, 14, 'air')
+    t.fill(13, 4, 10, 19, 4, 15, 'weathered_cut_copper')
+    t.fill(13, 1, 12, 13, 2, 13, 'air')
+    t.set(18, 1, 11, f'{MODID}:arms_recycler')
+    t.set(17, 1, 11, 'hopper[facing=down,enabled=true]')
+    t.set(18, 1, 12, 'grindstone[face=floor,facing=north]')
+    t.chest(18, 1, 14, 'west', 'military_armory')
+    barrel_loot(t, 14, 1, 14, 'roadblock', 'north')
+    t.set(16, 3, 12, 'lantern[hanging=true]')
+    t.sign(12, 2, 12, 'west', ['SCRAP', 'BOUGHT & SOLD', '', 'no questions'], color='white')
+    # a crane arm over the yard, and wrecks
+    for y in range(1, 7):
+        t.set(10, y, 3, 'iron_bars')
+    t.fill(10, 7, 3, 10, 7, 8, 'iron_bars')
+    t.set(10, 6, 8, 'chain[axis=y]')
+    t.set(10, 5, 8, 'chain[axis=y]')
+    t.set(10, 4, 8, 'iron_block')
+    t.wreck(9, 9, 1, 'utility_truck', 40.0, roll=8.0)
+    t.wreck(8, 13, 1, 'utility_truck', 160.0, scavenged=True)
+    return t
+
+
 STRUCTURES = OrderedDict([
     ('gun_shop', ('Abandoned Gun Shop', 'Plains, forests, savanna, taiga, meadows',
                   'Scrap and Standard blueprints, parts, ammo, cash', gun_shop,
@@ -912,6 +1012,17 @@ STRUCTURES = OrderedDict([
                     ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:desert', 'minecraft:savanna', 'minecraft:snowy_plains',
                      'minecraft:badlands', '#minecraft:is_savanna', '#minecraft:is_badlands', {'id': '#forge:is_plains', 'required': False}],
                     'surface_structures', {'absolute': -1}, 'beard_thin', True, 44, 15, 87120368)),
+    ('substation', ('Power Substation', 'Plains, forests, taiga, savanna, snowy plains',
+                    'A Combustion Generator and a Tesla Coil to carry off, a military armoury, ammo; a truck wreck', substation,
+                    ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:forest', 'minecraft:birch_forest', 'minecraft:taiga',
+                     'minecraft:savanna', 'minecraft:snowy_plains', '#minecraft:is_forest', '#minecraft:is_taiga',
+                     {'id': '#forge:is_plains', 'required': False}],
+                    'surface_structures', {'absolute': -1}, 'beard_thin', True, 42, 14, 87120369)),
+    ('scrapyard', ('Scrapyard', 'Plains, deserts, savanna, badlands, taiga',
+                   'An Arms Recycler to carry off, heaps of iron and copper, a military armoury, two wrecks to strip', scrapyard,
+                   ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:desert', 'minecraft:savanna', 'minecraft:badlands',
+                    'minecraft:taiga', '#minecraft:is_savanna', '#minecraft:is_badlands', {'id': '#forge:is_plains', 'required': False}],
+                   'surface_structures', {'absolute': -1}, 'beard_thin', True, 46, 15, 87120370)),
 ])
 
 

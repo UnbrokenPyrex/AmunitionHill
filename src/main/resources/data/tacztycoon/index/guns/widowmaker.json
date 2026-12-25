@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.widowmaker.name",
+  "display": "tacztycoon:widowmaker_display",
+  "data": "tacztycoon:widowmaker_data",
+  "tooltip": "tacztycoon.gun.widowmaker.desc",
+  "type": "sniper",
+  "sort": 821
+}

@@ -358,6 +358,34 @@
         },
         {
           "type": "heading",
+          "text": "Arms Recycler"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:arms_recycler"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Crushes gun parts, armour, plate and frames you do not need back into gun steel. Feed it the junk a horde leaves behind."
+        },
+        {
+          "type": "heading",
+          "text": "Ordnance Press"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:ordnance_press"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Fills grenades, landmines, claymores, tank shells, autocannon rounds and machine-gun belts in big batches, at a better yield than any other way."
+        },
+        {
+          "type": "heading",
           "text": "Vehicle Bay"
         },
         {
@@ -790,7 +818,11 @@
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:breacher\"}",
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:sentinel\"}",
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:bastion\"}",
-            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:harbinger\"}"
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:harbinger\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:mongoose\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:ranger\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:anvil\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:widowmaker\"}"
           ]
         },
         {
@@ -812,7 +844,12 @@
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:avalanche\"}",
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:stormcaller\"}",
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:soulreaver\"}",
-            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:voidpiercer\"}"
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:voidpiercer\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:firebrand\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:permafrost\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:arclight\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:wraith\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:riftcutter\"}"
           ]
         },
         {
@@ -833,7 +870,9 @@
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:thunderclap\"}",
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:ironwall\"}",
             "tacz:modern_kinetic_gun{GunId:\"tacztycoon:starfall\"}",
-            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:worldbreaker\"}"
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:worldbreaker\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:eclipse\"}",
+            "tacz:modern_kinetic_gun{GunId:\"tacztycoon:maelstrom\"}"
           ]
         }
       ]
@@ -1123,6 +1162,48 @@
         {
           "type": "text",
           "text": "Mini-boss: 95 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds. Overworld at night from day 15; hordes from the 5th horde night. Bounty $120."
+        },
+        {
+          "type": "heading",
+          "text": "Riot Guard"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:riot_guard_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Advances behind a riot shield with an SMG or shotgun: shots from the front do less than a third. Flank it, or use explosives. Overworld at night from day 8; hordes from the 2nd horde night. Bounty $55."
+        },
+        {
+          "type": "heading",
+          "text": "Field Medic"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:field_medic_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "A pistol and a medical pack: keeps back and heals the most wounded of the dead near it every few seconds. Shoot it first. Overworld at night from day 6; hordes from the 2nd horde night. Bounty $40."
+        },
+        {
+          "type": "heading",
+          "text": "Commissar"
+        },
+        {
+          "type": "items",
+          "items": [
+            "tacztycoon:commissar_spawn_egg"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "An officer with a hand cannon or rifle: the dead near it move faster and hit harder; when it falls they falter. Overworld at night from day 12; hordes from the 3rd horde night. Bounty $150."
         },
         {
           "type": "heading",

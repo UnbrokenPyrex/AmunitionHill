@@ -37,6 +37,8 @@ public final class ModBlocks {
     public static final RegistryObject<Block> ARMS_FABRICATOR = machine("arms_fabricator", MachineType.ARMS_FABRICATOR);
     public static final RegistryObject<Block> COMBUSTION_GENERATOR = machine("combustion_generator", null);
     public static final RegistryObject<Block> VEHICLE_BAY = machine("vehicle_bay", MachineType.VEHICLE_BAY);
+    public static final RegistryObject<Block> ARMS_RECYCLER = machine("arms_recycler", MachineType.ARMS_RECYCLER);
+    public static final RegistryObject<Block> ORDNANCE_PRESS = machine("ordnance_press", MachineType.ORDNANCE_PRESS);
 
     public static final RegistryObject<Block> GUNSMITH_BENCH = BLOCKS.register("gunsmith_bench",
             () -> new GunsmithBenchBlock(BlockBehaviour.Properties.of()
@@ -124,6 +126,11 @@ public final class ModBlocks {
             () -> new com.tacztycoon.defence.SpotlightBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
                     .strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
                     .lightLevel(s -> s.getValue(com.tacztycoon.defence.SpotlightBlock.LIT) ? 15 : 0)));
+
+    public static final RegistryObject<Block> TESLA_COIL = BLOCKS.register("tesla_coil",
+            () -> new com.tacztycoon.defence.TeslaCoilBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
+                    .strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
+                    .lightLevel(s -> s.getValue(com.tacztycoon.defence.TeslaCoilBlock.LIT) ? 9 : 0)));
 
     // world events
     public static final RegistryObject<Block> SUPPLY_CRATE = BLOCKS.register("supply_crate",

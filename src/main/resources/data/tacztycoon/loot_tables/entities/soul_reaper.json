@@ -155,7 +155,8 @@
             {
               "function": "tacztycoon:random_blueprint",
               "guns": [
-                "tacztycoon:soulreaver"
+                "tacztycoon:soulreaver",
+                "tacztycoon:wraith"
               ],
               "legendary": false
             }

@@ -1,0 +1,29 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "ordnance_press",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/brass"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:tank_shell",
+    "count": 5
+  },
+  "time": 120
+}

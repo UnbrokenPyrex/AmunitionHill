@@ -24,7 +24,8 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("machine",
                     () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
                             ModBlocks.ARMS_FOUNDRY.get(), ModBlocks.RIFLING_LATHE.get(),
-                            ModBlocks.CARTRIDGE_LOADER.get(), ModBlocks.ARMS_FABRICATOR.get(), ModBlocks.VEHICLE_BAY.get()).build(null));
+                            ModBlocks.CARTRIDGE_LOADER.get(), ModBlocks.ARMS_FABRICATOR.get(), ModBlocks.VEHICLE_BAY.get(),
+                            ModBlocks.ARMS_RECYCLER.get(), ModBlocks.ORDNANCE_PRESS.get()).build(null));
 
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<GeneratorBlockEntity>> GENERATOR =
@@ -50,6 +51,9 @@ public final class ModBlockEntities {
                             ModBlocks.MULTIBLOCK_PART.get()).build(null));
 
     @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<com.tacztycoon.defence.TeslaCoilBlockEntity>> TESLA_COIL =
+            BLOCK_ENTITIES.register("tesla_coil",
+                    () -> BlockEntityType.Builder.of(com.tacztycoon.defence.TeslaCoilBlockEntity::new, ModBlocks.TESLA_COIL.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.tacztycoon.defence.SpotlightBlockEntity>> SPOTLIGHT =
             BLOCK_ENTITIES.register("spotlight",
                     () -> BlockEntityType.Builder.of(com.tacztycoon.defence.SpotlightBlockEntity::new, ModBlocks.SPOTLIGHT.get()).build(null));

@@ -9,7 +9,11 @@ public enum MachineType {
     CARTRIDGE_LOADER("cartridge_loader", 20, new int[][]{{34, 30}, {52, 30}, {70, 30}}),
     ARMS_FABRICATOR("arms_fabricator", 60, new int[][]{{34, 21}, {52, 21}, {70, 21}, {34, 39}, {52, 39}, {70, 39}}),
     /** Builds vehicle kits from engines, armour plate, wheels or tracks and weapons: a 3x3 grid. */
-    VEHICLE_BAY("vehicle_bay", 120, new int[][]{{34, 16}, {52, 16}, {70, 16}, {34, 34}, {52, 34}, {70, 34}, {34, 52}, {52, 52}, {70, 52}});
+    VEHICLE_BAY("vehicle_bay", 120, new int[][]{{34, 16}, {52, 16}, {70, 16}, {34, 34}, {52, 34}, {70, 34}, {34, 52}, {52, 52}, {70, 52}}),
+    /** Breaks gun parts, casings, armour and scrap back down into metal. */
+    ARMS_RECYCLER("arms_recycler", 30, new int[][]{{52, 30}}),
+    /** Fills grenades, mines, shells and belts in batches. */
+    ORDNANCE_PRESS("ordnance_press", 40, new int[][]{{34, 30}, {52, 30}, {70, 30}});
 
     public static final int OUTPUT_X = 124;
     public static final int OUTPUT_Y = 30;

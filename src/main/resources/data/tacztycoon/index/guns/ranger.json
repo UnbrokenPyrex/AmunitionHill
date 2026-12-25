@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.ranger.name",
+  "display": "tacztycoon:ranger_display",
+  "data": "tacztycoon:ranger_data",
+  "tooltip": "tacztycoon.gun.ranger.desc",
+  "type": "rifle",
+  "sort": 819
+}

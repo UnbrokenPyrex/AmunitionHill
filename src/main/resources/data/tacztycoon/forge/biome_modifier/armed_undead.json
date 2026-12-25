@@ -46,6 +46,24 @@
       "weight": 2,
       "minCount": 1,
       "maxCount": 1
+    },
+    {
+      "type": "tacztycoon:riot_guard",
+      "weight": 4,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "tacztycoon:field_medic",
+      "weight": 4,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "tacztycoon:commissar",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
     }
   ]
 }

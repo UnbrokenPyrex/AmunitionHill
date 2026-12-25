@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.permafrost.name",
+  "display": "tacztycoon:permafrost_display",
+  "data": "tacztycoon:permafrost_data",
+  "tooltip": "tacztycoon.gun.permafrost.desc",
+  "type": "mg",
+  "sort": 832
+}

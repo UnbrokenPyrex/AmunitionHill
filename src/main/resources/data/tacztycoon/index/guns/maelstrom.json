@@ -1,0 +1,9 @@
+{
+  "name": "tacztycoon.gun.maelstrom.name",
+  "display": "tacztycoon:maelstrom_display",
+  "data": "tacztycoon:maelstrom_data",
+  "tooltip": "tacztycoon.gun.maelstrom.desc",
+  "type": "mg",
+  "sort": 909,
+  "item_type": "modern_kinetic"
+}

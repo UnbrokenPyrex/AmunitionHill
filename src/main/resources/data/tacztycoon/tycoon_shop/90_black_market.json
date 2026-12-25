@@ -179,6 +179,18 @@
       "nbt": "{Gun:\"tacztycoon:worldbreaker\",Tier:5}",
       "price": 55000,
       "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:eclipse\",Tier:5}",
+      "price": 55000,
+      "rank": 3
+    },
+    {
+      "item": "tacztycoon:blueprint",
+      "nbt": "{Gun:\"tacztycoon:maelstrom\",Tier:5}",
+      "price": 55000,
+      "rank": 3
     }
   ]
 }

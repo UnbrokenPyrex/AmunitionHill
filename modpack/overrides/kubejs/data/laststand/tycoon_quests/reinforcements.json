@@ -1,0 +1,312 @@
+{
+ "id": "reinforcements",
+ "title": "Reinforcements",
+ "icon": "tacztycoon:intel_dossier",
+ "order": 10,
+ "quests": [
+  {
+   "id": "rf_intro",
+   "x": 0,
+   "y": 2,
+   "icon": "tacztycoon:intel_dossier",
+   "title": "Reinforcements",
+   "subtitle": "What is new",
+   "text": [
+    "Both sides have been resupplied.",
+    "",
+    "Eleven new guns to draft and build, from the Mongoose carbine to the Eclipse and the Maelstrom.",
+    "Three new kinds of armed undead: Riot Guards, Field Medics and Commissars.",
+    "Three new machines: the Arms Recycler, the Ordnance Press and the Tesla Coil.",
+    "Two new places in the world: Power Substations and Scrapyards.",
+    "And a sixth kind of gate at every rank of the Dusk Legion."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 250
+    }
+   ]
+  },
+  {
+   "id": "rf_riot",
+   "x": 1,
+   "y": 0,
+   "icon": "minecraft:shield",
+   "title": "Behind the Shield",
+   "subtitle": "Kill 5 Riot Guards",
+   "text": [
+    "A Riot Guard walks at the front with a shield up: shots into the shield do less than a third.",
+    "Get behind it, hit it from the side, or use fire and explosives, which the shield does not stop."
+   ],
+   "needs": [
+    "rf_intro"
+   ],
+   "tasks": [
+    {
+     "type": "kill",
+     "entity": "tacztycoon:riot_guard",
+     "count": 5
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 600
+    },
+    {
+     "type": "item",
+     "item": "tacztycoon:frag_grenade",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "rf_medic",
+   "x": 2,
+   "y": 0,
+   "icon": "minecraft:glistering_melon_slice",
+   "title": "Shoot the Medic First",
+   "subtitle": "Kill 5 Field Medics",
+   "text": [
+    "A Field Medic stays back and patches up the worst-hurt undead within ten blocks, again and again.",
+    "A squad with a medic in it does not go down. Pick the medic off first."
+   ],
+   "needs": [
+    "rf_riot"
+   ],
+   "tasks": [
+    {
+     "type": "kill",
+     "entity": "tacztycoon:field_medic",
+     "count": 5
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 600
+    },
+    {
+     "type": "item",
+     "item": "minecraft:golden_apple",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "rf_commissar",
+   "x": 3,
+   "y": 0,
+   "icon": "minecraft:goat_horn",
+   "title": "Chain of Command",
+   "subtitle": "Kill 3 Commissars",
+   "text": [
+    "A Commissar drives the undead near it: they run faster and hit harder while it stands.",
+    "Kill it and its squad breaks: slowed, weakened and pinned for a few seconds. That is your opening."
+   ],
+   "needs": [
+    "rf_medic"
+   ],
+   "tasks": [
+    {
+     "type": "kill",
+     "entity": "tacztycoon:commissar",
+     "count": 3
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    },
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "rf_recycler",
+   "x": 1,
+   "y": 2,
+   "icon": "tacztycoon:arms_recycler",
+   "title": "Waste Not",
+   "subtitle": "Arms Recycler",
+   "text": [
+    "Feeds on the junk a horde leaves behind: gun parts you do not need, spare armour, plate, frames, bars",
+    "and chains all go back to gun steel and iron. Needs FE like any machine.",
+    "Scrapyards in the world have one bolted down that you can carry off."
+   ],
+   "needs": [
+    "rf_intro"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:arms_recycler",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacztycoon:gun_steel_sheet",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "rf_press",
+   "x": 2,
+   "y": 2,
+   "icon": "tacztycoon:ordnance_press",
+   "title": "By the Crate",
+   "subtitle": "Ordnance Press",
+   "text": [
+    "Fills grenades ten at a time, and landmines, claymores, tank shells, autocannon rounds and belts in",
+    "batches, at a better yield than the Cartridge Loader or the crafting table."
+   ],
+   "needs": [
+    "rf_recycler"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:ordnance_press",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "minecraft:gunpowder",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "id": "rf_tesla",
+   "x": 3,
+   "y": 2,
+   "icon": "tacztycoon:tesla_coil",
+   "title": "Stand Clear",
+   "subtitle": "Tesla Coil",
+   "text": [
+    "Give it FE and it arcs into up to three hostile mobs within nine blocks, every second.",
+    "It never hits you, villagers, pets or your shadows. It drinks power, so give it its own generator.",
+    "Put one either side of the door a horde comes through. A redstone signal switches it off."
+   ],
+   "needs": [
+    "rf_press"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "tacztycoon:tesla_coil",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1000
+    },
+    {
+     "type": "xp",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "rf_places",
+   "x": 1,
+   "y": 4,
+   "icon": "minecraft:filled_map",
+   "title": "Still Standing",
+   "subtitle": "Substations and scrapyards",
+   "text": [
+    "Power Substations: fenced transformer yards with a Combustion Generator in the hut and a Tesla Coil",
+    "by the gate, both yours to take.",
+    "Scrapyards: walled heaps of iron and copper, a crusher shed with an Arms Recycler, and wrecks to strip.",
+    "Tick this when you have looted one."
+   ],
+   "needs": [
+    "rf_intro"
+   ],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "tacztycoon:intel_dossier",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "rf_guns",
+   "x": 2,
+   "y": 4,
+   "icon": "tacz:modern_kinetic_gun",
+   "title": "New Iron",
+   "subtitle": "Eleven more guns",
+   "text": [
+    "Tycoon Arms: the Mongoose carbine, the Ranger rifle, the Anvil machine gun and the Widowmaker.",
+    "Elemental: Firebrand (blaze), Permafrost (cryo), Arclight (storm), Wraith (soul) and Riftcutter (ender).",
+    "Legendary: the Eclipse anti-materiel rifle and the Maelstrom.",
+    "Draft their blueprints at the Drafting Table and build them in the Arms Fabricator like any other.",
+    "Tick this when you have built one."
+   ],
+   "needs": [
+    "rf_intro"
+   ],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 800
+    }
+   ]
+  },
+  {
+   "id": "rf_gates",
+   "x": 3,
+   "y": 4,
+   "icon": "dusklegion:gate_sigil",
+   "title": "A Sixth Door",
+   "subtitle": "New kinds of gate",
+   "text": [
+    "Every rank of gate has a sixth kind now: the Forgotten Library, the Salt Cistern, the Ashen Cathedral,",
+    "the Glass Garden and the Iron Necropolis, each with its own master.",
+    "The gate record counts thirty kinds. Tick this when you have cleared one of the new ones."
+   ],
+   "needs": [
+    "rf_guns"
+   ],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_recycler",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:shield"
+      }
+    }
+  ],
+  "result": {
+    "item": "minecraft:iron_nugget",
+    "count": 6
+  },
+  "time": 60
+}

@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.wraith.name",
+  "display": "tacztycoon:wraith_display",
+  "data": "tacztycoon:wraith_data",
+  "tooltip": "tacztycoon.gun.wraith.desc",
+  "type": "rifle",
+  "sort": 834
+}

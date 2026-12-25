@@ -155,7 +155,8 @@
             {
               "function": "tacztycoon:random_blueprint",
               "guns": [
-                "tacztycoon:stormcaller"
+                "tacztycoon:stormcaller",
+                "tacztycoon:arclight"
               ],
               "legendary": false
             }
