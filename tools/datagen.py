@@ -3859,6 +3859,7 @@ QUEST_LANG = {
     'quest.tacztycoon.toast': 'QUEST COMPLETE',
     'quest.tacztycoon.empty': 'No quests on this server.',
     'message.tacztycoon.backpack_ammo': '+%s %s from your %s',
+    'message.tacztycoon.backpack_full': 'Your %2$s has %1$s, but your pockets are full: free a slot so the gun can reload from it',
     'quest.tacztycoon.search': 'Search quests',
     'quest.tacztycoon.chapters': 'CHAPTERS',
     'quest.tacztycoon.next': 'NEXT OBJECTIVE \u25b6',
