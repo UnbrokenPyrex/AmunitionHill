@@ -21,10 +21,11 @@ OLD = os.path.join(HERE, 'overrides', 'config', 'heracles')
 # | ('adv', advancement) | ('dim', dimension). Rewards: ('item', id, count) | ('xp', levels) | ('cash', dollars).
 CHAPTERS = [
     ('Last Stand', [
-        dict(id='welcome', at=(0, 2), icon='tacztycoon:quest_log', title='One Life', subtitle='Read this first',
+        dict(id='welcome', at=(0, 2), icon='tacztycoon:quest_log', title='Last Stand', subtitle='Read this first',
              text=['Welcome to Ammunition Hill - Last Stand.',
                    '',
-                   'This is a hardcore pack: you have one life. When you die, you can only watch.',
+                   'This is a hard pack, played on Hard. When you die you respawn, and your gear waits in your corpse',
+                   'where you fell: open it to take everything back, if you can get to it.',
                    'The goal: survive long enough to build an Evac Beacon and be flown out (Operation Last Stand).',
                    'The dead walk with rifles, and from night 14 a horde comes for your base every 7th night.',
                    '',
@@ -523,7 +524,7 @@ CHAPTERS = [
     ]),
     ('Beyond', [
         dict(id='the_end', at=(0, 1), icon='minecraft:ender_eye', title='The End', subtitle='Dragon country',
-             text=['One life, one dragon. Take your best gun.'],
+             text=['One dragon. Take your best gun.'],
              tasks=[('dim', 'minecraft:the_end')], rewards=[('xp', 20)]),
         dict(id='dragon', at=(1, 1), icon='minecraft:dragon_head', title='Free the End', subtitle='Kill the dragon',
              needs=['the_end'], text=['Kill the Ender Dragon.'],

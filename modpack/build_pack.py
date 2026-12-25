@@ -27,7 +27,7 @@ HEADERS = {'User-Agent': 'UnbrokenPyrex/AmunitionHill-modpack (github actions)'}
 MC = '1.20.1'
 NAME = 'Ammunition Hill - Last Stand'
 SLUG = 'Ammunition-Hill-Last-Stand'
-SUMMARY = ('Hardcore military survival around TaCZ Tycoon: one life, Tinkers-only tools, armed undead hordes. Build guns '
+SUMMARY = ('Hard military survival around TaCZ Tycoon: Survival on Hard, Tinkers-only tools, armed undead hordes. Build guns '
            'in Create and Mekanism factories, sell them, and hold your base with turrets, cannons and aircraft.')
 _last_call = [0.0]
 

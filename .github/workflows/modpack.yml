@@ -61,6 +61,11 @@ jobs:
         run: |
           cd srv
           sed -i 's/^-Xms6G/-Xms2G/' user_jvm_args.txt
+          # the pack ships Survival on Hard; this test makes the world the old way (Hardcore), which must be turned into
+          # a Survival world when the server starts
+          grep -q "^hardcore=false" server.properties || { echo "::error::server.properties does not ship hardcore=false"; exit 1; }
+          grep -q "^difficulty=hard" server.properties || { echo "::error::server.properties does not ship difficulty=hard"; exit 1; }
+          sed -i 's/^hardcore=false/hardcore=true/' server.properties
           # CI only: report which gun parts from other mods' metals got their Arms Fabricator recipe
           mkdir -p kubejs/server_scripts
           cat > kubejs/server_scripts/ci_parts.js <<'JS'
@@ -120,8 +125,11 @@ jobs:
           if grep -q "TaCZ Tycoon quests: problem" logs/latest.log; then echo "::error::the quest book names something that is not in the game"; exit 1; fi
           grep -q "TaCZ Tycoon quests: 12 chapters, [0-9]* quests loaded" logs/latest.log || { echo "::error::the quest book did not load its 12 chapters"; exit 1; }
           grep -q "TaCZ Tycoon quests: checked [0-9]* quests, 0 problems" logs/latest.log || { echo "::error::the quest book was not checked"; exit 1; }
-          grep -q "\[Last Stand\] Hardcore rules are on: difficulty Hard (locked), death is final$" logs/latest.log \
-            || { echo "::error::the server is not running hardcore"; exit 1; }
+          grep -q "\[Last Stand\] Hardcore rules are on" logs/latest.log && { echo "::error::the server still plays by Hardcore rules"; exit 1; }
+          grep -q "\[Last Stand\] this world was Hardcore: it is a Survival world now" logs/latest.log \
+            || { echo "::error::a Hardcore world was not turned into a Survival world"; exit 1; }
+          grep -q "\[Last Stand\] Survival on hard: death is not final\|\[Last Stand\] server.properties says hardcore=true" logs/latest.log \
+            || { echo "::error::the server is not Survival on Hard"; exit 1; }
           for line in "quarries need steel and brass" "tools removed from loot" "mods fitted together"; do
             grep -hq "$line" logs/latest.log logs/kubejs/server.log 2>/dev/null || { echo "::error::KubeJS did not log: $line"; exit 1; }
           done
@@ -447,7 +455,7 @@ jobs:
           echo "execute as TycoonCI at @s run setblock ~ ~ ~2 minecraft:red_bed[facing=south,part=head]" | cmd
           echo "execute as TycoonCI at @s run setblock ~ ~ ~1 minecraft:red_bed[facing=south,part=foot]" | cmd
           sleep 4; xdotool click 3; sleep 3; shot 09c_no_sleep
-                    # hardcore: this test server is not a Hardcore world, so TaCZ Tycoon applies the rules itself
+                    # Survival on Hard: dying respawns the player in Survival
           echo "say Last Stand test: death check" | cmd
           echo "gamemode survival TycoonCI" | cmd
           sleep 2; echo "kill TycoonCI" | cmd
@@ -489,10 +497,11 @@ jobs:
           echo "client with $(ls client/mods | wc -l) mods joined the server"
           echo "===== Last Stand ====="
           grep -h "\[Last Stand\]\|has the following entity data" srv/logs/latest.log srv/logs/kubejs/server.log client/logs/latest.log 2>/dev/null | cut -c1-200
-          grep -q "TycoonCI died and is now a spectator" srv/logs/latest.log || { echo "::error::death did not make the player a spectator"; exit 1; }
-          grep -q "TycoonCI has the following entity data: 3" srv/logs/latest.log || { echo "::error::the player is not a spectator after dying"; exit 1; }
+          grep -q "TycoonCI died and is now a spectator" srv/logs/latest.log && { echo "::error::death made the player a spectator"; exit 1; }
+          grep -q "TycoonCI has the following entity data: 0" srv/logs/latest.log || { echo "::error::the player is not back in Survival after dying"; exit 1; }
           grep -hq "gave TycoonCI the quest book" srv/logs/latest.log srv/logs/kubejs/server.log 2>/dev/null || { echo "::error::no quest book on first join"; exit 1; }
-          grep -q "Create World screen locked to Hardcore" client/logs/latest.log || echo "::warning::the Create World screen was not reached"
+          grep -q "Create World screen locked to Hardcore" client/logs/latest.log && { echo "::error::the Create World screen is locked to Hardcore"; exit 1; }
+          grep -q "Create World screen starts on Survival, Hard" client/logs/latest.log || echo "::warning::the Create World screen was not reached"
           grep -q "TycoonCI cannot sleep, the horde is coming" srv/logs/latest.log || { echo "::error::a bed worked on a horde night"; exit 1; }
           echo "===== Recipe sync guard ====="
           grep -a "recipe(s) that players could not read\|recipes can be sent to players" srv/logs/latest.log | cut -c1-1500

@@ -127,6 +127,8 @@ public final class TycoonConfig {
         public final ForgeConfigSpec.DoubleValue turretBountyRate;
         public final ForgeConfigSpec.DoubleValue legionBountyRate;
         public final ForgeConfigSpec.BooleanValue forceHardcore;
+        public final ForgeConfigSpec.BooleanValue leaveHardcore;
+        public final ForgeConfigSpec.BooleanValue newWorldsOnHard;
         public final ForgeConfigSpec.BooleanValue noReadyMadeTools;
 
         Common(ForgeConfigSpec.Builder b) {
@@ -391,11 +393,19 @@ public final class TycoonConfig {
             masteryEnabled = b.comment("Whether guns count kills and show their mastery.").define("enabled", true);
             b.pop();
 
-            b.comment("Hardcore-only play, for modpacks").push("hardcore");
+            b.comment("Hardcore or not, for modpacks").push("hardcore");
             forceHardcore = b.comment("New worlds can only be created in Hardcore. Worlds that are not Hardcore (older saves,",
                             "servers without hardcore=true) play by the same rules: difficulty is locked to Hard and a",
                             "player who dies becomes a spectator.")
                     .define("forceHardcore", false);
+            leaveHardcore = b.comment("Worlds made in Hardcore become ordinary Survival worlds when they next start (for packs that",
+                            "were hardcore once): death is no longer final, the difficulty stays as it was, and a player left a",
+                            "spectator by a Hardcore death comes back in Survival at the world spawn (once). Ignored while",
+                            "forceHardcore is on.")
+                    .define("leaveHardcore", false);
+            newWorldsOnHard = b.comment("The Create New World screen starts on Survival with the difficulty on Hard (both can still be",
+                            "changed there).")
+                    .define("newWorldsOnHard", false);
             noReadyMadeTools = b.comment("Villagers and wandering traders never sell pickaxes, axes, shovels, hoes or swords, and mobs",
                             "never drop them (for packs where every tool is built, for example with Tinkers' Construct).")
                     .define("noReadyMadeTools", false);

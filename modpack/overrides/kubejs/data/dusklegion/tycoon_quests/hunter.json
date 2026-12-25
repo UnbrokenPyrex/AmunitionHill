@@ -34,10 +34,10 @@
    "x": 2,
    "y": 2,
    "icon": "dusklegion:pale_core",
-   "title": "Mana Cores",
+   "title": "Mana Stones",
    "subtitle": "",
    "text": [
-    "The gate's dead leave mana cores. Bring back five. The market buys them and traders order them."
+    "The gate's dead leave mana stones, ranked E to S by their gate. Bring back five E-rank stones. The market buys them, traders order them, and they go into runes, elixirs, blades and Tycoon gear."
    ],
    "needs": [
     "through_gate"
@@ -169,7 +169,7 @@
    "title": "Crimson Gate",
    "subtitle": "",
    "text": [
-    "Clear a Crimson gate (level 30+). Its master is Varkath, the Red Maw."
+    "Clear a Crimson gate (level 30+). Five kinds of gate wear the colour, each with its own master."
    ],
    "needs": [
     "amber"
@@ -274,7 +274,7 @@
    "title": "The Black Gate",
    "subtitle": "",
    "text": [
-    "Clear a Black gate (level 70+) and fell Nhaal, Who Waits Below."
+    "Clear a Black gate (level 70+) and fell its master: Nhaal, Who Waits Below, or one of the four who rule the other Black gates."
    ],
    "needs": [
     "violet"
@@ -300,7 +300,7 @@
    "title": "Gate-Forged",
    "subtitle": "",
    "text": [
-    "Four Violet and four Black cores round a scrap of netherite make a Legendary Core: the deepest gates arm you for the Legendary guns."
+    "Four B-rank and four A-rank stones round a scrap of netherite make a Legendary Core (or one S-rank stone makes two): the deepest gates arm you for the Legendary guns."
    ],
    "needs": [
     "black"
@@ -342,6 +342,242 @@
     {
      "type": "cash",
      "count": 20000
+    }
+   ]
+  },
+  {
+   "id": "gate_beasts",
+   "x": 4,
+   "y": 2,
+   "icon": "dusklegion:ectoplasm",
+   "title": "Gate Beasts",
+   "subtitle": "",
+   "text": [
+    "The gates have beasts of their own, and most leave a trophy. Bring one back: the market buys them, and one held in your off hand tunes a Gate Compass to the kinds of gate its beast comes from."
+   ],
+   "needs": [
+    "first_cores"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "#dusklegion:trophies",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:gate_compass",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "trophy_hunter",
+   "x": 6,
+   "y": 2,
+   "icon": "dusklegion:drake_scale",
+   "title": "Trophy Hunter",
+   "subtitle": "",
+   "text": [
+    "Bring back ten trophies of the gates' beasts: Ectoplasm, Ember Hearts, Frost Cores, Drake Scales..."
+   ],
+   "needs": [
+    "gate_beasts"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "#dusklegion:trophies",
+     "count": 10
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 2500
+    }
+   ]
+  },
+  {
+   "id": "record_5",
+   "x": 6,
+   "y": 0,
+   "icon": "minecraft:map",
+   "title": "Five Kinds of Gate",
+   "subtitle": "",
+   "text": [
+    "Every kind of gate has its own halls, hazards, beasts and master. The first time you clear a kind, the System records it and its experience counts twice. Clear five different kinds."
+   ],
+   "needs": [
+    "first_clear"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/gate_record_5"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:gate_sigil",
+     "count": 1
+    },
+    {
+     "type": "cash",
+     "count": 2000
+    }
+   ]
+  },
+  {
+   "id": "record_10",
+   "x": 8,
+   "y": 0,
+   "icon": "minecraft:filled_map",
+   "title": "Ten Kinds of Gate",
+   "subtitle": "",
+   "text": [
+    "Clear ten different kinds of gate."
+   ],
+   "needs": [
+    "record_5"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/gate_record_10"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:rune_of_insight",
+     "count": 2
+    },
+    {
+     "type": "cash",
+     "count": 6000
+    }
+   ]
+  },
+  {
+   "id": "record_25",
+   "x": 10,
+   "y": 0,
+   "icon": "dusklegion:sovereign_core",
+   "title": "Every Gate",
+   "subtitle": "",
+   "text": [
+    "Clear all twenty-five kinds of gate, from the Pale Crypt to the Throne Below."
+   ],
+   "needs": [
+    "record_10"
+   ],
+   "tasks": [
+    {
+     "type": "advancement",
+     "id": "dusklegion:main/gate_record_25"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:rune_of_ascension",
+     "count": 1
+    },
+    {
+     "type": "item",
+     "item": "dusklegion:sovereign_core",
+     "count": 1
+    },
+    {
+     "type": "cash",
+     "count": 50000
+    }
+   ]
+  },
+  {
+   "id": "crystal_veins",
+   "x": 2,
+   "y": 0,
+   "icon": "dusklegion:mana_crystal",
+   "title": "Crystal Veins",
+   "subtitle": "",
+   "text": [
+    "Mana crystal grows out of every gate's walls, floors and roofs, the one thing in a dungeon a pickaxe can take. Mine sixteen crystals: they go into Mana Grenades, Gatebane books, optic lenses, elixirs, runes and blades, and fuel your generators."
+   ],
+   "needs": [
+    "first_cores"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "dusklegion:mana_crystal",
+     "count": 16
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:mana_elixir",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "crystal_blade",
+   "x": 4,
+   "y": 0,
+   "icon": "dusklegion:hunters_blade",
+   "title": "A Blade of Crystal",
+   "subtitle": "",
+   "text": [
+    "A block of mana crystal on a B-rank stone and a stick make a Hunter's Blade: as good as diamond, and it bites harder into what comes out of the gates."
+   ],
+   "needs": [
+    "crystal_veins"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "dusklegion:hunters_blade",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 3000
+    }
+   ]
+  },
+  {
+   "id": "s_stone",
+   "x": 12,
+   "y": 2,
+   "icon": "dusklegion:sovereign_core",
+   "title": "The S-Rank Stone",
+   "subtitle": "",
+   "text": [
+    "Only a Black gate's master leaves one for certain (a Violet master now and then). Draw its mana in for a great deal of experience, sell it, or set it in a Sovereign Blade or a Rune of Ascension."
+   ],
+   "needs": [
+    "black"
+   ],
+   "tasks": [
+    {
+     "type": "item",
+     "item": "dusklegion:sovereign_core",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "item": "dusklegion:rune_of_insight",
+     "count": 2
     }
    ]
   }

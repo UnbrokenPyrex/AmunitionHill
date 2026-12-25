@@ -20,6 +20,6 @@ PlayerEvents.loggedIn(event => {
   player.persistentData.putBoolean('last_stand_welcome', true)
   player.give('tacztycoon:quest_log')
   player.give('tacztycoon:field_radio')
-  player.tell(Text.red('Ammunition Hill - Last Stand: you have one life. Press U to open the quest book.'))
+  player.tell(Text.red('Ammunition Hill - Last Stand: the dead are armed and they come in hordes. Press U to open the quest book.'))
   console.info('[Last Stand] gave ' + player.username + ' the quest book')
 })

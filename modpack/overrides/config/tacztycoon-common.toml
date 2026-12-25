@@ -1,4 +1,4 @@
-# Ammunition Hill - Last Stand: hardcore only, and a danger curve that starts gentle and keeps rising.
+# Ammunition Hill - Last Stand: Survival on Hard (death is not final), and a danger curve that starts gentle and keeps rising.
 #  - the first two nights have no armed undead; from night 3 they come in, at full strength by night 8
 #  - tougher kinds arrive 1.5x later than usual (soldiers ~day 5, juggernauts ~day 12, demolishers ~day 22)
 #  - the first horde comes on night 14, then every 7th night (21, 28, 35 ...), and hordes grow slowly: 2 small waves on
@@ -12,7 +12,11 @@
 #  - Dead Fog nights from day 3 (about 1 night in 8, never on a horde night): 20-block fog and extra dead walking in it
 
 [hardcore]
-	forceHardcore = true
+	forceHardcore = false
+	#Worlds made back when the pack was hardcore-only become Survival worlds; spectators from a Hardcore death come back
+	leaveHardcore = true
+	#The Create New World screen starts on Survival, Hard
+	newWorldsOnHard = true
 	noReadyMadeTools = true
 
 [enemies]

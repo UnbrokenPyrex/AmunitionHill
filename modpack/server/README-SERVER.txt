@@ -9,9 +9,11 @@
 4. Start the server: run.bat (Windows) or ./run.sh (Linux / macOS). The first start takes a few minutes.
    Memory is set in user_jvm_args.txt (10 GB by default; 12 GB for a busy server).
 
-Last Stand is hardcore: server.properties comes with hardcore=true and difficulty=hard, so a player who dies can only
-spectate. Keep it that way, or the TaCZ Tycoon config (config/tacztycoon-common.toml, hardcore.forceHardcore) still
-locks the difficulty to Hard and turns dead players into spectators.
+Last Stand is Survival on Hard: server.properties comes with hardcore=false and difficulty=hard. A player who dies
+respawns, and their gear waits in their corpse where they fell. A world made while the pack was hardcore-only becomes a
+Survival world when the server next starts, and a player left a spectator by a Hardcore death comes back in Survival
+at the world spawn (config/tacztycoon-common.toml, hardcore.leaveHardcore). For one-life play again, set
+hardcore.forceHardcore = true there and hardcore=true in server.properties before the world is made.
 
 Ports to open on your router for friends outside your network:
   25565 TCP  (Minecraft)

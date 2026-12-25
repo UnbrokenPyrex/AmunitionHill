@@ -13,17 +13,31 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.lang.reflect.Field;
 
-/** Hardcore-only play: the Create New World screen stays on Hardcore. */
+/** Hardcore-only play: the Create New World screen stays on Hardcore. Otherwise it may start on Survival, Hard. */
 @Mod.EventBusSubscriber(modid = TaczTycoon.MODID, value = Dist.CLIENT)
 public final class HardcoreScreens {
 
     private static Field uiStateField;
+    private static java.lang.ref.WeakReference<CreateWorldScreen> defaulted = new java.lang.ref.WeakReference<>(null);
 
     private HardcoreScreens() {}
 
     @SubscribeEvent
     public static void onInit(ScreenEvent.Init.Post event) {
-        if (!(event.getScreen() instanceof CreateWorldScreen screen) || !HardcoreRules.enabled()) {
+        if (!(event.getScreen() instanceof CreateWorldScreen screen)) {
+            return;
+        }
+        if (!HardcoreRules.enabled()) {
+            // Survival on Hard to start with, once per screen (it re-inits when coming back from its sub-screens)
+            if (com.tacztycoon.config.TycoonConfig.COMMON.newWorldsOnHard.get() && defaulted.get() != screen) {
+                WorldCreationUiState state = uiState(screen);
+                if (state != null) {
+                    defaulted = new java.lang.ref.WeakReference<>(screen);
+                    state.setGameMode(WorldCreationUiState.SelectedGameMode.SURVIVAL);
+                    state.setDifficulty(net.minecraft.world.Difficulty.HARD);
+                    TaczTycoon.LOGGER.info("[Last Stand] Create World screen starts on Survival, Hard");
+                }
+            }
             return;
         }
         WorldCreationUiState state = uiState(screen);
