@@ -96,13 +96,16 @@
                 "tacztycoon:homesteader",
                 "tacztycoon:judge",
                 "tacztycoon:wasp",
+                "tacztycoon:mongoose",
                 "tacztycoon:vanguard",
                 "tacztycoon:viper",
                 "tacztycoon:longbow",
                 "tacztycoon:thumper",
                 "tacztycoon:warden",
                 "tacztycoon:breacher",
-                "tacztycoon:sentinel"
+                "tacztycoon:sentinel",
+                "tacztycoon:ranger",
+                "tacztycoon:anvil"
               ],
               "legendary": false
             }

@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.firebrand.name",
+  "display": "tacztycoon:firebrand_display",
+  "data": "tacztycoon:firebrand_data",
+  "tooltip": "tacztycoon.gun.firebrand.desc",
+  "type": "rifle",
+  "sort": 831
+}

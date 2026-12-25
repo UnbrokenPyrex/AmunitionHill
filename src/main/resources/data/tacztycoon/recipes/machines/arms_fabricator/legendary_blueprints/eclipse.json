@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_fabricator",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:legendary_core"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:nether_star"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:blueprint",
+    "nbt": "{Gun:\"tacztycoon:eclipse\",Tier:5}"
+  },
+  "time": 400,
+  "energy_per_tick": 80
+}

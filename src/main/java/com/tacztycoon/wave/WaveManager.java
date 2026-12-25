@@ -618,6 +618,9 @@ public final class WaveManager {
                 case SOUL_REAPER -> tier >= 3 && wave >= 3 ? 1 + wave : 0;
                 case BLAZE_TROOPER, FROST_RAIDER -> tier >= 4 && wave >= 3 ? 5 : 0;
                 case DEMOLISHER -> tier >= 5 && wave >= 4 ? 1 + wave / 2 : 0;
+                case RIOT_GUARD -> tier >= 2 && wave >= 2 ? 1 + wave : 0;
+                case FIELD_MEDIC -> tier >= 2 && wave >= 2 ? 2 + wave / 2 : 0;
+                case COMMISSAR -> tier >= 3 && wave >= 3 ? 2 : 0;
                 case WARLORD, OVERLORD -> 0;
             };
         }

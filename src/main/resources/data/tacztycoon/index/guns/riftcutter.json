@@ -1,0 +1,9 @@
+{
+  "name": "tacztycoon.gun.riftcutter.name",
+  "display": "tacztycoon:riftcutter_display",
+  "data": "tacztycoon:riftcutter_data",
+  "tooltip": "tacztycoon.gun.riftcutter.desc",
+  "type": "rifle",
+  "sort": 835,
+  "item_type": "modern_kinetic"
+}

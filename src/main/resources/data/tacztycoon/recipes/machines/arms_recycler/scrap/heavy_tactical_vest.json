@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_recycler",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:heavy_tactical_vest"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:tactical_alloy_ingot",
+    "count": 4
+  },
+  "time": 60
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "IFI",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "F": {
+      "item": "tacztycoon:machine_frame"
+    },
+    "G": {
+      "item": "minecraft:grindstone"
+    }
+  },
+  "result": {
+    "item": "tacztycoon:arms_recycler"
+  }
+}

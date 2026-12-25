@@ -1,0 +1,28 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "ordnance_press",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:tnt"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:landmine",
+    "count": 6
+  },
+  "time": 120
+}

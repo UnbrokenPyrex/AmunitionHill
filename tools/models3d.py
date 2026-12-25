@@ -950,6 +950,50 @@ MACHINES['vehicle_bay'] += [
     B((13.8, 5.0, 14.2), (14.2, 10.0, 14.6), 'rubber'),                         # welder hose
 ]
 
+# Arms Recycler: a hopper over two crusher drums, a chute and a gauge on the front.
+MACHINES['arms_recycler'] = [
+    B((0, 0, 1), (16, 2, 15), 'dark'),
+    B((1, 2, 2), (15, 9, 14), 'olive', faces={'east': 'vent', 'west': 'vent'}),
+    B((2, 9, 3), (14, 10, 13), 'gunmetal'),
+    B((2, 10, 3), (14, 14, 4), 'gunmetal'), B((2, 10, 12), (14, 14, 13), 'gunmetal'),
+    B((2, 10, 4), (3, 14, 12), 'gunmetal'), B((13, 10, 4), (14, 14, 12), 'gunmetal'),
+    B((3, 10, 4.6), (13, 12.4, 7.6), 'chrome'), B((3, 10, 8.4), (13, 12.4, 11.4), 'chrome'),
+    B((1.5, 13.6, 2.5), (14.5, 14.4, 3.2), 'hazard_band'),
+    B((3, 3.5, 1), (8, 8, 2), 'gunmetal', faces={'north': 'gauge'}),
+    B((10, 6.5, 1.4), (11, 7.5, 2), 'lamp_red'),
+    B((9.5, 2, 0.4), (14, 5, 2), 'dark', faces={'north': 'vent'}),
+    B((3, 2.4, 1.6), (6, 3.0, 1.9), 'brass'),
+    B((15, 3, 6), (16, 7, 10), 'copper'),
+]
+
+# Ordnance Press: a hydraulic ram between two columns over a tray of shells, powder hopper at the back.
+MACHINES['ordnance_press'] = [
+    B((0, 0, 1), (16, 2, 15), 'dark', faces={'north': 'hazard_band'}),
+    B((1, 2, 2), (15, 5, 14), 'gunmetal', faces={'up': 'tslot'}),
+    B((1.5, 5, 3), (3.5, 14, 5), 'chrome'), B((12.5, 5, 3), (14.5, 14, 5), 'chrome'),
+    B((1.5, 5, 11), (3.5, 14, 13), 'chrome'), B((12.5, 5, 11), (14.5, 14, 13), 'chrome'),
+    B((1, 14, 2), (15, 16, 14), 'olive', faces={'north': 'gauge'}),
+    B((6, 9, 6), (10, 14, 10), 'dark'),
+    B((5, 7.5, 5), (11, 9, 11), 'gunmetal'),
+    B((4.5, 5, 6.5), (6, 7, 8), 'brass'), B((7.2, 5, 6.5), (8.8, 7, 8), 'brass'), B((10, 5, 6.5), (11.5, 7, 8), 'brass'),
+    B((4.5, 5, 9), (6, 7, 10.5), 'brass'), B((10, 5, 9), (11.5, 7, 10.5), 'brass'),
+    B((5.5, 16, 10), (10.5, 16.6, 13.5), 'red'),
+    B((2.5, 9, 1.4), (3.5, 10, 2), 'lamp_amber'),
+    B((12, 2.4, 1.6), (14.5, 3.0, 1.9), 'brass'),
+]
+
+# Tesla Coil: a copper winding on a ceramic post with a chrome discharge ball.
+TESLA_COIL = [
+    B((3, 0, 3), (13, 2, 13), 'gunmetal', faces={d: 'hazard_band' for d in ('north', 'south', 'east', 'west')}),
+    B((5, 2, 5), (11, 4, 11), 'dark', faces={'south': 'port_energy'}),
+    B((7, 4, 7), (9, 13, 9), 'ceramic'),
+    B((5.5, 4.6, 5.5), (10.5, 11, 10.5), 'copper', faces={d: 'coil' for d in ('north', 'south', 'east', 'west')}),
+    B((6, 11, 6), (10, 12, 10), 'dark'),
+    B((6, 13, 6), (10, 16, 10), 'chrome'),
+    B((5, 14, 7), (11, 15, 9), 'chrome'), B((7, 14, 5), (9, 15, 11), 'chrome'),
+    B((11.2, 2.4, 6), (11.8, 3.4, 7), 'lamp_amber'),
+]
+
 BENCH = legs(1, 15, 1, 15, 10, 'gunmetal') + [
     B((1, 3, 2), (15, 4, 14), 'wood'),
     B((3, 4, 4), (8, 7, 9), 'red'), B((5, 7, 6), (6, 7.6, 7), 'dark'),

@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.anvil.name",
+  "display": "tacztycoon:anvil_display",
+  "data": "tacztycoon:anvil_data",
+  "tooltip": "tacztycoon.gun.anvil.desc",
+  "type": "mg",
+  "sort": 820
+}

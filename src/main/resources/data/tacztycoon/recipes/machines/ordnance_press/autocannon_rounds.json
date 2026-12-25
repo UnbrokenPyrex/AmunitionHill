@@ -1,0 +1,29 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "ordnance_press",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/brass"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:autocannon_rounds",
+    "count": 5
+  },
+  "time": 120
+}

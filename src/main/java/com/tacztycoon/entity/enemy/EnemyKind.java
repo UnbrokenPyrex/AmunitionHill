@@ -42,6 +42,19 @@ public enum EnemyKind {
     DEMOLISHER("demolisher", 95, 4, 0.22, 9, 0.9, 1.25F, 3.5F, 2, 5, 30, 60, 4.0, 14.0, 120, 15, false,
             List.of("tacz:aa12", "tacz:m1014", "tacz:spas_12", "tacztycoon:dragonbreath", "tacztycoon:hellhound"),
             0x3A2A10, 0xFF6A1A),
+    /** Advances behind a riot shield: shots from the front mostly glance off. Flank it, or use explosives. */
+    RIOT_GUARD("riot_guard", 52, 10, 0.21, 6, 0.7, 1.1F, 4.2F, 3, 6, 25, 50, 3.0, 12.0, 55, 8, false,
+            List.of("tacz:glock_17", "tacz:uzi", "tacz:ump45", "tacz:m870", "tacz:m1014", "tacztycoon:bulldog", "tacztycoon:hornet",
+                    "tacztycoon:arclight"),
+            0x1C2430, 0xC8D0D8),
+    /** Keeps out of the fight and patches up the wounded dead around it. Shoot it first. */
+    FIELD_MEDIC("field_medic", 28, 2, 0.27, 3, 0.0, 1.0F, 5.0F, 1, 3, 40, 80, 9.0, 20.0, 40, 6, false,
+            List.of("tacz:glock_17", "tacz:m1911", "tacz:p320", "tacztycoon:marshal", "tacztycoon:mongoose"),
+            0xD8D4C4, 0xB02020),
+    /** An officer: the dead around it move faster and hit harder while it stands, and falter when it falls. */
+    COMMISSAR("commissar", 80, 6, 0.24, 7, 0.5, 1.15F, 2.8F, 2, 5, 25, 50, 6.0, 24.0, 150, 12, false,
+            List.of("tacz:deagle", "tacztycoon:judge", "tacztycoon:ranger", "tacztycoon:vanguard", "tacztycoon:firebrand", "tacz:scar_h"),
+            0x2A1414, 0xD0A030),
     /** The big boss of late horde nights: heavy guns, grenade barrages, elite reinforcements, a shield when wounded. */
     OVERLORD("overlord", 360, 8, 0.23, 14, 1.0, 1.75F, 2.0F, 10, 24, 20, 40, 5.0, 30.0, 1500, 0, true,
             List.of("tacz:minigun", "tacztycoon:ironwall", "tacztycoon:thunderclap", "tacz:m249", "tacz:pkm"),
@@ -103,7 +116,8 @@ public enum EnemyKind {
             case SOUL_REAPER -> 34;
             case FROST_RAIDER -> 28;
             case JUGGERNAUT, OVERLORD -> 24;
-            case WARLORD, DEMOLISHER -> 20;
+            case WARLORD, DEMOLISHER, COMMISSAR -> 20;
+            case RIOT_GUARD -> 22;
             default -> 18;
         };
     }
@@ -116,7 +130,7 @@ public enum EnemyKind {
     public double coverFactor() {
         return switch (this) {
             case SOLDIER, FROST_RAIDER -> 1.0D;
-            case SOUL_REAPER -> 0.9D;
+            case SOUL_REAPER, FIELD_MEDIC -> 0.9D;
             case GUNNER -> 0.75D;
             case SHOCK_TROOPER -> 0.6D;
             case BLAZE_TROOPER -> 0.4D;

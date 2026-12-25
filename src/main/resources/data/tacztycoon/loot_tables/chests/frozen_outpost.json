@@ -18,7 +18,8 @@
               "function": "tacztycoon:random_blueprint",
               "guns": [
                 "tacztycoon:glacier",
-                "tacztycoon:avalanche"
+                "tacztycoon:avalanche",
+                "tacztycoon:permafrost"
               ],
               "legendary": false
             }
@@ -73,7 +74,8 @@
             {
               "function": "tacztycoon:random_blueprint",
               "guns": [
-                "tacztycoon:stormcaller"
+                "tacztycoon:stormcaller",
+                "tacztycoon:arclight"
               ],
               "legendary": false
             }

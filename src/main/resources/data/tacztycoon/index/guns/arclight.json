@@ -1,0 +1,8 @@
+{
+  "name": "tacztycoon.gun.arclight.name",
+  "display": "tacztycoon:arclight_display",
+  "data": "tacztycoon:arclight_data",
+  "tooltip": "tacztycoon.gun.arclight.desc",
+  "type": "smg",
+  "sort": 833
+}

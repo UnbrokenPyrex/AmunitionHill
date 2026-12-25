@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "tacztycoon:block/tesla_coil"
+    },
+    "lit=true": {
+      "model": "tacztycoon:block/tesla_coil_on"
+    }
+  }
+}

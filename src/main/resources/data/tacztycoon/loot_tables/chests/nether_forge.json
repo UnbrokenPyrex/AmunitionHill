@@ -20,7 +20,8 @@
                 "tacztycoon:ember",
                 "tacztycoon:hellhound",
                 "tacztycoon:blaze_thrower",
-                "tacztycoon:magma_mortar"
+                "tacztycoon:magma_mortar",
+                "tacztycoon:firebrand"
               ],
               "legendary": false
             }
@@ -34,7 +35,8 @@
             {
               "function": "tacztycoon:random_blueprint",
               "guns": [
-                "tacztycoon:soulreaver"
+                "tacztycoon:soulreaver",
+                "tacztycoon:wraith"
               ],
               "legendary": false
             }
@@ -52,11 +54,16 @@
                 "tacztycoon:hellhound",
                 "tacztycoon:blaze_thrower",
                 "tacztycoon:magma_mortar",
+                "tacztycoon:firebrand",
                 "tacztycoon:glacier",
                 "tacztycoon:avalanche",
+                "tacztycoon:permafrost",
                 "tacztycoon:stormcaller",
+                "tacztycoon:arclight",
                 "tacztycoon:soulreaver",
-                "tacztycoon:voidpiercer"
+                "tacztycoon:wraith",
+                "tacztycoon:voidpiercer",
+                "tacztycoon:riftcutter"
               ],
               "legendary": false
             }

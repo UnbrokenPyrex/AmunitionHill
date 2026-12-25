@@ -1292,6 +1292,12 @@ def enemy_skin(kind):
                             eye='#000000', glow='#4ae0d0', cloth='hood', band='#142222'),
         'void_stalker': dict(skin='#3c2e4c', dark='#21182c', shirt='#140a1e', shirt2='#24143a', pants='#140a1e', boots='#08040c',
                              eye='#000000', glow='#c070ff', cloth='mask', band='#24143a'),
+        'riot_guard': dict(skin='#58705a', dark='#3a4c3c', shirt='#1c2430', shirt2='#2c3848', pants='#1c2430', boots='#0c0e12',
+                           eye='#000000', glow='#c8d8ff', cloth='visor', band='#c8d0d8', vest='#141a24'),
+        'field_medic': dict(skin='#6a8a5a', dark='#465c3a', shirt='#d8d4c4', shirt2='#b8b4a4', pants='#6a6a52', boots='#2a2a20',
+                            eye='#12140e', glow=None, cloth='cap', band='#b02020'),
+        'commissar': dict(skin='#4a6042', dark='#2e3c28', shirt='#2a1414', shirt2='#401c1c', pants='#161616', boots='#0a0a0a',
+                          eye='#000000', glow='#ff4020', cloth='cap', band='#d0a030', sash='#8a1414'),
         'demolisher': dict(skin='#5a6a4a', dark='#3a4630', shirt='#3a2a10', shirt2='#5a4218', pants='#3a2a10', boots='#141008',
                            eye='#000000', glow='#ff6a1a', cloth='visor', band='#e0a020', vest='#2a2a2a'),
         'overlord': dict(skin='#2c322a', dark='#161a14', shirt='#0a0a0c', shirt2='#1a1a20', pants='#0a0a0c', boots='#040406',
@@ -1331,7 +1337,7 @@ def enemy_skin(kind):
         for _ in range(7):                                       # torn shirt shows rotten skin
             px[bx + rng.randrange(8), by_ + rng.randrange(9)] = jit(C['skin'], 10)
         rect(bx + 3, by_ + 1, 2, 7, C['shirt2'], 4)              # button placket
-    if kind in ('soldier_zombie', 'juggernaut', 'warlord', 'shock_trooper', 'demolisher', 'overlord'):
+    if kind in ('soldier_zombie', 'juggernaut', 'warlord', 'shock_trooper', 'demolisher', 'overlord', 'riot_guard'):
         vest = C['vest'] if 'vest' in C else C['shirt2']
         rect(bx, by_ + 1, 8, 8, vest, 5)
         for x0 in (bx + 1, bx + 5):                              # mag pouches

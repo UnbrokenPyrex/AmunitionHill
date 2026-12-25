@@ -90,10 +90,13 @@
                 "tacztycoon:warden",
                 "tacztycoon:breacher",
                 "tacztycoon:sentinel",
+                "tacztycoon:ranger",
+                "tacztycoon:anvil",
                 "tacztycoon:reaper",
                 "tacztycoon:goliath",
                 "tacztycoon:bastion",
-                "tacztycoon:harbinger"
+                "tacztycoon:harbinger",
+                "tacztycoon:widowmaker"
               ],
               "legendary": false
             }

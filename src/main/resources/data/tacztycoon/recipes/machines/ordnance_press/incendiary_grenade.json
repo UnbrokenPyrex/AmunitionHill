@@ -1,0 +1,29 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "ordnance_press",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:gun_steel_sheet"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blaze_powder"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/iron"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:incendiary_grenade",
+    "count": 10
+  },
+  "time": 100
+}

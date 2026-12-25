@@ -32,6 +32,8 @@ Tycoon mode removes the TaCZ **Gun Smith Table** recipes: every gun, round and a
 | **Cartridge Loader** | Loads casings, bullet heads and powder into the most rounds per batch. Nitro Propellant gives the best yield. |
 | **Arms Fabricator** | Assembles guns from parts plus a blueprint, crafts attachments, parts, chips, and legendary weapons. |
 | **Combustion Generator** | Burns furnace fuel into Forge Energy (60 FE/t) and feeds adjacent machines. Mekanism power works too. |
+| **Arms Recycler** | Crushes gun parts, armour, plate and frames you do not need back into gun steel. Feed it the junk a horde leaves behind. |
+| **Ordnance Press** | Fills grenades, landmines, claymores, tank shells, autocannon rounds and machine-gun belts in big batches, at a better yield than any other way. |
 | **Vehicle Bay** | Builds vehicle kits (technicals, utility trucks, APCs and battle tanks) from engines, armour plate, wheels or tracks and weapons. Cheaper than buying them. |
 
 Upgrades: each **Overclock Chip** adds +50% speed (+40% power); each **Efficiency Chip** cuts power by 15%. Up to 4 per slot, 2 slots.
@@ -244,6 +246,10 @@ Original factory-line guns, each with its own 3D model in TaCZ's style and tuned
 | **Sentinel** (`tacztycoon:sentinel`) | Military-Grade | HK-416A5 | 556x45 | 1x observer | x1.15 damage, x0.75 recoil, x0.85 spread | $223 | $935 |
 | **Bastion** (`tacztycoon:bastion`) | Elite | M249 Machine Gun | 556x45 | 2x iron block | x1.15 damage, 150-round mag, x0.85 recoil | $740 | $3,270 |
 | **Harbinger** (`tacztycoon:harbinger`) | Elite | M95 .50 Cal Antimaterial | 50bmg | 4x obsidian | x1.4 damage, pierce 3, x1.3 velocity, 60% armour pierce | $691 | $3,645 |
+| **Mongoose** (`tacztycoon:mongoose`) | Standard | QBZ-95 "Longbow" | 58x42 | 2x rabbit hide | x1.08 damage, x0.8 recoil, x0.85 spread | $50.62 | $290 |
+| **Ranger** (`tacztycoon:ranger`) | Military-Grade | M16A4 Service Rifle | 556x45 | 1x spyglass | x1.3 damage, x1.25 velocity, x0.85 fire rate, x2.2 headshots, x0.55 spread | $241 | $965 |
+| **Anvil** (`tacztycoon:anvil`) | Military-Grade | M249 Machine Gun | 556x45 | 6x iron bars | x1.1 damage, x1.15 fire rate, x0.9 recoil, x1.15 spread | $232 | $1,050 |
+| **Widowmaker** (`tacztycoon:widowmaker`) | Elite | M700 Sniper Rifle | 30_06 | 2x phantom membrane | x1.55 damage, pierce 3, x1.3 velocity, 50% armour pierce, x3.0 headshots | $580 | $3,060 |
 
 - *Rustbucket*: A sawn-off held together with wire and optimism. Hits harder than it looks.
 - *Hornet*: Buzzing machine pistol with a longer magazine and a faster sting.
@@ -263,6 +269,10 @@ Original factory-line guns, each with its own 3D model in TaCZ's style and tuned
 - *Sentinel*: The watchman's carbine: steady, quiet, and always on target.
 - *Bastion*: Hold-the-line machine gun with a 150-round box. The horde breaks on it.
 - *Harbinger*: Anti-materiel rifle. Its round arrives before the sound, through three of them.
+- *Mongoose*: A desert bullpup with a built-in suppressor. Quiet, quick and hard to pin down.
+- *Ranger*: A designated marksman rifle: heavy barrel, precision stock, and rounds that hit like a bigger gun.
+- *Anvil*: A cut-down machine gun for clearing rooms: short barrel, folding stock, a hundred rounds on tap.
+- *Widowmaker*: A suppressed sniper rifle. Nobody hears the shot, least of all the one it was meant for.
 
 ## Legendary guns
 
@@ -284,6 +294,8 @@ Original weapons built on top of an existing TaCZ gun, with their own 3D models,
 | **Ironwall** (`tacztycoon:ironwall`) | M249 Machine Gun | 556x45 | 2x netherite scrap | x1.6 damage, 200-round mag, x0.6 recoil, x0.7 spread | $17,400 |
 | **Starfall** (`tacztycoon:starfall`) | SCAR-H Battle Rifle | 308 | 8x glowstone | x2.0 damage, pierce 5, x2.5 velocity, 80% armour pierce | $15,000 |
 | **Worldbreaker** (`tacztycoon:worldbreaker`) | RPG-7 | rpg_rocket | 8x magma block | bigger blast, x1.5 velocity | $13,300 |
+| **Eclipse** (`tacztycoon:eclipse`) | M107 Sniper Rifle | 50bmg | 1x nether star | x1.9 damage, pierce 10, x1.6 velocity, 90% armour pierce, x3.0 headshots | $17,200 |
+| **Maelstrom** (`tacztycoon:maelstrom`) | RPK | 762x39 | 1x conduit | x1.5 damage, x1.3 velocity, x1.3 fire rate, 100-round mag, x0.45 recoil, x0.7 spread | $14,100 |
 
 - *Sunforge*: A hand cannon tempered in a dying star. Every round sets its target ablaze.
 - *Nightfall*: Whisper-quiet and vicious. Rounds punch through several targets.
@@ -293,6 +305,8 @@ Original weapons built on top of an existing TaCZ gun, with their own 3D models,
 - *Ironwall*: A bronze-plated fortress of a machine gun with a bottomless box.
 - *Starfall*: Its rounds fly dead straight at extreme speed and pierce armour.
 - *Worldbreaker*: Launcher of last resort. A wider, deadlier blast.
+- *Eclipse*: A black-and-gold cannon. Its round passes through everything in its path and the light goes with it.
+- *Maelstrom*: A storm in a drum. A hundred rounds, a rising roar, and almost no kick at all.
 
 ## Drafting Table: craft any blueprint
 
@@ -340,6 +354,11 @@ Guns with an element built in, on top of whatever parts you build them with (so 
 | **Stormcaller** (`tacztycoon:stormcaller`) | Military-Grade | Vector SMG | 45acp | Chain Lightning II | 2x lightning rod | x1.1 damage, x1.05 fire rate | $205 | $1,150 |
 | **Soulreaver** (`tacztycoon:soulreaver`) | Military-Grade | Deagle 50 | 50ae | Soul Harvest II | 2x ghast tear | x1.25 damage | $246 | $890 |
 | **Voidpiercer** (`tacztycoon:voidpiercer`) | Elite | M95 .50 Cal Antimaterial | 50bmg | Warp III | 4x ender eye | x1.2 damage, pierce 3, x1.3 velocity | $715 | $3,655 |
+| **Firebrand** (`tacztycoon:firebrand`) | Military-Grade | MK14 EBR | 308 | Blazing II | 3x blaze rod | x1.2 damage, incendiary, pierce 2 | $256 | $1,120 |
+| **Permafrost** (`tacztycoon:permafrost`) | Elite | M249 Machine Gun | 556x45 | Deep Freeze III | 6x blue ice | x1.1 damage, 150-round mag, x0.8 recoil | $680 | $3,280 |
+| **Arclight** (`tacztycoon:arclight`) | Military-Grade | UMP45 SMG | 45acp | Chain Lightning II | 3x lightning rod | x1.2 damage, x0.95 fire rate, x0.8 recoil | $210 | $1,175 |
+| **Wraith** (`tacztycoon:wraith`) | Elite | HK-416A5 | 556x45 | Soul Harvest III | 3x ghast tear | x1.2 damage, x1.05 fire rate, x0.8 recoil | $636 | $3,035 |
+| **Riftcutter** (`tacztycoon:riftcutter`) | Military-Grade | QBZ-95 "Longbow" | 58x42 | Warp II | 2x ender eye | x1.15 damage, pierce 2, x1.4 velocity | $235 | $865 |
 
 - *Ember*: A pocket pistol loaded with phosphorus-tipped rounds. Every hit starts a fire.
 - *Hellhound*: Sawn-off that spits dragon's breath shells: a cone of burning pellets.
@@ -350,6 +369,11 @@ Guns with an element built in, on top of whatever parts you build them with (so 
 - *Stormcaller*: Coil-wrapped SMG. Every hit jumps to the mobs around it as chain lightning.
 - *Soulreaver*: A hand cannon that drinks the life of what it kills.
 - *Voidpiercer*: Anti-materiel rifle with an ender-pearl core: its rounds tear holes in space and fling targets away.
+- *Firebrand*: A marksman rifle with a white-hot barrel. Its tracers set fire to whatever they pass through.
+- *Permafrost*: A machine gun fed with supercooled rounds. Lay down fire and the whole street freezes over.
+- *Arclight*: A capacitor-fed SMG. Heavy, slow rounds that crackle from one target to the next.
+- *Wraith*: A bone-white carbine that feeds on the fallen. Every kill mends the one who holds it.
+- *Riftcutter*: A bullpup that fires along a fold in space. What it hits is thrown somewhere else.
 
 ## Structures
 
@@ -371,6 +395,8 @@ Abandoned arms-trade sites generate in new chunks. Their chests hold blueprints 
 | **Forward Firebase** (`tacztycoon:firebase`) | Plains, savanna, deserts, taiga, badlands | Ammo by the crate, a military armoury, grenades, a truck wreck; a spotlight on the watchtower |
 | **Radio Tower** (`tacztycoon:radio_tower`) | Hills, meadows, plains, taiga, snowy plains | Intel and military parts, ammo, a crash-site cache; a red light you can see from far off |
 | **Ammunition Depot** (`tacztycoon:ammo_depot`) | Plains, deserts, savanna, snowy plains, badlands | Dozens of ammo crates, a military armoury, a sentry turret; a truck at the dock |
+| **Power Substation** (`tacztycoon:substation`) | Plains, forests, taiga, savanna, snowy plains | A Combustion Generator and a Tesla Coil to carry off, a military armoury, ammo; a truck wreck |
+| **Scrapyard** (`tacztycoon:scrapyard`) | Plains, deserts, savanna, badlands, taiga | An Arms Recycler to carry off, heaps of iron and copper, a military armoury, two wrecks to strip |
 
 ## Armed undead and horde nights
 
@@ -387,6 +413,9 @@ The dead have found the gun racks. These zombies carry real TaCZ guns (including
 | **Shock Trooper** | Storm guns; hits stun, and every few seconds it arcs lightning into everyone near its target | Overworld at night from day 10; hordes from the 2nd horde night | $45 |
 | **Soul Reaper** | Soulreaver and marksman rifles from long range; hits wither and heal it, fades from sight when hurt | The Nether, and the Overworld from day 12; hordes from the 3rd horde night | $50 |
 | **Demolisher** | Mini-boss: 95 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds | Overworld at night from day 15; hordes from the 5th horde night | $120 |
+| **Riot Guard** | Advances behind a riot shield with an SMG or shotgun: shots from the front do less than a third. Flank it, or use explosives | Overworld at night from day 8; hordes from the 2nd horde night | $55 |
+| **Field Medic** | A pistol and a medical pack: keeps back and heals the most wounded of the dead near it every few seconds. Shoot it first | Overworld at night from day 6; hordes from the 2nd horde night | $40 |
+| **Commissar** | An officer with a hand cannon or rifle: the dead near it move faster and hit harder; when it falls they falter | Overworld at night from day 12; hordes from the 3rd horde night | $150 |
 | **Overlord** | Boss: 360 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded | Last wave of late horde nights (day 55+) and of 7+ wave hordes | $1500 |
 
 **Horde nights.** Every 7th night (config `hordeNightInterval`), at dusk, waves of armed undead come for every player in the Overworld, each wave bigger and tougher than the last. Hordes ramp up slowly: 2 waves at 60% size the first time, then 10% bigger each horde night and one more wave every second horde night, up to 5 (configs `hordeStartWaves`, `hordeWaveEvery`, `hordeStartSize`, `hordeWaves`). Shock Troopers join from the 2nd horde night, Juggernauts and Soul Reapers from the 3rd, elemental troopers from the 4th, Demolishers from the 5th. A horde of 4+ waves ends with a **Warlord** boss (the **Overlord** from day 55, config `overlordFromDay`, and in hordes of 7+ waves). Later waves and later horde nights add a little health (at most +60%). A boss bar counts what is left. Each wave cleared pays $100 x the wave number to everyone in the fight, and seeing the whole horde through gives each player a roll on the horde reward table (blueprints up to Legendary, ammo, grenades, cash, sometimes a War Horn). You can't sleep through a horde night. If everyone dies or runs more than 160 blocks away for 30 seconds, the horde wins and the rest of it crumbles to dust.

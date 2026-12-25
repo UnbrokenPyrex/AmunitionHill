@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_recycler",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:chain"
+      }
+    }
+  ],
+  "result": {
+    "item": "minecraft:iron_nugget",
+    "count": 9
+  },
+  "time": 60
+}

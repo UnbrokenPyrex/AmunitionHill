@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_recycler",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:elite_stock"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:gun_steel_dust",
+    "count": 5
+  },
+  "time": 60
+}

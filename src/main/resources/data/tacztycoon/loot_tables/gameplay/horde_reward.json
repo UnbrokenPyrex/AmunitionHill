@@ -86,10 +86,13 @@
                 "tacztycoon:warden",
                 "tacztycoon:breacher",
                 "tacztycoon:sentinel",
+                "tacztycoon:ranger",
+                "tacztycoon:anvil",
                 "tacztycoon:reaper",
                 "tacztycoon:goliath",
                 "tacztycoon:bastion",
-                "tacztycoon:harbinger"
+                "tacztycoon:harbinger",
+                "tacztycoon:widowmaker"
               ],
               "legendary": false
             }
@@ -107,11 +110,16 @@
                 "tacztycoon:hellhound",
                 "tacztycoon:blaze_thrower",
                 "tacztycoon:magma_mortar",
+                "tacztycoon:firebrand",
                 "tacztycoon:glacier",
                 "tacztycoon:avalanche",
+                "tacztycoon:permafrost",
                 "tacztycoon:stormcaller",
+                "tacztycoon:arclight",
                 "tacztycoon:soulreaver",
-                "tacztycoon:voidpiercer"
+                "tacztycoon:wraith",
+                "tacztycoon:voidpiercer",
+                "tacztycoon:riftcutter"
               ],
               "legendary": false
             }
@@ -132,7 +140,9 @@
                 "tacztycoon:thunderclap",
                 "tacztycoon:ironwall",
                 "tacztycoon:starfall",
-                "tacztycoon:worldbreaker"
+                "tacztycoon:worldbreaker",
+                "tacztycoon:eclipse",
+                "tacztycoon:maelstrom"
               ],
               "legendary": true
             }

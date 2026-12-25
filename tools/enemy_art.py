@@ -55,6 +55,12 @@ KINDS = {
                         glow='#4ae0d0', cloth='hood', band='#142222', camo=None),
     'demolisher': dict(skin='#5a6a4a', dark='#2e3a24', shirt='#3a2a10', shirt2='#5a4218', pants='#3a2a10', boots='#141008',
                        glow='#ff6a1a', cloth='visor', band='#e0a020', camo=None),
+    'riot_guard': dict(skin='#58705a', dark='#2a3a2c', shirt='#1c2430', shirt2='#2c3848', pants='#1c2430', boots='#0c0e12',
+                       glow='#c8d8ff', cloth='visor', band='#c8d0d8', camo=None),
+    'field_medic': dict(skin='#6a8a5a', dark='#34482c', shirt='#d8d4c4', shirt2='#b8b4a4', pants='#6a6a52', boots='#2a2a20',
+                        glow=None, cloth='cap', band='#b02020', camo=None),
+    'commissar': dict(skin='#4a6042', dark='#243020', shirt='#2a1414', shirt2='#401c1c', pants='#161616', boots='#0a0a0a',
+                      glow='#ff4020', cloth='cap', band='#d0a030', camo=None, sash='#8a1414'),
     'overlord': dict(skin='#2c322a', dark='#121610', shirt='#0a0a0c', shirt2='#1a1a20', pants='#0a0a0c', boots='#040406',
                      glow='#ff2020', cloth='cap', band='#b01818', camo=None, sash='#b01818'),
 }
@@ -441,6 +447,9 @@ KIT = {
     'warlord': ['cape', 'epaulettes', 'pauldrons_r', 'pauldrons_l'],
     'shock_trooper': ['battery', 'pouches'],
     'soul_reaper': ['cloak', 'lantern', 'collar'],
+    'riot_guard': ['pauldrons_r', 'pauldrons_l', 'kneepads', 'kneepads_l', 'collar'],
+    'field_medic': ['backpack', 'satchel', 'pouches'],
+    'commissar': ['cape', 'epaulettes', 'collar'],
     'demolisher': ['bandolier', 'charges', 'backpack', 'pauldrons_r', 'pauldrons_l', 'kneepads', 'kneepads_l'],
     'overlord': ['cape', 'pauldrons_r', 'pauldrons_l', 'spikes_r', 'spikes_l', 'epaulettes', 'pouches'],
 }

@@ -392,6 +392,16 @@
     },
     {
       "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:eclipse\"}",
+      "price": 17200
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:maelstrom\"}",
+      "price": 14100
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:rustbucket\"}",
       "price": 150
     },
@@ -482,6 +492,26 @@
     },
     {
       "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:mongoose\"}",
+      "price": 290
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:ranger\"}",
+      "price": 965
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:anvil\"}",
+      "price": 1050
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:widowmaker\"}",
+      "price": 3060
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:ember\"}",
       "price": 125
     },
@@ -524,6 +554,31 @@
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacztycoon:voidpiercer\"}",
       "price": 3655
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:firebrand\"}",
+      "price": 1120
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:permafrost\"}",
+      "price": 3280
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:arclight\"}",
+      "price": 1175
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:wraith\"}",
+      "price": 3035
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacztycoon:riftcutter\"}",
+      "price": 865
     },
     {
       "item": "tacz:ammo",

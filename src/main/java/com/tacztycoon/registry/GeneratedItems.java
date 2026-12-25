@@ -97,6 +97,8 @@ public final class GeneratedItems {
             {"tacztycoon:ironwall", "5"},
             {"tacztycoon:starfall", "5"},
             {"tacztycoon:worldbreaker", "5"},
+            {"tacztycoon:eclipse", "5"},
+            {"tacztycoon:maelstrom", "5"},
             {"tacztycoon:rustbucket", "1"},
             {"tacztycoon:hornet", "1"},
             {"tacztycoon:marshal", "2"},
@@ -115,6 +117,10 @@ public final class GeneratedItems {
             {"tacztycoon:sentinel", "3"},
             {"tacztycoon:bastion", "4"},
             {"tacztycoon:harbinger", "4"},
+            {"tacztycoon:mongoose", "2"},
+            {"tacztycoon:ranger", "3"},
+            {"tacztycoon:anvil", "3"},
+            {"tacztycoon:widowmaker", "4"},
             {"tacztycoon:ember", "1"},
             {"tacztycoon:hellhound", "2"},
             {"tacztycoon:blaze_thrower", "4"},
@@ -124,6 +130,11 @@ public final class GeneratedItems {
             {"tacztycoon:stormcaller", "3"},
             {"tacztycoon:soulreaver", "3"},
             {"tacztycoon:voidpiercer", "4"},
+            {"tacztycoon:firebrand", "3"},
+            {"tacztycoon:permafrost", "4"},
+            {"tacztycoon:arclight", "3"},
+            {"tacztycoon:wraith", "4"},
+            {"tacztycoon:riftcutter", "3"},
     };
 
     private GeneratedItems() {

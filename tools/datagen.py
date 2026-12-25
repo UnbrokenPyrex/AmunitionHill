@@ -386,7 +386,8 @@ def machine(path, mtype, inputs, res, time=100, ept=None, extra_conditions=None,
             raise SystemExit(f'machine input clash: {path} vs {other}')
     else:
         MACHINE_SIGS[sig] = path
-    max_inputs = {'arms_foundry': 3, 'rifling_lathe': 2, 'cartridge_loader': 3, 'arms_fabricator': 6, 'vehicle_bay': 9}[mtype]
+    max_inputs = {'arms_foundry': 3, 'rifling_lathe': 2, 'cartridge_loader': 3, 'arms_fabricator': 6, 'vehicle_bay': 9,
+                  'arms_recycler': 1, 'ordnance_press': 3}[mtype]
     assert len(norm) <= max_inputs, (path, len(norm))
     obj = OrderedDict([('type', 'tacztycoon:machining'), ('machine', mtype)])
     ins = []
@@ -1048,6 +1049,12 @@ LEGENDARY = [
     dict(id='worldbreaker', base='rpg7', name='Worldbreaker', theme=['#0d0204', '#3a0610', '#8c1022', '#e0405a', '#ffd0d6'],
          extra=('minecraft:magma_block', 8), lore='Launcher of last resort. A wider, deadlier blast.',
          mods=dict(speed=1.5, explosion_scale=dict(damage=2.2, radius=1.7))),
+    dict(id='eclipse', base='m107', name='Eclipse', theme=['#050406', '#18131c', '#3a2c12', '#e0b040', '#fff4c0'],
+         extra=('minecraft:nether_star', 1), lore='A black-and-gold cannon. Its round passes through everything in its path and the light goes with it.',
+         mods=dict(damage=1.9, pierce=10, speed=1.6, armor_ignore=0.9, headshot=3.0)),
+    dict(id='maelstrom', base='rpk', name='Maelstrom', theme=['#04081a', '#10245a', '#1c56b0', '#58c8ff', '#f0fcff'],
+         extra=('minecraft:conduit', 1), lore='A storm in a drum. A hundred rounds, a rising roar, and almost no kick at all.',
+         mods=dict(damage=1.5, rpm=1.3, ammo_amount=100, recoil=0.45, inaccuracy=0.7, speed=1.3)),
 ]
 # Tycoon Arms: original factory-line guns, one step above their base gun. sig = signature item and count.
 TYCOON_ARMS = [
@@ -1124,6 +1131,23 @@ TYCOON_ARMS = [
          pattern=['KRBBBY', ' TAX  '], theme=['#06040a', '#1c1430', '#3a2c66', '#6e5ab0', '#ded4ff'],
          lore='Anti-materiel rifle. Its round arrives before the sound, through three of them.',
          mods=dict(damage=1.4, pierce=3, armor_ignore=0.6, speed=1.3)),
+    # --- second line (2.34)
+    dict(id='mongoose', base='qbz_95', tier='standard', name='Mongoose', sig=('minecraft:rabbit_hide', 2),
+         pattern=['KRB', 'XTS'], theme=['#1a140a', '#4a3a22', '#8a7048', '#c8aa78', '#f0e0b8'],
+         lore='A desert bullpup with a built-in suppressor. Quiet, quick and hard to pin down.',
+         mods=dict(damage=1.08, recoil=0.8, inaccuracy=0.85)),
+    dict(id='ranger', base='m16a4', tier='military', name='Ranger', sig=('minecraft:spyglass', 1),
+         pattern=['KRBB', ' TX '], theme=['#14100a', '#3e3424', '#7a6a4a', '#b8a67a', '#ece0bc'],
+         lore='A designated marksman rifle: heavy barrel, precision stock, and rounds that hit like a bigger gun.',
+         mods=dict(damage=1.3, speed=1.25, inaccuracy=0.55, rpm=0.85, headshot=2.2)),
+    dict(id='anvil', base='m249', tier='military', name='Anvil', sig=('minecraft:iron_bars', 6),
+         pattern=['KRBB', ' TAX'], theme=['#0c0c0c', '#262626', '#484848', '#7a7a7a', '#c8c8c8'],
+         lore='A cut-down machine gun for clearing rooms: short barrel, folding stock, a hundred rounds on tap.',
+         mods=dict(damage=1.1, rpm=1.15, recoil=0.9, inaccuracy=1.15)),
+    dict(id='widowmaker', base='m700', tier='elite', name='Widowmaker', sig=('minecraft:phantom_membrane', 2),
+         pattern=['KRBBY', ' TX  '], theme=['#060606', '#1a1a1c', '#303034', '#5a5a62', '#b0b0ba'],
+         lore='A suppressed sniper rifle. Nobody hears the shot, least of all the one it was meant for.',
+         mods=dict(damage=1.55, speed=1.3, pierce=3, armor_ignore=0.5, headshot=3.0)),
 ]
 # Elemental Arms: guns with an element built in (see GunParts.INTRINSIC in Java - keep the two in step).
 ELEMENTS = OrderedDict([
@@ -1186,6 +1210,27 @@ ELEMENTAL_ARMS = [
          pattern=['KRBBBY', ' TAX  '], theme=['#050308', '#1e1036', '#40207a', '#9a5ad8', '#f0d8ff'],
          lore='Anti-materiel rifle with an ender-pearl core: its rounds tear holes in space and fling targets away.',
          mods=dict(damage=1.2, pierce=3, speed=1.3)),
+    # --- second line (2.34)
+    dict(id='firebrand', base='mk14', tier='military', element=('blaze', 2), name='Firebrand', sig=('minecraft:blaze_rod', 3),
+         pattern=['KRBBY', ' TAX '], theme=['#140400', '#4a1004', '#a02a08', '#f0701a', '#ffd890'],
+         lore='A marksman rifle with a white-hot barrel. Its tracers set fire to whatever they pass through.',
+         mods=dict(damage=1.2, ignite=True, pierce=2)),
+    dict(id='permafrost', base='m249', tier='elite', element=('cryo', 3), name='Permafrost', sig=('minecraft:blue_ice', 6),
+         pattern=['KRBBA', ' TAX '], theme=['#030a12', '#143450', '#3c7cb4', '#9cd8f4', '#ffffff'],
+         lore='A machine gun fed with supercooled rounds. Lay down fire and the whole street freezes over.',
+         mods=dict(damage=1.1, recoil=0.8, ammo_amount=150)),
+    dict(id='arclight', base='ump45', tier='military', element=('storm', 2), name='Arclight', sig=('minecraft:lightning_rod', 3),
+         pattern=['RRB', 'TSX'], theme=['#04061a', '#141e5a', '#2c48a8', '#f0dc50', '#fffce0'],
+         lore='A capacitor-fed SMG. Heavy, slow rounds that crackle from one target to the next.',
+         mods=dict(damage=1.2, rpm=0.95, recoil=0.8)),
+    dict(id='wraith', base='hk416d', tier='elite', element=('soul', 3), name='Wraith', sig=('minecraft:ghast_tear', 3),
+         pattern=['KRBB', ' TX '], theme=['#010a0c', '#082a30', '#126868', '#3cd4c8', '#ccfff8'],
+         lore='A bone-white carbine that feeds on the fallen. Every kill mends the one who holds it.',
+         mods=dict(damage=1.2, rpm=1.05, recoil=0.8)),
+    dict(id='riftcutter', base='qbz_95', tier='military', element=('ender', 2), name='Riftcutter', sig=('minecraft:ender_eye', 2),
+         pattern=['KRB', 'XTS'], theme=['#040208', '#1a0e30', '#3c1e72', '#945ad4', '#f0dcff'],
+         lore='A bullpup that fires along a fold in space. What it hits is thrown somewhere else.',
+         mods=dict(damage=1.15, speed=1.4, pierce=2)),
 ]
 ELEMENT_COLOR = {k: v[4] for k, v in ELEMENTS.items()}
 CUSTOM_NS = MODID
@@ -1197,10 +1242,11 @@ SIG_COST = {'minecraft:blaze_powder': 7.5, 'minecraft:blaze_rod': 15.0, 'minecra
             'minecraft:hay_block': 9.0, 'minecraft:shield': 8.0, 'minecraft:spider_eye': 2.0, 'minecraft:bow': 4.0,
             'minecraft:tnt': 25.0, 'minecraft:chain': 6.0, 'minecraft:phantom_membrane': 10.0, 'minecraft:anvil': 200.0,
             'minecraft:quartz': 1.5, 'minecraft:feather': 0.8, 'minecraft:piston': 10.0, 'minecraft:observer': 12.0,
-            'minecraft:iron_block': 90.0, 'minecraft:obsidian': 6.0}
+            'minecraft:iron_block': 90.0, 'minecraft:obsidian': 6.0,
+            'minecraft:rabbit_hide': 3.0, 'minecraft:spyglass': 30.0, 'minecraft:iron_bars': 3.5}
 LEGEND_EXTRA_COST = {'minecraft:gold_block': 108, 'minecraft:crying_obsidian': 20, 'minecraft:lightning_rod': 20,
                      'minecraft:blaze_rod': 15, 'minecraft:tnt': 25, 'minecraft:netherite_scrap': 600,
-                     'minecraft:glowstone': 12, 'minecraft:magma_block': 6}
+                     'minecraft:glowstone': 12, 'minecraft:magma_block': 6, 'minecraft:nether_star': 900, 'minecraft:conduit': 600}
 
 
 def load_base(rel):
@@ -1434,13 +1480,16 @@ machine('efficiency_chip', FAB, [(I('minecraft:redstone_block'), 1), (I('minecra
 # =====================================================================
 # 10. MACHINES & BUSINESS ITEMS (crafting)
 # =====================================================================
-MACHINES = ['arms_foundry', 'rifling_lathe', 'cartridge_loader', 'arms_fabricator', 'combustion_generator', 'vehicle_bay']
+MACHINES = ['arms_foundry', 'rifling_lathe', 'cartridge_loader', 'arms_fabricator', 'combustion_generator', 'vehicle_bay',
+            'arms_recycler', 'ordnance_press']
 MACHINE_INFO = {
     'arms_foundry': ('Arms Foundry', 'Smelts gun steel, polymer, tactical alloy, smokeless powder and brass at better ratios than any other route.'),
     'rifling_lathe': ('Rifling Lathe', 'Turns barrels, casings, bullet heads and springs. Pick the output when several fit.'),
     'cartridge_loader': ('Cartridge Loader', 'Loads casings, bullet heads and powder into the most rounds per batch. Nitro Propellant gives the best yield.'),
     'arms_fabricator': ('Arms Fabricator', 'Assembles guns from parts plus a blueprint, crafts attachments, parts, chips, and legendary weapons.'),
     'combustion_generator': ('Combustion Generator', 'Burns furnace fuel into Forge Energy (60 FE/t) and feeds adjacent machines. Mekanism power works too.'),
+    'arms_recycler': ('Arms Recycler', 'Crushes gun parts, armour, plate and frames you do not need back into gun steel. Feed it the junk a horde leaves behind.'),
+    'ordnance_press': ('Ordnance Press', 'Fills grenades, landmines, claymores, tank shells, autocannon rounds and machine-gun belts in big batches, at a better yield than any other way.'),
     'vehicle_bay': ('Vehicle Bay', 'Builds vehicle kits (technicals, utility trucks, APCs and battle tanks) from engines, armour plate, wheels or tracks and weapons. Cheaper than buying them.'),
 }
 shaped('business/machine_frame', ['SIS', 'I I', 'SIS'], {'S': GS, 'I': T('forge:ingots/iron')}, result(m('machine_frame')))
@@ -1450,6 +1499,12 @@ shaped('business/combustion_generator', ['III', 'IFI', 'IKI'],
 shaped('business/arms_foundry', ['BKB', 'BFB', 'BCB'],
        {'B': I('minecraft:bricks'), 'K': I('minecraft:blast_furnace'), 'F': I(m('machine_frame')), 'C': T('forge:storage_blocks/copper')},
        result(m('arms_foundry')))
+shaped('business/arms_recycler', ['SPS', 'IFI', 'SGS'],
+       {'S': GS, 'P': I('minecraft:piston'), 'I': T('forge:ingots/iron'), 'F': I(m('machine_frame')), 'G': I('minecraft:grindstone')},
+       result(m('arms_recycler')))
+shaped('business/ordnance_press', ['SPS', 'TFT', 'SHS'],
+       {'S': GS, 'P': I('minecraft:piston'), 'T': I('minecraft:tnt'), 'F': I(m('machine_frame')), 'H': I('minecraft:hopper')},
+       result(m('ordnance_press')))
 shaped('business/rifling_lathe', ['SDS', 'CFC', 'SAS'],
        {'S': GS, 'D': T('forge:gems/diamond'), 'C': I('create:cogwheel'), 'F': I(m('machine_frame')), 'A': I('create:andesite_alloy')},
        result(m('rifling_lathe')))
@@ -2288,6 +2343,12 @@ ENEMIES = OrderedDict([
                      'The Nether, and the Overworld from day 12; hordes from the 3rd horde night', 50)),
     ('demolisher', ('Demolisher', 'Mini-boss: 95 health, auto shotguns and a grenade (frag, shock or cryo) every few seconds',
                     'Overworld at night from day 15; hordes from the 5th horde night', 120)),
+    ('riot_guard', ('Riot Guard', 'Advances behind a riot shield with an SMG or shotgun: shots from the front do less than a third. Flank it, or use explosives',
+                    'Overworld at night from day 8; hordes from the 2nd horde night', 55)),
+    ('field_medic', ('Field Medic', 'A pistol and a medical pack: keeps back and heals the most wounded of the dead near it every few seconds. Shoot it first',
+                     'Overworld at night from day 6; hordes from the 2nd horde night', 40)),
+    ('commissar', ('Commissar', 'An officer with a hand cannon or rifle: the dead near it move faster and hit harder; when it falls they falter',
+                   'Overworld at night from day 12; hordes from the 3rd horde night', 150)),
     ('overlord', ('Overlord', 'Boss: 360 health, minigun or heavy Legendary, grenade barrages, elite reinforcements, a shield when wounded',
                   'Last wave of late horde nights (day 55+) and of 7+ wave hordes', 1500)),
 ])
@@ -2371,6 +2432,18 @@ lt_entity('soul_reaper', FLESH,
           lt_pool(1, [lt_item('minecraft:soul_sand', 1, (0, 2), fns=[looting()]), lt_item('minecraft:bone', 1, (1, 3))]),
           lt_pool_if(elem_parts('soul'), chance(0.08)),
           lt_pool_if([lt_bp(ELEM_GUNS['soul'], 1)], chance(0.03)))
+lt_entity('riot_guard', FLESH,
+          lt_pool(1, [lt_item('minecraft:iron_ingot', 2, (1, 2), fns=[looting()]), lt_item(m('armour_plate'), 1)]),
+          lt_pool_if(parts('military', 2, 1), chance(0.2)),
+          lt_pool_if([lt_item('minecraft:shield', 1)], chance(0.08)))
+lt_entity('field_medic', FLESH,
+          lt_pool(1, [lt_item('minecraft:golden_apple', 1), lt_item('minecraft:glistering_melon_slice', 3, (1, 2)),
+                      lt_item('minecraft:honey_bottle', 3), lt_item('minecraft:paper', 2, (1, 3))]),
+          lt_pool_if([lt_item('minecraft:golden_apple', 1)], chance(0.15)))
+lt_entity('commissar', FLESH,
+          lt_pool(1, [lt_item(CASH_BUNDLE, 1, (1, 2))]),
+          lt_pool_if(parts('military', 2, 1) + [lt_item(m('intel_dossier'), 1)], chance(0.5)),
+          lt_pool_if([lt_bp(TIER_GUNS['military'] + ARMS_GUNS['military'], 1)], chance(0.12)))
 lt_entity('demolisher', FLESH,
           lt_pool((1, 3), [lt_item(m('frag_grenade'), 3), lt_item(m('shock_grenade'), 2), lt_item(m('cryo_grenade'), 2),
                            lt_item(m('incendiary_grenade'), 2)]),
@@ -3363,6 +3436,37 @@ shaped('defence/claymore', ['CGC', 'ITI', 'S S'], {'C': T('forge:dyes/green'), '
 shaped('defence/spotlight', ['IGI', 'ILI', ' B '], {'I': T('forge:ingots/iron'), 'G': T('forge:glass'),
                                                    'L': I('minecraft:redstone_lamp'), 'B': I('minecraft:iron_bars')},
        result(m('spotlight')))
+shaped('defence/tesla_coil', [' L ', 'CRC', 'SBS'], {'L': I('minecraft:lightning_rod'), 'C': T('forge:storage_blocks/copper'),
+                                                    'R': T('forge:storage_blocks/redstone'), 'S': GS, 'B': T('forge:storage_blocks/iron')},
+       result(m('tesla_coil')))
+LANG['block.tacztycoon.tesla_coil'] = 'Tesla Coil'
+LANG['block.tacztycoon.tesla_coil.desc'] = ('Needs FE (600 a discharge). Every second it arcs into up to three hostile mobs it can see within '
+                                           '9 blocks: 7 damage and a moment of slowness. Never hits players, villagers, pets or bound shadows. '
+                                           'Redstone switches it off.')
+LANG['tip.tacztycoon.tesla'] = 'A Tesla Coil by the door thins a horde before it reaches you. It drinks power: give it a generator of its own.'
+# Arms Recycler: junk back into metal
+for _tier, _n in (('scrap', 1), ('standard', 2), ('military', 3), ('elite', 5)):
+    for _part in ('barrel', 'receiver', 'stock', 'trigger_group'):
+        machine(f'{_tier}_{_part}', 'arms_recycler', [(I(m(f'{_tier}_{_part}')), 1)], result(m('gun_steel_dust'), _n), 60)
+for _item, _out, _n in ((m('armour_plate'), m('gun_steel_sheet'), 2), (m('machine_frame'), m('gun_steel_sheet'), 3),
+                        (m('tactical_helmet'), m('gun_steel_sheet'), 2), (m('tactical_vest'), m('gun_steel_sheet'), 4),
+                        (m('tactical_leggings'), m('gun_steel_sheet'), 3), (m('tactical_boots'), m('gun_steel_sheet'), 2),
+                        (m('heavy_tactical_helmet'), m('tactical_alloy_ingot'), 2), (m('heavy_tactical_vest'), m('tactical_alloy_ingot'), 4),
+                        (m('heavy_tactical_leggings'), m('tactical_alloy_ingot'), 3), (m('heavy_tactical_boots'), m('tactical_alloy_ingot'), 2),
+                        (m('recoil_spring'), m('gun_steel_dust'), 1), (m('steel_gate'), m('gun_steel_ingot'), 2),
+                        ('minecraft:shield', 'minecraft:iron_nugget', 6), ('minecraft:chain', 'minecraft:iron_nugget', 9),
+                        ('minecraft:iron_bars', 'minecraft:iron_nugget', 3), ('minecraft:anvil', 'minecraft:iron_ingot', 24)):
+    machine('scrap/' + _item.split(':')[1], 'arms_recycler', [(I(_item), 1)], result(_out, _n), 60)
+# Ordnance Press: big batches
+for gid_, (gname, kind, filler, fcost, gpal, gdesc) in GRENADES.items():
+    machine(f'{gid_}', 'ordnance_press', [(GS, 2), (filler, 4), (T('forge:nuggets/iron'), 2)], result(m(gid_), 10), 100)
+for _out, _n, _ins in (
+        ('landmine', 6, [(T('forge:ingots/iron'), 2), (I('minecraft:tnt'), 1), (T('forge:gunpowder'), 2)]),
+        ('claymore', 4, [(T('forge:ingots/iron'), 2), (I('minecraft:tnt'), 1), (T('forge:dyes/green'), 1)]),
+        ('tank_shell', 5, [(GS, 4), (T('forge:gunpowder'), 12), (T('forge:ingots/brass'), 2)]),
+        ('autocannon_rounds', 5, [(T('forge:ingots/iron'), 4), (T('forge:gunpowder'), 6), (T('forge:ingots/brass'), 2)]),
+        ('hmg_belt', 3, [(T('forge:nuggets/iron'), 16), (T('forge:gunpowder'), 4), (T('forge:ingots/copper'), 4)])):
+    machine(_out, 'ordnance_press', _ins, result(m(_out), _n), 120)
 shaped('defence/field_radio', ['  C', 'IRI', 'IQI'], {'C': T('forge:ingots/copper'), 'I': T('forge:ingots/iron'),
                                                      'R': T('forge:dusts/redstone'), 'Q': T('forge:gems/quartz')},
        result(m('field_radio')))
@@ -4008,6 +4112,13 @@ def write_wasteland(write_3d, item_model, tex_dir, bdir, mdir, self_drop):
     write_json(os.path.join(ASSETS, 'models/item/landmine.json'), res['model'](lambda b: True, tex, parent='minecraft:block/block'))
     write_json(os.path.join(ASSETS, 'blockstates/landmine.json'), {'variants': {'': {'model': f'{MODID}:block/landmine'}}})
     self_drop('landmine')
+    res, tex, tex_on = simple_3d('tesla_coil', M3.TESLA_COIL, None)
+    write_json(os.path.join(ASSETS, 'models/block/tesla_coil.json'), res['model'](lambda b: True, tex))
+    write_json(os.path.join(ASSETS, 'models/block/tesla_coil_on.json'), res['model'](lambda b: True, tex_on, glow=True))
+    write_json(os.path.join(ASSETS, 'models/item/tesla_coil.json'), res['model'](lambda b: True, tex, parent='minecraft:block/block'))
+    write_json(os.path.join(ASSETS, 'blockstates/tesla_coil.json'), {'variants': {'lit=false': {'model': f'{MODID}:block/tesla_coil'},
+                                                                                   'lit=true': {'model': f'{MODID}:block/tesla_coil_on'}}})
+    self_drop('tesla_coil')
     res, tex, tex_on = simple_3d('spotlight', M3.SPOTLIGHT, None)
     write_json(os.path.join(ASSETS, 'models/block/spotlight.json'), res['model'](lambda b: not b.part, tex))
     write_json(os.path.join(ASSETS, 'models/block/spotlight_head.json'), res['model'](lambda b: b.part == 'head', tex))
@@ -4301,7 +4412,7 @@ def main():
                {'replace': False, 'values': [f'{MODID}:{mid}' for mid in MACHINES] + [f'{MODID}:sentry_turret', f'{MODID}:evac_beacon']
                 + [f'{MODID}:chlorophyte_ore', f'{MODID}:deepslate_chlorophyte_ore', f'{MODID}:chlorophyte_block']
                 + [f'{MODID}:{b}' for b in ['gunmetal_casing', 'arms_machinery', 'power_coil', 'multiblock_part'] + list(MULTIBLOCK_INFO)]
-                + [f'{MODID}:{b}' for b in ['reinforced_concrete', 'steel_gate', 'landmine', 'claymore', 'spotlight', 'barbed_wire',
+                + [f'{MODID}:{b}' for b in ['reinforced_concrete', 'steel_gate', 'landmine', 'claymore', 'spotlight', 'tesla_coil', 'barbed_wire',
                                             'zombie_nest']]})
 
     # chlorophyte blocks, fluid, worldgen and tags
@@ -4348,7 +4459,8 @@ def main():
         'type': 'forge:add_spawns', 'biomes': overworld,
         'spawners': [spawner('gunner_zombie', 28, 1, 3), spawner('soldier_zombie', 12, 1, 3), spawner('juggernaut', 2, 1, 1),
                      spawner('shock_trooper', 5, 1, 2), spawner('soul_reaper', 3, 1, 1),
-                     spawner('demolisher', 2, 1, 1)]})
+                     spawner('demolisher', 2, 1, 1), spawner('riot_guard', 4, 1, 2), spawner('field_medic', 4, 1, 1),
+                     spawner('commissar', 1, 1, 1)]})
     write_json(os.path.join(DATA, 'forge/biome_modifier/frost_raiders.json'), {
         'type': 'forge:add_spawns', 'biomes': '#forge:is_snowy', 'spawners': [spawner('frost_raider', 18, 1, 3)]})
     write_json(os.path.join(DATA, 'forge/biome_modifier/blaze_troopers.json'), {

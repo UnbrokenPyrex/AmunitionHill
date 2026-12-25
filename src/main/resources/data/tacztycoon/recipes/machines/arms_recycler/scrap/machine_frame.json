@@ -1,0 +1,16 @@
+{
+  "type": "tacztycoon:machining",
+  "machine": "arms_recycler",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "tacztycoon:machine_frame"
+      }
+    }
+  ],
+  "result": {
+    "item": "tacztycoon:gun_steel_sheet",
+    "count": 3
+  },
+  "time": 60
+}

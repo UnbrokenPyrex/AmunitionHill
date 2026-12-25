@@ -283,6 +283,15 @@ public class TycoonEnemy extends Zombie {
                 // helmet and vest only: a full heavy set (40% bullet resistance on top of the armour) made them bullet sponges
             }
             case BLAZE_TROOPER -> gear(EquipmentSlot.HEAD, "tacztycoon:tactical_helmet", Items.GOLDEN_HELMET);
+            case RIOT_GUARD -> {
+                gear(EquipmentSlot.HEAD, "tacztycoon:heavy_tactical_helmet", Items.IRON_HELMET);
+                gear(EquipmentSlot.CHEST, "tacztycoon:tactical_vest", Items.IRON_CHESTPLATE);
+                setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+                setDropChance(EquipmentSlot.OFFHAND, 0.0F);
+            }
+            case COMMISSAR -> gear(EquipmentSlot.CHEST, "tacztycoon:tactical_vest", Items.CHAINMAIL_CHESTPLATE);
+            default -> {
+            }
         }
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             setDropChance(slot, 0.03F);
@@ -403,6 +412,12 @@ public class TycoonEnemy extends Zombie {
             if (tickCount % 4 == 0) {
                 sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, getX(), getEyeY(), getZ(), 2, 0.2, 0.1, 0.2, 0.01);
             }
+        }
+        if (kind == EnemyKind.FIELD_MEDIC && tickCount % 50 == 0) {
+            medic(sl);
+        }
+        if (kind == EnemyKind.COMMISSAR && tickCount % 40 == 0) {
+            rally(sl);
         }
         LivingEntity target = getTarget();
         if (bossBar != null) {
@@ -564,6 +579,16 @@ public class TycoonEnemy extends Zombie {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if (kind == EnemyKind.RIOT_GUARD && !level().isClientSide && shieldTurns(source)) {
+            amount *= 0.3F;
+            if (level() instanceof ServerLevel sl && tickCount - lastClang > 6) {
+                lastClang = tickCount;
+                sl.playSound(null, getX(), getEyeY(), getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1.0F, 0.9F + getRandom().nextFloat() * 0.2F);
+                net.minecraft.world.phys.Vec3 f = getLookAngle();
+                sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, getX() + f.x * 0.6D, getY() + 1.2D, getZ() + f.z * 0.6D,
+                        4, 0.2D, 0.3D, 0.2D, 0.1D);
+            }
+        }
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide && isAlive()) {
             if (coverRequestCooldown <= 0 && source.getEntity() instanceof LivingEntity attacker && attacker == getTarget()
@@ -578,6 +603,85 @@ public class TycoonEnemy extends Zombie {
             }
         }
         return hurt;
+    }
+
+    private int lastClang;
+
+    /** A riot guard's shield turns what comes at its front: not blasts, fire, magic or anything from the side or behind. */
+    private boolean shieldTurns(DamageSource source) {
+        if (source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION) || source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)
+                || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR) || !getOffhandItem().is(Items.SHIELD)) {
+            return false;
+        }
+        net.minecraft.world.phys.Vec3 from = source.getSourcePosition();
+        if (from == null && source.getEntity() != null) {
+            from = source.getEntity().position();
+        }
+        if (from == null) {
+            return false;
+        }
+        net.minecraft.world.phys.Vec3 to = new net.minecraft.world.phys.Vec3(from.x - getX(), 0.0D, from.z - getZ());
+        if (to.lengthSqr() < 1.0E-4D) {
+            return false;
+        }
+        float yaw = yBodyRot * ((float) Math.PI / 180F);
+        net.minecraft.world.phys.Vec3 facing = new net.minecraft.world.phys.Vec3(-Math.sin(yaw), 0.0D, Math.cos(yaw));
+        return to.normalize().dot(facing) > 0.45D;    // within about 63 degrees of straight ahead
+    }
+
+    /** A field medic mends the most badly hurt of the armed dead near it. */
+    private void medic(ServerLevel sl) {
+        TycoonEnemy worst = null;
+        boolean shadow = getPersistentData().contains("dusklegion_shadow");
+        for (TycoonEnemy ally : sl.getEntitiesOfClass(TycoonEnemy.class, getBoundingBox().inflate(10.0D),
+                e -> e.isAlive() && e.getHealth() < e.getMaxHealth() * 0.85F && !e.kind.isBoss()
+                        && e.getPersistentData().contains("dusklegion_shadow") == shadow)) {
+            if (worst == null || ally.getHealth() / ally.getMaxHealth() < worst.getHealth() / worst.getMaxHealth()) {
+                worst = ally;
+            }
+        }
+        if (worst == null) {
+            return;
+        }
+        worst.heal(worst == this ? 3.0F : 7.0F);
+        net.minecraft.world.phys.Vec3 a = getEyePosition();
+        net.minecraft.world.phys.Vec3 b = worst.position().add(0.0D, worst.getBbHeight() * 0.6D, 0.0D);
+        for (int i = 0; i <= 8; i++) {
+            net.minecraft.world.phys.Vec3 p = a.lerp(b, i / 8.0D);
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, p.x, p.y, p.z, 1, 0.05D, 0.05D, 0.05D, 0.0D);
+        }
+        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, b.x, b.y + 0.6D, b.z, 2, 0.3D, 0.2D, 0.3D, 0.0D);
+        sl.playSound(null, worst.getX(), worst.getY(), worst.getZ(), SoundEvents.BREWING_STAND_BREW, SoundSource.HOSTILE, 0.7F, 1.6F);
+        swing(net.minecraft.world.InteractionHand.OFF_HAND);
+    }
+
+    /** A commissar drives the armed dead near it on. */
+    private void rally(ServerLevel sl) {
+        boolean shadow = getPersistentData().contains("dusklegion_shadow");
+        for (TycoonEnemy ally : sl.getEntitiesOfClass(TycoonEnemy.class, getBoundingBox().inflate(12.0D),
+                e -> e != this && e.isAlive() && !e.kind.isBoss() && e.getPersistentData().contains("dusklegion_shadow") == shadow)) {
+            ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0, true, false));
+            ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 80, 0, true, false));
+        }
+        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, getX(), getY() + getBbHeight() + 0.3D, getZ(), 1, 0.2D, 0.1D, 0.2D, 0.0D);
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        if (kind == EnemyKind.COMMISSAR && level() instanceof ServerLevel sl) {
+            // its squad falters
+            boolean shadow = getPersistentData().contains("dusklegion_shadow");
+            for (TycoonEnemy ally : sl.getEntitiesOfClass(TycoonEnemy.class, getBoundingBox().inflate(14.0D),
+                    e -> e != this && e.isAlive() && !e.kind.isBoss() && e.getPersistentData().contains("dusklegion_shadow") == shadow)) {
+                ally.removeEffect(MobEffects.MOVEMENT_SPEED);
+                ally.removeEffect(MobEffects.DAMAGE_BOOST);
+                ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1));
+                ally.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0));
+                ally.suppressed = Math.max(ally.suppressed, 60);
+            }
+            sl.playSound(null, getX(), getY(), getZ(), SoundEvents.RAID_HORN.get(), SoundSource.HOSTILE, 0.6F, 0.6F);
+        }
+        super.die(source);
     }
 
     /** Our own stat modifiers (wave and horde growth); anything else on these attributes came from another mod. */
