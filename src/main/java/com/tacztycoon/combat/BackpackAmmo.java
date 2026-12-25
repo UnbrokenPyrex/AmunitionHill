@@ -28,8 +28,10 @@ import java.util.List;
 /**
  * TaCZ reloads only from the player's own inventory, so ammo packed away in a backpack sat there useless. While you hold a
  * gun that is not full and your pockets hold less than it needs, the rounds it is short are moved out of the ammo and ammo
- * boxes inside what you carry: Ammo Pouches first, then backpacks (any item with an inventory, such as a Sophisticated
- * Backpack), in your inventory, on your back in a Curios slot, or worn as armour. The rounds go into a free slot, onto
+ * boxes inside what you carry: Ammo Pouches first, then Ammo Pouches kept inside backpacks, then the backpacks themselves
+ * (any item with an inventory, such as a Sophisticated Backpack), in your inventory, on your back in a Curios slot, or worn
+ * as armour. The gun HUD counts only the pockets, so the server also tells the client how many rounds the backpacks and
+ * pouches hold; {@code AmmoReserveHud} adds them to the reserve TaCZ shows. The rounds go into a free slot, onto
  * rounds of the same kind, or into an empty off hand; with nowhere to put them you are told to make room. Boxes stay in
  * the backpack and just get lighter.
  */
@@ -39,24 +41,102 @@ public final class BackpackAmmo {
     private static final java.util.Map<java.util.UUID, Long> TOLD_FULL = new java.util.HashMap<>();
     /** When rounds were last moved for a player: TaCZ takes them at the start of a reload, so wait for it to finish. */
     private static final java.util.Map<java.util.UUID, Long> LAST_PULL = new java.util.HashMap<>();
+    /** The reserve last sent to each player's gun HUD. */
+    private static final java.util.Map<java.util.UUID, Integer> SENT = new java.util.HashMap<>();
+    /** TaCZ shows four digits of reserve ammo. */
+    private static final int MAX_SHOWN = 9999;
 
     private BackpackAmmo() {
     }
 
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p.tickCount % 10 != 0
-                || p.isSpectator() || !p.isAlive() || !TycoonConfig.COMMON.backpackAmmo.get()) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p.tickCount % 10 != 0) {
             return;
         }
+        ResourceLocation wanted = null;
         ItemStack gun = p.getMainHandItem();
-        if (!TaczCompat.isGun(gun)) {
-            return;
+        if (!p.isSpectator() && p.isAlive() && TycoonConfig.COMMON.backpackAmmo.get() && TaczCompat.isGun(gun)) {
+            wanted = TurretAmmo.ammoFor(gun);
         }
-        ResourceLocation wanted = TurretAmmo.ammoFor(gun);
-        if (wanted == null) {
-            return;
+        if (wanted != null) {
+            feed(p, gun, wanted);
         }
+        // the gun HUD counts only the pockets: tell the client what the backpacks and pouches add to it
+        int reserve = wanted == null ? 0 : reserve(p, wanted);
+        Integer sent = SENT.get(p.getUUID());
+        if (sent == null ? reserve != 0 : sent != reserve) {
+            SENT.put(p.getUUID(), reserve);
+            com.tacztycoon.network.TycoonNetwork.sendTo(p, new com.tacztycoon.network.AmmoReservePacket(reserve));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLogout(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        SENT.remove(event.getEntity().getUUID());
+        LAST_PULL.remove(event.getEntity().getUUID());
+        TOLD_FULL.remove(event.getEntity().getUUID());
+    }
+
+    /** Something the player carries that has an inventory: a backpack, an Ammo Pouch, or one kept inside a backpack. */
+    private record Bag(ItemStack stack, IItemHandler items, @Nullable ItemStack outer, int slot, boolean worn) {
+    }
+
+    /**
+     * What the player carries ammo in, in the order it is used: Ammo Pouches in the inventory or worn, then Ammo Pouches
+     * kept inside backpacks, then the backpacks themselves (anything else with an inventory).
+     */
+    private static List<Bag> bags(ServerPlayer p) {
+        Inventory inv = p.getInventory();
+        List<ItemStack> carried = new ArrayList<>();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            carried.add(inv.getItem(i));
+        }
+        List<ItemStack> worn = com.tacztycoon.compat.CuriosCompat.worn(p);
+        List<Bag> pouches = new ArrayList<>(), inside = new ArrayList<>(), packs = new ArrayList<>();
+        for (int k = 0; k < carried.size() + worn.size(); k++) {
+            boolean onBack = k >= carried.size();
+            ItemStack bag = onBack ? worn.get(k - carried.size()) : carried.get(k);
+            if (bag.isEmpty() || TaczCompat.isGun(bag) || TurretAmmo.isAmmo(bag)) {
+                continue;
+            }
+            IItemHandler h = bag.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
+            if (h == null) {
+                continue;
+            }
+            if (bag.getItem() instanceof com.tacztycoon.item.AmmoPouchItem) {
+                pouches.add(new Bag(bag, h, null, -1, onBack));
+                continue;
+            }
+            packs.add(new Bag(bag, h, null, -1, onBack));
+            for (int slot = 0; slot < h.getSlots(); slot++) {
+                ItemStack s = h.getStackInSlot(slot);
+                if (s.getItem() instanceof com.tacztycoon.item.AmmoPouchItem && !com.tacztycoon.item.AmmoPouchItem.isOpen(s)) {
+                    inside.add(new Bag(s, com.tacztycoon.item.AmmoPouchItem.items(s), bag, slot, onBack));
+                }
+            }
+        }
+        pouches.addAll(inside);
+        pouches.addAll(packs);
+        return pouches;
+    }
+
+    /** Rounds of the kind wanted in everything carried (not the pockets, which TaCZ counts itself); 9999 at most. */
+    private static int reserve(ServerPlayer p, ResourceLocation wanted) {
+        long n = 0;
+        for (Bag b : bags(p)) {
+            for (int slot = 0; slot < b.items().getSlots(); slot++) {
+                int k = usable(b.items().getStackInSlot(slot), wanted);
+                if (k == Integer.MAX_VALUE) {
+                    return MAX_SHOWN;
+                }
+                n += k;
+            }
+        }
+        return (int) Math.min(MAX_SHOWN, n);
+    }
+
+    private static void feed(ServerPlayer p, ItemStack gun, ResourceLocation wanted) {
         int mag = EnemyGuns.magazine(gun);
         CompoundTag tag = gun.getTag();
         int loaded = tag == null ? 0 : tag.getInt("GunCurrentAmmoCount");
@@ -85,21 +165,16 @@ public final class BackpackAmmo {
         if (rounds == null) {
             return;
         }
-        // what there is to carry it in: Ammo Pouches first (that is what they are for), then anything else with an inventory
-        List<ItemStack> carried = new ArrayList<>();
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            carried.add(inv.getItem(i));
-        }
-        List<ItemStack> worn = com.tacztycoon.compat.CuriosCompat.worn(p);
-        carried.addAll(worn);
+        List<Bag> bags = bags(p);
         int room = room(inv, rounds);
         if (room <= 0) {
-            ItemStack bag = firstWith(carried, wanted);
+            Bag bag = firstWith(bags, wanted);
             if (bag != null) {
                 Long last = TOLD_FULL.get(p.getUUID());
                 if (last == null || now - last > 600L || now < last) {
                     TOLD_FULL.put(p.getUUID(), now);
-                    p.displayClientMessage(Component.translatable("message.tacztycoon.backpack_full", ammoName(wanted), bag.getHoverName())
+                    p.displayClientMessage(Component.translatable("message.tacztycoon.backpack_full", ammoName(wanted),
+                                    (bag.outer() != null ? bag.outer() : bag.stack()).getHoverName())
                             .withStyle(ChatFormatting.YELLOW), true);
                 }
             }
@@ -107,27 +182,23 @@ public final class BackpackAmmo {
         }
         need = Math.min(need, room);
         int got = 0;
-        ItemStack from = ItemStack.EMPTY;
-        for (int pass = 0; pass < 2 && got < need; pass++) {
-            for (ItemStack bag : carried) {
-                if (got >= need) {
-                    break;
-                }
-                if (bag.isEmpty() || TaczCompat.isGun(bag) || TurretAmmo.isAmmo(bag)
-                        || (bag.getItem() instanceof com.tacztycoon.item.AmmoPouchItem) != (pass == 0)) {
-                    continue;
-                }
-                IItemHandler h = bag.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
-                if (h != null) {
-                    int n = pull(h, wanted, need - got);
-                    if (n > 0 && from.isEmpty()) {
-                        from = bag;
-                    }
-                    got += n;
-                }
+        Bag from = null;
+        for (Bag bag : bags) {
+            if (got >= need) {
+                break;
             }
+            int n;
+            if (bag.outer() == null) {
+                n = pull(bag.items(), wanted, need - got);
+            } else {
+                n = pullInside(bag, wanted, need - got);
+            }
+            if (n > 0 && from == null) {
+                from = bag;
+            }
+            got += n;
         }
-        if (got <= 0) {
+        if (got <= 0 || from == null) {
             return;
         }
         LAST_PULL.put(p.getUUID(), now);
@@ -142,16 +213,45 @@ public final class BackpackAmmo {
         if (!rounds.isEmpty()) {
             p.drop(rounds, false); // should not happen (the room was counted), but never lose rounds
         }
-        p.displayClientMessage(Component.translatable("message.tacztycoon.backpack_ammo", got, ammoName(wanted), from.getHoverName())
+        p.displayClientMessage(Component.translatable("message.tacztycoon.backpack_ammo", got, ammoName(wanted), from.stack().getHoverName())
                 .withStyle(ChatFormatting.GRAY), true);
         if (logged++ < 10) {
-            boolean onBack = false;
-            for (ItemStack w : worn) {
-                onBack |= w == from;
-            }
-            TaczTycoon.LOGGER.info("TaCZ Tycoon: {} took {} {} rounds out of their {}{}{}", p.getScoreboardName(), got, wanted,
-                    from.getHoverName().getString(), onBack ? " (worn on the back)" : "", into);
+            TaczTycoon.LOGGER.info("TaCZ Tycoon: {} took {} {} rounds out of their {}{}{}{}", p.getScoreboardName(), got, wanted,
+                    from.stack().getHoverName().getString(), from.outer() != null ? " (inside the " + from.outer().getHoverName().getString() + ")" : "",
+                    from.worn() ? " (worn on the back)" : "", into);
         }
+    }
+
+    /**
+     * Takes rounds out of an Ammo Pouch kept inside a backpack: the boxes are taken out of a copy of the pouch, which then
+     * goes back into the backpack's slot (so the backpack saves it). If it cannot go back, nothing was taken.
+     */
+    private static int pullInside(Bag bag, ResourceLocation wanted, int max) {
+        ItemStack copy = bag.stack().copy();
+        com.tacztycoon.item.AmmoPouchItem.Items items = com.tacztycoon.item.AmmoPouchItem.items(copy);
+        int n = pull(items, wanted, max);
+        if (n <= 0) {
+            return 0;
+        }
+        items.save();
+        IItemHandler outer = bag.outer().getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
+        if (outer == null || outer.getStackInSlot(bag.slot()) != bag.stack() && !ItemStack.matches(outer.getStackInSlot(bag.slot()), bag.stack())) {
+            return 0; // the backpack changed under us
+        }
+        if (outer instanceof IItemHandlerModifiable m) {
+            m.setStackInSlot(bag.slot(), copy);
+            return n;
+        }
+        ItemStack out = outer.extractItem(bag.slot(), 1, false);
+        if (out.isEmpty()) {
+            return 0;
+        }
+        ItemStack left = outer.insertItem(bag.slot(), copy, false);
+        if (!left.isEmpty()) {
+            outer.insertItem(bag.slot(), out, false); // could not swap it: put the pouch back as it was
+            return 0;
+        }
+        return n;
     }
 
     /** TaCZ names its rounds on the client, so this is the ammo's own translation key (e.g. "tacz.ammo.9mm.name"). */
@@ -180,20 +280,12 @@ public final class BackpackAmmo {
         return room;
     }
 
-    /** The first carried bag that holds the ammo wanted (for telling the player their pockets are full). */
+    /** The first carried bag (or pouch inside one) that holds the ammo wanted (for telling the player their pockets are full). */
     @Nullable
-    private static ItemStack firstWith(List<ItemStack> carried, ResourceLocation wanted) {
-        for (ItemStack bag : carried) {
-            if (bag.isEmpty() || TaczCompat.isGun(bag) || TurretAmmo.isAmmo(bag)) {
-                continue;
-            }
-            IItemHandler h = bag.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
-            if (h == null) {
-                continue;
-            }
-            for (int slot = 0; slot < h.getSlots(); slot++) {
-                ItemStack s = h.getStackInSlot(slot);
-                if (TurretAmmo.fits(s, wanted) && (TurretAmmo.isRounds(s) || usable(s, wanted) > 0)) {
+    private static Bag firstWith(List<Bag> bags, ResourceLocation wanted) {
+        for (Bag bag : bags) {
+            for (int slot = 0; slot < bag.items().getSlots(); slot++) {
+                if (usable(bag.items().getStackInSlot(slot), wanted) > 0) {
                     return bag;
                 }
             }

@@ -205,7 +205,8 @@ public final class TycoonConfig {
             backpackAmmo = b.comment("Ammo and ammo boxes kept in a backpack (any carried item with an inventory, such as a Sophisticated",
                             "Backpack, in the inventory, on the back in a Curios slot or worn as armour) still feed your gun: when the gun in",
                             "your hand needs a reload and your pockets hold less than it needs, the rounds it is short are moved into your",
-                            "inventory (or an empty off hand).")
+                            "inventory (or an empty off hand). Ammo Pouches kept inside a backpack count too, and the gun HUD's reserve",
+                            "number adds what the backpacks and pouches hold.")
                     .define("backpackAmmo", true);
             b.pop();
 
