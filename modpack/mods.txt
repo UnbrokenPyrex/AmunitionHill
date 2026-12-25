@@ -1,4 +1,4 @@
-# Ammunition Hill - Last Stand: a hardcore military survival modpack around TaCZ Tycoon (Forge 1.20.1).
+# Ammunition Hill - Last Stand: a hard military survival modpack around TaCZ Tycoon (Forge 1.20.1).
 # One Modrinth project slug per line. The builder (build_pack.py) picks each mod's newest Forge 1.20.1 release and adds
 # every library the mods need. Suffixes:  @<version>  pin a version   !client  client only   !server  server only
 # Lines starting with "?" are optional: if the mod cannot be found the pack is still built.

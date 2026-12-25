@@ -34,8 +34,10 @@ the Overlord's shield takes off 20% of damage instead of 40%.
 
 ## Danger and relief
 
-- **Hardcore.** One life. In multiplayer a player is knocked out first and a teammate has 60 seconds to revive them
-  (Hardcore Revival). Alone there is no knockout. A Totem of Undying still saves you once.
+- **Survival on Hard.** Death is not final: you respawn and your gear waits in your corpse where you fell (Corpse). In
+  multiplayer a player is knocked out first and a teammate has 60 seconds to revive them (Hardcore Revival). Alone
+  there is no knockout. A Totem of Undying still saves you once. Worlds made while the pack was hardcore-only become
+  Survival worlds when they next start (`hardcore.leaveHardcore`).
 - **Mobs grow with time** (Improved Mobs): ordinary monsters' stat bonuses are capped (health up to +150%, melee and
   projectiles up to +100%); the armed undead follow the horde curve instead. Block breaking starts at difficulty 8 and
   chest stealing at 15, and sleeping through nights raises difficulty.
@@ -73,7 +75,7 @@ the Overlord's shield takes off 20% of damage instead of 40%.
 
 | What | File |
 |---|---|
-| When armed undead come, horde nights (waves, size, bosses, zombie vehicles), world events, horde door-breaking, hardcore, no ready-made tools | `overrides/config/tacztycoon-common.toml` |
+| When armed undead come, horde nights (waves, size, bosses, zombie vehicles), world events, horde door-breaking, Hardcore or Survival, no ready-made tools | `overrides/config/tacztycoon-common.toml` |
 | Mob difficulty growth | `overrides/config/improvedmobs/common.toml` |
 | Revives | `overrides/config/hardcorerevival-common.toml` |
 | Waystone XP costs | `overrides/config/waystones-common.toml` |

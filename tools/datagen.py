@@ -2031,6 +2031,7 @@ LANG.update({
     'message.tacztycoon.key_moved': '  %s: %s is now %s (it clashed with %s)',
     'message.tacztycoon.horde_no_sleep': 'You cannot sleep tonight: the horde is coming.',
     'message.tacztycoon.hardcore.dead': 'You died. In Last Stand there is only one life: you can still watch as a spectator.',
+    'message.tacztycoon.hardcore.back': 'This world is no longer Hardcore: you are back in Survival at the world spawn.',
     'screen.tacztycoon.hardcore_only': 'Last Stand: Hardcore only - one life',
 })
 

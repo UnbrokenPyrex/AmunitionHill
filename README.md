@@ -643,7 +643,10 @@ night needs 4 waves for its Warlord), and `hordeStartSize` sets how big the firs
 
 `hardcore.forceHardcore` (off by default) is for hardcore modpacks: the Create New World screen stays on Hardcore, and
 any world that is not Hardcore plays by its rules anyway (difficulty locked to Hard, a player who dies becomes a
-spectator). The Ammunition Hill - Last Stand modpack turns it on.
+spectator). `hardcore.leaveHardcore` (off by default) is for packs that were hardcore once: a world made in Hardcore
+becomes an ordinary Survival world when it next starts, and a player a Hardcore death left a spectator comes back in
+Survival at the world spawn (once). `hardcore.newWorldsOnHard` (off by default) starts the Create New World screen on
+Survival with the difficulty on Hard. The Ammunition Hill - Last Stand modpack turns those two on.
 `hardcore.noReadyMadeTools` (off by default) stops villagers and wandering traders selling pickaxes, axes, shovels,
 hoes and swords and stops mobs dropping them, for packs where every tool is built (Tinkers' Construct tools are never
 affected).
@@ -687,8 +690,8 @@ Every push to `main` rebuilds it. GitHub Actions compiles the jar, then boots re
 
 ## Ammunition Hill - Last Stand modpack
 
-Want everything set up for you? **Ammunition Hill - Last Stand** is a hardcore military survival modpack of about
-250 mods built around TaCZ Tycoon (one life, Tinkers-only tools, a quest book): Create, Mekanism, Applied Energistics, Immersive Engineering, SecurityCraft, Immersive Aircraft, Create Big
+Want everything set up for you? **Ammunition Hill - Last Stand** is a hard military survival modpack of about
+250 mods built around TaCZ Tycoon (Survival on Hard, Tinkers-only tools, a quest book): Create, Mekanism, Applied Energistics, Immersive Engineering, SecurityCraft, Immersive Aircraft, Create Big
 Cannons, Mystical Agriculture, Industrial Foregoing, quarries and excavators, Serene Seasons, new terrain and structures, and the usual quality-of-life and performance mods.
 Download `Ammunition-Hill-Last-Stand-<version>.mrpack` (Modrinth App, Prism Launcher, ATLauncher) and the ready-to-run server pack
 from the **Releases** page or the `modpack-builds` branch. Details are in [`modpack/README.md`](modpack/README.md).

@@ -1,6 +1,6 @@
 # Ammunition Hill - Last Stand (modpack)
 
-A **hardcore** military survival modpack for Minecraft 1.20.1 (Forge), built around **TaCZ Tycoon**. Build your guns on
+A **hard** military survival modpack for Minecraft 1.20.1 (Forge), built around **TaCZ Tycoon**. Build your guns on
 Create and Mekanism production lines, sell them through orders, companies and the player market, and hold your base
 against armed undead hordes with Sentry Turrets, SecurityCraft defences, Create Big Cannons, guards, aircraft and boats.
 
@@ -8,9 +8,10 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 
 ## The Last Stand rules
 
-- **One life.** Worlds can only be created in Hardcore (the Create New World screen stays on it). Servers ship with
-  `hardcore=true`, and any world that is not Hardcore plays by the same rules anyway: difficulty locked to Hard, and a
-  player who dies comes back only as a spectator.
+- **Survival on Hard.** New worlds start on Survival with the difficulty on Hard (the Create New World screen starts
+  there, and servers ship with `difficulty=hard`). Death is not final: you respawn, and your gear waits in your corpse
+  where you fell (Corpse). A world made while the pack was hardcore-only becomes a Survival world when it next starts,
+  and a player left a spectator by a Hardcore death comes back in Survival at the world spawn.
 - **Tinkers' tools only.** No pickaxe, axe, shovel, hoe or sword can be crafted except with Tinkers' Construct: you
   build them from parts at the Part Builder and Tinker Station, and make better ones in the Smeltery. Other mods' tools
   are removed from crafting and hidden in JEI.
@@ -126,7 +127,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
 - **Firing slots.** Armed undead never shoot through iron bars, fences or leaves, but your TaCZ bullets do: build bars
   or fence windows into your walls and shoot out from behind them.
 - **Co-op revives.** In multiplayer you are knocked out before you die (Hardcore Revival): a teammate has a minute to
-  revive you. Alone, nobody comes.
+  revive you before you go down for real. Alone, nobody comes.
 - **Earned, not found.** Chests, mob drops, fishing, piglin trades, villagers and wandering traders no longer hand out
   pickaxes, axes, shovels, hoes or swords. Quarries are built with Mekanism steel and Create brass, so automated digging comes after your first
   factories.
@@ -192,7 +193,7 @@ The pack includes Essential. Open your world, press **Esc** and choose **Host Wo
 friends in over the internet: no server, no port forwarding, no cost. Your friends need the same pack version and an
 Essential friend request from you (the Essential menu on the title screen). A friend with a different version of
 TaCZ Tycoon or Dusk Legion is stopped at the door with Forge's list of the mods that do not match and both versions:
-update everyone to the same pack version and try again. The world stays hardcore for everyone,
+update everyone to the same pack version and try again. The world plays on Hard for everyone,
 knocked-out friends can be revived, and Simple Voice Chat works through it. The world is only online while the host
 is playing; for a world that is always on, host a server instead.
 

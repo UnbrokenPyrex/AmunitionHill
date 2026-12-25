@@ -259,7 +259,7 @@ bars lift when the last wave is gone. The last hall holds the **master**, with a
 appears, with experience for everyone inside, the master's echo to bind, a **bounty** paid into your TaCZ Tycoon account
 (when Tycoon is there), and a way-out gate beside it. The first hall has a way-out gate too.
 
-**Hardcore, but fair.** Stand in a doorway and the System tells you what is through it (*the gauntlet*, *a sanctuary*,
+**Hard, but fair.** Stand in a doorway and the System tells you what is through it (*the gauntlet*, *a sanctuary*,
 *archers above*...). The hall before the master's is always a **sanctuary**, and more lie off the way: a campfire, light,
 nothing of the gate follows you in, and you heal while you rest. Cleared halls leave a barrel of **spoils**, and some
 corridors keep a cache in a niche. A **Return Shard** takes you out of a gate (hold it up for two and a half seconds; a
