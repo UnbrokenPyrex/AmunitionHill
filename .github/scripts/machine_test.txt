@@ -34,7 +34,7 @@ data merge block 7 121 0 {Energy:150000,Items:{Size:6,Items:[{Slot:0,id:"tacztyc
 setblock 2 122 0 tacztycoon:arms_fabricator
 data merge block 2 122 0 {Energy:150000,Items:{Size:12,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacz:glock_17"}},{Slot:1,id:"tacztycoon:elite_receiver",Count:1b},{Slot:2,id:"tacztycoon:chlorophyte_gun_barrel",Count:1b},{Slot:3,id:"tacztycoon:scrap_trigger_group",Count:1b},{Slot:10,id:"tacztycoon:overclock_chip",Count:4b},{Slot:4,id:"tacztycoon:recoil_spring",Count:2b},{Slot:5,id:"create:iron_sheet",Count:2b}]}}
 setblock 17 120 0 tacztycoon:arms_fabricator
-data merge block 17 120 0 {Energy:150000,Items:{Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"minecraft:blaze_rod",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+data merge block 17 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"minecraft:blaze_rod",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
 setblock 17 121 0 tacztycoon:arms_fabricator
 data merge block 17 121 0 {Energy:150000,Items:{Size:12,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:ember"}},{Slot:1,id:"tacztycoon:scrap_receiver",Count:1b},{Slot:2,id:"tacztycoon:cryo_gun_barrel",Count:1b},{Slot:3,id:"tacztycoon:scrap_trigger_group",Count:1b},{Slot:4,id:"minecraft:blaze_powder",Count:4b},{Slot:10,id:"tacztycoon:overclock_chip",Count:4b},{Slot:5,id:"tacztycoon:recoil_spring",Count:2b},{Slot:6,id:"create:iron_sheet",Count:2b}]}}
 setblock 19 120 0 minecraft:chest
