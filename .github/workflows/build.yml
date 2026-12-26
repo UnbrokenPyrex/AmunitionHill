@@ -990,6 +990,7 @@ jobs:
             sleep 1
             echo "damage @e[tag=dzc,limit=1] 200 minecraft:player_attack by TycoonCI" | cmd
             shot 184_dusk_echo 1.2
+            shot 184b_dusk_echo_settled 1.6
             xdotool keydown x; sleep 0.9
             shot 185_dusk_binding 0.1
             sleep 1.6; xdotool keyup x

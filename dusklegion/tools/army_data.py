@@ -64,6 +64,8 @@ LANG = {
     'message.dusklegion.armed': '%s takes the %s',
     'message.dusklegion.disarmed': '%s hands back the %s',
     'message.dusklegion.no_hands': '%s has no hands for that',
+    'message.dusklegion.armed_gun': '%s takes the gun',
+    'message.dusklegion.disarmed_gun': '%s hands back the gun',
     'message.dusklegion.gear_back': '%s hands back %s pieces of gear',
     'system.dusklegion.head.bond': 'BOND ART',
     'system.dusklegion.bond_found': 'Your legion has found a Bond Art:',

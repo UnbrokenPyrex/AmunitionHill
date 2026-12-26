@@ -636,8 +636,9 @@ public final class ShadowEvents {
         Legion.stowState(mob, r);
         mob.level().playSound(null, mob.getX(), mob.getY(), mob.getZ(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC, SoundSource.PLAYERS,
                 0.8F, 0.8F);
-        sp.displayClientMessage(Component.translatable("message.dusklegion.armed", r.label(), mob.getItemBySlot(slot).getHoverName())
-                .withStyle(ChatFormatting.GOLD), true);
+        // a TaCZ gun only knows its own name on the client: say "the gun"
+        sp.displayClientMessage((gun ? Component.translatable("message.dusklegion.armed_gun", r.label())
+                : Component.translatable("message.dusklegion.armed", r.label(), mob.getItemBySlot(slot).getHoverName())).withStyle(ChatFormatting.GOLD), true);
         DuskData.dirty(sp.server);
         Ascension.syncLegion(sp);
         DuskLegion.LOGGER.info("Dusk Legion: {} hands a shadow {} {} ({})", sp.getScoreboardName(), r.type,
@@ -688,7 +689,8 @@ public final class ShadowEvents {
             mob.getPersistentData().getCompound(Shadows.KEY).putInt("Natural", Calling.natural(mob).ordinal());
         }
         Legion.stowState(mob, r);
-        sp.displayClientMessage((back == 1 ? Component.translatable("message.dusklegion.disarmed", r.label(), last.getHoverName())
+        sp.displayClientMessage((back == 1 && hadGun ? Component.translatable("message.dusklegion.disarmed_gun", r.label())
+                : back == 1 ? Component.translatable("message.dusklegion.disarmed", r.label(), last.getHoverName())
                 : Component.translatable("message.dusklegion.gear_back", r.label(), back)).withStyle(ChatFormatting.GRAY), true);
         DuskData.dirty(sp.server);
         Ascension.syncLegion(sp);
