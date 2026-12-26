@@ -85,6 +85,9 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   that aim along a line you can see, a charging Iron Strider, a fire-breathing Cinder Drake) and leave trophies the
   market buys. Enemy gunfire is flagged by a red **!** over the shooter and the click of a safety; every Tycoon item is
   back to Minecraft's 16x16, with real Tinkers' casts.
+- **Quieter fights (2.35):** an echo nobody has bound is a third of the size and pale sea-green, never the ash of your
+  own shadows, and sheds far fewer sparks; shadows take swords, axes and armour as well as guns (sneak and use the item
+  on one; sneak with an empty hand to take it all back); mobs no longer throw ender pearls to teleport onto you.
 - **Reinforcements (2.34):** eleven more guns (Mongoose, Ranger, Anvil, Widowmaker; the elemental Firebrand, Permafrost,
   Arclight, Wraith and Riftcutter; the legendary Eclipse and Maelstrom), three new armed undead (Riot Guards behind
   shields, Field Medics, Commissars), three machines (Arms Recycler, Ordnance Press, Tesla Coil), Power Substations and

@@ -20,7 +20,7 @@ that fight at your side. Built for the *Ammunition Hill - Last Stand* pack (and 
 
 ## Binding
 
-From **level 5**, what you (or your shadows) kill leaves an **echo**: a dark likeness of it where it fell, for 9
+From **level 5**, what you (or your shadows) kill leaves an **echo**: a small, pale sea-green likeness of it (a third of its size, so a field of echoes never hides the fight or passes for your own ash-dark shadows; it swells and flares as you bind it) where it fell, for 9
 seconds. Look at it and **hold X**: the ring fills (1.5 s for a zombie, longer for stronger things; Focus shortens it),
 Umbra is spent, and it either rises as your shadow or breaks apart.
 
@@ -118,6 +118,12 @@ Each art you discover goes into the Guide tab.
 | Black Requiem | Herald + Arcanist | Every foe within ten blocks weakened, slowed and hexed; your side strengthened |
 
 Five discovered gives the advancement *One Will*.
+
+**Weapons and armour.** Sneak and use a weapon or a piece of armour on one of your shadows to give it to it (or hold
+it and press the Legion tab's **Give it what you hold** button). A sword, an axe or anything else that hits harder than a
+fist needs a shadow with hands; armour fits any shadow, seen or not. It gets the item's full attack, armour and
+enchantments, and never drops what you gave it. Sneak and use an empty hand on it (or **Take its gear back**) and
+every piece comes back to you, and it takes up what it had of its own again; a shadow you release hands its gear back too.
 
 **With TaCZ Tycoon.** Hand a TaCZ gun to one of your shadows that has hands (a zombie, a skeleton, a piglin, an
 illager, an armed undead...) by using it on the shadow, or with the Legion tab's **Arm** button; sneak with an empty hand

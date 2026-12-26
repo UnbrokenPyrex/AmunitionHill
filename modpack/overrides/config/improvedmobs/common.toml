@@ -9,3 +9,6 @@
 	"Max Damage Increase" = 1.0
 	"Max Projectile Damage" = 1.0
 	"Max Explosion Damage" = 1.0
+# Mobs never throw ender pearls to teleport onto you (they still use bows, shields, potions and the rest).
+[equipment]
+	"Item Use Blacklist" = ["bigbrain:buckler", "minecraft:ender_pearl"]

@@ -538,10 +538,9 @@ public final class ShadowEvents {
         }
         net.minecraft.world.item.ItemStack inHand = sp.getMainHandItem();
         if (sp.isShiftKeyDown()) {
-            // sneaking with an empty hand: an armed shadow hands its gun back
-            if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && inHand.isEmpty()
-                    && com.dusklegion.compat.TycoonBridge.isGun(mob.getMainHandItem())) {
-                disarm(sp, mob);
+            // sneaking: hand it the weapon or armour you hold; with an empty hand, take back all you lent it
+            if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
+                    && (inHand.isEmpty() ? takeBack(sp, mob) : equip(sp, mob, inHand))) {
                 event.setCanceled(true);
                 event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
             }
@@ -591,53 +590,132 @@ public final class ShadowEvents {
                 || "tacztycoon".equals(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()).getNamespace());
     }
 
-    /** Hand a shadow a TaCZ gun: it takes it (and gives back what it held) and fights with it, as a Deadeye unless told otherwise. */
-    public static void arm(ServerPlayer sp, Mob mob, net.minecraft.world.item.ItemStack gun) {
+    /**
+     * Hand a shadow a weapon or a piece of armour: it takes it and fights with it. A TaCZ gun or anything that hits harder than
+     * a fist goes in its hand (it needs hands), armour goes on whatever it is. What it had of its own in that place is kept and
+     * comes back when the gear is taken back; gear lent before goes back to its caller. True if the item was gear at all.
+     */
+    public static boolean equip(ServerPlayer sp, Mob mob, net.minecraft.world.item.ItemStack held) {
+        net.minecraft.world.entity.EquipmentSlot slot = Shadows.gearSlot(held);
         LegionRecord r = Legion.recordOf(mob);
-        if (r == null) {
-            return;
+        if (slot == null || r == null) {
+            return false;
         }
-        if (!hasHands(mob)) {
+        boolean gun = com.dusklegion.compat.TycoonBridge.isGun(held);
+        if (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND
+                && (!hasHands(mob) || !gun && mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) == null)) {
             sp.displayClientMessage(Component.translatable("message.dusklegion.no_hands", r.label()).withStyle(ChatFormatting.GRAY), true);
-            return;
+            return true;
         }
-        net.minecraft.world.item.ItemStack old = mob.getMainHandItem().copy();
-        mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, gun.copyWithCount(1));
-        mob.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0.0F);
-        gun.shrink(1);
-        if (!old.isEmpty()) {
-            net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(sp, old);
+        net.minecraft.world.item.ItemStack old = mob.getItemBySlot(slot).copy();
+        boolean hadGun = slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND && com.dusklegion.compat.TycoonBridge.isGun(old);
+        if (r.own.contains(slot.getName()) || hadGun) {
+            // what it holds there was lent: back to its caller, and what it had of its own stays remembered
+            if (!r.own.contains(slot.getName())) {
+                r.own.put(slot.getName(), new net.minecraft.nbt.CompoundTag());
+            }
+            if (!old.isEmpty()) {
+                net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(sp, old);
+            }
+        } else {
+            r.own.put(slot.getName(), old.isEmpty() ? new net.minecraft.nbt.CompoundTag() : old.save(new net.minecraft.nbt.CompoundTag()));
         }
-        ShadowGunGoal.equip(mob);
-        if (r.calling < 0) {
-            Callings.set(mob, Calling.DEADEYE);
-            mob.getPersistentData().getCompound(Shadows.KEY).putInt("Natural", Calling.DEADEYE.ordinal());
-        }
-        Legion.stowState(mob, r);
-        sp.displayClientMessage(Component.translatable("message.dusklegion.armed", r.label(), mob.getMainHandItem().getHoverName())
-                .withStyle(ChatFormatting.GOLD), true);
-        DuskData.dirty(sp.server);
-        Ascension.syncLegion(sp);
-        DuskLegion.LOGGER.info("Dusk Legion: {} hands a shadow {} a gun ({})", sp.getScoreboardName(), r.type,
-                net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(mob.getMainHandItem().getItem()));
-    }
-
-    public static void disarm(ServerPlayer sp, Mob mob) {
-        LegionRecord r = Legion.recordOf(mob);
-        if (r == null) {
-            return;
-        }
-        net.minecraft.world.item.ItemStack gun = mob.getMainHandItem().copy();
-        mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
-        net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(sp, gun);
-        if (r.calling < 0) {
+        mob.setItemSlot(slot, held.copyWithCount(1));
+        mob.setDropChance(slot, 0.0F);
+        held.shrink(1);
+        if (gun) {
+            ShadowGunGoal.equip(mob);
+            if (r.calling < 0) {
+                Callings.set(mob, Calling.DEADEYE);
+                mob.getPersistentData().getCompound(Shadows.KEY).putInt("Natural", Calling.DEADEYE.ordinal());
+            }
+        } else if (hadGun && r.calling < 0) {
             Callings.set(mob, Calling.natural(mob));
             mob.getPersistentData().getCompound(Shadows.KEY).putInt("Natural", Calling.natural(mob).ordinal());
         }
         Legion.stowState(mob, r);
-        sp.displayClientMessage(Component.translatable("message.dusklegion.disarmed", r.label(), gun.getHoverName()).withStyle(ChatFormatting.GRAY), true);
+        mob.level().playSound(null, mob.getX(), mob.getY(), mob.getZ(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC, SoundSource.PLAYERS,
+                0.8F, 0.8F);
+        sp.displayClientMessage(Component.translatable("message.dusklegion.armed", r.label(), mob.getItemBySlot(slot).getHoverName())
+                .withStyle(ChatFormatting.GOLD), true);
         DuskData.dirty(sp.server);
         Ascension.syncLegion(sp);
+        DuskLegion.LOGGER.info("Dusk Legion: {} hands a shadow {} {} ({})", sp.getScoreboardName(), r.type,
+                net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(mob.getItemBySlot(slot).getItem()), slot.getName());
+        return true;
+    }
+
+    /** Hand a shadow a TaCZ gun (the Legion screen's button, and a plain use of a gun on it). */
+    public static void arm(ServerPlayer sp, Mob mob, net.minecraft.world.item.ItemStack gun) {
+        equip(sp, mob, gun);
+    }
+
+    /** Take back every piece of gear its caller lent it; it takes up what it had of its own again. True if anything came back. */
+    public static boolean takeBack(ServerPlayer sp, Mob mob) {
+        LegionRecord r = Legion.recordOf(mob);
+        if (r == null) {
+            return false;
+        }
+        boolean hadGun = com.dusklegion.compat.TycoonBridge.isGun(mob.getMainHandItem());
+        if (hadGun && !r.own.contains(net.minecraft.world.entity.EquipmentSlot.MAINHAND.getName())) {
+            r.own.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND.getName(), new net.minecraft.nbt.CompoundTag());
+        }
+        int back = 0;
+        net.minecraft.world.item.ItemStack last = net.minecraft.world.item.ItemStack.EMPTY;
+        for (String key : new java.util.ArrayList<>(r.own.getAllKeys())) {
+            net.minecraft.world.entity.EquipmentSlot slot;
+            try {
+                slot = net.minecraft.world.entity.EquipmentSlot.byName(key);
+            } catch (IllegalArgumentException e) {
+                r.own.remove(key);
+                continue;
+            }
+            net.minecraft.world.item.ItemStack cur = mob.getItemBySlot(slot).copy();
+            mob.setItemSlot(slot, net.minecraft.world.item.ItemStack.of(r.own.getCompound(key)));
+            mob.setDropChance(slot, 0.085F);
+            r.own.remove(key);
+            if (!cur.isEmpty()) {
+                net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(sp, cur);
+                last = cur;
+                back++;
+            }
+        }
+        if (back == 0) {
+            return false;
+        }
+        if (hadGun && r.calling < 0) {
+            Callings.set(mob, Calling.natural(mob));
+            mob.getPersistentData().getCompound(Shadows.KEY).putInt("Natural", Calling.natural(mob).ordinal());
+        }
+        Legion.stowState(mob, r);
+        sp.displayClientMessage((back == 1 ? Component.translatable("message.dusklegion.disarmed", r.label(), last.getHoverName())
+                : Component.translatable("message.dusklegion.gear_back", r.label(), back)).withStyle(ChatFormatting.GRAY), true);
+        DuskData.dirty(sp.server);
+        Ascension.syncLegion(sp);
+        DuskLegion.LOGGER.info("Dusk Legion: {} takes {} piece(s) of gear back from a shadow {}", sp.getScoreboardName(), back, r.type);
+        return true;
+    }
+
+    public static void disarm(ServerPlayer sp, Mob mob) {
+        takeBack(sp, mob);
+    }
+
+    /** A shadow let go for good: the gear its caller lent it (kept in its record) goes back to them. */
+    public static void returnGear(ServerPlayer sp, LegionRecord r) {
+        net.minecraft.nbt.ListTag hands = r.nbt.getList("HandItems", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        net.minecraft.nbt.ListTag armor = r.nbt.getList("ArmorItems", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+            net.minecraft.nbt.ListTag list = slot.isArmor() ? armor : hands;
+            if (slot == net.minecraft.world.entity.EquipmentSlot.OFFHAND || slot.getIndex() >= list.size()) {
+                continue;
+            }
+            net.minecraft.world.item.ItemStack st = net.minecraft.world.item.ItemStack.of(list.getCompound(slot.getIndex()));
+            if (!st.isEmpty() && (r.own.contains(slot.getName())
+                    || slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND && com.dusklegion.compat.TycoonBridge.isGun(st))) {
+                net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(sp, st);
+            }
+        }
+        r.own = new net.minecraft.nbt.CompoundTag();
     }
 
     /** A shadow drinks a gate's sigil: so many kills' worth toward its next rank. */

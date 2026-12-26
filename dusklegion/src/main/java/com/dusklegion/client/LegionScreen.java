@@ -1062,16 +1062,15 @@ public class LegionScreen extends Screen {
         return super.mouseClicked(mx, my, button);
     }
 
-    /** "Give it your gun" while you hold a TaCZ gun and it is out; "Take its gun" when it has one. */
+    /** "Give it what you hold" while you hold a weapon or armour and it is out; "Take its gear back" when it has some of yours. */
     @javax.annotation.Nullable
     private Component armLabel(LegionPacket.Entry sel) {
         if (!sel.deployed() || sel.submerged() || minecraft == null || minecraft.player == null) {
             return null;
         }
-        boolean holding = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(minecraft.player.getMainHandItem().getItem()))
-                .equals("tacz:modern_kinetic_gun");
+        boolean holding = com.dusklegion.shadow.Shadows.gearSlot(minecraft.player.getMainHandItem()) != null;
         net.minecraft.nbt.ListTag hands = sel.look().getList("HandItems", net.minecraft.nbt.Tag.TAG_COMPOUND);
-        boolean armed = !hands.isEmpty() && hands.getCompound(0).getString("id").startsWith("tacz:");
+        boolean armed = sel.look().getBoolean("DuskLent") || !hands.isEmpty() && hands.getCompound(0).getString("id").startsWith("tacz:");
         return holding ? Component.translatable("screen.dusklegion.arm") : armed ? Component.translatable("screen.dusklegion.disarm") : null;
     }
 

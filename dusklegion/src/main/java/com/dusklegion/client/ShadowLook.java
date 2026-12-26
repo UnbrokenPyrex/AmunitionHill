@@ -26,6 +26,8 @@ public final class ShadowLook {
     public static final Set<Entity> GHOSTS = Collections.newSetFromMap(new IdentityHashMap<>());
     /** Heat (0..1) for a ghost: an echo flaring as it is bound. */
     public static final java.util.Map<Entity, Float> GHOST_HEAT = new IdentityHashMap<>();
+    /** Ghosts that are the likeness of an echo nobody has bound: pale, not ash. */
+    public static final Set<Entity> UNBOUND = Collections.newSetFromMap(new IdentityHashMap<>());
     private static boolean drawing;
 
     private ShadowLook() {
@@ -68,7 +70,7 @@ public final class ShadowLook {
         drawing = true;
         try {
             event.getRenderer().render(e, Mth.lerp(event.getPartialTick(), e.yRotO, e.getYRot()), event.getPartialTick(),
-                    event.getPoseStack(), new TintedBuffers(event.getMultiBufferSource(), heat, pulse), event.getPackedLight());
+                    event.getPoseStack(), new TintedBuffers(event.getMultiBufferSource(), heat, pulse, UNBOUND.contains(e)), event.getPackedLight());
         } finally {
             drawing = false;
         }
@@ -93,7 +95,7 @@ public final class ShadowLook {
             return src;
         }
         float pulse = 0.5F + 0.5F * Mth.sin((e.tickCount + pt) * 0.12F + e.getId());
-        return new TintedBuffers(src, heat, pulse);
+        return new TintedBuffers(src, heat, pulse, UNBOUND.contains(e));
     }
 
     /** Ember eyes and curling ash for each shadow in view. */
@@ -119,7 +121,7 @@ public final class ShadowLook {
                     mc.level.addParticle(DLParticles.EMBER.get(), p.x, p.y, p.z, -1.0D, 0.0D, 0.0D);
                 }
             }
-            if (mc.level.random.nextInt(4) == 0) {
+            if (mc.level.random.nextInt(10) == 0) {
                 mc.level.addParticle(DLParticles.ASH.get(), e.getX() + (mc.level.random.nextDouble() - 0.5D) * e.getBbWidth(),
                         e.getY() + mc.level.random.nextDouble() * e.getBbHeight() * 0.6D,
                         e.getZ() + (mc.level.random.nextDouble() - 0.5D) * e.getBbWidth(), 0.0D, 0.015D, 0.0D);

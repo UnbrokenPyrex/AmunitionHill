@@ -147,6 +147,7 @@ jobs:
             [ -n "$f" ] && [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
           done
           echo "server started with $(ls mods | wc -l) mods"
+          grep -q '"Item Use Blacklist" = .*minecraft:ender_pearl' config/improvedmobs/common.toml || { echo "::error::Improved Mobs dropped the ender pearl ban from its config"; exit 1; }
       - name: How the mods fit together (shared materials, recipe conflicts, sellable items, configs)
         if: always()
         run: |
