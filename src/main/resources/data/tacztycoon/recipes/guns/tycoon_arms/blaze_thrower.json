@@ -13,7 +13,8 @@
   "acceptMirrored": false,
   "pattern": [
     "KRBBA",
-    " TAX "
+    " TAXZ",
+    "AZAZA"
   ],
   "key": {
     "A": {
@@ -33,6 +34,9 @@
     },
     "X": {
       "item": "minecraft:magma_cream"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

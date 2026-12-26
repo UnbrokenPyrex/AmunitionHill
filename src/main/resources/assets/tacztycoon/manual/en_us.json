@@ -717,7 +717,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the Arms Fabricator: the blueprint plus **any** receiver, barrel (two for long guns), trigger group and stock. Mix grades freely; the gun remembers its parts."
+          "text": "In the Arms Fabricator: the blueprint plus **any** receiver, barrel (two for long guns), trigger group and stock, and then recoil springs and frame sheets of the gun's tier (iron, gun steel, polymer or tactical alloy): two of each for a handgun, three of each for a gun with a stock. Mix grades freely; the gun remembers its parts."
         },
         {
           "type": "heading",

@@ -34,6 +34,8 @@ done < server-mods.tsv
 for f in mods/*.jar; do
   name=$(basename "$f")
   case "$name" in tacztycoon-*|dusklegion-*) continue ;; esac
+  # mods that came inside this pack (not on Modrinth) are listed in bundled-mods.txt
+  [ -f bundled-mods.txt ] && grep -qxF "$name" bundled-mods.txt && continue
   # awk reads the whole list itself (a cut | grep -q pipe can break early and, with pipefail, drop a good mod)
   awk -F'\t' -v n="$name" '$1 == n { found = 1 } END { exit !found }' server-mods.tsv || { echo "removing old $name"; rm -f "$f"; }
 done

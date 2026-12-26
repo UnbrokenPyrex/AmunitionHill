@@ -121,6 +121,23 @@ friends-and-foes-forge
 ?born-in-chaos|born-in-chaos-forge
 ?improved-mobs
 ?alexs-caves
+# 2.36: more kinds of trouble than Born in Chaos alone - bosses with their own arenas, mutants, new illagers, creeper,
+# enderman and undead variants, and a sea that bites back
+?l_enders-cataclysm|cataclysm
+?mutant-monsters
+?savage-and-ravage
+?illager-invasion
+?creeper-overhaul
+?endermanoverhaul|enderman-overhaul
+?rottencreatures|rotten-creatures
+?aquamirae
+
+## Other worlds: more dimensions to fight through
+# (the Twilight Forest is not on Modrinth: it is LGPL, and ships inside the pack - see external.txt)
+?aether
+?the-undergarden|undergarden
+?deeperdarker|deeper-and-darker
+?blue-skies
 
 ## World: terrain and structures
 terralith
@@ -189,7 +206,9 @@ forge-config-screens
 polymorph
 crafting-tweaks
 fallingtree
-vein-mining|veinmining
+# the open-source take on FTB Ultimine (FTB's own mods may not be put in a Modrinth pack): hold ` and mine, with an
+# outline of what will break and shapes on the mouse wheel
+liteminer
 better-advancements
 enchantment-descriptions
 pick-up-notifier

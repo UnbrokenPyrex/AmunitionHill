@@ -9,6 +9,11 @@
     },
     {
       "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      }
+    },
+    {
+      "ingredient": {
         "tag": "forge:nuggets/iron"
       }
     }

@@ -12,8 +12,9 @@
   "type": "create:mechanical_crafting",
   "acceptMirrored": false,
   "pattern": [
-    "RB",
-    "TX"
+    "RB ",
+    "TXZ",
+    "SZS"
   ],
   "key": {
     "B": {
@@ -22,11 +23,17 @@
     "R": {
       "item": "tacztycoon:standard_receiver"
     },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
     "T": {
       "item": "tacztycoon:standard_trigger_group"
     },
     "X": {
       "item": "minecraft:quartz"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

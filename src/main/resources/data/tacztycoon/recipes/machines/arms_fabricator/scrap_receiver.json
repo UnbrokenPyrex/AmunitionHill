@@ -11,6 +11,12 @@
     {
       "ingredient": {
         "tag": "forge:ingots/iron"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:recoil_spring"
       }
     }
   ],

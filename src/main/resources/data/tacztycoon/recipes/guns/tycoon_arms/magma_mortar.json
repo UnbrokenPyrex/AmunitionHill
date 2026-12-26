@@ -13,9 +13,14 @@
   "acceptMirrored": false,
   "pattern": [
     "PRB",
-    "TKX"
+    "TKX",
+    "ZAZ",
+    "AZA"
   ],
   "key": {
+    "A": {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    },
     "B": {
       "item": "tacztycoon:elite_barrel"
     },
@@ -33,6 +38,9 @@
     },
     "X": {
       "item": "minecraft:magma_block"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

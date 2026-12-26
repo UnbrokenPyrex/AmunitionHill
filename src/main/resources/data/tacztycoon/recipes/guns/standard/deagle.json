@@ -13,7 +13,8 @@
   "acceptMirrored": false,
   "pattern": [
     "RBB",
-    "TG "
+    "TGZ",
+    "SZS"
   ],
   "key": {
     "B": {
@@ -25,8 +26,14 @@
     "R": {
       "item": "tacztycoon:standard_receiver"
     },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
     "T": {
       "item": "tacztycoon:standard_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

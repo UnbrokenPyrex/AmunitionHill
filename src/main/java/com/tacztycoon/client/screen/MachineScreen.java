@@ -172,7 +172,12 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                     : Component.translatable("gui.tacztycoon.machine.working_fe", this.menu.energyPerTick());
         }
         // between the upgrade slots and the energy bar
-        GuiDraw.fit(g, this.font, status.getString(), 28, 61, ENERGY_X - 4 - 28, color, false, 0.8F);
+        if (this.menu.type().inputs() > 6) {
+            // three rows of inputs fill the left: the status goes under the output slot
+            GuiDraw.fit(g, this.font, status.getString(), 92, 56, ENERGY_X - 4 - 92, color, false, 0.8F);
+        } else {
+            GuiDraw.fit(g, this.font, status.getString(), 28, 61, ENERGY_X - 4 - 28, color, false, 0.8F);
+        }
         if (showPicker()) {
             GuiDraw.fit(g, this.font, Component.translatable("gui.tacztycoon.machine.pick"), this.imageWidth + 7, 5,
                     pickCols() * 18, GuiDraw.TEXT, false);

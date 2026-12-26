@@ -9,7 +9,8 @@
   "category": "misc",
   "pattern": [
     "KRB",
-    "TBC"
+    "TBC",
+    "ZNZ"
   ],
   "key": {
     "B": {
@@ -21,11 +22,17 @@
     "K": {
       "item": "tacztycoon:scrap_stock"
     },
+    "N": {
+      "tag": "forge:plates/iron"
+    },
     "R": {
       "item": "tacztycoon:scrap_receiver"
     },
     "T": {
       "item": "tacztycoon:scrap_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

@@ -13,7 +13,8 @@
   "acceptMirrored": false,
   "pattern": [
     "KRBBBY",
-    " TA   "
+    " TA   ",
+    "ZAZAZA"
   ],
   "key": {
     "A": {
@@ -33,6 +34,9 @@
     },
     "Y": {
       "item": "minecraft:spyglass"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

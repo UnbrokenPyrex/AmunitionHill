@@ -35,6 +35,18 @@
     },
     {
       "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:polymer_sheet"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
         "item": "minecraft:lightning_rod"
       },
       "count": 3
@@ -51,6 +63,8 @@
     "receiver",
     "barrel",
     "trigger",
+    "",
+    "",
     ""
   ]
 }

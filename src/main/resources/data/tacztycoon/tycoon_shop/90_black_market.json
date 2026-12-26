@@ -111,25 +111,25 @@
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:m249\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}",
-      "price": 3800,
-      "rank": 2
-    },
-    {
-      "item": "tacz:modern_kinetic_gun",
-      "nbt": "{GunId:\"tacz:ai_awp\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}",
       "price": 4200,
       "rank": 2
     },
     {
       "item": "tacz:modern_kinetic_gun",
+      "nbt": "{GunId:\"tacz:ai_awp\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}",
+      "price": 4500,
+      "rank": 2
+    },
+    {
+      "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:scar_h\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}",
-      "price": 3050,
+      "price": 3450,
       "rank": 2
     },
     {
       "item": "tacz:modern_kinetic_gun",
       "nbt": "{GunId:\"tacz:aa12\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}",
-      "price": 3500,
+      "price": 3950,
       "rank": 2
     },
     {

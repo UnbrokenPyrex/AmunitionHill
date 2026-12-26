@@ -13,7 +13,9 @@
   "acceptMirrored": false,
   "pattern": [
     "RBB",
-    "TGS"
+    "TGS",
+    "  Z",
+    "PZP"
   ],
   "key": {
     "B": {
@@ -21,6 +23,9 @@
     },
     "G": {
       "tag": "forge:ingots/gold"
+    },
+    "P": {
+      "item": "tacztycoon:polymer_sheet"
     },
     "R": {
       "item": "tacztycoon:military_receiver"
@@ -30,6 +35,9 @@
     },
     "T": {
       "item": "tacztycoon:military_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

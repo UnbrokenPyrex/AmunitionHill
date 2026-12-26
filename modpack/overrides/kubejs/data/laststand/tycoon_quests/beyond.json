@@ -113,6 +113,186 @@
      "count": 25
     }
    ]
+  },
+  {
+   "id": "worlds",
+   "x": 3,
+   "y": 2,
+   "icon": "minecraft:filled_map",
+   "title": "Other Worlds",
+   "subtitle": "Five more dimensions",
+   "text": [
+    "The Overworld is not the only front. Five more worlds wait, each with its own monsters, bosses and loot:",
+    "the Twilight Forest, the Aether, the Undergarden, the Otherside and the Blue Skies pair.",
+    "None of them is needed for the guns, and all of them are dangerous."
+   ],
+   "needs": [],
+   "tasks": [
+    {
+     "type": "check"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "xp",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "twilight",
+   "x": 4,
+   "y": 0,
+   "icon": "minecraft:diamond",
+   "title": "The Twilight Forest",
+   "subtitle": "Flowers, water, a diamond",
+   "text": [
+    "Dig a 2x2 pool one block deep, fill it with water, ring it with flowers and throw in a diamond.",
+    "A forest under a permanent dusk: its bosses are met in order, from the Naga to the castle."
+   ],
+   "needs": [
+    "worlds"
+   ],
+   "tasks": [
+    {
+     "type": "dimension",
+     "id": "twilightforest:twilight_forest"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    },
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "aether",
+   "x": 4,
+   "y": 1,
+   "icon": "minecraft:glowstone",
+   "title": "The Aether",
+   "subtitle": "Glowstone and a bucket of water",
+   "text": [
+    "Build a nether-portal frame out of glowstone and pour a bucket of water into it.",
+    "Islands in the sky, three dungeons, and a long way down."
+   ],
+   "needs": [
+    "worlds"
+   ],
+   "tasks": [
+    {
+     "type": "dimension",
+     "id": "aether:the_aether"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    },
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "undergarden",
+   "x": 4,
+   "y": 2,
+   "icon": "minecraft:stone_bricks",
+   "title": "The Undergarden",
+   "subtitle": "Stone bricks and a catalyst",
+   "text": [
+    "Build a portal frame out of stone bricks and light it with a Catalyst (see JEI).",
+    "A sunless cavern world deep below, full of things that have never seen a gun."
+   ],
+   "needs": [
+    "worlds"
+   ],
+   "tasks": [
+    {
+     "type": "dimension",
+     "id": "undergarden:undergarden"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    },
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "otherside",
+   "x": 4,
+   "y": 3,
+   "icon": "minecraft:sculk",
+   "title": "The Otherside",
+   "subtitle": "Through the Ancient City",
+   "text": [
+    "The great frame in an Ancient City is a door. Kill the Warden for its heart to open it.",
+    "A sculk world beyond the Deep Dark."
+   ],
+   "needs": [
+    "worlds"
+   ],
+   "tasks": [
+    {
+     "type": "dimension",
+     "id": "deeperdarker:otherside"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 4000
+    },
+    {
+     "type": "xp",
+     "count": 25
+    }
+   ]
+  },
+  {
+   "id": "blue_skies",
+   "x": 4,
+   "y": 4,
+   "icon": "minecraft:snow_block",
+   "title": "Blue Skies",
+   "subtitle": "Everbright and Everdawn",
+   "text": [
+    "Find a Gatekeeper house in the Overworld and trade for a Zeal Lighter to open its portal.",
+    "One world of endless frozen day, one of endless burning dawn, and dungeons in both."
+   ],
+   "needs": [
+    "worlds"
+   ],
+   "tasks": [
+    {
+     "type": "dimension",
+     "id": "blue_skies:everbright"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "cash",
+     "count": 1500
+    },
+    {
+     "type": "xp",
+     "count": 15
+    }
+   ]
   }
  ]
 }

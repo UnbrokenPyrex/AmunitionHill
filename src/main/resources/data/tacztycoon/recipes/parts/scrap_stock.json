@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "PPP",
-    "S  "
+    "SL "
   ],
   "key": {
     "P": {
@@ -11,6 +11,9 @@
     },
     "S": {
       "tag": "forge:rods/wooden"
+    },
+    "L": {
+      "tag": "minecraft:logs"
     }
   },
   "result": {

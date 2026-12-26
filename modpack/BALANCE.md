@@ -52,8 +52,8 @@ the Overlord's shield takes off 20% of damage instead of 40%.
   all stop them. TaCZ bullets fly through iron bars, fences, fence gates and leaves, so those make firing slots that
   only the defenders can use.
 - **Health comes from food.** There are no bandages: regeneration needs a full hunger bar, so carry cooked food.
-- **Vein Mining** works on any tool: hold ` while breaking an ore or a log (up to 64 blocks, costing durability and
-  hunger for each one).
+- **Vein mining** (Liteminer, in the style of FTB Ultimine) works on any tool: hold ` to see an outline of what will
+  break, scroll the wheel to change shape, and mine.
 - **Seasons** (Serene Seasons): almost nothing grows in winter, so store food or build greenhouses.
 - **Fast travel costs XP** (Waystones), so escaping a bad night has a price.
 - **No ready-made tools**: chests, mob drops, fishing, piglins, villagers and wandering traders never give pickaxes,
@@ -79,7 +79,6 @@ the Overlord's shield takes off 20% of damage instead of 40%.
 | Mob difficulty growth | `overrides/config/improvedmobs/common.toml` |
 | Revives | `overrides/config/hardcorerevival-common.toml` |
 | Waystone XP costs | `overrides/config/waystones-common.toml` |
-| Vein mining (any tool, 64 blocks, the ` key) | `overrides/config/veinmining-server.toml` (also in `overrides/defaultconfigs/`), `overrides/config/veinmining-client.toml` |
 | Tool recipes, JEI hiding, quarry gate, welcome gift | `overrides/kubejs/server_scripts/`, `overrides/kubejs/client_scripts/` |
 | Tools removed from loot | `overrides/kubejs/server_scripts/last_stand_loot.js` |
 | Quest book | `quests.py` (writes `overrides/kubejs/data/laststand/tycoon_quests/`) |

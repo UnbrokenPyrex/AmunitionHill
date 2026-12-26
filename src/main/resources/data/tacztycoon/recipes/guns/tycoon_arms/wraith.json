@@ -13,9 +13,13 @@
   "acceptMirrored": false,
   "pattern": [
     "KRBB",
-    " TX "
+    "ZTXA",
+    "ZAZA"
   ],
   "key": {
+    "A": {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    },
     "B": {
       "item": "tacztycoon:elite_barrel"
     },
@@ -30,6 +34,9 @@
     },
     "X": {
       "item": "minecraft:ghast_tear"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

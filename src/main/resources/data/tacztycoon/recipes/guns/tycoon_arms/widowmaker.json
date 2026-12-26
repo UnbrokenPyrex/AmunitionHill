@@ -13,9 +13,13 @@
   "acceptMirrored": false,
   "pattern": [
     "KRBBY",
-    " TX  "
+    " TX Z",
+    "AZAZA"
   ],
   "key": {
+    "A": {
+      "item": "tacztycoon:tactical_alloy_sheet"
+    },
     "B": {
       "item": "tacztycoon:elite_barrel"
     },
@@ -33,6 +37,9 @@
     },
     "Y": {
       "item": "minecraft:spyglass"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

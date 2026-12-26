@@ -13,7 +13,9 @@
   "acceptMirrored": false,
   "pattern": [
     "KRBP",
-    " TAA"
+    " TAA",
+    "  ZA",
+    "ZAZA"
   ],
   "key": {
     "A": {
@@ -33,6 +35,9 @@
     },
     "T": {
       "item": "tacztycoon:elite_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

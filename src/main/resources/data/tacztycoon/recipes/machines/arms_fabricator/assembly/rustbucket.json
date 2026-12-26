@@ -40,6 +40,17 @@
     },
     {
       "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/iron"
+      }
+    },
+    {
+      "ingredient": {
         "item": "minecraft:iron_nugget"
       },
       "count": 4
@@ -57,6 +68,8 @@
     "barrel",
     "trigger",
     "stock",
+    "",
+    "",
     ""
   ]
 }

@@ -32,6 +32,18 @@
       "ingredient": {
         "tag": "tacztycoon:gun_parts/trigger"
       }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:polymer_sheet"
+      },
+      "count": 2
     }
   ],
   "result": {
@@ -44,6 +56,8 @@
     "",
     "receiver",
     "barrel",
-    "trigger"
+    "trigger",
+    "",
+    ""
   ]
 }

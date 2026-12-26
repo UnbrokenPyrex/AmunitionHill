@@ -13,7 +13,9 @@
   "acceptMirrored": false,
   "pattern": [
     "PRB",
-    "TKX"
+    "TKX",
+    "ZPZ",
+    "PZP"
   ],
   "key": {
     "B": {
@@ -33,6 +35,9 @@
     },
     "X": {
       "item": "minecraft:tnt"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

@@ -386,7 +386,7 @@ def machine(path, mtype, inputs, res, time=100, ept=None, extra_conditions=None,
             raise SystemExit(f'machine input clash: {path} vs {other}')
     else:
         MACHINE_SIGS[sig] = path
-    max_inputs = {'arms_foundry': 3, 'rifling_lathe': 2, 'cartridge_loader': 3, 'arms_fabricator': 6, 'vehicle_bay': 9,
+    max_inputs = {'arms_foundry': 3, 'rifling_lathe': 2, 'cartridge_loader': 3, 'arms_fabricator': 9, 'vehicle_bay': 9,
                   'arms_recycler': 1, 'ordnance_press': 3}[mtype]
     assert len(norm) <= max_inputs, (path, len(norm))
     obj = OrderedDict([('type', 'tacztycoon:machining'), ('machine', mtype)])
@@ -624,18 +624,23 @@ def part_row(itemid, machine_name, inputs, cost):
 
 
 # Scrap
-shaped('parts/scrap_barrel', ['SSS'], {'S': T('forge:plates/iron')}, result(m('scrap_barrel')))
-part_row('scrap_barrel', 'Crafting Table', '3 Iron Sheets', 3 * c('forge:plates/iron'))
-shaped('parts/scrap_receiver', ['SS', 'SI'], {'S': T('forge:plates/iron'), 'I': T('forge:ingots/iron')}, result(m('scrap_receiver')))
-part_row('scrap_receiver', 'Crafting Table', '3 Iron Sheets, Iron Ingot', 3 * c('forge:plates/iron') + c('forge:ingots/iron'))
-shaped('parts/scrap_trigger_group', ['SN', 'N '], {'S': T('forge:plates/iron'), 'N': T('forge:nuggets/iron')}, result(m('scrap_trigger_group')))
-part_row('scrap_trigger_group', 'Crafting Table', 'Iron Sheet, 2 Iron Nuggets', c('forge:plates/iron') + 2 * c('forge:nuggets/iron'))
-shaped('parts/scrap_stock', ['PPP', 'S  '], {'P': T('minecraft:planks'), 'S': T('forge:rods/wooden')}, result(m('scrap_stock')))
-part_row('scrap_stock', 'Crafting Table', '3 Planks, Stick', 3 * c('minecraft:planks') + c('forge:rods/wooden'))
-machine('scrap_barrel', FAB, [(T('forge:plates/iron'), 2)], result(m('scrap_barrel')), 60)
-machine('scrap_receiver', FAB, [(T('forge:plates/iron'), 2), (T('forge:ingots/iron'), 1)], result(m('scrap_receiver')), 60)
-machine('scrap_trigger_group', FAB, [(T('forge:plates/iron'), 1), (T('forge:nuggets/iron'), 1)], result(m('scrap_trigger_group')), 60)
-machine('scrap_stock', FAB, [(T('minecraft:planks'), 2), (T('forge:rods/wooden'), 1)], result(m('scrap_stock'), 2), 40)
+# 7.32: scrap parts cost about twice the iron they did, and the receiver and trigger need a spring: the first gun is earned
+_IRON, _PLATE, _NUG = T('forge:ingots/iron'), T('forge:plates/iron'), T('forge:nuggets/iron')
+shaped('parts/scrap_barrel', ['SSS', 'III'], {'S': _PLATE, 'I': _IRON}, result(m('scrap_barrel')))
+part_row('scrap_barrel', 'Crafting Table', '3 Iron Sheets, 3 Iron Ingots', 3 * c('forge:plates/iron') + 3 * c('forge:ingots/iron'))
+shaped('parts/scrap_receiver', ['SSS', 'IZI'], {'S': _PLATE, 'I': _IRON, 'Z': I(m('recoil_spring'))}, result(m('scrap_receiver')))
+part_row('scrap_receiver', 'Crafting Table', '3 Iron Sheets, 2 Iron Ingots, Recoil Spring',
+         3 * c('forge:plates/iron') + 2 * c('forge:ingots/iron') + c(m('recoil_spring')))
+shaped('parts/scrap_trigger_group', ['SZ', 'NS'], {'S': _PLATE, 'N': _NUG, 'Z': I(m('recoil_spring'))}, result(m('scrap_trigger_group')))
+part_row('scrap_trigger_group', 'Crafting Table', '2 Iron Sheets, Recoil Spring, Iron Nugget',
+         2 * c('forge:plates/iron') + c(m('recoil_spring')) + c('forge:nuggets/iron'))
+shaped('parts/scrap_stock', ['PPP', 'SL '], {'P': T('minecraft:planks'), 'S': T('forge:rods/wooden'), 'L': T('minecraft:logs')},
+       result(m('scrap_stock')))
+part_row('scrap_stock', 'Crafting Table', '3 Planks, Stick, Log', 3 * c('minecraft:planks') + c('forge:rods/wooden') + c('minecraft:logs'))
+machine('scrap_barrel', FAB, [(_PLATE, 2), (_IRON, 2)], result(m('scrap_barrel')), 60)
+machine('scrap_receiver', FAB, [(_PLATE, 2), (_IRON, 2), (I(m('recoil_spring')), 1)], result(m('scrap_receiver')), 60)
+machine('scrap_trigger_group', FAB, [(_PLATE, 1), (I(m('recoil_spring')), 1), (_NUG, 1)], result(m('scrap_trigger_group')), 60)
+machine('scrap_stock', FAB, [(T('minecraft:planks'), 2), (T('forge:rods/wooden'), 1), (T('minecraft:logs'), 1)], result(m('scrap_stock'), 2), 40)
 
 # Standard
 sequenced('parts/standard_barrel', I(m('gun_steel_ingot')), m('incomplete_standard_barrel'),
@@ -729,9 +734,10 @@ BEST[m('tactical_alloy_sheet')] = (2 * BEST[m('gun_steel_ingot')] + c('forge:gem
 BEST[m('recoil_spring')] = c('forge:ingots/iron') / 6
 _gs, _ps, _as = BEST[m('gun_steel_sheet')], BEST[m('polymer_sheet')], BEST[m('tactical_alloy_sheet')]
 BEST.update({
-    m('scrap_barrel'): 2 * c('forge:plates/iron'), m('scrap_receiver'): 2 * c('forge:plates/iron') + c('forge:ingots/iron'),
-    m('scrap_trigger_group'): c('forge:plates/iron') + c('forge:nuggets/iron'),
-    m('scrap_stock'): (2 * c('minecraft:planks') + c('forge:rods/wooden')) / 2,
+    m('scrap_barrel'): 2 * c('forge:plates/iron') + 2 * c('forge:ingots/iron'),
+    m('scrap_receiver'): 2 * c('forge:plates/iron') + 2 * c('forge:ingots/iron') + BEST[m('recoil_spring')],
+    m('scrap_trigger_group'): c('forge:plates/iron') + BEST[m('recoil_spring')] + c('forge:nuggets/iron'),
+    m('scrap_stock'): (2 * c('minecraft:planks') + c('forge:rods/wooden') + c('minecraft:logs')) / 2,
     m('standard_barrel'): BEST[m('gun_steel_ingot')], m('standard_receiver'): 3 * _gs + c('create:cogwheel'),
     m('standard_trigger_group'): (_gs + BEST[m('recoil_spring')]) / 2, m('standard_stock'): (3 * c('minecraft:planks') + _gs) / 2,
 })
@@ -754,7 +760,32 @@ EXTRA = {
     'G': ('forge:ingots/gold', T('forge:ingots/gold')), 'N': ('forge:plates/iron', T('forge:plates/iron')),
     'L': ('minecraft:logs', T('minecraft:logs')), 'S': (m('gun_steel_sheet'), GS), 'P': (m('polymer_sheet'), PS),
     'A': (m('tactical_alloy_sheet'), AS), 'Y': ('minecraft:spyglass', I('minecraft:spyglass')),
+    'Z': (m('recoil_spring'), I(m('recoil_spring'))),
 }
+# 7.32: a gun is more than a receiver, a barrel and a trigger. Every gun also takes recoil springs and frame sheets of its
+# tier's metal: two of each for a handgun, three of each for a gun with a stock (a crafting table has room for fewer).
+FRAME_LETTER = {'scrap': 'N', 'standard': 'S', 'military': 'P', 'elite': 'A'}
+
+
+def harden(pattern, tier):
+    """The pattern with its springs and frame sheets worked in, and how many of each went in."""
+    letters = ''.join(pattern)
+    n = 3 if 'K' in letters else 2
+    fl = FRAME_LETTER[tier]
+    need = []
+    for _ in range(n):
+        need += ['Z', fl]
+    w = max(3, max(len(r) for r in pattern))
+    rows = [list(r.ljust(w)) for r in pattern]
+    blanks = lambda: [(y, x) for y in range(len(rows)) for x in range(w) if rows[y][x] == ' ']
+    while len(blanks()) < len(need) and not (tier == 'scrap' and len(rows) >= 3):
+        rows.append([' '] * w)
+    free = blanks()
+    need = need[:len(free)]
+    for (y, x), ch in zip(reversed(free), reversed(need)):
+        rows[y][x] = ch
+    return [''.join(r) for r in rows], need.count('Z'), need.count(fl)
+
 PART_LETTER = {'R': 'receiver', 'B': 'barrel', 'T': 'trigger_group', 'K': 'stock'}
 GUN_MIN = {}
 for v, ids in [('1.1.5', 'b93r g36k minigun spr15hb springfield1873'), ('1.1.6', 'timeless50'),
@@ -817,9 +848,10 @@ def blueprint_nbt(gun_id, tier=0):
 PART_SLOT_TAG = {s_: f'{MODID}:gun_parts/{s_}' for s_ in ('receiver', 'barrel', 'trigger', 'stock')}
 
 
-def assembly(path, gun_id, has_stock, nb, extra, out, time=200, ept=60):
-    """Arms Fabricator gun assembly: blueprint + any receiver / barrel(s) / trigger (/ stock) (+ extra items).
-    The finished gun records the parts used (quality, value, traits)."""
+def assembly(path, gun_id, has_stock, nb, extra, out, time=200, ept=60, tier=None, springs=0, frame=0):
+    """Arms Fabricator gun assembly: blueprint + any receiver / barrel(s) / trigger (/ stock) + springs and frame sheets
+    (+ extra items). The finished gun records the parts used (quality, value, traits)."""
+    extra = ([(EXTRA['Z'][1], springs)] if springs else []) + ([(EXTRA[FRAME_LETTER[tier]][1], frame)] if frame else []) + list(extra)
     ins = [(NBT(m('blueprint'), {'Gun': gun_id}), 1, False), (T(PART_SLOT_TAG['receiver']), 1),
            (T(PART_SLOT_TAG['barrel']), nb), (T(PART_SLOT_TAG['trigger']), 1)]
     roles = ['', 'receiver', 'barrel', 'trigger']
@@ -845,6 +877,8 @@ for gid, tier, pattern in GUNS:
     vc = vcond(GUN_MIN.get(gid))
     key = OrderedDict()
     cost = 0.0
+    nb = 2 if ''.join(pattern).count('B') >= 3 else 1
+    pattern, n_spring, n_frame = harden(pattern, tier)
     letters = ''.join(pattern).replace(' ', '')
     for ch in sorted(set(letters)):
         if ch in PART_LETTER:
@@ -856,7 +890,6 @@ for gid, tier, pattern in GUNS:
             key[ch] = ing
             cost += letters.count(ch) * c(ck)
     nbt = gun_nbt(gid, info['fire'])
-    nb = 2 if letters.count('B') >= 3 else 1
     # crafting table / mechanical crafter: a fixed set of parts of the gun's usual tier
     crafted_nbt = nbt[:-1] + ',' + parts_nbt(tier, nb, 'K' in letters) + '}'
     shaped(f'guns/{tier}/{gid}', pattern, key, result('tacz:modern_kinetic_gun', 1, crafted_nbt), mechanical=tier != 'scrap',
@@ -865,7 +898,9 @@ for gid, tier, pattern in GUNS:
     fab_cost = BEST[m(f'{tier}_receiver')] + nb * BEST[m(f'{tier}_barrel')] + BEST[m(f'{tier}_trigger_group')]
     if 'K' in letters:
         fab_cost += BEST[m(f'{tier}_stock')]
-    assembly(f'assembly/{gid}', f'tacz:{gid}', 'K' in letters, nb, [], result('tacz:modern_kinetic_gun', 1, nbt))
+    fab_cost += n_spring * BEST[m('recoil_spring')] + n_frame * BEST.get(EXTRA[FRAME_LETTER[tier]][0], c(EXTRA[FRAME_LETTER[tier]][0]))
+    assembly(f'assembly/{gid}', f'tacz:{gid}', 'K' in letters, nb, [], result('tacz:modern_kinetic_gun', 1, nbt),
+             tier=tier, springs=n_spring, frame=n_frame)
     GUN_LAYOUT[f'tacz:{gid}'] = (nb, 'K' in letters)
     # reverse engineer a gun into its blueprint (gun is not consumed)
     machine(f'blueprints/{gid}', FAB, [(NBT('tacz:modern_kinetic_gun', {'GunId': f'tacz:{gid}'}), 1, False),
@@ -1412,7 +1447,8 @@ def build_tycoon_arms():
         gun_id, mode = build_custom_gun(A_, 800 + i)
         base_info = REF['guns'][base]
         sig_item, sig_n = A_['sig']
-        pattern = A_['pattern']
+        nb = 2 if ''.join(A_['pattern']).count('B') >= 3 else 1
+        pattern, n_spring, n_frame = harden(A_['pattern'], tier)
         letters = ''.join(pattern).replace(' ', '')
         assert letters.count('X') == 1, aid
         key = OrderedDict()
@@ -1430,14 +1466,15 @@ def build_tycoon_arms():
                 key[ch] = ing
                 cost += letters.count(ch) * c(ck)
         out = result('tacz:modern_kinetic_gun', 1, gun_nbt(aid, mode, CUSTOM_NS))
-        nb = 2 if letters.count('B') >= 3 else 1
         crafted = result('tacz:modern_kinetic_gun', 1, gun_nbt(aid, mode, CUSTOM_NS)[:-1] + ',' + parts_nbt(tier, nb, 'K' in letters) + '}')
         shaped(f'guns/tycoon_arms/{aid}', pattern, key, crafted, mechanical=tier != 'scrap')
         fab_cost = BEST[m(f'{tier}_receiver')] + nb * BEST[m(f'{tier}_barrel')] + BEST[m(f'{tier}_trigger_group')]
         if 'K' in letters:
             fab_cost += BEST[m(f'{tier}_stock')]
         fab_cost += SIG_COST[sig_item] * sig_n
-        assembly(f'assembly/{aid}', gun_id, 'K' in letters, nb, [(I(sig_item), sig_n)], out, 220, 60)
+        fab_cost += n_spring * BEST[m('recoil_spring')] + n_frame * BEST.get(EXTRA[FRAME_LETTER[tier]][0], c(EXTRA[FRAME_LETTER[tier]][0]))
+        assembly(f'assembly/{aid}', gun_id, 'K' in letters, nb, [(I(sig_item), sig_n)], out, 220, 60,
+                 tier=tier, springs=n_spring, frame=n_frame)
         GUN_LAYOUT[gun_id] = (nb, 'K' in letters)
         machine(f'blueprints/{aid}', FAB, [(NBT('tacz:modern_kinetic_gun', {'GunId': gun_id}), 1, False),
                                            (I('minecraft:paper'), 8), (T('forge:dyes/blue'), 1)],
@@ -1628,9 +1665,9 @@ CASTS = [
      lambda: TX.cast_of(TX.shotgun_hulls()).render(GOLD_CAST)),
     ('barrel_cast', 'Barrel Cast', m('scrap_barrel'), m('standard_barrel'), 'forge:molten_steel', 90,
      lambda: TX.cast_of(TX.barrel()).render(GOLD_CAST)),
-    ('receiver_cast', 'Receiver Cast', m('scrap_receiver'), m('scrap_receiver'), 'forge:molten_iron', 360,
+    ('receiver_cast', 'Receiver Cast', m('scrap_receiver'), m('scrap_receiver'), 'forge:molten_iron', 450,
      lambda: TX.cast_of(TX.receiver()).render(GOLD_CAST)),
-    ('trigger_cast', 'Trigger Cast', m('scrap_trigger_group'), m('scrap_trigger_group'), 'forge:molten_iron', 110,
+    ('trigger_cast', 'Trigger Cast', m('scrap_trigger_group'), m('scrap_trigger_group'), 'forge:molten_iron', 180,
      lambda: TX.cast_of(TX.trigger_group()).render(GOLD_CAST)),
 ]
 for cid, cname, src, prod, fluid, mb, tex in CASTS:
@@ -1644,7 +1681,7 @@ for cid, cname, src, prod, fluid, mb, tex in CASTS:
 # casting molten iron in the barrel cast gives the cheap barrel
 add_recipe('tconstruct/casting/scrap_barrel', OrderedDict([
     ('type', f'{TIC}:casting_table'), ('cast', I(m('barrel_cast'))), ('cooling_time', 45),
-    ('fluid', OrderedDict([('amount', 180), ('tag', 'forge:molten_iron')])), ('result', m('scrap_barrel'))]))
+    ('fluid', OrderedDict([('amount', 360), ('tag', 'forge:molten_iron')])), ('result', m('scrap_barrel'))]))
 MELTING = [
     # item, molten tag, amount, temperature
     (m('gun_steel_ingot'), 'forge:molten_steel', 90, 950), (m('gun_steel_sheet'), 'forge:molten_steel', 90, 950),
@@ -3746,7 +3783,8 @@ def write_manual():
             text('Other sources: the Shopkeeper, reverse-engineering a gun you own in the Arms Fabricator, and loot chests.'))
     chapter('guns', 'Building Guns', m('military_receiver'),
             text('In the Arms Fabricator: the blueprint plus **any** receiver, barrel (two for long guns), trigger group and '
-                 'stock. Mix grades freely; the gun remembers its parts.'),
+                 'stock, and then recoil springs and frame sheets of the gun\'s tier (iron, gun steel, polymer or tactical alloy): '
+                 'two of each for a handgun, three of each for a gun with a stock. Mix grades freely; the gun remembers its parts.'),
             head('Grades'),
             items(m('scrap_receiver'), m('standard_receiver'), m('military_receiver'), m('elite_receiver')),
             text('Scrap x0.90 damage, Standard x1.00, Military-Grade x1.10, Elite x1.20. Receiver and barrel count most. '
@@ -4616,7 +4654,7 @@ def write_guide():
     for mtype in ['arms_foundry', 'rifling_lathe']:
         for prod, inp, note in GUIDE_MACHINE.get(mtype, []):
             out.append(f'| {prod} ({MACHINE_INFO[mtype][0]}) | {inp} | {note} |')
-    out += ['| Guns (Arms Fabricator) | Blueprint + any receiver + barrel(s) + trigger group (+ stock) | Parts decide quality and value; long guns need fewer barrels |',
+    out += ['| Guns (Arms Fabricator) | Blueprint + any receiver + barrel(s) + trigger group (+ stock) + recoil springs + frame sheets | Parts decide quality and value; long guns need fewer barrels |',
             '| Ammo (Cartridge Loader) | Casings + bullet heads + gunpowder / smokeless / nitro | 1.3x / 1.6x / 2x the Create line yield |',
             '| Blueprints (Drafting Table) | Paper + blue dye + a few tier materials, picked from a list | Any gun, no gun needed |',
             '| Blueprints (Arms Fabricator) | Any gun + 8 paper + blue dye | Reverse-engineers the gun; the gun is returned |\n']
@@ -4639,7 +4677,7 @@ def write_guide():
             '| Cast | Made from | Pour | Gives |', '|---|---|---|---|']
     for cid, cname, src, prod, fluid, mb, _t in CASTS:
         out.append(f"| {cname} | {ITEMS[src.split(':')[1]]['name']} | {mb} mB {fluid.split('molten_')[1]} | {ITEMS[prod.split(':')[1]]['name']} |")
-    out.append('| Barrel Cast | | 180 mB iron | Scrap Barrel |')
+    out.append('| Barrel Cast | | 360 mB iron | Scrap Barrel |')
     out.append('\nMelting gives the metal back: gun steel items -> molten steel, scrap parts and springs -> molten iron, casings -> molten brass.\n')
 
     out += ['## Gun parts\n', '| Part | Machine | Inputs | Material cost | Sells for |', '|---|---|---|---|---|']
@@ -4649,7 +4687,7 @@ def write_guide():
 
     out += ['## Guns: one blueprint, any parts\n',
             'Every gun has **one blueprint**. In the **Arms Fabricator**, put the blueprint (never used up) next to **any** receiver, barrel '
-            '(two matching barrels for long guns), trigger group and, for guns with a stock, any stock. Scrap, Standard, Military-Grade, Elite, '
+            '(two matching barrels for long guns), trigger group and, for guns with a stock, any stock. Every gun also takes **recoil springs and frame sheets** of its tier (Iron Sheets for Scrap, Gun Steel Sheets for Standard, Polymer Sheets for Military-Grade, Tactical Alloy Sheets for Elite): two of each for a handgun, three of each for a gun with a stock. Scrap, Standard, Military-Grade, Elite, '
             "Tinkers' metal and Chlorophyte parts all fit, and you can mix them. The gun remembers its parts:\n",
             '- **Quality** = the weighted grade of its parts (receiver and barrel count most): Scrap x0.90 damage, Standard x1.00, '
             'Military-Grade x1.10, Elite x1.20. Tinkers metal parts count as Standard to Elite depending on the metal; Chlorophyte counts as Elite.',

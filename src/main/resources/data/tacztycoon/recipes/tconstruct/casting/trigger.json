@@ -9,9 +9,9 @@
   "cast": {
     "item": "tacztycoon:trigger_cast"
   },
-  "cooling_time": 55,
+  "cooling_time": 90,
   "fluid": {
-    "amount": 110,
+    "amount": 180,
     "tag": "forge:molten_iron"
   },
   "result": "tacztycoon:scrap_trigger_group"

@@ -9,11 +9,15 @@
   "category": "misc",
   "pattern": [
     "RRB",
-    "TX "
+    "TXZ",
+    "NZN"
   ],
   "key": {
     "B": {
       "item": "tacztycoon:scrap_barrel"
+    },
+    "N": {
+      "tag": "forge:plates/iron"
     },
     "R": {
       "item": "tacztycoon:scrap_receiver"
@@ -23,6 +27,9 @@
     },
     "X": {
       "item": "minecraft:honeycomb"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

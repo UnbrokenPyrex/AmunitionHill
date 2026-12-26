@@ -37,6 +37,17 @@
       "ingredient": {
         "tag": "tacztycoon:gun_parts/stock"
       }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/iron"
+      }
     }
   ],
   "result": {
@@ -50,6 +61,8 @@
     "receiver",
     "barrel",
     "trigger",
-    "stock"
+    "stock",
+    "",
+    ""
   ]
 }

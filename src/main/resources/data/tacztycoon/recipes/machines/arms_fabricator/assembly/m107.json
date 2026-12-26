@@ -38,6 +38,18 @@
       "ingredient": {
         "tag": "tacztycoon:gun_parts/stock"
       }
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_alloy_sheet"
+      },
+      "count": 3
     }
   ],
   "result": {
@@ -51,6 +63,8 @@
     "receiver",
     "barrel",
     "trigger",
-    "stock"
+    "stock",
+    "",
+    ""
   ]
 }

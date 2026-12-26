@@ -13,11 +13,16 @@
   "acceptMirrored": false,
   "pattern": [
     "RRB",
-    "TSX"
+    "TSX",
+    "  Z",
+    "PZP"
   ],
   "key": {
     "B": {
       "item": "tacztycoon:military_barrel"
+    },
+    "P": {
+      "item": "tacztycoon:polymer_sheet"
     },
     "R": {
       "item": "tacztycoon:military_receiver"
@@ -30,6 +35,9 @@
     },
     "X": {
       "item": "minecraft:lightning_rod"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

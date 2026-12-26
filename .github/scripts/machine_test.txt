@@ -4,7 +4,7 @@ data merge block 0 120 0 {Energy:150000,Items:{Size:6,Items:[{Slot:0,id:"minecra
 setblock 2 120 0 tacztycoon:cartridge_loader
 data merge block 2 120 0 {Energy:150000,Items:{Size:6,Items:[{Slot:0,id:"tacztycoon:pistol_casings",Count:2b},{Slot:1,id:"tacztycoon:bullet_9mm",Count:2b},{Slot:2,id:"tacztycoon:nitro_propellant",Count:2b}]}}
 setblock 4 120 0 tacztycoon:arms_fabricator
-data merge block 4 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacz:ak47",Tier:2}},{Slot:1,id:"tacztycoon:standard_receiver",Count:1b},{Slot:2,id:"tacztycoon:standard_barrel",Count:1b},{Slot:3,id:"tacztycoon:standard_trigger_group",Count:1b},{Slot:4,id:"tacztycoon:standard_stock",Count:1b}]}}
+data merge block 4 120 0 {Energy:150000,Items:{Size:12,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacz:ak47",Tier:2}},{Slot:1,id:"tacztycoon:standard_receiver",Count:1b},{Slot:2,id:"tacztycoon:standard_barrel",Count:1b},{Slot:3,id:"tacztycoon:standard_trigger_group",Count:1b},{Slot:4,id:"tacztycoon:standard_stock",Count:1b},{Slot:5,id:"tacztycoon:recoil_spring",Count:3b},{Slot:6,id:"tacztycoon:gun_steel_sheet",Count:3b}]}}
 setblock 6 120 0 tacztycoon:combustion_generator
 setblock 7 120 0 tacztycoon:rifling_lathe
 data merge block 6 120 0 {Items:{Size:1,Items:[{Slot:0,id:"minecraft:coal",Count:8b}]}}
@@ -12,7 +12,7 @@ data merge block 7 120 0 {Selected:"tacztycoon:machines/rifling_lathe/standard_b
 setblock 9 120 0 tacztycoon:arms_fabricator
 data merge block 9 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:sunforge",Tier:5}},{Slot:1,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:deagle",GunFireMode:"SEMI",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}},{Slot:2,id:"tacztycoon:legendary_core",Count:1b},{Slot:3,id:"minecraft:gold_block",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
 setblock 11 120 0 tacztycoon:arms_fabricator
-data merge block 11 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:marshal",Tier:2}},{Slot:1,id:"tacztycoon:standard_receiver",Count:1b},{Slot:2,id:"tacztycoon:standard_barrel",Count:1b},{Slot:3,id:"tacztycoon:standard_trigger_group",Count:1b},{Slot:4,id:"minecraft:gold_nugget",Count:4b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+data merge block 11 120 0 {Energy:150000,Items:{Size:12,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:marshal",Tier:2}},{Slot:1,id:"tacztycoon:standard_receiver",Count:1b},{Slot:2,id:"tacztycoon:standard_barrel",Count:1b},{Slot:3,id:"tacztycoon:standard_trigger_group",Count:1b},{Slot:4,id:"minecraft:gold_nugget",Count:4b},{Slot:10,id:"tacztycoon:overclock_chip",Count:4b},{Slot:5,id:"tacztycoon:recoil_spring",Count:2b},{Slot:6,id:"tacztycoon:gun_steel_sheet",Count:2b}]}}
 setblock 13 120 0 tacztycoon:arms_fabricator
 data merge block 13 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:ironwall",Tier:5}},{Slot:1,id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:m249",GunFireMode:"AUTO",GunCurrentAmmoCount:0,HasBulletInBarrel:0b}},{Slot:2,id:"tacztycoon:legendary_core",Count:1b},{Slot:3,id:"minecraft:netherite_scrap",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
 setblock 15 120 0 tacztycoon:arms_fabricator
@@ -32,11 +32,11 @@ data merge block 9 121 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztyc
 setblock 7 121 0 tacztycoon:arms_foundry
 data merge block 7 121 0 {Energy:150000,Items:{Size:6,Items:[{Slot:0,id:"tacztycoon:raw_chlorophyte",Count:1b}]}}
 setblock 2 122 0 tacztycoon:arms_fabricator
-data merge block 2 122 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacz:glock_17"}},{Slot:1,id:"tacztycoon:elite_receiver",Count:1b},{Slot:2,id:"tacztycoon:chlorophyte_gun_barrel",Count:1b},{Slot:3,id:"tacztycoon:scrap_trigger_group",Count:1b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+data merge block 2 122 0 {Energy:150000,Items:{Size:12,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacz:glock_17"}},{Slot:1,id:"tacztycoon:elite_receiver",Count:1b},{Slot:2,id:"tacztycoon:chlorophyte_gun_barrel",Count:1b},{Slot:3,id:"tacztycoon:scrap_trigger_group",Count:1b},{Slot:10,id:"tacztycoon:overclock_chip",Count:4b},{Slot:4,id:"tacztycoon:recoil_spring",Count:2b},{Slot:5,id:"create:iron_sheet",Count:2b}]}}
 setblock 17 120 0 tacztycoon:arms_fabricator
-data merge block 17 120 0 {Energy:150000,Items:{Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"minecraft:blaze_rod",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+data merge block 17 120 0 {Energy:150000,Items:{Size:9,Items:[{Slot:0,id:"tacztycoon:standard_barrel",Count:1b},{Slot:1,id:"minecraft:blaze_rod",Count:2b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
 setblock 17 121 0 tacztycoon:arms_fabricator
-data merge block 17 121 0 {Energy:150000,Items:{Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:ember"}},{Slot:1,id:"tacztycoon:scrap_receiver",Count:1b},{Slot:2,id:"tacztycoon:cryo_gun_barrel",Count:1b},{Slot:3,id:"tacztycoon:scrap_trigger_group",Count:1b},{Slot:4,id:"minecraft:blaze_powder",Count:4b},{Slot:7,id:"tacztycoon:overclock_chip",Count:4b}]}}
+data merge block 17 121 0 {Energy:150000,Items:{Size:12,Items:[{Slot:0,id:"tacztycoon:blueprint",Count:1b,tag:{Gun:"tacztycoon:ember"}},{Slot:1,id:"tacztycoon:scrap_receiver",Count:1b},{Slot:2,id:"tacztycoon:cryo_gun_barrel",Count:1b},{Slot:3,id:"tacztycoon:scrap_trigger_group",Count:1b},{Slot:4,id:"minecraft:blaze_powder",Count:4b},{Slot:10,id:"tacztycoon:overclock_chip",Count:4b},{Slot:5,id:"tacztycoon:recoil_spring",Count:2b},{Slot:6,id:"create:iron_sheet",Count:2b}]}}
 setblock 19 120 0 minecraft:chest
 loot insert 19 120 0 loot tacztycoon:chests/gun_shop
 setblock 19 121 0 minecraft:chest

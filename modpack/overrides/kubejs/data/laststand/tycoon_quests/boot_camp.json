@@ -125,9 +125,9 @@
    "y": 3,
    "icon": "immersiveengineering:plate_iron",
    "title": "Sheet Metal",
-   "subtitle": "8 iron sheets",
+   "subtitle": "10 iron sheets",
    "text": [
-    "Hammer out 8 iron sheets."
+    "Hammer out 10 iron sheets: a first pistol takes all ten."
    ],
    "needs": [
     "bc_hammer"
@@ -136,7 +136,7 @@
     {
      "type": "item",
      "item": "#forge:plates/iron",
-     "count": 8
+     "count": 10
     }
    ],
    "rewards": [
@@ -155,8 +155,9 @@
    "title": "Scrap Parts",
    "subtitle": "Barrel, receiver, trigger",
    "text": [
-    "At a crafting table: 3 sheets make a Scrap Barrel, 3 sheets and an ingot a Scrap Receiver,",
-    "a sheet and 2 nuggets a Scrap Trigger Group. Press R on an item to see its recipe in JEI."
+    "At a crafting table: 3 sheets and 3 ingots make a Scrap Barrel; 3 sheets, 2 ingots and a Recoil",
+    "Spring a Scrap Receiver; 2 sheets, a spring and a nugget a Scrap Trigger Group. A Recoil Spring is",
+    "3 iron nuggets in a column. Press R on an item to see its recipe in JEI."
    ],
    "needs": [
     "bc_sheets"
@@ -193,8 +194,9 @@
    "title": "Sidearm",
    "subtitle": "Your first gun",
    "text": [
-    "Barrel, receiver and trigger group in a crafting grid make a Glock 17. A scrap stock and a log",
-    "turn the same parts into a shotgun or a rifle. Press U on the parts in JEI to see everything they make."
+    "A barrel, a receiver and a trigger group, with 2 Recoil Springs and 2 Iron Sheets for the frame, make",
+    "a Glock 17 in a crafting grid. A scrap stock and a log turn the same parts into a shotgun or a rifle.",
+    "Press U on the parts in JEI to see everything they make."
    ],
    "needs": [
     "bc_parts"

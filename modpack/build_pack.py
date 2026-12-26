@@ -334,6 +334,7 @@ def server_pack(records, forge, version, tycoon):
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, text.replace('\r\n', '\n') if not name.endswith(('.bat', '.ps1')) else text.replace('\r\n', '\n').replace('\n', '\r\n'))
         z.write(os.path.join(OUT, 'server-mods.tsv'), 'server-mods.tsv')
+        z.writestr('bundled-mods.txt', ''.join(os.path.basename(j) + '\n' for j in tycoon))
         for jar in tycoon:
             z.write(jar, f'mods/{os.path.basename(jar)}')
         for folder in ('config', 'kubejs', 'defaultconfigs'):   # what a server needs from the overrides
@@ -361,6 +362,9 @@ def modlist(records, forge, version, tycoon):
         for jar in tycoon:
             base = os.path.basename(jar)[:-4]
             name, _, ver = base.partition('-')
+            if name not in ('tacztycoon', 'dusklegion'):
+                lines.append(f'| {os.path.basename(jar)} (inside the pack: not on Modrinth, see THIRD-PARTY-MODS.md) | | both |')
+                continue
             title = {'tacztycoon': 'TaCZ Tycoon', 'dusklegion': 'Dusk Legion'}.get(name, name)
             lines.append(f'| {title} (built into the pack) | {ver} | both |')
         lines.append('')
@@ -376,6 +380,38 @@ def modlist(records, forge, version, tycoon):
         lines.append('')
     with open(os.path.join(OUT, 'MODLIST.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(lines))
+
+
+def fetch_external():
+    """Mods that are not on Modrinth but may be shipped (external.txt): downloaded now, never kept in the repository."""
+    out = []
+    listing = os.path.join(HERE, 'external.txt')
+    if not os.path.exists(listing):
+        return out
+    os.makedirs(os.path.join(OUT, 'external'), exist_ok=True)
+    with open(listing, encoding='utf-8') as fh:
+        rows = [[c.strip() for c in line.split('|')] for line in fh if line.strip() and not line.startswith('#')]
+    for title, ver, licence, source, name, *urls in rows:
+        dest = os.path.join(OUT, 'external', name)
+        err = None
+        for url in urls:
+            try:
+                req = urllib.request.Request(url, headers=HEADERS)
+                with urllib.request.urlopen(req, timeout=180) as resp, open(dest, 'wb') as fh:
+                    shutil.copyfileobj(resp, fh)
+                with zipfile.ZipFile(dest) as z:
+                    if 'META-INF/mods.toml' not in z.namelist():
+                        raise ValueError('not a Forge mod jar')
+                err = None
+                break
+            except Exception as e:  # noqa: BLE001
+                err = f'{url}: {e}'
+                print('  could not fetch ' + err)
+        if err:
+            sys.exit(f'Could not download {title} {ver} ({name})')
+        print(f'  {title} {ver} ({os.path.getsize(dest) // 1024} KiB, {licence}) ships inside the pack')
+        out.append({'path': dest, 'title': title, 'version': ver, 'licence': licence, 'source': source})
+    return out
 
 
 def main():
@@ -394,6 +430,8 @@ def main():
     os.makedirs(OUT)
     forge = forge_version()
     print(f'Forge {MC}-{forge}')
+    external = fetch_external()
+    tycoon = tycoon + [e['path'] for e in external]
     entries = read_list()
     print(f'{len(entries)} mods listed; resolving...')
     records, problems = resolve(entries)

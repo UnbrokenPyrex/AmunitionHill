@@ -11,7 +11,7 @@
   },
   "cooling_time": 45,
   "fluid": {
-    "amount": 180,
+    "amount": 360,
     "tag": "forge:molten_iron"
   },
   "result": "tacztycoon:scrap_barrel"

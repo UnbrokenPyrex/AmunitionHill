@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SN",
-    "N "
+    "SZ",
+    "NS"
   ],
   "key": {
     "S": {
@@ -11,6 +11,9 @@
     },
     "N": {
       "tag": "forge:nuggets/iron"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

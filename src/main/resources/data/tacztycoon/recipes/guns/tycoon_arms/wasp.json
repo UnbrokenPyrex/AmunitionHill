@@ -13,7 +13,8 @@
   "acceptMirrored": false,
   "pattern": [
     "RRB",
-    "TX "
+    "TXZ",
+    "SZS"
   ],
   "key": {
     "B": {
@@ -22,11 +23,17 @@
     "R": {
       "item": "tacztycoon:standard_receiver"
     },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
     "T": {
       "item": "tacztycoon:standard_trigger_group"
     },
     "X": {
       "item": "minecraft:feather"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

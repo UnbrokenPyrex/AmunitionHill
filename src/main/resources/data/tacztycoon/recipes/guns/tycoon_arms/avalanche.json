@@ -13,7 +13,9 @@
   "acceptMirrored": false,
   "pattern": [
     "KRBA",
-    " TAX"
+    " TAX",
+    "  ZA",
+    "ZAZA"
   ],
   "key": {
     "A": {
@@ -33,6 +35,9 @@
     },
     "X": {
       "item": "minecraft:blue_ice"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

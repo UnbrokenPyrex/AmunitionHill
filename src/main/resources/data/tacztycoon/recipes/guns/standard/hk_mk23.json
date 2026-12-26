@@ -12,8 +12,9 @@
   "type": "create:mechanical_crafting",
   "acceptMirrored": false,
   "pattern": [
-    "RB",
-    "TC"
+    "RB ",
+    "TCZ",
+    "SZS"
   ],
   "key": {
     "B": {
@@ -25,8 +26,14 @@
     "R": {
       "item": "tacztycoon:standard_receiver"
     },
+    "S": {
+      "item": "tacztycoon:gun_steel_sheet"
+    },
     "T": {
       "item": "tacztycoon:standard_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {
