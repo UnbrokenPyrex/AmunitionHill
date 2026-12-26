@@ -585,7 +585,7 @@ jobs:
             grep -hq "\[music\] $want" client/logs/latest.log client/console.log client/logs/kubejs/client.log 2>/dev/null || echo "::warning::classic music: expected $want"
           done
           grep -h "classic look" client/logs/latest.log | sed 's/.*TaCZ Tycoon: //' | head -n 3
-          grep -q '^resourcePacks:.*programmer_art' client/options.txt || echo "::warning::Programmer Art was not switched on for the classic look"
+          grep -q '^resourcePacks:.*programm\?er_art' client/options.txt || { echo "::error::Programmer Art was not switched on for the classic look"; exit 1; }
           grep '^resourcePacks:' client/options.txt || true
           grep -hq "\[keys\] key.keyboard.grave.accent+NONE = [a-z._]*liteminer[a-z._]*\[[A-Za-z_]*\]$" client/logs/latest.log client/console.log 2>/dev/null \
             || echo "::warning::Liteminer is not alone on the \` key"
