@@ -1,0 +1,3 @@
+# Ammunition Hill - Last Stand asks for the old Minecraft look: TaCZ Tycoon switches on the game's built-in
+# Programmer Art textures once. Switch them off again in Options > Resource Packs and they stay off.
+classic-1

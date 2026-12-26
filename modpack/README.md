@@ -85,6 +85,10 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   that aim along a line you can see, a charging Iron Strider, a fire-breathing Cinder Drake) and leave trophies the
   market buys. Enemy gunfire is flagged by a red **!** over the shooter and the click of a safety; every Tycoon item is
   back to Minecraft's 16x16, with real Tinkers' casts.
+- **The old look (2.37):** the game's own Programmer Art textures (Minecraft as it looked before 1.14) are switched on
+  for you the first time you start the pack, and only the classic C418 music plays: on the menu, in the Overworld, in
+  Creative and in the Nether. Mods' own blocks and music are as their authors made them. To go back, take Programmer
+  Art off in Options > Resource Packs (it stays off); the music is `kubejs/assets/minecraft/sounds.json`.
 - **Wider and harder (2.36):** five more dimensions (the Twilight Forest, the Aether, the Undergarden, the Otherside
   and Blue Skies) and eight more monster mods (Cataclysm's bosses, Mutant Monsters, Savage & Ravage, Illager Invasion,
   Creeper and Enderman Overhaul, Rotten Creatures, Aquamirae), so the danger no longer comes from one mod. Liteminer
