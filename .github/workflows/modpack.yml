@@ -224,6 +224,15 @@ jobs:
               byKey[key].push(k.getName() + '[' + k.getKeyConflictContext() + ']')
             })
             Object.keys(byKey).forEach(key => console.info('[keys] ' + key + ' = ' + byKey[key].join(', ')))
+            // 2.37: how many tracks each music event holds (classic music: 12 in game, 4 on the menu, 4 in the Nether)
+            try {
+              ['music.game', 'music.menu', 'music.nether.nether_wastes', 'music.overworld.swamp', 'music.creative'].forEach(id => {
+                const ws = Client.getSoundManager().getSoundEvent('minecraft:' + id)
+                console.info('[music] ' + id + ' = ' + (ws ? ws.getWeight() : 'none'))
+              })
+            } catch (e) {
+              console.info('[music] failed ' + e)
+            }
           })
           JS
           printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nrenderDistance:5\nsimulationDistance:5\ngraphicsMode:1\nmaxFps:20\nfov:0.5\nfovEffectScale:0.0\npauseOnLostFocus:false\nguiScale:3\nmipmapLevels:0\nsoundCategory_master:0.0\nnarrator:0\nrenderClouds:"false"\nbobView:false\n' > client/options.txt
@@ -571,6 +580,13 @@ jobs:
           echo "===== keys shared by more than one binding ====="
           grep -h "\[keys\]" client/logs/latest.log client/console.log 2>/dev/null | grep ", " | sed 's/.*\[keys\]/[keys]/' | sort -u | cut -c1-250 || true
           grep -h "\[keys\] key.keyboard.grave.accent" client/logs/latest.log client/console.log 2>/dev/null | sed 's/.*\[keys\]/[keys]/' | sort -u | head -n 2
+          grep -h "\[music\]" client/logs/latest.log client/console.log client/logs/kubejs/client.log 2>/dev/null | sed 's/.*\[music\]/[music]/' | sort -u
+          for want in "music.game = 12" "music.menu = 4" "music.nether.nether_wastes = 4" "music.overworld.swamp = 12" "music.creative = 18"; do
+            grep -hq "\[music\] $want" client/logs/latest.log client/console.log client/logs/kubejs/client.log 2>/dev/null || echo "::warning::classic music: expected $want"
+          done
+          grep -h "classic look" client/logs/latest.log | sed 's/.*TaCZ Tycoon: //' | head -n 3
+          grep -q '^resourcePacks:.*programmer_art' client/options.txt || echo "::warning::Programmer Art was not switched on for the classic look"
+          grep '^resourcePacks:' client/options.txt || true
           grep -hq "\[keys\] key.keyboard.grave.accent+NONE = [a-z._]*liteminer[a-z._]*\[[A-Za-z_]*\]$" client/logs/latest.log client/console.log 2>/dev/null \
             || echo "::warning::Liteminer is not alone on the \` key"
           echo "===== key conflicts sorted on start ====="
