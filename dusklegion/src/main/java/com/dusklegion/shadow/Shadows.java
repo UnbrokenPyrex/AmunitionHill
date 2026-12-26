@@ -268,4 +268,36 @@ public final class Shadows {
         UUID o = owner(shadow);
         return o == null || shadow.getServer() == null ? null : DuskData.profile(shadow.getServer(), o);
     }
+
+    /**
+     * Where a shadow would put this if its caller handed it over: the main hand for a TaCZ gun or anything that hits harder
+     * than a fist, its own slot for a piece of armour; null for anything else. The same on both sides.
+     */
+    @javax.annotation.Nullable
+    public static net.minecraft.world.entity.EquipmentSlot gearSlot(net.minecraft.world.item.ItemStack st) {
+        if (st.isEmpty()) {
+            return null;
+        }
+        if (com.dusklegion.compat.TycoonBridge.isGun(st)
+                || "tacz:modern_kinetic_gun".equals(String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(st.getItem())))) {
+            return net.minecraft.world.entity.EquipmentSlot.MAINHAND;
+        }
+        net.minecraft.world.entity.EquipmentSlot s = net.minecraft.world.entity.LivingEntity.getEquipmentSlotForItem(st);
+        if (s.isArmor()) {
+            return gearBonus(st, s, net.minecraft.world.entity.ai.attributes.Attributes.ARMOR) > 0.0D ? s : null;
+        }
+        return gearBonus(st, net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) > 0.0D
+                ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : null;
+    }
+
+    private static double gearBonus(net.minecraft.world.item.ItemStack st, net.minecraft.world.entity.EquipmentSlot slot,
+                                    net.minecraft.world.entity.ai.attributes.Attribute attribute) {
+        double sum = 0.0D;
+        for (net.minecraft.world.entity.ai.attributes.AttributeModifier m : st.getAttributeModifiers(slot).get(attribute)) {
+            if (m.getOperation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION) {
+                sum += m.getAmount();
+            }
+        }
+        return sum;
+    }
 }

@@ -609,6 +609,7 @@ public final class Legion {
                     if (r.deployed) {
                         stow(player.serverLevel(), r, false);
                     }
+                    ShadowEvents.returnGear(player, r);
                     for (net.minecraft.nbt.Tag t : r.pack) {
                         net.minecraft.world.item.ItemStack st = net.minecraft.world.item.ItemStack.of((CompoundTag) t);
                         if (!st.isEmpty()) {
@@ -661,12 +662,12 @@ public final class Legion {
                 }
             }
             case ActionPacket.ARM -> {
-                // hand it the TaCZ gun in your hand, or take its gun back
+                // hand it the weapon or armour in your hand, or (holding neither) take back what you lent it
                 if (r != null && r.deployed && r.entity != null && Shadows.find(player.server, r.entity) instanceof Mob mob) {
-                    if (com.dusklegion.compat.TycoonBridge.isGun(player.getMainHandItem())) {
-                        ShadowEvents.arm(player, mob, player.getMainHandItem());
-                    } else if (com.dusklegion.compat.TycoonBridge.isGun(mob.getMainHandItem())) {
-                        ShadowEvents.disarm(player, mob);
+                    if (Shadows.gearSlot(player.getMainHandItem()) != null) {
+                        ShadowEvents.equip(player, mob, player.getMainHandItem());
+                    } else {
+                        ShadowEvents.takeBack(player, mob);
                     }
                 }
             }

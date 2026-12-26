@@ -13,11 +13,18 @@ public final class TintedBuffers implements MultiBufferSource {
     private final MultiBufferSource inner;
     private final float heat;
     private final float pulse;
+    /** True for an echo nobody has bound yet: drawn pale and cold, so it is never taken for one of the legion. */
+    private final boolean unbound;
 
     public TintedBuffers(MultiBufferSource inner, float heat, float pulse) {
+        this(inner, heat, pulse, false);
+    }
+
+    public TintedBuffers(MultiBufferSource inner, float heat, float pulse, boolean unbound) {
         this.inner = inner;
         this.heat = heat;
         this.pulse = pulse;
+        this.unbound = unbound;
     }
 
     @Override
@@ -32,15 +39,21 @@ public final class TintedBuffers implements MultiBufferSource {
         if (mapped == ShadowTypes.KEEP || !ShadowTypes.shaderUsable()) {
             // eyes and energy layers glow in ember; anything else untextured is pressed into ash
             boolean glow = ShadowTypes.nameOf(type).contains("eyes");
-            return new Tinted(inner.getBuffer(type), glow ? 1.0F : heat, pulse, false);
+            return new Tinted(inner.getBuffer(type), glow ? 1.0F : heat, pulse, false, unbound);
         }
-        return new Tinted(inner.getBuffer(mapped), heat, pulse, true);
+        return new Tinted(inner.getBuffer(mapped), heat, pulse, true, unbound);
     }
 
     /** The colour the shadow shader paints with: ash, warming to ember while the shadow forms. */
-    static int[] palette(float heat, float pulse) {
+    static int[] palette(float heat, float pulse, boolean unbound) {
         float k = 0.92F + 0.16F * pulse;
         float ar = 0.24F * k, ag = 0.21F * k, ab = 0.33F * k;
+        if (unbound) {
+            // an unbound echo: pale, cold sea-glass
+            ar = 0.56F * k;
+            ag = 0.86F * k;
+            ab = 0.80F * k;
+        }
         float er = 1.0F, eg = 0.52F, eb = 0.16F;
         return new int[]{clamp(ar + (er - ar) * heat), clamp(ag + (eg - ag) * heat), clamp(ab + (eb - ab) * heat)};
     }
@@ -90,11 +103,17 @@ public final class TintedBuffers implements MultiBufferSource {
     };
 
     /** Maps a colour into the shadow palette. */
-    static int[] shade(int r, int g, int b, float heat, float pulse) {
+    static int[] shade(int r, int g, int b, float heat, float pulse, boolean unbound) {
         float lum = (r * 0.3F + g * 0.59F + b * 0.11F) / 255.0F;
         // ash: the texture's light and dark survive faintly, on a dusk-violet black
         float base = 0.06F + lum * 0.17F + pulse * 0.04F;
         float sr = base * 0.92F, sg = base * 0.86F, sb = base * 1.12F;
+        if (unbound) {
+            base = 0.42F + lum * 0.38F + pulse * 0.06F;
+            sr = base * 0.66F;
+            sg = base;
+            sb = base * 0.94F;
+        }
         // heat: toward ember orange
         float er = 1.0F, eg = 0.45F + lum * 0.25F, eb = 0.12F;
         float fr = sr + (er - sr) * heat, fg = sg + (eg - sg) * heat, fb = sb + (eb - sb) * heat;
@@ -110,18 +129,20 @@ public final class TintedBuffers implements MultiBufferSource {
         private final float heat;
         private final float pulse;
         private final boolean shaded;
+        private final boolean unbound;
         private final int[] pal;
 
-        Tinted(VertexConsumer d, float heat, float pulse, boolean shaded) {
+        Tinted(VertexConsumer d, float heat, float pulse, boolean shaded, boolean unbound) {
+            this.unbound = unbound;
             this.d = d;
             this.heat = heat;
             this.pulse = pulse;
             this.shaded = shaded;
-            this.pal = shaded ? palette(heat, pulse) : null;
+            this.pal = shaded ? palette(heat, pulse, unbound) : null;
         }
 
         private int[] col(int r, int g, int b) {
-            return shaded ? pal : shade(r, g, b, heat, pulse);
+            return shaded ? pal : shade(r, g, b, heat, pulse, unbound);
         }
 
         @Override

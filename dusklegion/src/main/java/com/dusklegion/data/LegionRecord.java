@@ -43,6 +43,11 @@ public class LegionRecord {
     public long fieldTicks;
     /** Its calling (Calling ordinal), or -1 to keep the one its kind takes to. */
     public int calling = -1;
+    /**
+     * Gear its caller lent it, by equipment slot name: what it held or wore of its own before (an empty tag for nothing), put
+     * back when the caller takes the gear back.
+     */
+    public CompoundTag own = new CompoundTag();
 
     /** The name to show: its own, else what it was. */
     public String label() {
@@ -86,6 +91,9 @@ public class LegionRecord {
         t.putLong("TempUntil", tempUntil);
         t.putLong("FieldTicks", fieldTicks);
         t.putInt("Calling", calling);
+        if (!own.isEmpty()) {
+            t.put("Lent", own);
+        }
         return t;
     }
 
@@ -110,6 +118,7 @@ public class LegionRecord {
         r.tempUntil = t.getLong("TempUntil");
         r.fieldTicks = t.getLong("FieldTicks");
         r.calling = t.contains("Calling") ? t.getInt("Calling") : -1;
+        r.own = t.getCompound("Lent").copy();
         return r;
     }
 }

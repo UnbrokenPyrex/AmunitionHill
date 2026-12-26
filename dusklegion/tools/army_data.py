@@ -63,7 +63,10 @@ LANG = {
     'message.dusklegion.calling_rank': '%s is not yet ready to be a %s (it must be a %s)',
     'message.dusklegion.armed': '%s takes the %s',
     'message.dusklegion.disarmed': '%s hands back the %s',
-    'message.dusklegion.no_hands': '%s has no hands for a gun',
+    'message.dusklegion.no_hands': '%s has no hands for that',
+    'message.dusklegion.armed_gun': '%s takes the gun',
+    'message.dusklegion.disarmed_gun': '%s hands back the gun',
+    'message.dusklegion.gear_back': '%s hands back %s pieces of gear',
     'system.dusklegion.head.bond': 'BOND ART',
     'system.dusklegion.bond_found': 'Your legion has found a Bond Art:',
     'system.dusklegion.bond_pair': '%s + %s',
@@ -83,11 +86,13 @@ LANG = {
                                  'hate most, so a Bulwark can hold them off you and a Mender has to be protected.',
     'guide.dusklegion.bonds.head': 'Bond Arts',
     'guide.dusklegion.bonds': 'Two shadows of the right callings fighting near each other act as one now and then: a thread of dark '
-                              'between them, then the blow. The System tells you the first time your legion finds each one. Hand '
-                              'a TaCZ gun to a shadow with hands (use it on one) to arm it; sneak with an empty hand to take it '
-                              'back.',
-    'screen.dusklegion.arm': 'Give it your gun',
-    'screen.dusklegion.disarm': 'Take its gun',
+                              'between them, then the blow. The System tells you the first time your legion finds each one. Sneak '
+                              'and use a weapon or a piece of armour on one of your shadows to give it to it: a gun, a sword or an '
+                              'axe needs a shadow with hands, armour fits any of them, and it gets the full worth of both '
+                              '(enchantments too) and never drops them. Sneak and use an empty hand on it to take everything '
+                              'back; a shadow you release hands its gear back as well.',
+    'screen.dusklegion.arm': 'Give it what you hold',
+    'screen.dusklegion.disarm': 'Take its gear back',
     'role.dusklegion.shield': 'Shieldbearer',
     'role.dusklegion.priest': 'Gate Priest',
     'role.dusklegion.bomber': 'Ashbound',

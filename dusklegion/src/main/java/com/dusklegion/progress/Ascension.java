@@ -218,6 +218,9 @@ public final class Ascension {
                     look.put(key, r.nbt.get(key).copy());
                 }
             }
+            if (!r.own.isEmpty()) {
+                look.putBoolean("DuskLent", true);
+            }
             String nature = com.dusklegion.nature.Gifts.natureOf(player.serverLevel(), r).key();
             int calling = com.dusklegion.shadow.Callings.ofRecord(r).ordinal();
             int natural = com.dusklegion.shadow.Calling.natural(r.type).ordinal();
