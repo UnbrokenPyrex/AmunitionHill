@@ -1,0 +1,4 @@
+# Mods that are not on Modrinth but whose licence lets a pack ship them. build_pack.py downloads each one when the pack is
+# built and puts it inside the pack (overrides/mods, and mods/ of the server pack). Nothing here is kept in this repository.
+# One per line:  title | version | licence | source code | file name | download url [| second url ...]
+The Twilight Forest | 4.3.2508 | LGPL-2.1 | https://github.com/TeamTwilight/twilightforest | twilightforest-1.20.1-4.3.2508-universal.jar | https://mediafilez.forgecdn.net/files/5468/648/twilightforest-1.20.1-4.3.2508-universal.jar | https://edge.forgecdn.net/files/5468/648/twilightforest-1.20.1-4.3.2508-universal.jar

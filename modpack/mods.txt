@@ -133,10 +133,10 @@ friends-and-foes-forge
 ?aquamirae
 
 ## Other worlds: more dimensions to fight through
-the-twilight-forest|twilightforest
+# (the Twilight Forest is not on Modrinth: it is LGPL, and ships inside the pack - see external.txt)
 ?aether
-?undergarden
-?deeper-and-darker
+?the-undergarden|undergarden
+?deeperdarker|deeper-and-darker
 ?blue-skies
 
 ## World: terrain and structures
