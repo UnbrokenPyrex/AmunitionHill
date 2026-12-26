@@ -13,7 +13,8 @@
   "acceptMirrored": false,
   "pattern": [
     "KRBBY",
-    " TS  "
+    " TS Z",
+    "PZPZP"
   ],
   "key": {
     "B": {
@@ -21,6 +22,9 @@
     },
     "K": {
       "item": "tacztycoon:military_stock"
+    },
+    "P": {
+      "item": "tacztycoon:polymer_sheet"
     },
     "R": {
       "item": "tacztycoon:military_receiver"
@@ -33,6 +37,9 @@
     },
     "Y": {
       "item": "minecraft:spyglass"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

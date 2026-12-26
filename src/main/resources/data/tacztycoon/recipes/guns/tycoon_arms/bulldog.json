@@ -13,7 +13,9 @@
   "acceptMirrored": false,
   "pattern": [
     "RRB",
-    "TSX"
+    "TSX",
+    "  Z",
+    "SZS"
   ],
   "key": {
     "B": {
@@ -30,6 +32,9 @@
     },
     "X": {
       "item": "minecraft:leather"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

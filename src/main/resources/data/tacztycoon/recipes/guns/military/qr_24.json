@@ -13,7 +13,9 @@
   "acceptMirrored": false,
   "pattern": [
     "KRBP",
-    " TSP"
+    " TSP",
+    "  ZP",
+    "ZPZP"
   ],
   "key": {
     "B": {
@@ -33,6 +35,9 @@
     },
     "T": {
       "item": "tacztycoon:military_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

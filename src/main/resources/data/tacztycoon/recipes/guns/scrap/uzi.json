@@ -9,7 +9,8 @@
   "category": "misc",
   "pattern": [
     "RRB",
-    "TN "
+    "TNZ",
+    "NZN"
   ],
   "key": {
     "B": {
@@ -23,6 +24,9 @@
     },
     "T": {
       "item": "tacztycoon:scrap_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

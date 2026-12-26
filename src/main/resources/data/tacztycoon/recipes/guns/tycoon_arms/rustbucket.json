@@ -9,7 +9,8 @@
   "category": "misc",
   "pattern": [
     "KRB",
-    "XTB"
+    "XTB",
+    "ZNZ"
   ],
   "key": {
     "B": {
@@ -17,6 +18,9 @@
     },
     "K": {
       "item": "tacztycoon:scrap_stock"
+    },
+    "N": {
+      "tag": "forge:plates/iron"
     },
     "R": {
       "item": "tacztycoon:scrap_receiver"
@@ -26,6 +30,9 @@
     },
     "X": {
       "item": "minecraft:iron_nugget"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

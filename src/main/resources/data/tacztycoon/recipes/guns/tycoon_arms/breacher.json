@@ -13,7 +13,9 @@
   "acceptMirrored": false,
   "pattern": [
     "KRB",
-    "XTS"
+    "XTS",
+    "ZPZ",
+    "PZP"
   ],
   "key": {
     "B": {
@@ -21,6 +23,9 @@
     },
     "K": {
       "item": "tacztycoon:military_stock"
+    },
+    "P": {
+      "item": "tacztycoon:polymer_sheet"
     },
     "R": {
       "item": "tacztycoon:military_receiver"
@@ -33,6 +38,9 @@
     },
     "X": {
       "item": "minecraft:piston"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

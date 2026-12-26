@@ -85,6 +85,11 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   that aim along a line you can see, a charging Iron Strider, a fire-breathing Cinder Drake) and leave trophies the
   market buys. Enemy gunfire is flagged by a red **!** over the shooter and the click of a safety; every Tycoon item is
   back to Minecraft's 16x16, with real Tinkers' casts.
+- **Wider and harder (2.36):** five more dimensions (the Twilight Forest, the Aether, the Undergarden, the Otherside
+  and Blue Skies) and eight more monster mods (Cataclysm's bosses, Mutant Monsters, Savage & Ravage, Illager Invasion,
+  Creeper and Enderman Overhaul, Rotten Creatures, Aquamirae), so the danger no longer comes from one mod. Liteminer
+  replaces Vein Mining. Guns cost more: scrap parts take about twice the iron, and every gun also needs recoil springs
+  and frame sheets.
 - **Quieter fights (2.35):** an echo nobody has bound is a third of the size and pale sea-green, never the ash of your
   own shadows, and sheds far fewer sparks; shadows take swords, axes and armour as well as guns (sneak and use the item
   on one; sneak with an empty hand to take it all back); mobs no longer throw ender pearls to teleport onto you.
@@ -140,7 +145,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   factories.
 - **Keys without clashes.** Out of the box, keys that several mods wanted are moved so the gun keys (R reload, G fire
   mode, V melee and zoom, Z attachments) and the quest book (U) work: Villager Recruits uses `;` (commands), `'`
-  (team) and `,` (map), Simple Voice Chat's menu is F6 and its group menu `.`, Vein Mining is held on `` ` ``,
+  (team) and `,` (map), Simple Voice Chat's menu is F6 and its group menu `.`, Liteminer (vein mining) is held on `` ` ``,
   PneumaticCraft's armor options `\`, Create Jetpack's toggle `[`, the Open Parties and Claims party screen `-`, and
   ParCool's breakfall and wall run Left Alt. Left Alt is also Dusk Legion's **Dash** (it takes the place of ParCool's
   dodge, which starts unbound: the Dash is the dodge that lets a boss's blow pass through you).
@@ -164,7 +169,7 @@ About 250 mods. The full list with versions is in `MODLIST.md` next to each rele
   Flux, Ad Astra (rockets and other planets), Mekanism Weapons, Hostile Neural Networks, Iron Jetpacks, Iron Furnaces, and
   more Create: Diesel Generators, Sifting, Mechanical Extruder, Bells & Whistles.
 - **Digging**: QuarryPlus quarries, Create Ore Excavation drills, the Immersive Engineering Excavator, the Mekanism
-  Digital Miner, and Vein Mining (hold `` ` `` while breaking an ore or log; works with every tool).
+  Digital Miner, and Liteminer, an open-source vein miner in the style of FTB Ultimine (hold `` ` `` to see an outline of what will break, scroll to change shape; works with every tool).
 - **Military**: Immersive Aircraft, Small Ships, SecurityCraft, Guard Villagers, Villager Recruits, Immersive Armors,
   ParCool, Simple Voice Chat, Essential (host your world for friends).
 - **Survival**: Serene Seasons, Corpse, Carry On, Lootr, Farmer's Delight and

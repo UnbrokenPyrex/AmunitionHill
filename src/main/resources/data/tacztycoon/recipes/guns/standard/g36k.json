@@ -13,7 +13,9 @@
   "acceptMirrored": false,
   "pattern": [
     "KRBS",
-    " TSS"
+    " TSS",
+    "  ZS",
+    "ZSZS"
   ],
   "key": {
     "B": {
@@ -30,6 +32,9 @@
     },
     "T": {
       "item": "tacztycoon:standard_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

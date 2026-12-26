@@ -9,9 +9,9 @@
   "cast": {
     "item": "tacztycoon:receiver_cast"
   },
-  "cooling_time": 180,
+  "cooling_time": 225,
   "fluid": {
-    "amount": 360,
+    "amount": 450,
     "tag": "forge:molten_iron"
   },
   "result": "tacztycoon:scrap_receiver"

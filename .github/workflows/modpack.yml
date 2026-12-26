@@ -142,8 +142,10 @@ jobs:
         run: |
           cd srv
           ls config | tr '\n' ' '; echo
-          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/waystones-common.toml config/veinmining-server.toml srv-world-vein; do
-            [ "$f" = srv-world-vein ] && f=$(ls world/serverconfig/veinmining-server.toml 2>/dev/null || true)
+          ls config | grep -i "liteminer\|amber" || true
+          ls mods | grep -i "liteminer" || { echo "::error::Liteminer (the vein miner) is not in the pack"; exit 1; }
+          ls mods | grep -i "twilightforest" || { echo "::error::the Twilight Forest is not in the pack"; exit 1; }
+          for f in config/improvedmobs/common.toml config/hardcorerevival-common.toml config/waystones-common.toml $(ls config/liteminer* 2>/dev/null | head -n 2); do
             [ -n "$f" ] && [ -f "$f" ] || continue; echo "==================== $f"; grep -v "^\s*#" "$f" | grep -v "^\s*$" | head -n 150 | cut -c1-200
           done
           echo "server started with $(ls mods | wc -l) mods"
@@ -569,8 +571,8 @@ jobs:
           echo "===== keys shared by more than one binding ====="
           grep -h "\[keys\]" client/logs/latest.log client/console.log 2>/dev/null | grep ", " | sed 's/.*\[keys\]/[keys]/' | sort -u | cut -c1-250 || true
           grep -h "\[keys\] key.keyboard.grave.accent" client/logs/latest.log client/console.log 2>/dev/null | sed 's/.*\[keys\]/[keys]/' | sort -u | head -n 2
-          grep -hq "\[keys\] key.keyboard.grave.accent+NONE = key.veinmining.activate.desc\[[A-Za-z_]*\]$" client/logs/latest.log client/console.log 2>/dev/null \
-            || echo "::warning::Vein Mining is not alone on the \` key"
+          grep -hq "\[keys\] key.keyboard.grave.accent+NONE = [a-z._]*liteminer[a-z._]*\[[A-Za-z_]*\]$" client/logs/latest.log client/console.log 2>/dev/null \
+            || echo "::warning::Liteminer is not alone on the \` key"
           echo "===== key conflicts sorted on start ====="
           grep -h "TaCZ Tycoon: key conflict sorted\|TaCZ Tycoon: no key conflicts" client/logs/latest.log 2>/dev/null | cut -c1-250 || true
           grep -hE "\[keys\] key.keyboard.(r|g|z)\+NONE" client/logs/latest.log 2>/dev/null | sed 's/.*\[keys\]/[keys]/' | sort -u | cut -c1-250 || true

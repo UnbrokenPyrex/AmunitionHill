@@ -2,11 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SSS"
+    "SSS",
+    "III"
   ],
   "key": {
     "S": {
       "tag": "forge:plates/iron"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
     }
   },
   "result": {

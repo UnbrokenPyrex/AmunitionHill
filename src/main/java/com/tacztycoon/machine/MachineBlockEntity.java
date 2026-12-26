@@ -570,7 +570,25 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     public void load(CompoundTag tag) {
         super.load(tag);
         if (tag.contains("Items")) {
-            items.deserializeNBT(tag.getCompound("Items"));
+            CompoundTag saved = tag.getCompound("Items").copy();
+            int want = type.inputs() + 1 + UPGRADE_SLOTS;
+            int had = saved.getInt("Size");
+            if (had > 1 + UPGRADE_SLOTS && had != want) {
+                // saved when this machine had fewer (or more) input slots: its output and upgrades sit after the inputs
+                int oldInputs = had - 1 - UPGRADE_SLOTS;
+                net.minecraft.nbt.ListTag list = saved.getList("Items", net.minecraft.nbt.Tag.TAG_COMPOUND);
+                for (int i = list.size() - 1; i >= 0; i--) {
+                    CompoundTag st = list.getCompound(i);
+                    int slot = st.getInt("Slot");
+                    if (slot >= oldInputs) {
+                        st.putInt("Slot", slot - oldInputs + type.inputs());
+                    } else if (slot >= type.inputs()) {
+                        list.remove(i);
+                    }
+                }
+                saved.putInt("Size", want);
+            }
+            items.deserializeNBT(saved);
         }
         energy.setEnergy(tag.getInt("Energy"));
         progress = tag.getFloat("Progress");

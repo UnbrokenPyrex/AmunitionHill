@@ -13,7 +13,9 @@
   "acceptMirrored": false,
   "pattern": [
     "KRB",
-    "XTS"
+    "XTS",
+    "ZSZ",
+    "SZS"
   ],
   "key": {
     "B": {
@@ -33,6 +35,9 @@
     },
     "X": {
       "item": "minecraft:rabbit_hide"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

@@ -40,6 +40,18 @@
     },
     {
       "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:polymer_sheet"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
         "item": "minecraft:bow"
       }
     }
@@ -56,6 +68,8 @@
     "barrel",
     "trigger",
     "stock",
+    "",
+    "",
     ""
   ]
 }

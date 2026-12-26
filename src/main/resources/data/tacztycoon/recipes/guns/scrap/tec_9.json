@@ -8,8 +8,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "RB",
-    "TN"
+    "RB ",
+    "TNZ",
+    "NZN"
   ],
   "key": {
     "B": {
@@ -23,6 +24,9 @@
     },
     "T": {
       "item": "tacztycoon:scrap_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

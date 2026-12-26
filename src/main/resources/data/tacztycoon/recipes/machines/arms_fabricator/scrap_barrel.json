@@ -7,6 +7,12 @@
         "tag": "forge:plates/iron"
       },
       "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 2
     }
   ],
   "result": {

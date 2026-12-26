@@ -13,7 +13,7 @@
   "acceptMirrored": false,
   "pattern": [
     "PBBRB",
-    "  T  "
+    "ZPTZP"
   ],
   "key": {
     "B": {
@@ -27,6 +27,9 @@
     },
     "T": {
       "item": "tacztycoon:military_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

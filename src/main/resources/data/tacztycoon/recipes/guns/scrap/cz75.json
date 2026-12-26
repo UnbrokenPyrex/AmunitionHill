@@ -8,8 +8,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "RB",
-    "TC"
+    "RB ",
+    "TCZ",
+    "NZN"
   ],
   "key": {
     "B": {
@@ -18,11 +19,17 @@
     "C": {
       "tag": "forge:ingots/copper"
     },
+    "N": {
+      "tag": "forge:plates/iron"
+    },
     "R": {
       "item": "tacztycoon:scrap_receiver"
     },
     "T": {
       "item": "tacztycoon:scrap_trigger_group"
+    },
+    "Z": {
+      "item": "tacztycoon:recoil_spring"
     }
   },
   "result": {

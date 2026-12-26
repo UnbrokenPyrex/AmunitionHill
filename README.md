@@ -59,7 +59,7 @@ Everything in it is real gameplay, recorded on a test server.
 
 Every gun has **one blueprint**, and the parts you build it from decide how good it is.
 
-* **Build:** in the **Arms Fabricator**, put the blueprint (never used up) next to **any** receiver, barrel, trigger group and, if the gun has one, stock. Mix and match: Scrap, Standard, Military-Grade, Elite, Tinkers' metal or Chlorophyte parts. Long guns take two matching barrels.
+* **Build:** in the **Arms Fabricator**, put the blueprint (never used up) next to **any** receiver, barrel, trigger group and, if the gun has one, stock. Every gun also takes **recoil springs and frame sheets** of its tier (Iron Sheets for Scrap, Gun Steel Sheets for Standard, Polymer Sheets for Military-Grade, Tactical Alloy Sheets for Elite): two of each for a handgun, three of each for a gun with a stock. Mix and match: Scrap, Standard, Military-Grade, Elite, Tinkers' metal or Chlorophyte parts. Long guns take two matching barrels.
 * **Quality:** the gun's quality comes from its parts (receiver and barrel count most). Scrap x0.90 damage, Standard x1.00, Military-Grade x1.10, Elite x1.20.
 * **Value:** the Arms Dealer pays for what went into it: 1.5x the parts' value + $30 + a bit for the gun model. An AK built from elite parts sells for far more than one built from scrap.
 * **Traits:** every Tinkers' metal or Chlorophyte barrel, receiver or trigger adds its metal's trait to the gun.
@@ -396,7 +396,7 @@ All four run on **Forge Energy**: use the *Combustion Generator* (burns any furn
 | **Arms Foundry** | Gun steel from 1 iron + coal (Create needs 2), polymer, tactical alloy (no blaze cake or obsidian), smokeless powder, brass (3 per copper + zinc), optic lenses. |
 | **Rifling Lathe** | Barrels straight from gun steel, barrel upgrades with fewer sheets, casings, bullet heads (more than the stonecutter), recoil springs. When several outputs fit, pick one in the side panel and it's remembered. |
 | **Cartridge Loader** | Casings + bullet heads + powder give **1.3x / 1.6x / 2x** the Create line yield with gunpowder / smokeless powder / nitro propellant. Also rockets and 40 mm grenades. |
-| **Arms Fabricator** | Builds any gun from its **blueprint** plus any receiver, barrel(s), trigger group and stock: the parts set its quality and value. Also **every TaCZ attachment** (all 128: scopes, sights, suppressors, brakes, grips, lasers, stocks, mags, ammo mods, bayonets), cheaper parts, upgrade chips, Legendary Cores, legendary and Tycoon Arms guns, and gun enchantment books. |
+| **Arms Fabricator** | Builds any gun from its **blueprint** plus any receiver, barrel(s), trigger group and stock, with recoil springs and frame sheets (nine input slots): the parts set its quality and value. Also **every TaCZ attachment** (all 128: scopes, sights, suppressors, brakes, grips, lasers, stocks, mags, ammo mods, bayonets), cheaper parts, upgrade chips, Legendary Cores, legendary and Tycoon Arms guns, and gun enchantment books. |
 | **Combustion Generator** | Burns fuel into FE and pushes it into adjacent machines. |
 
 * **Upgrades:** *Overclock Chip* (+50% speed each) and *Efficiency Chip* (−15% power each), up to 4 per slot in 2 slots.

@@ -41,6 +41,18 @@
     },
     {
       "ingredient": {
+        "item": "tacztycoon:recoil_spring"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "tacztycoon:tactical_alloy_sheet"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
         "item": "minecraft:ender_eye"
       },
       "count": 4
@@ -58,6 +70,8 @@
     "barrel",
     "trigger",
     "stock",
+    "",
+    "",
     ""
   ]
 }
