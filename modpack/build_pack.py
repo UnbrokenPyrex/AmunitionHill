@@ -334,6 +334,7 @@ def server_pack(records, forge, version, tycoon):
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, text.replace('\r\n', '\n') if not name.endswith(('.bat', '.ps1')) else text.replace('\r\n', '\n').replace('\n', '\r\n'))
         z.write(os.path.join(OUT, 'server-mods.tsv'), 'server-mods.tsv')
+        z.writestr('bundled-mods.txt', ''.join(os.path.basename(j) + '\n' for j in tycoon))
         for jar in tycoon:
             z.write(jar, f'mods/{os.path.basename(jar)}')
         for folder in ('config', 'kubejs', 'defaultconfigs'):   # what a server needs from the overrides

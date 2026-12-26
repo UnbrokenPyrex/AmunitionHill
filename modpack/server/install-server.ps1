@@ -36,7 +36,9 @@ foreach ($line in $lines) {
         throw "Download of $($p[0]) is damaged, run the script again"
     }
 }
-Get-ChildItem mods -Filter *.jar | Where-Object { -not $names.ContainsKey($_.Name) -and -not $_.Name.StartsWith('tacztycoon-') -and -not $_.Name.StartsWith('dusklegion-') } | ForEach-Object {
+$bundled = @{}
+if (Test-Path bundled-mods.txt) { Get-Content bundled-mods.txt | ForEach-Object { if ($_.Trim()) { $bundled[$_.Trim()] = $true } } }
+Get-ChildItem mods -Filter *.jar | Where-Object { -not $names.ContainsKey($_.Name) -and -not $bundled.ContainsKey($_.Name) -and -not $_.Name.StartsWith('tacztycoon-') -and -not $_.Name.StartsWith('dusklegion-') } | ForEach-Object {
     Write-Host "removing old $($_.Name)"
     Remove-Item $_.FullName
 }
